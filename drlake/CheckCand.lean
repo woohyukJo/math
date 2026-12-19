@@ -30,7 +30,7 @@ import DRCand
 #print axioms DR.Cand.revlem_table
 #print axioms DR.Cand.asc_small
 #print axioms DR.Cand.revlem_mid
--- proved modulo the general part of Lemma 2 (r ≥ 2) / Lemma 3 for p ≥ 16
+#print axioms DR.Cand.revlem_large
 #print axioms DR.Cand.special
 #print axioms DR.Cand.asc
 -- depend on the holes (sorryAx expected)

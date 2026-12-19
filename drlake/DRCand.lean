@@ -1,7 +1,8 @@
 /-
   A096303 proof candidate (`A096303_candidate.tex`, 19 Dec 2026): Lean skeleton.
 
-  Stages 1–2 (HANDOFF "권장 순서" 1–2): the top-level structure and Proposition 7.
+  Stages 1–3 (HANDOFF "권장 순서" 1–3): the top-level structure, Proposition 7, and
+  Lemmas 2, 3, 6 (comparison processes; machinery in `DRCompare`, finite checks in `DRTables`).
   * Section 4, Proposition 7: the step `descent_step` is proved from the analytic hole
     `signed_window` and `P₀(K_r)` (stage 2: the exact descent, i.e. the conjugation of the
     recurrence near `K` to the recurrence at `D = K_r`, is proved). The base `descent_base`
@@ -11,8 +12,9 @@
     interval plus `P₁(h)` merges every band point — `third_interval`, `sorry`.
   * Everything between those holes and `ConjectureA` is proved here:
     `descent`, `descent_one`, `common_point`, `conjecture_of_commonPoints`, `conjecture`.
-  * Lemmas 2–6 are stated at the end as drafts (`sorry`, not yet used). Their statements
-    will be revised when the proofs of the Section 5 holes start consuming them.
+  * Lemmas 2, 3, 6 are proved (`revlem_table`, `revlem_mid`, `revlem_large`, `asc`, `special`;
+    finite checks by `native_decide`). Lemmas 4, 5 are stated at the end as drafts (`sorry`,
+    not yet used); their statements will be revised when the Section 5 holes consume them.
 
   The parameters (`Ktow`, `hh`, `AA`, `NN`, …) are astronomically large; they are only
   ever unfolded symbolically, never evaluated.
@@ -385,16 +387,11 @@ theorem conjecture : ConjectureA :=
     obtain ⟨p, hp⟩ := common_point n0
     exact ⟨NN n0, p, le_NN n0, hp⟩
 
-/-! ## Drafts: Lemmas 2–6 (statements only, not yet used)
+/-! ## Lemmas 2–6
 
-  These fix the vocabulary for stages 3–4. They are not referenced by `conjecture`.
-  `G`, the pivot identity, the reverse process (`revStep`, `runW`, `RevBound`) and the
-  table part of Lemma 2 (`revlem_table`) are proved in `DRCompare` / `DRTables`. -/
-
-/-- **Lemma 2 (general part).** `⌈log H⌉ ≥ 64`, `b ≤ 2` ⇒ `R_b(H) ≤ 2^(H/4)`. -/
-theorem revlem_large (b : Int) (H : Nat) (hH : 2 ^ 63 < H) (hb : b ≤ 2) :
-    RevBound b H (2 ^ (H / 4)) := by
-  sorry
+  Lemma 2: `revlem_table` (`DRTables`), `revlem_large` (`DRCompare`), `revlem_mid` (below).
+  Lemma 3: `asc` (below). Lemma 6: `special` (below). Lemmas 4, 5 are drafts (`sorry`, not yet
+  referenced by `conjecture`). -/
 
 /-- **Lemma 2 (moderate floors).** `H ≤ 2^63` ⇒ `R₁(H) ≤ max(8192, 2H) + 4096`:
     pivot at the least power of two `P ≥ max(8192, H)`, excess dominated by `R₂(128) ≤ 4096`. -/

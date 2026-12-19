@@ -44,6 +44,24 @@
     `reset_identity`, `above_identity` (식 inner/reset/above).
   - `descent_base` (P₀(1024))는 여전히 sorry (5단계 유한 검사 대상).
 
+- 2026-12-19 3단계 완료: 보조정리 2, 3, 6을 sorry 없이 증명 (유한 검사만 `Lean.ofReduceBool`).
+  - `DRCompare.lean` (precompiled): `G`와 특성화, `pivot`(식 pivot), 역순 과정 `runW`와 단어 분할
+    (`runW_first/second`), 고정점 표 건전성 `TableSpec.sound`/`checkRev_sound`, `rev_dominate`
+    (pivot 지배), 정방향 과정과 배가 논증(`FwdRet.double/all`, `fwdOk_sound`), `asc_step`의 재료,
+    일반부 `revlem_large` ((B) `rev_descend`: 깊이 n ≥ (3l+10)/2에서 2^l 걸음 안에 바닥 도달,
+    `sumS_le`: Σ_{j<a} s(j) ≤ la/2, (C) `rev_depth`, (D) `rev_linear`, `rev_floor`,
+    `rev_step_exp`: l → ⌈7l/4⌉, `eseq_bound`/`pow_final`: p+2번 뒤 지수 ≤ H/4).
+  - `DRTables.lean`: 표 5개(`revlem_table`, 끝값 384/3898/1657/2681/10987 재현)와 정방향 14개
+    (`asc_small`, p = 2..15) native_decide.
+  - `DRCand.lean`: `revlem_mid` (P = max(8192,H) 이상 최소 2거듭제곱 pivot + R₂(128) ≤ 4096),
+    `asc_step`/`asc` (p ≥ 16: pivot 2^{3p−1}, J = 6p'+2, 강귀납), `special` (r=0 표, r=1 pivot+R₂(1028),
+    r≥2 pivot+일반부).
+  - 원고 대비 차이: 보조정리 3의 J를 원고의 3p−1−⌈log 8p⌉ 대신 6p'+2로 잡음 (마지막 L걸음에서
+    s(t) ≥ 3p'+2가 필요해서; p ≥ 16에서 7p'+4 ≤ 3p로 첫 교차 조건 성립). 보조정리 2 일반부의
+    지수 반복은 ⌈7l/4⌉로 올림까지 추적 (4^t(3l_t+4) ≤ 7^t(3p+4)).
+  - 남은 구멍: `descent_base`, `signed_window`, `two_intervals`, `third_interval`
+    (+ 아직 안 쓰는 초안 `return_diag`, `cap`).
+
 ## 검토에서 확인된 사실
 - 유한 계산 전부 재현: 역순 표 끝값 384/3898/1657/2681/10987, 정방향 귀환 지수,
   carry(32 ≤ k < 4096) 최소 여유 12, 선행자 표 {64},{66},{67,68},{67,68},{69}×3,∅,

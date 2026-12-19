@@ -543,5 +543,319 @@ theorem fwdOk_ret (H M j : Nat) (hM : M < 2 ^ 64) (hc : fwdOk H M 0 (2 ^ j) H = 
     FwdRet 0 H M j :=
   fwdOk_sound H M hM _ 0 H hc
 
+
+/-! ## Lemma 2, general part (`⌈log H⌉ ≥ 64`)
+
+  Induction on the coefficient from `b = −p`, where the process stays at its floor.
+  If `R_{b−1}(H) ≤ 2^l`, then (B) at depth `n` with `2n ≥ 3l + 10` a start in `[H, 2^l]`
+  falls to the floor within `2^l` steps (each step changes the value by at most
+  `l + 2 − n + s(j)`, and `Σ_{j<a} s(j) ≤ la/2`), so (C) deeper words add no new maximum,
+  and (D) shallower words grow linearly. This gives `R_b(H) ≤ 2^⌈7l/4⌉`; after `p + 2`
+  steps the exponent is at most `H/4`. -/
+
+/-- `G x ≤ x + l` for `x ≤ 2^l`, `l ≥ 1`. -/
+theorem G_le_add' (x l : Nat) (hx : x ≤ 2 ^ l) (hl : 1 ≤ l) : G x ≤ x + l := by
+  apply G_le
+  intro u hu
+  unfold step
+  rcases Nat.lt_or_ge u (2 ^ l) with h | h
+  · have := s2_le_of_lt_pow l u h; omega
+  · rw [show u = 2 ^ l by omega, s2_pow]; omega
+
+/-- Partial sums `S(a) = Σ_{j<a} s(j)`. -/
+def sumS : Nat → Nat
+  | 0 => 0
+  | k + 1 => sumS k + s2 k
+
+theorem sumS_shift (l : Nat) : ∀ a, a ≤ 2 ^ l → sumS (2 ^ l + a) = sumS (2 ^ l) + a + sumS a := by
+  intro a
+  induction a with
+  | zero => intro _; rfl
+  | succ a ih =>
+    intro ha
+    rw [← Nat.add_assoc]
+    simp only [sumS]
+    rw [ih (by omega), s2_add_pow l a (by omega)]
+    omega
+
+/-- Each of the `l` bit positions is set at most `a/2` times among `j < a ≤ 2^l`. -/
+theorem sumS_le (l : Nat) : ∀ a, a ≤ 2 ^ l → 2 * sumS a ≤ l * a := by
+  induction l with
+  | zero =>
+    intro a ha
+    rcases (show a = 0 ∨ a = 1 by simp at ha; omega) with rfl | rfl <;> simp [sumS, s2_zero]
+  | succ l ih =>
+    intro a ha
+    have hp : 2 ^ (l + 1) = 2 ^ l + 2 ^ l := by rw [Nat.pow_succ]; omega
+    rcases Nat.lt_or_ge (2 ^ l) a with h | h
+    · obtain ⟨a', rfl⟩ : ∃ a', a = 2 ^ l + a' := ⟨a - 2 ^ l, by omega⟩
+      rw [sumS_shift l a' (by omega)]
+      have h1 := ih (2 ^ l) (Nat.le_refl _)
+      have h2 := ih a' (by omega)
+      have e : (l + 1) * (2 ^ l + a') = l * 2 ^ l + l * a' + 2 ^ l + a' := by
+        rw [Nat.succ_mul, Nat.mul_add]; omega
+      rw [e]; omega
+    · have := ih a h
+      have : l * a ≤ (l + 1) * a := Nat.mul_le_mul_right a (by omega)
+      omega
+
+/-- Continuing two runs that agree at step `k0`. -/
+theorem runW_cont (b : Int) (H n k0 : Nat) {Y Y' : Nat}
+    (h : runW b H n k0 Y = runW b H n k0 Y') : ∀ m, runW b H n (k0 + m) Y = runW b H n (k0 + m) Y' := by
+  intro m
+  induction m with
+  | zero => exact h
+  | succ m ih => rw [← Nat.add_assoc]; simp only [runW]; rw [ih]
+
+/-- **(B) Descent at high depth.** At depth `n` with `2n ≥ 3l + 10`, a start `Y ∈ [H, 2^l]`
+    reaches the floor within `2^l` steps, staying `≤ Y` until then. -/
+theorem rev_descend (b : Int) (H n l Y : Nat) (hb : b ≤ 2) (hl : 1 ≤ l) (hn : 3 * l + 10 ≤ 2 * n)
+    (hH : 1 ≤ H) (hHY : H ≤ Y) (hY : Y ≤ 2 ^ l) :
+    ∃ k0, k0 ≤ 2 ^ n ∧ runW b H n k0 Y = H ∧ ∀ i, i ≤ k0 → runW b H n i Y ≤ Y := by
+  have hln : 2 ^ l ≤ 2 ^ n := Nat.pow_le_pow_right (by decide) (by omega)
+  have Q : ∀ k, k ≤ 2 ^ l →
+      (∃ j, j ≤ k ∧ runW b H n j Y = H ∧ ∀ i, i ≤ j → runW b H n i Y ≤ Y) ∨
+      (runW b H n k Y + k * (n - l - 2) ≤ Y + sumS k ∧ runW b H n k Y + 3 * k ≤ Y ∧
+        ∀ i, i ≤ k → runW b H n i Y ≤ Y) := by
+    intro k
+    induction k with
+    | zero =>
+      intro _
+      right
+      refine ⟨by simp [runW, sumS], by simp [runW], fun i hi => ?_⟩
+      rw [show i = 0 by omega]; exact Nat.le_refl _
+    | succ k ih =>
+      intro hk
+      rcases ih (by omega) with ⟨j, hj, hjH, hjle⟩ | ⟨hcum, h3, hpre⟩
+      · exact Or.inl ⟨j, by omega, hjH, hjle⟩
+      · have hU : runW b H n k Y ≤ 2 ^ l := by omega
+        have hG := G_le_add' _ l hU hl
+        have hc := s2_compl n k (by omega)
+        have hS := sumS_le l (k + 1) hk
+        have hm1 : (k + 1) * (n - l - 2) = k * (n - l - 2) + (n - l - 2) := Nat.succ_mul _ _
+        have hm2 : (k + 1) * (l + 6) ≤ (k + 1) * (2 * (n - l - 2)) :=
+          Nat.mul_le_mul_left _ (by omega)
+        have hm3 : (k + 1) * (2 * (n - l - 2)) = 2 * ((k + 1) * (n - l - 2)) := by
+          rw [Nat.mul_left_comm]
+        have hm4 : (k + 1) * (l + 6) = l * (k + 1) + 6 * (k + 1) := by
+          rw [Nat.mul_add, Nat.mul_comm (k + 1) l, Nat.mul_comm (k + 1) 6]
+        have hstep : runW b H n (k + 1) Y = revStep b H (2 ^ n - 1 - k) (runW b H n k Y) := rfl
+        unfold revStep at hstep
+        simp only [sumS] at hS ⊢
+        generalize runW b H n k Y = U at *
+        generalize hV : runW b H n (k + 1) Y = V at *
+        by_cases hfl : (G U : Int) + b - (s2 (2 ^ n - 1 - k) : Int) ≤ H
+        · left
+          refine ⟨k + 1, Nat.le_refl _, by omega, fun i hi => ?_⟩
+          rcases Nat.lt_or_ge i (k + 1) with h | h
+          · exact hpre i (by omega)
+          · rw [show i = k + 1 by omega, hV]; omega
+        · right
+          refine ⟨by omega, by omega, fun i hi => ?_⟩
+          rcases Nat.lt_or_ge i (k + 1) with h | h
+          · exact hpre i (by omega)
+          · rw [show i = k + 1 by omega, hV]; omega
+  have hK : (Y - H) / 3 + 1 ≤ 2 ^ l := by omega
+  rcases Q _ hK with ⟨j, hj, hjH, hjle⟩ | ⟨_, h3, _⟩
+  · exact ⟨j, by omega, hjH, hjle⟩
+  · have := runW_ge b H n ((Y - H) / 3 + 1) Y hHY
+    omega
+
+/-- **(C) Depth step.** With `R_{b−1}(H) ≤ 2^l`, depths above `n₀` add no new maximum:
+    the first half stays `≤ 2^l`; in the second half the run from the first half's endpoint
+    meets the run from `H` at the floor (by (B)) and then coincides with it. -/
+theorem rev_depth (b : Int) (H l n0 C : Nat) (hb : b ≤ 2) (hl : 1 ≤ l) (hH : 1 ≤ H)
+    (hn0 : 3 * l + 10 ≤ 2 * n0) (hprev : RevBound (b - 1) H (2 ^ l)) (hC : 2 ^ l ≤ C)
+    (hsmall : ∀ n, n ≤ n0 → ∀ k, k ≤ 2 ^ n → runW b H n k H ≤ C) : RevBound b H C := by
+  intro n
+  induction n with
+  | zero => exact hsmall 0 (Nat.zero_le _)
+  | succ n ih =>
+    by_cases hn : n + 1 ≤ n0
+    · exact hsmall (n + 1) hn
+    · intro k hk
+      have hp : 2 ^ (n + 1) = 2 ^ n + 2 ^ n := by rw [Nat.pow_succ]; omega
+      rcases Nat.lt_or_ge (2 ^ n) k with h | h
+      · obtain ⟨k', rfl⟩ : ∃ k', k = 2 ^ n + k' := ⟨k - 2 ^ n, by omega⟩
+        rw [runW_second b H n k' H (by omega)]
+        have hY := hprev n (2 ^ n) (Nat.le_refl _)
+        have hHY := runW_ge (b - 1) H n (2 ^ n) H (Nat.le_refl H)
+        generalize runW (b - 1) H n (2 ^ n) H = Y at hY hHY ⊢
+        obtain ⟨k0, hk0, hk0H, hk0le⟩ := rev_descend b H n l Y hb hl (by omega) hH hHY hY
+        rcases Nat.lt_or_ge k0 k' with h2 | h2
+        · have hlow : runW b H n k0 H = H := by
+            have h1 := runW_ge b H n k0 H (Nat.le_refl H)
+            have h2 := runW_mono H n (Int.le_refl b) k0 hHY
+            omega
+          have := runW_cont b H n k0 (hk0H.trans hlow.symm) (k' - k0)
+          rw [show k0 + (k' - k0) = k' by omega] at this
+          rw [this]
+          exact ih k' (by omega)
+        · exact Nat.le_trans (hk0le k' h2) (by omega)
+      · rw [runW_first b H n k H h]
+        exact Nat.le_trans (hprev n k h) hC
+
+/-- **(D) Small depths.** Below `2^W` each update adds at most `W + 2`. -/
+theorem rev_linear (b : Int) (H n W : Nat) (hb : b ≤ 2) :
+    ∀ k, H + (W + 2) * k < 2 ^ W → runW b H n k H ≤ H + (W + 2) * k := by
+  intro k
+  induction k with
+  | zero => intro _; simp [runW]
+  | succ k ih =>
+    intro h
+    have e : (W + 2) * (k + 1) = (W + 2) * k + (W + 2) := Nat.mul_succ _ _
+    have hU := ih (by omega)
+    have hG := G_le_add (runW b H n k H) W (by omega)
+    simp only [runW]
+    unfold revStep
+    omega
+
+/-- **Base.** For `b ≤ −p` with `H ≤ 2^p` the process stays at its floor. -/
+theorem rev_floor (b : Int) (H p : Nat) (hp : 1 ≤ p) (hHp : H ≤ 2 ^ p) (hb : b ≤ -(p : Int)) :
+    RevBound b H H := by
+  intro n k _
+  have : ∀ k, runW b H n k H = H := by
+    intro k
+    induction k with
+    | zero => rfl
+    | succ k ih =>
+      simp only [runW]
+      rw [ih]
+      have := G_le_add' H p hHp hp
+      unfold revStep
+      omega
+  rw [this]; exact Nat.le_refl H
+
+theorem twelve_le_pow (d : Nat) (hd : 9 ≤ d) : 12 * d + 98 ≤ 2 ^ d := by
+  obtain ⟨j, rfl⟩ : ∃ j, d = 9 + j := ⟨d - 9, by omega⟩
+  clear hd
+  induction j with
+  | zero => decide
+  | succ j ih => rw [← Nat.add_assoc, Nat.pow_succ]; omega
+
+/-- **One coefficient up.** `R_{b−1}(H) ≤ 2^l` with `l ≥ 64` gives `R_b(H) ≤ 2^⌈7l/4⌉`
+    (`n₀ = ⌈(3l+10)/2⌉`, small depths bounded by `(2n₀ + 3)·2^{n₀}`). -/
+theorem rev_step_exp (b : Int) (H l : Nat) (hb : b ≤ 2) (hl : 64 ≤ l) (hH : 1 ≤ H)
+    (hHl : H ≤ 2 ^ l) (hprev : RevBound (b - 1) H (2 ^ l)) :
+    RevBound b H (2 ^ ((7 * l + 3) / 4)) := by
+  obtain ⟨n0, hn0⟩ : ∃ n0, n0 = (3 * l + 11) / 2 := ⟨_, rfl⟩
+  obtain ⟨d, hd⟩ : ∃ d, d = (7 * l + 3) / 4 - n0 := ⟨_, rfl⟩
+  have hl' : (7 * l + 3) / 4 = n0 + d := by omega
+  rw [hl']
+  have pw := fun (a c : Nat) (h : a ≤ c) => Nat.pow_le_pow_right (show 0 < 2 by decide) h
+  have h2d : 2 * n0 + 3 ≤ 2 ^ d := by have := twelve_le_pow d (by omega); omega
+  have hsum : 2 ^ (n0 + d) = 2 ^ d * 2 ^ n0 := by rw [Nat.pow_add, Nat.mul_comm]
+  have hB0 : (2 * n0 + 3) * 2 ^ n0 ≤ 2 ^ (n0 + d) := by
+    rw [hsum]; exact Nat.mul_le_mul_right _ h2d
+  have hsplit : (2 * n0 + 3) * 2 ^ n0 = (2 * n0 + 2) * 2 ^ n0 + 2 ^ n0 := Nat.succ_mul _ _
+  have hHn0 := pw l n0 (by omega)
+  have htop : 2 ^ (n0 + d) < 2 ^ (2 * n0) := by
+    have h1 := pw (n0 + d + 1) (2 * n0) (by omega)
+    have h2 : 2 ^ (n0 + d + 1) = 2 * 2 ^ (n0 + d) := by rw [Nat.pow_succ]; omega
+    have := Nat.two_pow_pos (n0 + d)
+    omega
+  apply rev_depth b H l n0 _ hb (by omega) hH (by omega) hprev (pw l (n0 + d) (by omega))
+  intro n hn k hk
+  have hk0 : k ≤ 2 ^ n0 := Nat.le_trans hk (pw n n0 hn)
+  have hmk : (2 * n0 + 2) * k ≤ (2 * n0 + 2) * 2 ^ n0 := Nat.mul_le_mul_left _ hk0
+  have := rev_linear b H n (2 * n0) hb k (by omega)
+  omega
+
+def eseq (p : Nat) : Nat → Nat
+  | 0 => p
+  | t + 1 => (7 * eseq p t + 3) / 4
+
+theorem eseq_ge (p : Nat) : ∀ t, p ≤ eseq p t := by
+  intro t
+  induction t with
+  | zero => exact Nat.le_refl _
+  | succ t ih => simp only [eseq]; omega
+
+theorem eseq_bound (p : Nat) : ∀ t, 4 ^ t * (3 * eseq p t + 4) ≤ 7 ^ t * (3 * p + 4) := by
+  intro t
+  induction t with
+  | zero => simp [eseq]
+  | succ t ih =>
+    have h1 : 4 * (3 * eseq p (t + 1) + 4) ≤ 7 * (3 * eseq p t + 4) := by simp only [eseq]; omega
+    calc 4 ^ (t + 1) * (3 * eseq p (t + 1) + 4)
+        = 4 ^ t * (4 * (3 * eseq p (t + 1) + 4)) := by rw [Nat.pow_succ, Nat.mul_assoc]
+      _ ≤ 4 ^ t * (7 * (3 * eseq p t + 4)) := Nat.mul_le_mul_left _ h1
+      _ = 7 * (4 ^ t * (3 * eseq p t + 4)) := Nat.mul_left_comm _ _ _
+      _ ≤ 7 * (7 ^ t * (3 * p + 4)) := Nat.mul_le_mul_left _ ih
+      _ = 7 ^ (t + 1) * (3 * p + 4) := by rw [Nat.pow_succ, Nat.mul_left_comm, Nat.mul_assoc]
+
+theorem pow_final (p : Nat) (hp : 64 ≤ p) : 7 ^ (p + 2) * (3 * p + 4) ≤ 6 * 8 ^ p := by
+  obtain ⟨j, rfl⟩ : ∃ j, p = 64 + j := ⟨p - 64, by omega⟩
+  clear hp
+  induction j with
+  | zero => decide
+  | succ j ih =>
+    have h1 : 7 * (3 * (64 + (j + 1)) + 4) ≤ 8 * (3 * (64 + j) + 4) := by omega
+    calc 7 ^ (64 + (j + 1) + 2) * (3 * (64 + (j + 1)) + 4)
+        = 7 ^ (64 + j + 2) * (7 * (3 * (64 + (j + 1)) + 4)) := by
+          rw [show 64 + (j + 1) + 2 = (64 + j + 2) + 1 by omega, Nat.pow_succ, Nat.mul_assoc]
+      _ ≤ 7 ^ (64 + j + 2) * (8 * (3 * (64 + j) + 4)) := Nat.mul_le_mul_left _ h1
+      _ = 8 * (7 ^ (64 + j + 2) * (3 * (64 + j) + 4)) := Nat.mul_left_comm _ _ _
+      _ ≤ 8 * (6 * 8 ^ (64 + j)) := Nat.mul_le_mul_left _ ih
+      _ = 6 * 8 ^ (64 + (j + 1)) := by
+          rw [show 64 + (j + 1) = (64 + j) + 1 by omega, Nat.pow_succ, Nat.mul_left_comm,
+            Nat.mul_comm (8 ^ (64 + j)) 8]
+
+theorem RevBound.anti_b {b b' : Int} {H M : Nat} (h : RevBound b' H M) (hb : b ≤ b') :
+    RevBound b H M := fun n k hk => Nat.le_trans (runW_mono H n hb k (Nat.le_refl H)) (h n k hk)
+
+/-- **Lemma 2 (general part).** `H > 2^63`, `b ≤ 2` ⇒ `R_b(H) ≤ 2^(H/4)`. -/
+theorem revlem_large (b : Int) (H : Nat) (hH : 2 ^ 63 < H) (hb : b ≤ 2) :
+    RevBound b H (2 ^ (H / 4)) := by
+  have h1 := Nat.log2_self_le (show H - 1 ≠ 0 by omega)
+  have h2 := @Nat.lt_log2_self (H - 1)
+  generalize Nat.log2 (H - 1) = q at h1 h2
+  have hq : 63 ≤ q := by
+    rcases Nat.lt_or_ge q 63 with h | h
+    · have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show q + 1 ≤ 63 by omega); omega
+    · exact h
+  -- p = q + 1 = ⌈log₂ H⌉
+  have hHp : H ≤ 2 ^ (q + 1) := by omega
+  have iter : ∀ t, t ≤ q + 3 → RevBound (-((q + 1 : Nat) : Int) + t) H (2 ^ eseq (q + 1) t) := by
+    intro t
+    induction t with
+    | zero =>
+      intro _
+      have := (rev_floor (-((q + 1 : Nat) : Int)) H (q + 1) (by omega) hHp (Int.le_refl _)).mono hHp
+      simpa [eseq] using this
+    | succ t ih =>
+      intro ht
+      have hprev := ih (by omega)
+      have he := eseq_ge (q + 1) t
+      have e : -((q + 1 : Nat) : Int) + ((t + 1 : Nat) : Int) - 1 = -((q + 1 : Nat) : Int) + t := by
+        omega
+      rw [← e] at hprev
+      exact rev_step_exp _ H _ (by omega) (by omega) (by omega)
+        (Nat.le_trans hHp (Nat.pow_le_pow_right (by decide) he)) hprev
+  have h2b := iter (q + 3) (Nat.le_refl _)
+  have e2 : -((q + 1 : Nat) : Int) + ((q + 3 : Nat) : Int) = 2 := by omega
+  rw [e2] at h2b
+  apply (RevBound.anti_b h2b hb).mono
+  apply Nat.pow_le_pow_right (by decide)
+  -- eseq (q+1) (q+3) ≤ H/4
+  have hb1 := eseq_bound (q + 1) (q + 1 + 2)
+  have hb2 := pow_final (q + 1) (by omega)
+  have h8 : 8 ^ (q + 1) = 2 ^ (q + 1) * 4 ^ (q + 1) := by
+    rw [← Nat.mul_pow]
+  have h4 : 4 ^ (q + 1 + 2) = 4 ^ (q + 1) * 16 := by rw [Nat.pow_add]
+  rw [h4] at hb1
+  rw [h8] at hb2
+  have hpos : 0 < 4 ^ (q + 1) := Nat.pow_pos (by decide)
+  have hc : 4 ^ (q + 1) * (16 * (3 * eseq (q + 1) (q + 3) + 4)) ≤ 4 ^ (q + 1) * (6 * 2 ^ (q + 1)) := by
+    calc 4 ^ (q + 1) * (16 * (3 * eseq (q + 1) (q + 3) + 4))
+        = 4 ^ (q + 1) * 16 * (3 * eseq (q + 1) (q + 1 + 2) + 4) := by rw [Nat.mul_assoc]
+      _ ≤ 7 ^ (q + 1 + 2) * (3 * (q + 1) + 4) := hb1
+      _ ≤ 6 * (2 ^ (q + 1) * 4 ^ (q + 1)) := hb2
+      _ = 4 ^ (q + 1) * (6 * 2 ^ (q + 1)) := by
+          rw [Nat.mul_comm (2 ^ (q + 1)), Nat.mul_left_comm]
+  have := Nat.le_of_mul_le_mul_left hc hpos
+  have hp2 : 2 ^ (q + 1) = 2 * 2 ^ q := by rw [Nat.pow_succ]; omega
+  omega
+
 end Cand
 end DR
