@@ -13,8 +13,8 @@ theorem cert1024 : CertK 1024 :=
 
 /-- **Unconditional consequence**: every n > 1 with s₂(n) ≤ 1024 merges with a smaller start. -/
 theorem descent_1024 : ∀ n, 1 < n → s2 n ≤ 1024 → ∃ a, 1 ≤ a ∧ a < n ∧ Meet0 n a := by
-  obtain ⟨m0, N, J, hm0, hN1, hN, hNJ, hJ, hc⟩ := cert1024
-  exact bitbudget 1024 m0 N J (by decide) hm0 hN1 hN hNJ hJ hc
+  obtain ⟨m0, N, J, hm0, hN1, hN, -, hJ, hc⟩ := cert1024
+  exact bitbudget 1024 m0 N J hm0 hN1 hN hJ hc
 
 /-- A small certificate (K = 64, m0 = 18, N = 80, J = 145368). -/
 theorem cert64 : CertK 64 :=
@@ -26,20 +26,16 @@ theorem cert64 : CertK 64 :=
 theorem verified_below : ∀ n, 1 ≤ n → n + 2 ^ 27 ≤ 2 ^ 1051 + 1049 → Meet0 n 1 := by
   have hc := certB_sound 1024 1049 95119747 100000 (by native_decide)
   obtain ⟨N0, J0, hN0, _, hc0⟩ :=
-    family 1024 27 1049 95119747 (by decide) (by decide) (by decide) hc 1024 (Nat.le_refl _)
+    family 1024 27 1049 95119747 (by decide) (by decide) hc 1024 (Nat.le_refl _)
   rw [Nat.sub_self] at hc0
   have e : (27 : Nat) + 1024 = 1051 := rfl
   rw [e] at hN0
-  have hpow : (2 : Nat) ^ 27 ≤ 2 ^ 1051 := Nat.pow_le_pow_right (by omega) (by omega)
+  have hpow : (2 : Nat) ^ 27 ≤ 2 ^ 1051 := pow2_mono (a := 27) (b := 1051) (by decide)
   intro n h1 h2
-  have hn : n ≤ N0 := by
-    generalize (2 : Nat) ^ 1051 = P at *
-    generalize (2 : Nat) ^ 27 = Q at *
-    omega
-  have h1N : 1 ≤ N0 := by
-    generalize (2 : Nat) ^ 1051 = P at *
-    generalize (2 : Nat) ^ 27 = Q at *
-    omega
+  -- the powers are abstracted by a lemma, so that elaboration never compares `2^27` with `2^1051`
+  have aux : ∀ P Q N0 n : Nat, N0 + Q = P + 1049 → Q ≤ P → n + Q ≤ P + 1049 →
+      n ≤ N0 ∧ 1 ≤ N0 := by intros; omega
+  obtain ⟨hn, h1N⟩ := aux _ _ N0 n hN0 hpow h2
   exact ⟨J0, hc0 n hn (Or.inr h1), hc0 1 h1N (Or.inr (Nat.le_refl 1))⟩
 
 end DR

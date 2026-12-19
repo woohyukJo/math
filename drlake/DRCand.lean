@@ -1,22 +1,15 @@
 /-
-  A096303 proof candidate (`A096303_candidate.tex`, 19 Dec 2026): Lean skeleton.
+  A096303 proof candidate (`A096303_candidate.tex`, 19 Dec 2026): the assembly.
 
-  Stages 1–3 (HANDOFF "권장 순서" 1–3): the top-level structure, Proposition 7, and
-  Lemmas 2, 3, 6 (comparison processes; machinery in `DRCompare`, finite checks in `DRTables`).
-  * Section 4, Proposition 7: the step `descent_step` is proved from the analytic hole
-    `signed_window` and `P₀(K_r)` (stage 2: the exact descent, i.e. the conjugation of the
-    recurrence near `K` to the recurrence at `D = K_r`, is proved). The base `descent_base`
-    is `sorry`.
-  * Section 5 is split along the paper: the first two intervals push every orbit
-    from `[1, N]` into the band (eq. `band`) — `two_intervals` (proved; generic form
-    `two_common` in `DRTwo`); the third interval plus `P₁(h)` merges every band point —
-    `third_interval` (proved).
-  * Everything between those holes and `ConjectureA` is proved here:
-    `descent`, `descent_one`, `common_point`, `conjecture_of_commonPoints`, `conjecture`.
-  * Lemmas 2, 3, 6 are proved (`revlem_table`, `revlem_mid`, `revlem_large`, `asc`, `special`;
-    finite checks by `native_decide`). Lemmas 4, 5 are proved (`return_diag`, `cap`; in `DRReturn`,
-    `DRCap`) and used by Section 5.1. The remaining holes are Proposition 7's `descent_base` and
-    `signed_window`.
+  * Proposition 7: `descent_step` from the window `signed_window` and `P₀(K_r)`, the base
+    `descent_base = P₀(1024)` (both in `DRDescent`), hence `descent`, `descent_one`.
+  * Section 5: the first two intervals push every orbit from `[1, N]` into the band
+    (`two_intervals`, generic form `two_common` in `DRTwo`); the third interval plus `P₁(h)`
+    merges every band point (`third_interval`).
+  * `common_point`, `conjecture_of_commonPoints`, `conjecture : ConjectureA`, with no `sorry`.
+    The finite checks (`DRTables`, `DRDiagChecks`, `DRDescent`) use `native_decide`, so the
+    axioms are `propext`, `Classical.choice`, `Quot.sound` and `Lean.ofReduceBool`.
+  * The readable statement is `Statement.lean`; `Main.lean` derives it from `conjecture`.
 
   The parameters (`Ktow`, `hh`, `AA`, `NN`, …) are astronomically large; they are only
   ever unfolded symbolically, never evaluated.
@@ -438,7 +431,7 @@ theorem conjecture_of_commonPoints
   obtain ⟨N, p, hN, hall⟩ := h n
   exact ⟨p, hall n hn hN, hall 1 (Nat.le_refl 1) (by omega)⟩
 
-/-- **Theorem 1** of the candidate, modulo the `sorry`s above. -/
+/-- **Theorem 1** of the candidate. -/
 theorem conjecture : ConjectureA :=
   conjecture_of_commonPoints fun n0 => by
     obtain ⟨p, hp⟩ := common_point n0

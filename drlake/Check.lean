@@ -3,6 +3,7 @@ import DRPhase
 import DRCert
 import DRLap
 import DRDensity
+import Main
 
 /-! Axiom report. `check.sh` fails if any line mentions `sorryAx`. -/
 
@@ -54,3 +55,6 @@ import DRDensity
 #print axioms DR.windows_breaks
 #print axioms DR.theoremC_scale
 #print axioms DR.theoremC
+-- the candidate proof (Statement.lean / Main.lean)
+#print axioms DR.Cand.conjecture
+#print axioms A096303.statement

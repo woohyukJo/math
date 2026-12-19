@@ -10,9 +10,6 @@ namespace Cand
 
 /-! ## Small helpers (from `digest1`'s `Core`, `Late`, `BaseLib`) -/
 
-theorem pow2_mono {a b : Nat} (h : a ≤ b) : 2 ^ a ≤ 2 ^ b :=
-  Nat.pow_le_pow_right (by decide) h
-
 theorem pow2_pred {n : Nat} (hn : 1 ≤ n) : 2 ^ n = 2 * 2 ^ (n - 1) := by
   have e : n = (n - 1) + 1 := by omega
   conv => lhs; rw [e]
@@ -445,6 +442,9 @@ private theorem base_up (lo0 : Nat) (hlo_le : lo0 ≤ 2 ^ 512) (h32 : 32768 ≤ 
   simp only [Y, show lo0 - (lo0 - 32768) = 32768 by omega] at hY
   omega
 
+/- The base works at clocks below `2^512`; unification compares a few of these powers, so the
+   two assembly proofs allow evaluating `2^512` (a 155-digit literal) instead of warning. -/
+set_option exponentiation.threshold 600 in
 private theorem base_mid (y : Int)
     (hy1 : -(((8 * 1024) ^ 10 : Nat) : Int) ≤ y) (hy2 : y ≤ ((20 * 1024 : Nat) : Int)) :
     -4096 ≤ signedSeg 1024 0 32768 (2 ^ 512 - 32768) y ∧
@@ -478,6 +478,7 @@ private theorem base_mid (y : Int)
   have hup := base_up lo0 hlo_le h32 (signedSeg 1024 0 lo0 (2 ^ 128) y) hinit'.2
   exact ⟨by omega, by omega⟩
 
+set_option exponentiation.threshold 600 in
 /-- **Proposition 7, base case `P₀(1024)`.** -/
 theorem base_1024 : Pe 0 1024 := by
   have h15 := base_h15
@@ -503,8 +504,7 @@ theorem base_1024 : Pe 0 1024 := by
   intro y₁ y₂ a1 a2 b1 b2
   rw [signedRun_eq_seg, signedRun_eq_seg,
       show 2 ^ (1024 / 2) = 22754 + (2 ^ 512 - 22754) by
-        rw [show 1024 / 2 = 512 by decide]
-        generalize 2 ^ 512 = U, 2 ^ 128 = V at h15 h128 ⊢; omega,
+        rw [show 1024 / 2 = 512 by decide],
       signedSeg_split, signedSeg_split, Nat.zero_add, hmerge y₁ y₂ a1 a2 b1 b2]
 
 /-! ## Inductive reverse comparison (allows step bound to assume `Y j ≤ M`) -/
@@ -606,8 +606,7 @@ theorem descent_params (k : Nat) (hk : 1025 ≤ k) :
 
 /-! ## Dyadic late-start persistence helper (reused by Phase B, Phase C, and Section 5) -/
 
-theorem dyadic_stay (k p j0 : Nat) (hp : 13 ≤ p) (hj0_p : 6 * p + 3 ≤ j0) (hj0_k : j0 < k)
-    (h3p_lt : (2 ^ p) ^ 3 < 2 ^ k)
+theorem dyadic_stay (k p j0 : Nat) (hp : 13 ≤ p) (hj0_p : 6 * p + 3 ≤ j0)
     (V : Nat → Int)
     (hstep : ∀ n, n < 2 ^ k → 0 ≤ V n → V n < ((2 ^ k : Nat) : Int) → V (n + 1) = diagStep n (V n))
     (hreenter : ∀ n, n < 2 ^ k → (V n < 0 ∨ ((2 ^ k : Nat) : Int) ≤ V n) →
@@ -1194,7 +1193,7 @@ theorem signed_window (r e : Nat) (he : e ≤ 1) (y : Int)
         · have h2j0_le : 2 ^ j0 ≤ K / 2 := by
             have := pow2_mono (show j0 ≤ k - 1 by omega)
             rw [show K / 2 = 2 ^ (k - 1) by have := pow2_pred (show 1 ≤ k by omega); change 2 ^ k / 2 = _; omega]; exact this
-          have hst := dyadic_stay k p j0 (by omega) hj0_p (by omega) hH3_lt VB hB_rules.1 hB_rules.2.1
+          have hst := dyadic_stay k p j0 (by omega) hj0_p VB hB_rules.1 hB_rules.2.1
             ⟨s, by omega, by omega, hs_0, hs_p⟩
           rcases hst with h | h | h
           · exact absurd (Or.inl h) hK_out
@@ -1244,7 +1243,7 @@ theorem signed_window (r e : Nat) (he : e ≤ 1) (y : Int)
           simpa [Nat.pow_succ, Nat.mul_assoc] using h2
         by_cases hsK : s = K
         · subst hsK; right; omega
-        · have hst := dyadic_stay k p j0 (by omega) hj0_p (by omega) hH3_lt VC hC_rules.1 hC_rules.2.1
+        · have hst := dyadic_stay k p j0 (by omega) hj0_p VC hC_rules.1 hC_rules.2.1
             ⟨s, by omega, by omega, hs_0, hs_p⟩
           rcases hst with h | h | h
           · exact absurd (Or.inl h) hK_out

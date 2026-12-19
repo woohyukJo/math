@@ -50,3 +50,9 @@ lean_lib DRSigned where
 
 @[default_target]
 lean_lib DRDescent where
+
+@[default_target]
+lean_lib Statement where
+
+@[default_target]
+lean_lib Main where

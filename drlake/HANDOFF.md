@@ -1,6 +1,8 @@
 # A096303 Lean 형식화 인계 메모 (2026-12-19)
 
 ## 현재 상태
+- 증명 후보 형식화 완료: `Statement.lean`의 명제를 `Main.lean`의 `A096303.statement`가 증명 (sorry 없음,
+  공리 propext, Classical.choice, Quot.sound + 유한 검사의 Lean.ofReduceBool).
 - Lean 4.19.0, core only (Mathlib 없음). `./check.sh`로 빌드 + 공리 보고 + sorry 검사.
 - 순수 논증 정리: 공리 propext, Classical.choice, Quot.sound만 사용.
 - `native_decide` 증서(cert64, descent_1024, verified_below, verified_below_tower)는
@@ -133,6 +135,21 @@
     (`early_to_late`). 진입: x ≤ N은 s(x) ≤ 2c라 N + [0, 2c]에 들어감 (`entry_reach`).
   - 원고와 다른 점: 행 A에서 y = −1이 되는 경우(v_A = A)는 한 걸음 더 가서 y = h − 2로 처리.
   - 남은 구멍: `descent_base`, `signed_window` (명제 7).
+
+- 2026-12-19 6: 구멍 이식과 정리. `DR.Cand.conjecture`와 `A096303.statement`에 sorry 없음.
+  - `descent_base`, `signed_window`를 `digest/digest1`(BaseLib, Base, Descent)에서 `DRDescent.lean`으로
+    이식. 명제가 글자 그대로 같았고, `cmpStep`→`revStep`, late start 복귀는 `asc_fwd`로 연결.
+  - DRCand를 쪼갬: `DRSigned`(기호, 부호 점화식, 하강 항등식, 보조정리 6, 보조정리 4·5 원고 형태),
+    `DRDescent`, `DRCand`(조립).
+  - `Statement.lean`(코어만, 증명 없음) + `Main.lean`(`A096303.statement`). `check.sh`가 이것도 검사.
+  - 빌드 경고 0: 미사용 가설 삭제(`family`·`bitbudget`의 `hNJ`, `cut`의 `hn`, `bitbudget`의 `hK`,
+    `dyadic_stay`의 두 개), 큰 거듭제곱은 지수 명시(`pow2_mono (a := …) (b := …)`)나 추상화 보조정리로
+    처리하고, `base_mid`·`base_1024`·`special`에만 `exponentiation.threshold`를 국소적으로 올림.
+  - 공리: `[propext, Classical.choice, Lean.ofReduceBool, Quot.sound]`. `Lean.ofReduceBool`은
+    `native_decide` 유한 검사(carry, early, inv, short, cap 16·17, rev 표 5개, fwd 표 14개, base)에서 옴.
+  - 커널 `decide` 측정(비트 연산 s₂, 초당 약 3천 번): early·inv·short·base(33만 번)는 가능권,
+    cap(350만), fwd 표(400만 걸음 × 65), rev 1028(2,700만 칸), carry(1.5억)는 직접 계산 불가.
+    다음 목표: 증명을 발전시켜 큰 유한 검사 의존을 줄이기 (해석적 대체, 도달 상태만 담은 인증서).
 
 ## 검토에서 확인된 사실
 - 유한 계산 전부 재현: 역순 표 끝값 384/3898/1657/2681/10987, 정방향 귀환 지수,

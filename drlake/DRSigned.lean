@@ -228,6 +228,8 @@ theorem special_of (u B : Nat) (hu : 1 ≤ u) (hB : RevBound 2 (u + 3) B) (hBu :
     rw [show 2 ^ (u + 1) + 2 = 2 * (2 ^ u + 1) by omega] at h
     exact h.mono (by omega)
 
+-- `r = 1` matches `2^1025` (a 309-digit literal) against the tables; evaluating it is cheap.
+set_option exponentiation.threshold 1100 in
 /-- **Lemma 6.** For `k = K_r + 1`: `R₁(k) ≤ 1.8k` and `R₁(2k) ≤ 12k`.
     `r = 0`: the tables; `r = 1`: pivot `2^1025` and the table `R₂(1028) ≤ 65536`;
     `r ≥ 2`: pivot and the general part of Lemma 2. -/
@@ -238,9 +240,10 @@ theorem special (r : Nat) :
   | 0 => exact ⟨rev_1025_1.mono (by decide), rev_2050_1.mono (by decide)⟩
   | 1 =>
     rw [Ktow_succ 0, show Ktow 0 = 1024 from rfl]
-    have h16 : 65536 ≤ 2 ^ (1024 + 1 - 1) :=
-      Nat.le_trans (show 65536 ≤ 2 ^ 16 by decide)
-        (Nat.pow_le_pow_right (by decide) (by decide))
+    have h16 : 65536 ≤ 2 ^ (1024 + 1 - 1) := by
+      have h1 : 65536 ≤ 2 ^ 16 := by decide
+      have h2 := pow2_mono (a := 16) (b := 1024 + 1 - 1) (by decide)
+      exact Nat.le_trans h1 h2
     exact special_of (1024 + 1) 65536 (by decide) rev_1028_2 h16
   | q + 2 =>
     rw [Ktow_succ (q + 1)]

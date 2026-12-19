@@ -180,14 +180,14 @@ theorem below_of_boxMerge_two (m t : Nat) (ht : 1 ≤ t) (hb : BoxMerge 2 m)
 theorem boxMerge_two_4000 : BoxMerge 2 4000 := by
   have hc := certB_sound 2 4000 4135 10000 (by native_decide)
   refine ⟨by decide, by decide, fun x hx => ⟨4135, ?_, hc x (by omega), hc 0 (by omega)⟩⟩
-  have h13 : (2 : Nat) ^ 13 ≤ 2 ^ 4000 := Nat.pow_le_pow_right (by omega) (by omega)
+  have h13 : (2 : Nat) ^ 13 ≤ 2 ^ 4000 := pow2_mono (a := 13) (b := 4000) (by decide)
   have : (4135 : Nat) < 2 ^ 13 := by decide
   omega
 
 /-- **Finite verification (F.40.2).** Every n with 1 ≤ n < 2^(2^4000 - 1) meets river 1. -/
 theorem verified_below_tower : ∀ n, 1 ≤ n → n < 2 ^ (2 ^ 4000 - 1) → Meet n 1 := by
   have hP : (4002 : Nat) ≤ 2 ^ 4000 := by
-    have h12 : (2 : Nat) ^ 12 ≤ 2 ^ 4000 := Nat.pow_le_pow_right (by omega) (by omega)
+    have h12 : (2 : Nat) ^ 12 ≤ 2 ^ 4000 := pow2_mono (a := 12) (b := 4000) (by decide)
     have : (4096 : Nat) = 2 ^ 12 := by decide
     omega
   have h := below_of_boxMerge_two 4000 (2 ^ 4000 - 4001) (by omega) boxMerge_two_4000

@@ -1,9 +1,9 @@
 import DRCand
 
 /-! Axiom report for the candidate skeleton (stage 1).
-    `sorryAx` is expected here until the holes are filled; `check.sh` does not read this file. -/
+    No `sorryAx` remains; `Lean.ofReduceBool` comes from the `native_decide` finite checks. -/
 
--- proved from the holes
+-- the assembly
 #print axioms DR.Cand.le_Ktow
 #print axioms DR.Cand.le_NN
 #print axioms DR.Cand.onRiver_trans
@@ -74,7 +74,7 @@ import DRCand
 #print axioms DR.Cand.early_to_late
 #print axioms DR.Cand.two_common
 #print axioms DR.Cand.two_intervals
--- depend on the holes (sorryAx expected)
+-- Proposition 7 and the theorem
 #print axioms DR.Cand.descent_step_e
 #print axioms DR.Cand.descent
 #print axioms DR.Cand.descent_one

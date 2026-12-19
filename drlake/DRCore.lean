@@ -260,7 +260,7 @@ theorem downward (c m N J : Nat) (hN : m + c ≤ N + 1) (hJ : J < 2 ^ m)
 
 
 /-- **v1 Corollary 2.2 (certificate family).** -/
-theorem family (K m0 N J : Nat) (hN : m0 + K ≤ N + 2) (hNJ : N ≤ J) (hJ : J < 2 ^ m0)
+theorem family (K m0 N J : Nat) (hN : m0 + K ≤ N + 2) (hJ : J < 2 ^ m0)
     (hcert : ∀ x, x ≤ N → Reaches K x J) :
     ∀ j, j ≤ K → ∃ N' J', N' + 2 ^ m0 = 2 ^ (m0 + j) + N ∧ J' + 2 ^ m0 = 2 ^ (m0 + j) + J ∧
       ∀ x, x ≤ N' → (1 ≤ K - j ∨ 1 ≤ x) → Reaches (K - j) x J' := by
@@ -373,6 +373,10 @@ theorem s2_eq_one (x : Nat) (h : s2 x = 1) : ∃ t, x = 2 ^ t := by
       obtain ⟨t, ht⟩ := ih (x / 2) (by omega) hy
       exact ⟨t + 1, by rw [Nat.pow_succ]; omega⟩
 
+/-- Monotonicity of `2^·`, stated so that elaboration never evaluates a large power. -/
+theorem pow2_mono {a b : Nat} (h : a ≤ b) : 2 ^ a ≤ 2 ^ b :=
+  Nat.pow_le_pow_right (by decide) h
+
 theorem lt_two_pow' (t : Nat) : t < 2 ^ t := by
   induction t with
   | zero => simp
@@ -462,7 +466,7 @@ theorem div_pow_succ (n j : Nat) : n / 2 ^ (j + 1) = n / 2 ^ j / 2 := by
   rw [Nat.div_div_eq_div_mul, Nat.pow_succ]
 
 /-- the adaptive cut: some m ≤ D has m + s2 (n / 2^m) = D -/
-theorem cut (n D : Nat) (h0 : s2 n ≤ D) (hn : 2 ^ D ≤ n) :
+theorem cut (n D : Nat) (h0 : s2 n ≤ D) :
     ∃ m, m ≤ D ∧ m + s2 (n / 2 ^ m) = D := by
   have hg : ∀ j, (j + 1) + s2 (n / 2 ^ (j + 1)) ≤ (j + s2 (n / 2 ^ j)) + 1 := by
     intro j
@@ -474,12 +478,12 @@ theorem cut (n D : Nat) (h0 : s2 n ≤ D) (hn : 2 ^ D ≤ n) :
 
 /-- **v1 Theorem 3.1 (bit-budget descent).** One T_K certificate makes every n > 1 with
     s₂(n) ≤ K merge with a strictly smaller positive start. -/
-theorem bitbudget (K m0 N J : Nat) (hK : 1 ≤ K) (hm0 : 1 ≤ m0) (hN1 : 1 ≤ N)
-    (hN : m0 + K ≤ N + 2) (hNJ : N ≤ J) (hJ : J < 2 ^ m0)
+theorem bitbudget (K m0 N J : Nat) (hm0 : 1 ≤ m0) (hN1 : 1 ≤ N)
+    (hN : m0 + K ≤ N + 2) (hJ : J < 2 ^ m0)
     (hcert : ∀ x, x ≤ N → Reaches K x J) :
     ∀ n, 1 < n → s2 n ≤ K → ∃ a, 1 ≤ a ∧ a < n ∧ Meet0 n a := by
   intro n hn hs
-  have hfam := family K m0 N J hN hNJ hJ hcert
+  have hfam := family K m0 N J hN hJ hcert
   have hmono : 2 ^ m0 ≤ 2 ^ (m0 + K) := Nat.pow_le_pow_right (by omega) (by omega)
   by_cases hsmall : n < 2 ^ (m0 + K)
   · -- small case: the drift-0 member of the family covers n directly
@@ -492,7 +496,7 @@ theorem bitbudget (K m0 N J : Nat) (hK : 1 ≤ K) (hm0 : 1 ≤ m0) (hN1 : 1 ≤ 
       hc0 1 (by omega) (Or.inr (Nat.le_refl 1))⟩⟩
   · -- large case: adaptive binary cut
     have hbig : 2 ^ (m0 + K) ≤ n := by omega
-    obtain ⟨m, hmD, hm⟩ := cut n (m0 + K) (by omega) hbig
+    obtain ⟨m, hmD, hm⟩ := cut n (m0 + K) (by omega)
     obtain ⟨P, hP⟩ : ∃ P, P = n / 2 ^ m := ⟨_, rfl⟩
     obtain ⟨u, hu⟩ : ∃ u, u = n % 2 ^ m := ⟨_, rfl⟩
     rw [← hP] at hm
@@ -574,7 +578,7 @@ def CertK (K : Nat) : Prop :=
 /-- Certificates propagate downward (so "infinitely many K" ⟺ "all K ≥ 1"). -/
 theorem cert_mono (K K' : Nat) (h : CertK K) (h1 : 1 ≤ K') (h2 : K' ≤ K) : CertK K' := by
   obtain ⟨m0, N, J, hm0, hN1, hN, hNJ, hJ, hc⟩ := h
-  obtain ⟨N', J', hN', hJ', hc'⟩ := family K m0 N J hN hNJ hJ hc (K - K') (by omega)
+  obtain ⟨N', J', hN', hJ', hc'⟩ := family K m0 N J hN hJ hc (K - K') (by omega)
   have e : K - (K - K') = K' := by omega
   rw [e] at hc'
   have hmono : 2 ^ m0 ≤ 2 ^ (m0 + (K - K')) := Nat.pow_le_pow_right (by omega) (by omega)
@@ -590,9 +594,9 @@ theorem reduction (hCC : ∀ K0, ∃ K, K0 ≤ K ∧ CertK K) : ∀ n, 1 ≤ n �
     intro hn
     by_cases h1 : n = 1
     · subst h1; exact ⟨1, reaches_refl 0 1, reaches_refl 0 1⟩
-    · obtain ⟨K, hK, m0, N, J, hm0, hN1, hN, hNJ, hJ, hc⟩ := hCC (s2 n + 1)
+    · obtain ⟨K, hK, m0, N, J, hm0, hN1, hN, -, hJ, hc⟩ := hCC (s2 n + 1)
       obtain ⟨a, ha1, han, hma⟩ :=
-        bitbudget K m0 N J (by omega) hm0 hN1 hN hNJ hJ hc n (by omega) (by omega)
+        bitbudget K m0 N J hm0 hN1 hN hJ hc n (by omega) (by omega)
       exact meet_trans hma (ih a han ha1)
 
 /-! ## Connecting to the plain statement -/

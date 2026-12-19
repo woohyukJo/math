@@ -39,10 +39,14 @@ Lean 4.19.0, core only (no Mathlib).
 - `DRTwo.lean`: Section 5.1. Rows of an interval with prefix digit sum `c` (both signs follow
   eq. `diag`), positive and negative excursions, the strengthened late start, the general phases
   `gen1`, `gen2`, the starts of the two intervals and the generic theorem `two_common`.
+- `DRSigned.lean`: the tower `K_r`, the signed recurrence and `P_e(K)`, the exact descent and
+  local identities of Proposition 7, Lemma 6, and Lemmas 4, 5 in the paper's form.
+- `DRDescent.lean`: Proposition 7's base `P₀(1024)` (initial reduction plus the finite check
+  `base`) and the analytic window `signed_window`, ported from `digest/digest1`.
 - `DRCand.lean`: the proof candidate (`A096303_candidate.tex`). `DR.Cand.conjecture :
-  ConjectureA` is proved from two `sorry` holes (Proposition 7 base `descent_base` and analytic
-  window `signed_window`); Lemmas 2–6 and Sections 5.1, 5.2 are proved.
-  Axiom report in `CheckCand.lean` (not part of `check.sh`).
+  ConjectureA` is proved with no `sorry`. Axiom report in `CheckCand.lean`.
+- `Statement.lean`: the theorem alone (digit sum, `F`, rivers, meeting), core Lean only, no proofs.
+  `Main.lean` proves `A096303.statement : A096303.Statement` from `DR.Cand.conjecture`.
 - `Check.lean`: `#print axioms` for every main theorem.
 
 ## Status
