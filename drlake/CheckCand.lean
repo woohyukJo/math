@@ -23,8 +23,16 @@ import DRCand
 #print axioms DR.Cand.runW_second
 #print axioms DR.Cand.TableSpec.sound
 #print axioms DR.Cand.checkRev_sound
+#print axioms DR.Cand.rev_dominate
+#print axioms DR.Cand.FwdRet.all
+#print axioms DR.Cand.fwdOk_sound
 -- Lemma 2 table (native_decide: Lean.ofReduceBool expected)
 #print axioms DR.Cand.revlem_table
+#print axioms DR.Cand.asc_small
+#print axioms DR.Cand.revlem_mid
+-- proved modulo the general part of Lemma 2 (r ≥ 2) / Lemma 3 for p ≥ 16
+#print axioms DR.Cand.special
+#print axioms DR.Cand.asc
 -- depend on the holes (sorryAx expected)
 #print axioms DR.Cand.descent_step_e
 #print axioms DR.Cand.descent

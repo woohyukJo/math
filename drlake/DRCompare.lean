@@ -361,5 +361,180 @@ theorem checkRev_sound (b : Int) (H N m d0 : Nat) (hN : N + 1 < 2 ^ 17) (hHN : H
   · have := hfl d (by omega)
     simpa using this
 
+/-! ## Domination through a pivot (used in Lemma 6) -/
+
+theorem RevBound.mono {b : Int} {H M M' : Nat} (h : RevBound b H M) (hM : M ≤ M') :
+    RevBound b H M' := fun n k hk => Nat.le_trans (h n k hk) hM
+
+theorem G_pow_sub_one (a : Nat) : G (2 ^ a - 1) ≤ 2 ^ a - 1 + a := by
+  apply G_le
+  intro v hv
+  have := s2_le_of_lt_pow a v (by have := Nat.two_pow_pos a; omega)
+  unfold step; omega
+
+/-- **Pivot domination.** Relative to the pivot `P = 2^a`, the process at a floor
+    `F₁ ≤ P + H₂` and coefficient `b₁` is dominated by `P` plus the process at floor `H₂`
+    (with `a − 1 + b₁ ≤ H₂`) and coefficient `b₂ ≥ 1 + b₁`, as long as the latter stays
+    below `2^a`. -/
+theorem rev_dominate (a F1 H2 B : Nat) (b1 b2 : Int) (hF : F1 ≤ 2 ^ a + H2)
+    (ha : (a : Int) - 1 + b1 ≤ H2) (hb : 1 + b1 ≤ b2)
+    (hB : RevBound b2 H2 B) (hBa : B < 2 ^ a) : RevBound b1 F1 (2 ^ a + B) := by
+  intro n k hk
+  have key : ∀ k, k ≤ 2 ^ n → runW b1 F1 n k F1 ≤ 2 ^ a + runW b2 H2 n k H2 := by
+    intro k
+    induction k with
+    | zero => intro _; show F1 ≤ 2 ^ a + H2; omega
+    | succ k ih =>
+      intro hk
+      have hY := ih (by omega)
+      have hX := hB n k (by omega)
+      simp only [runW]
+      generalize runW b1 F1 n k F1 = Y at hY ⊢
+      generalize runW b2 H2 n k H2 = X at hY hX ⊢
+      have hGY : G Y ≤ G (1 * 2 ^ a + X) := G_mono (by omega)
+      rw [pivot 1 a X (Nat.le_refl 1) (by omega), Nat.one_mul, s2_pow] at hGY
+      have hGP := G_pow_sub_one a
+      unfold revStep
+      omega
+  exact Nat.le_trans (key k hk) (by have := hB n k hk; omega)
+
+/-- The least power of two `≥ X`: `X ≤ 2^a`, `2^(a−1) ≤ X − 1`. -/
+theorem pow2_above (X : Nat) (hX : 2 ≤ X) : ∃ a, 1 ≤ a ∧ X ≤ 2 ^ a ∧ 2 ^ (a - 1) ≤ X - 1 := by
+  refine ⟨Nat.log2 (X - 1) + 1, by omega, ?_, ?_⟩
+  · have := @Nat.lt_log2_self (X - 1); omega
+  · simp only [Nat.add_sub_cancel]; exact Nat.log2_self_le (by omega)
+
+/-! ## The forward process (Lemma 3) -/
+
+/-- One forward update `Z ← max(H, G(Z) + c − s(i))`. -/
+def fstep (c : Int) (H i x : Nat) : Nat :=
+  (max (H : Int) ((G x : Int) + c - (s2 i : Int))).toNat
+
+/-- `k` forward updates at clocks `i₀, i₀ + 1, …`, started at `x`. -/
+def fwdRun (c : Int) (H : Nat) : Nat → Nat → Nat → Nat
+  | _, 0, x => x
+  | i0, k + 1, x => fwdRun c H (i0 + 1) k (fstep c H i0 x)
+
+/-- Lemma 3's process: `Z₀ = H`, `Z_{i+1} = max(H, G(Z_i) − s(i))`. -/
+def ascRun (H : Nat) : Nat → Nat
+  | 0 => H
+  | i + 1 => max H (G (ascRun H i) - s2 i)
+
+theorem fwdRun_add (c : Int) (H : Nat) : ∀ k1 i0 k2 x,
+    fwdRun c H i0 (k1 + k2) x = fwdRun c H (i0 + k1) k2 (fwdRun c H i0 k1 x) := by
+  intro k1
+  induction k1 with
+  | zero => intro i0 k2 x; simp [fwdRun]
+  | succ k1 ih =>
+    intro i0 k2 x
+    rw [Nat.add_right_comm]
+    simp only [fwdRun]
+    rw [ih, show i0 + 1 + k1 = i0 + (k1 + 1) by omega]
+
+theorem fwdRun_ge (c : Int) (H : Nat) : ∀ k i0 x, H ≤ x → H ≤ fwdRun c H i0 k x := by
+  intro k
+  induction k with
+  | zero => intro _ _ h; exact h
+  | succ k ih => intro i0 x _; exact ih _ _ (by unfold fstep; omega)
+
+theorem fwdRun_mono {c c' : Int} (H : Nat) (hc : c ≤ c') :
+    ∀ k i0 {x x'}, x ≤ x' → fwdRun c H i0 k x ≤ fwdRun c' H i0 k x' := by
+  intro k
+  induction k with
+  | zero => intro _ _ _ h; exact h
+  | succ k ih =>
+    intro i0 x x' h
+    exact ih _ (by have := G_mono h; unfold fstep; omega)
+
+theorem fwdRun_shift (c : Int) (H j : Nat) : ∀ k i0 x, i0 + k ≤ 2 ^ j →
+    fwdRun c H (2 ^ j + i0) k x = fwdRun (c - 1) H i0 k x := by
+  intro k
+  induction k with
+  | zero => intro _ _ _; rfl
+  | succ k ih =>
+    intro i0 x hk
+    simp only [fwdRun]
+    have e : fstep c H (2 ^ j + i0) x = fstep (c - 1) H i0 x := by
+      unfold fstep; rw [s2_add_pow j i0 (by omega)]; congr 1; omega
+    rw [e, show 2 ^ j + i0 + 1 = 2 ^ j + (i0 + 1) by omega, ih _ _ (by omega)]
+
+theorem ascRun_eq (H : Nat) : ∀ i, ascRun H i = fwdRun 0 H 0 i H := by
+  intro i
+  induction i with
+  | zero => rfl
+  | succ i ih =>
+    rw [fwdRun_add 0 H i 0 1, ← ih]
+    simp only [ascRun, fwdRun, fstep, Nat.zero_add]
+    omega
+
+/-- Return at time `2^j`: all prefixes `≤ M`, and the value is back at the floor. -/
+def FwdRet (c : Int) (H M j : Nat) : Prop :=
+  (∀ k, k ≤ 2 ^ j → fwdRun c H 0 k H ≤ M) ∧ fwdRun c H 0 (2 ^ j) H = H
+
+theorem FwdRet.mono {c c' : Int} {H M j : Nat} (h : FwdRet c H M j) (hc : c' ≤ c) :
+    FwdRet c' H M j := by
+  refine ⟨fun k hk => Nat.le_trans (fwdRun_mono H hc k 0 (Nat.le_refl H)) (h.1 k hk), ?_⟩
+  have h1 := fwdRun_mono H hc (2 ^ j) 0 (Nat.le_refl H)
+  rw [h.2] at h1
+  exact Nat.le_antisymm h1 (fwdRun_ge c' H _ 0 H (Nat.le_refl H))
+
+/-- Each second half subtracts one more than the first: a return doubles. -/
+theorem FwdRet.double {c : Int} {H M j : Nat} (h : FwdRet c H M j) : FwdRet c H M (j + 1) := by
+  have hp : 2 ^ (j + 1) = 2 ^ j + 2 ^ j := by rw [Nat.pow_succ]; omega
+  have hlow := h.mono (show c - 1 ≤ c by omega)
+  have second : ∀ k, k ≤ 2 ^ j → fwdRun c H 0 (2 ^ j + k) H = fwdRun (c - 1) H 0 k H := by
+    intro k hk
+    rw [fwdRun_add, h.2, Nat.zero_add, ← Nat.add_zero (2 ^ j), fwdRun_shift c H j k 0 H (by omega)]
+  refine ⟨fun k hk => ?_, ?_⟩
+  · rcases Nat.lt_or_ge (2 ^ j) k with h2 | h2
+    · rw [show k = 2 ^ j + (k - 2 ^ j) by omega, second _ (by omega)]
+      exact hlow.1 _ (by omega)
+    · exact h.1 k h2
+  · rw [hp, second _ (Nat.le_refl _)]; exact hlow.2
+
+theorem FwdRet.all {H M j : Nat} (h : FwdRet 0 H M j) : ∀ i, ascRun H i ≤ M := by
+  have hall : ∀ e, FwdRet 0 H M (j + e) := by
+    intro e
+    induction e with
+    | zero => exact h
+    | succ e ih => exact ih.double
+  intro i
+  rw [ascRun_eq]
+  have hi : i ≤ 2 ^ (j + i) := by
+    have := lt_two_pow' i
+    have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show i ≤ j + i by omega)
+    omega
+  exact (hall i).1 i hi
+
+/-- The finite check `forward` of `verify.py` (with `G` evaluated through `wmax · 64`). -/
+def fwdOk (H M : Nat) : Nat → Nat → Nat → Bool
+  | _, 0, x => decide (x ≤ M) && decide (x = H)
+  | i0, k + 1, x =>
+    decide (x ≤ M) &&
+      fwdOk H M (i0 + 1) k (max (H : Int) ((wmax x 64 : Int) + 0 - (s2 i0 : Int))).toNat
+
+theorem fwdOk_sound (H M : Nat) (hM : M < 2 ^ 64) : ∀ k i0 x, fwdOk H M i0 k x = true →
+    (∀ k', k' ≤ k → fwdRun 0 H i0 k' x ≤ M) ∧ fwdRun 0 H i0 k x = H := by
+  intro k
+  induction k with
+  | zero =>
+    intro i0 x hc
+    simp only [fwdOk, Bool.and_eq_true, decide_eq_true_eq] at hc
+    exact ⟨fun k' hk => by rw [show k' = 0 by omega]; exact hc.1, hc.2⟩
+  | succ k ih =>
+    intro i0 x hc
+    simp only [fwdOk, Bool.and_eq_true, decide_eq_true_eq] at hc
+    obtain ⟨hx, hrest⟩ := hc
+    rw [← G_eq_wmax 64 x (by omega)] at hrest
+    obtain ⟨h1, h2⟩ := ih _ _ hrest
+    refine ⟨fun k' hk => ?_, h2⟩
+    cases k' with
+    | zero => exact hx
+    | succ k' => exact h1 k' (by omega)
+
+theorem fwdOk_ret (H M j : Nat) (hM : M < 2 ^ 64) (hc : fwdOk H M 0 (2 ^ j) H = true) :
+    FwdRet 0 H M j :=
+  fwdOk_sound H M hM _ 0 H hc
+
 end Cand
 end DR

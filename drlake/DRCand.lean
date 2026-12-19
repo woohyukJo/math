@@ -396,19 +396,54 @@ theorem revlem_large (b : Int) (H : Nat) (hH : 2 ^ 63 < H) (hb : b ≤ 2) :
     RevBound b H (2 ^ (H / 4)) := by
   sorry
 
-/-- **Lemma 2 (moderate floors).** `H ≤ 2^63` ⇒ `R₁(H) ≤ max(8192, 2H) + 4096`. -/
+/-- **Lemma 2 (moderate floors).** `H ≤ 2^63` ⇒ `R₁(H) ≤ max(8192, 2H) + 4096`:
+    pivot at the least power of two `P ≥ max(8192, H)`, excess dominated by `R₂(128) ≤ 4096`. -/
 theorem revlem_mid (H : Nat) (h2 : 2 ≤ H) (hH : H ≤ 2 ^ 63) :
     RevBound 1 H (max 8192 (2 * H) + 4096) := by
+  obtain ⟨a, ha1, hXa, haX⟩ := pow2_above (max 8192 H) (by omega)
+  have hpa : 2 ^ a = 2 * 2 ^ (a - 1) := by
+    have e : a = (a - 1) + 1 := by omega
+    conv => lhs; rw [e]
+    rw [Nat.pow_succ]; omega
+  -- 13 ≤ a ≤ 64
+  have h13 : 13 ≤ a := by
+    rcases Nat.lt_or_ge a 13 with h | h
+    · have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show a ≤ 12 by omega)
+      have : (2 : Nat) ^ 12 = 4096 := by decide
+      omega
+    · exact h
+  have h64 : a ≤ 64 := by
+    rcases Nat.lt_or_ge 64 a with h | h
+    · have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show 63 ≤ a - 1 by omega)
+      omega
+    · exact h
+  have h4096 : 4096 < 2 ^ a := by
+    have := Nat.pow_le_pow_right (show 0 < 2 by decide) h13
+    have : (2 : Nat) ^ 13 = 8192 := by decide
+    omega
+  have h := rev_dominate a H 128 4096 1 2 (by omega) (by omega) (by decide) rev_128_2 h4096
+  apply h.mono
+  -- 2^a ≤ max(8192, 2H)
+  rcases Nat.lt_or_ge 8192 H with hH8 | hH8
+  · omega
+  · have : a ≤ 13 := by
+      rcases Nat.lt_or_ge 13 a with h' | h'
+      · have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show 13 ≤ a - 1 by omega)
+        have : (2 : Nat) ^ 13 = 8192 := by decide
+        omega
+      · exact h'
+    have := Nat.pow_le_pow_right (show 0 < 2 by decide) this
+    have : (2 : Nat) ^ 13 = 8192 := by decide
+    omega
+
+/-- **Lemma 3, `p ≥ 16` (hole).** Induction on `p` through the pivot `2^(3p−1)`. -/
+theorem asc_large (p : Nat) (hp : 16 ≤ p) : ∀ i, ascRun (2 ^ p) i ≤ (2 ^ p) ^ 3 := by
   sorry
 
-/-- The forward process of Lemma 3: `Z₀ = H`, `Z_{i+1} = max(H, G(Z_i) − s(i))`. -/
-def ascRun (H : Nat) : Nat → Nat
-  | 0 => H
-  | i + 1 => max H (G (ascRun H i) - s2 i)
-
-/-- **Lemma 3.** `H = 2^p`, `p ≥ 2` ⇒ `Z_i ≤ H³` for all `i`. -/
-theorem asc (p : Nat) (hp : 2 ≤ p) : ∀ i, ascRun (2 ^ p) i ≤ (2 ^ p) ^ 3 := by
-  sorry
+/-- **Lemma 3.** `H = 2^p`, `p ≥ 2` ⇒ `Z_i ≤ H³` for all `i`. The cases `p ≤ 15` are the
+    `forward` checks (`asc_small`, `native_decide`). -/
+theorem asc (p : Nat) (hp : 2 ≤ p) : ∀ i, ascRun (2 ^ p) i ≤ (2 ^ p) ^ 3 :=
+  if h : p ≤ 15 then asc_small p hp h else asc_large p (by omega)
 
 /-- **Lemma 4 (return to the diagonal).** `B = 2^m`, `m ≥ 32`, `0 ≤ a < B`, `a ≤ v_a < B`,
     `a ≤ 56 ∨ v_a ≥ a + 16` ⇒ the first exit from `[0, B)` is upward, at a clock `≤ B`. -/
@@ -425,11 +460,49 @@ theorem cap (m : Nat) (v : Int) (hm : 32 ≤ m)
     8 * diagRun (2 ^ m / 2) (2 ^ m / 2) v ≤ 7 * ((2 ^ m : Nat) : Int) := by
   sorry
 
-/-- **Lemma 6.** For `k = K_r + 1`: `R₁(k) ≤ 1.8k` and `R₁(2k) ≤ 12k`. -/
+/-- Lemma 6 for `k = 2^u + 1`: subtract the pivot `2^u` (resp. `2^(u+1)` for `2k`); the
+    excess is dominated by the process at floor `u + 3` and coefficient 2. -/
+theorem special_of (u B : Nat) (hu : 1 ≤ u) (hB : RevBound 2 (u + 3) B) (hBu : B ≤ 2 ^ (u - 1)) :
+    RevBound 1 (2 ^ u + 1) (9 * (2 ^ u + 1) / 5) ∧
+    RevBound 1 (2 * (2 ^ u + 1)) (12 * (2 ^ u + 1)) := by
+  have hpu : 2 ^ u = 2 * 2 ^ (u - 1) := by
+    have e : u = (u - 1) + 1 := by omega
+    conv => lhs; rw [e]
+    rw [Nat.pow_succ]; omega
+  have hpu1 : 2 ^ (u + 1) = 2 * 2 ^ u := by rw [Nat.pow_succ]; omega
+  have hpos := Nat.two_pow_pos (u - 1)
+  constructor
+  · have h := rev_dominate u (2 ^ u + 1) (u + 3) B 1 2 (by omega) (by omega) (by omega) hB (by omega)
+    exact h.mono (by omega)
+  · have h := rev_dominate (u + 1) (2 ^ (u + 1) + 2) (u + 3) B 1 2 (by omega) (by omega) (by omega) hB (by omega)
+    rw [show 2 ^ (u + 1) + 2 = 2 * (2 ^ u + 1) by omega] at h
+    exact h.mono (by omega)
+
+/-- **Lemma 6.** For `k = K_r + 1`: `R₁(k) ≤ 1.8k` and `R₁(2k) ≤ 12k`.
+    `r = 0`: the tables; `r = 1`: pivot `2^1025` and the table `R₂(1028) ≤ 65536`;
+    `r ≥ 2`: pivot and the general part of Lemma 2. -/
 theorem special (r : Nat) :
     RevBound 1 (Ktow r + 1) (9 * (Ktow r + 1) / 5) ∧
     RevBound 1 (2 * (Ktow r + 1)) (12 * (Ktow r + 1)) := by
-  sorry
+  match r with
+  | 0 => exact ⟨rev_1025_1.mono (by decide), rev_2050_1.mono (by decide)⟩
+  | 1 =>
+    rw [Ktow_succ 0, show Ktow 0 = 1024 from rfl]
+    have h16 : 65536 ≤ 2 ^ (1024 + 1 - 1) :=
+      Nat.le_trans (show 65536 ≤ 2 ^ 16 by decide)
+        (Nat.pow_le_pow_right (by decide) (by decide))
+    exact special_of (1024 + 1) 65536 (by decide) rev_1028_2 h16
+  | q + 2 =>
+    rw [Ktow_succ (q + 1)]
+    have hbig : 2 ^ 64 ≤ Ktow (q + 1) := by
+      rw [Ktow_succ q]
+      exact Nat.pow_le_pow_right (by decide) (by have := Ktow_ge q; omega)
+    have h63 : 2 ^ 63 < Ktow (q + 1) + 1 + 3 := by
+      have : 2 ^ 63 < 2 ^ 64 := by decide
+      omega
+    have hB := revlem_large 2 (Ktow (q + 1) + 1 + 3) h63 (by decide)
+    refine special_of (Ktow (q + 1) + 1) _ (by omega) hB ?_
+    exact Nat.pow_le_pow_right (by decide) (by omega)
 
 end Cand
 end DR
