@@ -16,6 +16,7 @@ Lean 4로 형식화한 것. 아래 경로와 명령은 모두 이 폴더 기준�
 ## 명령 (drlake/ 에서)
 - 빌드: `lake build` (Bash 에서는 먼저 `export PATH="$HOME/.elan/bin:$PATH"`)
 - 공리·sorry 검사 (최종 정리 `A096303.statement` 포함): `bash check.sh`
+  결과는 `drlake/axioms.txt`(Check.lean), `drlake/axioms_cand.txt`(CheckCand.lean)에 저장되고 함께 커밋한다.
 - 후보 형식화 세부 공리 보고: `lake env lean CheckCand.lean`
 - 유한 검사 (이 폴더에서): `python -O` 없이 `python "original(astra)/verify.py"` (단언문이 켜져 있어야 함)
 
