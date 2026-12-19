@@ -10,7 +10,7 @@ Lean 4로 형식화하는 프로젝트. 처음 받은 자료는 모두 `original
   - `DRPhase`·`DRCert`·`DRLap`·`DRDensity`: 이전 작업(환원 정리, 증서 등), 후보 증명은 쓰지 않음
 - `original(astra)/`: 처음 받은 자료 (수정하지 않고 보관)
   - `A096303_candidate.tex`: 증명 후보 원문, `verify.py`: 유한 검사
-  - `handoff/`: 인계 묶음 `A096303_lean_handoff.zip`과 그 압축을 푼 `A096303/`
+  - `handoff/A096303/`: 인계 묶음 `A096303_lean_handoff.zip`을 푼 내용 (zip 자체는 git 이력에만 남김)
     (후보 PDF, 검토 기록 `b5b808d0-A096303_review_20261219.md`, 시험 코드 `cand/`, 초기 `drlake/`)
 
 ## 명령 (drlake/ 에서)
