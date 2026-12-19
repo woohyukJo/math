@@ -18,6 +18,13 @@ import DRCand
 #print axioms DR.Cand.inner_identity
 #print axioms DR.Cand.reset_identity
 #print axioms DR.Cand.above_identity
+-- Section 2 machinery, stage 3 (proved)
+#print axioms DR.Cand.pivot
+#print axioms DR.Cand.runW_second
+#print axioms DR.Cand.TableSpec.sound
+#print axioms DR.Cand.checkRev_sound
+-- Lemma 2 table (native_decide: Lean.ofReduceBool expected)
+#print axioms DR.Cand.revlem_table
 -- depend on the holes (sorryAx expected)
 #print axioms DR.Cand.descent_step_e
 #print axioms DR.Cand.descent

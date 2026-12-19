@@ -21,3 +21,10 @@ lean_lib DRDensity where
 
 @[default_target]
 lean_lib DRCand where
+
+@[default_target]
+lean_lib DRCompare where
+  precompileModules := true
+
+@[default_target]
+lean_lib DRTables where

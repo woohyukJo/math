@@ -17,17 +17,12 @@
   The parameters (`Ktow`, `hh`, `AA`, `NN`, …) are astronomically large; they are only
   ever unfolded symbolically, never evaluated.
 -/
-import DRCore
+import DRTables
 
 namespace DR
 namespace Cand
 
 /-! ## Notation of the candidate -/
-
-/-- `G x = max_{u ≤ x} F u`, the cumulative maximum of `F = step`. -/
-def G : Nat → Nat
-  | 0 => step 0
-  | n + 1 => max (G n) (step (n + 1))
 
 /-- The tower `K₀ = 1024`, `K_{r+1} = 2^(K_r + 1)`. -/
 def Ktow : Nat → Nat
@@ -392,30 +387,13 @@ theorem conjecture : ConjectureA :=
 
 /-! ## Drafts: Lemmas 2–6 (statements only, not yet used)
 
-  These fix the vocabulary for stages 2–4. They are not referenced by `conjecture`. -/
-
-/-- One update of eq. `rev`: `Y ← max(H, G(Y) + b − s(i))`. -/
-def revStep (b : Int) (H i Y : Nat) : Nat :=
-  (max (H : Int) ((G Y : Int) + b - (s2 i : Int))).toNat
-
-/-- The first `k` updates `i = 2^n − 1, 2^n − 2, …` of eq. `rev`, started at `H`. -/
-def revPrefix (b : Int) (H n : Nat) : Nat → Nat
-  | 0 => H
-  | k + 1 => revStep b H (2 ^ n - 1 - k) (revPrefix b H n k)
-
-/-- `R_b(H) ≤ M`: every intermediate and final value over every depth `n` is at most `M`. -/
-def RevBound (b : Int) (H M : Nat) : Prop :=
-  ∀ n k, k ≤ 2 ^ n → revPrefix b H n k ≤ M
+  These fix the vocabulary for stages 3–4. They are not referenced by `conjecture`.
+  `G`, the pivot identity, the reverse process (`revStep`, `runW`, `RevBound`) and the
+  table part of Lemma 2 (`revlem_table`) are proved in `DRCompare` / `DRTables`. -/
 
 /-- **Lemma 2 (general part).** `⌈log H⌉ ≥ 64`, `b ≤ 2` ⇒ `R_b(H) ≤ 2^(H/4)`. -/
 theorem revlem_large (b : Int) (H : Nat) (hH : 2 ^ 63 < H) (hb : b ≤ 2) :
     RevBound b H (2 ^ (H / 4)) := by
-  sorry
-
-/-- **Lemma 2 (table).** The five fixed-point checks of `reverse` in `verify.py`. -/
-theorem revlem_table :
-    RevBound 1 128 512 ∧ RevBound 2 128 4096 ∧ RevBound 1 1025 1844 ∧
-    RevBound 1 2050 8192 ∧ RevBound 2 1028 65536 := by
   sorry
 
 /-- **Lemma 2 (moderate floors).** `H ≤ 2^63` ⇒ `R₁(H) ≤ max(8192, 2H) + 4096`. -/
