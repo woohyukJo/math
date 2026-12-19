@@ -41,3 +41,6 @@ lean_lib DRReturn where
 
 @[default_target]
 lean_lib DRCap where
+
+@[default_target]
+lean_lib DRTwo where
