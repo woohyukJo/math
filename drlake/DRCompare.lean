@@ -366,6 +366,13 @@ theorem checkRev_sound (b : Int) (H N m d0 : Nat) (hN : N + 1 < 2 ^ 17) (hHN : H
 theorem RevBound.mono {b : Int} {H M M' : Nat} (h : RevBound b H M) (hM : M ≤ M') :
     RevBound b H M' := fun n k hk => Nat.le_trans (h n k hk) hM
 
+/-- Below `2^W`, `G` adds at most `W`. -/
+theorem G_le_add (x W : Nat) (hx : x < 2 ^ W) : G x ≤ x + W := by
+  apply G_le
+  intro u hu
+  have := s2_le_of_lt_pow W u (by omega)
+  unfold step; omega
+
 theorem G_pow_sub_one (a : Nat) : G (2 ^ a - 1) ≤ 2 ^ a - 1 + a := by
   apply G_le
   intro v hv
