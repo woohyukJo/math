@@ -857,5 +857,29 @@ theorem revlem_large (b : Int) (H : Nat) (hH : 2 ^ 63 < H) (hb : b ≤ 2) :
   have hp2 : 2 ^ (q + 1) = 2 * 2 ^ q := by rw [Nat.pow_succ]; omega
   omega
 
+theorem lin_le_pow (d : Nat) (hd : 10 ≤ d) : 10 * d + 32 ≤ 2 ^ d := by
+  obtain ⟨j, rfl⟩ : ∃ j, d = 10 + j := ⟨d - 10, by omega⟩
+  clear hd
+  induction j with
+  | zero => decide
+  | succ j ih => rw [← Nat.add_assoc, Nat.pow_succ]; omega
+
+theorem revStep_mono_H {b : Int} {H H' i Y Y' : Nat} (hH : H ≤ H') (hY : Y ≤ Y') :
+    revStep b H i Y ≤ revStep b H' i Y' := by
+  have := G_mono hY
+  unfold revStep; omega
+
+theorem runW_mono_H (b : Int) (n : Nat) {H H' : Nat} (hH : H ≤ H') :
+    ∀ k {Y Y'}, Y ≤ Y' → runW b H n k Y ≤ runW b H' n k Y' := by
+  intro k
+  induction k with
+  | zero => intro Y Y' h; exact h
+  | succ k ih => intro Y Y' h; exact revStep_mono_H hH (ih h)
+
+/-- A lower floor gives a smaller process. -/
+theorem RevBound.floor_mono {b : Int} {H H' M : Nat} (h : RevBound b H' M) (hH : H ≤ H') :
+    RevBound b H M :=
+  fun n k hk => Nat.le_trans (runW_mono_H b n hH k hH) (h n k hk)
+
 end Cand
 end DR

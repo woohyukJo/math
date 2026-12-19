@@ -43,13 +43,6 @@ theorem le_Ktow (r : Nat) : r ≤ Ktow r := by
     have := lt_two_pow' (Ktow r + 1)
     omega
 
-theorem lin_le_pow (d : Nat) (hd : 10 ≤ d) : 10 * d + 32 ≤ 2 ^ d := by
-  obtain ⟨j, rfl⟩ : ∃ j, d = 10 + j := ⟨d - 10, by omega⟩
-  clear hd
-  induction j with
-  | zero => decide
-  | succ j ih => rw [← Nat.add_assoc, Nat.pow_succ]; omega
-
 /-- `K_r ≥ 1024`. -/
 theorem Ktow_ge (r : Nat) : 1024 ≤ Ktow r := by
   induction r with
@@ -382,76 +375,6 @@ theorem conjecture : ConjectureA :=
   Lemma 2: `revlem_table` (`DRTables`), `revlem_large` (`DRCompare`), `revlem_mid` (below).
   Lemma 3: `asc` (below). Lemma 6: `special` (below). Lemmas 4, 5 are drafts (`sorry`, not yet
   referenced by `conjecture`). -/
-
-/-- **Lemma 2 (moderate floors).** `H ≤ 2^63` ⇒ `R₁(H) ≤ max(8192, 2H) + 4096`:
-    pivot at the least power of two `P ≥ max(8192, H)`, excess dominated by `R₂(128) ≤ 4096`. -/
-theorem revlem_mid (H : Nat) (h2 : 2 ≤ H) (hH : H ≤ 2 ^ 63) :
-    RevBound 1 H (max 8192 (2 * H) + 4096) := by
-  obtain ⟨a, ha1, hXa, haX⟩ := pow2_above (max 8192 H) (by omega)
-  have hpa : 2 ^ a = 2 * 2 ^ (a - 1) := by
-    have e : a = (a - 1) + 1 := by omega
-    conv => lhs; rw [e]
-    rw [Nat.pow_succ]; omega
-  -- 13 ≤ a ≤ 64
-  have h13 : 13 ≤ a := by
-    rcases Nat.lt_or_ge a 13 with h | h
-    · have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show a ≤ 12 by omega)
-      have : (2 : Nat) ^ 12 = 4096 := by decide
-      omega
-    · exact h
-  have h64 : a ≤ 64 := by
-    rcases Nat.lt_or_ge 64 a with h | h
-    · have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show 63 ≤ a - 1 by omega)
-      omega
-    · exact h
-  have h4096 : 4096 < 2 ^ a := by
-    have := Nat.pow_le_pow_right (show 0 < 2 by decide) h13
-    have : (2 : Nat) ^ 13 = 8192 := by decide
-    omega
-  have h := rev_dominate a H 128 4096 1 2 (by omega) (by omega) (by decide) rev_128_2 h4096
-  apply h.mono
-  -- 2^a ≤ max(8192, 2H)
-  rcases Nat.lt_or_ge 8192 H with hH8 | hH8
-  · omega
-  · have : a ≤ 13 := by
-      rcases Nat.lt_or_ge 13 a with h' | h'
-      · have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show 13 ≤ a - 1 by omega)
-        have : (2 : Nat) ^ 13 = 8192 := by decide
-        omega
-      · exact h'
-    have := Nat.pow_le_pow_right (show 0 < 2 by decide) this
-    have : (2 : Nat) ^ 13 = 8192 := by decide
-    omega
-
-theorem seven_le_pow (q : Nat) (hq : 6 ≤ q) : 7 * q + 11 ≤ 2 ^ q := by
-  obtain ⟨j, rfl⟩ : ∃ j, q = 6 + j := ⟨q - 6, by omega⟩
-  clear hq
-  induction j with
-  | zero => decide
-  | succ j ih => rw [← Nat.add_assoc, Nat.pow_succ]; omega
-
-/-- Parameters of Lemma 3 at `p ≥ 16`: `p' = ⌈log₂(3p)⌉` (up to the exact power). -/
-theorem asc_params (p : Nat) (hp : 16 ≤ p) :
-    ∃ p', 2 ≤ p' ∧ p' + 1 ≤ p ∧ 3 * p < 2 ^ p' ∧ 7 * p' + 4 ≤ 3 * p := by
-  have h1 := @Nat.lt_log2_self (3 * p)
-  have h2 := Nat.log2_self_le (show 3 * p ≠ 0 by omega)
-  generalize Nat.log2 (3 * p) = q at h1 h2
-  have hq5 : 5 ≤ q := by
-    rcases Nat.lt_or_ge q 5 with h | h
-    · have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show q + 1 ≤ 5 by omega)
-      have : (2 : Nat) ^ 5 = 32 := by decide
-      omega
-    · exact h
-  have hqp : q + 2 < p := by
-    rcases Nat.lt_or_ge q (p - 2) with h | h
-    · omega
-    · have := Nat.pow_le_pow_right (show 0 < 2 by decide) h
-      have := lin_le_pow (p - 2) (by omega)
-      omega
-  refine ⟨q + 1, by omega, by omega, h1, ?_⟩
-  rcases Nat.lt_or_ge q 6 with h | h
-  · omega
-  · have := seven_le_pow q h; omega
 
 /-- **Lemma 3, induction step at `p ≥ 16`.** Pivot `P = 2^(3p−1)`, `J = 6p' + 2`: first
     crossing up to time `2^J`; on each `[2^j, 2^(j+1))` the excess over `P` is dominated by
