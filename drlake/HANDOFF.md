@@ -110,6 +110,14 @@
   - `mid_step` (k ≥ 18): 첫 교차는 2^{k−4−p} 이후, 이후 초과분은 late start로 ≤ H³ ≤ M/4.
     `mid_all` (k ≥ 16, 2단계 귀납), `cap_of` (P = M = B/2, n = 1).
   - 4단계 남은 것 없음. 남은 구멍: `descent_base`, `signed_window`, `two_intervals`, `third_interval`.
+- 2026-12-19 5a: §5.2 `third_interval` 완성.
+  - 물리 점을 T·A² + jA + y (T = 4a+3 = 2^{c+1} − 1)로 쓰면 강 한 걸음이 정확히 식 signed
+    (K = h, e = 1, t = A − j)의 한 걸음 (`phys_step`, 접두 자릿수 합 `s2_rowpre`). j = 0, y < 0
+    (둘째 구간의 끝)도 s(A) = 1 덕분에 같은 식이라, 원고의 "첫 걸음 따로 계산"이 필요 없음.
+  - `rows_dom`: 첫 걸음 뒤 h 초과분은 역순 과정 (바닥 k, 계수 1, Lemma 6의 R₁(k) ≤ 1.8k)이,
+    음수 좌표 w = −1 − y는 Lemma 3 과정 (바닥 2h)이 행 전체에서 지배. 그래서 모든 행에서
+    −1 − (2h)³ ≤ y ≤ h + 1.8k ⊂ (−A, A) (물리 식 유효), 행 A − U에서 P₁(h) 입력 범위.
+  - `third_common` (k에 대해 일반형) → `third_interval`. Lemma 6 (`special`)을 5절 앞으로 옮김.
 
 ## 검토에서 확인된 사실
 - 유한 계산 전부 재현: 역순 표 끝값 384/3898/1657/2681/10987, 정방향 귀환 지수,

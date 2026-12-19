@@ -61,6 +61,11 @@ import DRCand
 #print axioms DR.Cand.asc_ret
 #print axioms DR.Cand.mid_step
 #print axioms DR.Cand.cap
+-- Section 5.2, stage 5a (proved)
+#print axioms DR.Cand.phys_step
+#print axioms DR.Cand.rows_dom
+#print axioms DR.Cand.third_common
+#print axioms DR.Cand.third_interval
 -- depend on the holes (sorryAx expected)
 #print axioms DR.Cand.descent_step_e
 #print axioms DR.Cand.descent
