@@ -480,5 +480,376 @@ theorem gen1 (k c h P B : Nat) (hh : h = 2 ^ k) (hP : s2 P = c) (hcA : c + 1 + h
             hU] at hcap
           exact hcap
 
+/-- **General phase of the second interval**: from a late entry the orbit reaches the band
+    (row `A`, `−h − 1 ≤ y ≤ h + B`). A late negative excursion persisting to row `A` is back at
+    `≤ h` there by the one-step-early return. -/
+theorem gen2 (k c h P B : Nat) (hh : h = 2 ^ k) (hP : s2 P = c) (hcA : c + 1 + h = 2 ^ h)
+    (hB : RevBound 1 k B) (hBh : B + k + 2 ≤ h) (hhA4 : 4 * h ≤ 2 ^ h) (hk : 2 ≤ k) :
+    ∀ d q (X : Nat), 2 ^ h - q = d → q ≤ 2 ^ h →
+      ((2 ^ (6 * k + 3) ≤ q ∧ ∃ y : Int, 0 ≤ y ∧ y ≤ h ∧
+          (X : Int) = rowPos P (2 ^ h) q (((2 ^ h : Nat) : Int) - 1 - y)) ∨
+       (1 ≤ q ∧ 2 ^ (6 * k + 3) ≤ q - 1 ∧ ∃ w : Int, 0 ≤ w ∧ w ≤ h ∧ (X : Int) = rowNeg P (2 ^ h) q w)) →
+      ∃ X', OnRiver X X' ∧
+        ((∃ y : Int, 0 ≤ y ∧ y ≤ (h + B : Nat) ∧
+            (X' : Int) = rowPos P (2 ^ h) (2 ^ h) (((2 ^ h : Nat) : Int) - 1 - y)) ∨
+         (∃ w : Int, 0 ≤ w ∧ w ≤ h ∧ (X' : Int) = rowNeg P (2 ^ h) (2 ^ h) w)) := by
+  intro d
+  induction d using Nat.strongRecOn with
+  | ind d ih =>
+  intro q X hd hq hentry
+  rcases hentry with ⟨hlate, y, hy0, hy, hX⟩ | ⟨hq1, hlate, w0, hw0, hw, hX⟩
+  · rcases pos_exc k c h P B q X y hh hP hcA hB hBh hhA4 hq hy0 hy hX with
+      ⟨X', hr, y', h1, h2, h3'⟩ | ⟨X', q', hr, hqq, hq', w, hw0, hw, hX'⟩
+    · exact ⟨X', hr, Or.inl ⟨y', h1, h2, h3'⟩⟩
+    · obtain ⟨X'', hr', hout⟩ := ih (2 ^ h - q') (by omega) q' X' rfl hq'
+        (Or.inr ⟨by omega, by omega, w, hw0, hw, hX'⟩)
+      exact ⟨X'', river_trans hr hr', hout⟩
+  · rcases neg_exc c h P q X w0 hP hcA hhA4 hq1 hq hw0 hw hX with
+      ⟨X', q', hr, hqq, hq', y, hy0, hy, hX'⟩ | ⟨X', q', hr, hqq, hq', -, w, hw0', hw', hX'⟩ |
+      ⟨X1, hr, hall, hX1⟩
+    · obtain ⟨X'', hr', hout⟩ := ih (2 ^ h - q') (by omega) q' X' rfl hq'
+        (Or.inl ⟨by omega, y, hy0, hy, hX'⟩)
+      exact ⟨X'', river_trans hr hr', hout⟩
+    · obtain ⟨X'', hr', hout⟩ := ih (2 ^ h - q') (by omega) q' X' rfl hq'
+        (Or.inr ⟨by omega, by omega, w, hw0', hw', hX'⟩)
+      exact ⟨X'', river_trans hr hr', hout⟩
+    · have hdom := diag_dom_fwd h (q - 1) w0 hw (2 ^ h - q) (fun j hj => (hall j (by omega)).1)
+      have hend := late_bound_end k (q - 1) h hk hlate (by omega)
+      rw [← hh, show 2 ^ h - 1 - (q - 1) = 2 ^ h - q by omega] at hend
+      rw [hend] at hdom
+      exact ⟨X1, hr, Or.inr ⟨_, (hall _ (Nat.le_refl _)).1, hdom, hX1⟩⟩
+
+/-- From a negative state at row `t + 1` (clock `t`) with `t ≤ w ≤ W` and the margin of Lemma 4,
+    the run leaves `[0, A)` upward; after relabelling this is a late negative entry `≤ h`. -/
+theorem neg_L4 (c h P t X W L0 : Nat) (w : Int) (hP : s2 P = c) (hcA : c + 1 + h = 2 ^ h)
+    (ht : t + 1 ≤ 2 ^ h) (htw : (t : Int) ≤ w) (hwW : w ≤ W)
+    (hmargin : t ≤ 56 ∨ (t : Int) + 16 ≤ w) (hsize : W + (L0 + 2) * (h + 1) ≤ 2 ^ h)
+    (hX : (X : Int) = rowNeg P (2 ^ h) (t + 1) w) :
+    ∃ X' q', OnRiver X X' ∧ q' ≤ 2 ^ h ∧ 1 ≤ q' ∧ L0 ≤ q' - 1 ∧ ∃ w' : Int, 0 ≤ w' ∧ w' ≤ h ∧
+      (X' : Int) = rowNeg P (2 ^ h) q' w' := by
+  have hwA : w < ((2 ^ h : Nat) : Int) := by
+    have : 1 ≤ (L0 + 2) * (h + 1) := Nat.mul_pos (by omega) (by omega)
+    omega
+  obtain ⟨n, hn, hex, hpre⟩ := return_of_margin h t w (by omega) htw hwA hmargin
+  have hn1 : 1 ≤ n := by
+    rcases Nat.eq_zero_or_pos n with h0 | h0
+    · subst h0; simp only [diagRun] at hex; omega
+    · exact h0
+  have hrun := neg_run c h P (t + 1) X w hP hcA (by omega) hX n (by omega)
+    (fun j hj => by rw [show t + 1 - 1 = t by omega]; exact hpre j hj)
+  rw [show t + 1 - 1 = t by omega] at hrun
+  have hlast := hpre (n - 1) (by omega)
+  have e := diagRun_succ t (n - 1) w
+  rw [show n - 1 + 1 = n by omega] at e
+  have hsw := s2_le_of_lt_pow h (diagRun t (n - 1) w).toNat (by omega)
+  have hhi : diagRun t n w ≤ ((2 ^ h : Nat) : Int) + h := by rw [e]; unfold diagStep; omega
+  have hinc := diag_incr h t w n hpre
+  have hlate : L0 + 2 ≤ n := by
+    rcases Nat.lt_or_ge n (L0 + 2) with hl | hl
+    · have := Nat.mul_le_mul_right (h + 1) (show n ≤ L0 + 2 by omega)
+      have := Nat.mul_le_mul_right (h + 1) (show n + 1 ≤ L0 + 2 by omega)
+      rw [Nat.succ_mul] at this
+      omega
+    · exact hl
+  refine ⟨_, t + n, ⟨n, rfl⟩, by omega, by omega, by omega, diagRun t n w - ((2 ^ h : Nat) : Int),
+    by omega, by omega, ?_⟩
+  rw [hrun]
+  have := rowNeg_relabel P (2 ^ h) (t + n) (diagRun t n w)
+  rw [show t + n + 1 = t + 1 + n by omega] at this
+  exact this
+
+
+/-- One positive step written with the new coordinate `y' = F(y) + s(q) − h − 1`. -/
+theorem pos_step_y (c h P q X : Nat) (y : Int) (hP : s2 P = c) (hcA : c + 1 + h = 2 ^ h)
+    (hq : q < 2 ^ h) (hy0 : 0 ≤ y) (hy : y < ((2 ^ h : Nat) : Int))
+    (hX : (X : Int) = rowPos P (2 ^ h) q (((2 ^ h : Nat) : Int) - 1 - y)) :
+    (step X : Int) = rowNeg P (2 ^ h) (q + 1) (-1 - (y + (s2 y.toNat : Int) + s2 q - h - 1)) := by
+  rw [pos_step c h P q X _ hP hcA hq (by omega) (by omega) hX, rowPos_eq_neg]
+  congr 1
+  unfold diagStep
+  have := s2_compl h y.toNat (by omega)
+  rw [show (((2 ^ h : Nat) : Int) - 1 - y).toNat = 2 ^ h - 1 - y.toNat by omega]
+  omega
+
+/-- Small positive starts in rows 0, 1 turn negative within two steps (rows `≤ 3`). -/
+theorem small_neg (k c h P B q X : Nat) (y : Int) (hh : h = 2 ^ k) (hP : s2 P = c)
+    (hcA : c + 1 + h = 2 ^ h) (hBh2 : B + 2 * k + 3 ≤ h) (hhA4 : 4 * h ≤ 2 ^ h) (hq : q ≤ 1)
+    (hy0 : 0 ≤ y) (hy : y ≤ (h + B : Nat))
+    (hX : (X : Int) = rowPos P (2 ^ h) q (((2 ^ h : Nat) : Int) - 1 - y)) :
+    ∃ X' q', OnRiver X X' ∧ q < q' ∧ q' ≤ 3 ∧ ∃ w : Int, 0 ≤ w ∧ w ≤ h ∧
+      (X' : Int) = rowNeg P (2 ^ h) q' w := by
+  have h2k : 2 ^ (k + 1) = 2 * h := by rw [Nat.pow_succ, hh]; omega
+  have hsq : ∀ r, r ≤ 2 → s2 r ≤ 1 := by
+    intro r hr
+    rcases (show r = 0 ∨ r = 1 ∨ r = 2 by omega) with rfl | rfl | rfl
+    · rw [s2_zero]; omega
+    · rw [s2_one]; exact Nat.le_refl _
+    · have := s2_even 1; rw [s2_one] at this; simp at this; omega
+  have hsy := s2_le_of_lt_pow (k + 1) y.toNat (by omega)
+  have h1 := pos_step_y c h P q X y hP hcA (by omega) hy0 (by omega) hX
+  have hq1 := hsq q (by omega)
+  generalize hy1 : y + (s2 y.toNat : Int) + s2 q - h - 1 = y1 at h1
+  by_cases hneg : y1 < 0
+  · exact ⟨_, q + 1, ⟨1, rfl⟩, by omega, by omega, -1 - y1, by omega, by omega, h1⟩
+  · have h1' : (step X : Int) = rowPos P (2 ^ h) (q + 1) (((2 ^ h : Nat) : Int) - 1 - y1) := by
+      rw [h1, rowPos_eq_neg]; congr 1; omega
+    have hsy1 := s2_le_of_lt_pow (k + 1) y1.toNat (by omega)
+    have h2 := pos_step_y c h P (q + 1) (step X) y1 hP hcA (by omega) (by omega) (by omega) h1'
+    have hq2 := hsq (q + 1) (by omega)
+    refine ⟨_, q + 2, ⟨2, rfl⟩, by omega, by omega,
+      -1 - (y1 + (s2 y1.toNat : Int) + s2 (q + 1) - h - 1), by omega, by omega, ?_⟩
+    rw [show q + 2 = q + 1 + 1 by omega]
+    exact h2
+
+/-- **Early negative entries** (rows `≤ 3`, `0 ≤ w ≤ h`) of the second interval become late negative
+    entries: Lemma 4 directly when `w ≥ i`, otherwise after the check `early`. -/
+theorem early_to_late (c h P qe X L0 : Nat) (w : Int) (hP : s2 P = c) (hcA : c + 1 + h = 2 ^ h)
+    (h256 : 256 ≤ h) (hsize : 110 * (h + 1) + (L0 + 2) * (h + 1) ≤ 2 ^ h)
+    (hq1 : 1 ≤ qe) (hq3 : qe ≤ 3) (hw0 : 0 ≤ w) (hw : w ≤ h)
+    (hX : (X : Int) = rowNeg P (2 ^ h) qe w) :
+    ∃ X' q', OnRiver X X' ∧ q' ≤ 2 ^ h ∧ 1 ≤ q' ∧ L0 ≤ q' - 1 ∧ ∃ w' : Int, 0 ≤ w' ∧ w' ≤ h ∧
+      (X' : Int) = rowNeg P (2 ^ h) q' w' := by
+  have hhW : h + (L0 + 2) * (h + 1) ≤ 2 ^ h := by omega
+  obtain ⟨i, rfl⟩ : ∃ i, qe = i + 1 := ⟨qe - 1, by omega⟩
+  by_cases hwi : (i : Int) ≤ w
+  · exact neg_L4 c h P i X h L0 w hP hcA (by omega) hwi hw (Or.inl (by omega)) hhW hX
+  · -- `w < i ≤ 2`: the check `early`
+    have hw' : w = ((w.toNat : Nat) : Int) := by omega
+    obtain ⟨n, hn, hpre, hex⟩ := early_all i w.toNat (by omega) (by omega) (by omega)
+    rw [← hw'] at hpre hex
+    have hrun := neg_run c h P (i + 1) X w hP hcA (by omega) hX n (by omega)
+      (fun j hj => by rw [show i + 1 - 1 = i by omega]; have := hpre j hj; omega)
+    rw [show i + 1 - 1 = i by omega] at hrun
+    have hinc := diag_incr h i w n (fun j hj => by have := hpre j hj; omega)
+    have hnh : n * (h + 1) ≤ 109 * (h + 1) := Nat.mul_le_mul_right _ (by omega)
+    rcases hex with ⟨hv1, hv2⟩ | ⟨hv1, hv2⟩
+    · -- `−6 ≤ v < 0`: positive `y ≤ 5`, then one step to a negative state with margin 16
+      have hX1 : (iter step n X : Int) = rowPos P (2 ^ h) (i + 1 + n)
+          (((2 ^ h : Nat) : Int) - 1 - (-1 - diagRun i n w)) := by
+        rw [hrun, rowPos_eq_neg]; congr 1; omega
+      have hst := pos_step_y c h P (i + 1 + n) _ _ hP hcA (by omega) (by omega) (by omega) hX1
+      have hsy := s2_le_of_lt_pow 3 (-1 - diagRun i n w).toNat (by omega)
+      have hsr := s2_le_of_lt_pow 7 (i + 1 + n) (by omega)
+      obtain ⟨X', q', hr, hq', hq1', hL, w', hw0', hw', hX'⟩ := neg_L4 c h P (i + 1 + n) _ h L0 _ hP hcA
+        (by omega) (by omega) (by omega) (Or.inr (by omega)) hhW hst
+      exact ⟨X', q', river_trans ⟨n + 1, by rw [iter_succ']⟩ hr, hq', hq1', hL, w', hw0', hw', hX'⟩
+    · -- a checkpoint at a clock `< 56`: Lemma 4
+      obtain ⟨X', q', hr, hq', hq1', hL, w', hw0', hw', hX'⟩ := neg_L4 c h P (i + n) (iter step n X)
+        (110 * (h + 1)) L0 (diagRun i n w) hP hcA (by omega) (by omega) (by omega) (Or.inl (by omega)) hsize
+        (by rw [hrun, show i + 1 + n = i + n + 1 by omega])
+      exact ⟨X', q', river_trans ⟨n, rfl⟩ hr, hq', hq1', hL, w', hw0', hw', hX'⟩
+
+
+/-- Lemma 4 on a positive run from row `q ≤ 56`: the first negative entry `0 ≤ w ≤ h`, with the
+    number of rows bounded below by the increments. -/
+theorem pos_L4 (c h P q X : Nat) (v : Int) (hP : s2 P = c) (hcA : c + 1 + h = 2 ^ h)
+    (hq : q ≤ 56) (hqA : q < 2 ^ h) (hqv : (q : Int) ≤ v) (hv : v < ((2 ^ h : Nat) : Int))
+    (hX : (X : Int) = rowPos P (2 ^ h) q v) :
+    ∃ X' q', OnRiver X X' ∧ q < q' ∧ q' ≤ 2 ^ h ∧
+      ((2 ^ h : Nat) : Int) ≤ v + (((q' - q) * (h + 1) : Nat) : Int) ∧
+      ∃ w : Int, 0 ≤ w ∧ w ≤ h ∧ (X' : Int) = rowNeg P (2 ^ h) q' w := by
+  obtain ⟨n, hn, hex, hpre⟩ := return_of_margin h q v hqA hqv hv (Or.inl hq)
+  have hn1 : 1 ≤ n := by
+    rcases Nat.eq_zero_or_pos n with h0 | h0
+    · subst h0; simp only [diagRun] at hex; omega
+    · exact h0
+  have hrun := pos_run c h P q X v hP hcA hX n (by omega) hpre
+  have hlast := hpre (n - 1) (by omega)
+  have e := diagRun_succ q (n - 1) v
+  rw [show n - 1 + 1 = n by omega] at e
+  have hsw := s2_le_of_lt_pow h (diagRun q (n - 1) v).toNat (by omega)
+  have hhi : diagRun q n v ≤ ((2 ^ h : Nat) : Int) + h := by rw [e]; unfold diagStep; omega
+  have hinc := diag_incr h q v n hpre
+  refine ⟨_, q + n, ⟨n, rfl⟩, by omega, by omega, ?_, diagRun q n v - ((2 ^ h : Nat) : Int),
+    by omega, by omega, ?_⟩
+  · rw [show q + n - q = n by omega]; omega
+  · rw [hrun, rowPos_eq_neg]
+
+/-- **First interval.** From the entry `P·A² + e`, `0 ≤ e ≤ 2c`, the three outcomes of `gen1`. -/
+theorem first_out (k c h P B X e : Nat) (hh : h = 2 ^ k) (hP : s2 P = c) (hcA : c + 1 + h = 2 ^ h)
+    (hB : RevBound 1 k B) (hBh : B + k + 2 ≤ h) (hhA4 : 4 * h ≤ 2 ^ h) (hk : 2 ≤ k) (h32 : 32 ≤ h)
+    (hL : 2 * 2 ^ (6 * k + 3) ≤ 2 ^ h) (h3 : 8 * h ^ 3 ≤ 7 * 2 ^ h)
+    (he : e ≤ 2 * c) (hX : X = P * 2 ^ h * 2 ^ h + e) :
+    ∃ X', OnRiver X X' ∧
+      ((∃ y : Int, 0 ≤ y ∧ y ≤ (h + B : Nat) ∧
+          (X' : Int) = rowPos P (2 ^ h) (2 ^ h) (((2 ^ h : Nat) : Int) - 1 - y)) ∨
+       (∃ w : Int, w < 0 ∧ -1 - w ≤ h ∧ (X' : Int) = rowNeg P (2 ^ h) (2 ^ h + 1) w) ∨
+       (∃ w : Int, 0 ≤ w ∧ 8 * w ≤ 7 * ((2 ^ h : Nat) : Int) ∧
+          (X' : Int) = rowNeg P (2 ^ h) (2 ^ h + 1) w)) := by
+  have hstart : ∃ q : Nat, q ≤ 1 ∧ ∃ v : Int, (q : Int) ≤ v ∧ v < ((2 ^ h : Nat) : Int) ∧
+      (X : Int) = rowPos P (2 ^ h) q v := by
+    by_cases heA : e < 2 ^ h
+    · exact ⟨0, by omega, ((2 ^ h : Nat) : Int) - 1 - e, by omega, by omega, by
+        unfold rowPos; rw [hX, Nat.zero_mul, Nat.add_zero]; omega⟩
+    · exact ⟨1, by omega, ((2 ^ h : Nat) : Int) - 1 - (e - 2 ^ h : Nat), by omega, by omega, by
+        unfold rowPos; rw [hX, Nat.one_mul]; omega⟩
+  obtain ⟨q, hq, v, hqv, hv, hX0⟩ := hstart
+  obtain ⟨X1, q1, hr, hqq, hq1, -, w, hw0, hw, hX1⟩ := pos_L4 c h P q X v hP hcA (by omega)
+    (by omega) hqv hv hX0
+  obtain ⟨X2, hr2, hout⟩ := gen1 k c h P B hh hP hcA hB hBh hhA4 hk h32 hL h3 (2 ^ h - q1) q1 X1 rfl hq1
+    (Or.inr ⟨by omega, w, hw0, hw, hX1⟩)
+  exact ⟨X2, river_trans hr hr2, hout⟩
+
+/-- **Second interval.** From its three possible starts the orbit reaches the band. -/
+theorem second_band (k c h P B X : Nat) (hh : h = 2 ^ k) (hP : s2 P = c) (hcA : c + 1 + h = 2 ^ h)
+    (hB : RevBound 1 k B) (hBh : B + k + 2 ≤ h) (hBh2 : B + 2 * k + 3 ≤ h) (hhA4 : 4 * h ≤ 2 ^ h)
+    (hk : 2 ≤ k) (h256 : 256 ≤ h)
+    (hsize : 110 * (h + 1) + (2 ^ (6 * k + 3) + 2) * (h + 1) ≤ 2 ^ h)
+    (hsize8 : 8 * ((2 ^ (6 * k + 3) + 2) * (h + 1)) ≤ 2 ^ h)
+    (hstart : (∃ v : Int, 0 ≤ v ∧ 8 * v ≤ 7 * ((2 ^ h : Nat) : Int) ∧ (X : Int) = rowPos P (2 ^ h) 0 v) ∨
+      (∃ q, q ≤ 1 ∧ ∃ y : Int, 0 ≤ y ∧ y ≤ (h + B : Nat) ∧
+        (X : Int) = rowPos P (2 ^ h) q (((2 ^ h : Nat) : Int) - 1 - y))) :
+    ∃ X', OnRiver X X' ∧
+      ((∃ y : Int, 0 ≤ y ∧ y ≤ (h + B : Nat) ∧
+          (X' : Int) = rowPos P (2 ^ h) (2 ^ h) (((2 ^ h : Nat) : Int) - 1 - y)) ∨
+       (∃ w : Int, 0 ≤ w ∧ w ≤ h ∧ (X' : Int) = rowNeg P (2 ^ h) (2 ^ h) w)) := by
+  rcases hstart with ⟨v, hv0, hv8, hX⟩ | ⟨q, hq, y, hy0, hy, hX⟩
+  · obtain ⟨X1, q1, hr, hqq, hq1, hinc, w, hw0, hw, hX1⟩ := pos_L4 c h P 0 X v hP hcA (by omega)
+      (Nat.two_pow_pos h) (by omega) (by omega) hX
+    have hlate : 2 ^ (6 * k + 3) + 2 ≤ q1 := by
+      rcases Nat.lt_or_ge q1 (2 ^ (6 * k + 3) + 2) with hl | hl
+      · have := Nat.mul_le_mul_right (h + 1) (show q1 - 0 ≤ 2 ^ (6 * k + 3) + 2 by omega)
+        have := Nat.mul_le_mul_right (h + 1) (show q1 - 0 + 1 ≤ 2 ^ (6 * k + 3) + 2 by omega)
+        rw [Nat.succ_mul] at this
+        omega
+      · exact hl
+    obtain ⟨X2, hr2, hout⟩ := gen2 k c h P B hh hP hcA hB hBh hhA4 hk (2 ^ h - q1) q1 X1 rfl hq1
+      (Or.inr ⟨by omega, by omega, w, hw0, hw, hX1⟩)
+    exact ⟨X2, river_trans hr hr2, hout⟩
+  · obtain ⟨X1, qe, hr, hqq, hqe, w, hw0, hw, hX1⟩ := small_neg k c h P B q X y hh hP hcA hBh2 hhA4 hq hy0
+      hy hX
+    obtain ⟨X2, q2, hr2, hq2, hq21, hL, w2, hw20, hw2, hX2⟩ := early_to_late c h P qe X1 (2 ^ (6 * k + 3))
+      w hP hcA h256 hsize (by omega) hqe hw0 hw hX1
+    obtain ⟨X3, hr3, hout⟩ := gen2 k c h P B hh hP hcA hB hBh hhA4 hk (2 ^ h - q2) q2 X2 rfl hq2
+      (Or.inr ⟨hq21, hL, w2, hw20, hw2, hX2⟩)
+    exact ⟨X3, river_trans hr (river_trans hr2 hr3), hout⟩
+
+
+/-- Every orbit starting in `[1, N]` reaches `N + [0, S]` when digit sums below `N` are `≤ S`. -/
+theorem entry_reach (N S : Nat) (hS : 1 ≤ S) (hs : ∀ z, z < N → s2 z ≤ S) :
+    ∀ d x, N - x = d → 1 ≤ x → x ≤ N → ∃ e, e ≤ S ∧ OnRiver x (N + e) := by
+  intro d
+  induction d using Nat.strongRecOn with
+  | ind d ih =>
+  intro x hd hx1 hxN
+  rcases Nat.lt_or_ge x N with hlt | hge
+  · have h1 := s2_pos x hx1
+    have h2 := hs x hlt
+    by_cases hy : N ≤ step x
+    · refine ⟨step x - N, by unfold step at hy ⊢; omega, ⟨1, ?_⟩⟩
+      show step x = N + (step x - N); omega
+    · obtain ⟨e, he, hr⟩ := ih (N - step x) (by unfold step at hy ⊢; omega) (step x) rfl
+        (by unfold step; omega) (by omega)
+      exact ⟨e, he, river_trans ⟨1, rfl⟩ hr⟩
+  · exact ⟨0, by omega, ⟨0, by show x = N + 0; omega⟩⟩
+
+/-- **§5.1, generic form.** With `h = 2^k`, `A = 2^h`, `c + 1 + h = A`, `a + 1 = 2^(c−1)`,
+    `N = (4a + 1)·A²` and `R₁(k) ≤ B ≤ 2k`: every orbit from `[1, N]` visits
+    `(4a + 3)·A² + y₀` with `−h − 1 ≤ y₀ ≤ h + B`. -/
+theorem two_common (k c a B : Nat) (hk : 10 ≤ k) (hcA : c + 1 + 2 ^ k = 2 ^ 2 ^ k)
+    (ha : a + 1 = 2 ^ (c - 1)) (hB : RevBound 1 k B) (hB2 : B ≤ 2 * k) :
+    ∀ x, 1 ≤ x → x ≤ (4 * a + 1) * 2 ^ 2 ^ k * 2 ^ 2 ^ k →
+      ∃ X', OnRiver x X' ∧
+        (((4 * a + 3) * 2 ^ 2 ^ k * 2 ^ 2 ^ k : Nat) : Int) - ((2 ^ k : Nat) : Int) - 1 ≤ X' ∧
+        (X' : Int) ≤ (((4 * a + 3) * 2 ^ 2 ^ k * 2 ^ 2 ^ k : Nat) : Int) + ((2 ^ k : Nat) : Int) + B := by
+  have hlk := lin_le_pow k hk
+  generalize hh : 2 ^ k = h at hcA hlk ⊢
+  have hlh := lin_le_pow h (by omega)
+  generalize hA : 2 ^ h = A at hcA hlh ⊢
+  have hh' := hh.symm
+  have hc1 : 2 * h + 2 ≤ c := by omega
+  -- digit sums of the prefixes
+  have hsa : s2 a = c - 1 := by
+    have := s2_compl (c - 1) 0 (Nat.two_pow_pos _)
+    rw [s2_zero, show 2 ^ (c - 1) - 1 - 0 = a by omega] at this; omega
+  have hP1 : s2 (4 * a + 1) = c := by
+    rw [show 4 * a + 1 = 2 * (2 * a) + 1 by omega, s2_odd, s2_even]; omega
+  have hP2 : s2 (4 * a + 2) = c := by
+    rw [show 4 * a + 2 = 2 * (2 * a + 1) by omega, s2_even, s2_odd]; omega
+  -- sizes
+  have pw := fun (x y : Nat) (hxy : x ≤ y) => Nat.pow_le_pow_right (show 0 < 2 by decide) hxy
+  have hpk : 2 ^ (k + 1) = 2 * h := by rw [Nat.pow_succ, hh]; omega
+  have hp1 : ∀ n, 2 ^ (n + 1) = 2 * 2 ^ n := fun n => by rw [Nat.pow_succ]; omega
+  have h256 : 256 ≤ h := by have := pw 10 k (by omega); rw [hh] at this; omega
+  have hL : 2 * 2 ^ (6 * k + 3) ≤ A := by
+    have := pw (6 * k + 4) h (by omega)
+    rw [hp1 (6 * k + 3), hA] at this; exact this
+  have h3 : 8 * h ^ 3 ≤ 7 * A := by
+    have e : 8 * h ^ 3 = 2 ^ (3 * k + 3) := by
+      rw [← hh, ← Nat.pow_mul, show 3 * k + 3 = 3 + k * 3 by omega, Nat.pow_add]
+    have := pw (3 * k + 3) h (by omega)
+    rw [hA] at this; omega
+  have hLh : (2 ^ (6 * k + 3) + 2) * (h + 1) ≤ 4 * 2 ^ (7 * k + 3) := by
+    have e : 2 ^ (6 * k + 3) * h = 2 ^ (7 * k + 3) := by
+      rw [← hh, ← Nat.pow_add, show 6 * k + 3 + k = 7 * k + 3 by omega]
+    have hge : 2 ^ (6 * k + 3) + 2 ≤ 2 * 2 ^ (6 * k + 3) := by
+      have := pw 1 (6 * k + 3) (by omega); simp at this; omega
+    have := Nat.mul_le_mul hge (show h + 1 ≤ 2 * h by omega)
+    have e2 : 2 * 2 ^ (6 * k + 3) * (2 * h) = 4 * (2 ^ (6 * k + 3) * h) := by
+      rw [Nat.mul_assoc, Nat.mul_left_comm (2 ^ (6 * k + 3)), ← Nat.mul_assoc]
+    rw [e2, e] at this
+    exact this
+  have h7 : 64 * 2 ^ (7 * k + 3) ≤ A := by
+    have e : 2 ^ (7 * k + 9) = 2 ^ 6 * 2 ^ (7 * k + 3) := by
+      rw [← Nat.pow_add, show 6 + (7 * k + 3) = 7 * k + 9 by omega]
+    have := pw (7 * k + 9) h (by omega)
+    have : 2 ^ 6 = 64 := rfl
+    omega
+  have h110 : 110 * (h + 1) ≤ 2 ^ (7 * k + 3) := by
+    have := pw (k + 8) (7 * k + 3) (by omega)
+    rw [Nat.pow_add, hh] at this
+    have : 2 ^ 8 = 256 := rfl
+    omega
+  have hsize : 110 * (h + 1) + (2 ^ (6 * k + 3) + 2) * (h + 1) ≤ A := by omega
+  have hsize8 : 8 * ((2 ^ (6 * k + 3) + 2) * (h + 1)) ≤ A := by omega
+  -- entry into the first interval
+  have hNlt : (4 * a + 1) * A * A < 2 ^ (c + 1 + 2 * h) := by
+    have e : 2 ^ (c + 1 + 2 * h) = 2 ^ (c + 1) * A * A := by
+      rw [Nat.pow_add, Nat.pow_add, ← hA, Nat.two_mul, Nat.pow_add]; simp only [Nat.mul_assoc]
+    rw [e]
+    have : 4 * a + 1 < 2 ^ (c + 1) := by
+      have : 2 ^ (c + 1) = 4 * 2 ^ (c - 1) := by
+        rw [show c + 1 = 2 + (c - 1) by omega, Nat.pow_add]
+      omega
+    have hA0 : 0 < A := by rw [← hA]; exact Nat.two_pow_pos _
+    exact Nat.mul_lt_mul_of_pos_right (Nat.mul_lt_mul_of_pos_right this hA0) hA0
+  intro x hx1 hxN
+  obtain ⟨e, he, hr0⟩ := entry_reach ((4 * a + 1) * A * A) (2 * c) (by omega) (fun z hz => by
+    have := s2_le_of_lt_pow (c + 1 + 2 * h) z (Nat.lt_trans hz hNlt); omega) _ x rfl hx1 hxN
+  rw [← hA] at *
+  obtain ⟨X1, hr1, hout1⟩ := first_out k c h (4 * a + 1) B _ e hh' hP1 (by rw [hA]; omega) hB (by omega)
+    (by rw [hA]; omega) (by omega) (by omega) (by rw [hA]; exact hL) (by rw [hA]; exact h3) he rfl
+  -- the second interval: `P₂ = 4a + 2`
+  have hb0 : ((4 * a + 1) * 2 ^ h * 2 ^ h + 2 ^ h * 2 ^ h : Nat) =
+      (4 * a + 2) * 2 ^ h * 2 ^ h + 0 * 2 ^ h := by
+    generalize 2 ^ h = M
+    rw [show 4 * a + 2 = 4 * a + 1 + 1 by omega]
+    simp only [Nat.add_mul, Nat.one_mul, Nat.zero_mul, Nat.add_zero]
+  have hb1 : ((4 * a + 1) * 2 ^ h * 2 ^ h + (2 ^ h + 1) * 2 ^ h : Nat) =
+      (4 * a + 2) * 2 ^ h * 2 ^ h + 1 * 2 ^ h := by
+    generalize 2 ^ h = M
+    rw [show 4 * a + 2 = 4 * a + 1 + 1 by omega]
+    simp only [Nat.add_mul, Nat.one_mul]
+    omega
+  have hstart : (∃ v : Int, 0 ≤ v ∧ 8 * v ≤ 7 * ((2 ^ h : Nat) : Int) ∧
+        (X1 : Int) = rowPos (4 * a + 2) (2 ^ h) 0 v) ∨
+      (∃ q, q ≤ 1 ∧ ∃ y : Int, 0 ≤ y ∧ y ≤ (h + B : Nat) ∧
+        (X1 : Int) = rowPos (4 * a + 2) (2 ^ h) q (((2 ^ h : Nat) : Int) - 1 - y)) := by
+    rcases hout1 with ⟨y, hy0, hy, hX⟩ | ⟨w, hw0, hw, hX⟩ | ⟨w, hw0, hw, hX⟩
+    · right; refine ⟨0, by omega, y, hy0, hy, ?_⟩
+      rw [hX]; unfold rowPos; rw [hb0]
+    · right; refine ⟨1, by omega, -1 - w, by omega, by omega, ?_⟩
+      rw [hX]; unfold rowPos rowNeg; rw [hb1]; omega
+    · left; refine ⟨w, hw0, hw, ?_⟩
+      rw [hX]; unfold rowPos rowNeg; rw [hb1, Nat.one_mul, Nat.zero_mul, Nat.add_zero]; push_cast; omega
+  obtain ⟨X2, hr2, hout2⟩ := second_band k c h (4 * a + 2) B X1 hh' hP2 (by rw [hA]; omega) hB (by omega)
+    (by omega) (by rw [hA]; omega) (by omega) h256 (by rw [hA]; exact hsize) (by rw [hA]; exact hsize8) hstart
+  refine ⟨X2, river_trans hr0 (river_trans hr1 hr2), ?_⟩
+  have h3A : ((4 * a + 3) * 2 ^ h * 2 ^ h : Nat) = (4 * a + 2) * 2 ^ h * 2 ^ h + 2 ^ h * 2 ^ h := by
+    rw [show 4 * a + 3 = (4 * a + 2) + 1 by omega, Nat.add_mul, Nat.add_mul, Nat.one_mul]
+  rcases hout2 with ⟨y, hy0, hy, hX⟩ | ⟨w, hw0, hw, hX⟩
+  · rw [hX]; unfold rowPos; rw [h3A]; omega
+  · rw [hX]; unfold rowNeg; rw [h3A]; omega
+
 end Cand
 end DR

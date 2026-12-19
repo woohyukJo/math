@@ -8,13 +8,15 @@
     recurrence near `K` to the recurrence at `D = K_r`, is proved). The base `descent_base`
     is `sorry`.
   * Section 5 is split along the paper: the first two intervals push every orbit
-    from `[1, N]` into the band (eq. `band`) — `two_intervals`, `sorry`; the third
-    interval plus `P₁(h)` merges every band point — `third_interval`, `sorry`.
+    from `[1, N]` into the band (eq. `band`) — `two_intervals` (proved; generic form
+    `two_common` in `DRTwo`); the third interval plus `P₁(h)` merges every band point —
+    `third_interval` (proved).
   * Everything between those holes and `ConjectureA` is proved here:
     `descent`, `descent_one`, `common_point`, `conjecture_of_commonPoints`, `conjecture`.
   * Lemmas 2, 3, 6 are proved (`revlem_table`, `revlem_mid`, `revlem_large`, `asc`, `special`;
     finite checks by `native_decide`). Lemmas 4, 5 are proved (`return_diag`, `cap`; in `DRReturn`,
-    `DRCap`) but not yet used; their statements may be revised when the Section 5 holes consume them.
+    `DRCap`) and used by Section 5.1. The remaining holes are Proposition 7's `descent_base` and
+    `signed_window`.
 
   The parameters (`Ktow`, `hh`, `AA`, `NN`, …) are astronomically large; they are only
   ever unfolded symbolically, never evaluated.
@@ -22,6 +24,7 @@
 import DRTables
 import DRDiagChecks
 import DRCap
+import DRTwo
 
 namespace DR
 namespace Cand
@@ -615,7 +618,28 @@ def InBand (q x : Nat) : Prop :=
     Uses Lemmas 2–6 and the late-start estimate. -/
 theorem two_intervals (q : Nat) :
     ∀ x, 1 ≤ x → x ≤ NN q → ∃ y, InBand q y ∧ OnRiver x y := by
-  sorry
+  have hk : 1024 ≤ Ktow q := Ktow_ge q
+  have hhk : hh q = 2 ^ kk q := rfl
+  have hAh : AA q = 2 ^ hh q := rfl
+  have hlin := lin_le_pow (kk q) (by unfold kk; omega)
+  have hlinh := lin_le_pow (hh q) (by rw [hhk]; omega)
+  rw [← hAh] at hlinh
+  have hc : cc q + 1 + hh q = AA q := by unfold cc; omega
+  have ha : aa q + 1 = 2 ^ (cc q - 1) := by
+    unfold aa; have := Nat.two_pow_pos (cc q - 1); omega
+  have hN : NN q = (4 * aa q + 1) * AA q * AA q := by
+    unfold NN; rw [Nat.pow_two, Nat.mul_assoc]
+  have hthird : third q = (4 * aa q + 3) * AA q * AA q := by
+    unfold third NN
+    rw [Nat.pow_two, Nat.mul_assoc (4 * aa q + 3), ← Nat.add_mul]
+  intro x hx1 hxN
+  obtain ⟨X', hr, hlo, hhi⟩ := two_common (kk q) (cc q) (aa q) (9 * kk q / 5) (by unfold kk; omega)
+    (by rw [← hhk, ← hAh]; exact hc) ha (special q).1 (by omega) x hx1
+    (by rw [← hhk, ← hAh, ← hN]; exact hxN)
+  refine ⟨X', ?_, hr⟩
+  rw [← hhk, ← hAh, ← hthird] at hlo hhi
+  unfold InBand
+  omega
 
 /-- **§5.2 (third interval).** Inside the third interval the band coordinate follows eq.
     `signed` with `K = h`, `e = 1`; `P₁(h)` merges all band points. -/

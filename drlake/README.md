@@ -36,9 +36,12 @@ Lean 4.19.0, core only (no Mathlib).
 - `DRCap.lean`: Lemma 3 (`asc`) and Lemma 5 (`cap`): admissible prefixes and `G(P − 1)`, the
   leaves `k = 16, 17` (below the diagonal, the `cap` check), the late-start estimate, and the
   recursion `k ≥ 18`.
+- `DRTwo.lean`: Section 5.1. Rows of an interval with prefix digit sum `c` (both signs follow
+  eq. `diag`), positive and negative excursions, the strengthened late start, the general phases
+  `gen1`, `gen2`, the starts of the two intervals and the generic theorem `two_common`.
 - `DRCand.lean`: the proof candidate (`A096303_candidate.tex`). `DR.Cand.conjecture :
-  ConjectureA` is proved from four `sorry` holes (Proposition 7 base and analytic window,
-  Section 5.1, 5.2); Lemmas 2–6 are proved.
+  ConjectureA` is proved from two `sorry` holes (Proposition 7 base `descent_base` and analytic
+  window `signed_window`); Lemmas 2–6 and Sections 5.1, 5.2 are proved.
   Axiom report in `CheckCand.lean` (not part of `check.sh`).
 - `Check.lean`: `#print axioms` for every main theorem.
 

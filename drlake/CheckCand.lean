@@ -66,6 +66,14 @@ import DRCand
 #print axioms DR.Cand.rows_dom
 #print axioms DR.Cand.third_common
 #print axioms DR.Cand.third_interval
+-- Section 5.1, stage 5b (proved; DRTwo)
+#print axioms DR.Cand.pos_exc
+#print axioms DR.Cand.neg_exc
+#print axioms DR.Cand.gen1
+#print axioms DR.Cand.gen2
+#print axioms DR.Cand.early_to_late
+#print axioms DR.Cand.two_common
+#print axioms DR.Cand.two_intervals
 -- depend on the holes (sorryAx expected)
 #print axioms DR.Cand.descent_step_e
 #print axioms DR.Cand.descent

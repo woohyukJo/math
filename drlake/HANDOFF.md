@@ -59,7 +59,7 @@
   - 원고 대비 차이: 보조정리 3의 J를 원고의 3p−1−⌈log 8p⌉ 대신 6p'+2로 잡음 (마지막 L걸음에서
     s(t) ≥ 3p'+2가 필요해서; p ≥ 16에서 7p'+4 ≤ 3p로 첫 교차 조건 성립). 보조정리 2 일반부의
     지수 반복은 ⌈7l/4⌉로 올림까지 추적 (4^t(3l_t+4) ≤ 7^t(3p+4)).
-  - 남은 구멍: `descent_base`, `signed_window`, `two_intervals`, `third_interval`
+  - 남은 구멍: `descent_base`, `signed_window` (5b 이후)
     (`return_diag`, `cap`은 4c, 4d에서 완성).
 
 - 2026-12-19 4단계 시작 (4a): `DRDiag.lean` (precompiled), `DRDiagChecks.lean`.
@@ -118,6 +118,21 @@
     음수 좌표 w = −1 − y는 Lemma 3 과정 (바닥 2h)이 행 전체에서 지배. 그래서 모든 행에서
     −1 − (2h)³ ≤ y ≤ h + 1.8k ⊂ (−A, A) (물리 식 유효), 행 A − U에서 P₁(h) 입력 범위.
   - `third_common` (k에 대해 일반형) → `third_interval`. Lemma 6 (`special`)을 5절 앞으로 옮김.
+- 2026-12-19 5b: §5.1 `two_intervals` 완성 (`DRTwo.lean`, 일반형 `two_common`). 5절 끝.
+  - 첫째·둘째 구간 접두 4a+1 = 2^{c+1} − 3, 4a+2 = 2(2^c − 1)의 자릿수 합이 모두 c라서,
+    행 q의 양수 좌표 v (점 P·A² + qA + A − 1 − v)는 시계 q, 음수 좌표 w (점 P·A² + qA − 1 − w)는
+    시계 q − 1로 둘 다 식 diag를 따름 (`pos_step`, `neg_step`). 부호 전환·행 넘김은 항등식.
+  - `pos_exc`: 양수 진입 y ≤ h → 행 A (y ≤ h + B, 초과분은 역순 과정 R₁(k) ≤ B가 지배) 또는
+    다음 음수 진입 w ≤ h. `neg_exc`: 음수 진입 → 양수 진입 / 행 넘김 음수 진입 / 행 A까지 지속.
+  - `gen1` (남은 행 수에 대한 강한 귀납): 행 A 지속 시 한 걸음 더. 늦은 시계(≥ 2^{6k+3})면
+    late start로 ≤ h³, 이르면 [A/2, A]를 덮으므로 Lemma 5 (`cap_of`)로 ≤ 7A/8.
+  - late start 강화: 블록 끝 한 걸음 전에도 2^p로 복귀 (`asc_ret_early`), 임의의 늦은 시계에서
+    시작해도 지배 (`late_bound`, `late_bound_end`). `gen2`의 지속 음수는 행 A에서 ≤ h.
+  - 둘째 구간 시작: 행 0, y ≥ A/8 − 1은 Lemma 4 (증가량 ≤ h + 1이라 첫 진입이 이미 늦음);
+    작은 양수는 행 ≤ 3에서 음수 (`small_neg`), 그 뒤 w ≥ i면 Lemma 4, 아니면 검사 early
+    (`early_to_late`). 진입: x ≤ N은 s(x) ≤ 2c라 N + [0, 2c]에 들어감 (`entry_reach`).
+  - 원고와 다른 점: 행 A에서 y = −1이 되는 경우(v_A = A)는 한 걸음 더 가서 y = h − 2로 처리.
+  - 남은 구멍: `descent_base`, `signed_window` (명제 7).
 
 ## 검토에서 확인된 사실
 - 유한 계산 전부 재현: 역순 표 끝값 384/3898/1657/2681/10987, 정방향 귀환 지수,
