@@ -20,6 +20,7 @@
   ever unfolded symbolically, never evaluated.
 -/
 import DRTables
+import DRDiagChecks
 
 namespace DR
 namespace Cand
@@ -60,17 +61,6 @@ theorem Ktow_pow (r : Nat) : ∃ d, 10 ≤ d ∧ Ktow r = 2 ^ d := by
   cases r with
   | zero => exact ⟨10, Nat.le_refl _, rfl⟩
   | succ r => exact ⟨Ktow r + 1, by have := Ktow_ge r; omega, rfl⟩
-
-/-! ## The diagonal recurrence (eq. `diag`) -/
-
-/-- One step of eq. `diag` at clock `i`: `v' = F(v) + 1 − s(i)` (meaningful for `v ≥ 0`). -/
-def diagStep (i : Nat) (v : Int) : Int :=
-  v + (s2 v.toNat : Int) + 1 - (s2 i : Int)
-
-/-- `diagRun a n v`: the state at clock `a + n` started from `v` at clock `a`. -/
-def diagRun (a : Nat) : Nat → Int → Int
-  | 0, v => v
-  | n + 1, v => diagRun (a + 1) n (diagStep a v)
 
 /-! ## The signed recurrence and `P_e(K)` (Section 4) -/
 

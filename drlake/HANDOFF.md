@@ -62,6 +62,17 @@
   - 남은 구멍: `descent_base`, `signed_window`, `two_intervals`, `third_interval`
     (+ 아직 안 쓰는 초안 `return_diag`, `cap`).
 
+- 2026-12-19 4단계 시작 (4a): `DRDiag.lean` (precompiled), `DRDiagChecks.lean`.
+  - diag 점화식 `diagStep`/`diagRun`을 DRCand에서 옮김. 국소 틀 C = Q·2^{k+1} + 2^k에서
+    식 cliff/below/after 항등식 증명 (`diag_cliff`, `diag_below`, `diag_after_pos/nonpos`), `diag_diagonal`.
+  - 유한 검사의 의미를 Prop으로 정의하고 건전성 증명 + native_decide:
+    `CarryGap k` (식 R/gap, `carry_all`: 32 ≤ k < 4096; 최소 여유 12, k = 32 재현),
+    `EarlyExit` (`early_all`), 역상 표 `predSet` (`inv_table`), `CapLeaf 16/17` (`cap_16/17`;
+    끝값 32767, 65535 재현). G는 `w17`(= wmax · 17, irreducible)로 계산.
+  - 남은 4단계: k ≥ 4096 carry (pivot D + 보조정리 2, "구간 시작점 H" 논법 필요), `short` 검사
+    (작은 올림, 국소 틀 평행이동), 체크포인트 전역 구성과 예외 상태 배제 (보조정리 4 본체),
+    보조정리 5 (`cap`), late-start 추정.
+
 ## 검토에서 확인된 사실
 - 유한 계산 전부 재현: 역순 표 끝값 384/3898/1657/2681/10987, 정방향 귀환 지수,
   carry(32 ≤ k < 4096) 최소 여유 12, 선행자 표 {64},{66},{67,68},{67,68},{69}×3,∅,

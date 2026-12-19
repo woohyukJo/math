@@ -33,6 +33,16 @@ import DRCand
 #print axioms DR.Cand.revlem_large
 #print axioms DR.Cand.special
 #print axioms DR.Cand.asc
+-- Section 3, stage 4a (local identities: proved; checks: native_decide)
+#print axioms DR.Cand.diag_cliff
+#print axioms DR.Cand.diag_below
+#print axioms DR.Cand.diag_after_pos
+#print axioms DR.Cand.diag_after_nonpos
+#print axioms DR.Cand.carry_all
+#print axioms DR.Cand.early_all
+#print axioms DR.Cand.inv_table
+#print axioms DR.Cand.cap_16
+#print axioms DR.Cand.cap_17
 -- depend on the holes (sorryAx expected)
 #print axioms DR.Cand.descent_step_e
 #print axioms DR.Cand.descent

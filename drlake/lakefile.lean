@@ -28,3 +28,10 @@ lean_lib DRCompare where
 
 @[default_target]
 lean_lib DRTables where
+
+@[default_target]
+lean_lib DRDiag where
+  precompileModules := true
+
+@[default_target]
+lean_lib DRDiagChecks where

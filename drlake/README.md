@@ -27,6 +27,9 @@ Lean 4.19.0, core only (no Mathlib).
 - `DRCompare.lean` (precompiled), `DRTables.lean`: Section 2 of the candidate. The cumulative
   maximum `G`, the pivot identity, the reverse/forward comparison processes, sound checkers for
   the finite tables (run by `native_decide` in `DRTables`), and Lemma 2's general part.
+- `DRDiag.lean` (precompiled), `DRDiagChecks.lean`: Section 3. The diagonal recurrence, the local
+  identities at a highest differing bit (eqs. `cliff`, `below`, `after`), and the finite checks
+  `carry`, `early`, the inverse table and `cap` with sound checkers.
 - `DRCand.lean`: the proof candidate (`A096303_candidate.tex`). `DR.Cand.conjecture :
   ConjectureA` is proved from four `sorry` holes (Proposition 7 base and analytic window,
   Section 5.1, 5.2); Lemmas 2, 3, 6 are proved; Lemmas 4, 5 are drafts.
