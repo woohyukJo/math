@@ -295,5 +295,135 @@ theorem capOk_sound (k : Nat) (hk : k ≤ 17) (h : capOk k = true) : CapLeaf k :
   rw [capGo_congr k (2 ^ k) (Nat.pow_le_pow_right (by decide) hk) _ 0 (-1 : Int) (by omega) (by omega)]
   exact h
 
+/-! ## Translation by a common prefix, and the checkpoint from `cliff` -/
+
+/-- A common prefix `Q·2^(k+1)` of clock and state does not change eq. `diag`. -/
+theorem diagStep_shift (Q k i v : Nat) (hi : i < 2 ^ (k + 1)) (hv : v < 2 ^ (k + 1)) :
+    diagStep (Q * 2 ^ (k + 1) + i) ((Q * 2 ^ (k + 1) + v : Nat) : Int) =
+      ((Q * 2 ^ (k + 1) : Nat) : Int) + diagStep i v := by
+  unfold diagStep
+  rw [Int.toNat_ofNat, Int.toNat_ofNat, s2_prefix Q (k + 1) v hv, s2_prefix Q (k + 1) i hi]
+  omega
+
+/-- Runs translate while clocks and states stay in `[0, 2^(k+1))`. -/
+theorem diagRun_shift (Q k : Nat) : ∀ n i (v : Int),
+    (∀ t, t < n → 0 ≤ diagRun i t v ∧ diagRun i t v < ((2 ^ (k + 1) : Nat) : Int) ∧
+      i + t < 2 ^ (k + 1)) →
+    diagRun (Q * 2 ^ (k + 1) + i) n (((Q * 2 ^ (k + 1) : Nat) : Int) + v) =
+      ((Q * 2 ^ (k + 1) : Nat) : Int) + diagRun i n v := by
+  intro n
+  induction n with
+  | zero => intro i v _; rfl
+  | succ n ih =>
+    intro i v h
+    obtain ⟨h0, h1, h2⟩ := h 0 (by omega)
+    simp only [diagRun, Nat.add_zero] at h0 h1 h2 ⊢
+    have e : ((Q * 2 ^ (k + 1) : Nat) : Int) + v = ((Q * 2 ^ (k + 1) + v.toNat : Nat) : Int) := by
+      omega
+    rw [e, diagStep_shift Q k i v.toNat h2 (by omega), show (v.toNat : Int) = v by omega,
+      show Q * 2 ^ (k + 1) + i + 1 = Q * 2 ^ (k + 1) + (i + 1) by omega]
+    apply ih
+    intro t ht
+    have := h (t + 1) (by omega)
+    simp only [diagRun] at this
+    exact ⟨this.1, this.2.1, by omega⟩
+
+/-- From `cliff`: if `u ≥ k − 1` or `z ≥ k − 2`, the next time is a checkpoint (`v ≥ i`). -/
+theorem cliff_checkpoint (Q k u z : Nat) (hu1 : 1 ≤ u) (hu : u ≤ 2 ^ k) (hz : z < 2 ^ k)
+    (hc : k ≤ u + 1 ∨ k ≤ z + 2) :
+    ((Q * 2 ^ (k + 1) + 2 ^ k - u + 1 : Nat) : Int) ≤
+      diagStep (Q * 2 ^ (k + 1) + 2 ^ k - u) ((Q * 2 ^ (k + 1) + 2 ^ k + z : Nat) : Int) := by
+  have h := diag_cliff Q k u z hu1 hu hz
+  have hC : u ≤ Q * 2 ^ (k + 1) + 2 ^ k := by omega
+  omega
+
+/-! ## Finite check `short` (Lemma 4, small carries `k < 32`)
+
+  Local frame `C = 2^k`: from `i = C − u`, `v = C + z` (`1 ≤ u ≤ k`, `0 ≤ z ≤ k`), after the first
+  step either `v ≥ i`, or the run stays in `[0, 2C)` with lag `i − v ≤ 36` until a checkpoint by
+  clock `C + 5`, except the single state `k = 6`, `(i, v) = (64, 60)`, reached only from
+  `u = 1, z = 0`. -/
+
+def ShortPass (k C : Nat) (exc : Prop) (i : Nat) (v : Int) : Prop :=
+  ∃ n, (∀ t, t < n → 0 ≤ diagRun i t v ∧ diagRun i t v < ((2 * C : Nat) : Int) ∧ i + t < 2 * C ∧
+      diagRun i t v < ((i + t : Nat) : Int) ∧ ((i + t : Nat) : Int) - diagRun i t v ≤ 36 ∧
+      i + t < C + 5) ∧
+    ((((i + n : Nat) : Int) ≤ diagRun i n v ∧ 0 ≤ diagRun i n v ∧
+        diagRun i n v < ((2 * C : Nat) : Int)) ∨
+      (exc ∧ k = 6 ∧ i + n = 64 ∧ diagRun i n v = 60))
+
+def shortLoop (k C : Nat) (exc : Bool) : Nat → Nat → Int → Bool
+  | 0, _, _ => false
+  | f + 1, i, v =>
+    if (i : Int) ≤ v then decide (0 ≤ v ∧ v < ((2 * C : Nat) : Int))
+    else decide (0 ≤ v ∧ v < ((2 * C : Nat) : Int) ∧ i < 2 * C ∧ (i : Int) - v ≤ 36) &&
+      (if k = 6 ∧ i = 64 ∧ v = 60 then exc
+       else decide (i < C + 5) && shortLoop k C exc f (i + 1) (diagStep i v))
+
+theorem shortLoop_sound (k C : Nat) (exc : Bool) :
+    ∀ f i v, shortLoop k C exc f i v = true → ShortPass k C (exc = true) i v := by
+  intro f
+  induction f with
+  | zero => intro i v h; simp [shortLoop] at h
+  | succ f ih =>
+    intro i v h
+    simp only [shortLoop] at h
+    split at h
+    · rename_i hiv
+      simp only [decide_eq_true_eq] at h
+      exact ⟨0, fun t ht => absurd ht (Nat.not_lt_zero _), Or.inl ⟨by simpa using hiv, h⟩⟩
+    · rename_i hiv
+      simp only [Bool.and_eq_true, decide_eq_true_eq] at h
+      obtain ⟨hr, hrest⟩ := h
+      split at hrest
+      · rename_i hexc
+        exact ⟨0, fun t ht => absurd ht (Nat.not_lt_zero _),
+          Or.inr ⟨hrest, hexc.1, by simpa using hexc.2.1, by simpa [diagRun] using hexc.2.2⟩⟩
+      · simp only [Bool.and_eq_true, decide_eq_true_eq] at hrest
+        obtain ⟨n, hpre, hfin⟩ := ih _ _ hrest.2
+        refine ⟨n + 1, fun t ht => ?_, ?_⟩
+        · cases t with
+          | zero => simp only [diagRun, Nat.add_zero]; omega
+          | succ t =>
+            have := hpre t (by omega)
+            simp only [diagRun]
+            rw [show i + (t + 1) = i + 1 + t by omega]
+            exact this
+        · simp only [diagRun]
+          rw [show i + (n + 1) = i + 1 + n by omega]
+          exact hfin
+
+def shortOk : Bool :=
+  (List.range 31).all fun a =>
+    (List.range (min (a + 1) (2 ^ (a + 1)))).all fun b =>
+      (List.range (min (a + 2) (2 ^ (a + 1)))).all fun z =>
+        if ((2 ^ (a + 1) - (b + 1) + 1 : Nat) : Int) ≤
+            diagStep (2 ^ (a + 1) - (b + 1)) ((2 ^ (a + 1) + z : Nat) : Int) then true
+        else decide (3 ≤ a + 1) &&
+          shortLoop (a + 1) (2 ^ (a + 1)) (a + 1 == 6 && b + 1 == 1 && z == 0) 60
+            (2 ^ (a + 1) - (b + 1) + 1)
+            (diagStep (2 ^ (a + 1) - (b + 1)) ((2 ^ (a + 1) + z : Nat) : Int))
+
+theorem shortOk_sound (h : shortOk = true) : ∀ k u z, 1 ≤ k → k ≤ 31 → 1 ≤ u → u ≤ k →
+    u ≤ 2 ^ k → z ≤ k → z < 2 ^ k →
+    ((2 ^ k - u + 1 : Nat) : Int) ≤ diagStep (2 ^ k - u) ((2 ^ k + z : Nat) : Int) ∨
+    (3 ≤ k ∧ ShortPass k (2 ^ k) (k = 6 ∧ u = 1 ∧ z = 0) (2 ^ k - u + 1)
+      (diagStep (2 ^ k - u) ((2 ^ k + z : Nat) : Int))) := by
+  intro k u z hk1 hk hu1 huk hu hzk hz
+  simp only [shortOk, List.all_eq_true, List.mem_range] at h
+  have := h (k - 1) (by omega) (u - 1) (by rw [show k - 1 + 1 = k by omega]; omega) z
+    (by rw [show k - 1 + 1 = k by omega]; omega)
+  rw [show k - 1 + 1 = k by omega, show u - 1 + 1 = u by omega] at this
+  split at this
+  · rename_i hc; exact Or.inl hc
+  · right
+    simp only [Bool.and_eq_true, decide_eq_true_eq] at this
+    refine ⟨this.1, ?_⟩
+    have hs := shortLoop_sound _ _ _ _ _ _ this.2
+    have e : ((k == 6 && u == 1 && z == 0) = true) = (k = 6 ∧ u = 1 ∧ z = 0) := by
+      simp [Bool.and_eq_true, beq_iff_eq, and_assoc]
+    rw [e] at hs
+    exact hs
+
 end Cand
 end DR
