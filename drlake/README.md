@@ -24,6 +24,9 @@ Lean 4.19.0, core only (no Mathlib).
   `theoremB_of_theoremA`, and `theoremC` (Theorem A for d = 1 implies that the number of river
   classes meeting [1, N] is 1 + o(log N)). Theorem A itself (H1, H3, H4) is a hypothesis here:
   its proof uses measure theory, which is outside core Lean.
+- `DRCand.lean`: skeleton of the proof candidate (`A096303_candidate.tex`). `DR.Cand.conjecture :
+  ConjectureA` is proved from four `sorry` holes (Proposition 7 base/step, Section 5.1, 5.2);
+  Lemmas 2–6 are stated as drafts. Axiom report in `CheckCand.lean` (not part of `check.sh`).
 - `Check.lean`: `#print axioms` for every main theorem.
 
 ## Status

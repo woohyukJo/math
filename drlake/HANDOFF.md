@@ -20,6 +20,18 @@
    `Lean.ofReduceBool` 제거. 가장 무거운 것은 기초 P₀(1024)
    ([-4096, 8192]의 12,289 상태, t = 32768 … 22755에서 {962}로 수렴).
 
+## 진행 기록
+- 2026-12-19 1단계 완료: `DRCand.lean` (lakefile 등록), 공리 보고는 `CheckCand.lean`
+  (`check.sh`는 이 파일을 안 읽으므로 sorry가 있어도 기존 검사는 통과).
+  - 증명됨(sorry 없음): `le_Ktow`, `le_NN`, `onRiver_trans`, `conjecture_of_commonPoints`,
+    그리고 구멍들로부터 `descent`, `descent_one`, `common_point`, `conjecture : ConjectureA`.
+  - 구멍(sorry): `descent_base`, `descent_step` (명제 7), `two_intervals` (5.1절, 띠 eq. band 도달),
+    `third_interval` (5.2절, P₁(h) ⇒ 공통점).
+  - 보조정리 2–6은 진술 초안만(`revlem_*`, `asc`, `return_diag`, `cap`, `special`), 아직 미사용.
+  - `conjecture_of_scales` 대신 "구간 [1,N]의 공통점 ⇒ ConjectureA"로 직접 연결했다
+    (BoxMerge를 거칠 필요가 없음).
+  - `signedStep` 정의는 verify.py `base`와 대조함: t = 32768…22755 후 표본 시작점 모두 962.
+
 ## 검토에서 확인된 사실
 - 유한 계산 전부 재현: 역순 표 끝값 384/3898/1657/2681/10987, 정방향 귀환 지수,
   carry(32 ≤ k < 4096) 최소 여유 12, 선행자 표 {64},{66},{67,68},{67,68},{69}×3,∅,

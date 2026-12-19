@@ -18,3 +18,6 @@ lean_lib DRLap where
 
 @[default_target]
 lean_lib DRDensity where
+
+@[default_target]
+lean_lib DRCand where
