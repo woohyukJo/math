@@ -4,19 +4,19 @@ OEIS A096303(이진 디지털 강, F(x) = x + s₂(x)의 궤도 합류) 증명 �
 Lean 4로 형식화한 것. 아래 경로와 명령은 모두 이 폴더 기준이다.
 
 ## 구조
-- `drlake/`: Lean 4.19.0 core only (Mathlib 없음) 프로젝트. 진행 상황과 다음 단계는 `drlake/HANDOFF.md`.
+- `lean/`: Lean 4.19.0 core only (Mathlib 없음) 프로젝트. 진행 상황과 다음 단계는 `lean/HANDOFF.md`.
   - `Statement.lean`: 명제만 담은 파일 (코어만, 증명 없음). `Main.lean` 이 이를 증명한다.
   - `DRCand.lean` 과 그 아래 `DRSigned`·`DRDescent`·`DRTwo`·`DRCap`·`DRReturn` 등: 증명 후보 형식화 (sorry 없음)
   - `DRPhase`·`DRCert`·`DRLap`·`DRDensity`: 이전 작업(환원 정리, 증서 등), 후보 증명은 쓰지 않음
 - `original(astra)/`: 처음 받은 원문 (수정하지 않고 보관). `A096303_candidate.tex`(증명 후보), `verify.py`(유한 검사)
 - `handoff/A096303/`: 인계 묶음 zip 을 푼 내용 (zip 자체는 git 이력에만 남김).
-  후보 PDF, 검토 기록 `b5b808d0-A096303_review_20261219.md`, 시험 코드 `cand/`, 초기 `drlake/`
+  후보 PDF, 검토 기록 `b5b808d0-A096303_review_20261219.md`, 시험 코드 `cand/`, 초기 `drlake/` (지금의 `lean/` 이전 이름)
 - `digest/`: 독립 점검·정리노트 작업공간 (digest1 = 가독화 Lean 완결판, 요약·논문 PDF)
 
-## 명령 (drlake/ 에서)
+## 명령 (lean/ 에서)
 - 빌드: `lake build` (Bash 에서는 먼저 `export PATH="$HOME/.elan/bin:$PATH"`)
 - 공리·sorry 검사 (최종 정리 `A096303.statement` 포함): `bash check.sh`
-  결과는 `drlake/axioms.txt`(Check.lean), `drlake/axioms_cand.txt`(CheckCand.lean)에 저장되고 함께 커밋한다.
+  결과는 `lean/axioms.txt`(Check.lean), `lean/axioms_cand.txt`(CheckCand.lean)에 저장되고 함께 커밋한다.
 - 후보 형식화 세부 공리 보고: `lake env lean CheckCand.lean`
 - 유한 검사 (이 폴더에서): `python -O` 없이 `python "original(astra)/verify.py"` (단언문이 켜져 있어야 함)
 
