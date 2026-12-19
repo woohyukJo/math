@@ -60,7 +60,7 @@
     s(t) ≥ 3p'+2가 필요해서; p ≥ 16에서 7p'+4 ≤ 3p로 첫 교차 조건 성립). 보조정리 2 일반부의
     지수 반복은 ⌈7l/4⌉로 올림까지 추적 (4^t(3l_t+4) ≤ 7^t(3p+4)).
   - 남은 구멍: `descent_base`, `signed_window`, `two_intervals`, `third_interval`
-    (+ 아직 안 쓰는 초안 `cap`; `return_diag`는 4c에서 완성).
+    (`return_diag`, `cap`은 4c, 4d에서 완성).
 
 - 2026-12-19 4단계 시작 (4a): `DRDiag.lean` (precompiled), `DRDiagChecks.lean`.
   - diag 점화식 `diagStep`/`diagRun`을 DRCand에서 옮김. 국소 틀 C = Q·2^{k+1} + 2^k에서
@@ -94,6 +94,22 @@
   - `return_core`: 체크포인트에서 B − t에 대한 강귀납. 원고 가정 m ≥ 32는 쓰이지 않아 뺌
     (C + 5 < B는 C + 2^k ≤ B와 k ≥ 3에서 나옴).
   - 남은 4단계: 보조정리 5 (`cap`)와 late-start 추정.
+- 2026-12-19 4d: 보조정리 5 완성 (`DRCap.lean`, `cap`은 sorry 없음). 4단계 끝.
+  - 보조정리 3(`asc_step`, `asc`)을 DRCand에서 `DRCap`으로 옮김 (cap이 쓰므로).
+  - 보조정리 4 일반화: 예외 배제를 가정 `NoExc`로 뺀 `return_core`/`return_from`, 식 diag가
+    a 이전 lo부터 성립할 때의 `no_exception_gen` (escape 시각 e ∈ [lo, a)는 `hearly`로 배제).
+  - 허용 접두 `Adm n` (홀수, 모든 잘림 n/2^l의 끝자리 0이 하나 이하 = 연속 0 없음), `adm_one`,
+    `adm_four` (4n+1), `s2_sub_adm` (d < 2^l이면 s(n−d) ≤ s(n)+l), `G_pred_adm`
+    (G(P−1) ≤ P − 2 + s(n) + k; 원고는 등호지만 상계만 필요).
+  - 잎 k = 16, 17: `leaf_below` (블록 안 v_i < i; 보조정리 4 일반형, 앞선 escape는 v_e < e+16과
+    G(P−1)로 v_{e+1} ≤ D+k < D+60), `capGo_snoc`, `leaf_mid` (cap 검사 `CapLeaf`와 연결).
+  - late start: `late_start` (FwdRet 0 H M J, b ≥ J면 2^b부터 바닥 H로 재시작한 diag 과정이
+    여러 블록에 걸쳐 M 이하), `asc_ret` (p ≥ 2, b ≥ 6p+3이면 보조정리 3 과정이 2^b에서 바닥으로;
+    마지막 H³ 시각에서 s(i) ≥ b − 3p), `late_params` (p = ⌊log(k+1)⌋+1; p = 5는 표 지수 9,
+    6 ≤ p ≤ 15는 표 지수를 p+6으로 올림, p ≥ 16은 6p+3).
+  - `mid_step` (k ≥ 18): 첫 교차는 2^{k−4−p} 이후, 이후 초과분은 late start로 ≤ H³ ≤ M/4.
+    `mid_all` (k ≥ 16, 2단계 귀납), `cap_of` (P = M = B/2, n = 1).
+  - 4단계 남은 것 없음. 남은 구멍: `descent_base`, `signed_window`, `two_intervals`, `third_interval`.
 
 ## 검토에서 확인된 사실
 - 유한 계산 전부 재현: 역순 표 끝값 384/3898/1657/2681/10987, 정방향 귀환 지수,

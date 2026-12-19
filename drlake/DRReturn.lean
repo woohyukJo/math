@@ -424,7 +424,7 @@ theorem predSet_range (l : Nat) (x : Int) (h1 : 57 ≤ l) (h2 : l ≤ 63) (h : x
     the run enters the inverse list from outside `[D, D + 128)` at some `e ∈ [D + 56, D + 62]`,
     `e ≥ a` by the initial margin. -/
 theorem escape (V : Nat → Int) (a Q : Nat) (hV : ∀ s, a ≤ s → V (s + 1) = diagStep s (V s))
-    (hmargin : a ≤ 56 ∨ (a : Int) + 16 ≤ V a) (ha : a ≤ Q * 128 + 63)
+    (hmargin : a ≤ Q * 128 + 56 ∨ a ≤ 56 ∨ (a : Int) + 16 ≤ V a) (ha : a ≤ Q * 128 + 63)
     (h63 : V (Q * 128 + 63) = ((Q * 128 + 64 : Nat) : Int)) :
     ∃ e, a ≤ e ∧ Q * 128 + 56 ≤ e ∧ e ≤ Q * 128 + 62 ∧
       (V e < ((Q * 128 : Nat) : Int) ∨ ((Q * 128 + 128 : Nat) : Int) ≤ V e) ∧
@@ -485,14 +485,21 @@ theorem escape (V : Nat → Int) (a Q : Nat) (hV : ∀ s, a ≤ s → V (s + 1) 
       omega
 
 /-- **The exceptional state is never reached.** At the checkpoint `t = D + 63` with `v_t = D + 64`
-    (`k = 6`, `u = 1`, `z = 0`), the escape time `e` contradicts the recorded history. -/
-theorem no_exception (V : Nat → Int) (m a Q : Nat)
-    (hV : ∀ s, a ≤ s → V (s + 1) = diagStep s (V s))
-    (hmargin : a ≤ 56 ∨ (a : Int) + 16 ≤ V a) (ha : a ≤ Q * 128 + 63)
+    (`k = 6`, `u = 1`, `z = 0`), the escape time `e` contradicts the recorded history. The run
+    follows eq. `diag` from `lo ≤ a`; escape times in `[lo, a)` are excluded by `hearly`. -/
+theorem no_exception_gen (V : Nat → Int) (m lo a Q : Nat)
+    (hV : ∀ s, lo ≤ s → V (s + 1) = diagStep s (V s)) (hla : lo ≤ a)
+    (hlo : lo ≤ Q * 128 + 56 ∨ lo ≤ 56 ∨ (lo : Int) + 16 ≤ V lo)
+    (hearly : ∀ e, lo ≤ e → e < a → Q * 128 + 56 ≤ e → e ≤ Q * 128 + 62 →
+      (V e < ((Q * 128 : Nat) : Int) ∨ ((Q * 128 + 128 : Nat) : Int) ≤ V e) →
+      ((Q * 128 + 60 : Nat) : Int) ≤ V (e + 1) → V (e + 1) ≤ ((Q * 128 + 69 : Nat) : Int) → False)
+    (ha : a ≤ Q * 128 + 63)
     (h63 : V (Q * 128 + 63) = ((Q * 128 + 64 : Nat) : Int))
     (hH : Hist V a (Q * 128 + 63))
     (hr : ∀ e, a ≤ e → e ≤ Q * 128 + 63 → 0 ≤ V e ∧ V e < ((2 ^ m : Nat) : Int)) : False := by
-  obtain ⟨e, h1, h2, h3, h4, h5, h6⟩ := escape V a Q hV hmargin ha h63
+  obtain ⟨e, h0, h2, h3, h4, h5, h6⟩ := escape V lo Q hV hlo (by omega) h63
+  rcases Nat.lt_or_ge e a with hea | h1
+  · exact hearly e h0 hea h2 h3 h4 h5 h6
   rcases hH e h1 (by omega) with hl | ⟨c', X, j1, j2, j3, j4⟩ | ⟨hce, hnp⟩
   · omega
   · have hX : X * 2 ^ 32 = 128 * (X * 2 ^ 25) := by
@@ -522,10 +529,25 @@ theorem no_exception (V : Nat → Int) (m a Q : Nat)
       ((V e).toNat - (Q' * 2 ^ (k' + 1) + 2 ^ k')) (by omega) (by omega) (by omega)
     rw [show Q' * 2 ^ (k' + 1) + 2 ^ k' - (Q' * 2 ^ (k' + 1) + 2 ^ k' - e) = e by omega,
       show Q' * 2 ^ (k' + 1) + 2 ^ k' + ((V e).toNat - (Q' * 2 ^ (k' + 1) + 2 ^ k')) = (V e).toNat by omega,
-      show (((V e).toNat : Nat) : Int) = V e by omega, ← hV e h1] at hcl
+      show (((V e).toNat : Nat) : Int) = V e by omega, ← hV e (by omega)] at hcl
     generalize Q' * 2 ^ (k' - 6) + 2 ^ (k' - 7) = Y at hC128
     apply hnp
     refine ⟨Q', k', hf0, ?_, ?_, ?_⟩ <;> omega
+
+theorem no_exception (V : Nat → Int) (m a Q : Nat)
+    (hV : ∀ s, a ≤ s → V (s + 1) = diagStep s (V s))
+    (hmargin : a ≤ 56 ∨ (a : Int) + 16 ≤ V a) (ha : a ≤ Q * 128 + 63)
+    (h63 : V (Q * 128 + 63) = ((Q * 128 + 64 : Nat) : Int))
+    (hH : Hist V a (Q * 128 + 63))
+    (hr : ∀ e, a ≤ e → e ≤ Q * 128 + 63 → 0 ≤ V e ∧ V e < ((2 ^ m : Nat) : Int)) : False :=
+  no_exception_gen V m a a Q hV (Nat.le_refl a) (Or.inr hmargin)
+    (fun e h1 h2 => absurd h2 (by omega)) ha h63 hH hr
+
+/-- The hypothesis of `return_core` that excludes the exceptional state. -/
+def NoExc (V : Nat → Int) (m a : Nat) : Prop :=
+  ∀ Q, a ≤ Q * 128 + 63 → V (Q * 128 + 63) = ((Q * 128 + 64 : Nat) : Int) →
+    Hist V a (Q * 128 + 63) →
+    (∀ e, a ≤ e → e ≤ Q * 128 + 63 → 0 ≤ V e ∧ V e < ((2 ^ m : Nat) : Int)) → False
 
 /-! ## The construction of checkpoints -/
 
@@ -537,8 +559,7 @@ theorem frame_pow32 (Q k : Nat) (hk : 32 ≤ k) :
 /-- From a checkpoint `t < B` (`B = 2^m`) with the history recorded, the run exits `[0, B)`
     upward at a clock `≤ B`. Strong induction on `B − t`. -/
 theorem return_core (V : Nat → Int) (m a : Nat)
-    (hV : ∀ s, a ≤ s → V (s + 1) = diagStep s (V s))
-    (hmargin : a ≤ 56 ∨ (a : Int) + 16 ≤ V a) :
+    (hV : ∀ s, a ≤ s → V (s + 1) = diagStep s (V s)) (hexc : NoExc V m a) :
     ∀ d t, 2 ^ m - t = d → a ≤ t → t < 2 ^ m → (t : Int) ≤ V t → V t < ((2 ^ m : Nat) : Int) →
       Hist V a t → (∀ e, a ≤ e → e ≤ t → 0 ≤ V e ∧ V e < ((2 ^ m : Nat) : Int)) →
       ∃ c, a ≤ c ∧ c ≤ 2 ^ m ∧ ((2 ^ m : Nat) : Int) ≤ V c ∧
@@ -601,7 +622,7 @@ theorem return_core (V : Nat → Int) (m a : Nat)
             rw [show (2 : Nat) ^ (6 + 1) = 128 from rfl, show (2 : Nat) ^ 6 = 64 from rfl]
           rw [e1] at hH hr hat hVz
           rw [e2] at hVz
-          exact no_exception V m a Q hV hmargin hat hVz hH hr
+          exact hexc Q hat hVz hH hr
         · apply adv c' h1 (by omega) h2
           · intro e he1 he2
             rcases Nat.lt_or_ge (Q * 2 ^ (k + 1) + 2 ^ k - u) e with h | h
@@ -670,7 +691,8 @@ theorem return_of_margin (m a : Nat) (v : Int) (ha : a < 2 ^ m)
     show diagRun a (a - a) v = v
     rw [Nat.sub_self]; rfl
   obtain ⟨c, h1, h2, h3, h4⟩ := return_core (fun t => diagRun a (t - a) v) m a hstep
-    (by rw [h0]; exact hmargin) (2 ^ m - a) a rfl (Nat.le_refl _) ha (by rw [h0]; exact hv)
+    (fun Q => no_exception (fun t => diagRun a (t - a) v) m a Q hstep (by rw [h0]; exact hmargin))
+    (2 ^ m - a) a rfl (Nat.le_refl _) ha (by rw [h0]; exact hv)
     (by rw [h0]; exact hvB) (fun e h1 h2 => absurd h2 (by omega))
     (fun e h1 h2 => by rw [show e = a by omega, h0]; omega)
   refine ⟨c - a, by omega, ?_, fun j hj => ?_⟩
@@ -678,6 +700,14 @@ theorem return_of_margin (m a : Nat) (v : Int) (ha : a < 2 ^ m)
   · have := h4 (a + j) (by omega) (by omega)
     simp only [Nat.add_sub_cancel_left] at this
     exact this
+
+/-- Lemma 4 for a general run `V` following eq. `diag` from `a`, with the exception excluded. -/
+theorem return_from (V : Nat → Int) (m a : Nat) (hV : ∀ s, a ≤ s → V (s + 1) = diagStep s (V s))
+    (hexc : NoExc V m a) (ha : a < 2 ^ m) (hv : (a : Int) ≤ V a) (hvB : V a < ((2 ^ m : Nat) : Int)) :
+    ∃ c, a ≤ c ∧ c ≤ 2 ^ m ∧ ((2 ^ m : Nat) : Int) ≤ V c ∧
+      ∀ e, a ≤ e → e < c → 0 ≤ V e ∧ V e < ((2 ^ m : Nat) : Int) :=
+  return_core V m a hV hexc (2 ^ m - a) a rfl (Nat.le_refl _) ha hv hvB
+    (fun e h1 h2 => absurd h2 (by omega)) (fun e h1 h2 => by rw [show e = a by omega]; omega)
 
 end Cand
 end DR

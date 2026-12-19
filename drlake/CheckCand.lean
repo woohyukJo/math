@@ -54,6 +54,13 @@ import DRCand
 #print axioms DR.Cand.small_pass
 #print axioms DR.Cand.no_exception
 #print axioms DR.Cand.return_diag
+-- Lemma 5, stage 4d (proved; native checks: cap, forward tables, and Lemma 4's)
+#print axioms DR.Cand.G_pred_adm
+#print axioms DR.Cand.leaf_mid
+#print axioms DR.Cand.late_start
+#print axioms DR.Cand.asc_ret
+#print axioms DR.Cand.mid_step
+#print axioms DR.Cand.cap
 -- depend on the holes (sorryAx expected)
 #print axioms DR.Cand.descent_step_e
 #print axioms DR.Cand.descent

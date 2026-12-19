@@ -33,9 +33,12 @@ Lean 4.19.0, core only (no Mathlib).
 - `DRReturn.lean`: Lemma 4 (return to the diagonal). Frames at the highest differing bit,
   priority and small passages, the history invariant with the escape argument excluding the
   exceptional state, and the strong induction over checkpoints (`return_of_margin`).
+- `DRCap.lean`: Lemma 3 (`asc`) and Lemma 5 (`cap`): admissible prefixes and `G(P − 1)`, the
+  leaves `k = 16, 17` (below the diagonal, the `cap` check), the late-start estimate, and the
+  recursion `k ≥ 18`.
 - `DRCand.lean`: the proof candidate (`A096303_candidate.tex`). `DR.Cand.conjecture :
   ConjectureA` is proved from four `sorry` holes (Proposition 7 base and analytic window,
-  Section 5.1, 5.2); Lemmas 2, 3, 4, 6 are proved; Lemma 5 is a draft.
+  Section 5.1, 5.2); Lemmas 2–6 are proved.
   Axiom report in `CheckCand.lean` (not part of `check.sh`).
 - `Check.lean`: `#print axioms` for every main theorem.
 

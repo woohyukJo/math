@@ -13,15 +13,15 @@
   * Everything between those holes and `ConjectureA` is proved here:
     `descent`, `descent_one`, `common_point`, `conjecture_of_commonPoints`, `conjecture`.
   * Lemmas 2, 3, 6 are proved (`revlem_table`, `revlem_mid`, `revlem_large`, `asc`, `special`;
-    finite checks by `native_decide`). Lemmas 4, 5 are stated at the end as drafts (`sorry`,
-    not yet used); their statements will be revised when the Section 5 holes consume them.
+    finite checks by `native_decide`). Lemmas 4, 5 are proved (`return_diag`, `cap`; in `DRReturn`,
+    `DRCap`) but not yet used; their statements may be revised when the Section 5 holes consume them.
 
   The parameters (`Ktow`, `hh`, `AA`, `NN`, …) are astronomically large; they are only
   ever unfolded symbolically, never evaluated.
 -/
 import DRTables
 import DRDiagChecks
-import DRReturn
+import DRCap
 
 namespace DR
 namespace Cand
@@ -374,134 +374,8 @@ theorem conjecture : ConjectureA :=
 /-! ## Lemmas 2–6
 
   Lemma 2: `revlem_table` (`DRTables`), `revlem_large` (`DRCompare`), `revlem_mid` (below).
-  Lemma 3: `asc` (below). Lemma 6: `special` (below). Lemmas 4, 5 are drafts (`sorry`, not yet
-  referenced by `conjecture`). -/
-
-/-- **Lemma 3, induction step at `p ≥ 16`.** Pivot `P = 2^(3p−1)`, `J = 6p' + 2`: first
-    crossing up to time `2^J`; on each `[2^j, 2^(j+1))` the excess over `P` is dominated by
-    the process at floor `2^p'`, which is back at its floor by time `2^j`. -/
-theorem asc_step (p p' : Nat) (hp : 16 ≤ p) (h2 : 2 ≤ p')
-    (h3 : 3 * p < 2 ^ p') (h7 : 7 * p' + 4 ≤ 3 * p)
-    (IH : ∀ i, ascRun (2 ^ p') i ≤ (2 ^ p') ^ 3) : ∀ i, ascRun (2 ^ p) i ≤ (2 ^ p) ^ 3 := by
-  have hL : (2 ^ p') ^ 3 = 2 ^ (3 * p') := by rw [← Nat.pow_mul, Nat.mul_comm]
-  have hH3 : (2 ^ p) ^ 3 = 2 ^ (3 * p) := by rw [← Nat.pow_mul, Nat.mul_comm]
-  rw [hL] at IH
-  rw [hH3]
-  have pw := fun (a b : Nat) (h : a ≤ b) => Nat.pow_le_pow_right (show 0 < 2 by decide) h
-  have pred : ∀ n, 1 ≤ n → 2 ^ n = 2 * 2 ^ (n - 1) := by
-    intro n hn
-    have e : n = (n - 1) + 1 := by omega
-    conv => lhs; rw [e]
-    rw [Nat.pow_succ]; omega
-  have hP2 := pred (3 * p) (by omega)
-  have hP1 : 2 ^ (3 * p - 1) = 2 * 2 ^ (3 * p - 2) := by
-    rw [pred (3 * p - 1) (by omega), show 3 * p - 1 - 1 = 3 * p - 2 by omega]
-  have hHle := pw p (3 * p - 2) (by omega)
-  have hpos := Nat.two_pow_pos (3 * p - 2)
-  have hLle := pw (3 * p') (3 * p - 2) (by omega)
-  have hpp' := pw p' (3 * p') (by omega)
-  have hL1 : 2 ^ (3 * p' + 1) = 2 * 2 ^ (3 * p') := by rw [Nat.pow_succ]; omega
-  have hJ : 3 * p * 2 ^ (6 * p' + 2) ≤ 2 ^ (3 * p - 2) := by
-    have e : 2 ^ p' * 2 ^ (6 * p' + 2) = 2 ^ (7 * p' + 2) := by
-      rw [← Nat.pow_add]; congr 1; omega
-    have := Nat.mul_le_mul_right (2 ^ (6 * p' + 2)) (Nat.le_of_lt h3)
-    have := pw (7 * p' + 2) (3 * p - 2) (by omega)
-    omega
-  -- first crossing: increments ≤ 3p below 2^(3p)
-  have first : ∀ i, 2 ^ p + 3 * p * i < 2 ^ (3 * p) → ascRun (2 ^ p) i ≤ 2 ^ p + 3 * p * i := by
-    intro i
-    induction i with
-    | zero => intro _; simp [ascRun]
-    | succ i ih =>
-      intro h
-      have e : 3 * p * (i + 1) = 3 * p * i + 3 * p := Nat.mul_succ _ _
-      have hz := ih (by omega)
-      have hG := G_le_add (ascRun (2 ^ p) i) (3 * p) (by omega)
-      simp only [ascRun]
-      omega
-  -- the small process is back at its floor at every time 2^j, j ≥ 6p' + 2
-  have ret : ∀ j, 6 * p' + 2 ≤ j → ascRun (2 ^ p') (2 ^ j) ≤ 2 ^ p' := by
-    intro j hj
-    have hLj := pw (3 * p') j (by omega)
-    have key : ∀ m, m ≤ 2 ^ (3 * p') →
-        ascRun (2 ^ p') (2 ^ j - 2 ^ (3 * p') + m) ≤ max (2 ^ p') (2 ^ (3 * p') - m) := by
-      intro m
-      induction m with
-      | zero => intro _; have := IH (2 ^ j - 2 ^ (3 * p')); simp only [Nat.add_zero]; omega
-      | succ m ih =>
-        intro hm
-        have hX := ih (by omega)
-        rw [show 2 ^ j - 2 ^ (3 * p') + (m + 1) = (2 ^ j - 2 ^ (3 * p') + m) + 1 by omega]
-        simp only [ascRun]
-        have hw := s2_le_of_lt_pow (3 * p') (2 ^ (3 * p') - 1 - m) (by omega)
-        have hc := s2_compl j (2 ^ (3 * p') - 1 - m) (by omega)
-        rw [show 2 ^ j - 1 - (2 ^ (3 * p') - 1 - m) = 2 ^ j - 2 ^ (3 * p') + m by omega] at hc
-        generalize ascRun (2 ^ p') (2 ^ j - 2 ^ (3 * p') + m) = X at hX ⊢
-        have hG := G_le_add X (3 * p' + 1) (by omega)
-        omega
-    have := key (2 ^ (3 * p')) (Nat.le_refl _)
-    rw [show 2 ^ j - 2 ^ (3 * p') + 2 ^ (3 * p') = 2 ^ j by omega] at this
-    omega
-  -- inside [2^j, 2^(j+1)): the excess over P = 2^(3p−1) is dominated by the small process
-  have interval : ∀ j, 6 * p' + 2 ≤ j → ascRun (2 ^ p) (2 ^ j) ≤ 2 ^ (3 * p - 1) + 2 ^ p' →
-      ∀ t, t ≤ 2 ^ j → ascRun (2 ^ p) (2 ^ j + t) ≤ 2 ^ (3 * p - 1) + ascRun (2 ^ p') t := by
-    intro j hj h0 t
-    induction t with
-    | zero => intro _; exact h0
-    | succ t ih =>
-      intro ht
-      have hZ := ih (by omega)
-      have hX := IH t
-      rw [← Nat.add_assoc]
-      simp only [ascRun]
-      rw [s2_add_pow j t (by omega)]
-      generalize ascRun (2 ^ p) (2 ^ j + t) = Z at hZ ⊢
-      generalize ascRun (2 ^ p') t = X at hZ hX ⊢
-      have hGZ : G Z ≤ G (1 * 2 ^ (3 * p - 1) + X) := G_mono (by omega)
-      rw [pivot 1 (3 * p - 1) X (Nat.le_refl 1) (by omega), Nat.one_mul, s2_pow] at hGZ
-      have hGP := G_pow_sub_one (3 * p - 1)
-      omega
-  have dbl : ∀ e, ascRun (2 ^ p) (2 ^ (6 * p' + 2 + e)) ≤ 2 ^ (3 * p - 1) + 2 ^ p' := by
-    intro e
-    induction e with
-    | zero => have := first (2 ^ (6 * p' + 2)) (by omega); simp only [Nat.add_zero]; omega
-    | succ e ih =>
-      have hj : 2 ^ (6 * p' + 2 + (e + 1)) = 2 ^ (6 * p' + 2 + e) + 2 ^ (6 * p' + 2 + e) := by
-        rw [← Nat.add_assoc, Nat.pow_succ]; omega
-      rw [hj]
-      have := interval _ (by omega) ih _ (Nat.le_refl _)
-      have := ret (6 * p' + 2 + e) (by omega)
-      omega
-  intro i
-  by_cases hi : i ≤ 2 ^ (6 * p' + 2)
-  · have hm := Nat.mul_le_mul_left (3 * p) hi
-    have := first i (by omega)
-    omega
-  · have hi0 : i ≠ 0 := by intro h; rw [h] at hi; exact hi (Nat.zero_le _)
-    have h1 := Nat.log2_self_le hi0
-    have h2 := @Nat.lt_log2_self i
-    generalize Nat.log2 i = j at h1 h2
-    have hj2 : 2 ^ (j + 1) = 2 * 2 ^ j := by rw [Nat.pow_succ]; omega
-    have hjJ : 6 * p' + 2 ≤ j := by
-      rcases Nat.lt_or_ge j (6 * p' + 2) with h | h
-      · have := pw (j + 1) (6 * p' + 2) (by omega); omega
-      · exact h
-    have h0 := dbl (j - (6 * p' + 2))
-    rw [show 6 * p' + 2 + (j - (6 * p' + 2)) = j by omega] at h0
-    have := interval j hjJ h0 (i - 2 ^ j) (by omega)
-    rw [show 2 ^ j + (i - 2 ^ j) = i by omega] at this
-    have := IH (i - 2 ^ j)
-    omega
-
-/-- **Lemma 3.** `H = 2^p`, `p ≥ 2` ⇒ `Z_i ≤ H³` for all `i`: strong induction on `p`;
-    the cases `p ≤ 15` are the `forward` checks (`asc_small`, `native_decide`). -/
-theorem asc (p : Nat) (hp : 2 ≤ p) : ∀ i, ascRun (2 ^ p) i ≤ (2 ^ p) ^ 3 := by
-  induction p using Nat.strongRecOn with
-  | ind p ih =>
-    by_cases h : p ≤ 15
-    · exact asc_small p hp h
-    · obtain ⟨p', h2, hpp, h3, h7⟩ := asc_params p (by omega)
-      exact asc_step p p' (by omega) h2 h3 h7 (ih p' (by omega) h2)
+  Lemma 3: `asc` (`DRCap`). Lemma 4: `return_diag` (`DRReturn`). Lemma 5: `cap` (`DRCap`).
+  Lemma 6: `special` (below). Lemmas 4, 5 are not yet referenced by `conjecture`. -/
 
 /-- **Lemma 4 (return to the diagonal).** `B = 2^m`, `0 ≤ a < B`, `a ≤ v_a < B`,
     `a ≤ 56 ∨ v_a ≥ a + 16` ⇒ the first exit from `[0, B)` is upward, at a clock `≤ B`.
@@ -516,8 +390,8 @@ theorem return_diag (m a : Nat) (v : Int) (ha : a < 2 ^ m)
 theorem cap (m : Nat) (v : Int) (hm : 32 ≤ m)
     (hin : ∀ j, j ≤ 2 ^ m / 2 →
       0 ≤ diagRun (2 ^ m / 2) j v ∧ diagRun (2 ^ m / 2) j v < (2 ^ m : Nat)) :
-    8 * diagRun (2 ^ m / 2) (2 ^ m / 2) v ≤ 7 * ((2 ^ m : Nat) : Int) := by
-  sorry
+    8 * diagRun (2 ^ m / 2) (2 ^ m / 2) v ≤ 7 * ((2 ^ m : Nat) : Int) :=
+  cap_of m v hm hin
 
 /-- Lemma 6 for `k = 2^u + 1`: subtract the pivot `2^u` (resp. `2^(u+1)` for `2k`); the
     excess is dominated by the process at floor `u + 3` and coefficient 2. -/
