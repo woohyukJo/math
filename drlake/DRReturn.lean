@@ -327,5 +327,357 @@ theorem priority_pass (V : Nat → Int) (Q k u z : Nat) (hk : 32 ≤ k) (hu1 : 1
       with rfl | rfl | rfl | rfl | rfl <;> omega
   · exact before t ht1 h
 
+/-! ## Small passages, the escape argument and the construction -/
+
+theorem run_of_step (V : Nat → Int) (lo : Nat) (hV : ∀ t, lo ≤ t → V (t + 1) = diagStep t (V t)) :
+    ∀ j s, lo ≤ s → V (s + j) = diagRun s j (V s) := by
+  intro j
+  induction j with
+  | zero => intro s _; rfl
+  | succ j ih =>
+    intro s hs
+    rw [show s + (j + 1) = (s + 1) + j by omega, ih (s + 1) (by omega), hV s hs]
+    rfl
+
+/-- **Small passage** (`k < 32`, a loss at the first step): the check `short`, translated by the
+    common prefix `Q·2^(k+1)`. Either the exceptional input, or a checkpoint `c'` with every state
+    in between nonnegative and lagging by at most 36. -/
+theorem small_pass (V : Nat → Int) (Q k u z : Nat) (hk : k < 32) (hu1 : 1 ≤ u) (hu : u ≤ 2 ^ k)
+    (hz : z < 2 ^ k)
+    (hV : ∀ t, Q * 2 ^ (k + 1) + 2 ^ k - u ≤ t → V (t + 1) = diagStep t (V t))
+    (hVc : V (Q * 2 ^ (k + 1) + 2 ^ k - u) = ((Q * 2 ^ (k + 1) + 2 ^ k + z : Nat) : Int))
+    (hloss : V (Q * 2 ^ (k + 1) + 2 ^ k - u + 1) <
+      ((Q * 2 ^ (k + 1) + 2 ^ k - u + 1 : Nat) : Int)) :
+    (k = 6 ∧ u = 1 ∧ z = 0) ∨
+    ∃ c', Q * 2 ^ (k + 1) + 2 ^ k - u < c' ∧ (c' : Int) ≤ V c' ∧
+      V c' < ((Q * 2 ^ (k + 1) + 2 ^ (k + 1) : Nat) : Int) ∧
+      ∀ e, Q * 2 ^ (k + 1) + 2 ^ k - u < e → e < c' →
+        0 ≤ V e ∧ V e < e ∧ (e : Int) - V e ≤ 36 := by
+  have hp : 2 ^ (k + 1) = 2 * 2 ^ k := by rw [Nat.pow_succ]; omega
+  have hV1 := hV _ (Nat.le_refl _)
+  rw [hVc] at hV1
+  have hnc : ¬ (k ≤ u + 1 ∨ k ≤ z + 2) := by
+    intro hc
+    have := cliff_checkpoint Q k u z hu1 hu hz hc
+    rw [← hV1] at this
+    omega
+  have hsh0 : diagStep (Q * 2 ^ (k + 1) + 2 ^ k - u) ((Q * 2 ^ (k + 1) + 2 ^ k + z : Nat) : Int) =
+      ((Q * 2 ^ (k + 1) : Nat) : Int) + diagStep (2 ^ k - u) ((2 ^ k + z : Nat) : Int) := by
+    rw [show Q * 2 ^ (k + 1) + 2 ^ k - u = Q * 2 ^ (k + 1) + (2 ^ k - u) by omega,
+      show Q * 2 ^ (k + 1) + 2 ^ k + z = Q * 2 ^ (k + 1) + (2 ^ k + z) by omega]
+    exact diagStep_shift Q k _ _ (by omega) (by omega)
+  rw [hsh0] at hV1
+  rcases short_all k u z (by omega) (by omega) hu1 (by omega) hu (by omega) hz with h | ⟨_, hsp⟩
+  · exfalso; rw [hV1] at hloss; omega
+  obtain ⟨n, hpre, hfin⟩ := hsp
+  generalize diagStep (2 ^ k - u) ((2 ^ k + z : Nat) : Int) = w at hV1 hpre hfin
+  have hrun : ∀ j, j ≤ n → V (Q * 2 ^ (k + 1) + 2 ^ k - u + 1 + j) =
+      ((Q * 2 ^ (k + 1) : Nat) : Int) + diagRun (2 ^ k - u + 1) j w := by
+    intro j hj
+    rw [run_of_step V _ hV j _ (by omega), hV1,
+      show Q * 2 ^ (k + 1) + 2 ^ k - u + 1 = Q * 2 ^ (k + 1) + (2 ^ k - u + 1) by omega]
+    apply diagRun_shift Q k j
+    intro t ht
+    have := hpre t (by omega)
+    omega
+  rcases hfin with ⟨f1, f2, f3⟩ | ⟨hex, -⟩
+  · right
+    have hn := hrun n (Nat.le_refl _)
+    refine ⟨Q * 2 ^ (k + 1) + 2 ^ k - u + 1 + n, by omega, by omega, by omega, fun e he1 he2 => ?_⟩
+    have hj := hrun (e - (Q * 2 ^ (k + 1) + 2 ^ k - u + 1)) (by omega)
+    rw [show Q * 2 ^ (k + 1) + 2 ^ k - u + 1 + (e - (Q * 2 ^ (k + 1) + 2 ^ k - u + 1)) = e by omega]
+      at hj
+    have := hpre (e - (Q * 2 ^ (k + 1) + 2 ^ k - u + 1)) (by omega)
+    omega
+  · left; exact hex
+
+/-! ## History and the escape argument -/
+
+/-- The priority rule applies at the checkpoint `e`. -/
+def PriorityAt (V : Nat → Int) (e : Nat) : Prop :=
+  ∃ Q k, IsFrame e (V e).toNat Q k ∧ 32 ≤ k ∧ Q * 2 ^ (k + 1) + 2 ^ k ≤ e + k + 16 ∧
+    V (e + 1) < ((Q * 2 ^ (k + 1) + 2 ^ k : Nat) : Int)
+
+/-- What the construction up to the checkpoint `t` records about an earlier time `e`: inside a
+    small passage (lag in `(0, 36]`), inside a priority passage (ending by `t`, at most five
+    after a multiple of `2^32`), or an inspected checkpoint where the priority rule did not apply. -/
+def HistAt (V : Nat → Int) (e t : Nat) : Prop :=
+  (V e < e ∧ (e : Int) - V e ≤ 36) ∨
+  (∃ c' X, e < c' ∧ c' ≤ t ∧ X * 2 ^ 32 ≤ c' ∧ c' ≤ X * 2 ^ 32 + 5) ∨
+  ((e : Int) ≤ V e ∧ ¬ PriorityAt V e)
+
+def Hist (V : Nat → Int) (a t : Nat) : Prop := ∀ e, a ≤ e → e < t → HistAt V e t
+
+theorem HistAt.mono {V : Nat → Int} {e t t' : Nat} (h : HistAt V e t) (ht : t ≤ t') :
+    HistAt V e t' := by
+  rcases h with h | ⟨c', X, h1, h2, h3, h4⟩ | h
+  · exact Or.inl h
+  · exact Or.inr (Or.inl ⟨c', X, h1, by omega, h3, h4⟩)
+  · exact Or.inr (Or.inr h)
+
+theorem predSet_range (l : Nat) (x : Int) (h1 : 57 ≤ l) (h2 : l ≤ 63) (h : x ∈ predSet l) :
+    60 ≤ x ∧ x ≤ 69 := by
+  rcases (show l = 57 ∨ l = 58 ∨ l = 59 ∨ l = 60 ∨ l = 61 ∨ l = 62 ∨ l = 63 by omega)
+    with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> simp [predSet] at h <;> omega
+
+/-- **Eq. `escape`.** Before the exceptional state (`D = Q·128`, state `D + 64` at clock `D + 63`)
+    the run enters the inverse list from outside `[D, D + 128)` at some `e ∈ [D + 56, D + 62]`,
+    `e ≥ a` by the initial margin. -/
+theorem escape (V : Nat → Int) (a Q : Nat) (hV : ∀ s, a ≤ s → V (s + 1) = diagStep s (V s))
+    (hmargin : a ≤ 56 ∨ (a : Int) + 16 ≤ V a) (ha : a ≤ Q * 128 + 63)
+    (h63 : V (Q * 128 + 63) = ((Q * 128 + 64 : Nat) : Int)) :
+    ∃ e, a ≤ e ∧ Q * 128 + 56 ≤ e ∧ e ≤ Q * 128 + 62 ∧
+      (V e < ((Q * 128 : Nat) : Int) ∨ ((Q * 128 + 128 : Nat) : Int) ≤ V e) ∧
+      ((Q * 128 + 60 : Nat) : Int) ≤ V (e + 1) ∧ V (e + 1) ≤ ((Q * 128 + 69 : Nat) : Int) := by
+  have hsh : ∀ l y, l < 128 → y < 128 →
+      diagStep (Q * 128 + l) ((Q * 128 + y : Nat) : Int) = ((Q * 128 : Nat) : Int) + diagStep l y := by
+    intro l y hl hy
+    have h := diagStep_shift Q 6 l y hl hy
+    rw [show (2 : Nat) ^ (6 + 1) = 128 from rfl] at h
+    exact h
+  have chain : ∀ j, j ≤ 7 → a ≤ Q * 128 + 63 - j →
+      (∃ e, a ≤ e ∧ Q * 128 + 63 - j ≤ e ∧ e ≤ Q * 128 + 62 ∧
+        (V e < ((Q * 128 : Nat) : Int) ∨ ((Q * 128 + 128 : Nat) : Int) ≤ V e) ∧
+        ((Q * 128 + 60 : Nat) : Int) ≤ V (e + 1) ∧ V (e + 1) ≤ ((Q * 128 + 69 : Nat) : Int)) ∨
+      V (Q * 128 + 63 - j) - ((Q * 128 : Nat) : Int) ∈ predSet (63 - j) := by
+    intro j
+    induction j with
+    | zero =>
+      intro _ _
+      right
+      simp only [Nat.sub_zero]
+      rw [h63, show ((Q * 128 + 64 : Nat) : Int) - ((Q * 128 : Nat) : Int) = 64 by omega]
+      decide
+    | succ j ih =>
+      intro hj ha'
+      rcases ih (by omega) (by omega) with ⟨e, h1, h2, h3, h4, h5⟩ | hin
+      · left; exact ⟨e, h1, by omega, h3, h4, h5⟩
+      · have hstep := hV (Q * 128 + 63 - (j + 1)) ha'
+        rw [show Q * 128 + 63 - (j + 1) + 1 = Q * 128 + 63 - j by omega] at hstep
+        by_cases hin2 : ((Q * 128 : Nat) : Int) ≤ V (Q * 128 + 63 - (j + 1)) ∧
+            V (Q * 128 + 63 - (j + 1)) < ((Q * 128 + 128 : Nat) : Int)
+        · right
+          obtain ⟨y, hy1, hy2⟩ : ∃ y : Nat, V (Q * 128 + 63 - (j + 1)) = ((Q * 128 + y : Nat) : Int) ∧
+              y < 128 := ⟨(V (Q * 128 + 63 - (j + 1)) - ((Q * 128 : Nat) : Int)).toNat, by omega, by omega⟩
+          rw [hy1, show Q * 128 + 63 - (j + 1) = Q * 128 + (62 - j) by omega,
+            hsh (62 - j) y (by omega) hy2] at hstep
+          rw [hstep, show ((Q * 128 : Nat) : Int) + diagStep (62 - j) y - ((Q * 128 : Nat) : Int) =
+            diagStep (62 - j) y by omega] at hin
+          have hinv := (inv_table (62 - j) y (by omega) (by omega) hy2).1
+          rw [show 62 - j + 1 = 63 - j by omega] at hinv
+          rw [hy1, show 63 - (j + 1) = 62 - j by omega,
+            show ((Q * 128 + y : Nat) : Int) - ((Q * 128 : Nat) : Int) = (y : Int) by omega]
+          exact hinv hin
+        · left
+          have hr := predSet_range (63 - j) _ (by omega) (by omega) hin
+          refine ⟨Q * 128 + 63 - (j + 1), ha', Nat.le_refl _, by omega, by omega, ?_⟩
+          rw [show Q * 128 + 63 - (j + 1) + 1 = Q * 128 + 63 - j by omega]
+          omega
+  by_cases hA : a ≤ Q * 128 + 56
+  · rcases chain 7 (Nat.le_refl _) (by omega) with ⟨e, h1, h2, h3, h4, h5⟩ | hin
+    · exact ⟨e, h1, by omega, h3, h4, h5⟩
+    · rw [show 63 - 7 = 56 from rfl, show predSet 56 = [] from rfl] at hin
+      simp at hin
+  · rcases chain (Q * 128 + 63 - a) (by omega) (by omega) with ⟨e, h1, h2, h3, h4, h5⟩ | hin
+    · exact ⟨e, h1, by omega, h3, h4, h5⟩
+    · rw [show Q * 128 + 63 - (Q * 128 + 63 - a) = a by omega] at hin
+      have := predSet_range _ _ (by omega) (by omega) hin
+      omega
+
+/-- **The exceptional state is never reached.** At the checkpoint `t = D + 63` with `v_t = D + 64`
+    (`k = 6`, `u = 1`, `z = 0`), the escape time `e` contradicts the recorded history. -/
+theorem no_exception (V : Nat → Int) (m a Q : Nat)
+    (hV : ∀ s, a ≤ s → V (s + 1) = diagStep s (V s))
+    (hmargin : a ≤ 56 ∨ (a : Int) + 16 ≤ V a) (ha : a ≤ Q * 128 + 63)
+    (h63 : V (Q * 128 + 63) = ((Q * 128 + 64 : Nat) : Int))
+    (hH : Hist V a (Q * 128 + 63))
+    (hr : ∀ e, a ≤ e → e ≤ Q * 128 + 63 → 0 ≤ V e ∧ V e < ((2 ^ m : Nat) : Int)) : False := by
+  obtain ⟨e, h1, h2, h3, h4, h5, h6⟩ := escape V a Q hV hmargin ha h63
+  rcases hH e h1 (by omega) with hl | ⟨c', X, j1, j2, j3, j4⟩ | ⟨hce, hnp⟩
+  · omega
+  · have hX : X * 2 ^ 32 = 128 * (X * 2 ^ 25) := by
+      rw [show (2 : Nat) ^ 32 = 128 * 2 ^ 25 from rfl, Nat.mul_left_comm]
+    rw [hX] at j3 j4
+    generalize X * 2 ^ 25 = Y at j3 j4
+    omega
+  · have hre := hr e h1 (by omega)
+    obtain ⟨Q', k', hf, -⟩ := frame_exists m e (V e).toNat (by omega) (by omega)
+    have hf0 := hf
+    unfold IsFrame at hf
+    have hk7 : 7 ≤ k' := by
+      rcases Nat.lt_or_ge k' 7 with hlt | hge
+      · exfalso
+        have e1 : (Q + 1) * 2 ^ (6 - k') * 2 ^ (k' + 1) = Q * 128 + 128 := by
+          rw [Nat.mul_assoc, ← Nat.pow_add, show 6 - k' + (k' + 1) = 7 by omega,
+            show (2 : Nat) ^ 7 = 128 from rfl, Nat.succ_mul]
+        exact frame_no_mult hf0 (X := (Q + 1) * 2 ^ (6 - k')) (by rw [e1]; omega) (by rw [e1]; omega)
+      · exact hge
+    have hC128 : Q' * 2 ^ (k' + 1) + 2 ^ k' = 128 * (Q' * 2 ^ (k' - 6) + 2 ^ (k' - 7)) := by
+      have p1 : 2 ^ (k' + 1) = 128 * 2 ^ (k' - 6) := by
+        rw [show (128 : Nat) = 2 ^ 7 from rfl, ← Nat.pow_add, show 7 + (k' - 6) = k' + 1 by omega]
+      have p2 : 2 ^ k' = 128 * 2 ^ (k' - 7) := by
+        rw [show (128 : Nat) = 2 ^ 7 from rfl, ← Nat.pow_add, show 7 + (k' - 7) = k' by omega]
+      rw [p1, p2, Nat.mul_add, Nat.mul_left_comm]
+    have hcl := diag_cliff Q' k' (Q' * 2 ^ (k' + 1) + 2 ^ k' - e)
+      ((V e).toNat - (Q' * 2 ^ (k' + 1) + 2 ^ k')) (by omega) (by omega) (by omega)
+    rw [show Q' * 2 ^ (k' + 1) + 2 ^ k' - (Q' * 2 ^ (k' + 1) + 2 ^ k' - e) = e by omega,
+      show Q' * 2 ^ (k' + 1) + 2 ^ k' + ((V e).toNat - (Q' * 2 ^ (k' + 1) + 2 ^ k')) = (V e).toNat by omega,
+      show (((V e).toNat : Nat) : Int) = V e by omega, ← hV e h1] at hcl
+    generalize Q' * 2 ^ (k' - 6) + 2 ^ (k' - 7) = Y at hC128
+    apply hnp
+    refine ⟨Q', k', hf0, ?_, ?_, ?_⟩ <;> omega
+
+/-! ## The construction of checkpoints -/
+
+theorem frame_pow32 (Q k : Nat) (hk : 32 ≤ k) :
+    (Q * 2 ^ (k - 31) + 2 ^ (k - 32)) * 2 ^ 32 = Q * 2 ^ (k + 1) + 2 ^ k := by
+  rw [Nat.add_mul, Nat.mul_assoc, ← Nat.pow_add, ← Nat.pow_add,
+    show k - 31 + 32 = k + 1 by omega, show k - 32 + 32 = k by omega]
+
+/-- From a checkpoint `t < B` (`B = 2^m`) with the history recorded, the run exits `[0, B)`
+    upward at a clock `≤ B`. Strong induction on `B − t`. -/
+theorem return_core (V : Nat → Int) (m a : Nat)
+    (hV : ∀ s, a ≤ s → V (s + 1) = diagStep s (V s))
+    (hmargin : a ≤ 56 ∨ (a : Int) + 16 ≤ V a) :
+    ∀ d t, 2 ^ m - t = d → a ≤ t → t < 2 ^ m → (t : Int) ≤ V t → V t < ((2 ^ m : Nat) : Int) →
+      Hist V a t → (∀ e, a ≤ e → e ≤ t → 0 ≤ V e ∧ V e < ((2 ^ m : Nat) : Int)) →
+      ∃ c, a ≤ c ∧ c ≤ 2 ^ m ∧ ((2 ^ m : Nat) : Int) ≤ V c ∧
+        ∀ e, a ≤ e → e < c → 0 ≤ V e ∧ V e < ((2 ^ m : Nat) : Int) := by
+  intro d
+  induction d using Nat.strongRecOn with
+  | ind d ih =>
+  intro t hd hat htB hvt hvB hH hr
+  have adv : ∀ c', t < c' → c' ≤ 2 ^ m → (c' : Int) ≤ V c' →
+      (∀ e, a ≤ e → e < c' → 0 ≤ V e ∧ V e < ((2 ^ m : Nat) : Int)) → Hist V a c' →
+      ∃ c, a ≤ c ∧ c ≤ 2 ^ m ∧ ((2 ^ m : Nat) : Int) ≤ V c ∧
+        ∀ e, a ≤ e → e < c → 0 ≤ V e ∧ V e < ((2 ^ m : Nat) : Int) := by
+    intro c' h1 h2 h3 h4 h5
+    by_cases hx : ((2 ^ m : Nat) : Int) ≤ V c'
+    · exact ⟨c', by omega, h2, hx, h4⟩
+    · refine ih (2 ^ m - c') (by omega) c' rfl (by omega) (by omega) h3 (by omega) h5 ?_
+      intro e he1 he2
+      rcases Nat.lt_or_ge e c' with he | he
+      · exact h4 e he1 he
+      · rw [show e = c' by omega]; exact ⟨by omega, by omega⟩
+  rcases (show (t : Int) < V t ∨ (t : Int) = V t by omega) with hlt | heq
+  · -- strict: the frame at the highest differing bit
+    obtain ⟨Q, k, hf, hb⟩ := frame_exists m t (V t).toNat (by omega) (by omega)
+    have hf0 := hf
+    unfold IsFrame at hf
+    obtain ⟨u, hu1, hu, htu⟩ : ∃ u, 1 ≤ u ∧ u ≤ 2 ^ k ∧ t = Q * 2 ^ (k + 1) + 2 ^ k - u :=
+      ⟨Q * 2 ^ (k + 1) + 2 ^ k - t, by omega, by omega, by omega⟩
+    obtain ⟨z, hz, hVz⟩ : ∃ z, z < 2 ^ k ∧ V t = ((Q * 2 ^ (k + 1) + 2 ^ k + z : Nat) : Int) :=
+      ⟨(V t).toNat - (Q * 2 ^ (k + 1) + 2 ^ k), by omega, by omega⟩
+    subst htu
+    have hVs : ∀ s, Q * 2 ^ (k + 1) + 2 ^ k - u ≤ s → V (s + 1) = diagStep s (V s) :=
+      fun s hs => hV s (by omega)
+    have hp : 2 ^ (k + 1) = 2 * 2 ^ k := by rw [Nat.pow_succ]; omega
+    by_cases hpri : 32 ≤ k ∧ u ≤ k + 16 ∧
+        V (Q * 2 ^ (k + 1) + 2 ^ k - u + 1) < ((Q * 2 ^ (k + 1) + 2 ^ k : Nat) : Int)
+    · -- priority passage
+      obtain ⟨c', h1, h2, h3, h4⟩ := priority_pass V Q k u z hpri.1 hu1 hpri.2.1 hz hVs hVz hpri.2.2
+      have hk8 : 8 ≤ 2 ^ k := by
+        have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show 3 ≤ k by omega)
+        simpa using this
+      have hX := frame_pow32 Q k hpri.1
+      apply adv c' (by omega) (by omega) h3
+      · intro e he1 he2
+        rcases Nat.lt_or_ge (Q * 2 ^ (k + 1) + 2 ^ k - u) e with h | h
+        · have := h4 e h (by omega); omega
+        · exact hr e he1 (by omega)
+      · intro e he1 he2
+        rcases Nat.lt_or_ge e (Q * 2 ^ (k + 1) + 2 ^ k - u) with h | h
+        · exact (hH e he1 h).mono (by omega)
+        · exact Or.inr (Or.inl ⟨c', Q * 2 ^ (k - 31) + 2 ^ (k - 32), by omega, Nat.le_refl _,
+            by rw [hX]; omega, by rw [hX]; omega⟩)
+    · by_cases hsm : k < 32 ∧
+          V (Q * 2 ^ (k + 1) + 2 ^ k - u + 1) < ((Q * 2 ^ (k + 1) + 2 ^ k - u + 1 : Nat) : Int)
+      · rcases small_pass V Q k u z hsm.1 hu1 hu hz hVs hVz hsm.2 with ⟨rfl, rfl, rfl⟩ | ⟨c', h1, h2, h3, h4⟩
+        · -- the exceptional input: excluded by the history
+          exfalso
+          have e1 : Q * 2 ^ (6 + 1) + 2 ^ 6 - 1 = Q * 128 + 63 := by
+            rw [show (2 : Nat) ^ (6 + 1) = 128 from rfl, show (2 : Nat) ^ 6 = 64 from rfl]; omega
+          have e2 : Q * 2 ^ (6 + 1) + 2 ^ 6 + 0 = Q * 128 + 64 := by
+            rw [show (2 : Nat) ^ (6 + 1) = 128 from rfl, show (2 : Nat) ^ 6 = 64 from rfl]
+          rw [e1] at hH hr hat hVz
+          rw [e2] at hVz
+          exact no_exception V m a Q hV hmargin hat hVz hH hr
+        · apply adv c' h1 (by omega) h2
+          · intro e he1 he2
+            rcases Nat.lt_or_ge (Q * 2 ^ (k + 1) + 2 ^ k - u) e with h | h
+            · have := h4 e h he2; omega
+            · exact hr e he1 (by omega)
+          · intro e he1 he2
+            rcases Nat.lt_or_ge e (Q * 2 ^ (k + 1) + 2 ^ k - u) with h | h
+            · exact (hH e he1 h).mono (by omega)
+            · rcases Nat.lt_or_ge (Q * 2 ^ (k + 1) + 2 ^ k - u) e with h' | h'
+              · exact Or.inl (by have := h4 e h' he2; omega)
+              · rw [show e = Q * 2 ^ (k + 1) + 2 ^ k - u by omega]
+                refine Or.inr (Or.inr ⟨by omega, ?_⟩)
+                rintro ⟨Q', k', hf', hk', -, -⟩
+                obtain ⟨-, rfl⟩ := frame_unique hf0 hf'
+                omega
+      · -- an ordinary step: the next time is a checkpoint
+        have hchk : ((Q * 2 ^ (k + 1) + 2 ^ k - u + 1 : Nat) : Int) ≤
+            V (Q * 2 ^ (k + 1) + 2 ^ k - u + 1) := by
+          by_cases hk32 : k < 32
+          · exact Int.not_lt.mp (fun h => hsm ⟨hk32, h⟩)
+          · by_cases huk : u ≤ k + 16
+            · have : ((Q * 2 ^ (k + 1) + 2 ^ k : Nat) : Int) ≤ V (Q * 2 ^ (k + 1) + 2 ^ k - u + 1) :=
+                Int.not_lt.mp (fun h => hpri ⟨by omega, huk, h⟩)
+              omega
+            · have := cliff_checkpoint Q k u z hu1 hu hz (Or.inl (by omega))
+              rw [← hVz, ← hVs _ (Nat.le_refl _)] at this
+              exact this
+        apply adv _ (by omega) (by omega) hchk
+        · intro e he1 he2; exact hr e he1 (by omega)
+        · intro e he1 he2
+          rcases Nat.lt_or_ge e (Q * 2 ^ (k + 1) + 2 ^ k - u) with h | h
+          · exact (hH e he1 h).mono (by omega)
+          · rw [show e = Q * 2 ^ (k + 1) + 2 ^ k - u by omega]
+            refine Or.inr (Or.inr ⟨by omega, ?_⟩)
+            rintro ⟨Q', k', hf', hk', h2, h3⟩
+            obtain ⟨rfl, rfl⟩ := frame_unique hf0 hf'
+            exact hpri ⟨hk', by omega, h3⟩
+  · -- on the diagonal
+    have h1 := hV t hat
+    rw [← heq, diag_diagonal] at h1
+    apply adv (t + 1) (by omega) (by omega) (by omega)
+    · intro e he1 he2; exact hr e he1 (by omega)
+    · intro e he1 he2
+      rcases Nat.lt_or_ge e t with h | h
+      · exact (hH e he1 h).mono (by omega)
+      · rw [show e = t by omega]
+        refine Or.inr (Or.inr ⟨by omega, ?_⟩)
+        rintro ⟨Q', k', hf', -⟩
+        unfold IsFrame at hf'
+        omega
+
+
+/-- **Lemma 4 (return to the diagonal).** `B = 2^m`, `0 ≤ a < B`, `a ≤ v_a < B`,
+    `a ≤ 56 ∨ v_a ≥ a + 16` ⇒ the first exit from `[0, B)` is upward, at a clock `≤ B`. -/
+theorem return_of_margin (m a : Nat) (v : Int) (ha : a < 2 ^ m)
+    (hv : (a : Int) ≤ v) (hvB : v < (2 ^ m : Nat)) (hmargin : a ≤ 56 ∨ (a : Int) + 16 ≤ v) :
+    ∃ n, a + n ≤ 2 ^ m ∧ ((2 ^ m : Nat) : Int) ≤ diagRun a n v ∧
+      ∀ j, j < n → 0 ≤ diagRun a j v ∧ diagRun a j v < (2 ^ m : Nat) := by
+  have hstep : ∀ s, a ≤ s → (fun t => diagRun a (t - a) v) (s + 1) =
+      diagStep s ((fun t => diagRun a (t - a) v) s) := by
+    intro s hs
+    show diagRun a (s + 1 - a) v = diagStep s (diagRun a (s - a) v)
+    rw [show s + 1 - a = (s - a) + 1 by omega, diagRun_add, show a + (s - a) = s by omega]
+    rfl
+  have h0 : (fun t => diagRun a (t - a) v) a = v := by
+    show diagRun a (a - a) v = v
+    rw [Nat.sub_self]; rfl
+  obtain ⟨c, h1, h2, h3, h4⟩ := return_core (fun t => diagRun a (t - a) v) m a hstep
+    (by rw [h0]; exact hmargin) (2 ^ m - a) a rfl (Nat.le_refl _) ha (by rw [h0]; exact hv)
+    (by rw [h0]; exact hvB) (fun e h1 h2 => absurd h2 (by omega))
+    (fun e h1 h2 => by rw [show e = a by omega, h0]; omega)
+  refine ⟨c - a, by omega, ?_, fun j hj => ?_⟩
+  · exact h3
+  · have := h4 (a + j) (by omega) (by omega)
+    simp only [Nat.add_sub_cancel_left] at this
+    exact this
+
 end Cand
 end DR

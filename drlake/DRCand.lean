@@ -21,6 +21,7 @@
 -/
 import DRTables
 import DRDiagChecks
+import DRReturn
 
 namespace DR
 namespace Cand
@@ -502,13 +503,14 @@ theorem asc (p : Nat) (hp : 2 ≤ p) : ∀ i, ascRun (2 ^ p) i ≤ (2 ^ p) ^ 3 :
     · obtain ⟨p', h2, hpp, h3, h7⟩ := asc_params p (by omega)
       exact asc_step p p' (by omega) h2 h3 h7 (ih p' (by omega) h2)
 
-/-- **Lemma 4 (return to the diagonal).** `B = 2^m`, `m ≥ 32`, `0 ≤ a < B`, `a ≤ v_a < B`,
-    `a ≤ 56 ∨ v_a ≥ a + 16` ⇒ the first exit from `[0, B)` is upward, at a clock `≤ B`. -/
-theorem return_diag (m a : Nat) (v : Int) (hm : 32 ≤ m) (ha : a < 2 ^ m)
+/-- **Lemma 4 (return to the diagonal).** `B = 2^m`, `0 ≤ a < B`, `a ≤ v_a < B`,
+    `a ≤ 56 ∨ v_a ≥ a + 16` ⇒ the first exit from `[0, B)` is upward, at a clock `≤ B`.
+    Proved in `DRReturn` (the hypothesis `m ≥ 32` of the paper is not needed). -/
+theorem return_diag (m a : Nat) (v : Int) (ha : a < 2 ^ m)
     (hv : (a : Int) ≤ v) (hvB : v < (2 ^ m : Nat)) (hmargin : a ≤ 56 ∨ (a : Int) + 16 ≤ v) :
     ∃ n, a + n ≤ 2 ^ m ∧ ((2 ^ m : Nat) : Int) ≤ diagRun a n v ∧
-      ∀ j, j < n → 0 ≤ diagRun a j v ∧ diagRun a j v < (2 ^ m : Nat) := by
-  sorry
+      ∀ j, j < n → 0 ≤ diagRun a j v ∧ diagRun a j v < (2 ^ m : Nat) :=
+  return_of_margin m a v ha hv hvB hmargin
 
 /-- **Lemma 5 (cap).** `m ≥ 32`; if `0 ≤ v_i < B` for `B/2 ≤ i ≤ B`, then `v_B ≤ 7B/8`. -/
 theorem cap (m : Nat) (v : Int) (hm : 32 ≤ m)

@@ -48,6 +48,12 @@ import DRCand
 #print axioms DR.Cand.inv_table
 #print axioms DR.Cand.cap_16
 #print axioms DR.Cand.cap_17
+-- Lemma 4, stage 4c (proved; native checks: carry, short, inverse table)
+#print axioms DR.Cand.frame_unique
+#print axioms DR.Cand.priority_pass
+#print axioms DR.Cand.small_pass
+#print axioms DR.Cand.no_exception
+#print axioms DR.Cand.return_diag
 -- depend on the holes (sorryAx expected)
 #print axioms DR.Cand.descent_step_e
 #print axioms DR.Cand.descent

@@ -60,7 +60,7 @@
     s(t) ≥ 3p'+2가 필요해서; p ≥ 16에서 7p'+4 ≤ 3p로 첫 교차 조건 성립). 보조정리 2 일반부의
     지수 반복은 ⌈7l/4⌉로 올림까지 추적 (4^t(3l_t+4) ≤ 7^t(3p+4)).
   - 남은 구멍: `descent_base`, `signed_window`, `two_intervals`, `third_interval`
-    (+ 아직 안 쓰는 초안 `return_diag`, `cap`).
+    (+ 아직 안 쓰는 초안 `cap`; `return_diag`는 4c에서 완성).
 
 - 2026-12-19 4단계 시작 (4a): `DRDiag.lean` (precompiled), `DRDiagChecks.lean`.
   - diag 점화식 `diagStep`/`diagRun`을 DRCand에서 옮김. 국소 틀 C = Q·2^{k+1} + 2^k에서
@@ -80,6 +80,20 @@
     C+5 이전 체크포인트, 예외는 k=6, (64,60), (u,z) = (1,0)에서만.
   - 남은 4단계: 체크포인트 전역 구성과 예외 상태 배제 (보조정리 4 본체: 우선 규칙, R 과정으로
     r_C ≤ R_* 지배, C+5 이전 체크포인트, escape 논법), 보조정리 5 (`cap`), late-start 추정.
+- 2026-12-19 4c: 보조정리 4 완성 (`DRReturn.lean`, `return_diag`는 sorry 없음).
+  - 틀 `IsFrame e v Q k` (C = Q·2^{k+1} + 2^k, e = C − u, v = C + z): 존재(`frame_exists`, C + 2^k ≤ 2^m),
+    유일성(`frame_unique`), 내부에 2^{k+1}의 배수 없음(`frame_no_mult`).
+  - 우선 통로 `priority_pass` (k ≥ 32, u ≤ k+16, v_{i+1} < C): 식 R을 시각 u−1에서 잘라
+    (`carryFrom_split`) cliff/below로 C까지 지배(`pass_dom`), 식 gap으로 C, C+1, C+2, C+5 중
+    체크포인트. 중간 상태는 모두 C ± 2^k 안. 왼쪽 하한 (k+15) + (k+16)(k+2) < 2^k (`quad_lt_pow`).
+  - 작은 통로 `small_pass` (k < 32, 첫 걸음 손실): `short_all`을 평행이동해 적용.
+  - 이력 불변식 `Hist`: 지나온 각 시각 e는 (지연 (0,36]) ∨ (2^32 배수 + 5 이내에서 끝나는
+    우선 통로 내부) ∨ (우선 규칙이 적용되지 않은 체크포인트). `escape`(역상 표로 e ∈ [D+56, D+62],
+    시작 여유 16 사용) + `no_exception`: 세 경우 모두 모순 (세 번째는 틀이 C' ≥ D+128,
+    k' ≥ 61, u' ≤ k'이 되어 우선 규칙이 적용됐어야 함; 원고의 k'+11 대신 k').
+  - `return_core`: 체크포인트에서 B − t에 대한 강귀납. 원고 가정 m ≥ 32는 쓰이지 않아 뺌
+    (C + 5 < B는 C + 2^k ≤ B와 k ≥ 3에서 나옴).
+  - 남은 4단계: 보조정리 5 (`cap`)와 late-start 추정.
 
 ## 검토에서 확인된 사실
 - 유한 계산 전부 재현: 역순 표 끝값 384/3898/1657/2681/10987, 정방향 귀환 지수,

@@ -30,9 +30,12 @@ Lean 4.19.0, core only (no Mathlib).
 - `DRDiag.lean` (precompiled), `DRDiagChecks.lean`: Section 3. The diagonal recurrence, the local
   identities at a highest differing bit (eqs. `cliff`, `below`, `after`), and the finite checks
   `carry`, `early`, the inverse table and `cap` with sound checkers.
+- `DRReturn.lean`: Lemma 4 (return to the diagonal). Frames at the highest differing bit,
+  priority and small passages, the history invariant with the escape argument excluding the
+  exceptional state, and the strong induction over checkpoints (`return_of_margin`).
 - `DRCand.lean`: the proof candidate (`A096303_candidate.tex`). `DR.Cand.conjecture :
   ConjectureA` is proved from four `sorry` holes (Proposition 7 base and analytic window,
-  Section 5.1, 5.2); Lemmas 2, 3, 6 are proved; Lemmas 4, 5 are drafts.
+  Section 5.1, 5.2); Lemmas 2, 3, 4, 6 are proved; Lemma 5 is a draft.
   Axiom report in `CheckCand.lean` (not part of `check.sh`).
 - `Check.lean`: `#print axioms` for every main theorem.
 
