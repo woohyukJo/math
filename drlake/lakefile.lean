@@ -35,3 +35,6 @@ lean_lib DRDiag where
 
 @[default_target]
 lean_lib DRDiagChecks where
+
+@[default_target]
+lean_lib DRReturn where
