@@ -31,6 +31,18 @@
   - `conjecture_of_scales` 대신 "구간 [1,N]의 공통점 ⇒ ConjectureA"로 직접 연결했다
     (BoxMerge를 거칠 필요가 없음).
   - `signedStep` 정의는 verify.py `base`와 대조함: t = 32768…22755 후 표본 시작점 모두 962.
+- 2026-12-19 2단계: 명제 7 귀납 단계 `descent_step`을 증명함. 남은 구멍은 해석 부분 하나:
+  - `signed_window` (sorry): K = K_{r+1}에서 P_e(K)의 모든 시작점이 시각 t = K/2 + 2^{D/2}
+    (D = K_r)에 K + z, −(8D)^10 ≤ z ≤ 20D 에 있음. 원고의 "Initial reduction",
+    "Two successive intervals"(식 near까지), "Exact descent"의 w ≤ H^9, z ≤ 12k 한계를 묶은 것.
+    3–4단계에서 보조정리 2–6으로 채울 대상.
+  - 증명됨: `descent_identity` (t = 2^D + u에서 K = 2^{D+1} 근처의 점화식 = 매개변수 D의 점화식),
+    `signedSeg_conj` (상태가 작게 유지되는 동안 구간 전체에서 켤레), `signedStep_near`
+    (한 걸음 이동 ≤ D, 조잡한 한계로 충분), `window_size`, `Ktow_pow` (K_r = 2^d, d ≥ 10),
+    `signedSeg_split`, `descent_step_e`.
+  - 두 구간용 항등식도 미리 증명: `time_digit` (s(t−1) = 1 + k − s(n)), `inner_identity`,
+    `reset_identity`, `above_identity` (식 inner/reset/above).
+  - `descent_base` (P₀(1024))는 여전히 sorry (5단계 유한 검사 대상).
 
 ## 검토에서 확인된 사실
 - 유한 계산 전부 재현: 역순 표 끝값 384/3898/1657/2681/10987, 정방향 귀환 지수,

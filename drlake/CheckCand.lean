@@ -8,7 +8,18 @@ import DRCand
 #print axioms DR.Cand.le_NN
 #print axioms DR.Cand.onRiver_trans
 #print axioms DR.Cand.conjecture_of_commonPoints
+-- Proposition 7, stage 2 (proved)
+#print axioms DR.Cand.Ktow_pow
+#print axioms DR.Cand.signedSeg_split
+#print axioms DR.Cand.descent_identity
+#print axioms DR.Cand.signedSeg_conj
+#print axioms DR.Cand.window_size
+#print axioms DR.Cand.time_digit
+#print axioms DR.Cand.inner_identity
+#print axioms DR.Cand.reset_identity
+#print axioms DR.Cand.above_identity
 -- depend on the holes (sorryAx expected)
+#print axioms DR.Cand.descent_step_e
 #print axioms DR.Cand.descent
 #print axioms DR.Cand.descent_one
 #print axioms DR.Cand.common_point
