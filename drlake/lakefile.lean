@@ -1,0 +1,20 @@
+import Lake
+open Lake DSL
+
+package dr where
+
+@[default_target]
+lean_lib DRCore where
+  precompileModules := true
+
+@[default_target]
+lean_lib DRPhase where
+
+@[default_target]
+lean_lib DRCert where
+
+@[default_target]
+lean_lib DRLap where
+
+@[default_target]
+lean_lib DRDensity where

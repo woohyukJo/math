@@ -1,0 +1,13 @@
+# Lean / Lake build outputs
+.lake/
+build/
+lake-packages/
+
+# zip 을 그대로 푼 사본 (원본은 A096303_lean_handoff.zip)
+handoff/
+
+# C 시험 코드 빌드 결과
+*.exe
+*.o
+a.out
+__pycache__/
