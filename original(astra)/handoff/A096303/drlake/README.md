@@ -1,0 +1,33 @@
+# A096303: binary digital river, Lean 4 formalization
+
+Lean 4.19.0, core only (no Mathlib).
+
+```
+./check.sh        # lake build + axiom report + sorry check
+```
+
+## Modules
+
+- `DRCore.lean`: s₂ lemmas; handoff v1 Lemmas 1.1, 1.2, 2.1, Corollary 2.2, Theorem 3.1;
+  the reduction `conjecture_of_certificates`; the verified certificate checker.
+  The module is precompiled, so `native_decide` runs native code.
+- `DRPhase.lean`: pairwise reduction (`BoxMerge`, `OpenTarget`); appendix F.3 nearest-point
+  lemma (P0–P4); the δ = 1 collision class.
+- `DRCert.lean`: the K = 64 and K = 1024 certificates (`native_decide`).
+- `DRLap.lean`: appendix F.40, the ascending lap lemma `lap_up`; `conjecture_of_scales`
+  (certificates at unboundedly many scales, any drift, imply the conjecture);
+  `conjecture_of_scales_two` (fixed drift 2 suffices); `verified_below_tower`
+  (every n < 2^(2^4000 - 1) meets river 1, from the `native_decide` check BoxMerge 2 4000).
+- `DRDensity.lean`: the discrete skeleton of the natural-density route. `absorb` (one-step
+  absorption pattern for every gap d), `slot_identity` / `slot_embedded` (the single-coordinate
+  control identity Δ_h(i) − Δ_{h+1}(i) = [i = j] and its two-slot A/B form),
+  `theoremB_of_theoremA`, and `theoremC` (Theorem A for d = 1 implies that the number of river
+  classes meeting [1, N] is 1 + o(log N)). Theorem A itself (H1, H3, H4) is a hypothesis here:
+  its proof uses measure theory, which is outside core Lean.
+- `Check.lean`: `#print axioms` for every main theorem.
+
+## Status
+
+`DR.conjecture_of_openTarget : DR.OpenTarget → DR.ConjectureA` is proved with no sorry, using
+only propext, Classical.choice and Quot.sound.
+The only unproved statement is `DR.OpenTarget`.

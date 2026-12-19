@@ -3,8 +3,6 @@
 build/
 lake-packages/
 
-# zip 을 그대로 푼 사본 (원본은 original(astra)/A096303_lean_handoff.zip)
-original(astra)/handoff/
 
 # C 시험 코드 빌드 결과
 *.exe

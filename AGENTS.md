@@ -1,8 +1,7 @@
 # vivemath
 
 OEIS A096303(이진 디지털 강, F(x) = x + s₂(x)의 궤도 합류) 증명 후보 `original(astra)/A096303_candidate.tex`를
-Lean 4로 형식화하는 프로젝트. 처음 받은 자료(후보 원문, 검토 기록 `A096303_review_20261219.md`,
-유한 검사 `verify.py`, 시험 코드 `cand/`, 인계 묶음 zip)는 모두 `original(astra)/` 아래에 있다.
+Lean 4로 형식화하는 프로젝트. 처음 받은 자료는 모두 `original(astra)/` 아래에 있다.
 
 ## 구조
 - `drlake/`: Lean 4.19.0 core only (Mathlib 없음) 프로젝트. 진행 상황과 다음 단계는 `drlake/HANDOFF.md`.
@@ -10,8 +9,9 @@ Lean 4로 형식화하는 프로젝트. 처음 받은 자료(후보 원문, 검�
   - `DRCand.lean` 과 그 아래 `DRSigned`·`DRDescent`·`DRTwo`·`DRCap`·`DRReturn` 등: 증명 후보 형식화 (sorry 없음)
   - `DRPhase`·`DRCert`·`DRLap`·`DRDensity`: 이전 작업(환원 정리, 증서 등), 후보 증명은 쓰지 않음
 - `original(astra)/`: 처음 받은 자료 (수정하지 않고 보관)
-  - `cand/`: 검토용 C/Python 시험 코드
-  - `A096303_lean_handoff.zip`: 인계받은 원본 묶음 (`handoff/`는 이를 푼 사본, git 제외)
+  - `A096303_candidate.tex`: 증명 후보 원문, `verify.py`: 유한 검사
+  - `handoff/`: 인계 묶음 `A096303_lean_handoff.zip`과 그 압축을 푼 `A096303/`
+    (후보 PDF, 검토 기록 `b5b808d0-A096303_review_20261219.md`, 시험 코드 `cand/`, 초기 `drlake/`)
 
 ## 명령 (drlake/ 에서)
 - 빌드: `lake build` (Bash 에서는 먼저 `export PATH="$HOME/.elan/bin:$PATH"`)
