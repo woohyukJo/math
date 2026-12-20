@@ -1,0 +1,43 @@
+# Digital rivers with more than one doubling cycle
+
+Write $s_b$ for the base-$b$ digit sum, $T_e(x)=x+s_b(x)+e$, $e\ge0$, and restrict starts to $x\ge0$, $x+e>0$. Let $R_b(e)$ count meeting classes, with independent iteration counts allowed. Write $b-1=2^\alpha m$, $m$ odd. The **label** of a start is the orbit of $x+e$ under doubling modulo $m$. One label may have several phases, the individual residues of its cycle.
+
+The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\equiv2(x+e)\pmod{b-1}$. The [zero label](../zero_cycle/AlignedZero.md) is settled in every base. This directory studies the other labels.
+
+## Meeting results
+
+| Base | Result for every fixed $e$ | What remains |
+|---|---|---|
+| 6 | $2\le R_6(e)\le3$ by [SixSigned](SixSigned.md) | Join two representatives whose shifted residues differ by a sign modulo 5. |
+| 7 | $2\le R_7(e)\le3$ by [Seven](Seven.md) | Join the two nonzero representatives. This earlier argument uses numerical premises. |
+| 10 | $3\le R_{10}(e)\le5$ by [DecimalThree](DecimalThree.md) and [DecimalPairs](DecimalPairs.md) | Join the three remaining representatives of the cycle of units modulo 9. |
+
+The new base-six and decimal arguments are hand proofs for review. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The base-seven checks are [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
+
+## Decimal proof guide
+
+* The residues $0$, $\{3,6\}$ and $\{1,2,4,5,7,8\}$ modulo 9 form three disjoint labels. The first is covered by the zero-label theorem. [DecimalThree](DecimalThree.md) gives one class on the second label. Thus for $3\mid x+e$ and $3\mid y+e$, the two starts meet precisely when they agree on divisibility of the shifted starts by 9.
+* [DecimalUnits](DecimalUnits.md) reduces the third label to six representatives on each of an unbounded sequence of initial ranges. [DecimalPairs](DecimalPairs.md) pairs $X+1$ with $X+2$, $X+4$ with $X+8$, and $X+7$ with $X+5$, where $9\mid X+e$. The member on the left takes one extra step. This leaves $X+1,X+4,X+7$. A meeting between distinct remaining residues needs a time difference of 2 or 4 modulo 6.
+
+The comparison clock has the form $v'=v+s_b(v)+c-s_b(i)$. Its even-clock version replaces $s_b(i)$ by $s_b(2i)$. A **checkpoint** is an input high enough for the applicable exit lemma. The complementary coordinate converts an exit into a change of sign or the repetition of a physical row. The signed recurrence then identifies inputs with a fixed phase. This last operation alone cannot identify distinct phases at equal times.
+
+| Argument | Exit and upper bounds | Starting cases and induction | Physical application |
+|---|---|---|---|
+| $3,6$ | [Short carries](Returns.md), [exit](DecimalExit.md), [other starting clocks](DecimalDiagonal.md), [forward bounds](DecimalForward.md), [lag](DecimalLag.md), [fixed gap](DecimalGap.md) | [Seeds](DecimalSeed.md), [two coefficient-zero words](DecimalThree.md) | [Reduction](DecimalReduction.md), [final clock](DecimalThree.md) |
+| Units, ordinary clock | [Exit](UnitExit.md), [forward bounds](UnitForward.md), [fixed gap](UnitGap.md) | [Seeds](UnitSeed.md), [signed induction](UnitSigned.md) | [Six representatives](DecimalUnits.md) |
+| Units, even clock | [Exit](StrideExit.md), [forward bounds](StrideForward.md), [fixed gap](StrideGap.md) | [Seeds](StrideSeed.md), [signed induction](StrideSigned.md) | [Three pairs](DecimalPairs.md) |
+
+For $3,6$ the successful proof keeps the constant $+1$ in the final signed interval. The earlier [two ranges](DecimalRanges.md), [acceleration](DecimalAcceleration.md) and [conditional induction](DecimalDescent.md) concern a separate uncharged route. Its proposed estimate $B(k)$ is not assumed in the meeting proof.
+
+## Base six
+
+The [exit](SixExit.md), [forward](SixForward.md) and [fixed gap](SixGap.md) estimates feed the [physical reduction](SixReduction.md) and [signed induction](SixSigned.md). For the remaining pair, [SixCarry](SixCarry.md) varies the next drift while keeping both offsets fixed. [SixTail](SixTail.md) strips a common digit string. [SixIntervals](SixIntervals.md) gives whole intervals of exponents with identical outputs and allows digits $2,3,4,5$. All claims about arbitrary depth there fix the depth before taking a sufficiently large scale. [SixFast](SixFast.md) bounds the time of the first row repetition at coefficient 4. This upper time bound does not prescribe the difference of the final repetition counts.
+
+## Comparisons for arbitrary radices
+
+These results describe auxiliary recurrences. An exit through every power is only one ingredient of a proof about the original rivers.
+
+* [OrderTwoReturn](OrderTwoReturn.md) treats the cycle of order two for all admissible bases. [OrderTwoCoefficients](OrderTwoCoefficients.md) allows a wider range of coefficients in sufficiently large bases.
+* [CycleThreshold](CycleThreshold.md) derives a scalar recurrence and a threshold on two digits. See [CriticalWindow](CriticalWindow.md), [OrderTwoThreshold](OrderTwoThreshold.md), [OrderThreeThreshold](OrderThreeThreshold.md), [ThresholdReturn](ThresholdReturn.md) and [ThresholdBand](ThresholdBand.md) for the boundary and bounded regimes.
+* [FourCycleFamilies](FourCycleFamilies.md) and [ShortCycles](ShortCycles.md) prove return through arbitrary powers for every period from 2 through 6 at sufficiently large radix in an explicit coefficient range.
+* [TypicalCycles](TypicalCycles.md) and [TypicalBound](TypicalBound.md) give complementary estimates outside an exceptional set of $O(m^{1-\kappa})$ recurrent residues, for some absolute $\kappa>0$ as $m\to\infty$. [SparseCycles](SparseCycles.md) exhibits opposite behavior at the same period and denominator. Density here counts residues, without giving equal weight to cycles.
