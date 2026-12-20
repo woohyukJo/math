@@ -33,6 +33,9 @@ lean_lib DRKernel where
 lean_lib DRBarrier where
 
 @[default_target]
+lean_lib DRCarry where
+
+@[default_target]
 lean_lib DRTables where
 
 @[default_target]
