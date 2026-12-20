@@ -3,6 +3,13 @@
  "packages":
  [{"type": "path",
    "scope": "",
+   "name": "zero_cycle",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "./../../zero_cycle/lean",
+   "configFile": "lakefile.toml"},
+  {"type": "path",
+   "scope": "",
    "name": "power_family",
    "manifestFile": "lake-manifest.json",
    "inherited": false,

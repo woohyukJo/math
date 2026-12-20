@@ -1,4 +1,5 @@
 import ZeroCycle.Prefix
+import ZeroCycle.Short
 
 namespace ZeroCycle
 namespace Radix

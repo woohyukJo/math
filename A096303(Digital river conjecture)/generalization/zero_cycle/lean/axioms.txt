@@ -44,6 +44,25 @@ ZeroCycle.aligned (b : Nat) (hb : 17 ≤ b) (d x y : Nat) (hx : 0 < d ∨ 0 < x)
 'ZeroCycle.Radix.basin' depends on axioms: [propext, Classical.choice, Quot.sound]
 'ZeroCycle.Radix.doublePhase' depends on axioms: [propext, Quot.sound]
 'ZeroCycle.Radix.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+ZeroCycle.Short.statement (b : Nat) (hb : 6 ≤ b) (ub : b ≤ 16) (d a m x y : Nat) (factor : b - 1 = 2 ^ a * m)
+  (hx : 0 < d ∨ 0 < x) (hy : 0 < d ∨ 0 < y) (px : m ∣ x + d) (py : m ∣ y + d) :
+  (ZeroCycle.Short.radix b hb ub).Meet d x y
+ZeroCycle.Short.aligned (b : Nat) (hb : 6 ≤ b) (ub : b ≤ 16) (d x y : Nat) (hx : 0 < d ∨ 0 < x) (hy : 0 < d ∨ 0 < y)
+  (px : b - 1 ∣ x + d) (py : b - 1 ∣ y + d) : (ZeroCycle.Short.radix b hb ub).Meet d x y
+'ZeroCycle.Short.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.aligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.basin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.claim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.lagWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.revOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.finiteGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.alignedReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.terminalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.seedRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.firstTrap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroCycle.Short.Radix.Scene.common' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleAudit.existsDigitSum' depends on axioms: [propext, Quot.sound]
 'CycleAudit.allDrifts' depends on axioms: [propext, Classical.choice, Quot.sound]
 'CycleAudit.zeroClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CycleAudit.uniform' depends on axioms: [propext, Classical.choice, Quot.sound]

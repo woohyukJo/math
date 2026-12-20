@@ -56,3 +56,16 @@ theorem quaternary (d x y : Nat) (s : Nat → Nat) (hs : DigitSum 4 s)
 #print axioms classification
 #print axioms quaternary
 end Audit
+
+namespace Audit
+
+theorem zeroCycle (b : Nat) (hb : 2≤b) (s : Nat → Nat) (hs : DigitSum b s)
+    (d a m x y : Nat) (factor : b-1=2^a*m) (odd : m%2=1)
+    (hx : 0<x+d) (hy : 0<y+d) (px : m ∣ x+d) :
+    (∃ i j, orbit s d i x=orbit s d j y) ↔ m ∣ y+d := by
+  simp only [terms b hb s hs]
+  exact Classification.oddClass b hb d a m x y factor odd
+    (by unfold Classification.Permitted;omega) (by unfold Classification.Permitted;omega) px
+
+#print axioms zeroCycle
+end Audit

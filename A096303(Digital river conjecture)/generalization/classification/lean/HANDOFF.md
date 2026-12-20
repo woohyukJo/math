@@ -14,15 +14,26 @@
 두 값 x+d와 y+d의 3의 배수 여부가 같을 때에만 합류한다.
 다른 진법에서 보편 합류가 실패할 때 모든 개별 쌍을 분류하는 문제는 별개의 문제다.
 
+## 0으로 들어가는 나머지의 합류류
+
+`Classification/Basin.lean`의 `oddClass`는 b−1 = 2ᵃm, m 홀수일 때 허용된 시작점 중
+m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증명한다. 이 집합에 속한 x와
+임의의 허용된 y가 합류하는 필요충분조건은 m이 y+d를 나누는 것이다.
+`zeroBasin`과 `zeroClass`는 같은 조건을 두 배 갱신을 반복하여 법 b−1에서 0에 도달하는
+성질로 나타낸다. `zeroRepresentative`는 이 합류류에 양의 대표가 존재함을 보인다.
+`aligned`는 처음부터 법 b−1에서 0인 경우이다.
+특히 `decimal`은 10진법에서 양의 정수 x가 9의 강과 합류할 필요충분조건이 9 ∣ x임을 보인다.
+6 이상인 진법은 `zero_cycle`의 두 결과를 가져오고 2, 3, 4, 5는 기존 판정을 사용한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 21건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 29건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
-`lakefile.toml`은 저장소 내부의 원 프로젝트 여섯 개를 상대경로로 참조한다.
+`lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
-`../../오진법/lean`, `../../구진법/lean`, `../../power_family/lean`이다.
+`../../오진법/lean`, `../../구진법/lean`, `../../power_family/lean`, `../../zero_cycle/lean`이다.
 소스의 사본이나 별도의 외부 패키지가 필요하지 않다. 각 프로젝트의 빌드 캐시는 Lake가 관리한다.
 
 ## 증명 경로

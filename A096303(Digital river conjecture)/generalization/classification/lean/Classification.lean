@@ -1,5 +1,4 @@
-import Classification.Binary
-import Classification.Odd
+import Classification.Basin
 
 namespace Classification
 

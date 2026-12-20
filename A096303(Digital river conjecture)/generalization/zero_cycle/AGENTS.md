@@ -1,5 +1,5 @@
 # Zero-cycle digital rivers
 
 Work in lean/ using Lean 4.19.0 core only. The target is coalescence in
-the doubling basin of zero at every radix b ≥ 17 and every fixed drift.
+the doubling basin of zero at every radix b ≥ 6 and every fixed drift.
 Keep power_family and other proof projects unchanged. Audit via ./check.ps1.

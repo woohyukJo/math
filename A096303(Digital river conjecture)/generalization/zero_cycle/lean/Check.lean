@@ -32,3 +32,18 @@ import ZeroCycle
 #print axioms ZeroCycle.Radix.basin
 #print axioms ZeroCycle.Radix.doublePhase
 #print axioms ZeroCycle.Radix.claim
+#check ZeroCycle.Short.statement
+#check ZeroCycle.Short.aligned
+#print axioms ZeroCycle.Short.statement
+#print axioms ZeroCycle.Short.aligned
+#print axioms ZeroCycle.Short.Radix.basin
+#print axioms ZeroCycle.Short.Radix.claim
+#print axioms ZeroCycle.Short.Radix.lagWord
+#print axioms ZeroCycle.Short.Radix.revOne
+#print axioms ZeroCycle.Short.Radix.finiteGuard
+#print axioms ZeroCycle.Short.Radix.alignedReturn
+#print axioms ZeroCycle.Short.Radix.terminalGap
+#print axioms ZeroCycle.Short.Radix.seedRun
+#print axioms ZeroCycle.Short.Radix.firstTrap
+#print axioms ZeroCycle.Short.Radix.signed
+#print axioms ZeroCycle.Short.Radix.Scene.common

@@ -29,3 +29,14 @@ import Classification
 #print axioms Classification.Binary.boundedPoint
 #print axioms Classification.Binary.lastRows
 #print axioms Classification.Binary.peel
+#print Classification.ZeroBasin
+#check Classification.zeroClass
+#check Classification.oddClass
+#print axioms Classification.zeroClass
+#print axioms Classification.zeroBasin
+#print axioms Classification.aligned
+#print axioms Classification.basinOdd
+#print axioms Classification.oddClass
+#check Classification.decimal
+#print axioms Classification.decimal
+#print axioms Classification.zeroRepresentative

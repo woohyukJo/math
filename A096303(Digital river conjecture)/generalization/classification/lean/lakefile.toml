@@ -27,3 +27,7 @@ path = "../../구진법/lean"
 [[require]]
 name = "power_family"
 path = "../../power_family/lean"
+
+[[require]]
+name = "zero_cycle"
+path = "../../zero_cycle/lean"
