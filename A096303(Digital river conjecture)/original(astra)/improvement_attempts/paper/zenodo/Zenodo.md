@@ -36,7 +36,7 @@ For any fixed nonnegative integer b, the orbits of n ↦ n + s(n) + b starting i
 
 The accompanying Lean 4.19.0 project verifies qualitative coalescence, the common-tail property and existence of a least joining time. The quantitative estimates are proved in the manuscript.
 
-**Disclosure of AI assistance.** OpenAI language models, including those used through Codex, generated and refined mathematical arguments, wrote Lean and Python code, assisted with the literature search, and drafted and revised the manuscript. The author is responsible for the paper and accompanying code.
+**Disclosure of AI assistance.** OpenAI language models generated and refined mathematical arguments, wrote Python code, and assisted with the literature search and drafting. The Lean formalization was developed with OpenAI Codex, Anthropic's Claude, and Google's Gemini. The author is responsible for the manuscript and accompanying code.
 
 The paper, one-page summary and LaTeX source are licensed under CC BY 4.0. The accompanying code is licensed under MIT.
 

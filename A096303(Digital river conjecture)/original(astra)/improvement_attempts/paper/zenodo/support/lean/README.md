@@ -6,6 +6,9 @@ Copyright © 2026 Woohyuk Cho. The code and accompanying project files are
 distributed under the [MIT License](LICENSE). The paper and its LaTeX source
 are separately licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
+The Lean formalization was developed with OpenAI Codex, Anthropic's Claude,
+and Google's Gemini. The preprint gives the full disclosure of AI assistance.
+
 The main theorem is `A096303.statement` in `Main.lean`. Read `Statement.lean`
 first for the definitions and quantifiers. The proof targets Lean 4.19.0
 core. No Mathlib or generated numerical input is required.
