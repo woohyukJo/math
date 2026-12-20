@@ -1,0 +1,62 @@
+import Cand
+
+/-! Digest 1 axiom report — mirrors `drlake/CheckCand.lean`.
+    Completely sorry-free: NO theorem should report `sorryAx`. -/
+
+-- Core / top-level
+#print axioms DR.Cand.le_Ktow
+#print axioms DR.Cand.le_NN
+#print axioms DR.Cand.onRiver_trans
+#print axioms DR.Cand.conjecture_of_commonPoints
+-- Proposition 7, exact descent (proved)
+#print axioms DR.Cand.Ktow_pow
+#print axioms DR.Cand.signedSeg_split
+#print axioms DR.Cand.descent_identity
+#print axioms DR.Cand.signedSeg_conj
+#print axioms DR.Cand.window_size
+#print axioms DR.Cand.time_digit
+#print axioms DR.Cand.inner_identity
+#print axioms DR.Cand.reset_identity
+#print axioms DR.Cand.above_identity
+-- Section 2 machinery (proved)
+#print axioms DR.Cand.pivot
+#print axioms DR.Cand.runW_second
+#print axioms DR.Cand.TableSpec.sound
+#print axioms DR.Cand.checkRev_sound
+#print axioms DR.Cand.rev_dominate
+#print axioms DR.Cand.FwdRet.all
+#print axioms DR.Cand.fwdOk_sound
+-- Lemmas 2, 3, 6 (native_decide: Lean.ofReduceBool expected)
+#print axioms DR.Cand.revlem_table
+#print axioms DR.Cand.asc_small
+#print axioms DR.Cand.revlem_mid
+#print axioms DR.Cand.revlem_large
+#print axioms DR.Cand.special
+#print axioms DR.Cand.asc
+-- Section 3 local identities & checks
+#print axioms DR.Cand.diag_cliff
+#print axioms DR.Cand.diag_below
+#print axioms DR.Cand.diag_after_pos
+#print axioms DR.Cand.diag_after_nonpos
+#print axioms DR.Cand.carry_all
+#print axioms DR.Cand.carry_dom
+#print axioms DR.Cand.carry_gap
+#print axioms DR.Cand.diagRun_shift
+#print axioms DR.Cand.cliff_checkpoint
+#print axioms DR.Cand.short_all
+#print axioms DR.Cand.early_all
+#print axioms DR.Cand.inv_table
+#print axioms DR.Cand.cap_16
+#print axioms DR.Cand.cap_17
+-- Lemma 4 (proved; native checks: carry, short, inverse table)
+#print axioms DR.Cand.frame_unique
+#print axioms DR.Cand.priority_pass
+#print axioms DR.Cand.small_pass
+#print axioms DR.Cand.no_exception
+#print axioms DR.Cand.return_diag
+-- Top-level theorems (completely sorry-free: NO sorryAx!)
+#print axioms DR.Cand.descent_step_e
+#print axioms DR.Cand.descent
+#print axioms DR.Cand.descent_one
+#print axioms DR.Cand.common_point
+#print axioms DR.Cand.conjecture

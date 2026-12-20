@@ -1,0 +1,1097 @@
+/-
+  Digest 1 — Proposition 7 (descent for the signed recurrence):
+  `signed_window`, `Ktow`, `special`, descent identities, and reusable helpers
+  (`rev_dec_bound_ind`, `dyadic_stay`, `early_return_margin`).
+  Completely sorry-free proof following Section 4 of `A096303_candidate.tex`.
+-/
+import Base
+import Cap
+import Return
+import Late
+
+namespace DR
+namespace Cand
+
+/-! ## Tower `K₀ = 1024`, `K_{r+1} = 2^(K_r + 1)` -/
+
+def Ktow : Nat → Nat
+  | 0 => 1024
+  | r + 1 => 2 ^ (Ktow r + 1)
+
+theorem Ktow_succ (r : Nat) : Ktow (r + 1) = 2 ^ (Ktow r + 1) := rfl
+
+theorem le_Ktow (r : Nat) : r ≤ Ktow r := by
+  induction r with
+  | zero => exact Nat.zero_le _
+  | succ r ih => rw [Ktow_succ]; have := lt_two_pow' (Ktow r + 1); omega
+
+theorem Ktow_ge (r : Nat) : 1024 ≤ Ktow r := by
+  induction r with
+  | zero => exact Nat.le_refl _
+  | succ r _ => rw [Ktow_succ]; have := lt_two_pow' (Ktow r + 1); omega
+
+theorem Ktow_pow (r : Nat) : ∃ d, 10 ≤ d ∧ Ktow r = 2 ^ d := by
+  cases r with
+  | zero => exact ⟨10, Nat.le_refl _, rfl⟩
+  | succ r => exact ⟨Ktow r + 1, by have := Ktow_ge r; omega, rfl⟩
+
+/-! ## Lemma 6 (`special`) -/
+
+theorem special_of (u B : Nat) (hu : 1 ≤ u) (hB : RevBound 2 (u + 3) B) (hBu : B ≤ 2 ^ (u - 1)) :
+    RevBound 1 (2 ^ u + 1) (9 * (2 ^ u + 1) / 5) ∧
+    RevBound 1 (2 * (2 ^ u + 1)) (12 * (2 ^ u + 1)) := by
+  have hpu := pow2_pred hu
+  have hpu1 : 2 ^ (u + 1) = 2 * 2 ^ u := by rw [Nat.pow_succ]; omega
+  have := Nat.two_pow_pos (u - 1)
+  constructor
+  · exact (rev_dominate u (2 ^ u + 1) (u + 3) B 1 2 (by omega) (by omega) (by omega) hB (by omega)).mono (by omega)
+  · have h := rev_dominate (u + 1) (2 ^ (u + 1) + 2) (u + 3) B 1 2 (by omega) (by omega) (by omega) hB (by omega)
+    rw [show 2 ^ (u + 1) + 2 = 2 * (2 ^ u + 1) by omega] at h; exact h.mono (by omega)
+
+theorem special (r : Nat) :
+    RevBound 1 (Ktow r + 1) (9 * (Ktow r + 1) / 5) ∧
+    RevBound 1 (2 * (Ktow r + 1)) (12 * (Ktow r + 1)) := by
+  match r with
+  | 0 => exact ⟨rev_1025_1.mono (by decide), rev_2050_1.mono (by decide)⟩
+  | 1 =>
+    rw [Ktow_succ 0, show Ktow 0 = 1024 from rfl]
+    exact special_of (1024 + 1) 65536 (by decide) rev_1028_2
+      (Nat.le_trans (show 65536 ≤ 2 ^ 16 by decide) (pow2_mono (show 16 ≤ 1024 + 1 - 1 by decide)))
+  | q + 2 =>
+    rw [Ktow_succ (q + 1)]
+    have hbig : 2 ^ 64 ≤ Ktow (q + 1) := by
+      rw [Ktow_succ q]; exact pow2_mono (by have := Ktow_ge q; omega)
+    have h63 : 2 ^ 63 < Ktow (q + 1) + 1 + 3 := by
+      have : (2 : Nat) ^ 63 < 2 ^ 64 := by decide
+      omega
+    exact special_of (Ktow (q + 1) + 1) _ (by omega) (revlem_large 2 _ h63 (by decide)) (pow2_mono (by omega))
+
+/-! ## Exact descent conjugation & local identities -/
+
+theorem descent_identity (D u e : Nat) (z : Int) (hu1 : 1 ≤ u) (hu : u ≤ 2 ^ D)
+    (hz1 : -((2 ^ (D + 1) : Nat) : Int) ≤ z) (hz2 : z < ((2 ^ (D + 1) : Nat) : Int)) :
+    signedStep (2 ^ (D + 1)) e (2 ^ D + u) (((2 ^ (D + 1) : Nat) : Int) + z) =
+      ((2 ^ (D + 1) : Nat) : Int) + signedStep D 0 u z := by
+  have ht : s2 (2 ^ D + u - 1) = 1 + s2 (u - 1) := by
+    rw [show 2 ^ D + u - 1 = 2 ^ D + (u - 1) by omega]; exact s2_add_pow D (u - 1) (by omega)
+  unfold signedStep
+  by_cases hz : 0 ≤ z
+  · have hy : (((2 ^ (D + 1) : Nat) : Int) + z).toNat = 2 ^ (D + 1) + z.toNat := by omega
+    rw [if_pos (by omega), if_pos hz, hy, s2_add_pow (D + 1) z.toNat (by omega), ht]; omega
+  · have hw : (-1 - z).toNat < 2 ^ (D + 1) := by omega
+    have hy : (((2 ^ (D + 1) : Nat) : Int) + z).toNat = 2 ^ (D + 1) - 1 - (-1 - z).toNat := by omega
+    have hs := s2_compl (D + 1) (-1 - z).toNat hw
+    rw [if_pos (by omega), if_neg hz, hy, ht]; simp only [Nat.add_zero]; omega
+
+theorem signedStep_near (D u : Nat) (z : Int) (hu1 : 1 ≤ u) (hu : u ≤ 2 ^ D)
+    (hz1 : -((2 ^ D : Nat) : Int) ≤ z) (hz2 : z < ((2 ^ D : Nat) : Int)) :
+    z - D ≤ signedStep D 0 u z ∧ signedStep D 0 u z ≤ z + D := by
+  have ht := s2_le_of_lt_pow D (u - 1) (by omega)
+  unfold signedStep
+  by_cases hz : 0 ≤ z
+  · have := s2_le_of_lt_pow D z.toNat (by omega); rw [if_pos hz]; omega
+  · have := s2_le_of_lt_pow D (-1 - z).toNat (by omega); rw [if_neg hz]; simp only [Nat.add_zero]; omega
+
+theorem signedSeg_conj (D e : Nat) : ∀ n (B : Nat) (z : Int), n ≤ 2 ^ D → B + n * D < 2 ^ D →
+    -(B : Int) ≤ z → z ≤ B →
+    signedSeg (2 ^ (D + 1)) e (2 ^ D) n (((2 ^ (D + 1) : Nat) : Int) + z) =
+      ((2 ^ (D + 1) : Nat) : Int) + signedSeg D 0 0 n z
+  | 0, _, _, _, _, _, _ => rfl
+  | n + 1, B, z, hn, hB, hz1, hz2 => by
+    have hmul : (n + 1) * D = n * D + D := Nat.succ_mul n D
+    have hpow : 2 ^ (D + 1) = 2 * 2 ^ D := by rw [Nat.pow_succ]; omega
+    have hnear := signedStep_near D (n + 1) z (by omega) hn (by omega) (by omega)
+    simp only [signedSeg]
+    rw [show 2 ^ D + n + 1 = 2 ^ D + (n + 1) by omega,
+        descent_identity D (n + 1) e z (by omega) hn (by omega) (by omega), Nat.zero_add]
+    exact signedSeg_conj D e n (B + D) _ (by omega) (by omega) (by omega) (by omega)
+
+theorem window_size (d : Nat) (hd : 10 ≤ d) :
+    (8 * 2 ^ d) ^ 10 + 2 ^ (2 ^ d / 2) * 2 ^ d < 2 ^ (2 ^ d) ∧
+    20 * 2 ^ d ≤ (8 * 2 ^ d) ^ 10 := by
+  have hlin := lin_le_pow_from 10 32 10 (by decide) (by decide) d hd
+  have h8 : 8 * 2 ^ d = 2 ^ (d + 3) := by rw [Nat.pow_add]; omega
+  have hB : (2 ^ (d + 3)) ^ 10 = 2 ^ ((d + 3) * 10) := (Nat.pow_mul 2 (d + 3) 10).symm
+  have hhalf : 2 ^ d / 2 = 2 ^ (d - 1) := by
+    have := pow2_pred (show 1 ≤ d by omega); omega
+  have hprod : 2 ^ (2 ^ (d - 1)) * 2 ^ d = 2 ^ (2 ^ (d - 1) + d) := (Nat.pow_add 2 _ _).symm
+  have hc : 2 ^ (2 ^ d) = 2 ^ (2 ^ d - 2) * 4 := by
+    rw [show (4 : Nat) = 2 ^ 2 by rfl, ← Nat.pow_add, show 2 ^ d - 2 + 2 = 2 ^ d by omega]
+  have ha := pow2_mono (show (d + 3) * 10 ≤ 2 ^ d - 2 by omega)
+  have hb := pow2_mono (show 2 ^ (d - 1) + d ≤ 2 ^ d - 2 by
+    have := pow2_pred (show 1 ≤ d by omega); omega)
+  have h20 := pow2_mono (show d + 5 ≤ (d + 3) * 10 by omega)
+  have h32 : 2 ^ (d + 5) = 2 ^ d * 32 := by rw [Nat.pow_add]
+  rw [h8, hB, hhalf, hprod]; omega
+
+theorem time_digit (c k n : Nat) (hc : s2 c = 1) (hn : n < 2 ^ k) :
+    s2 (c * 2 ^ k + (2 ^ k - 1 - n)) + s2 n = 1 + k := by
+  rw [s2_prefix c k _ (by omega), hc]; have := s2_compl k n hn; omega
+
+theorem inner_identity (k e t n : Nat) (y : Int) (hT : s2 (t - 1) + s2 n = 1 + k)
+    (hy0 : 0 ≤ y) (hy : y < ((2 ^ k : Nat) : Int)) :
+    ((2 ^ k : Nat) : Int) - 1 - signedStep (2 ^ k) e t y =
+      diagStep n (((2 ^ k : Nat) : Int) - 1 - y) := by
+  have hv : (((2 ^ k : Nat) : Int) - 1 - y).toNat = 2 ^ k - 1 - y.toNat := by omega
+  have := s2_compl k y.toNat (by omega)
+  unfold signedStep diagStep; rw [if_pos hy0, hv]; omega
+
+theorem reset_identity (K e t : Nat) (y : Int) (hy : y < 0) :
+    (K : Int) - 1 - signedStep K e t y =
+      (-1 - y) + (s2 (-1 - y).toNat : Int) + (s2 (t - 1 + e) : Int) := by
+  unfold signedStep; rw [if_neg (by omega)]; omega
+
+theorem above_identity (k e t n : Nat) (z : Int) (hT : s2 (t - 1) + s2 n = 1 + k)
+    (hz0 : 0 ≤ z) (hz : z < ((2 ^ k : Nat) : Int)) :
+    signedStep (2 ^ k) e t (((2 ^ k : Nat) : Int) + z) - ((2 ^ k : Nat) : Int) =
+      z + (s2 z.toNat : Int) - k + (s2 n : Int) := by
+  have hy : (((2 ^ k : Nat) : Int) + z).toNat = 2 ^ k + z.toNat := by omega
+  unfold signedStep; rw [if_pos (by omega), hy, s2_add_pow k z.toNat (by omega)]; omega
+
+theorem return_diag (m a : Nat) (v : Int) (ha : a < 2 ^ m)
+    (hv : (a : Int) ≤ v) (hvB : v < (2 ^ m : Nat)) (hmargin : a ≤ 56 ∨ (a : Int) + 16 ≤ v) :
+    ∃ n, a + n ≤ 2 ^ m ∧ ((2 ^ m : Nat) : Int) ≤ diagRun a n v ∧
+      ∀ j, j < n → 0 ≤ diagRun a j v ∧ diagRun a j v < (2 ^ m : Nat) :=
+  return_of_margin m a v ha hv hvB hmargin
+
+/-! ## Inductive reverse comparison (allows step bound to assume `Y j ≤ M`) -/
+
+theorem rev_dec_bound_ind {b : Int} {H M : Nat} (hB : RevBound b H M) (n t0 : Nat) (ht0 : t0 ≤ 2 ^ n)
+    (Y : Nat → Nat) (h0 : Y 0 ≤ H)
+    (hstep : ∀ j, j < t0 → Y j ≤ M → Y (j + 1) ≤ cmpStep b H (t0 - 1 - j) (Y j)) :
+    ∀ j, j ≤ t0 → Y j ≤ M := by
+  have key : ∀ j, j ≤ t0 → Y j ≤ runW b H n (2 ^ n - t0 + j) H ∧ Y j ≤ M := by
+    intro j; induction j with
+    | zero =>
+      intro _; simp only [Nat.add_zero]
+      have h1 := Nat.le_trans h0 (runW_ge b H n (2 ^ n - t0) H (Nat.le_refl H))
+      exact ⟨h1, Nat.le_trans h1 (hB n (2 ^ n - t0) (by omega))⟩
+    | succ j ih =>
+      intro hj
+      obtain ⟨hrun, hM⟩ := ih (by omega)
+      have hst := hstep j (by omega) hM
+      have hle : Y (j + 1) ≤ runW b H n (2 ^ n - t0 + (j + 1)) H := by
+        rw [show 2 ^ n - t0 + (j + 1) = (2 ^ n - t0 + j) + 1 by omega, runW_step_at,
+            show 2 ^ n - 1 - (2 ^ n - t0 + j) = t0 - 1 - j by omega]
+        exact Nat.le_trans hst (cmpStep_mono (Int.le_refl b) (Nat.le_refl H) hrun)
+      exact ⟨hle, Nat.le_trans hle (hB n (2 ^ n - t0 + (j + 1)) (by omega))⟩
+  exact fun j hj => (key j hj).2
+
+/-! ## Numeric bounds for Proposition 7 step (`k ≥ 1025`) -/
+
+theorem descent_params (k : Nat) (hk : 1025 ≤ k) :
+    let p := Nat.log2 (4 * k - 1) + 1
+    let j0 := k - (Nat.log2 (8 * (k + 1)) + 1)
+    13 ≤ p ∧
+    4 * k ≤ 2 ^ p ∧ 2 ^ p < 8 * k ∧
+    6 * p + 3 ≤ j0 ∧ j0 ≤ k - 2 ∧
+    2 ^ j0 ≤ 2 ^ k / (8 * (k + 1)) ∧
+    (2 ^ p) ^ 9 < 2 ^ k ∧
+    (2 ^ p) ^ 9 + 1 ≤ (8 * (k - 1)) ^ 10 ∧
+    12 * k ≤ 20 * (k - 1) ∧
+    2 * p + 4 < k / 5 := by
+  intro p j0
+  have hlog_p : 2 ^ (p - 1) ≤ 4 * k - 1 := Nat.log2_self_le (show 4 * k - 1 ≠ 0 by omega)
+  have hlt_p : 4 * k - 1 < 2 ^ p := @Nat.lt_log2_self (4 * k - 1)
+  have hp_ge13 : 13 ≤ p := by
+    rcases Nat.lt_or_ge p 13 with h | h
+    · have := pow2_mono (show p ≤ 12 by omega)
+      have : (2 : Nat) ^ 12 = 4096 := by decide
+      omega
+    · exact h
+  have hH_hi : 2 ^ p < 8 * k := by
+    have := pow2_pred (show 1 ≤ p by omega); omega
+  have hlog_j : 2 ^ Nat.log2 (8 * (k + 1)) ≤ 8 * (k + 1) :=
+    Nat.log2_self_le (show 8 * (k + 1) ≠ 0 by omega)
+  have hlt_j : 8 * (k + 1) < 2 ^ (Nat.log2 (8 * (k + 1)) + 1) :=
+    @Nat.lt_log2_self (8 * (k + 1))
+  have hL_ge2 : 2 ≤ Nat.log2 (8 * (k + 1)) + 1 := by
+    rcases Nat.lt_or_ge (Nat.log2 (8 * (k + 1))) 1 with h | h
+    · have := pow2_mono (show Nat.log2 (8 * (k + 1)) + 1 ≤ 1 by omega); omega
+    · omega
+  have hL_le : Nat.log2 (8 * (k + 1)) + 1 ≤ p + 2 := by
+    rcases Nat.lt_or_ge (Nat.log2 (8 * (k + 1))) (p + 2) with h | h
+    · omega
+    · have := pow2_mono h
+      have h4 : 2 ^ (p + 2) = 4 * 2 ^ p := by rw [Nat.pow_add]; omega
+      omega
+  have hp_lin : 10 * p + 25 < k := by
+    have h1 := lin_le_pow_from 10 55 10 (by decide) (by decide) (p - 3) (by omega)
+    have h2 : 2 ^ (p - 1) = 4 * 2 ^ (p - 3) := by
+      have ha := pow2_pred (show 1 ≤ p - 1 by omega)
+      have hb : 2 ^ (p - 2) = 2 * 2 ^ (p - 3) := by
+        rw [pow2_pred (show 1 ≤ p - 2 by omega), show p - 2 - 1 = p - 3 by omega]
+      rw [show p - 1 - 1 = p - 2 by omega] at ha; omega
+    omega
+  have hj0_ge : 6 * p + 3 ≤ j0 := by omega
+  have hj0_le : j0 ≤ k - 2 := by omega
+  have hj0_div : 2 ^ j0 ≤ 2 ^ k / (8 * (k + 1)) := by
+    have hmul : 8 * (k + 1) * 2 ^ j0 ≤ 2 ^ (Nat.log2 (8 * (k + 1)) + 1) * 2 ^ j0 :=
+      Nat.mul_le_mul_right _ (Nat.le_of_lt hlt_j)
+    rw [← Nat.pow_add, show Nat.log2 (8 * (k + 1)) + 1 + j0 = k by omega] at hmul
+    exact (Nat.le_div_iff_mul_le (by omega)).mpr (by rw [Nat.mul_comm]; exact hmul)
+  have hH9_lt : (2 ^ p) ^ 9 < 2 ^ k := by
+    rw [← Nat.pow_mul, Nat.mul_comm]
+    have := pow2_mono (show 9 * p + 1 ≤ k by omega)
+    have := Nat.pow_succ 2 (9 * p)
+    have := Nat.two_pow_pos (9 * p)
+    omega
+  have hH9_D : (2 ^ p) ^ 9 + 1 ≤ (8 * (k - 1)) ^ 10 := by
+    have hH_le : 2 ^ p ≤ 16 * (k - 1) := by omega
+    have h1 : (2 ^ p) ^ 9 ≤ (2 * (8 * (k - 1))) ^ 9 := by
+      have : 2 * (8 * (k - 1)) = 16 * (k - 1) := by omega
+      rw [this]; exact Nat.pow_le_pow_left hH_le 9
+    rw [Nat.mul_pow] at h1
+    have h512 : (2 : Nat) ^ 9 = 512 := by decide
+    rw [h512] at h1
+    have hpos : 1 ≤ (8 * (k - 1)) ^ 9 := Nat.pow_le_pow_left (show 1 ≤ 8 * (k - 1) by omega) 9
+    have h2 : (8 * (k - 1)) ^ 10 = (8 * (k - 1)) ^ 9 * (8 * (k - 1)) := Nat.pow_succ _ 9
+    have h3 : 513 * (8 * (k - 1)) ^ 9 ≤ (8 * (k - 1)) ^ 9 * (8 * (k - 1)) := by
+      rw [Nat.mul_comm 513]; exact Nat.mul_le_mul_left _ (by omega)
+    omega
+  exact ⟨hp_ge13, by omega, hH_hi, hj0_ge, hj0_le, hj0_div, hH9_lt, hH9_D, by omega, by omega⟩
+
+/-! ## Dyadic late-start persistence helper (reused by Phase B, Phase C, and Section 5) -/
+
+theorem dyadic_stay (k p j0 : Nat) (hp : 13 ≤ p) (hj0_p : 6 * p + 3 ≤ j0) (hj0_k : j0 < k)
+    (h3p_lt : (2 ^ p) ^ 3 < 2 ^ k)
+    (V : Nat → Int)
+    (hstep : ∀ n, n < 2 ^ k → 0 ≤ V n → V n < ((2 ^ k : Nat) : Int) → V (n + 1) = diagStep n (V n))
+    (hreenter : ∀ n, n < 2 ^ k → (V n < 0 ∨ ((2 ^ k : Nat) : Int) ≤ V n) →
+      0 ≤ V (n + 1) → V (n + 1) ≤ ((2 ^ p : Nat) : Int))
+    (hinit : ∃ s, 2 ^ j0 ≤ s ∧ s < 2 ^ k ∧ 0 ≤ V s ∧ V s ≤ ((2 ^ p : Nat) : Int)) :
+    V (2 ^ k) < 0 ∨ ((2 ^ k : Nat) : Int) ≤ V (2 ^ k) ∨ V (2 ^ k) ≤ ((2 ^ p : Nat) : Int) := by
+  let Y : Nat → Nat := fun n => (V n).toNat
+  have hY_step : ∀ j u, u < 2 ^ j → 2 ^ j + u < 2 ^ k → Y (2 ^ j + u) ≤ (2 ^ p) ^ 3 →
+      Y (2 ^ j + u + 1) ≤ max (2 ^ p) (G (Y (2 ^ j + u)) - s2 u) := by
+    intro j u hur hlt hYs
+    by_cases hin : 0 ≤ V (2 ^ j + u) ∧ V (2 ^ j + u) < ((2 ^ k : Nat) : Int)
+    · have hs := hstep (2 ^ j + u) hlt hin.1 hin.2
+      have hVY : (Y (2 ^ j + u) : Int) = V (2 ^ j + u) := by change ((V (2 ^ j + u)).toNat : Int) = _; omega
+      have hG : Y (2 ^ j + u) + s2 (Y (2 ^ j + u)) ≤ G (Y (2 ^ j + u)) := by
+        have := step_le_G (Nat.le_refl (Y (2 ^ j + u))); unfold step at this; exact this
+      have hs2 := s2_add_pow j u hur
+      change (V (2 ^ j + u + 1)).toNat ≤ _
+      rw [hs]; unfold diagStep; rw [hs2]
+      change (V (2 ^ j + u) + (s2 (Y (2 ^ j + u)) : Int) + 1 - (1 + s2 u : Nat)).toNat ≤ _
+      omega
+    · by_cases hin' : 0 ≤ V (2 ^ j + u + 1)
+      · have hr := hreenter (2 ^ j + u) hlt (by omega) hin'
+        change (V (2 ^ j + u + 1)).toNat ≤ _; omega
+      · change (V (2 ^ j + u + 1)).toNat ≤ _; omega
+  have hrun_block : ∀ j t0, j0 ≤ j → j < k → t0 < 2 ^ j →
+      Y (2 ^ j + t0) ≤ 2 ^ p → Y (2 ^ (j + 1)) ≤ 2 ^ p := by
+    intro j t0 hj1 hj2 ht0 h0
+    have hret := fwd_ret_from p j (by omega) (by
+      by_cases h5 : p = 5
+      · simp only [if_pos h5]; omega
+      · by_cases h15 : p ≤ 15
+        · simp only [if_neg h5, if_pos h15]; omega
+        · simp only [if_neg h5, if_neg h15]; omega)
+    have hkey : ∀ s, t0 + s ≤ 2 ^ j → Y (2 ^ j + (t0 + s)) ≤ ascRun (2 ^ p) (t0 + s) := by
+      intro s; induction s with
+      | zero => intro _; simp only [Nat.add_zero]; exact Nat.le_trans h0 (ascRun_ge _ _)
+      | succ s ihs =>
+        intro hs
+        have hprev := ihs (by omega)
+        have hprev_b : Y (2 ^ j + (t0 + s)) ≤ (2 ^ p) ^ 3 := Nat.le_trans hprev (asc p (by omega) (t0 + s))
+        have hlt_s : 2 ^ j + (t0 + s) < 2 ^ k := by
+          have : 2 ^ (j + 1) ≤ 2 ^ k := pow2_mono (by omega)
+          rw [Nat.pow_succ] at this; omega
+        have hst := hY_step j (t0 + s) (by omega) hlt_s hprev_b
+        have hG := G_mono hprev
+        rw [show t0 + (s + 1) = (t0 + s) + 1 by omega, show 2 ^ j + ((t0 + s) + 1) = 2 ^ j + (t0 + s) + 1 by omega]
+        simp only [ascRun]; omega
+    have hlast := hkey (2 ^ j - t0) (by omega)
+    rw [show t0 + (2 ^ j - t0) = 2 ^ j by omega,
+        show 2 ^ j + 2 ^ j = 2 ^ (j + 1) by rw [Nat.pow_succ]; omega,
+        ascRun_eq, hret.2] at hlast
+    exact hlast
+  obtain ⟨s0, hs0_lo, hs0_hi, _, hs0_le⟩ := hinit
+  have hiter : ∀ j t0, j0 ≤ j → j < k → t0 < 2 ^ j → Y (2 ^ j + t0) ≤ 2 ^ p →
+      ∀ e, j + 1 + e ≤ k → Y (2 ^ (j + 1 + e)) ≤ 2 ^ p := by
+    intro j t0 hj1 hj2 ht0 h0 e; induction e with
+    | zero => intro _; exact hrun_block j t0 hj1 hj2 ht0 h0
+    | succ e ihe =>
+      intro he
+      have hprev := ihe (by omega)
+      have := hrun_block (j + 1 + e) 0 (by omega) (by omega) (Nat.two_pow_pos _) (by simpa using hprev)
+      rwa [show j + 1 + e + 1 = j + 1 + (e + 1) by omega] at this
+  let j := Nat.log2 s0
+  have hj_le : 2 ^ j ≤ s0 := Nat.log2_self_le (by have := Nat.two_pow_pos j0; omega)
+  have hj_lt : s0 < 2 ^ (j + 1) := @Nat.lt_log2_self s0
+  have hj_ge : j0 ≤ j := by
+    rcases Nat.lt_or_ge j j0 with h | h
+    · have := pow2_mono (show j + 1 ≤ j0 by omega); omega
+    · exact h
+  have hj_lt_k : j < k := by
+    rcases Nat.lt_or_ge j k with h | h
+    · exact h
+    · have := pow2_mono h; omega
+  have hfin := hiter j (s0 - 2 ^ j) hj_ge hj_lt_k (by rw [Nat.pow_succ] at hj_lt; omega)
+    (by rw [show 2 ^ j + (s0 - 2 ^ j) = s0 by omega]; change (V s0).toNat ≤ _; omega)
+    (k - (j + 1)) (by omega)
+  rw [show j + 1 + (k - (j + 1)) = k by omega] at hfin
+  right; right; change (V (2 ^ k)).toNat ≤ 2 ^ p at hfin; omega
+
+/-! ## Phase D helper (isolated context for instant elaboration) -/
+
+private theorem phase_d (k e p lo_end : Nat) (hk : 1025 ≤ k) (he : e ≤ 1) (hp : 13 ≤ p)
+    (hH_lo : 4 * k ≤ 2 ^ p) (hH9_lt : (2 ^ p) ^ 9 < 2 ^ k)
+    (hp_le_k : p ≤ k)
+    (hspec2 : RevBound 1 (2 * k) (12 * k))
+    (hlo1 : 1 ≤ lo_end) (hlo_le : lo_end ≤ 2 ^ k - 1)
+    (hK_le_U : 2 ^ k ≤ 2 ^ (2 ^ k / 2))
+    (st : Nat → Int)
+    (hst_step : ∀ t, t < 2 ^ k → st t = signedStep (2 ^ k) e (t + 1) (st (t + 1)))
+    (hhiK : st (2 ^ k) ≤ ((2 ^ k : Nat) : Int) + ((9 * k / 5 : Nat) : Int))
+    (hC_end : st (2 ^ k) = -1 ∨ ((2 ^ k : Nat) : Int) - 1 - ((2 ^ p) ^ 3 : Nat) ≤ st (2 ^ k)) :
+    -1 - (((2 ^ p) ^ 9 : Nat) : Int) ≤ st lo_end - ((2 ^ k : Nat) : Int) ∧
+    st lo_end - ((2 ^ k : Nat) : Int) ≤ ((12 * k : Nat) : Int) := by
+  let K := 2 ^ k
+  have hKU : K ≤ 2 ^ (K / 2) := hK_le_U
+  have h10k : 12 * k < K := by
+    have := lin_le_pow_from 12 12 10 (by decide) (by decide) k (by omega)
+    change 12 * k < 2 ^ k; omega
+  have hH3_pow : (2 ^ p) ^ 3 = 2 ^ (3 * p) := by rw [← Nat.pow_mul, Nat.mul_comm]
+  have hH9_pow : (2 ^ (3 * p)) ^ 3 = (2 ^ p) ^ 9 := by rw [← Nat.pow_mul, ← Nat.pow_mul]; congr 1; omega
+  have hHp_le_H3 : 2 ^ p ≤ (2 ^ p) ^ 3 := by
+    have h1 : 1 ≤ 2 ^ p := Nat.two_pow_pos p
+    have h2 := Nat.mul_le_mul_left (2 ^ p) (Nat.mul_le_mul h1 h1)
+    simpa [Nat.pow_succ, Nat.mul_assoc] using h2
+  have hH3_lt : (2 ^ p) ^ 3 < K := by
+    have h1 : 1 ≤ (2 ^ p) ^ 3 := Nat.pow_le_pow_left (Nat.two_pow_pos p) 3
+    have h2 := Nat.mul_le_mul_left ((2 ^ p) ^ 3) (Nat.mul_le_mul h1 h1)
+    have h3 : (2 ^ p) ^ 3 ≤ (2 ^ p) ^ 9 := by
+      rw [← Nat.pow_mul, ← Nat.pow_mul]; exact pow2_mono (by omega)
+    omega
+  have hD_step : ∀ t, 1 ≤ t → t < K → 0 ≤ st (t + 1) → st (t + 1) < ((2 * K : Nat) : Int) →
+      let z := st (t + 1) - (K : Int)
+      let z' := st t - (K : Int)
+      (0 ≤ z → z' = z + (s2 z.toNat : Int) + 1 - (s2 t : Int)) ∧
+      (z < 0 → -1 - z' = (-1 - z) + (s2 (-1 - z).toNat : Int) - (s2 (K - 1 - t) : Int)) := by
+    intro t ht1 ht2 hpos hhi z z'
+    have hs := hst_step t ht2
+    constructor
+    · intro hz0
+      have hy : (st (t + 1)).toNat = 2 ^ k + z.toNat := by change _ = K + z.toNat; omega
+      change st t - K = _; rw [hs]; unfold signedStep
+      rw [if_pos hpos, hy, s2_add_pow k z.toNat (by omega), Nat.add_sub_cancel]; omega
+    · intro hzn
+      have hw_lt : (-1 - z).toNat < 2 ^ k := by change _ < K; omega
+      have hy : (st (t + 1)).toNat = 2 ^ k - 1 - (-1 - z).toNat := by change _ = K - 1 - _; omega
+      have hsc := s2_compl k (-1 - z).toNat hw_lt
+      have htc := s2_compl k (K - 1 - t) (by omega)
+      have he_t : 2 ^ k - 1 - (K - 1 - t) = t := by change K - 1 - (K - 1 - t) = t; omega
+      rw [he_t] at htc
+      change -1 - (st t - K) = _; rw [hs]; unfold signedStep
+      rw [if_pos hpos, hy, Nat.add_sub_cancel]; omega
+  let Z : Nat → Nat := fun j => max (2 * k) (st (K - j) - (K : Int)).toNat
+  let W : Nat → Nat := fun j => max ((2 ^ p) ^ 3) (-1 - (st (K - j) - (K : Int))).toNat
+  have hD_init : W 1 ≤ ascRun (2 ^ (3 * p)) 1 ∧ Z 1 ≤ 2 * k := by
+    rcases hC_end with hneg1 | hnear
+    · have hs := hst_step (K - 1) (by omega)
+      rw [show K - 1 + 1 = K by omega, hneg1] at hs
+      have hste : s2 (K - 1 + e) ≤ k + 1 := by
+        rcases Nat.lt_or_ge (K - 1 + e) K with h | h
+        · exact Nat.le_trans (s2_le_of_lt_pow k _ h) (by omega)
+        · rw [show K - 1 + e = 2 ^ k by change _ = K; omega, s2_pow]; omega
+      have heq : st (K - 1) - K = -1 - (s2 (K - 1 + e) : Int) := by
+        rw [hs]; unfold signedStep; rw [if_neg (by decide)]
+        simp only [show (-1 - (-1 : Int)).toNat = 0 by decide, s2_zero, show K - 1 + 1 - 1 = K - 1 by omega]; omega
+      refine ⟨Nat.le_trans ?_ (ascRun_ge (2 ^ (3 * p)) 1), ?_⟩
+      · simp only [W, hH3_pow]; omega
+      · simp only [Z]; omega
+    · have hsp := hD_step (K - 1) (by omega) (by omega)
+        (by rw [show K - 1 + 1 = K by omega]; change 0 ≤ st (2 ^ k); omega)
+        (by rw [show K - 1 + 1 = K by omega]; change st (2 ^ k) < ((2 * K : Nat) : Int); omega)
+      rw [show K - 1 + 1 = K by omega] at hsp
+      by_cases hz0 : 0 ≤ st K - K
+      · have heq := hsp.1 hz0
+        have hlt_z : (st K - K).toNat < 2 ^ p := by change (st (2 ^ k) - K).toNat < 2 ^ p; omega
+        have hs_z := s2_le_of_lt_pow p (st K - K).toNat hlt_z
+        have hst_K1 : s2 (K - 1) = k := by
+          have := s2_compl k 0 (Nat.two_pow_pos k); rw [Nat.sub_zero, s2_zero, Nat.add_zero] at this; exact this
+        rw [hst_K1] at heq
+        refine ⟨Nat.le_trans ?_ (ascRun_ge (2 ^ (3 * p)) 1), ?_⟩
+        · simp only [W, hH3_pow]; change max (2 ^ (3 * p)) _ ≤ _; omega
+        · simp only [Z]
+          have hhi_K : st K ≤ (K : Int) + ((9 * k / 5 : Nat) : Int) := hhiK
+          have hz1_le : st (K - 1) - K ≤ ((2 * k : Nat) : Int) := by omega
+          omega
+      · have heq := hsp.2 (by omega)
+        rw [show K - 1 - (K - 1) = 0 by omega, s2_zero] at heq
+        have hle_w : (-1 - (st K - K)).toNat ≤ 2 ^ (3 * p) := by
+          change (-1 - (st (2 ^ k) - K)).toNat ≤ 2 ^ (3 * p); rw [← hH3_pow]; omega
+        have hG : (-1 - (st K - K)).toNat + s2 (-1 - (st K - K)).toNat ≤ G (-1 - (st K - K)).toNat := by
+          have := @step_le_G (-1 - (st K - K)).toNat (-1 - (st K - K)).toNat (Nat.le_refl _)
+          unfold step at this; exact this
+        have hGm := G_mono hle_w
+        refine ⟨?_, ?_⟩
+        · simp only [W, ascRun, s2_zero, Nat.sub_zero, hH3_pow]; omega
+        · simp only [Z]; omega
+  have hsim : ∀ j, 1 ≤ j → j ≤ K - lo_end →
+      W j ≤ ascRun (2 ^ (3 * p)) j ∧
+      Z j ≤ runW 1 (2 * k) (K / 2) (2 ^ (K / 2) - K + j) (2 * k) ∧
+      W j ≤ (2 ^ p) ^ 9 ∧ Z j ≤ 12 * k := by
+    intro j hj1; induction j with
+    | zero => omega
+    | succ j ih =>
+      intro hj
+      cases j with
+      | zero =>
+        have hKpos : 1 ≤ K := Nat.two_pow_pos k
+        have hZ1_r := Nat.le_trans hD_init.2 (runW_ge 1 (2 * k) (K / 2) (2 ^ (K / 2) - K + 1) (2 * k) (Nat.le_refl _))
+        exact ⟨hD_init.1, hZ1_r,
+          Nat.le_trans hD_init.1 (by rw [← hH9_pow]; exact asc (3 * p) (by omega) 1),
+          Nat.le_trans hZ1_r (hspec2 (K / 2) (2 ^ (K / 2) - K + 1) (by omega))⟩
+      | succ j' =>
+        obtain ⟨hWj, hZj, hWb, hZb⟩ := ih (by omega) (by omega)
+        have ht_ge : lo_end ≤ K - (j' + 1) - 1 := by omega
+        have ht_lt : K - (j' + 1) - 1 < K := by omega
+        have hpos_p : 0 ≤ st (K - (j' + 1)) := by
+          simp only [W] at hWb; omega
+        have hhi_p : st (K - (j' + 1)) < ((2 * K : Nat) : Int) := by
+          simp only [Z] at hZb; omega
+        have hsp := hD_step (K - (j' + 1) - 1) (by omega) ht_lt
+          (by rw [show K - (j' + 1) - 1 + 1 = K - (j' + 1) by omega]; exact hpos_p)
+          (by rw [show K - (j' + 1) - 1 + 1 = K - (j' + 1) by omega]; exact hhi_p)
+        rw [show K - (j' + 1) - 1 + 1 = K - (j' + 1) by omega] at hsp
+        have hW_next : W (j' + 2) ≤ ascRun (2 ^ (3 * p)) (j' + 2) := by
+          simp only [W, ascRun]
+          rw [show K - (j' + 2) = K - (j' + 1) - 1 by omega]
+          by_cases hzn : st (K - (j' + 1)) - K < 0
+          · have heq := hsp.2 hzn
+            rw [show K - 1 - (K - (j' + 1) - 1) = j' + 1 by omega] at heq
+            have hG : (-1 - (st (K - (j' + 1)) - K)).toNat + s2 (-1 - (st (K - (j' + 1)) - K)).toNat ≤
+                G (-1 - (st (K - (j' + 1)) - K)).toNat := by
+              have := @step_le_G (-1 - (st (K - (j' + 1)) - K)).toNat (-1 - (st (K - (j' + 1)) - K)).toNat (Nat.le_refl _)
+              unfold step at this; exact this
+            have hGm := G_mono (show (-1 - (st (K - (j' + 1)) - K)).toNat ≤ ascRun (2 ^ (3 * p)) (j' + 1) by
+              simp only [W] at hWj; omega)
+            rw [hH3_pow]
+            have := ascRun_ge (2 ^ (3 * p)) (j' + 1)
+            change max (2 ^ (3 * p)) (-1 - (st (K - (j' + 1) - 1) - K)).toNat ≤ max (2 ^ (3 * p)) (G (ascRun (2 ^ (3 * p)) (j' + 1)) - s2 (j' + 1))
+            omega
+          · have heq := hsp.1 (by omega)
+            have hst_t := s2_le_of_lt_pow k (K - (j' + 1) - 1) ht_lt
+            have : k ≤ 2 ^ (3 * p) := by rw [← hH3_pow]; omega
+            rw [hH3_pow]
+            have hlo_next : -1 - (st (K - (j' + 1) - 1) - K) ≤ (k : Int) := by omega
+            have hge_a := ascRun_ge (2 ^ (3 * p)) (j' + 1)
+            change max (2 ^ (3 * p)) (-1 - (st (K - (j' + 1) - 1) - K)).toNat ≤ max (2 ^ (3 * p)) _
+            omega
+        have hZ_next : Z (j' + 2) ≤ runW 1 (2 * k) (K / 2) (2 ^ (K / 2) - K + (j' + 2)) (2 * k) := by
+          rw [show 2 ^ (K / 2) - K + (j' + 2) = (2 ^ (K / 2) - K + (j' + 1)) + 1 by omega, runW_step_at,
+              show 2 ^ (K / 2) - 1 - (2 ^ (K / 2) - K + (j' + 1)) = K - (j' + 1) - 1 by omega]
+          apply Nat.le_trans _ (cmpStep_mono (Int.le_refl 1) (Nat.le_refl (2 * k)) hZj)
+          have hgoal : Z (j' + 2) ≤ cmpStep 1 (2 * k) (K - (j' + 1) - 1) (Z (j' + 1)) := by
+            simp only [Z]; rw [show K - (j' + 2) = K - (j' + 1) - 1 by omega]
+            by_cases hz0 : 0 ≤ st (K - (j' + 1)) - K
+            · have heq := hsp.1 hz0
+              have hG : (st (K - (j' + 1)) - K).toNat + s2 (st (K - (j' + 1)) - K).toNat ≤
+                  G (st (K - (j' + 1)) - K).toNat := by
+                have := @step_le_G (st (K - (j' + 1)) - K).toNat (st (K - (j' + 1)) - K).toNat (Nat.le_refl _)
+                unfold step at this; exact this
+              have hGm := G_mono (show (st (K - (j' + 1)) - K).toNat ≤ max (2 * k) (st (K - (j' + 1)) - K).toNat by omega)
+              unfold cmpStep; omega
+            · have heq := hsp.2 (by omega)
+              have hsw := s2_le_of_lt_pow k (-1 - (st (K - (j' + 1)) - K)).toNat (by omega)
+              have hsk := s2_le_of_lt_pow k (K - 1 - (K - (j' + 1) - 1)) (by omega)
+              have hz_le : st (K - (j' + 1) - 1) - K ≤ ((2 * k : Nat) : Int) := by omega
+              exact Nat.le_trans (Nat.max_le.mpr ⟨Nat.le_refl _, by omega⟩) (cmpStep_ge 1 (2 * k) _ _)
+          exact hgoal
+        have hidx_le : 2 ^ (K / 2) - K + (j' + 2) ≤ 2 ^ (K / 2) := by omega
+        exact ⟨hW_next, hZ_next,
+          Nat.le_trans hW_next (by rw [← hH9_pow]; exact asc (3 * p) (by omega) (j' + 2)),
+          Nat.le_trans hZ_next (hspec2 (K / 2) (2 ^ (K / 2) - K + (j' + 2)) hidx_le)⟩
+  have hres := hsim (K - lo_end) (by omega) (Nat.le_refl _)
+  simp only [W, Z, show K - (K - lo_end) = lo_end by omega] at hres
+  omega
+
+private theorem phase_c_case3 (k e p : Nat) (hk : 1025 ≤ k)
+    (hH_lo : 4 * k ≤ 2 ^ p) (hp_small : 2 * p + 4 < k / 5)
+    (st : Nat → Int)
+    (hst_step : ∀ t, t < 2 * 2 ^ k → st t = signedStep (2 ^ k) e (t + 1) (st (t + 1)))
+    (hgeK : ((2 ^ k : Nat) : Int) ≤ st (2 * 2 ^ k))
+    (hhi0 : st (2 * 2 ^ k) ≤ ((2 ^ k : Nat) : Int) + ((9 * k / 5 : Nat) : Int)) :
+    (0 ≤ ((2 ^ k : Nat) : Int) - 1 - st (2 * 2 ^ k - 1) ∧
+      ((2 ^ k : Nat) : Int) - 1 - st (2 * 2 ^ k - 1) ≤ ((k + 1 : Nat) : Int)) ∨
+    (0 ≤ ((2 ^ k : Nat) : Int) - 1 - st (2 * 2 ^ k - 2) ∧
+      ((2 ^ k : Nat) : Int) - 1 - st (2 * 2 ^ k - 2) ≤ ((k + 1 : Nat) : Int)) := by
+  let K := 2 ^ k
+  have hgeK' : (K : Int) ≤ st (2 * K) := hgeK
+  have hhi0' : st (2 * K) ≤ (K : Int) + ((9 * k / 5 : Nat) : Int) := hhi0
+  have hst_step' : ∀ t, t < 2 * K → st t = signedStep K e (t + 1) (st (t + 1)) := hst_step
+  have hk_lt_K : 2 * k < K := by
+    have := lin_le_pow_from 2 2 10 (by decide) (by decide) k (by omega)
+    change 2 * k < 2 ^ k; omega
+  have htd0 : s2 (2 * K - 1) + s2 0 = 1 + k := by
+    have heq_t : 2 * K - 1 = 1 * 2 ^ k + (2 ^ k - 1 - 0) := by
+      rw [Nat.one_mul]; change 2 * K - 1 = K + (K - 1 - 0); omega
+    rw [heq_t]; exact time_digit 1 k 0 s2_one (Nat.two_pow_pos k)
+  have hz1_eq : st (2 * K - 1) - K =
+      (st (2 * K) - K) + (s2 (st (2 * K) - K).toNat : Int) - k := by
+    have hs := hst_step' (2 * K - 1) (by omega)
+    rw [show 2 * K - 1 + 1 = 2 * K by omega] at hs
+    have hab := above_identity k e (2 * K) 0 (st (2 * K) - K) htd0 (by omega) (by omega)
+    rw [show ((2 ^ k : Nat) : Int) + (st (2 * K) - K) = st (2 * K) by change (K : Int) + _ = _; omega, s2_zero] at hab
+    rw [hs]; change signedStep K e _ _ - (K : Int) = _ at hab; omega
+  have hsz0 : s2 (st (2 * K) - K).toNat ≤ p := s2_le_of_lt_pow p _ (by omega)
+  by_cases h1neg : st (2 * K - 1) < (K : Int)
+  · left; exact ⟨by change 0 ≤ (K : Int) - 1 - st (2 * K - 1); omega,
+      by change (K : Int) - 1 - st (2 * K - 1) ≤ _; omega⟩
+  · have htd1 : s2 (2 * K - 2) + s2 1 = 1 + k := by
+      have heq_t : 2 * K - 2 = 1 * 2 ^ k + (2 ^ k - 1 - 1) := by
+        rw [Nat.one_mul]; change 2 * K - 2 = K + (K - 1 - 1); omega
+      rw [heq_t]; exact time_digit 1 k 1 s2_one (by omega)
+    have hz2_eq : st (2 * K - 2) - K =
+        (st (2 * K - 1) - K) + (s2 (st (2 * K - 1) - K).toNat : Int) - k + 1 := by
+      have hs := hst_step' (2 * K - 2) (by omega)
+      rw [show 2 * K - 2 + 1 = 2 * K - 1 by omega] at hs
+      have hab := above_identity k e (2 * K - 1) 1 (st (2 * K - 1) - K) htd1 (by omega) (by omega)
+      rw [show ((2 ^ k : Nat) : Int) + (st (2 * K - 1) - K) = st (2 * K - 1) by change (K : Int) + _ = _; omega, s2_one] at hab
+      rw [hs]; change signedStep K e _ _ - (K : Int) = _ at hab; omega
+    have hsz1 : s2 (st (2 * K - 1) - K).toNat ≤ p := s2_le_of_lt_pow p _ (by omega)
+    right; exact ⟨by change 0 ≤ (K : Int) - 1 - st (2 * K - 2); omega,
+      by change (K : Int) - 1 - st (2 * K - 2) ≤ _; omega⟩
+
+/-! ## Main step theorem: `signed_window` -/
+
+theorem signed_window (r e : Nat) (he : e ≤ 1) (y : Int)
+    (hy1 : -(((8 * Ktow (r + 1)) ^ 10 : Nat) : Int) ≤ y)
+    (hy2 : y ≤ ((20 * Ktow (r + 1) : Nat) : Int)) :
+    ∃ z : Int,
+      signedSeg (Ktow (r + 1)) e (2 ^ Ktow r + 2 ^ (Ktow r / 2))
+          (2 ^ (Ktow (r + 1) / 2) - (2 ^ Ktow r + 2 ^ (Ktow r / 2))) y =
+        ((Ktow (r + 1) : Nat) : Int) + z ∧
+      -(((8 * Ktow r) ^ 10 : Nat) : Int) ≤ z ∧ z ≤ ((20 * Ktow r : Nat) : Int) := by
+  let D := Ktow r
+  let k := D + 1
+  let K := 2 ^ k
+  have hD : 1024 ≤ D := Ktow_ge r
+  have hk : 1025 ≤ k := by omega
+  have hK_eq : Ktow (r + 1) = K := rfl
+  have hK2 : K = 2 * (K / 2) := by
+    have := pow2_pred (show 1 ≤ k by omega); change 2 ^ k = _; omega
+  have hK_half : K / 2 = 2 ^ D := by
+    change 2 ^ (D + 1) / 2 = 2 ^ D; rw [Nat.pow_succ, Nat.mul_div_cancel _ (by decide)]
+  have hK8 : K = 8 * (K / 8) := by
+    have h1 := pow2_pred (show 1 ≤ k by omega)
+    have h2 : 2 ^ (k - 1) = 2 * 2 ^ (k - 2) := by rw [pow2_pred (show 1 ≤ k - 1 by omega), show k - 1 - 1 = k - 2 by omega]
+    have h3 : 2 ^ (k - 2) = 2 * 2 ^ (k - 3) := by rw [pow2_pred (show 1 ≤ k - 2 by omega), show k - 2 - 1 = k - 3 by omega]
+    change 2 ^ k = _; omega
+  have hk_lt_K : 2 * k < K := by
+    have := lin_le_pow_from 2 2 10 (by decide) (by decide) k (by omega)
+    change 2 * k < 2 ^ k; omega
+  have h10k_lt_K : 10 * k < K := by
+    have := lin_le_pow_from 10 10 10 (by decide) (by decide) k (by omega)
+    change 10 * k < 2 ^ k; omega
+  let lo0 := 2 ^ (K / 2) - 2 ^ (K / 8)
+  let st : Nat → Int := fun t => signedSeg K e t (2 ^ (K / 2) - t) y
+  have h3K_le : 3 * K + 1 ≤ lo0 := by
+    have h1 : 2 ^ (K / 8) + 2 ^ (K / 8) ≤ 2 ^ (K / 2) := by
+      have := pow2_mono (show K / 8 + 1 ≤ K / 2 by omega)
+      rw [Nat.pow_succ] at this; omega
+    have h2 : 3 * K + 1 ≤ 2 ^ (K / 8) := by
+      have h4 : 4 * K ≤ 2 ^ (k + 2) := by rw [Nat.pow_add]; omega
+      have h5 : 2 ^ (k + 2) ≤ 2 ^ (K / 8) := by
+        apply pow2_mono
+        have := lin_le_pow_from 8 24 10 (by decide) (by decide) k (by omega)
+        omega
+      omega
+    omega
+  have hlo0_le : lo0 ≤ 2 ^ (K / 2) := Nat.sub_le _ _
+  have hst_eq : ∀ t, t ≤ lo0 → st t = signedSeg K e t (lo0 - t) (st lo0) := by
+    intro t ht
+    show signedSeg K e t (2 ^ (K / 2) - t) y = signedSeg K e t (lo0 - t) (signedSeg K e lo0 (2 ^ (K / 2) - lo0) y)
+    have hsp : 2 ^ (K / 2) - t = (lo0 - t) + (2 ^ (K / 2) - lo0) := by omega
+    rw [hsp, signedSeg_split, show t + (lo0 - t) = lo0 by omega]
+  have hst_step : ∀ t, t < lo0 → st t = signedStep K e (t + 1) (st (t + 1)) := by
+    intro t ht
+    rw [hst_eq t (by omega), hst_eq (t + 1) (by omega),
+        show lo0 - t = (lo0 - (t + 1)) + 1 by omega, signedSeg_step_last]
+  -- Initial reduction
+  have hinit : -((K / 2 : Nat) : Int) ≤ st lo0 ∧ st lo0 < (K : Int) := by
+    have hU : 2 ^ (K / 2) - lo0 = 2 ^ (K / 8) := by
+      have := pow2_mono (show K / 8 ≤ K / 2 by omega); omega
+    show -((K / 2 : Nat) : Int) ≤ signedSeg K e lo0 (2 ^ (K / 2) - lo0) y ∧
+      signedSeg K e lo0 (2 ^ (K / 2) - lo0) y < (K : Int)
+    rw [hU]
+    exact init_reduction k e (by omega) he y hy1 hy2
+  -- Phase A: lower bound `-K/2` and upper bound `K + 9k/5` on `[K, lo0]`
+  have hlo_half : ∀ t, t ≤ lo0 → -((K / 2 : Nat) : Int) ≤ st t := by
+    intro t ht; rw [hst_eq t ht]
+    exact signedSeg_lower_half k e (by omega) he (lo0 - t) t (st lo0)
+      (by change t + (lo0 - t) ≤ 2 ^ (K / 2); omega) hinit.1
+  have hspec := special r
+  have hhi_all : ∀ t, t ≤ lo0 → st t ≤ (K : Int) + ((9 * k / 5 : Nat) : Int) := by
+    let Y : Nat → Nat := fun j => max k (st (lo0 - j) - (K : Int)).toNat
+    have hY := rev_dec_bound_ind hspec.1 (K / 2) lo0 hlo0_le Y
+      (by simp only [Y, Nat.sub_zero]; omega)
+      (fun j hj hMj => by
+        have hlt_j : lo0 - j - 1 < 2 ^ (K / 2) := by omega
+        have hs := hst_step (lo0 - j - 1) (by omega)
+        rw [show lo0 - j - 1 + 1 = lo0 - j by omega] at hs
+        have hlo_p := hlo_half (lo0 - j) (by omega)
+        have hst_j := s2_le_of_lt_pow (K / 2) (lo0 - j - 1) hlt_j
+        simp only [Y] at hMj ⊢
+        rw [show lo0 - (j + 1) = lo0 - j - 1 by omega, hs]
+        unfold signedStep cmpStep
+        rw [show lo0 - 1 - j = lo0 - j - 1 by omega]
+        by_cases hneg : st (lo0 - j) < 0
+        · rw [if_neg (by omega)]; omega
+        · rw [if_pos (by omega)]
+          by_cases hK : st (lo0 - j) < (K : Int)
+          · have := s2_le_of_lt_pow k (st (lo0 - j)).toNat (by omega); omega
+          · let x := (st (lo0 - j) - (K : Int)).toNat
+            have hx_lt : x < K := by omega
+            have hse : s2 (st (lo0 - j)).toNat = 1 + s2 x := by
+              rw [show (st (lo0 - j)).toNat = 2 ^ k + x by change _ = K + x; omega]
+              exact s2_add_pow k x hx_lt
+            have hG : x + s2 x ≤ G x := by
+              have := step_le_G (Nat.le_refl x); unfold step at this; exact this
+            have hGm : G x ≤ G (max k x) := G_mono (by omega)
+            change max k (st (lo0 - j) + (s2 (st (lo0 - j)).toNat : Int) - (s2 (lo0 - j - 1) : Int) - (K : Int)).toNat ≤
+              (max (k : Int) ((G (max k x) : Int) + 1 - (s2 (lo0 - j - 1) : Int))).toNat
+            rw [hse]; omega)
+    intro t ht
+    have := hY (lo0 - t) (by omega)
+    simp only [Y, show lo0 - (lo0 - t) = t by omega] at this
+    omega
+  -- Tight lower bound `-k - 2 ≤ st t` on `[K, 3*K]`
+  have hlo_tight : ∀ t, t ≤ 3 * K → -((k + 2 : Nat) : Int) ≤ st t := by
+    have h4K : 3 * K < 2 ^ (k + 2) := by
+      have : 2 ^ (k + 2) = 4 * K := by rw [Nat.pow_add]; omega
+      omega
+    have hstep_lb : ∀ t, t ≤ 3 * K → -((K / 2 : Nat) : Int) ≤ st (t + 1) →
+        -((k + 2 : Nat) : Int) ≤ st t := by
+      intro t ht hp
+      have hs := hst_step t (by omega)
+      rw [hs]; unfold signedStep
+      have hst_t := s2_le_of_lt_pow (k + 2) t (by omega)
+      have hst_te : s2 (t + e) ≤ k + 2 := by
+        rcases Nat.lt_or_ge (t + e) (2 ^ (k + 2)) with h | h
+        · exact s2_le_of_lt_pow (k + 2) _ h
+        · have : 2 ^ (k + 2) = 4 * K := by rw [Nat.pow_add]; omega
+          omega
+      by_cases hneg : st (t + 1) < 0
+      · have := s2_le_of_lt_pow k (-1 - st (t + 1)).toNat (by omega)
+        rw [if_neg (by omega), Nat.add_sub_cancel]; omega
+      · rw [if_pos (by omega), Nat.add_sub_cancel]; omega
+    intro t ht; exact hstep_lb t ht (hlo_half (t + 1) (by omega))
+  -- At any `t` with `s2 t = 1` (i.e. `t = 2K` or `t = K`), `st t ≥ -1`
+  have hend_neg : ∀ t, t ≤ 3 * K → s2 t = 1 → -1 ≤ st t := by
+    intro t ht hst1
+    have hs := hst_step t (by omega)
+    rw [hs]; unfold signedStep
+    have hprev := hlo_half (t + 1) (by omega)
+    have hste : s2 (t + e) ≤ k + 2 := by
+      have h4 : 2 ^ (k + 2) = 4 * K := by rw [Nat.pow_add]; omega
+      exact s2_le_of_lt_pow (k + 2) (t + e) (by omega)
+    by_cases hneg : st (t + 1) < 0
+    · have := s2_le_of_lt_pow k (-1 - st (t + 1)).toNat (by omega)
+      rw [if_neg (by omega), Nat.add_sub_cancel]; omega
+    · rw [if_pos (by omega), Nat.add_sub_cancel, hst1]; omega
+  -- Shared parameters `p, H = 2^p, j0`
+  have hdp := descent_params k hk
+  let p := Nat.log2 (4 * k - 1) + 1
+  let j0 := k - (Nat.log2 (8 * (k + 1)) + 1)
+  have hp_ge13 : 13 ≤ p := hdp.1
+  have hH_lo : 4 * k ≤ 2 ^ p := hdp.2.1
+  have hH_hi : 2 ^ p < 8 * k := hdp.2.2.1
+  have hj0_p : 6 * p + 3 ≤ j0 := hdp.2.2.2.1
+  have hj0_k : j0 ≤ k - 2 := hdp.2.2.2.2.1
+  have hj0_div : 2 ^ j0 ≤ K / (8 * (k + 1)) := hdp.2.2.2.2.2.1
+  have hH9_lt : (2 ^ p) ^ 9 < K := hdp.2.2.2.2.2.2.1
+  have hH9_D : (2 ^ p) ^ 9 + 1 ≤ (8 * D) ^ 10 := hdp.2.2.2.2.2.2.2.1
+  have h12k_D : 12 * k ≤ 20 * D := hdp.2.2.2.2.2.2.2.2.1
+  have hp_small : 2 * p + 4 < k / 5 := hdp.2.2.2.2.2.2.2.2.2
+  have hH3_lt : (2 ^ p) ^ 3 < K := by
+    have : (2 ^ p) ^ 3 ≤ (2 ^ p) ^ 9 := Nat.pow_le_pow_right (Nat.two_pow_pos p) (by decide)
+    omega
+  have hH_lt : 2 ^ p < K := by omega
+  -- Shared reset / reentry bound for `V c n := K - 1 - st ((c+1)*K - n)` with `c ∈ {1, 2}`
+  have hrules : ∀ c, (c = 1 ∨ c = 2) →
+      let V : Nat → Int := fun n => (K : Int) - 1 - st ((c + 1) * K - n)
+      (∀ n, n < K → 0 ≤ V n → V n < (K : Int) → V (n + 1) = diagStep n (V n)) ∧
+      (∀ n, n < K → (V n < 0 ∨ (K : Int) ≤ V n) → 0 ≤ V (n + 1) → V (n + 1) ≤ ((2 ^ p : Nat) : Int)) ∧
+      (∀ n, n < K → V n < (K : Int) → V (n + 1) ≤ V n + ((k + 1 : Nat) : Int)) := by
+    intro c hc V
+    have hc_s2 : s2 c = 1 := by rcases hc with rfl | rfl; exact s2_one; exact s2_two
+    have htd : ∀ n, n < K → s2 ((c + 1) * K - n - 1) + s2 n = 1 + k := by
+      intro n hn
+      have : (c + 1) * K - n - 1 = c * 2 ^ k + (2 ^ k - 1 - n) := by
+        rw [Nat.add_mul, Nat.one_mul]; change c * K + K - n - 1 = c * K + (K - 1 - n); omega
+      rw [this]; exact time_digit c k n hc_s2 hn
+    refine ⟨?_, ?_, ?_⟩
+    · intro n hn h0 hlt
+      have hs := hst_step ((c + 1) * K - (n + 1)) (by rcases hc with rfl | rfl <;> omega)
+      rw [show (c + 1) * K - (n + 1) + 1 = (c + 1) * K - n by rcases hc with rfl | rfl <;> omega] at hs
+      change (K : Int) - 1 - st ((c + 1) * K - (n + 1)) = _
+      rw [hs]
+      exact inner_identity k e ((c + 1) * K - n) n _ (htd n hn)
+        (by change 0 ≤ st ((c + 1) * K - n); change _ ≤ (K : Int) - 1 - st ((c + 1) * K - n) at h0; change (K : Int) - 1 - st ((c + 1) * K - n) < (K : Int) at hlt; omega)
+        (by change st ((c + 1) * K - n) < (K : Int); change 0 ≤ (K : Int) - 1 - st ((c + 1) * K - n) at h0; omega)
+    · intro n hn hout h0'
+      have hs := hst_step ((c + 1) * K - (n + 1)) (by rcases hc with rfl | rfl <;> omega)
+      rw [show (c + 1) * K - (n + 1) + 1 = (c + 1) * K - n by rcases hc with rfl | rfl <;> omega] at hs
+      change (K : Int) - 1 - st ((c + 1) * K - (n + 1)) ≤ _
+      rw [hs]
+      rcases hout with hnegV | hgeV
+      · have hhi_n := hhi_all ((c + 1) * K - n) (by rcases hc with rfl | rfl <;> omega)
+        have hV_def : V n = (K : Int) - 1 - st ((c + 1) * K - n) := rfl
+        have hab := above_identity k e ((c + 1) * K - n) n (st ((c + 1) * K - n) - K) (htd n hn) (by omega) (by omega)
+        rw [show ((2 ^ k : Nat) : Int) + (st ((c + 1) * K - n) - K) = st ((c + 1) * K - n) by change (K : Int) + _ = _; omega] at hab
+        have hsn := s2_le_of_lt_pow k n hn
+        change (K : Int) - 1 - signedStep K e ((c + 1) * K - n) (st ((c + 1) * K - n)) ≤ _
+        change signedStep K e _ _ - (K : Int) = _ at hab
+        omega
+      · have hlo_n := hlo_tight ((c + 1) * K - n) (by rcases hc with rfl | rfl <;> omega)
+        have hV_def : V n = (K : Int) - 1 - st ((c + 1) * K - n) := rfl
+        have hres := reset_identity K e ((c + 1) * K - n) (st ((c + 1) * K - n)) (by omega)
+        have hsw := s2_le_of_lt_pow k (-1 - st ((c + 1) * K - n)).toNat (by change _ < K; omega)
+        have hste : s2 ((c + 1) * K - n - 1 + e) ≤ k + 2 := by
+          have h4 : 2 ^ (k + 2) = 4 * K := by rw [Nat.pow_add]; omega
+          exact s2_le_of_lt_pow (k + 2) _ (by rcases hc with rfl | rfl <;> omega)
+        omega
+    · intro n hn hlt
+      have hs := hst_step ((c + 1) * K - (n + 1)) (by rcases hc with rfl | rfl <;> omega)
+      rw [show (c + 1) * K - (n + 1) + 1 = (c + 1) * K - n by rcases hc with rfl | rfl <;> omega] at hs
+      change (K : Int) - 1 - st ((c + 1) * K - (n + 1)) ≤ _
+      rw [hs]
+      have hV_def : V n = (K : Int) - 1 - st ((c + 1) * K - n) := rfl
+      by_cases hnegV : V n < 0
+      · have hhi_n := hhi_all ((c + 1) * K - n) (by rcases hc with rfl | rfl <;> omega)
+        have hab := above_identity k e ((c + 1) * K - n) n (st ((c + 1) * K - n) - K) (htd n hn) (by omega) (by omega)
+        rw [show ((2 ^ k : Nat) : Int) + (st ((c + 1) * K - n) - K) = st ((c + 1) * K - n) by change (K : Int) + _ = _; omega] at hab
+        have hsn := s2_le_of_lt_pow k n hn
+        change (K : Int) - 1 - signedStep K e ((c + 1) * K - n) (st ((c + 1) * K - n)) ≤ _
+        change signedStep K e _ _ - (K : Int) = _ at hab
+        omega
+      · have hin := inner_identity k e ((c + 1) * K - n) n _ (htd n hn)
+          (by change 0 ≤ st ((c + 1) * K - n); change (K : Int) - 1 - st ((c + 1) * K - n) < (K : Int) at hlt; omega)
+          (by change st ((c + 1) * K - n) < (K : Int); have hV0 : ¬ ((K : Int) - 1 - st ((c + 1) * K - n) < 0) := hnegV; omega)
+        change (K : Int) - 1 - signedStep K e _ _ = _ at hin
+        rw [hin]; unfold diagStep
+        have hveq : (V n).toNat = ((2 ^ k : Nat) - 1 - (st ((c + 1) * K - n)).toNat) := by
+          change ((K : Int) - 1 - st ((c + 1) * K - n)).toNat = _; omega
+        have := s2_le_of_lt_pow k (V n).toNat (by change (V n).toNat < K; omega)
+        rw [hveq] at this ⊢; omega
+  -- Phase B (`t = 3K - n`, `0 ≤ n ≤ K`): at `t = 2K`, `0 ≤ V_B(K) ≤ 7K/8 ∨ st(2K) = -1 ∨ K ≤ st(2K)`
+  let VB : Nat → Int := fun n => (K : Int) - 1 - st (3 * K - n)
+  have hB_rules : (∀ n, n < K → 0 ≤ VB n → VB n < (K : Int) → VB (n + 1) = diagStep n (VB n)) ∧
+      (∀ n, n < K → (VB n < 0 ∨ (K : Int) ≤ VB n) → 0 ≤ VB (n + 1) → VB (n + 1) ≤ ((2 ^ p : Nat) : Int)) ∧
+      (∀ n, n < K → VB n < (K : Int) → VB (n + 1) ≤ VB n + ((k + 1 : Nat) : Int)) := hrules 2 (Or.inr rfl)
+  have hB_end : (0 ≤ VB K ∧ 8 * VB K ≤ 7 * (K : Int)) ∨ st (2 * K) = -1 ∨ (K : Int) ≤ st (2 * K) := by
+    by_cases hall : ∀ j, j ≤ K / 2 → 0 ≤ VB (K / 2 + j) ∧ VB (K / 2 + j) < (K : Int)
+    · have aux : ∀ j, j ≤ K / 2 → VB (K / 2 + j) = diagRun (K / 2) j (VB (K / 2)) := by
+        intro j; induction j with
+        | zero => intro _; simp [diagRun]
+        | succ j ih =>
+          intro hj; have hp := ih (by omega); have hin := hall j (by omega)
+          have hd : diagRun (K / 2) (j + 1) (VB (K / 2)) = diagStep (K / 2 + j) (diagRun (K / 2) j (VB (K / 2))) := by
+            rw [diagRun_add]; rfl
+          have hstep_b : VB ((K / 2 + j) + 1) = diagStep (K / 2 + j) (VB (K / 2 + j)) :=
+            hB_rules.1 (K / 2 + j) (by omega) hin.1 hin.2
+          rw [show K / 2 + (j + 1) = (K / 2 + j) + 1 by omega, hstep_b, hp, hd]
+      have hcap := cap k (VB (K / 2)) (by omega) (fun j hj => by
+        rw [← aux j hj]; exact hall j hj)
+      rw [← aux (K / 2) (Nat.le_refl _), show K / 2 + K / 2 = K by omega] at hcap
+      exact Or.inl ⟨by have h := (hall (K / 2) (Nat.le_refl _)).1; rw [show K / 2 + K / 2 = K by omega] at h; exact h, hcap⟩
+    · -- There is some `m ∈ [K/2, K]` outside `[0, K)`. Find one with `VB m ∉ [0, K)`.
+      have hex_out : ∃ m, K / 2 ≤ m ∧ m ≤ K ∧ (VB m < 0 ∨ (K : Int) ≤ VB m) :=
+        Classical.byContradiction fun hno =>
+          hall fun j hj => by
+            by_cases h1 : 0 ≤ VB (K / 2 + j)
+            · by_cases h2 : VB (K / 2 + j) < (K : Int)
+              · exact ⟨h1, h2⟩
+              · exact False.elim (hno ⟨K / 2 + j, by omega, by omega, Or.inr (by omega)⟩)
+            · exact False.elim (hno ⟨K / 2 + j, by omega, by omega, Or.inl (by omega)⟩)
+      obtain ⟨m0, hm0_lo, hm0_hi, hm0_out⟩ := hex_out
+      have hVB_K : VB K = (K : Int) - 1 - st (2 * K) := by show (K : Int) - 1 - st (3 * K - K) = _; congr 2; omega
+      by_cases hK_out : VB K < 0 ∨ (K : Int) ≤ VB K
+      · rcases hK_out with hlt0 | hgeK
+        · exact Or.inr (Or.inr (by omega))
+        · have hneg1 := hend_neg (2 * K) (by omega) (by rw [show 2 * K = 2 ^ (k + 1) by rw [Nat.pow_succ]; omega, s2_pow])
+          exact Or.inr (Or.inl (by omega))
+      · -- Find first reentry `s ∈ (m0, K]` into `[0, K)`!
+        have hfind : ∀ d n, K - n = d → m0 ≤ n → n < K → (VB n < 0 ∨ (K : Int) ≤ VB n) →
+            ∃ s, n < s ∧ s ≤ K ∧ 0 ≤ VB s ∧ VB s ≤ ((2 ^ p : Nat) : Int) := by
+          intro d; induction d with
+          | zero => intro n hd _ hn2 _; omega
+          | succ d ih =>
+            intro n hd hn1 hn2 hno
+            by_cases hin' : 0 ≤ VB (n + 1) ∧ VB (n + 1) < (K : Int)
+            · exact ⟨n + 1, by omega, by omega, hin'.1, hB_rules.2.1 n (by omega) hno hin'.1⟩
+            · have hlt_n1 : n + 1 < K := by
+                rcases Nat.lt_or_eq_of_le (show n + 1 ≤ K by omega) with hlt | heq
+                · exact hlt
+                · rw [heq] at hin'; exact False.elim (hin' ⟨Classical.byContradiction fun h => hK_out (Or.inl (by omega)),
+                    Classical.byContradiction fun h => hK_out (Or.inr (by omega))⟩)
+              obtain ⟨s, hs1, hs2, hs3, hs4⟩ := ih (n + 1) (by omega) (by omega) hlt_n1 (by
+                by_cases h0 : VB (n + 1) < 0
+                · exact Or.inl h0
+                · exact Or.inr (by omega))
+              exact ⟨s, by omega, hs2, hs3, hs4⟩
+        obtain ⟨s, hs_gt, hs_le, hs_0, hs_p⟩ := hfind (K - m0) m0 rfl (Nat.le_refl _) (by
+          rcases Nat.lt_or_eq_of_le hm0_hi with h | h
+          · exact h
+          · subst h; exact absurd hm0_out hK_out) hm0_out
+        have h8H_le : 8 * 2 ^ p ≤ 7 * K := by
+          have := lin_le_pow_from 64 64 10 (by decide) (by decide) k (by omega)
+          change 64 * k + 64 ≤ 2 ^ k at this; omega
+        by_cases hsK : s = K
+        · subst hsK; exact Or.inl ⟨hs_0, by omega⟩
+        · have h2j0_le : 2 ^ j0 ≤ K / 2 := by
+            have := pow2_mono (show j0 ≤ k - 1 by omega)
+            rw [show K / 2 = 2 ^ (k - 1) by have := pow2_pred (show 1 ≤ k by omega); change 2 ^ k / 2 = _; omega]; exact this
+          have hst := dyadic_stay k p j0 (by omega) hj0_p (by omega) hH3_lt VB hB_rules.1 hB_rules.2.1
+            ⟨s, by omega, by omega, hs_0, hs_p⟩
+          rcases hst with h | h | h
+          · exact absurd (Or.inl h) hK_out
+          · exact absurd (Or.inr h) hK_out
+          · change VB K ≤ ((2 ^ p : Nat) : Int) at h
+            exact Or.inl ⟨Classical.byContradiction fun h0 => hK_out (Or.inl (Int.lt_of_not_ge h0)), by omega⟩
+  -- Phase C (`t = 2K - n`, `0 ≤ n ≤ K`): at `t = K`, `st(K) = -1 ∨ K - 1 - H^3 ≤ st(K)`
+  let VC : Nat → Int := fun n => (K : Int) - 1 - st (2 * K - n)
+  have hC_rules : (∀ n, n < K → 0 ≤ VC n → VC n < (K : Int) → VC (n + 1) = diagStep n (VC n)) ∧
+      (∀ n, n < K → (VC n < 0 ∨ (K : Int) ≤ VC n) → 0 ≤ VC (n + 1) → VC (n + 1) ≤ ((2 ^ p : Nat) : Int)) ∧
+      (∀ n, n < K → VC n < (K : Int) → VC (n + 1) ≤ VC n + ((k + 1 : Nat) : Int)) := hrules 1 (Or.inl rfl)
+  have hC_end : st K = -1 ∨ (K : Int) - 1 - ((2 ^ p) ^ 3 : Nat) ≤ st K := by
+    have hVC_K : VC K = (K : Int) - 1 - st K := by show (K : Int) - 1 - st (2 * K - K) = _; congr 2; omega
+    have hfinish_from_exit : ∀ m0, 2 ^ j0 ≤ m0 → m0 ≤ K → (VC m0 < 0 ∨ (K : Int) ≤ VC m0) →
+        st K = -1 ∨ (K : Int) - 1 - ((2 ^ p) ^ 3 : Nat) ≤ st K := by
+      intro m0 hm0_lo hm0_hi hm0_out
+      by_cases hK_out : VC K < 0 ∨ (K : Int) ≤ VC K
+      · rcases hK_out with hlt0 | hgeK
+        · right; omega
+        · have hneg1 := hend_neg K (by omega) (s2_pow k)
+          left; omega
+      · have hfind : ∀ d n, K - n = d → m0 ≤ n → n < K → (VC n < 0 ∨ (K : Int) ≤ VC n) →
+            ∃ s, n < s ∧ s ≤ K ∧ 0 ≤ VC s ∧ VC s ≤ ((2 ^ p : Nat) : Int) := by
+          intro d; induction d with
+          | zero => intro n hd _ hn2 _; omega
+          | succ d ih =>
+            intro n hd hn1 hn2 hno
+            by_cases hin' : 0 ≤ VC (n + 1) ∧ VC (n + 1) < (K : Int)
+            · exact ⟨n + 1, by omega, by omega, hin'.1, hC_rules.2.1 n (by omega) hno hin'.1⟩
+            · have hlt_n1 : n + 1 < K := by
+                rcases Nat.lt_or_eq_of_le (show n + 1 ≤ K by omega) with hlt | heq
+                · exact hlt
+                · rw [heq] at hin'; exact False.elim (hin' ⟨Classical.byContradiction fun h => hK_out (Or.inl (by omega)),
+                    Classical.byContradiction fun h => hK_out (Or.inr (by omega))⟩)
+              obtain ⟨s, hs1, hs2, hs3, hs4⟩ := ih (n + 1) (by omega) (by omega) hlt_n1 (by
+                by_cases h0 : VC (n + 1) < 0
+                · exact Or.inl h0
+                · exact Or.inr (by omega))
+              exact ⟨s, by omega, hs2, hs3, hs4⟩
+        obtain ⟨s, hs_gt, hs_le, hs_0, hs_p⟩ := hfind (K - m0) m0 rfl (Nat.le_refl _) (by
+          rcases Nat.lt_or_eq_of_le hm0_hi with h | h
+          · exact h
+          · subst h; exact absurd hm0_out hK_out) hm0_out
+        have hHp_le_H3 : 2 ^ p ≤ (2 ^ p) ^ 3 := by
+          have h1 : 1 ≤ 2 ^ p := Nat.two_pow_pos p
+          have h2 := Nat.mul_le_mul_left (2 ^ p) (Nat.mul_le_mul h1 h1)
+          simpa [Nat.pow_succ, Nat.mul_assoc] using h2
+        by_cases hsK : s = K
+        · subst hsK; right; omega
+        · have hst := dyadic_stay k p j0 (by omega) hj0_p (by omega) hH3_lt VC hC_rules.1 hC_rules.2.1
+            ⟨s, by omega, by omega, hs_0, hs_p⟩
+          rcases hst with h | h | h
+          · exact absurd (Or.inl h) hK_out
+          · exact absurd (Or.inr h) hK_out
+          · right; rw [hVC_K] at h; omega
+    have hVC_step_growth : ∀ (a n : Nat), a + n ≤ K → (∀ j, a ≤ j → j < a + n → VC j < (K : Int)) →
+        VC (a + n) ≤ VC a + ((k + 1) * n : Nat) := by
+      intro a n; induction n with
+      | zero => intro _ _; simp
+      | succ n ih =>
+        intro hn hpre
+        have h1 := ih (by omega) (fun j h1 h2 => hpre j h1 (by omega))
+        have h2 := hC_rules.2.2 (a + n) (by omega) (hpre (a + n) (by omega) (by omega))
+        have hm : (k + 1) * (n + 1) = (k + 1) * n + (k + 1) := Nat.mul_succ _ _
+        have hstep_g : VC (a + n + 1) ≤ VC a + (((k + 1) * n + (k + 1) : Nat) : Int) := by omega
+        rw [show a + (n + 1) = a + n + 1 by omega, hm]; exact hstep_g
+    have hreturn_to_exit : ∀ (a : Nat), a ≤ 56 → (a : Int) ≤ VC a → VC a < (K : Int) →
+        8 * VC a ≤ 7 * (K : Int) →
+        ∃ m0, 2 ^ j0 ≤ m0 ∧ m0 ≤ K ∧ (VC m0 < 0 ∨ (K : Int) ≤ VC m0) := by
+      intro a ha56 hva hvb hcap
+      have hK_gt : 56 < K := by omega
+      obtain ⟨n, hn, hge, hpre⟩ := return_diag k a (VC a) (by omega) hva hvb (Or.inl ha56)
+      have aux : ∀ j, j ≤ n → VC (a + j) = diagRun a j (VC a) := by
+        intro j; induction j with
+        | zero => intro _; simp [diagRun]
+        | succ j ih =>
+          intro hj; have hp := ih (by omega); have hin := hpre j (by omega)
+          rw [← hp] at hin
+          have hd : diagRun a (j + 1) (VC a) = diagStep (a + j) (diagRun a j (VC a)) := by
+            rw [diagRun_add]; rfl
+          have hsc : VC ((a + j) + 1) = diagStep (a + j) (VC (a + j)) :=
+            hC_rules.1 (a + j) (by omega) hin.1 hin.2
+          rw [show a + (j + 1) = (a + j) + 1 by omega, hsc, hp, hd]
+      have hgrow := hVC_step_growth a n hn (fun j h1 h2 => by
+        have := hpre (j - a) (by omega)
+        rw [← aux (j - a) (by omega), show a + (j - a) = j by omega] at this; exact this.2)
+      rw [aux n (Nat.le_refl _)] at hgrow
+      have hge_K : K ≤ 8 * ((k + 1) * n) := by omega
+      have hmul : 8 * (k + 1) * 2 ^ j0 ≤ K := by
+        have h1 := Nat.div_mul_le_self K (8 * (k + 1))
+        have h2 := Nat.mul_le_mul_left (8 * (k + 1)) hj0_div
+        rw [Nat.mul_comm] at h1; omega
+      have hn_ge : 2 ^ j0 ≤ n := by
+        rcases Nat.lt_or_ge n (2 ^ j0) with h | h
+        · have := Nat.mul_lt_mul_of_pos_left h (show 0 < 8 * (k + 1) by omega)
+          rw [Nat.mul_assoc] at this; omega
+        · exact h
+      exact ⟨a + n, by omega, hn, Or.inr (by rw [aux n (Nat.le_refl _)]; exact hge)⟩
+    have hVC_from_small : ∀ m, 1 ≤ m → m ≤ 2 → 0 ≤ VC m → VC m ≤ ((k + 1 : Nat) : Int) →
+        st K = -1 ∨ (K : Int) - 1 - ((2 ^ p) ^ 3 : Nat) ≤ st K := by
+      intro m hm1 hm2 h0m hkm
+      have hsmall_cap : 8 * ((k + 1 : Nat) : Int) ≤ 7 * (K : Int) := by omega
+      have h110_lt : 110 < K := by omega
+      by_cases hge_m : (m : Int) ≤ VC m
+      · obtain ⟨m0, h1, h2, h3⟩ := hreturn_to_exit m (by omega) hge_m (by omega) (by omega)
+        exact hfinish_from_exit m0 h1 h2 h3
+      · have hxm : (VC m).toNat < m := by omega
+        obtain ⟨n, hn, hpre, hex⟩ := early_all m (VC m).toNat hm1 (by omega) hxm
+        rw [show ((VC m).toNat : Int) = VC m by omega] at hpre hex
+        have aux : ∀ j, j ≤ n → VC (m + j) = diagRun m j (VC m) := by
+          intro j; induction j with
+          | zero => intro _; simp [diagRun]
+          | succ j ih =>
+            intro hj; have hp := ih (by omega); have hin := hpre j (by omega)
+            rw [← hp] at hin
+            have hd : diagRun m (j + 1) (VC m) = diagStep (m + j) (diagRun m j (VC m)) := by
+              rw [diagRun_add]; rfl
+            have hsc : VC ((m + j) + 1) = diagStep (m + j) (VC (m + j)) :=
+              hC_rules.1 (m + j) (by omega) hin.1 (by omega)
+            rw [show m + (j + 1) = (m + j) + 1 by omega, hsc, hp, hd]
+        rw [← aux n (Nat.le_refl _)] at hex
+        rcases hex with ⟨hneg1, hneg2⟩ | ⟨hge', hlt56⟩
+        · -- `VC (m+n) ∈ [-6, -1]`: next step lands in `[(m+n+1) + 16, k - 1]`!
+          have hs_t := hst_step (2 * K - (m + n + 1)) (by omega)
+          rw [show 2 * K - (m + n + 1) + 1 = 2 * K - (m + n) by omega] at hs_t
+          have htd : s2 (2 * K - (m + n) - 1) + s2 (m + n) = 1 + k := by
+            have heq_t : 2 * K - (m + n) - 1 = 1 * 2 ^ k + (2 ^ k - 1 - (m + n)) := by
+              rw [Nat.one_mul]; change 2 * K - (m + n) - 1 = K + (K - 1 - (m + n)); omega
+            rw [heq_t]; exact time_digit 1 k (m + n) s2_one (by omega)
+          have hzb : 0 ≤ st (2 * K - (m + n)) - K ∧ st (2 * K - (m + n)) - K ≤ 5 := by
+            change -6 ≤ (K : Int) - 1 - st (2 * K - (m + n)) at hneg1
+            change (K : Int) - 1 - st (2 * K - (m + n)) < 0 at hneg2; omega
+          have hab := above_identity k e (2 * K - (m + n)) (m + n) (st (2 * K - (m + n)) - K) htd hzb.1 (by omega)
+          rw [show ((2 ^ k : Nat) : Int) + (st (2 * K - (m + n)) - K) = st (2 * K - (m + n)) by change (K : Int) + _ = _; omega] at hab
+          have hs2_t : s2 (m + n) ≤ 7 := s2_le_of_lt_pow 7 (m + n) (by
+            have : (2 : Nat) ^ 7 = 128 := by decide
+            omega)
+          have hs2_z : s2 (st (2 * K - (m + n)) - K).toNat ≤ 3 :=
+            s2_le_of_lt_pow 3 _ (by
+              have : (2 : Nat) ^ 3 = 8 := by decide
+              omega)
+          have hVC_next : ((m + n + 1 + 16 : Nat) : Int) ≤ VC (m + n + 1) ∧ VC (m + n + 1) ≤ (k : Int) := by
+            change _ ≤ (K : Int) - 1 - st (2 * K - (m + n + 1)) ∧ (K : Int) - 1 - st (2 * K - (m + n + 1)) ≤ (k : Int)
+            rw [hs_t]; change signedStep K e _ _ - (K : Int) = _ at hab; omega
+          obtain ⟨n2, hn2, hge2, hpre2⟩ := return_diag k (m + n + 1) (VC (m + n + 1)) (by omega)
+            (by omega) (by omega) (Or.inr hVC_next.1)
+          have aux2 : ∀ j, j ≤ n2 → VC (m + n + 1 + j) = diagRun (m + n + 1) j (VC (m + n + 1)) := by
+            intro j; induction j with
+            | zero => intro _; simp [diagRun]
+            | succ j ih =>
+              intro hj; have hp := ih (by omega); have hin := hpre2 j (by omega)
+              rw [← hp] at hin
+              have hd : diagRun (m + n + 1) (j + 1) (VC (m + n + 1)) =
+                  diagStep (m + n + 1 + j) (diagRun (m + n + 1) j (VC (m + n + 1))) := by
+                rw [diagRun_add]; rfl
+              have hsc : VC ((m + n + 1 + j) + 1) = diagStep (m + n + 1 + j) (VC (m + n + 1 + j)) :=
+                hC_rules.1 (m + n + 1 + j) (by omega) hin.1 hin.2
+              rw [show m + n + 1 + (j + 1) = (m + n + 1 + j) + 1 by omega, hsc, hp, hd]
+          have hgrow2 := hVC_step_growth (m + n + 1) n2 hn2 (fun j h1 h2 => by
+            have := hpre2 (j - (m + n + 1)) (by omega)
+            rw [← aux2 (j - (m + n + 1)) (by omega), show m + n + 1 + (j - (m + n + 1)) = j by omega] at this
+            exact this.2)
+          rw [aux2 n2 (Nat.le_refl _)] at hgrow2
+          have hmul : 8 * (k + 1) * 2 ^ j0 ≤ K := by
+            have h1 := Nat.div_mul_le_self K (8 * (k + 1))
+            have h2 := Nat.mul_le_mul_left (8 * (k + 1)) hj0_div
+            rw [Nat.mul_comm] at h1; omega
+          have hm0_ge : 2 ^ j0 ≤ m + n + 1 + n2 := by
+            rcases Nat.lt_or_ge (m + n + 1 + n2) (2 ^ j0) with h | h
+            · have := Nat.mul_le_mul_left (k + 1) (show n2 + 1 ≤ 2 ^ j0 by omega)
+              rw [Nat.mul_succ] at this
+              rw [Nat.mul_assoc] at hmul
+              have h8k : (k + 1) * 2 ^ j0 ≤ K / 8 := by omega
+              omega
+            · exact h
+          exact hfinish_from_exit (m + n + 1 + n2) hm0_ge hn2 (Or.inr (by rw [aux2 n2 (Nat.le_refl _)]; exact hge2))
+        · have hVC_mn_le : VC (m + n) ≤ ((m + n : Nat) : Int) + ((k : Nat) : Int) := by
+            cases n with
+            | zero => simp only [Nat.add_zero] at *; omega
+            | succ n' =>
+              have hp := hpre n' (by omega)
+              rw [← aux n' (by omega)] at hp
+              have hlt' : VC (m + n') < (K : Int) := by omega
+              have := hC_rules.2.2 (m + n') (by omega) hlt'
+              rw [show m + (n' + 1) = m + n' + 1 by omega]; omega
+          have hlt_mn : VC (m + n) < (K : Int) := by omega
+          have hbound_mn : 8 * VC (m + n) ≤ 7 * (K : Int) := by omega
+          obtain ⟨m0, h1, h2, h3⟩ := hreturn_to_exit (m + n) (by omega) hge' hlt_mn hbound_mn
+          exact hfinish_from_exit m0 h1 h2 h3
+    rcases hB_end with ⟨h0B, hcapB⟩ | hneg1 | hgeK
+    · have hVC0 : VC 0 = VB K := by
+        show (K : Int) - 1 - st (2 * K - 0) = (K : Int) - 1 - st (3 * K - K); congr 2; omega
+      rw [← hVC0] at h0B hcapB
+      obtain ⟨m0, h1, h2, h3⟩ := hreturn_to_exit 0 (by decide) h0B (by omega) hcapB
+      exact hfinish_from_exit m0 h1 h2 h3
+    · have hVC1 : 1 ≤ VC 1 ∧ VC 1 ≤ ((k + 1 : Nat) : Int) := by
+        have hs := hst_step (2 * K - 1) (by omega)
+        rw [show 2 * K - 1 + 1 = 2 * K by omega, hneg1] at hs
+        have hs2_e : s2 (2 * K - 1 + e) ≤ k + 1 := by
+          have h4 : 2 ^ (k + 1) = 2 * K := by rw [Nat.pow_succ]; omega
+          rcases Nat.lt_or_ge (2 * K - 1 + e) (2 ^ (k + 1)) with h | h
+          · exact s2_le_of_lt_pow (k + 1) _ h
+          · rw [show 2 * K - 1 + e = 2 ^ (k + 1) by omega, s2_pow]; omega
+        have hs2_lo : 1 ≤ s2 (2 * K - 1 + e) := by
+          by_cases he0 : e = 0
+          · rw [he0, Nat.add_zero]
+            have := s2_compl (k + 1) 0 (by rw [Nat.pow_succ]; omega)
+            rw [Nat.sub_zero, s2_zero, Nat.add_zero] at this
+            rw [show 2 * K - 1 = 2 ^ (k + 1) - 1 by rw [Nat.pow_succ]; omega, this]; omega
+          · rw [show e = 1 by omega, show 2 * K - 1 + 1 = 2 * K by omega,
+                show 2 * K = 2 ^ (k + 1) by rw [Nat.pow_succ]; omega, s2_pow]; omega
+        have : VC 1 = (s2 (2 * K - 1 + e) : Int) := by
+          change (K : Int) - 1 - st (2 * K - 1) = _
+          rw [hs]; unfold signedStep; rw [if_neg (by decide)]
+          simp only [show (-1 - (-1 : Int)).toNat = 0 by decide, s2_zero]; omega
+        omega
+      exact hVC_from_small 1 (Nat.le_refl _) (by decide) (by omega) hVC1.2
+    · rcases phase_c_case3 k e p hk hH_lo hp_small st (fun t ht => hst_step t (by omega)) hgeK (hhi_all (2 * K) (by omega)) with h1 | h2
+      · exact hVC_from_small 1 (Nat.le_refl _) (by decide) h1.1 h1.2
+      · exact hVC_from_small 2 (by decide) (Nat.le_refl _) h2.1 h2.2
+  -- Phase D (`t = K - n`, `0 ≤ n ≤ K/2 - 2^(D/2)`): isolated in `phase_d`
+  let lo_end := 2 ^ D + 2 ^ (D / 2)
+  have hlo_end_le : lo_end ≤ K - 1 := by
+    have h1 : 2 ^ (D / 2) + 1 ≤ 2 ^ D := by
+      have h2 := pow2_mono (show D / 2 + 1 ≤ D by omega)
+      rw [Nat.pow_succ] at h2
+      have h3 := Nat.two_pow_pos (D / 2); omega
+    have h2 : K = 2 * 2 ^ D := by rw [hK2, hK_half]
+    omega
+  have hlo_end_pos : 1 ≤ lo_end := Nat.le_add_right_of_le (Nat.two_pow_pos D)
+  have hK_le_U : 2 ^ k ≤ 2 ^ (2 ^ k / 2) := by
+    apply pow2_mono; change k ≤ K / 2; omega
+  have hfinal := phase_d k e p lo_end hk he hp_ge13 hH_lo hH9_lt (by omega) hspec.2 hlo_end_pos hlo_end_le hK_le_U
+    st (fun t ht => hst_step t (by omega)) (hhi_all K (by omega)) hC_end
+  have hseg_eq : signedSeg (Ktow (r + 1)) e (2 ^ Ktow r + 2 ^ (Ktow r / 2))
+      (2 ^ (Ktow (r + 1) / 2) - (2 ^ Ktow r + 2 ^ (Ktow r / 2))) y = st lo_end := by
+    show signedSeg K e lo_end (2 ^ (K / 2) - lo_end) y = signedSeg K e lo_end (2 ^ (K / 2) - lo_end) y; rfl
+  refine ⟨st lo_end - K, ?_, ?_, ?_⟩
+  · rw [hseg_eq, hK_eq]; omega
+  · change -(((8 * D) ^ 10 : Nat) : Int) ≤ st lo_end - (K : Int)
+    change -1 - (((2 ^ p) ^ 9 : Nat) : Int) ≤ st lo_end - (K : Int) ∧ st lo_end - (K : Int) ≤ ((12 * k : Nat) : Int) at hfinal
+    omega
+  · change st lo_end - (K : Int) ≤ ((20 * D : Nat) : Int)
+    change -1 - (((2 ^ p) ^ 9 : Nat) : Int) ≤ st lo_end - (K : Int) ∧ st lo_end - (K : Int) ≤ ((12 * k : Nat) : Int) at hfinal
+    omega
+
+end Cand
+end DR

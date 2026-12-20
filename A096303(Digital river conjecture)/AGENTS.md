@@ -14,7 +14,8 @@ Lean 4로 형식화한 것. 아래 경로와 명령은 모두 이 폴더 기준�
   `improvement_attempts/round3/`(유한 표 없이 논리로 닫은 3차 개선안)
 - `handoff/A096303/`: 인계 묶음 zip 을 푼 내용 (zip 자체는 git 이력에만 남김).
   후보 PDF, 검토 기록 `b5b808d0-A096303_review_20261219.md`, 시험 코드 `cand/`, 초기 `drlake/` (지금의 `lean/` 이전 이름)
-- `digest/`: 독립 점검·정리노트 작업공간 (digest1 = 가독화 Lean 완결판, 요약·논문 PDF)
+- `digest/`: 새 작업공간 (round 3 기준 정리노트용으로 비워둠)
+- `legacy/digest_round1/`: 이전(round 1, `K₀ = 1024`·`native_decide` 포함) digest 보관본 (`digest1/` Lean 완결판, 요약·증명·논문 PDF/TeX/MD, 생성 스크립트; 빌드 캐시 `_build/`·`.lake/` 제거됨)
 
 ## 명령 (lean/ 에서)
 - 빌드: `lake build` (Bash 에서는 먼저 `export PATH="$HOME/.elan/bin:$PATH"`)
