@@ -1,5 +1,7 @@
 # A sufficient upper bound for the decimal descent
 
+**Alternative route.** [DecimalThree](DecimalThree.md) now proves the meeting theorem on this cycle by keeping the added 1 in the signed map. The argument below concerns an earlier sufficient condition. The separate inequality $B(k)$ remains open here.
+
 We retain the phase 3 in [the physical reduction](DecimalReduction.md). This note gives a **conditional** induction step. It isolates a question about the coefficient **two** on a single increasing clock. A starting case for the induction would also be needed.
 
 Let $P=10^k$, $Q=P/10$, $T=9P$. Use the following hypothesis at $k$.

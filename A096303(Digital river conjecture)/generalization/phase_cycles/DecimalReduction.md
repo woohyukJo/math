@@ -1,5 +1,7 @@
 # Putting the decimal residues 3 and 6 on the same clock
 
+**Continuation.** [DecimalThree](DecimalThree.md) uses the estimates of Sections 2–6 on the last physical interval with its coefficient $-1$. Together with [DecimalSeed](DecimalSeed.md) this proves the meeting theorem without needing the particular uncharged test stated in Section 1.
+
 Let $F(x)=x+s(x)$ in base ten and let $T_e=F+e$, $e\ge0$. This note reduces the whole nonzero cycle of length two to a **single phase** of a signed recurrence. The reduction is unconditional. The last synchronization statement is a separate problem.
 
 ## 1. What suffices
