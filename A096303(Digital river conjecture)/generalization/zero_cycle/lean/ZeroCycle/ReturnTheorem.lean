@@ -1,0 +1,79 @@
+import ZeroCycle.Carry
+namespace ZeroCycle.Radix
+variable (R : Radix)
+local notation "D" => R.D
+local notation "b" => R.b
+
+theorem advanceCheckpoint {m d : Nat} (hd : d≤D)
+    {v : Nat → Nat} {start : Nat} (hs : R.Follows v start) (t : Nat) (hl : start≤t)
+    (al : R.EqD (v t) t) (ht : t≤v t) (hv : v t<d*b^m) :
+    ∃ i, t<i ∧ i≤d*b^m ∧ i≤v i ∧ R.Safe v t i := by
+  have hsafe : R.s t≤R.F (v t)+1 := by have := R.s_self t;unfold F;omega
+  by_cases h : t+1≤v (t+1)
+  · exact ⟨t+1,by omega,by omega,h,R.prepend hsafe (fun i l r => by omega)⟩
+  have gt : t<v t := by
+    have e := hs t hl
+    by_cases he : v t=t
+    · unfold F at e;rw [he] at e;omega
+    omega
+  have gap := al.step (by omega)
+  have next := R.nextAligned hs hl al hsafe
+  have lag := next.symm.step (by omega)
+  obtain ⟨k,p,lo,hi,r,w,hp,hs'⟩ := R.separate m d _ _ hd gt hv
+  let C := (p+1)*b^k
+  let j := C-1-t
+  have a := R.leftDigits lo hi
+  change R.s t+R.s j=_ at a
+  have e := hs t hl
+  unfold F at e
+  have size := R.low
+  have hk : 3≤k := by
+    by_cases l : k≤2
+    · have := Nat.mul_le_mul_left D l;omega
+    omega
+  have g : R.Recovered v (t+1) (C+b^k) := by
+    by_cases small : k=3
+    · subst k
+      have p' : t+1≤v (t+1)+D := by
+        by_cases low : v (t+1)+D<t+1
+        · have ex : R.EqD ((v (t+1):Int)+D) ((t+1:Nat):Int) := by
+            obtain ⟨m,z⟩ := next
+            exact ⟨m+1,by rw [Int.mul_add,Int.mul_one];omega⟩
+          have := ex.symm.step (by omega)
+          omega
+        omega
+      have close : v t ≤ t+D := by
+        by_cases high : t+D<v t
+        · have x : R.EqD (v t) ((t:Int)+D) := by
+            obtain ⟨m,w⟩ := al
+            exact ⟨m-1,by rw [Int.mul_sub,Int.mul_one];omega⟩
+          have := x.step (by omega)
+          omega
+        omega
+      exact R.smallLoss hp (C:=C) rfl hs (by omega) (j:=j) (by unfold j C;omega)
+        p' next (by unfold j C;omega)
+    exact R.largeLoss (by omega : 4≤k) hp (C:=C) rfl hs (by omega : start≤t+1)
+      (j:=j) (by unfold j C;omega) (by unfold C;omega) next
+  obtain ⟨i,l,u,q,s⟩ := g
+  unfold C at u
+  exact ⟨i,l,by omega,q,R.prepend hsafe s⟩
+
+theorem alignedReturn {m d : Nat} (hd : d≤D)
+    {v : Nat → Nat} {start : Nat} (hs : R.Follows v start) (t : Nat) (hl : start≤t)
+    (al : R.EqD (v t) t) (ht : t≤v t) (hb : t≤d*b^m) :
+    ∃ i, t≤i ∧ i≤d*b^m ∧ d*b^m≤v i ∧ R.Safe v t i := by
+  generalize eq : d*b^m-t=fuel
+  induction fuel using Nat.strongRecOn generalizing t with
+  | ind fuel ih =>
+  by_cases h : d*b^m≤v t
+  · exact ⟨t,by omega,hb,h,fun i l r => by omega⟩
+  obtain ⟨i,l,r,u,w⟩ := R.advanceCheckpoint hd hs t hl al ht (by omega : v t<d*b^m)
+  obtain ⟨j,a,g,c,p⟩ := ih (d*b^m-i) (by omega) i (by omega) (R.along hs hl al (by omega) w) u r rfl
+  refine ⟨j,by omega,g,c,?_⟩
+  intro z hz hz'
+  by_cases he : z<i
+  · exact w z hz he
+  exact p z (by omega) hz'
+
+
+end ZeroCycle.Radix

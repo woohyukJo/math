@@ -1,0 +1,5 @@
+name = "zero_cycle"
+defaultTargets = ["ZeroCycle"]
+
+[[lean_lib]]
+name = "ZeroCycle"
