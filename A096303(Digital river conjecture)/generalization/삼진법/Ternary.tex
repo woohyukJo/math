@@ -9,7 +9,7 @@ pdftitle={Coalescence of ternary digital rivers}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{ink}TERNARY DIGITAL RIVERS}
 \fancyhead[R]{\small\sffamily\color{teal}GDRC \quad / \quad Base 3}
-\fancyfoot[L]{\small\color{ink}Computer-assisted proof candidate}
+\fancyfoot[L]{\small\color{ink}Ternary rivers\quad / \quad Lean-verified main theorem}
 \fancyfoot[R]{\small\bfseries\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.38em plus .12em minus .06em}
@@ -45,8 +45,8 @@ three effective digit sums are $c+1,c,c+1$. A translation by one third
 of a row width in the first interval supplies the gap needed in the
 second. The finite inputs are implemented in \texttt{verify.py}
 and checked again in \texttt{crosscheck.py}.
-This manuscript is a candidate for independent review.
-It has not been formalized in Lean.
+The main theorem has been proved separately in Lean 4.19.0.
+The formal proof changes some comparison arguments and finite inputs.
 
 \section{Statement and plan}
 Let $s(x)$ be the ternary digit sum of $x\ge0$, $F(x)=x+s(x)$,
@@ -795,8 +795,22 @@ The definitions of the exit depth and drift in Section 9 follow the
 companion research handoff. The method also uses the earlier binary
 research manuscript and the general note \texttt{GDRC\_01.tex} as
 motivation. No coalescence theorem in a different base is assumed.
-The infinite comparisons, row changes, and induction are mathematical
-arguments requiring independent review. The construction uses ternary
-prefix identities and evenness of $F$. It does not prove the classification
-for other bases.
+
+\lead{Formal verification}
+The separate project in \texttt{lean/} uses Lean 4.19.0 core.
+Its theorem \texttt{Ternary.pairwise} proves the statement of
+Theorem~\ref{main} with independent iteration counts for any two positive
+natural numbers. \texttt{Ternary.statement} gives the equivalent version
+with the second start fixed at 1. The only reported axioms of these two
+theorems are \texttt{propext}, \texttt{Classical.choice} and
+\texttt{Quot.sound}. No native evaluation axiom is used.
+
+The formal proof uses its own kernel-checked base, grouped small carries
+and a capped leaf at exponent 8. It does not take the outputs of the
+Python programs as assumptions. \texttt{Audit.lean} also checks an
+alternative specification of the digit sum and iteration, and proves
+the fixed-drift covering statement. The separate exit-depth bound
+in Corollary~\ref{exit} is not asserted to be formalized.
+Run \texttt{./check.ps1} in \texttt{lean/} to build and check the axiom
+reports. The proof does not classify rivers in other bases.
 \end{document}

@@ -1,0 +1,73 @@
+@[irreducible] def Ternary.s : Nat → Nat :=
+Ternary.s._proof_1.fix fun n a => if h : n = 0 then 0 else n % 3 + a (n / 3) ⋯
+def Ternary.F : Nat → Nat :=
+fun x => x + Ternary.s x
+def Ternary.iter : (Nat → Nat) → Nat → Nat → Nat :=
+fun f x x_1 =>
+  Nat.brecOn (motive := fun x => Nat → Nat) x
+    (fun x f_1 x_2 =>
+      (match (motive := (x : Nat) → Nat → Nat.below (motive := fun x => Nat → Nat) x → Nat) x, x_2 with
+        | 0, x => fun x_3 => x
+        | k.succ, x => fun x_3 => x_3.1 (f x))
+        f_1)
+    x_1
+def Ternary.Meet : Nat → Nat → Prop :=
+fun x y => ∃ i j, Ternary.iter Ternary.F i x = Ternary.iter Ternary.F j y
+def Ternary.Statement : Prop :=
+∀ (x : Nat), 1 ≤ x → Ternary.Meet x 1
+Ternary.statement : Ternary.Statement
+'Ternary.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ternary.pairwise (x y : Nat) (hx : 1 ≤ x) (hy : 1 ≤ y) : Ternary.Meet x y
+'Ternary.pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ternary.Collapse : Nat → Nat → Prop :=
+fun K e => ∃ v, ∀ (y : Int), Ternary.Within K y → Ternary.run K e 0 (Ternary.U K) y = v
+def Ternary.Preparation : Prop :=
+∀ (r : Nat),
+  Ternary.Prepared (2 * Ternary.scale (r + 1) - 1) 0 (Ternary.scale r) ∧
+    Ternary.Prepared (2 * Ternary.scale (r + 1)) 1 (Ternary.scale r)
+def Ternary.Prepared : Nat → Nat → Nat → Prop :=
+fun K e k =>
+  ∃ m,
+    Ternary.U K = Ternary.offset k + Ternary.U (2 * k - 1) + m ∧
+      ∀ (y : Int),
+        Ternary.Within K y →
+          ∃ z,
+            Ternary.Within (2 * k - 1) z ∧
+              Ternary.run K e (Ternary.offset k + Ternary.U (2 * k - 1)) m y = Ternary.center k + z
+def Ternary.Arrival : Nat → Prop :=
+fun h =>
+  ∀ (x : Nat),
+    x ≤ 2 * (3 ^ h * 3 ^ h) →
+      ∃ z, Ternary.Within (2 * h) z ∧ Ternary.Reaches (Ternary.drift h) x (Ternary.point h (Ternary.U (2 * h)) z)
+'Ternary.returnTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.special' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.early' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.tailBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.lastBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ternary.ofWindows (prep : Ternary.Preparation) (arr : ∀ (r : Nat), Ternary.Arrival (Ternary.scale (r + 1))) :
+  Ternary.Statement
+Ternary.signed (r : Nat) : Ternary.Collapse (2 * Ternary.scale r - 1) 0 ∧ Ternary.Collapse (2 * Ternary.scale (r + 1)) 1
+Ternary.ofActive (active : ∀ (r : Nat), Ternary.ThroughActive (Ternary.scale (r + 1))) : Ternary.Statement
+'Ternary.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.ofActive' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ternary.ofStages (st : Ternary.Intervals) (active : ∀ (r : Nat), Ternary.ThroughActive (Ternary.scale (r + 1))) :
+  Ternary.Statement
+'Ternary.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.Base.terminal' depends on axioms: [propext, Quot.sound]
+'Ternary.ofWindows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.ofStages' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.parity' depends on axioms: [propext, Quot.sound]
+'Ternary.doubleBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.translated' depends on axioms: [propext, Quot.sound]
+'Ternary.exactStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.signedInduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.rowRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ternary.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiverAudit.gdrc3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'RiverAudit.existsDigitSum' depends on axioms: [propext, Quot.sound]
+'RiverAudit.driftCover' depends on axioms: [propext, Classical.choice, Quot.sound]
