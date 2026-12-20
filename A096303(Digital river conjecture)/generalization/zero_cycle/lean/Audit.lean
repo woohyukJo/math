@@ -12,7 +12,7 @@ def river (d : Nat → Nat) (e x : Nat) : Nat → Nat
 
 open ZeroCycle
 
-theorem existsDigitSum (a : Nat) (ha : 33≤a) : ∃ d, DigitSum a d :=
+theorem existsDigitSum (a : Nat) (ha : 17≤a) : ∃ d, DigitSum a d :=
   ⟨(radix a ha).s,(radix a ha).s_zero,(radix a ha).digit⟩
 
 theorem unique (R : Radix) {d : Nat → Nat} (hd : DigitSum R.b d) : d=R.s := by
@@ -33,14 +33,14 @@ theorem terms (R : Radix) (e x i : Nat) :
     rw [river,ih,Radix.iter_add (R.T e) i 1]
     rfl
 
-theorem allDrifts (b : Nat) (hb : 33≤b) (d : Nat → Nat) (hd : DigitSum b d)
+theorem allDrifts (b : Nat) (hb : 17≤b) (d : Nat → Nat) (hd : DigitSum b d)
     (e a m x y : Nat) (factor : b-1=2^a*m)
     (hx : 0<e ∨ 0<x) (hy : 0<e ∨ 0<y) (px : m ∣ x+e) (py : m ∣ y+e) :
     ∃ i j : Nat, river d e x i = river d e y j := by
   obtain ⟨i,j,t⟩ := statement b hb e a m x y factor hx hy px py
   exact ⟨i,j,by rw [unique (radix b hb) hd,terms,terms,t]⟩
 
-theorem zeroClass (b : Nat) (hb : 33≤b) (d : Nat → Nat) (hd : DigitSum b d)
+theorem zeroClass (b : Nat) (hb : 17≤b) (d : Nat → Nat) (hd : DigitSum b d)
     (e x y : Nat) (hx : 0<x+e) (hy : 0<y+e) (px : b-1 ∣ x+e) (py : b-1 ∣ y+e) :
     ∃ i j : Nat, river d e x i = river d e y j :=
   allDrifts b hb d hd e 0 (b-1) x y (by simp) (by omega) (by omega) px py

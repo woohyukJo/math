@@ -1,4 +1,4 @@
-import ZeroCycle.Transfer
+import ZeroCycle.Level
 namespace ZeroCycle.Radix
 variable (R : Radix)
 local notation "D" => R.D
@@ -15,8 +15,8 @@ theorem spanBound {u z m w n j : Nat} (e : b≤34*u+2*z)
   rw [Nat.add_mul,Nat.mul_assoc 2,Nat.mul_assoc 2] at a
   omega
 
-theorem finalLevel : R.Δ ≤ R.levelAt R.p₀ := by
-  have d := R.minD
+theorem finalLevel (bound : 32≤D) : R.Δ ≤ R.levelAt R.p₀ := by
+  have d := bound
   have a : 2*(R.p₀-1)≤D := by unfold p₀ k₀;omega
   have q := Nat.mul_le_mul_left D a
   rw [Nat.mul_left_comm D 2] at q
@@ -38,6 +38,8 @@ theorem finalLevel : R.Δ ≤ R.levelAt R.p₀ := by
   omega
 
 theorem terminalGap {y : Nat → Int} (r : R.Rising y) : (R.Δ:Int)≤y 0 := by
+  by_cases small : D<32
+  · exact R.smallGap r small
   let u := D/32
   let z := (D%32)/2
   have e : 32*u+2*z≤D ∧ D≤32*u+2*z+1 ∧ z≤15 := by unfold u z;omega
@@ -61,5 +63,5 @@ theorem terminalGap {y : Nat → Int} (r : R.Rising y) : (R.Δ:Int)≤y 0 := by
   have step0 := R.transfer r 0 (10*u) R.p₀ (25*u+z) (by decide) (by unfold p₀ k₀;omega)
     (by omega) (by omega) (R.spanBound ub (j:=8*u+z) (by omega) v) step1
   rw [Nat.zero_mul] at step0
-  exact Int.le_trans R.finalLevel step0
+  exact Int.le_trans (R.finalLevel (by omega)) step0
 end ZeroCycle.Radix

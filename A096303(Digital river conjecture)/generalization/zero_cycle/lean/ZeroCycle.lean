@@ -36,15 +36,15 @@ theorem basin (e x y : Nat) (hx : 0<e ∨ 0<x) (hy : 0<e ∨ 0<y)
 
 end Radix
 
-def radix (b : Nat) (hb : 33≤b) : Radix := ⟨b,b-1,by omega,by omega⟩
+def radix (b : Nat) (hb : 17≤b) : Radix := ⟨b,b-1,by omega,by omega⟩
 
-theorem aligned (b : Nat) (hb : 33≤b) (d x y : Nat) (hx : 0<d ∨ 0<x) (hy : 0<d ∨ 0<y)
+theorem aligned (b : Nat) (hb : 17≤b) (d x y : Nat) (hx : 0<d ∨ 0<x) (hy : 0<d ∨ 0<y)
     (px : b-1 ∣ x+d) (py : b-1 ∣ y+d) :
     (radix b hb).Meet d x y :=
   (radix b hb).basin d x y hx hy ⟨0,by simpa using px⟩ ⟨0,by simpa using py⟩
 
 /-- In particular one may take m to be the odd part of b−1. -/
-theorem statement (b : Nat) (hb : 33≤b) (d a m x y : Nat) (factor : b-1=2^a*m)
+theorem statement (b : Nat) (hb : 17≤b) (d a m x y : Nat) (factor : b-1=2^a*m)
     (hx : 0<d ∨ 0<x) (hy : 0<d ∨ 0<y) (px : m ∣ x+d) (py : m ∣ y+d) :
     (radix b hb).Meet d x y := by
   have f (z : Nat) (p : m ∣ z) : (radix b hb).D ∣ 2^a*z := by

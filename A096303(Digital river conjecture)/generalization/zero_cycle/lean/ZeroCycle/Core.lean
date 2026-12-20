@@ -14,7 +14,7 @@ macro "arith" : tactic => `(tactic| (
 structure Radix where
   b : Nat
   D : Nat
-  minD : 32≤D
+  minD : 16≤D
   base : b=D+1
 
 namespace Radix
@@ -25,7 +25,7 @@ local notation "b" => R.b
 /-- The phase is prescribed from the first row. -/
 def startup (_ : Radix) : Nat := 0
 
-theorem low : 16 ≤ D := by have := R.minD;omega
+theorem low : 16 ≤ D := R.minD
 theorem large : 17 ≤ b := by rw [R.base];have := R.low;omega
 theorem pos : 0 < b := Nat.lt_of_lt_of_le (by decide : 0<17) R.large
 theorem nontriv : 1 < b := Nat.lt_of_lt_of_le (by decide : 1<17) R.large

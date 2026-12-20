@@ -3,7 +3,7 @@
 This independent Lean 4.19.0 core project adapts the large-radix proof in
 `../../power_family/lean`. It does not depend on a build of that project.
 
-- `ZeroCycle.aligned` proves meeting for b ≥ 33 when b−1 divides both x+d and y+d.
+- `ZeroCycle.aligned` proves meeting for b ≥ 17 when b−1 divides both x+d and y+d.
 - `ZeroCycle.statement` allows b−1 = 2^a m and assumes m divides both shifted starts.
   In particular m may be the odd part. The proof also works for any partial
   extraction of powers of two. The drift d is any natural number. Zero starts
@@ -31,8 +31,7 @@ shorter clock.
 In `Transfer.lean` an inequality replaces an equality in the gain estimate
 so odd D is included. With M=b² and B=b³ the gain over n groups is at least
 31 M n² / 64. `TerminalGap.lean` writes D = 32u + 2z + r with r ≤ 1 and uses
-four target levels 2u, 5u, 10u and ⌊D/4⌋+6. In `Tower.lean` the inequality
-b ≥ 2⁵ ensures enough space for the coefficient increases.
+four target levels 2u, 5u, 10u and ⌊D/4⌋+6. For D = 16 through 31, `Level.lean` uses the stronger two-digit lower bound within a block and verifies 4b group updates by kernel reduction. `Tower.lean` uses b ≥ 17 and b^(k₀−1) ≥ 17·2^(D+1).
 
 `Geometry.lean` transports the shifted zero residue through ordinary
 iterations and across a prefix. The local drift is −1 modulo D, so the

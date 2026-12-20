@@ -15,12 +15,14 @@ theorem wide : R.B < R.k₁-1 ∧ 2^(D+5)+4 ≤ R.k₁ := by
   have e : b^(R.k₀-1) ≤ R.k₁ := R.scaleGrowth _ (by omega)
   have t : 2*R.B < b^(R.k₀-1) := R.double (by omega : 3<R.k₀-1)
 
-  have m := Nat.pow_le_pow_left (show 2^5 ≤ b by have := R.minD;rw [R.base];omega) (R.k₀-1)
-  have d := R.minD
+  have m := Nat.pow_le_pow_left (show 2^4 ≤ b by have := R.large;omega) (R.k₀-2)
+  have d := R.low
   rw [← Nat.pow_mul] at m
-  have u := Nat.pow_le_pow_right (by decide : 0<2) (by unfold k₀;omega : D+5+3≤5*(R.k₀-1))
-  rw [Nat.pow_add] at u
-  have := Nat.pow_pos (by decide : 0<2) (n:=D+5)
+  have u := Nat.pow_le_pow_right (by decide : 0<2) (by unfold k₀;omega : D+1≤4*(R.k₀-2))
+  have g := Nat.mul_le_mul_left (b^(R.k₀-2)) R.large
+  rw [← Nat.pow_succ,show (R.k₀-2).succ=R.k₀-1 by omega] at g
+  have v : 4≤2^(D+1) := Nat.pow_le_pow_right (by decide : 0<2) (by omega : 2≤D+1)
+  rw [show D+5=D+1+4 by omega,Nat.pow_add]
   have := R.squareLarge
   have := R.Blarge
   omega
