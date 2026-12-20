@@ -1,0 +1,926 @@
+% English manuscript. Compile twice with pdfLaTeX, or once with Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173957}
+\definecolor{teal}{HTML}{00695E}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,
+pdftitle={Beyond ternary rivers: uniform bounds and phase separation}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL DIGITAL RIVERS}
+\fancyhead[R]{\small\sffamily\color{teal}GDRC \quad / \quad Note 02}
+\fancyfoot[L]{\small\color{ink}Computer-assisted proof candidate}
+\fancyfoot[R]{\small\bfseries\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .12em minus .06em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.05}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathcal R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\len}[1]{\ce{\log_3(#1)}}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}GENERAL DIGITAL RIVERS\quad / \quad NOTE 02\hfill 20 DECEMBER 2026}\par
+{\color{teal}\hrule height 1pt}
+\vspace{4mm}
+{\LARGE\bfseries\color{ink}Beyond ternary rivers\par}
+{\large\color{teal}Uniform bounds, exact forward comparisons and the phase obstruction\par}
+\vspace{3mm}
+\lead{Abstract}
+We develop the descent method for digital rivers beyond base three.
+For every fixed radix we prove an asymptotically sharp reverse comparison
+and exhibit a failure of the monotone forward comparison in every base
+at least five. A comparison retaining the actual reached values repairs
+this failure in base five. We give a computer-assisted proof candidate
+for universal coalescence in base five and an upper bound of three
+classes in base four. The latter leaves one possible extra class.
+Neither a classification in all bases nor the decimal case is claimed.
+
+\section{Results and scope}
+Fix a radix $b\ge2$, put $D=b-1=2^\alpha m$ with $m$ odd, and write
+$s$ for the base-$b$ digit sum, $F(x)=x+s(x)$, $T_d(x)=F(x)+d$.
+Use nonnegative integers, excluding zero as a start when $d=0$.
+Two starts are equivalent if the corresponding orbits share a point,
+possibly at different times. This is transitive by determinism.
+Write $R(b)$ for the number of classes for $F$ and $C_b$ for the
+number of doubling cycles modulo $m$. There is one cycle for $m=1$.
+Since $F(x)\equiv2x\bmod D$, always $R(b)\ge C_b$.
+The general digital river conjecture asks for equality.
+
+\begin{thm}\label{main}
+Subject to the fixed finite checks in \texttt{verify.py}, the argument
+below gives
+\[
+ \boxed{R(5)=1,\qquad 2\le R(4)\le3.}
+\]
+The same upper bounds hold for every fixed nonnegative additive drift.
+\end{thm}
+
+The distinction between \emph{phase} and \emph{cycle} is essential.
+Two trajectories observed after the same number of steps cannot merge
+if their residues modulo $m$ differ, since multiplication by 2 is
+invertible there. In base four the phases 1 and 2 form one cycle. In
+base five every phase modulo 4 disappears after two steps.
+Our bound counts final positions, while coalescence permits different
+visit times. Section~\ref{phase} explains the remaining question.
+
+The manuscript builds on the ternary argument, but gives the estimates
+needed here explicitly. The proof is for independent review and is not
+Lean-verified. The finite experiments are premises only where indicated.
+
+\section{Reverse comparison in every fixed base}
+Let $G(x)=\max_{0\le u\le x}F(u)$. For every $P\ge1$ and $z\ge0$,
+\begin{equation}\label{pivot}
+ G(P+z)\le\max\{G(P-1),P+s(P)+G(z)\}.
+\end{equation}
+Indeed $s(P+w)\le s(P)+s(w)$ by carrying. Equality holds if
+$b^a\mid P$ and $z<b^a$. Also $G(b^a-1)=b^a-1+Da$.
+All logarithms below have base $b$.
+
+For $H\ge1$ and an integer $c$ let $\R_c(H)$ be the supremum over
+all depths $n$ and all intermediate and final values in
+\[
+ Y\gets\max\{H,G(Y)+c-s(i)\},\qquad i=b^n-1,\ldots,0,\qquad Y_0=H .
+\]
+Monotonicity permits starts at or below $H$ at arbitrary times,
+including repeated re-entries. The bound is monotone in $H,c$.
+
+\begin{lem}[Raising the coefficient]\label{raise}
+Fix an upper bound $C\ge0$ on $c$. If $\R_{c-1}(H)\le b^\ell$,
+$\ell\ge1$, put $n_0=\ce{3\ell/2}+\ce{(C+1)/D}$.
+When $b^{n_0}>2Dn_0+C+1$,
+\[
+ \R_c(H)\le H+(2Dn_0+C)b^{n_0}<b^{2n_0}.
+\]
+\end{lem}
+\begin{proof}
+For $n\ge n_0$ two depth-$n$ runs with coefficient at most $C$,
+one from $H$ and one from any point of $[H,b^\ell]$, agree within
+$b^\ell$ steps. Prior to reaching the floor, the upper run has total
+increase in any initial $u\le b^\ell$ steps at most
+\[
+ (D\ell+C-Dn)u+\sum_{j<u}s(j)
+ \le (3D\ell/2+C-Dn)u\le-u .
+\]
+Each digit has average at most $D/2$ in a prefix from zero.
+This estimate uses $G(x)\le x+D\ell$ for $x\le b^\ell$ and prevents
+any first violation. On reaching the floor the two runs agree.
+In a word of depth $n+1$ the subwords of depth $n$ have successive
+coefficients $c-D,\ldots,c-1,c$. Apply the agreement to each in
+turn. All but the last stay at most at $b^\ell$, and the last is
+bounded by the larger of $b^\ell$ and its floor-started maximum.
+For depths up to $n_0$ use first crossing of $b^{2n_0}$ and the
+increment bound $2Dn_0+C$.
+\end{proof}
+
+\begin{thm}[Uniform reverse estimate]\label{asym}
+For every fixed $b\ge2$ and fixed integer $c$,
+$\R_c(H)=H+o(H)$ as $H\to\infty$.
+\end{thm}
+\begin{proof}
+First $\R_c(H)\le b^{O_{b,c}(H^{A_b})}$ for some finite $A_b$.
+Indeed let $p=\ce{\log H}$ and start at coefficient $-Dp$, which
+leaves $H$ fixed. Starting from exponent $p$ sufficiently large,
+each of $Dp+c$ applications of Lemma~\ref{raise} multiplies the
+exponent by at most 4. Thus $p4^{Dp+c}$ suffices.
+
+Next, for nonnegative fixed $c$ put $P=b^p$. Inequality \eqref{pivot}
+bounds the excess over $P$ by $\R_{c+1}(Dp+c+1)$. Applying this
+power-of-$b$ comparison twice before using the crude bound gives
+\[
+ \R_c(H)\le bH+O_{b,c}(\log H)
+     +b^{O_{b,c}((\log\log H)^{A_b})}=O_{b,c}(H).
+\]
+Finally fix $r\ge1$ and round $H$ up to the next multiple $P$ of
+$b^{p-r}$, allowing equality. Then $P-H\le b^{1-r}H$ and
+$s(P)\le D(r+1)$. Since $G(P-1)\le P-1+Dp$, inequality \eqref{pivot}
+and the linear bound give
+\[
+ 0\le\R_c(H)-H\le b^{1-r}H+
+ \R_{c+D(r+1)}(Dp+c+1)=b^{1-r}H+O_{b,c,r}(\log H).
+\]
+Take the upper limit after division by $H$, then let $r$ tend to
+infinity. Negative coefficients follow by monotonicity.
+\end{proof}
+
+\section{Why the forward comparison changes}
+\begin{prop}\label{bad}
+For every $b\ge5$ and $H\ge1$, if $Z_0=H$ and
+$Z_{i+1}=\max(H,G(Z_i)-s(i))$, then $Z_{bq}\ge bq-1$ for all $q\ge1$.
+\end{prop}
+\begin{proof}
+Starting from at least 1 gives $Z_r\ge r+1$ through $r=b-1$ by
+using the input $r+1$ up to $r=b-2$. At the last step use
+$b-1$ to obtain $Z_b\ge b-1$. Given the bound at $bq$, using
+$bq-1$ gives
+\[
+ Z_{bq+1}\ge bq-1+s(q-1)+D-s(q)\ge bq+b-3\ge bq+2.
+\]
+For $1\le r\le b-2$ use input $bq+r+1$, giving at least $bq+r+2$.
+At $r=b-1$ use $bq+b-1$, giving at least $bq+b-1$.
+\end{proof}
+
+This is a counterexample to the proposed upper comparison, not to
+coalescence. A maximum computed afresh each step can use a state
+that was never reached. We therefore keep actual trajectories
+\begin{equation}\label{forward}
+ x'=F(x)-s(i)-c,\qquad c\ge0\text{ fixed},
+\end{equation}
+while nonnegative, allowing arbitrary starts or restarts in $[0,H]$
+at any time. By a return at exponent $a$ we mean that a trajectory
+present at $b^a$ is at most $H$ there. The return is required for
+every $c\ge0$. This extra quantifier makes concatenation possible:
+on a translated block the added prefix cost is a constant, so the
+whole estimate repeats. We never use monotonicity of $F$.
+
+\section{Explicit comparison bounds for bases four and five}
+For the remainder of the argument $b=4$ or 5. All checks below are
+implemented in \texttt{verify.py}.
+
+\subsection{Reverse inputs}
+The rows give $\R_c(H)\le U$. The test starts at $B$ and reads a
+word of length $b^a$ twice, at coefficients $c-1$ and $c$.
+Both peaks are at most $U$ and the former endpoint is at most $B$.
+Every nonfinal block has at least one extra bit of cost, so these
+two computations suffice. Shorter depths are suffixes.
+\begin{center}\small
+\begin{tabular}{rrrrrr}
+\toprule
+$b$&$H$&$c$&$a$&$B$&$U$\\ \midrule
+4&1024&0&3&1062&1188\\
+4&1024&2&7&2030&9210\\
+4&1024&3&8&9210&84825\\
+5&1024&0&3&3177&3266\\
+5&512&2&5&1163&3390\\
+5&1024&3&7&6152&31643\\
+5&1024&4&8&31643&165110\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are explicit consequences for the larger parameters.
+Use Lemma~\ref{raise} with $n_0=\ce{3\ell/2}+4$ and $C=9$.
+For $\ell\ge8$, the next exponent can be taken to be
+$n_0+\ce{\log(2Dn_0+10)}\le4\ell$.
+From $\R_3(1024)<b^9$ we obtain
+$\R_8(1024)\le b^{184}$, using successive exponents
+$9,22,41,71,116,184$. For $X\ge512$ the crude bound
+$\R_9(X)\le b^{X^8}$ follows by taking $p=\ce{\log X}$:
+$\max(8,p)4^{4p+9}\le X^8$. This holds directly for $p\le5$,
+and for $p\ge6$ by $X>4^{p-1}$ and the ratio of consecutive bounds.
+For $X>b^{100}$ and $0\le c\le8$, one pivot at $b^p$ now gives
+\begin{equation}\label{exp}
+ \R_c(X)\le bX+b^{\max(512,Dp+9)^8}\le b^{X/32}.
+\end{equation}
+Indeed $\max(512,Dp+9)^8+2<X/32$ at $p=101$ using $X>b^{100}$
+and thereafter by the exponential growth of $b^{p-1}$.
+
+\subsection{Forward inputs}
+For $b=4$ use $(H,a)=(40,4)$, and for $b=5$ use $(80,4)$.
+Both have peak at most 155. For both bases $(125,5)$ has peak at most
+655. These are bounds and returns for \eqref{forward}. Starting with
+no states above $H$, the check at every step reinserts $[0,H]$ and keeps
+all outputs above $H$. At the end the set is empty. We check
+$0\le c\le\max_{x\le H}s(x)$; larger $c$ never leave $[0,H]$
+on the upper side. Concatenation proves the peak for all time and
+the return for every larger exponent.
+
+\begin{lem}\label{asc}
+For $H=b^p$, $p\ge3$, the peak in \eqref{forward} is at most $H^3$,
+and returns hold at every exponent $j\ge6p+1$.
+\end{lem}
+\begin{proof}
+For $p=3$ use the peak for 125. For $4\le p\le10$ put $P=b^{11}$.
+Before time $b^5$ we stay below $P$ by $H+44b^5<P$.
+On each subsequent interval $i=db^j+t$, $1\le d\le D$,
+$0\le t<b^j$, the excess over $P$ while nonnegative evolves by
+\eqref{forward} with added cost $c+d-1$, as long as it is below $P$.
+Crossings from below inject at most 44. Thus the estimate for 125
+bounds the excess by 655 and returns it to at most 125 at each
+endpoint, starting with the first interval. This gives $P+655\le H^3$.
+
+For $p\ge11$ use strong induction with
+\[
+ a=3p-1,\quad P=b^a,\quad J=a-\ce{\log(24p)},\quad p'=\ce{\log(12p)}.
+\]
+Then $3\le p'<p$, $J\ge6p'+1$ and $H+12p\,b^J<P$.
+For the second inequality check $p=11,12$ directly; for $p\ge13$
+use $3p-2-\log_4(24p)\ge6(\log_4(12p)+1)+1$.
+Now apply the same argument with floor $b^{p'}$ for the excess and
+peak $b^{3p'}<P$. In all cases, after the peak is proved,
+the last $b^{3p}$ costs before $b^j$ are at least $D(j-3p)$,
+which exceeds $3Dp$ for $j\ge6p+1$. Any trajectory above $H$
+therefore decreases to the floor or below, including after a restart.
+\end{proof}
+
+We shall also use the diagonal update
+\begin{equation}\label{diag}
+ v'=F(v)+1-s(i).
+\end{equation}
+An entry in $[0,H]$ at $i\ge b^J$ is covered by the forward
+estimate if $J$ is a valid return exponent. On $i=db^j+t$ the
+extra cost in \eqref{forward} is $d-1$. A partial first interval
+is covered by the arbitrary-start condition, and all later intervals
+start at most at the floor while the trajectory is nonnegative.
+
+
+\section{Carries and diagonal return}
+\begin{lem}\label{return}
+Let $B=d b^n$ with $1\le d\le D$. If a run of \eqref{diag} starts
+at $0\le i\le v_i<B$, its first exit from $[0,B)$ is through the
+upper end by time $B$.
+\end{lem}
+\begin{proof}
+Call $v_i\ge i$ a checkpoint. Equality follows the diagonal.
+At strict inequality let $k$ be the highest differing position and
+$L=b^k$. Then for a multiple $E$ of $bL$ we can write
+\[
+ C=E+d'L,\quad i=C-u,\quad v_i=C+z,\quad
+ 1\le d'\le D,\quad 1\le u\le L,\quad 0\le z<(b-d')L.
+\]
+Here $C+L\le B$. Write $r_i=C-v_i$. The identities
+$s(b^k-1-x)=Dk-s(x)$ for $0\le x<L$ and
+$s(d'L+z)=d'+s(z)$ give
+\begin{align*}
+ r_{i+1}&=Dk-2-F(z)-s(u-1) &&(v_i=C+z),\\
+ r_{i+1}&=F(r_i-1)-s(u-1) &&(1\le r_i\le L).
+\end{align*}
+A loss of the checkpoint requires $r_{i+1}>u-1$, hence $k\ge1$,
+$u,z\le Dk$. At $k\le4$ the test \texttt{small} runs all local
+inputs after subtracting the common prefix, stopping at the first
+checkpoint. There are 123 losses for base four and 292 for base five.
+All recover before $C+L$, inside the common prefix block.
+
+For $k\ge5$ track a loss only until the next checkpoint.
+Before $C$ a still-lagging state is strictly left of $C$. Its
+displacement is bounded by the following comparison from $R=0$:
+\[
+ R\gets\max\{Dk-2,G(\max(0,R-1))\}-s(j),\quad j=Dk-1,\ldots,0 .
+\]
+The first lost step is covered by the injection at $j=u-1$.
+Write $M$ for the peak. We need $M<3Dk$ and, defining
+\[
+ U=1+G(M-1)-Dk,\quad V=2+G(\max(0,U-1))-Dk,
+ \quad W=3+G(\max(0,V-1))-Dk,
+\]
+we need $W\le-3$.
+
+For $5\le k<16384$ the check \texttt{carry} partitions into ranges
+$[l,h]$, where $h=\min(16383,l+\lfloor l/32\rfloor)$.
+It uses $h$ in the comparison and $l$ in the subtractions for $U,V,W$.
+The longer word dominates every shorter suffix: its first injection
+dominates the smaller run started from zero even if the entering
+comparison state is negative. The rest follows by monotonicity.
+
+For $k\ge16384$ take the smallest $P\ge Dk$ in the following lists,
+allowing all nonnegative integer exponents $a$ for which the result
+is integral:
+\[
+ \begin{array}{ll}
+ b=4:& 4^a\cdot\{1,3/2,2,3\},\\
+ b=5:& 5^a\cdot\{1,7/5,2,3\}.
+ \end{array}
+\]
+We have $s(P)\le3$ and $P\le(5/3)Dk$. With
+$l=\fl{\log k}$, $H=D(l+4)$, the excess of $\max(0,R-1)$ over
+$P$ is bounded by $\R_2(H)$ by \eqref{pivot}. Indeed the update
+of $\max(0,R-1)$ is
+$\max(0,\max(Dk-3,G(\max(0,R-1))-1)-s(j))$ and
+$G(P-1)-1-P\le H$.
+For $H\le512$ we have $\R_2(H)\le9210\le Dk/4$.
+For $512<H\le b^{100}$ take pivot $b^{100}$ and use the bound
+$\R_3(1024)\le84825$, giving at most $b^{100}+84825\le Dk/4$,
+since $l\ge125$. Above this use \eqref{exp}, with $H/32\le l/2$.
+Thus $M\le(23/12)Dk+1$. For $x\le3Dk$ we have
+$G(x)\le x+D(l+3)$. Substitution yields $U<3Dk$, $V<0$ and
+$W\le-3$.
+
+These bounds localize all the skipped steps: before $C$ the left
+displacement is below $3Dk<L$ while lagging, and on a return from
+below the right displacement is at most $Dk$. For $i=C+j$ the rules
+in the neighboring blocks are
+\[
+ r_{i+1}=\begin{cases}
+ r_i-Dk+s(r_i-1)+s(j)&r_i>0,\\
+ r_i-1-s(-r_i)+s(j)&r_i\le0 .
+ \end{cases}
+\]
+The first three positive-input estimates at $C$ give successively
+$U,V,W$. All uses stay within $L$ by the preceding bounds and the
+short cases below. If $r_C\le0$ stop there. A negative $r_{C+1}$
+or $r_{C+2}\le-2$ suffices. If both are positive, $W$ forces return.
+The remaining cases are immediate from the two rules:
+\begin{itemize}
+\item From $r_{C+1}=0$ the next three values are $0,0,1$, followed
+by $1-Dk+s(4)\le-5$.
+\item From $r_{C+2}=0$ the next values are $1,4-Dk$.
+\item From $r_{C+2}=-1$ the next values are $-1,0$.
+In base four the next three are $0,1,4-3k$.
+In base five the next two are $3,6-4k$.
+\end{itemize}
+Return is always by $C+7<C+L$. An ordinary checkpoint step cannot
+exit below zero since $v_i+1-s(i)\ge1$. Iterating proves the result.
+\end{proof}
+
+\section{A cap using actual reachable sets}
+\begin{lem}\label{cap}
+Let $M=b^k$, $k\ge8$, and $P=nM$ where $n\ge1$ has no zero digits.
+If $0\le v_i<i$ throughout $[P,P+M]$ in \eqref{diag}, then
+$v_{P+M}\le P+(1-1/(2b))M$.
+\end{lem}
+\begin{proof}
+We have $G(P-1)=P-1+s(n)-1+Dk$. For an earlier prefix $n-d$,
+$d\ge2$, removing the last $\ce{\log(d+1)}$ digits leaves the
+upper prefix unchanged or reduced by one, with no increase in digit
+sum. The separation $(d-1)M$ exceeds $D\ce{\log(d+1)}+1$.
+In the last block the endpoint maximizes $F$.
+
+At $k=8$, write $z_j=v_{P+j}-P$. The set of possible nonnegative
+values starts empty. From a nonnegative input $x$ the next value is
+$F(x)+1-s(j)$. From below zero insert all integers in
+$[0,8D-1-s(j)]$, by the preceding formula. Discard negative outputs
+and outputs above $j$, by the strict lag. The test \texttt{cap}
+finds the final set empty in both bases.
+
+For $k\ge9$ put $C=P+DM/b$. Apply induction on $[C-M/b,C]$,
+whose prefix is $bn+D-1$. This gives a gap of $M/(2b^2)$ at $C$.
+From below $P$ the next value is at most $P+Dk$, and on $[P,C)$
+the increase is at most $Dk+1$. Hence the first crossing of $C$
+has local clock $j\ge M/(2b^2(Dk+1))$. At every crossing the excess
+is at most $D(k-1)-1$, using $G(C-1)$ with prefix $bn+D$.
+While nonnegative this excess follows \eqref{diag} at clock $j$.
+
+For $9\le k\le13$ in base four and $9\le k\le20$ in base five,
+the first delay is at least $b^4$ and the floors 40 and 80 suffice,
+respectively. For the remaining $k\le31$ use floor 125 and $j\ge b^5$.
+For $k\ge32$ put $p=\ce{\log(Dk+1)}$. Then
+$k-\ce{\log(2b^2(Dk+1))}\ge6p+1$. At $k=32$ the left hand side
+is 26 in both bases and $p=4$. Through $k=40$ the left side
+is nondecreasing and $p=4$. For $k\ge41$ the estimate follows
+from $k-1-\log_4(50(4k+1))\ge6(\log_4(4k+1)+1)+1$.
+The late-entry peaks are all at most $M/(2b)$. Thus the local
+formula is valid and gives the claim.
+\end{proof}
+
+Two consequences will be useful. For $M=D b^k$, if a run of
+\eqref{diag} stays inside $[0,M)$ on $[M-b^k,M]$, then
+$v_M\le M-M/(2bD)$: Lemma~\ref{return} forbids any checkpoint and
+the cap applies with prefix $D-1$.
+For $Q=b^j$, a strict lag on $[Q-Q/b,Q]$ similarly gives
+$v_Q\le Q-Q/(2b^2)$ using prefix $D$.
+
+
+\section{Descent to a bounded number of states}
+For a parameter $K$, set
+$U(K)=b^{\fl{K/(2D)}}$, $W(K)=b^{\fl{2K/(9D)}}$.
+Let $\mathcal P_e(K)$ say that the image of all $|y|\le W(K)$ under
+the following word has cardinality at most $m$, the odd part of $D$.
+For $t=U(K),\ldots,1$, in decreasing order, use
+\begin{equation}\label{signed}
+ y'=\begin{cases}
+ F(y)-s(t-1)&y\ge0,\\
+ y+K-s(-1-y)-s(t-1+e)&y<0 .
+ \end{cases}
+\end{equation}
+Time $t$ means the state before that update.
+Define
+\[
+ L_0=250D-1,\quad k_r=(L_r+1)/D,\quad P_r=b^{k_r},\quad
+ L_{r+1}=DP_r-1 .
+\]
+\begin{prop}\label{desc}
+For all $r\ge0$, $\mathcal P_0(L_r)$ and $\mathcal P_1(DP_r)$ hold.
+\end{prop}
+
+\lead{Initial reduction}
+For $K\ge250D-1$ used here, take the first
+$b^{\fl{K/(4D)}}$ updates. Their costs $s(t-1)$ are at least
+$D(\fl{K/(2D)}-\fl{K/(4D)})$. Both clock costs are at most $K/2$.
+Until entry to $[-K/2,K)$, state digit sums are at most $2K/9+D$.
+So a value at least $K$ decreases by at least $K/64$, and a negative
+value increases by at least $K/4$. Indeed $K/36-2D\ge K/64$
+in these ranges. Neither sign can jump over the whole interval.
+There is time to enter since
+$1+64W(K)/K<b^{\fl{K/(4D)}}$.
+The interval persists during the initial steps, and the lower bound
+persists thereafter by the positive increment for negative inputs
+in $[-K/2,0)$.
+
+\lead{Base}
+After this reduction at $L_0$, compare to $\R_0(1024)$, since every
+injection from the negative side is below the floor.
+The check \texttt{base} uses the following intervals and remaining
+clocks. Each final set in the table has exactly $m$ elements.
+\begin{center}\small
+\begin{tabular}{rrrrrl}
+\toprule
+$b$&$K$&Input&Start time&Stop time&Output\\\midrule
+4&749&$[-374,1188]$&16384&9871&314, 492, 511\\
+5&999&$[-499,3266]$&15625&12870&596\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rest of the word cannot increase the image size.
+
+\lead{Positive bounds for the induction}
+Fix $k=k_r$, $P=b^k$, $M=DP$ and $K=M-\delta$ with
+$(\delta,e)=(1,0)$ or $(0,1)$.
+For $0\le z=y-M<P$ the update is $F(z)+D-s(t-1)$.
+Crossing from below gives excess at most $Dk+D$ by
+$G(M-1)=M+Dk+D-2$. Thus after initial reduction we can use
+$\R_D(Dk+2D)$. For $k=250$ this is at most 165110.
+For all later $k=b^a$ the bound is
+\begin{equation}\label{special}
+ \R_D(Dk+2D)\le Dk+\R_{2D}(Da+2D)\le Dk+k/2.
+\end{equation}
+Use \eqref{pivot} at $Dk$, whose digit sum is $D$.
+If $a=250$ use $\R_8(1024)\le b^{184}$.
+Otherwise $a\ge b^{250}$ and \eqref{exp} applies.
+All these bounds are below $P$, as required.
+
+\subsection{Two equal clock words}
+Read $t=(2b-1)P-n$ and then $t=bP-n$, each with $0\le n<M$.
+If $n=jP+i$ with $0\le j<D$ and $0\le i<P$, then
+$s(2b-2-j)=s(b-1-j)=D-j$.
+Consequently $s(t-1)=Dk+D-s(n)$ in both words.
+Since $s(M-1-v)=Dk+D-1-s(v)$ for $0\le v<M$,
+the coordinate $v=M-1-y$ satisfies
+\begin{align}
+ 0\le v<M &: \quad v'=F(v)+1-s(n),\label{inside}\\
+ y<0 &: \quad v'=\delta+F(-1-y)+s(t-1+e),\label{reset}\\
+ z\ge0 &: \quad z'=F(z)-Dk+s(n).\label{above}
+\end{align}
+Throughout these words $y\ge-D(k+2)$: in the immediately preceding
+step a negative input at least $-K/2$ becomes nonnegative, and any new
+negative value has magnitude at most the cost.
+Hence \eqref{reset} gives $0\le v'\le3Dk$. A return from
+\eqref{above} gives $v'\le Dk$ if $v'\ge0$.
+Each word ends with cost 1 and output $y\ge-1$.
+
+Put $p=\ce{\log(3Dk)}$, $H=b^p$, $J=b^{6p+1}$.
+We have $H^3<M/8$ and
+\[
+ (J+302)(Dk+D+1)< M/(2bD).
+\]
+These follow from $H<3bDk$, $k\ge250$. A re-entry at $n\ge J$
+is bounded by $H^3$ while inside, by Lemma~\ref{asc} and late entry.
+This conclusion tolerates further restarts.
+
+At the end of the first word a trajectory inside $[0,M)$ throughout
+the last $P$ clocks satisfies the cap of Section 6. If it left and
+returned during those clocks the last re-entry was late.
+Thus the second word starts with one of the following:
+\[
+ 0\le v\le M-M/(2bD),\qquad y=-1,\qquad z\ge0 .
+\]
+For the last case at $k=250$ we sharpen the positive bound at this
+specific time. In the last $P$ updates of the first word,
+$t-1=bP+i$, so the excess has coefficient $D-1$.
+In the first $b^8$ of those updates,
+$s(i)\ge D(k-8)$, whereas $s(z)\le36$ for $0\le z\le165110$.
+Consequently an excess above 1024 drops by at least 680 each step
+until at most 1024, with all injections also at most 1024.
+Comparison from there with $\R_{D-1}(1024)$ yields $z\le9210$
+in base four, $z\le31643$ in base five.
+
+\lead{Exit in the second word}
+In the interior case Lemma~\ref{return} at zero forces upper exit
+by time $M$, and the gap makes it late. For $y=-1$, the first
+update gives a checkpoint at time 1 by \eqref{reset}.
+For $z\ge0$ at $k=250$, the first 40 updates in \eqref{above}
+decrease the excess by at least $Dk-50$ while nonnegative:
+$s(z)\le28$ and $s(n)\le12$. The sharper bounds just proved force
+re-entry by time 40. At later scales \eqref{special} gives re-entry
+in at most two updates, since $2(Dk-O(\log k))>Dk+k/2$;
+explicitly one may use $s(z)\le D(2+\log k)$ and $s(n)\le1$.
+
+At re-entry use the checkpoint if available. Otherwise \texttt{early}
+propagates all $0\le v_i<i$ for $1\le i\le40$ until first leaving
+that range. It gives a checkpoint or a value $-20\le v_j<0$ by
+$j\le300$, all exit values at most 350.
+In the latter case $0\le z\le19$, and \eqref{above} gives
+$v_{j+1}=Dk-1-F(z)-s(j)\ge j+1$.
+Thus Lemma~\ref{return} applies by time 301 from a value at most
+$Dk+D+1$, forcing a late upper exit. If this is the last update,
+$y=-1$; otherwise use the reset and late comparison. At $t=P$,
+either $y=-1$ or $w=-1-z=v\le H^3$.
+
+\subsection{Recovering the preceding parameter}
+At $t=P-n$ the exceptional $y=-1$ gives $w'=\delta+s(P-1+e)$
+at $n=0$. Otherwise while $-P\le z<P$ the updates are
+\[
+ z'=\begin{cases}
+ F(z)+D-s(t-1)&z\ge0,\\
+ z+Dk+D-1-s(-1-z)-s(t-1)&z<0.
+ \end{cases}
+\]
+For $z<0$ this means $w'=F(w)-(D-1)-s(n)$. Starting at most at
+$H^3$ and with re-entries at most $Dk+1$, we get $w\le H^9$.
+The positive bound persists. With $L=L_r=Dk-1$ we have
+$1+H^9\le W(L)<P$, and the positive bound is also below $W(L)$.
+At $k=250$ use $p=6$ for base four and $p=5$ for base five,
+while $\fl{2L/(9D)}=55$ in both. For larger $k$ use $H<3bDk$.
+
+At $t=DP/b+u$, $u=U(L),\ldots,1$, we have $U(L)\le P/b$ and
+$s(t-1)=D+s(u-1)$. Hence the recurrence is exactly \eqref{signed}
+at parameter $L$, clock $u$, and $e=0$.
+The induction hypothesis bounds the image size by $m$, and subsequent
+deterministic updates preserve this upper bound. This proves
+Proposition~\ref{desc}.\hfill$\square$
+
+
+\section{Embedding with three unequal prefix sums}
+Let $h=P_r=b^k$ where $k=k_r$, and put
+\[
+ A=b^h,\quad Q=A/b,\quad c=A-Dh-1,\quad d=c-1,\qquad
+ H=b^{\ce{\log(4Dh)}},\quad J=b^{6\log H+1}.
+\]
+We use $H<4bDh$, $H^3+1<Q/(2b^2)$ and
+$2b^2(Dh+D+1)(J+2)<Q$, immediate from $h\ge b^{250}$.
+We also have
+\begin{equation}\label{tiny}
+ \R_{2D-2}(Dk+2D)\le h/2 .
+\end{equation}
+For $k=250$ use $\R_8(1024)\le b^{184}$. Otherwise use \eqref{exp}
+at $Dk+2D$.
+
+\begin{lem}[A translated diagonal]\label{neutral}
+Suppose $v_{q+1}=F(v_q)-(D-2)-s(q)$ and $0\le v_q<A$ through
+$0\le q\le A$. Then $v_A\le DQ+H^3$.
+\end{lem}
+\begin{proof}
+Put $x_q=v_q-(D-1)Q$. For $0\le x_q<2Q$ we have
+$s((D-1)Q+x_q)=D-1+s(x_q)$, so $x$ follows \eqref{diag}.
+For $q<2Q$ a checkpoint would force $x\ge2Q$ before a negative
+exit, by Lemma~\ref{return} at $2Q$. This contradicts confinement.
+For $q\ge2Q$ the lag is automatic.
+
+First $x_Q\le Q-Q/(2b^2)$. If nonnegative throughout
+$[Q-Q/b,Q]$ this follows from Section 6. Otherwise use the last
+nonnegative entry, if present: from below $(D-1)Q$ the excess
+is at most $Dh$ by the last-block maximum, and the entry is late.
+Thus $x_Q\le H^3$ in this case.
+
+The first crossing of $DQ$ after time $Q$ therefore has clock
+$Q+t$ with $t\ge J$ since increases are at most $Dh$.
+Every crossing excess is at most $Dh$. For $z=v-DQ\ge0$ on
+$q=lQ+t$, $1\le l\le D$, $0\le t<Q$, the update becomes
+\[
+ z'=F(z)+(2-l)-s(t).
+\]
+On $l=1$ use late entry. On $l\ge2$ the extra cost $l-2$ is
+nonnegative and fixed throughout the block. Each block ends at most
+at the floor if still above the pivot, and the peak is at most $H^3$.
+This proves the lemma.
+\end{proof}
+
+\subsection{Three physical intervals}
+Start $T_d$ at any $x\in[0,DA^2]$. The first overshoot at $DA^2$
+is at most $d+D(2h+1)<A+Dh+D$ by counting digits.
+The successive prefixes $D,b,b+1$ of width $A^2$ give effective
+digit sums $c+D-1,c,c+1$. Write these as $c+\epsilon$.
+In coordinates $qA+y$ relative to each interval, advancing the row
+by one gives
+\begin{align}
+ 0\le y<A &: \quad y'=F(y)+s(q)-Dh-1+\epsilon,\label{positive}\\
+ -A\le y<0 &: \quad y'=y+s(q-1)-1+\epsilon-s(-1-y).\label{negative}
+\end{align}
+Use the interval of the input, even on a crossing. The coordinates
+$(v,i)=(A-1-y,q)$ and $(-1-y,q-1)$ respectively give
+\[
+ v'=F(v)+1-\epsilon-s(i).
+\]
+
+\lead{Small coordinates}
+For $q<A$ the first formula is $F(y)-1+\epsilon-s(A-1-q)$.
+Whenever a nonnegative run starts at most at $Dh+D$, this bounds
+all its outputs above by $Dh+h/2$: compare the excess over $Dh$
+to \eqref{tiny}, using $s(Dh)=D$ and $G(Dh-1)=Dh+Dk+D-2$.
+Any negative entry satisfies $-1-y\le Dh$.
+For $\epsilon\ge1$ a negative run follows \eqref{forward} with
+constant extra cost $\epsilon-1$ and is bounded by $H^3$ in the
+coordinate $-1-y$ when entered at most at $H$. A return to the
+positive side starts at most at $Dh+D$. For $\epsilon=0$ the same
+negative bound holds after time $J$ by late entry.
+
+\lead{First interval}
+Entry is in row zero or row one. Row one already starts with a small
+coordinate. In row zero follow $v=A-1-y$ until exit.
+If it stays inside through $A$, Lemma~\ref{neutral} gives
+$y_A\ge Q-1-H^3$. Otherwise an upper exit gives a small negative
+coordinate, and a lower exit gives $y'\ge A$. In the latter case
+subtract $A$ and advance one extra row. The new coordinate is
+$-1-v'\le Dh+D$. If this skips row $A$, we are in row one of the
+next interval. Otherwise the small bounds apply with no further skip.
+
+At row $A$ a negative coordinate still belongs to the first interval.
+Apply \eqref{negative} once more. If the new $w'=-1-y'$ is nonnegative,
+it is at most $H^3$, and the next start is in row zero at $A-1-w'$.
+If negative, the next start is in row one with coordinate at most $Dh+D$.
+Thus the middle interval receives only
+\[
+ \begin{array}{ll}
+ q=0:& Q-1-H^3\le y<A,\quad\text{or}\quad 0\le y\le Dh+h/2,\\
+ q=1:& 0\le y\le Dh+D .
+ \end{array}
+\]
+
+\lead{Middle interval}
+With $\epsilon=0$ both signs use \eqref{diag}. For a large start
+in row zero, Lemma~\ref{return} gives a negative coordinate by row
+$A$, late since the decrease per row is at most $Dh+1$.
+For a small row-zero start any nonnegative first output is at most
+$h/2+D(k+1)$ and becomes negative at the next step.
+For row one the corresponding first bound is $D(k+2)$.
+An entry at clock 2 therefore has $v_2=Dh-F(y)-s(2)\ge2$.
+The only entry below the diagonal is $(1,0)$, yielding $v_2=0$,
+$v_3=-1$. This is physical row 4 with $y=0$, so $v_4=Dh-s(4)\ge4$.
+Thus each small start forces an upper exit of the negative coordinate
+by clock $A$.
+
+Such an exit is rewritten as
+\[
+ (q+1)A-1-v'=qA-1-(v'-A).
+\]
+This repeats one row with a new coordinate $v'-A\le Dh$.
+From an entry at most $Dh$, reaching $A$ takes at least
+$(A-Dh)/(Dh+1)$ steps, so the repeated row is late. No further
+repetition can occur. Even a negative input at row $A$ is still
+in the middle interval. In all cases, after any repetition the bounds
+at row $A$ give a visit to
+\begin{equation}\label{band}
+ (b+1)A^2+y_0,\qquad -H^3-1\le y_0\le Dh+h/2 .
+\end{equation}
+
+\lead{Last interval}
+Write the position as $(b+1)A^2+jA+y_j$.
+At $j=0$ the first output is $F(y_0)-Dh$ for nonnegative input,
+and $y_0+Dh-1-s(-1-y_0)$ for negative input, using the preceding
+interval. Thus $-2H^3\le y_1\le Dh$. For $1\le j<A$ put $t=A-j$.
+Then
+\[
+ y_{j+1}=\begin{cases}
+ F(y_j)-s(t-1)&y_j\ge0,\\
+ y_j+Dh-s(-1-y_j)-s(t)&y_j<0.
+ \end{cases}
+\]
+These are exactly \eqref{signed} with $K=Dh$, $e=1$. The positive
+bound persists, and $-1-y$ on the negative side is bounded by $H^{12}$
+using floor $H^4$. Both bounds are strictly inside $(-A,A)$ and
+within $[-W(Dh),W(Dh)]$ at $t=U(Dh)$.
+By Proposition~\ref{desc}, all the orbits under consideration visit
+a set of at most $m$ points, all below $(b+3)A^2$.
+
+\subsection{Removing the drift}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix $e\ge0$ and choose a scale with $d>e$.
+Put $L=2h+2$, $B=b^L$, $P=\sum_{i=0}^{d-e-1}b^i$ and $N=PB$.
+Every permitted $T_e$-start at most $N$ reaches $N+y$ with
+$0\le y\le D(d-e+L)+e<DA^2$. On the suffix $0\le y<B$,
+$T_e(N+y)=N+T_d(y)$. The preceding construction stays below $B$
+through the prescribed visits, since $(b+3)A^2<B$.
+Thus all these orbits meet at most $m$ classes.
+As $N$ is unbounded there cannot be $m+1$ distinct classes:
+take a representative of each and choose $N$ covering all of them.
+The modular lower bound follows for $T_e$ from
+$T_e(x)+e\equiv2(x+e)\pmod D$.
+\end{proof}
+
+\section{What remains in the multi-phase case}\label{phase}
+For $K+1-e\equiv0\pmod D$ the signed update on either branch
+satisfies
+\[
+ y'\equiv2y-(t-1)\pmod D.
+\]
+The parameters in Proposition~\ref{desc} satisfy this congruence.
+Hence equal-clock differences double at every step.
+A full input interval covering all residues modulo $m$ must have
+at least $m$ distinct outputs. This explains why improving the
+equal-clock base from three outputs to two in base four is impossible.
+A proof of $R(4)=2$ needs an argument about different visit times.
+
+\begin{cor}[One adjacent pair per scale]\label{pair}
+In base four take $h,A,c,d,L,B,P,N$ from Section 8 with zero
+external drift. Put $X_r=N+5A^2$. Then
+\[
+ R(4)=2\quad\Longleftrightarrow\quad
+ X_r\sim X_r+1\ \text{ for unboundedly many }r .
+\]
+Here $\sim$ refers to actual $F$-orbits. At each scale one can
+even choose a different prefix $P$ of digit sum $d$, provided it has
+at most $2d$ digits.
+\end{cor}
+\begin{proof}
+The overshoot estimate still holds since $D(2d+L)<DA^2$.
+The window \eqref{band} includes the three artificial starts
+$y_0=0,1,2$, whether or not the earlier intervals visit those
+particular offsets. All inputs to the window have at most three
+distinct positions after $A$ further updates, by the same proof
+as for actual arrivals. The three artificial starts are at $X_r$,
+$X_r+1$ and $X_r+2$ in physical coordinates. They have distinct
+residues modulo 3, since $X_r\equiv d+5\equiv1\pmod3$.
+Their three positions remain distinct after $A$ steps and so exhaust
+all possible positions. Every start up to $N$ therefore meets one of
+these three rivers. The first two have the nonzero label, and the
+last has the zero label. If the first two meet, there are only two
+classes on this initial range. Conversely if there are only two
+classes globally, the two nonzero residues must meet. The ranges
+are unbounded as $r$ increases.
+\end{proof}
+
+\subsection{A tunable carry in base four}
+There is a smaller-scale test for the last pair. Fix the same $h,A,c$
+in base four. Choose an integer $V$ with $s(V)=c$, nonzero units digit
+and at most $c$ digits. Place the middle interval at $4VA^2$ in the
+ordinary map $F$. Its predecessor has prefix sum $c+2$, and the
+following three intervals have sums $c+1,c+2,c+3$. This realizes the
+first three intervals of Section 8 directly, provided we verify the
+entry bound. We do this using a preliminary crossing.
+
+Choose $0\le j\le c/3$ and write $\tau=c/3-j$.
+Let $V$ consist of $3j$ copies of digit 1 followed by $\tau$ copies
+of digit 3. Then $s(V+1)=3j+1$. To justify entry, if $j>0$ first
+cross the boundary $4(V-1)A^2$, considering all positive starts
+up to that boundary. It has overshoot less than $A^2$
+by the total digit length bound $3(c+1+2h)<A^2$.
+In the following three blocks the prefix sums are at most $c+1$,
+so the overshoot at $(4V-1)A^2$ is at most $c+1+6h$.
+For $j=0$ the same argument works since $V>1$ and $s(V-1)=c-1$.
+The precise bound required at this first interval is $A+3h+3$.
+
+Start the two artificial paths at $(4V+1)A^2$ and one unit above it.
+After exactly $3A$ steps they are at
+\[
+ (4V+4)A^2+u,\qquad (4V+4)A^2+v.
+\]
+The offsets $u,v$ are independent of $j$, with
+$0\le u,v\le3h+h/2$. Here are details of the endpoint assertion.
+In each of the three intervals with $\epsilon=1,2,3$ the initial
+nonnegative coordinate is at most $3h+h/2$. Its first output, if
+nonnegative, is at most $3h+3$. Use the same small-coordinate argument
+as in Section 8, now allowing coefficient $2D-1=5$ for the positive
+excess. Inequality \eqref{tiny} holds also with this coefficient by
+the identical proof. On the negative side $w=-1-y\le H^3$.
+In the last $H^4$ rows the cost $s(q-1)$ is at least
+$3h-3\ce{\log(H^4+1)}$ by complementation. Thus a negative run must
+end before the final output if present at the start of this segment:
+$w$ loses at least $h$ per step while present. A new negative entry
+there has magnitude at most $1+3\ce{\log(H^4+1)}$, so it ends on
+the following step. A nonnegative input on the last row cannot give
+a negative output. This proves the assertion and permits concatenation.
+
+Modulo 3 the two starts have residues 1 and 2. Since $3A$ is even
+and the final boundary has residue 1, $u,v$ have residues 0 and 1.
+Write $x=\min(u,v)$ and $y=\max(u,v)$. If $y>F(x)$, the integer
+$y-F(x)$ is positive and congruent to 1 modulo 3 in either ordering.
+It is at most $c+1$, so we can choose $j$ with $3j+1=y-F(x)$.
+In the next physical block the smaller point now jumps to the larger
+one in a single step. The same exhaustion argument as in the corollary
+then applies to all starts up to $4(V-1)A^2$.
+
+Consequently, if $R(4)=3$, all sufficiently large scales must satisfy
+\[
+ 0<y-x\le s(x)\le 3(k+1).
+\]
+Proving violation infinitely often is a sufficient condition for $R(4)=2$.
+The next refinement localizes the remaining obstruction more precisely.
+
+\subsection{A smaller pair that must resist many drifts}
+At every sufficiently large scale in the preceding argument the two
+offsets in fact satisfy
+\begin{equation}\label{smallpair}
+  3h\le x<y\le3h+7k/2,\qquad h=4^k .
+\end{equation}
+To see this, consider just the last of the three intervals, with
+$\epsilon=3$. Put $t=A-j$ in row $j$ and denote its state by $Y$.
+For $j\ge1$ the two updates are
+\[
+ Y'=\begin{cases}
+ F(Y)+2-s(t-1)& Y\ge0,\\
+ Y+3h+2-s(-1-Y)-s(t)& Y<0.
+ \end{cases}
+\]
+By the first-step bound above, $Y_1\le3h+3$.
+The positive excess $Z=Y-3h$ is bounded by $\R_5(3k+6)$,
+which is at most $7k/2$ for large $k$ by Theorem~\ref{asym}.
+The negative magnitude is at most $1+H^3=O(h^3)$.
+Throughout $15h\le t\le15h+h^4$ a negative input increases by at
+least $2h$ for large $h$, since the state and clock digit sums are
+$O(k)$. New negative entries by time $15h$ have magnitude at most
+$3k+6$ by the immediately preceding cost.
+
+Use the two words $t=15h-n,12h-n$, $0\le n<3h$. The extra prefix
+8 in the clock, relative to $7h-n,4h-n$, adds exactly 2 to
+$s(t-1)$: the leading digits of $t-1$ in units of $h$ are
+$14,13,12$ and $11,10,9$, respectively, with digit sums $5,4,3$.
+Thus \eqref{inside} and \eqref{above} hold with $M=3h$, and the
+negative reset is $F(-1-Y)+s(t)-2$. This lies in $[0,9k]$ since
+$s(t)\ge3$ here and a negative input has magnitude at most $3k+6$.
+At the start of the second word $Y=-1$ gives reset 1.
+All estimates of Section 7.1 now apply with the same $k$ and the
+smaller floor $H_0=4^{\ce{\log(9k)}}$ in place of $H$ in Section 8.
+In particular $H_0$ is precisely the floor of Section 7.1.
+At $t=9h$ either $Y=-1$ or $-1-Z\le H_0^3$.
+
+The exceptional first input gives $Y'=3h-2$ at $t=9h$.
+Split the remainder as $t-1=qh+h-1-i$ with $q=8,7,\ldots,0$
+and $0\le i<h$. While $-h\le Z<0$, $w=-1-Z$ obeys
+\[
+ w'=F(w)-s(i)-(4-s(q)).
+\]
+All the extra costs are nonnegative since $s(q)\le4$. Each injection
+from $Z\ge0$ is at most $3k+4$. Thus on each word the floor $H_0^3$
+gives peak $H_0^9$ and a return at length $h=4^k$ by Lemma~\ref{asc}.
+This is $o(h)$, so the coordinate remains valid.
+In the last $H_0^{10}$ steps, $s(i)\ge3k-O(\log k)$ while
+$s(w)=O(\log k)$. A surviving $w$ decreases by at least $k$ per step,
+and new entries are $O(\log k)$ from the formula for $Z'$.
+They end in one more step. The last step cannot create a new entry.
+This proves \eqref{smallpair}.
+
+It follows that if $R(4)=3$, for every sufficiently large scale
+there is a pair $u=x-3h$, $v=y-3h$ in $[0,7k/2]$ with
+\[
+ 0<v-u\le 3+s(u)\le 3(\log k+2)
+\]
+that cannot meet below $h=4^k$ under \emph{any} $T_{4+3j}$ with
+$0\le j\le c/3$. Indeed after the chosen carry, in the block
+$[3h,4h)$ the effective drift is $3+(3j+1)$.
+A meeting in the smaller coordinates would merge the original
+pair. The two offsets $u,v$ are fixed across all choices of $j$.
+This is a necessary condition for failure, not a proof that such a
+pair exists.
+
+\subsection{Limits of the comparison method}
+The identities behind the construction work for arbitrary $b\ge3$:
+the two clock prefixes give the same digit sums, and the translated
+diagonal uses the interval of width $2Q$ above $(b-2)Q$.
+The finite return tests, the cap, and early exits have been established
+here only for the stated bases. In particular the verification of small
+carries may fail in larger bases, independently of the phase issue.
+For example, starting \eqref{diag} at $i=b-2$ and $v_i=b$ gives
+$v_{b-1}=4$ and $v_b=10-b$. This exits below zero for every $b\ge11$.
+It is an obstruction to the unrestricted checkpoint lemma, not a
+counterexample to the conjecture.
+
+\lead{Verification}
+Run \texttt{python verify.py} and \texttt{python crosscheck.py}
+with Python 3.10 or later and assertions
+enabled. The finite inputs consist of the reverse rows, exact forward
+returns, grouped carry bounds and local losses, the capped leaf,
+early exits, and the two signed bases. The code uses no supplied data
+files. The second program checks the forward bounds backwards, computes
+digit sums via floor sums, and replays signed starts with cached tails.
+Infinite comparisons and the physical changes of clock are
+separate arguments. The binary and ternary research manuscripts and
+\texttt{GDRC\_01.tex} motivate the construction; the proof does not
+assume their coalescence conclusions.
+\end{document}
