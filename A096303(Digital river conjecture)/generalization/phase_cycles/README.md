@@ -33,6 +33,12 @@ For $3,6$ the successful proof keeps the constant $+1$ in the final signed inter
 
 The [exit](SixExit.md), [forward](SixForward.md) and [fixed gap](SixGap.md) estimates feed the [physical reduction](SixReduction.md) and [signed induction](SixSigned.md). For the remaining pair, [SixCarry](SixCarry.md) varies the next drift while keeping both offsets fixed. [SixTail](SixTail.md) strips a common digit string. [SixIntervals](SixIntervals.md) gives whole intervals of exponents with identical outputs and allows digits $2,3,4,5$. All claims about arbitrary depth there fix the depth before taking a sufficiently large scale. [SixFast](SixFast.md) bounds the time of the first row repetition at coefficient 4. This upper time bound does not prescribe the difference of the final repetition counts.
 
+## What can be certified in a fixed base?
+
+[FiniteExit](FiniteExit.md) propagates an exit test on one clock interval to every larger multiple. [FiniteBounds](FiniteBounds.md) gives a small-floor test for bounded growth and two finite lag checks. [FiniteSigned](FiniteSigned.md) then bounds the number of signed outputs at a tower of scales by a single finite output count. [FiniteReduction](FiniteReduction.md) turns those hypotheses into a uniform bound on meeting classes on one label, for every fixed drift.
+
+[FiniteAlternation](FiniteAlternation.md) treats alternating phase sets on one clock. [FinitePairs](FinitePairs.md) uses a second step dividing the radix to join selected pairs. These are sufficient conditions. No general existence theorem for successful test data is known here. [PhaseSymmetry](PhaseSymmetry.md) explains why simply repeating the phase selection used in decimal cannot join the last three representatives.
+
 ## Comparisons for arbitrary radices
 
 These results describe auxiliary recurrences. An exit through every power is only one ingredient of a proof about the original rivers.
