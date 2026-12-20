@@ -1,0 +1,5 @@
+name = "power_family"
+defaultTargets = ["PowerFamily"]
+
+[[lean_lib]]
+name = "PowerFamily"

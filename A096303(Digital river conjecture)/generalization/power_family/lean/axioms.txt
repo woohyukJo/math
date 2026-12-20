@@ -1,0 +1,48 @@
+def PowerFamily.radix : (a : Nat) → 4 ≤ a → PowerFamily.Radix :=
+fun a ha => { a := a, b := 2 ^ a + 1, D := 2 ^ a, ha := ha, power := ⋯, base := ⋯ }
+@[irreducible] def PowerFamily.Radix.s : PowerFamily.Radix → Nat → Nat :=
+fun R => PowerFamily.Radix.s._proof_1.fix fun x a => if h : x = 0 then 0 else x % R.b + a (x / R.b) ⋯
+def PowerFamily.Radix.F : PowerFamily.Radix → Nat → Nat :=
+fun R x => x + R.s x
+def PowerFamily.Radix.T : PowerFamily.Radix → Nat → Nat → Nat :=
+fun R d x => R.F x + d
+def PowerFamily.Radix.iter : (Nat → Nat) → Nat → Nat → Nat :=
+fun f x x_1 =>
+  Nat.brecOn (motive := fun x => Nat → Nat) x
+    (fun x f_1 x_2 =>
+      (match (motive := (x : Nat) → Nat → Nat.below (motive := fun x => Nat → Nat) x → Nat) x, x_2 with
+        | 0, x => fun x_3 => x
+        | n.succ, x => fun x_3 => x_3.1 (f x))
+        f_1)
+    x_1
+PowerFamily.statement (a : Nat) (ha : 4 ≤ a) (e x y : Nat) (hx : 0 < e ∨ 0 < x) (hy : 0 < e ∨ 0 < y) :
+  ∃ i j,
+    PowerFamily.Radix.iter ((PowerFamily.radix a ha).T e) i x =
+      PowerFamily.Radix.iter ((PowerFamily.radix a ha).T e) j y
+PowerFamily.pairwise (a : Nat) (ha : 4 ≤ a) (x y : Nat) (hx : 0 < x) (hy : 0 < y) :
+  ∃ i j, PowerFamily.Radix.iter (PowerFamily.radix a ha).F i x = PowerFamily.Radix.iter (PowerFamily.radix a ha).F j y
+'PowerFamily.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.driftCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.smallWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.lagWord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.revOne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.revMinus' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.bigAligned' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.alignedPower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.unalignedLarge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.returnTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.lagCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.terminalGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.trap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.first' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.second' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.neutral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.Scene.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PowerFamily.Radix.Scene.common' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamilyAudit.existsDigitSum' depends on axioms: [propext, Quot.sound]
+'FamilyAudit.allDrifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FamilyAudit.gdrc' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -9,7 +9,7 @@ pdftitle={Digital rivers one above a power of two}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL DIGITAL RIVERS}
 \fancyhead[R]{\small\sffamily\color{teal}GDRC \quad / \quad Note 03}
-\fancyfoot[L]{\small\color{ink}Proof candidate}
+\fancyfoot[L]{\small\color{ink}Uniform theorem \enspace / \enspace Companion Lean proof}
 \fancyfoot[R]{\small\bfseries\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.38em plus .12em minus .06em}
@@ -36,7 +36,7 @@ pdftitle={Digital rivers one above a power of two}]{hyperref}
 {\large\color{teal}Aligned comparisons and a finite number of changes of scale\par}
 \vspace{3mm}
 \lead{Abstract}
-We give a proof candidate for coalescence in every radix
+We prove coalescence in every radix
 $b=2^\alpha+1$ with $\alpha\ge4$. The central observation is that
 the phase of a comparison trajectory is forced by its clock after
 $\log_2(b-1)$ steps. Within a fixed phase the digit-sum map is monotone
@@ -45,8 +45,8 @@ for a trajectory still below the diagonal, and a short synchronizing
 word independent of any enumerated table. Two intermediate descents bridge
 the initial word to the asymptotic regime. The bounds use digit identities
 and inequalities throughout, including the smallest radix 17.
-No precomputed trajectory table is needed. The proof requires independent
-review. The final corollary combines the argument with the individual
+No precomputed trajectory table is needed. A companion Lean 4 proof
+verifies the uniform theorem. A corollary combines it with the individual
 results in radices 2, 3, 5 and 9 to classify all radices having a
 single class.
 
@@ -1188,17 +1188,54 @@ The same hypothesis is available in the individual constructions for
 3, 5 and 9. The bound controls one common point for every positive
 start up to the cutoff.
 
-\section*{Scope and points for independent review}
-The proof of Theorem~\ref{main} uses no external computation.
-The short calculation for radix 17 works with group inequalities,
-each covering 289 consecutive updates. This argument is a mathematical
-proof candidate. Independent Lean results for the smaller individual
-radices do not verify the uniform argument.
+\clearpage
+\section*{Formal verification and scope}
+The Lean 4.19.0 core project proves Theorem~\ref{main}.
+Its main result \texttt{PowerFamily.statement} takes
+$\alpha\ge4$, $e,x,y\in\N$ and the two domain conditions
+$e>0$ or $x>0$, and $e>0$ or $y>0$. It produces independent
+iteration counts. \texttt{PowerFamily.pairwise} is the specialization
+to zero drift. The only axioms used by the final statements are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+No external program supplies any numerical premise.
 
-The main checks for a reader are the phase of each restart, the
-fixed gap at the first transition between clock powers, and the
-point where the small clock is embedded in each of the two descents.
-The physical embedding uses the construction developed in the base-three
-manuscript and in Note 02. Those arguments are included here with the
-alignment requirements made explicit.
+\texttt{FamilyAudit.allDrifts} states the result using the recurrence
+$x_{n+1}=x_n+s(x_n)+e$ and any function $s$ satisfying
+$s(0)=0$ and $s(bq+r)=s(q)+r$ for $r<b$. The existence and
+uniqueness of this digit sum are proved in \texttt{Audit.lean}.
+\texttt{FamilyAudit.gdrc} gives the zero-drift equivalence with
+the doubling criterion. Run \texttt{./check.ps1} in \texttt{lean/}
+to build the modules and check the 25 axiom reports.
+
+The following declarations locate the main steps of the proof.
+All names in the table are relative to \texttt{PowerFamily.Radix}.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean declarations\\
+\midrule
+Forward comparisons & \texttt{smallWord}, \texttt{lagWord}, \texttt{forward}\\
+Reverse comparisons & \texttt{revOne}, \texttt{alignedPower}, \texttt{unalignedLarge}\\
+Upper exit and lag & \texttt{returnTheorem}, \texttt{lagCap}\\
+Fixed pivot & \texttt{terminalGap}, \texttt{trap}\\
+Signed induction & \texttt{seed}, \texttt{first}, \texttt{second}, \texttt{signed}\\
+Physical intervals & \texttt{neutral}, \texttt{Scene.through}, \texttt{Scene.common}\\
+Arbitrary starting points & \texttt{driftCover}, \texttt{claim}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The Lean development uses some different estimates. In particular,
+it counts the last $5M$ clocks in the forward return in place of $4M$,
+and uses a pivot at $2P$ throughout the range $H\le2P$ in the proof
+of Lemma~\ref{check}. The code and the hand argument share the
+phase restrictions, the fixed pivot of Section 5, both intermediate
+descents, and the embedding into physical orbits.
+The file \texttt{verify.py} only provides optional regression tests.
+
+Corollary~\ref{oneclass} uses individual small-radix results,
+and Proposition~\ref{rate} requires an additional placement argument.
+The companion project verifies the uniform coalescence theorem.
+It does not claim a single Lean proof of these two further deductions.
 \end{document}
