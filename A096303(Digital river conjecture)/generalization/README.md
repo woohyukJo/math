@@ -6,6 +6,10 @@ $$
 $$
 Two starts meet if some forward iterates agree. The iteration counts may differ. Write $b-1=2^\alpha m$ with $m$ odd. The general conjecture asks whether meeting is equivalent to $x+e$ and $y+e$ lying in the same cycle of doubling modulo $m$. The usual river has $e=0$.
 
+## Results for arbitrary bases
+
+For fixed $h\ge1$, the starts $x$ and $x+h$ meet **at equal times** for a set of $x$ of natural density one if $m\mid h$. Otherwise equal-time meeting is impossible. A second result bounds the number of distinct meeting classes represented up to $X$ by $o(\log_b^*X)$, where $\log_b^*$ is the iterated logarithm. These hand proofs do not assume the conjecture. See [the density theorem](phase_cycles/LocalMeeting.md) and [the counting theorem](phase_cycles/SparseBoundary.md).
+
 ## Results and scope
 
 | Question | Status | Starting point |
