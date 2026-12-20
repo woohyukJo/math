@@ -73,8 +73,8 @@ Our bound counts final positions, while coalescence permits different
 visit times. Section~\ref{phase} explains the remaining question.
 
 The manuscript builds on the ternary argument and gives the estimates
-needed here explicitly. An independent Lean 4 formalization now proves
-the base-five conclusion. It uses a different starting scale. The
+needed here explicitly. Separate Lean 4 projects prove the stated class
+bounds for both bases. The base-five project uses a different starting scale. The
 finite experiments are premises only where indicated.
 
 \section{Reverse comparison in every fixed base}
@@ -924,6 +924,16 @@ Infinite comparisons and the physical changes of clock are
 separate arguments. The binary and ternary research manuscripts and
 \texttt{GDRC\_01.tex} motivate the construction; the proof does not
 assume their coalescence conclusions.
+
+\lead{Formal verification of base four}
+The file \texttt{Quaternary.lean} in the base-four project proves
+\texttt{Quaternary.bounds}. The theorem \texttt{Quaternary.zeroClass}
+also proves that all positive multiples of three meet. The equivalence
+\texttt{Quaternary.criterion} reduces the full classification to the
+single-pair test of Corollary~\ref{pair} with the specified prefix of ones.
+The tunable carry and the subsequent necessary condition in Sections
+9.1--9.2 remain separate mathematical arguments. In particular, the
+formal result does not decide between two and three classes.
 
 \lead{Formal verification of base five}
 The companion project uses Lean 4.19.0 core. Its theorem

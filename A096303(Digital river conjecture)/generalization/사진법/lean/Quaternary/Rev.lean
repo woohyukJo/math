@@ -1,0 +1,61 @@
+import Quaternary.Chunks
+namespace Quaternary
+
+def Comparison (b H Q : Nat) := ∃ f : Nat → Nat, ∀ i, H ≤ f i ∧ f i ≤ Q ∧
+    ∀ x ≤ f (i+1), F x + b ≤ f i + s i
+
+theorem cost_mod {i p : Nat} (hi : 4^p ≤ i) : 1+s (i%4^p) ≤ s i := by
+  have a := s_prefix (i/4^p) p (i%4^p) (Nat.mod_lt _ (Nat.pow_pos (by decide)))
+  rw [Nat.mul_comm,Nat.div_add_mod] at a
+  have b := s_pos (i/4^p) ((Nat.le_div_iff_mul_le (Nat.pow_pos (by decide))).mpr (by simpa using hi))
+  omega
+
+theorem comparison {b H Q a x y : Nat}
+    (l : Chunk b H Q 0 (4^a) x y) (r : Chunk b H Q (4^a) (4^a) y y) :
+    Comparison b H Q := by
+  obtain ⟨g,hg,start,gr⟩ := r
+  obtain ⟨w,hw,_,wl⟩ := l
+  let N := 4^a
+  have pos : 0<N := Nat.pow_pos (by decide)
+  change g N=y at start
+  refine ⟨fun i => if i<N then w i else g (N+i%N),?_⟩
+  intro i
+  dsimp only
+  by_cases hi : i<N
+  · have t := wl i (by omega) (by omega)
+    rw [if_pos hi]
+    refine ⟨t.1,t.2.1,?_⟩
+    intro z hz
+    apply t.2.2 _ _
+    split at hz
+    · exact hz
+    have c : i+1=N := by omega
+    rw [c,Nat.mod_self,Nat.add_zero,start] at hz
+    rw [c,show w N=y by simpa [N] using hw]
+    exact hz
+  have m := Nat.mod_lt i pos
+  have t := gr (N+i%N) (by omega) (by omega)
+  rw [if_neg hi,if_neg (by omega : ¬i+1<N)]
+  refine ⟨t.1,t.2.1,?_⟩
+  intro z hz
+  have eq : g (N+(i+1)%N) = g (N+i%N+1) := by
+    by_cases e : i%N+1=N
+    · rw [← Nat.mod_add_mod i N 1,e,Nat.mod_self,Nat.add_zero,start,Nat.add_assoc,e]
+      exact hg.symm
+    rw [← Nat.mod_add_mod i N 1,Nat.mod_eq_of_lt (by omega : i%N+1<N),Nat.add_assoc]
+  rw [eq] at hz
+  have c := cost_mod (i := i) (p := a) (by omega)
+  have u := s_prefix 1 a (i%N) m
+  rw [Nat.one_mul,small 1 (by decide)] at u
+  have v := t.2.2 z hz
+  unfold N at *
+  omega
+
+theorem revMono {b c X Y A B : Nat} (h : Comparison c A B)
+    (l : b ≤ c) (x : X ≤ A) (y : B ≤ Y) : Comparison b X Y := by
+  obtain ⟨f,hf⟩ := h
+  refine ⟨f,fun i => ⟨Nat.le_trans x (hf i).1,Nat.le_trans (hf i).2.1 y,?_⟩⟩
+  intro z hz
+  have := (hf i).2.2 z hz
+  omega
+end Quaternary
