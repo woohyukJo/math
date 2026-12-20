@@ -1,0 +1,425 @@
+% Standalone English research note. Compile with Tectonic or pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{163951}
+\definecolor{teal}{HTML}{00695E}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,
+pdftitle={Digital rivers in arbitrary bases: drift and finite-state obstructions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL DIGITAL RIVERS}
+\fancyhead[R]{\small\sffamily\color{teal}Research note 01}
+\fancyfoot[L]{\small\color{ink}Drift and finite-state obstructions}
+\fancyfoot[R]{\small\bfseries\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .12em minus .06em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.055}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\N}{\mathbb N}
+\newcommand{\cl}{\lambda}
+\newcommand{\gd}{\mathrm{GDRC}}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}GENERAL DIGITAL RIVERS\quad / \quad NOTE 01\hfill 20 DECEMBER 2026}\par
+{\color{teal}\hrule height 1pt}
+\vspace{4mm}
+{\LARGE\bfseries\color{ink}Digital rivers in arbitrary bases\par}
+{\Large\color{ink}Drift and finite-state obstructions\par}
+\vspace{3mm}
+\lead{Scope}
+This note studies the sufficiency direction of the general digital river
+conjecture. It gives a way to certify large finite ranges using small
+orbits with an additive drift, and a restriction on any invariant that
+could distinguish two rivers with the same predicted label.
+Neither result establishes the conjecture for all positive starts in base
+three or base ten. The arguments are independent of the binary proof.
+
+\section{Labels and the remaining question}
+Fix $b\ge2$. Write $s(n)=s_b(n)$ for the base-$b$ digit sum, $F(n)=n+s(n)$,
+$D=b-1=2^a m$ with $m$ odd, and $\N=\{0,1,\ldots\}$.
+Let $\cl(n)$ be the cycle of $n\bmod m$ under doubling, regarded as a
+set. For $m=1$ use the sole cycle $\{0\}$. On positive integers write
+$x\sim y$ when their $F$-orbits intersect. This is transitive since two
+intersections on one forward orbit have a later one.
+
+Since $s(n)\equiv n\bmod D$, the question is whether
+\[
+ \boxed{\qquad \gd(b):\quad x\sim y\quad\Longleftrightarrow\quad
+ \cl(x)=\cl(y)\qquad(x,y>0).\qquad}
+\]
+Necessity follows immediately. Equality of labels is equivalent to
+$2^i x\equiv 2^j y\bmod D$ for some nonnegative $i,j$:
+doubling permutes residues modulo $m$, and $a$ extra doublings kill the
+power-of-two component. In particular $\gd(b)$ is equivalent to
+$n\sim n+m$ for every $n>0$. Indeed such adjacent pairs connect each
+residue modulo $m$, and moving one start forward aligns the residues.
+
+The predicted number $C_b$ of classes is the number of cycles. Each
+cycle contains a positive representative, so $C_b$ is an unconditional
+lower bound. In base ten the three cycles modulo 9 are $(0)$, $(3,6)$
+and $(1,2,4,8,7,5)$. Thus $\gd(10)$ is the familiar
+\href{https://math.stackexchange.com/questions/1794065/partitioning-positive-integers-using-digital-rivers}{decimal question}
+$n\sim\gcd(n,9)$. In base eight, 1 and 3 are both coprime to 7 but have
+different labels. In base three there is just one label.
+
+\lead{Provenance}
+The periodic-invariant observation and the adjacency reduction in the
+supplied companion review motivated this note. The drift lift and
+finite-state arguments below are research proposals with explicit proofs
+for review. No claim of priority is intended.
+
+\section{Lowering a drift by one}\label{lift}
+For $d\ge0$ put $T_d(x)=F(x)+d$. Permit $x=0$ when $d>0$, but
+exclude it for $d=0$. The correct label at drift $d$ is $\cl(x+d)$,
+since $T_d(x)+d\equiv2(x+d)\bmod D$. This shift is essential.
+
+For $d\ge1$ let $E(d,L)$ mean that, among starts
+\[
+  0\le x\le d+DL,
+\]
+all starts of each fixed label visit a common point strictly below $b^L$.
+Different labels may use different points and all visit times may differ.
+
+\begin{lem}[One block]\label{one}
+If $E(d,L)$ holds and $B=b^L$, then for $T_{d-1}$ all permitted starts
+at most $B$ with the same label visit a common point below $2B$.
+\end{lem}
+\begin{proof}
+Every orbit increases strictly and reaches $B$. The first point there is
+$B+y$ with $0\le y\le DL+d-2$ for crossings from below, and $y=0$
+for a start at $B$. Indeed $s(x)\le DL$ for $x<B$. For $0\le y<B$,
+\[
+ T_{d-1}(B+y)=B+T_d(y),\qquad
+ \cl(B+y+d-1)=\cl(y+d),
+\]
+because $B\equiv1\bmod D$. All local trajectories end at their prescribed
+common point before leaving the block, by strict increase. Translating
+back proves the claim.
+\end{proof}
+
+\begin{thm}[Iterated lift]\label{tower}
+Assume $E(d,L_0)$, $L_0\ge4$ and $b^{L_0-1}\ge d$. Define
+\[
+ L_{i+1}=b^{L_i-1}\qquad(0\le i<d-1).
+\]
+Then the equivalence in $\gd(b)$ holds for all positive starts at most
+$b^{L_{d-1}}$. Each label has a common point below $2b^{L_{d-1}}$.
+\end{thm}
+\begin{proof}
+For $j=d-i>1$, $E(j,L_i)$ gives the conclusion of Lemma~\ref{one}.
+Since $L_i$ is increasing,
+\[
+ (j-1)+D L_{i+1}\le b^{L_i},\qquad 2b^{L_i}<b^{L_{i+1}}.
+\]
+For the latter use $b^{L_i-1}>L_i+1$ when $L_i\ge4$.
+This gives $E(j-1,L_{i+1})$. Apply the lemma once more at $j=1$.
+\end{proof}
+
+\begin{cor}[An asymptotic target]\label{target}
+Fix a base $b$. Let $\tau_d$ be the least height by which all
+$T_d$-starts in $[0,2d]$ have merged within their labels, and put
+$\tau_d=\infty$ if no such height exists. Then
+\[
+ \liminf_{d\to\infty}\frac{\log_b\tau_d}{d}<\frac1{b-1}
+ \quad\Longrightarrow\quad \gd(b).
+\]
+\end{cor}
+\begin{proof}
+For arbitrarily large $d$ the strict gap implies
+$\tau_d<b^{\lfloor d/D\rfloor}$. Take $L_0=\lfloor d/D\rfloor$.
+The seed interval is contained in $[0,2d]$ and the other hypotheses
+of Theorem~\ref{tower} hold eventually. The certified ranges are unbounded.
+\end{proof}
+
+For ternary rivers the target concerns a single class and exponent $1/2$.
+For decimal rivers it concerns three classes and exponent $1/9$.
+In particular, failure of the conjecture at any fixed base would force
+$\tau_d\ge b^{\lfloor d/D\rfloor}$ for every sufficiently large $d$.
+It would not suffice to exhibit a few slow drifts.
+
+\clearpage
+\section{Finite certificates and a failed shortcut}
+For this section only, use a finite computation. Set $d=128$, $L_0=32$.
+The following points are endpoints for the starts $0,\ldots,128+32D$
+of $T_{128}$, one per label. They are local coordinates, not the
+representatives of the original rivers.
+\begin{center}\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$b$ & Last start & $C_b$ & Endpoints in increasing order\\
+\midrule
+2&160&1&663016\\
+3&192&1&307176\\
+4&224&2&462535, 462555\\
+5&256&1&187396\\
+6&288&2&474812, 474943\\
+7&320&2&52324, 52428\\
+8&352&3&502262, 502267, 502361\\
+9&384&1&34976\\
+10&416&3&1202056, 1202080, 1202145\\
+11&448&2&687412, 687556\\
+12&480&2&496170, 496238\\
+13&512&2&99964, 100040\\
+14&544&2&2606892, 2606976\\
+15&576&3&404136, 404264, 404268\\
+16&608&5&3474194, 3474237, 3474240, 3474319, 3474322\\
+17&640&1&20384\\
+\bottomrule
+\end{tabular}
+\end{center}
+The accompanying \texttt{verify\_seeds.py} first advances the smallest
+active point, merging duplicates. Every initial start has an active
+descendant, and distinct labels cannot merge. Upon reaching $C_b$ points
+the test checks their distinct labels and the upper bound.
+A second implementation walks from each start to its predicted endpoint,
+using a different digit-sum algorithm and the full modulus $D$.
+Run \texttt{python verify\_seeds.py} with Python 3.10 or later and
+assertions enabled. No external data or packages are required.
+
+Thus, subject to these reproducible finite checks, for each $2\le b\le17$
+the range in Theorem~\ref{tower} is $1\le x,y\le b^{L_{127}}$
+with $L_0=32$. In particular all positive ternary starts in this range
+meet 1, and each decimal start meets its representative in $\{1,3,9\}$.
+This says nothing by itself about an unbounded sequence of successful drifts.
+
+\lead{Why a single short block can fail}
+Take $A=3^4$, $d=A-2\cdot4-1=72$. The natural horizon $A^2$ is too
+short even for the two starts 0 and 22 of $T_{72}$. Their first values at
+or above $6561$ are respectively 6648 and 6628. They therefore could not
+have met below the horizon. They do meet at 12312. The script checks this
+example as well. It refutes that deadline, not ternary coalescence.
+
+\section{An obstruction beyond periodic invariants}
+Call $f$ an invariant if $f(F(n))=f(n)$ for every positive $n$.
+We first record the periodic case from the supplied review.
+For any $Q\ge1$ and $b^r>Q$, complementation gives
+\begin{equation}\label{comp}
+ s(Q(b^r-1))=s(Q-1)+s(b^r-Q)=Dr.
+\end{equation}
+If $f$ has period $Q$, prepend $Q(b^r-1)$ to a sufficiently padded
+representation of $x$. The resulting integer is congruent to $x$ modulo
+$Q$ and has digit sum $s(x)+Dr$. Hence $f(x)=f(F(x)+Dr)$ for every
+large $r$. If $x\equiv y\bmod D$, choose two large exponents so that the
+two arguments on the right coincide. Iterating to align residues proves
+that $f$ factors through $\cl$.
+
+We now allow an arbitrary deterministic finite automaton with output
+reading the canonical base-$b$ digits from left to right. Such a machine
+has finitely many states, one transition for each digit and state, and an
+output determined by its last state. For example it may remember a
+nonperiodic feature such as the parity of the number of occurrences of
+a digit. No periodicity of the output sequence is assumed.
+
+\begin{thm}[Finite-state rigidity]\label{auto}
+Every invariant computed by such an automaton factors through $\cl$.
+Conversely, every function of $\cl$ is an automatic invariant.
+More quantitatively, if $f$ separates two fixed positive starts $x,y$
+of the same label, then a machine correct for $f$ on all inputs of at
+most $N$ digits needs $\Omega_{b,x,y}(N^{1/3})$ states. For odd $b$
+it needs $\Omega_{b,x,y}(N)$ states. The machine may depend on $N$.
+\end{thm}
+
+\subsection{Equal rows force equal colors}
+For a fixed suffix length $L$ put $M=b^L$ and define a row by
+\[
+ g_k(t)=f((b^k-1)M+t),\qquad 0\le t<M,\quad k\ge1.
+\]
+The prefix consists of $k$ copies of the largest digit. Inside a row the
+update is $T_{kD}$. In particular
+\[
+ g_k(t)=g_k(T_{kD}(t))\qquad\text{if }T_{kD}(t)<M.
+\]
+Rows here are functions of the entire padded suffix. Equality of two
+rows is equality of these functions.
+
+\begin{lem}[Translation inside a row]\label{row}
+Let $k,p,H\ge1$, $c=kD$, $Q=pD$ and $V=2H+c$.
+Take $K$ to be the smallest power of $b$ strictly larger than $4V$,
+and $R$ minimal with $b^R>Q$. Put $U=KQb^{R+4}$ and suppose $M>6U$.
+Assume that
+\[
+ g_k=g_{k+p}=\cdots=g_{k+Jp},\qquad J=U/Q .
+\]
+For odd $b$, just $g_k=g_{k+p}$ suffices.
+Then $g_k(t)=g_k(u)$ whenever $0\le t,u\le H$ and $t\equiv u\bmod D$.
+\end{lem}
+
+\begin{proof}
+Write $g=g_k$ and $A(t)=F(t)+c$. The row hypotheses give
+\begin{equation}\label{shift}
+ g(t)=g(A(t)+jQ)\quad(0\le j\le J,\ A(t)+jQ<M).
+\end{equation}
+For odd $b$, $F(n)$ takes every nonnegative even value: it starts at
+zero, is unbounded, is always even, and has upward jumps at most 2.
+The jump bound follows from $s(n+1)\le s(n)+1$.
+Since $c,Q$ are even, every even $w\ge c$ is $A(t)$ for some $t\le w$.
+The two rows therefore imply $g(w)=g(w+Q)$ when $w+Q<M$.
+Iterating proves \eqref{shift}.
+
+Write $B(t)=F(A(t))$. We first prove $g(t)=g(u)$ for any two indices
+with $A(t),A(u)<K$ and
+\[
+ B(t)-B(u)=\delta D,\qquad 0\le\delta\le4.
+\]
+For $j=0,\ldots,4$ use the disjoint high parts
+\[
+ H_j=KQ(b^{R+j}-1).
+\]
+These are multiples of $Q$ below $U$. By \eqref{comp}, for $z<K$ we have
+$s(z+H_j)=s(z)+(R+j)D$. Hence
+\[
+ A(A(t)+H_0)+(H_\delta-H_0)
+       =B(t)+H_\delta+RD+c
+       =A(A(u)+H_\delta).
+\]
+On the left path use \eqref{shift} twice with shifts $H_0$ and
+$H_\delta-H_0$. On the right use $H_\delta$ and zero.
+All indices are admissible: the first outputs are below $K+U$,
+and the second are at most $2(K+U)+c+U<6U$ because $F(v)\le2v$.
+The paths end at the same suffix, proving the claim.
+
+Now take $t,u\le H$ in the same residue modulo $D$ and order them so
+$B(t)\le B(u)$. Both $A$-values are at most $V$, hence $B(u)\le2V$.
+Starting at $t$, scan the indices $t,t+D,t+2D,\ldots$ and retain each
+strict record of $A$, including the starting value. Stop as soon as
+$A\ge B(u)$, or immediately if this holds at the start.
+Since $A(v)\ge v$ this stops, and consecutive records differ by at most
+$2D$ by the one-sided bound on $F$. Every retained $A$ is at most
+$2V+2D\le4V<K$. Along these increasing $A$-values the upward jumps of
+$B$ are at most $4D$. The $B$-values start at $B(t)$ and end at or above
+$B(u)$, and are all congruent to $B(u)$ modulo $D$.
+Keep only record highs of $B$ until reaching or passing $B(u)$.
+They form a chain with gaps at most $4D$, and the last value is within
+$4D$ of $B(u)$. Apply the preceding claim to each link and to the final
+index $u$. This two-stage record argument allows downward jumps of
+arbitrary size in either map.
+\end{proof}
+
+\subsection{From equal rows to the original rivers}
+\begin{proof}[Proof of Theorem~\ref{auto}]
+The converse is immediate: reading a digit $d$ updates the residue
+$r$ to $br+d\bmod m$. Output the prescribed value on its cycle.
+
+For the lower bound fix $x,y$ with $\cl(x)=\cl(y)$ and $f(x)\ne f(y)$.
+Suppose a machine has $S$ states. After reading $k$ copies of digit $D$
+for $1\le k\le S+1$, two states coincide. Thus for some $k,p\ge1$ with
+$k+p\le S+1$ every prefix of length $k+jp$ in this sequence reaches the
+same state. Appending any common suffix of length $L$ gives equal rows
+whenever the total lengths are at most $N$.
+
+Take $L=L_*+4\lceil\log_b(S+1)\rceil$ and
+$H=(D+2)D(S+L)$. Choose the constant $L_*$ depending only on $b,x,y$
+so that $M=b^L>\max(x,y,6U,H)$ for the parameters of Lemma~\ref{row}.
+Such a choice is possible uniformly: $Q\le DS$, $K\le4bV$,
+$b^R\le bQ$, hence $U=O_b((S+L)S^2)$. Increasing $L_*$ raises the
+available scale exponentially and the required bound only linearly in
+$L_*$.
+
+Each river reaches the block beginning at $(b^k-1)M$. At entry the
+offset is at most $D(k+L)$, since all smaller values have at most
+$k+L$ digits. Each of the next $D$ steps increases this offset by at most
+the same amount, so all these points have offsets at most $H<M$.
+Doubling on the $D$ residues has reached its eventual cycle within $D$
+steps. The two orbits enter the same cycle by hypothesis. Consequently
+each has a point here with the same residue modulo $D$ as a point of
+the other. Their offsets are congruent, so Lemma~\ref{row} forces equal
+colors, a contradiction.
+
+For general $b$ this contradiction applies whenever $N\ge k+Jp+L$,
+which is at most $O_{b,x,y}(S^3)$ since $Jp=U/D$.
+For odd $b$ it applies already at $N\ge k+p+L=O_{b,x,y}(S)$.
+These are the asserted state lower bounds. A fixed machine valid at every
+length cannot separate such a pair.
+\end{proof}
+
+\begin{cor}
+For fixed $b$, $\gd(b)$ is equivalent to the assertion that every river
+class has a regular language of canonical base-$b$ representations.
+\end{cor}
+\begin{proof}
+If $\gd(b)$ holds, residue tracking suffices. Conversely the indicator
+of any class is invariant. A regular language is recognized by a finite
+automaton, so by the theorem its indicator cannot split a label.
+\end{proof}
+
+This restriction alone cannot rule out a nonregular class. For a
+counterexample pair, the indicator of either class would require the
+quantitative state growth proved above.
+
+\clearpage
+\section{An exact test using two or three prefixes}
+Let $g_k(t)$ be the river class of $(b^k-1)b^L+t$. Write
+\[
+ M=b^L,\quad H=(D+2)D(L+1),\quad W=2H+3D,
+\]
+and take $L$ large enough for $W<M$.
+
+\begin{prop}[Short prefix bridges]\label{short}
+For a fixed base, $\gd(b)$ holds if and only if at unboundedly many
+lengths $L$ one has, for every $0\le t\le W$,
+\[
+ \begin{cases}
+ g_1(t)=g_2(t),&b\text{ odd},\\
+ g_1(t)=g_2(t)=g_3(t),&b\text{ even}.
+ \end{cases}
+\]
+At a single successful length this proves the conjectured classification
+for all positive starts up to $DM$.
+\end{prop}
+\begin{proof}
+Necessity holds because the prefixes vanish modulo $D$. Conversely,
+write $g=g_1$ and $A(t)=F(t)+D$. The row identities give
+$g(t)=g(A(t)+jD)$ whenever both offsets lie in the tested range,
+for $j=0,1$ in odd bases and $j=0,1,2$ in even bases.
+
+For odd $b$, every even $w\ge D$ has the form $A(t)$ with $t\le w$,
+so $g(w)=g(w+D)$ up to the tested endpoint. Thus
+$g(t)=g(u)$ for $t,u\le H$ congruent modulo $D$.
+
+For even $b$, list the distinct values of $A(t)$ for $t\le H$ in a
+single residue class of $t$ modulo $D$, in increasing order. Successive
+values differ by at most $2D$: the first index $t_0<D$ gives the
+minimum because $F(t_0)=2t_0$ and $F(t)\ge t$ for later indices,
+and upward jumps along the progression are at most $2D$.
+Since the values are congruent modulo $D$, successive gaps are $D$ or
+$2D$. The row identities bridge both, giving the same conclusion.
+
+Every start at most $DM$ enters the first block with offset at most
+$D(L+1)$. Its next $D$ iterates stay in offsets at most $H$. As in
+Theorem~\ref{auto}, two starts with the same label have visits here at
+congruent offsets. Thus they meet.
+\end{proof}
+
+\subsection{The ternary specialization}
+In base three set $M=3^L$ with $L\ge2$. Consider the condition
+\begin{equation}\label{bridge}
+  2M+t\sim 8M+t\quad\text{for every }0\le t\le2L .
+\end{equation}
+\begin{prop}
+At any length satisfying \eqref{bridge}, all positive starts at most
+$2M$ meet. Thus $\gd(3)$ is equivalent to \eqref{bridge} holding for
+unboundedly many lengths.
+\end{prop}
+\begin{proof}
+Every such start first reaches $2M$ at $2M+y$ with even $0\le y\le2L$:
+the last input below $2M$ has digit sum at most $2L+1$, and $F$ is even.
+Write $g(t)$ for the class of $2M+t$. Since the two prefixes have sums
+2 and 4, \eqref{bridge} gives
+\[
+ g(F(t)+2)=g(F(t)+4)\qquad\text{whenever }F(t)+4\le2L.
+\]
+Indeed apply one step at both starts and use the bridge at offset
+$F(t)+4$ as well. Every even $y$ from 2 to $2L-2$ is $F(t)+2$ for
+some $0\le t\le y-2$. The equalities join all positive even offsets,
+and $g(0)=g(2)$ by one step. The reverse implication is immediate.
+\end{proof}
+
+For a full proof it remains to establish these bridges at unbounded
+lengths, or the asymptotic drift bound of Corollary~\ref{target}.
+\end{document}
