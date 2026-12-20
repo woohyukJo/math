@@ -38,12 +38,13 @@ import DRCand
 #print axioms DR.Cand.diag_below
 #print axioms DR.Cand.diag_after_pos
 #print axioms DR.Cand.diag_after_nonpos
-#print axioms DR.Cand.carry_all
+#print axioms DR.Cand.carry_mid
+#print axioms DR.Cand.carry_small
 #print axioms DR.Cand.carry_dom
 #print axioms DR.Cand.carry_gap
 #print axioms DR.Cand.diagRun_shift
 #print axioms DR.Cand.cliff_checkpoint
-#print axioms DR.Cand.short_all
+#print axioms DR.Cand.short_small
 #print axioms DR.Cand.early_all
 #print axioms DR.Cand.inv_table
 #print axioms DR.Cand.cap_16

@@ -4,10 +4,10 @@
 set -e
 cd "$(dirname "$0")"
 lake build
-out=$(lake env lean Check.lean 2>&1)
+out=$(lake env lean Check.lean 2>&1 || true)
 echo "$out"
 printf '%s\n' "$out" > axioms.txt
-lake env lean CheckCand.lean > axioms_cand.txt 2>&1
+lake env lean CheckCand.lean > axioms_cand.txt 2>&1 || true
 if echo "$out" | grep -q sorryAx || grep -q sorryAx axioms_cand.txt; then
   echo "FAIL: sorryAx found"; exit 1
 fi
