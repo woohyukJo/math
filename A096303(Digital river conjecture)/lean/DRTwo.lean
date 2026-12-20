@@ -4,7 +4,6 @@
   the strengthened late start; the general phases of the two intervals.
 -/
 import DRMid
-import DRDiagChecks
 namespace DR
 namespace Cand
 

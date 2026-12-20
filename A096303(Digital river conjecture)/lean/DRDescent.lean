@@ -530,6 +530,70 @@ theorem rev_dec_bound_ind {b : Int} {H M : Nat} (hB : RevBound b H M) (n t0 : Na
       exact ⟨hle, Nat.le_trans hle (hB n (2 ^ n - t0 + (j + 1)) (by omega))⟩
   exact fun j hj => (key j hj).2
 
+/-- **Round 3, §9: decreasing clocks with top bit `≥ k`.** On a dyadic block `[2^e, 2^(e+1))` the
+    top bit turns coefficient 1 into 0 (`R₀(H) ≤ M`); entering the next block costs `s(2^e − 1) =
+    e ≥ k`, which brings the value back to the floor (`G(M) + 1 ≤ H + k`). -/
+theorem rev_top {H M : Nat} (k : Nat) (hB : RevBound 0 H M) (hGM : G M + 1 ≤ H + k) :
+    ∀ t0 L, 2 ^ k ≤ L → ∀ (Y : Nat → Nat), Y 0 ≤ H →
+      (∀ j, j + L < t0 → Y j ≤ M → Y (j + 1) ≤ revStep 1 H (t0 - 1 - j) (Y j)) →
+      ∀ j, j + L ≤ t0 → Y j ≤ M := by
+  have hHM : H ≤ M := by have := hB 0 0 (by simp); simpa [runW] using this
+  intro t0
+  induction t0 using Nat.strongRecOn with
+  | ind t0 ih =>
+  intro L hL Y h0 hstep j hj
+  by_cases hsmall : t0 ≤ L
+  · have : j = 0 := by omega
+    subst this; omega
+  have h1 := Nat.log2_self_le (show t0 - 1 ≠ 0 by have := Nat.two_pow_pos k; omega)
+  have h2 := @Nat.lt_log2_self (t0 - 1)
+  generalize Nat.log2 (t0 - 1) = e at h1 h2
+  have hek : k ≤ e := by
+    rcases Nat.lt_or_ge e k with h | h
+    · have := pow2_mono (show e + 1 ≤ k by omega); omega
+    · exact h
+  have hpe : 2 ^ (e + 1) = 2 * 2 ^ e := by rw [Nat.pow_succ]; omega
+  -- the current block, truncated at `t0 − L`
+  let Y' : Nat → Nat := fun j => if j + L ≤ t0 then Y j else H
+  have hblk := rev_dec_bound_ind hB e (t0 - 2 ^ e) (by omega) Y' (by simp only [Y']; split <;> omega)
+    (fun j hj hM => by
+      simp only [Y'] at hM ⊢
+      by_cases hj1 : j + 1 + L ≤ t0
+      · rw [if_pos hj1, if_pos (by omega)]
+        rw [if_pos (by omega)] at hM
+        have hsh : revStep 1 H (t0 - 1 - j) (Y j) = revStep 0 H (t0 - 2 ^ e - 1 - j) (Y j) := by
+          have := revStep_shift 1 H e (t0 - 2 ^ e - 1 - j) (Y := Y j) (by omega)
+          rw [show 2 ^ e + (t0 - 2 ^ e - 1 - j) = t0 - 1 - j by omega] at this
+          rw [this]; rfl
+        rw [← hsh]; exact hstep j (by omega) hM
+      · rw [if_neg hj1]; exact revStep_ge _ _ _ _)
+  have inblk : ∀ j, j ≤ t0 - 2 ^ e → j + L ≤ t0 → Y j ≤ M := fun j h1 h2 => by
+    have := hblk j h1; simp only [Y'] at this; rwa [if_pos h2] at this
+  by_cases hj1 : j ≤ t0 - 2 ^ e
+  · exact inblk j hj1 hj
+  -- the next blocks: back at the floor, then the induction hypothesis
+  have hLe : L < 2 ^ e := by omega
+  have hn1 := inblk (t0 - 2 ^ e) (Nat.le_refl _) (by omega)
+  have hfloor : Y (t0 - 2 ^ e + 1) ≤ H := by
+    have := hstep (t0 - 2 ^ e) (by omega) hn1
+    rw [show t0 - 1 - (t0 - 2 ^ e) = 2 ^ e - 1 by omega] at this
+    have hs : s2 (2 ^ e - 1) = e := by
+      have := s2_compl e 0 (Nat.two_pow_pos e); rw [Nat.sub_zero, s2_zero] at this; omega
+    have hG := G_mono hn1
+    unfold revStep at this
+    rw [hs] at this
+    omega
+  have := ih (2 ^ e - 1) (by omega) L hL (fun j => Y (t0 - 2 ^ e + 1 + j)) hfloor
+    (fun j hj hM => by
+      have := hstep (t0 - 2 ^ e + 1 + j) (by omega) hM
+      rw [show t0 - 1 - (t0 - 2 ^ e + 1 + j) = 2 ^ e - 1 - 1 - j by omega] at this
+      show Y (t0 - 2 ^ e + 1 + (j + 1)) ≤ _
+      rw [show t0 - 2 ^ e + 1 + (j + 1) = t0 - 2 ^ e + 1 + j + 1 by omega]
+      exact this)
+    (j - (t0 - 2 ^ e + 1)) (by omega)
+  simp only at this
+  rwa [show t0 - 2 ^ e + 1 + (j - (t0 - 2 ^ e + 1)) = j by omega] at this
+
 /-! ## Numeric bounds for Proposition 7 step (`k ≥ 1025`) -/
 
 theorem descent_params (k : Nat) (hk : 1025 ≤ k) :
@@ -686,8 +750,8 @@ theorem dyadic_stay (k p j0 : Nat) (hp : 13 ≤ p) (hj0_p : 6 * p + 3 ≤ j0)
 private theorem phase_d (k e p lo_end : Nat) (hk : 1025 ≤ k) (he : e ≤ 1) (hp : 13 ≤ p)
     (hH_lo : 4 * k ≤ 2 ^ p) (hH9_lt : (2 ^ p) ^ 9 < 2 ^ k)
     (hp_le_k : p ≤ k)
-    (hspec2 : RevBound 1 (2 * k) (12 * k))
-    (hlo1 : 1 ≤ lo_end) (hlo_le : lo_end ≤ 2 ^ k - 1)
+    (hspec2 : RevBound 0 (2 * k) (12 * k))
+    (hlo1 : 1 ≤ lo_end) (hlo_le : lo_end ≤ 2 ^ k - 1) (hlo_top : 2 ^ (k - 1) < lo_end)
     (hK_le_U : 2 ^ k ≤ 2 ^ (2 ^ k / 2))
     (st : Nat → Int)
     (hst_step : ∀ t, t < 2 ^ k → st t = signedStep (2 ^ k) e (t + 1) (st (t + 1)))
@@ -779,7 +843,7 @@ private theorem phase_d (k e p lo_end : Nat) (hk : 1025 ≤ k) (he : e ≤ 1) (h
         · simp only [Z]; omega
   have hsim : ∀ j, 1 ≤ j → j ≤ K - lo_end →
       W j ≤ ascRun (2 ^ (3 * p)) j ∧
-      Z j ≤ runW 1 (2 * k) (K / 2) (2 ^ (K / 2) - K + j) (2 * k) ∧
+      Z j ≤ runW 0 (2 * k) (k - 1) j (2 * k) ∧
       W j ≤ (2 ^ p) ^ 9 ∧ Z j ≤ 12 * k := by
     intro j hj1; induction j with
     | zero => omega
@@ -788,10 +852,10 @@ private theorem phase_d (k e p lo_end : Nat) (hk : 1025 ≤ k) (he : e ≤ 1) (h
       cases j with
       | zero =>
         have hKpos : 1 ≤ K := Nat.two_pow_pos k
-        have hZ1_r := Nat.le_trans hD_init.2 (runW_ge 1 (2 * k) (K / 2) (2 ^ (K / 2) - K + 1) (2 * k) (Nat.le_refl _))
+        have hZ1_r := Nat.le_trans hD_init.2 (runW_ge 0 (2 * k) (k - 1) 1 (2 * k) (Nat.le_refl _))
         exact ⟨hD_init.1, hZ1_r,
           Nat.le_trans hD_init.1 (by rw [← hH9_pow]; exact asc (3 * p) (by omega) 1),
-          Nat.le_trans hZ1_r (hspec2 (K / 2) (2 ^ (K / 2) - K + 1) (by omega))⟩
+          Nat.le_trans hZ1_r (hspec2 (k - 1) 1 (Nat.two_pow_pos _))⟩
       | succ j' =>
         obtain ⟨hWj, hZj, hWb, hZb⟩ := ih (by omega) (by omega)
         have ht_ge : lo_end ≤ K - (j' + 1) - 1 := by omega
@@ -828,9 +892,17 @@ private theorem phase_d (k e p lo_end : Nat) (hk : 1025 ≤ k) (he : e ≤ 1) (h
             have hge_a := ascRun_ge (2 ^ (3 * p)) (j' + 1)
             change max (2 ^ (3 * p)) (-1 - (st (K - (j' + 1) - 1) - K)).toNat ≤ max (2 ^ (3 * p)) _
             omega
-        have hZ_next : Z (j' + 2) ≤ runW 1 (2 * k) (K / 2) (2 ^ (K / 2) - K + (j' + 2)) (2 * k) := by
-          rw [show 2 ^ (K / 2) - K + (j' + 2) = (2 ^ (K / 2) - K + (j' + 1)) + 1 by omega, runW_step_at,
-              show 2 ^ (K / 2) - 1 - (2 ^ (K / 2) - K + (j' + 1)) = K - (j' + 1) - 1 by omega]
+        have hZ_next : Z (j' + 2) ≤ runW 0 (2 * k) (k - 1) (j' + 2) (2 * k) := by
+          rw [show j' + 2 = (j' + 1) + 1 by omega, runW_step_at]
+          have hsh : revStep 1 (2 * k) (K - (j' + 1) - 1) (runW 0 (2 * k) (k - 1) (j' + 1) (2 * k)) =
+              revStep 0 (2 * k) (2 ^ (k - 1) - 1 - (j' + 1)) (runW 0 (2 * k) (k - 1) (j' + 1) (2 * k)) := by
+            have hKk : K = 2 * 2 ^ (k - 1) := by
+              change 2 ^ k = _; exact pow2_pred (by omega)
+            have := revStep_shift 1 (2 * k) (k - 1) (2 ^ (k - 1) - 1 - (j' + 1))
+              (Y := runW 0 (2 * k) (k - 1) (j' + 1) (2 * k)) (by omega)
+            rw [show 2 ^ (k - 1) + (2 ^ (k - 1) - 1 - (j' + 1)) = K - (j' + 1) - 1 by omega] at this
+            rw [this]; rfl
+          rw [← hsh]
           apply Nat.le_trans _ (revStep_mono (Int.le_refl 1) hZj)
           have hgoal : Z (j' + 2) ≤ revStep 1 (2 * k) (K - (j' + 1) - 1) (Z (j' + 1)) := by
             simp only [Z]; rw [show K - (j' + 2) = K - (j' + 1) - 1 by omega]
@@ -848,10 +920,13 @@ private theorem phase_d (k e p lo_end : Nat) (hk : 1025 ≤ k) (he : e ≤ 1) (h
               have hz_le : st (K - (j' + 1) - 1) - K ≤ ((2 * k : Nat) : Int) := by omega
               exact Nat.le_trans (Nat.max_le.mpr ⟨Nat.le_refl _, by omega⟩) (revStep_ge 1 (2 * k) _ _)
           exact hgoal
-        have hidx_le : 2 ^ (K / 2) - K + (j' + 2) ≤ 2 ^ (K / 2) := by omega
+        have hidx_le : j' + 2 ≤ 2 ^ (k - 1) := by
+          have hKk : K = 2 * 2 ^ (k - 1) := by
+            change 2 ^ k = _; exact pow2_pred (by omega)
+          omega
         exact ⟨hW_next, hZ_next,
           Nat.le_trans hW_next (by rw [← hH9_pow]; exact asc (3 * p) (by omega) (j' + 2)),
-          Nat.le_trans hZ_next (hspec2 (K / 2) (2 ^ (K / 2) - K + (j' + 2)) hidx_le)⟩
+          Nat.le_trans hZ_next (hspec2 (k - 1) (j' + 2) hidx_le)⟩
   have hres := hsim (K - lo_end) (by omega) (Nat.le_refl _)
   simp only [W, Z, show K - (K - lo_end) = lo_end by omega] at hres
   omega
@@ -971,10 +1046,17 @@ theorem signed_window (r e : Nat) (he : e ≤ 1) (y : Int)
     intro t ht; rw [hst_eq t ht]
     exact signedSeg_lower_half k e (by omega) he (lo0 - t) t (st lo0)
       (by change t + (lo0 - t) ≤ 2 ^ (K / 2); omega) hinit.1
-  have hspec := special r
-  have hhi_all : ∀ t, t ≤ lo0 → st t ≤ (K : Int) + ((9 * k / 5 : Nat) : Int) := by
+  have hspec := special0 r
+  have hGM : G (9 * k / 5) + 1 ≤ k + k := by
+    obtain ⟨d, hd, hDd⟩ := Ktow_pow r
+    have hDk : D = 2 ^ d := hDd
+    have hlin := lin_le_pow d (by omega)
+    have hd1 : 2 ^ (d + 1) = 2 * 2 ^ d := by rw [Nat.pow_succ]; omega
+    have := G_le_add (9 * k / 5) (d + 1) (by omega)
+    omega
+  have hhi_all : ∀ t, K ≤ t → t ≤ lo0 → st t ≤ (K : Int) + ((9 * k / 5 : Nat) : Int) := by
     let Y : Nat → Nat := fun j => max k (st (lo0 - j) - (K : Int)).toNat
-    have hY := rev_dec_bound_ind hspec.1 (K / 2) lo0 hlo0_le Y
+    have hY := rev_top k hspec.1 hGM lo0 K (Nat.le_refl _) Y
       (by simp only [Y, Nat.sub_zero]; omega)
       (fun j hj hMj => by
         have hlt_j : lo0 - j - 1 < 2 ^ (K / 2) := by omega
@@ -1002,7 +1084,7 @@ theorem signed_window (r e : Nat) (he : e ≤ 1) (y : Int)
             change max k (st (lo0 - j) + (s2 (st (lo0 - j)).toNat : Int) - (s2 (lo0 - j - 1) : Int) - (K : Int)).toNat ≤
               (max (k : Int) ((G (max k x) : Int) + 1 - (s2 (lo0 - j - 1) : Int))).toNat
             rw [hse]; omega)
-    intro t ht
+    intro t hKt ht
     have := hY (lo0 - t) (by omega)
     simp only [Y, show lo0 - (lo0 - t) = t by omega] at this
     omega
@@ -1086,7 +1168,7 @@ theorem signed_window (r e : Nat) (he : e ≤ 1) (y : Int)
       change (K : Int) - 1 - st ((c + 1) * K - (n + 1)) ≤ _
       rw [hs]
       rcases hout with hnegV | hgeV
-      · have hhi_n := hhi_all ((c + 1) * K - n) (by rcases hc with rfl | rfl <;> omega)
+      · have hhi_n := hhi_all ((c + 1) * K - n) (by rcases hc with rfl | rfl <;> omega) (by rcases hc with rfl | rfl <;> omega)
         have hV_def : V n = (K : Int) - 1 - st ((c + 1) * K - n) := rfl
         have hab := above_identity k e ((c + 1) * K - n) n (st ((c + 1) * K - n) - K) (htd n hn) (by omega) (by omega)
         rw [show ((2 ^ k : Nat) : Int) + (st ((c + 1) * K - n) - K) = st ((c + 1) * K - n) by change (K : Int) + _ = _; omega] at hab
@@ -1109,7 +1191,7 @@ theorem signed_window (r e : Nat) (he : e ≤ 1) (y : Int)
       rw [hs]
       have hV_def : V n = (K : Int) - 1 - st ((c + 1) * K - n) := rfl
       by_cases hnegV : V n < 0
-      · have hhi_n := hhi_all ((c + 1) * K - n) (by rcases hc with rfl | rfl <;> omega)
+      · have hhi_n := hhi_all ((c + 1) * K - n) (by rcases hc with rfl | rfl <;> omega) (by rcases hc with rfl | rfl <;> omega)
         have hab := above_identity k e ((c + 1) * K - n) n (st ((c + 1) * K - n) - K) (htd n hn) (by omega) (by omega)
         rw [show ((2 ^ k : Nat) : Int) + (st ((c + 1) * K - n) - K) = st ((c + 1) * K - n) by change (K : Int) + _ = _; omega] at hab
         have hsn := s2_le_of_lt_pow k n hn
@@ -1411,7 +1493,7 @@ theorem signed_window (r e : Nat) (he : e ≤ 1) (y : Int)
           simp only [show (-1 - (-1 : Int)).toNat = 0 by decide, s2_zero]; omega
         omega
       exact hVC_from_small 1 (Nat.le_refl _) (by decide) (by omega) hVC1.2
-    · rcases phase_c_case3 k e p hk hH_lo hp_small st (fun t ht => hst_step t (by omega)) hgeK (hhi_all (2 * K) (by omega)) with h1 | h2
+    · rcases phase_c_case3 k e p hk hH_lo hp_small st (fun t ht => hst_step t (by omega)) hgeK (hhi_all (2 * K) (by omega) (by omega)) with h1 | h2
       · exact hVC_from_small 1 (Nat.le_refl _) (by decide) h1.1 h1.2
       · exact hVC_from_small 2 (by decide) (Nat.le_refl _) h2.1 h2.2
   -- Phase D (`t = K - n`, `0 ≤ n ≤ K/2 - 2^(D/2)`): isolated in `phase_d`
@@ -1426,8 +1508,11 @@ theorem signed_window (r e : Nat) (he : e ≤ 1) (y : Int)
   have hlo_end_pos : 1 ≤ lo_end := Nat.le_add_right_of_le (Nat.two_pow_pos D)
   have hK_le_U : 2 ^ k ≤ 2 ^ (2 ^ k / 2) := by
     apply pow2_mono; change k ≤ K / 2; omega
-  have hfinal := phase_d k e p lo_end hk he hp_ge13 hH_lo hH9_lt (by omega) hspec.2 hlo_end_pos hlo_end_le hK_le_U
-    st (fun t ht => hst_step t (by omega)) (hhi_all K (by omega)) hC_end
+  have hlo_top : 2 ^ (k - 1) < lo_end := by
+    have : 2 ^ (k - 1) = 2 ^ D := rfl
+    have := Nat.two_pow_pos (D / 2); omega
+  have hfinal := phase_d k e p lo_end hk he hp_ge13 hH_lo hH9_lt (by omega) hspec.2 hlo_end_pos hlo_end_le hlo_top hK_le_U
+    st (fun t ht => hst_step t (by omega)) (hhi_all K (Nat.le_refl _) (by omega)) hC_end
   have hseg_eq : signedSeg (Ktow (r + 1)) e (2 ^ Ktow r + 2 ^ (Ktow r / 2))
       (2 ^ (Ktow (r + 1) / 2) - (2 ^ Ktow r + 2 ^ (Ktow r / 2))) y = st lo_end := by
     show signedSeg K e lo_end (2 ^ (K / 2) - lo_end) y = signedSeg K e lo_end (2 ^ (K / 2) - lo_end) y; rfl

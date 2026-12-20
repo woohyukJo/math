@@ -273,5 +273,35 @@ theorem inv_table : ∀ t (x : Nat), 56 ≤ t → t < 64 → x < 128 →
       have := predSet_bounds t _ (by omega) (by omega) h
       omega
 
+/-! ## The check `early` in the kernel -/
+
+/-- `diagStep` through `s2c`. -/
+def diagStepI (i : Nat) (v : Int) : Int := v + (s2c v.toNat : Int) + 1 - (s2c i : Int)
+
+def earlyLoopc : Nat → Nat → Int → Bool
+  | 0, _, _ => false
+  | f + 1, t, v =>
+    if 0 ≤ v ∧ v < t then decide (t < 109) && earlyLoopc f (t + 1) (diagStepI t v)
+    else decide (t ≤ 109) && decide ((-6 ≤ v ∧ v < 0) ∨ ((t : Int) ≤ v ∧ t < 56))
+
+theorem earlyLoopc_eq : ∀ f t v, earlyLoopc f t v = earlyLoop f t v := by
+  intro f
+  induction f with
+  | zero => intro _ _; rfl
+  | succ f ih =>
+    intro t v
+    have e : diagStepI t v = diagStep t v := by unfold diagStepI diagStep; rw [s2c_eq, s2c_eq]
+    simp only [earlyLoopc, earlyLoop, ih, e]
+
+/-- **`early`.** Every `0 ≤ v < i ≤ 6` exits by time 109 as described: 21 orbits of at most
+    109 steps, evaluated by the kernel. -/
+theorem early_all : ∀ i (x : Nat), 1 ≤ i → i ≤ 6 → x < i → EarlyExit i x := by
+  have h : ∀ a : Nat, a < 6 → ∀ x : Nat, x < a + 1 → earlyLoopc 120 (a + 1) x = true := by
+    decide +kernel
+  intro i x h1 h6 hx
+  have := h (i - 1) (by omega) x (by omega)
+  rw [show i - 1 + 1 = i by omega, earlyLoopc_eq] at this
+  exact earlyLoop_sound _ _ _ this
+
 end Cand
 end DR

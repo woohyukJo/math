@@ -52,9 +52,6 @@ lean_lib DRDiag where
   precompileModules := true
 
 @[default_target]
-lean_lib DRDiagChecks where
-
-@[default_target]
 lean_lib DRReturn where
 
 @[default_target]

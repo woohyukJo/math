@@ -27,9 +27,9 @@ import DRCand
 #print axioms DR.Cand.FwdRet.all
 #print axioms DR.Cand.fwdOk_sound
 -- Lemma 2 table (native_decide: Lean.ofReduceBool expected)
-#print axioms DR.Cand.revlem_table
 #print axioms DR.Cand.asc_low
-#print axioms DR.Cand.revlem_mid
+#print axioms DR.Cand.special0
+#print axioms DR.Cand.rev_top
 #print axioms DR.Cand.revlem_large
 #print axioms DR.Cand.special
 #print axioms DR.Cand.asc

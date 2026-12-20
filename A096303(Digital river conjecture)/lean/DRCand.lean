@@ -347,7 +347,7 @@ def InBand (q x : Nat) : Prop :=
 
 /-- **§5.1 (first two intervals).** Every orbit from `[1, N]` visits the band.
     Uses Lemmas 2–6 and the late-start estimate. -/
-theorem two_intervals (q : Nat) :
+theorem two_intervals (q : Nat) (hspec : RevBound 1 (kk q) (9 * kk q / 5)) :
     ∀ x, 1 ≤ x → x ≤ NN q → ∃ y, InBand q y ∧ OnRiver x y := by
   have hk : 1024 ≤ Ktow q := Ktow_ge q
   have hhk : hh q = 2 ^ kk q := rfl
@@ -365,7 +365,7 @@ theorem two_intervals (q : Nat) :
     rw [Nat.pow_two, Nat.mul_assoc (4 * aa q + 3), ← Nat.add_mul]
   intro x hx1 hxN
   obtain ⟨X', hr, hlo, hhi⟩ := two_common (kk q) (cc q) (aa q) (9 * kk q / 5) (by unfold kk; omega)
-    (by rw [← hhk, ← hAh]; exact hc) ha (special q).1 (by omega) x hx1
+    (by rw [← hhk, ← hAh]; exact hc) ha hspec (by omega) x hx1
     (by rw [← hhk, ← hAh, ← hN]; exact hxN)
   refine ⟨X', ?_, hr⟩
   rw [← hhk, ← hAh, ← hthird] at hlo hhi
@@ -374,7 +374,7 @@ theorem two_intervals (q : Nat) :
 
 /-- **§5.2 (third interval).** Inside the third interval the band coordinate follows eq.
     `signed` with `K = h`, `e = 1`; `P₁(h)` merges all band points. -/
-theorem third_interval (q : Nat) (hP : Pe 1 (hh q)) :
+theorem third_interval (q : Nat) (hspec : RevBound 1 (kk q) (9 * kk q / 5)) (hP : Pe 1 (hh q)) :
     ∃ p, ∀ y, InBand q y → OnRiver y p := by
   have hk : 1024 ≤ Ktow q := Ktow_ge q
   have hhk : hh q = 2 ^ kk q := rfl
@@ -393,7 +393,7 @@ theorem third_interval (q : Nat) (hP : Pe 1 (hh q)) :
     unfold third NN
     rw [Nat.pow_two, Nat.mul_assoc (4 * aa q + 3), ← Nat.add_mul]
   obtain ⟨p, hp⟩ := third_common (kk q) (cc q) (4 * aa q + 3) (9 * kk q / 5) (by unfold kk; omega) hT
-    (by rw [← hhk, ← hAh]; exact hc) (special q).1 (by omega) hP
+    (by rw [← hhk, ← hAh]; exact hc) hspec (by omega) hP
   refine ⟨p, fun x hx => ?_⟩
   unfold InBand at hx
   rw [← hhk, ← hAh, ← hthird] at hp
@@ -405,10 +405,11 @@ theorem onRiver_trans {a b c : Nat} (h1 : OnRiver a b) (h2 : OnRiver b c) : OnRi
   exact ⟨i + j, by rw [iter_add, hi, hj]⟩
 
 /-- **§5 conclusion.** All orbits from `[1, N]` share a point. -/
-theorem common_point (q : Nat) : ∃ p, ∀ x, 1 ≤ x → x ≤ NN q → OnRiver x p := by
-  obtain ⟨p, hp⟩ := third_interval q (by rw [hh_eq]; exact descent_one q)
+theorem common_point (q : Nat) (hspec : RevBound 1 (kk q) (9 * kk q / 5)) :
+    ∃ p, ∀ x, 1 ≤ x → x ≤ NN q → OnRiver x p := by
+  obtain ⟨p, hp⟩ := third_interval q hspec (by rw [hh_eq]; exact descent_one q)
   refine ⟨p, fun x hx hxN => ?_⟩
-  obtain ⟨y, hy, hxy⟩ := two_intervals q x hx hxN
+  obtain ⟨y, hy, hxy⟩ := two_intervals q hspec x hx hxN
   exact onRiver_trans hxy (hp y hy)
 
 /-- `q ≤ N`, so the Section 5 ranges exhaust all starts. -/
@@ -434,8 +435,8 @@ theorem conjecture_of_commonPoints
 /-- **Theorem 1** of the candidate. -/
 theorem conjecture : ConjectureA :=
   conjecture_of_commonPoints fun n0 => by
-    obtain ⟨p, hp⟩ := common_point n0
-    exact ⟨NN n0, p, le_NN n0, hp⟩
+    obtain ⟨p, hp⟩ := common_point (n0 + 2) (special n0).1
+    exact ⟨NN (n0 + 2), p, by have := le_NN (n0 + 2); omega, hp⟩
 
 /-! ## Lemmas 2–6
 

@@ -3,7 +3,6 @@
   (Section 4), the exact descent and the local identities of Proposition 7, and Lemma 6.
 -/
 import DRTables
-import DRDiagChecks
 import DRMid
 
 namespace DR
@@ -228,34 +227,64 @@ theorem special_of (u B : Nat) (hu : 1 ≤ u) (hB : RevBound 2 (u + 3) B) (hBu :
     rw [show 2 ^ (u + 1) + 2 = 2 * (2 ^ u + 1) by omega] at h
     exact h.mono (by omega)
 
--- `r = 1` matches `2^1025` (a 309-digit literal) against the tables; evaluating it is cheap.
-set_option exponentiation.threshold 1100 in
-/-- **Lemma 6.** For `k = K_r + 1`: `R₁(k) ≤ 1.8k` and `R₁(2k) ≤ 12k`.
-    `r = 0`: the tables; `r = 1`: pivot `2^1025` and the table `R₂(1028) ≤ 65536`;
-    `r ≥ 2`: pivot and the general part of Lemma 2. -/
-theorem special (r : Nat) :
-    RevBound 1 (Ktow r + 1) (9 * (Ktow r + 1) / 5) ∧
-    RevBound 1 (2 * (Ktow r + 1)) (12 * (Ktow r + 1)) := by
+/-- **Lemma 6** for `r ≥ 2` (round 3, §13 uses only these): `k = K_r + 1 = 2^u + 1` with
+    `u > 2^63`, so the general part of Lemma 2 applies: `R₁(k) ≤ 1.8k` and `R₁(2k) ≤ 12k`. -/
+theorem special (q : Nat) :
+    RevBound 1 (Ktow (q + 2) + 1) (9 * (Ktow (q + 2) + 1) / 5) ∧
+    RevBound 1 (2 * (Ktow (q + 2) + 1)) (12 * (Ktow (q + 2) + 1)) := by
+  rw [Ktow_succ (q + 1)]
+  have hbig : 2 ^ 64 ≤ Ktow (q + 1) := by
+    rw [Ktow_succ q]
+    exact Nat.pow_le_pow_right (by decide) (by have := Ktow_ge q; omega)
+  have h63 : 2 ^ 63 < Ktow (q + 1) + 1 + 3 := by
+    have : 2 ^ 63 < 2 ^ 64 := by decide
+    omega
+  have hB := revlem_large 2 (Ktow (q + 1) + 1 + 3) h63 (by decide)
+  refine special_of (Ktow (q + 1) + 1) _ (by omega) hB ?_
+  exact Nat.pow_le_pow_right (by decide) (by omega)
+
+theorem rev_mono_b {b b' : Int} {H M : Nat} (hb : b ≤ b') (h : RevBound b' H M) : RevBound b H M :=
+  fun n k hk => Nat.le_trans (runW_mono H n hb k (Nat.le_refl H)) (h n k hk)
+
+/-- Round 3, §9 for `k = 2^u + 1`: coefficient 0 at the floors `k` and `2k`. Subtracting the pivot
+    `2^u` (resp. `2^(u+1)`), eq. (1) dominates the excess by the process at floor `u + 3` and
+    coefficient 1. -/
+theorem special0_of (u B : Nat) (hu : 1 ≤ u) (hB : RevBound 1 (u + 3) B) (hBu : B ≤ 2 ^ (u - 1)) :
+    RevBound 0 (2 ^ u + 1) (9 * (2 ^ u + 1) / 5) ∧
+    RevBound 0 (2 * (2 ^ u + 1)) (12 * (2 ^ u + 1)) := by
+  have hpu : 2 ^ u = 2 * 2 ^ (u - 1) := by
+    have e : u = (u - 1) + 1 := by omega
+    conv => lhs; rw [e]
+    rw [Nat.pow_succ]; omega
+  have hpu1 : 2 ^ (u + 1) = 2 * 2 ^ u := by rw [Nat.pow_succ]; omega
+  constructor
+  · exact (rev_dominate' u (2 ^ u + 1) (u + 3) B 0 1 (by omega) (by omega) (by omega) hB).mono (by omega)
+  · have h := rev_dominate' (u + 1) (2 ^ (u + 1) + 2) (u + 3) B 0 1 (by omega) (by omega) (by omega) hB
+    rw [show 2 ^ (u + 1) + 2 = 2 * (2 ^ u + 1) by omega] at h
+    exact h.mono (by omega)
+
+/-- **Round 3, §9.** For `k = K_r + 1`, `r ≥ 1`: `R₀(k) ≤ 1.8k`, `R₀(2k) ≤ 12k`, from `rev_mid`
+    (`u + 3 ≤ 2^63 + 132`) or `revlem_large`. -/
+theorem special0_succ (q : Nat) :
+    RevBound 0 (Ktow (q + 1) + 1) (9 * (Ktow (q + 1) + 1) / 5) ∧
+    RevBound 0 (2 * (Ktow (q + 1) + 1)) (12 * (Ktow (q + 1) + 1)) := by
+  rw [Ktow_succ q]
+  have hk := Ktow_ge q
+  by_cases h : Ktow q + 1 + 3 ≤ 2 ^ 63 + 132
+  · refine special0_of (Ktow q + 1) _ (by omega) (rev_mid _ h) ?_
+    have h1 : 2 ^ 63 + 2 ^ 112 ≤ 2 ^ 113 := by decide
+    exact Nat.le_trans h1 (pow2_mono (by omega))
+  · refine special0_of (Ktow q + 1) _ (by omega) (revlem_large 1 _ (by omega) (by decide)) ?_
+    exact pow2_mono (by omega)
+
+/-- `R₀` at the floors `k`, `2k` for every `r`; `r = 0` from Lemma 6. -/
+theorem special0 (r : Nat) :
+    RevBound 0 (Ktow r + 1) (9 * (Ktow r + 1) / 5) ∧
+    RevBound 0 (2 * (Ktow r + 1)) (12 * (Ktow r + 1)) := by
   match r with
-  | 0 => exact ⟨rev_1025_1.mono (by decide), rev_2050_1.mono (by decide)⟩
-  | 1 =>
-    rw [Ktow_succ 0, show Ktow 0 = 1024 from rfl]
-    have h16 : 65536 ≤ 2 ^ (1024 + 1 - 1) := by
-      have h1 : 65536 ≤ 2 ^ 16 := by decide
-      have h2 := pow2_mono (a := 16) (b := 1024 + 1 - 1) (by decide)
-      exact Nat.le_trans h1 h2
-    exact special_of (1024 + 1) 65536 (by decide) rev_1028_2 h16
-  | q + 2 =>
-    rw [Ktow_succ (q + 1)]
-    have hbig : 2 ^ 64 ≤ Ktow (q + 1) := by
-      rw [Ktow_succ q]
-      exact Nat.pow_le_pow_right (by decide) (by have := Ktow_ge q; omega)
-    have h63 : 2 ^ 63 < Ktow (q + 1) + 1 + 3 := by
-      have : 2 ^ 63 < 2 ^ 64 := by decide
-      omega
-    have hB := revlem_large 2 (Ktow (q + 1) + 1 + 3) h63 (by decide)
-    refine special_of (Ktow (q + 1) + 1) _ (by omega) hB ?_
-    exact Nat.pow_le_pow_right (by decide) (by omega)
+  | 0 => exact ⟨rev_mono_b (by decide) (rev_1025_1.mono (by decide)),
+      rev_mono_b (by decide) (rev_2050_1.mono (by decide))⟩
+  | q + 1 => exact special0_succ q
 
 /-! ## Lemmas 4, 5 in the paper's form -/
 
