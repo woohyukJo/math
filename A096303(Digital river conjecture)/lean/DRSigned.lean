@@ -2,7 +2,6 @@
   A096303 proof candidate: notation (the tower `K_r`), the signed recurrence and `P_e(K)`
   (Section 4), the exact descent and the local identities of Proposition 7, and Lemma 6.
 -/
-import DRTables
 import DRMid
 
 namespace DR
@@ -12,7 +11,7 @@ namespace Cand
 
 /-- The tower `K₀ = 1024`, `K_{r+1} = 2^(K_r + 1)`. -/
 def Ktow : Nat → Nat
-  | 0 => 1024
+  | 0 => 4096
   | r + 1 => 2 ^ (Ktow r + 1)
 
 theorem Ktow_succ (r : Nat) : Ktow (r + 1) = 2 ^ (Ktow r + 1) := rfl
@@ -29,13 +28,13 @@ theorem le_Ktow (r : Nat) : r ≤ Ktow r := by
 /-- `K_r ≥ 1024`. -/
 theorem Ktow_ge (r : Nat) : 1024 ≤ Ktow r := by
   induction r with
-  | zero => exact Nat.le_refl _
+  | zero => decide
   | succ r ih => rw [Ktow_succ]; have := lt_two_pow' (Ktow r + 1); omega
 
 /-- Every `K_r` is a power of two `2^d` with `d ≥ 10`. -/
 theorem Ktow_pow (r : Nat) : ∃ d, 10 ≤ d ∧ Ktow r = 2 ^ d := by
   cases r with
-  | zero => exact ⟨10, Nat.le_refl _, rfl⟩
+  | zero => exact ⟨12, by decide, rfl⟩
   | succ r => exact ⟨Ktow r + 1, by have := Ktow_ge r; omega, rfl⟩
 
 /-! ## The signed recurrence and `P_e(K)` (Section 4) -/
@@ -243,6 +242,9 @@ theorem special (q : Nat) :
   refine special_of (Ktow (q + 1) + 1) _ (by omega) hB ?_
   exact Nat.pow_le_pow_right (by decide) (by omega)
 
+theorem rev_mono_H {b : Int} {H H' M : Nat} (hH : H ≤ H') (h : RevBound b H' M) : RevBound b H M :=
+  fun n k hk => Nat.le_trans (runW_mono_H b n hH k hH) (h n k hk)
+
 theorem rev_mono_b {b b' : Int} {H M : Nat} (hb : b ≤ b') (h : RevBound b' H M) : RevBound b H M :=
   fun n k hk => Nat.le_trans (runW_mono H n hb k (Nat.le_refl H)) (h n k hk)
 
@@ -277,13 +279,15 @@ theorem special0_succ (q : Nat) :
   · refine special0_of (Ktow q + 1) _ (by omega) (revlem_large 1 _ (by omega) (by decide)) ?_
     exact pow2_mono (by omega)
 
-/-- `R₀` at the floors `k`, `2k` for every `r`; `r = 0` from Lemma 6. -/
+/-- `R₀` at the floors `k`, `2k` for every `r`; `r = 0` (`k = 4097 = 2^12 + 1`) from
+    `R₁(17) ≤ 2048` (round 3, §4). -/
 theorem special0 (r : Nat) :
     RevBound 0 (Ktow r + 1) (9 * (Ktow r + 1) / 5) ∧
     RevBound 0 (2 * (Ktow r + 1)) (12 * (Ktow r + 1)) := by
   match r with
-  | 0 => exact ⟨rev_mono_b (by decide) (rev_1025_1.mono (by decide)),
-      rev_mono_b (by decide) (rev_2050_1.mono (by decide))⟩
+  | 0 =>
+    show RevBound 0 (2 ^ 12 + 1) (9 * (2 ^ 12 + 1) / 5) ∧ RevBound 0 (2 * (2 ^ 12 + 1)) (12 * (2 ^ 12 + 1))
+    exact special0_of 12 2048 (by decide) (rev_mono_H (by decide) rev_1_17) (by decide)
   | q + 1 => exact special0_succ q
 
 /-! ## Lemmas 4, 5 in the paper's form -/

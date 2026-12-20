@@ -14,7 +14,7 @@
   The parameters (`Ktow`, `hh`, `AA`, `NN`, …) are astronomically large; they are only
   ever unfolded symbolically, never evaluated.
 -/
-import DRDescent
+import DRBase
 import DRTwo
 
 namespace DR
@@ -60,7 +60,7 @@ theorem descent_step_e (r e : Nat) (he : e ≤ 1) (hP : Pe 0 (Ktow r)) : Pe e (K
 
 /-- **Proposition 7, base.** `P₀(K₀)`; finite check `base` of `verify.py`
     after the initial reduction (`DRDescent`). -/
-theorem descent_base : Pe 0 (Ktow 0) := base_1024
+theorem descent_base : Pe 0 (Ktow 0) := base_4096
 
 /-- **Proposition 7, step.** `P₀(K_r) ⇒ P₀(K_{r+1}) ∧ P₁(K_{r+1})`. -/
 theorem descent_step (r : Nat) (h : Pe 0 (Ktow r)) :

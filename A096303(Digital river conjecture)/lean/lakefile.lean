@@ -39,13 +39,25 @@ lean_lib DRCarry where
 lean_lib DRFwd where
 
 @[default_target]
+lean_lib DRBaseKernel where
+
+@[default_target]
+lean_lib DRBaseProp where
+
+@[default_target]
+lean_lib DRBaseSound where
+
+@[default_target]
+lean_lib DRBaseChain where
+
+@[default_target]
+lean_lib DRBase where
+
+@[default_target]
 lean_lib DRMid where
 
 @[default_target]
 lean_lib DRShort where
-
-@[default_target]
-lean_lib DRTables where
 
 @[default_target]
 lean_lib DRDiag where

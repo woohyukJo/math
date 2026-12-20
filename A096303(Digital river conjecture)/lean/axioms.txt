@@ -40,5 +40,5 @@
 'DR.windows_breaks' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DR.theoremC_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
 'DR.theoremC' depends on axioms: [propext, Classical.choice, Quot.sound]
-'DR.Cand.conjecture' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
-'A096303.statement' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'DR.Cand.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A096303.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
