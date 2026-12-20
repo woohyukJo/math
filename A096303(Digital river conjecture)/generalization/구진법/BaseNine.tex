@@ -1,0 +1,583 @@
+% English manuscript. Compile twice with pdfLaTeX, or once with Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173957}
+\definecolor{teal}{HTML}{00695E}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,
+pdftitle={Coalescence of digital rivers in base nine}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL DIGITAL RIVERS}
+\fancyhead[R]{\small\sffamily\color{teal}GDRC \quad / \quad Base 9}
+\fancyfoot[L]{\small\color{ink}Computer-assisted proof candidate}
+\fancyfoot[R]{\small\bfseries\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .12em minus .06em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.05}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathcal R}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\len}[1]{\ce{\log_9(#1)}}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}GENERAL DIGITAL RIVERS\quad / \quad BASE NINE\hfill 20 DECEMBER 2026}\par
+{\color{teal}\hrule height 1pt}
+\vspace{4mm}
+{\LARGE\bfseries\color{ink}Coalescence of digital rivers in base nine\par}
+{\large\color{teal}Recovering the diagonal after modular alignment\par}
+\vspace{3mm}
+\lead{Abstract}
+The unrestricted diagonal-return lemma used in smaller bases fails in
+base nine. We restrict it to states aligned with the clock modulo 8,
+a condition forced after three steps. A signed recurrence with parameter
+$8k-1$ then admits an induction from $k=10000$. We give the argument
+with its fixed finite inputs, including programs for independent
+recalculation. This is a computer-assisted proof candidate requiring
+review. It is not a Lean formalization.
+
+\section{Statement and main obstacle}
+Throughout $b=9$, $D=8$, $\log=\log_9$, $\N=\{0,1,\ldots\}$, and
+$s(x)$ is the digit sum of $x$ in base nine. Put $F(x)=x+s(x)$,
+$T_d(x)=F(x)+d$, and $G(x)=\max_{0\le y\le x}F(y)$.
+\begin{thm}\label{main}
+For every $d\in\N$ and any two positive integers $x,y$, there exist
+$i,j\in\N$ with $T_d^i(x)=T_d^j(y)$. If $d>0$ one can also start at 0.
+\end{thm}
+The special case $d=0$ is the base-nine instance of the general digital
+river conjecture. All residues modulo 8 reach zero under doubling,
+but this alone does not imply coalescence.
+
+The critical recurrence in a row of the construction is
+\begin{equation}\label{diag}
+ v_{i+1}=F(v_i)+1-s(i).
+\end{equation}
+It has solution $v_i=i$. Call a time with $v_i\ge i$ a checkpoint.
+Starting at a checkpoint does not always force a later upper exit:
+$(i,v)=(7,9)$ gives $v_8=4$, $v_9=1$, and the continuation eventually
+leaves through a negative value. This obstruction motivates the following
+restriction. Since $s(x)\equiv x\bmod8$,
+\[
+ v_{i+1}-(i+1)\equiv 2(v_i-i)\pmod8 .
+\]
+We call $v_i\equiv i\bmod8$ alignment. It is preserved and is automatic
+after three successive updates. We shall explicitly justify it at every
+use of the checkpoint lemma.
+
+\section{Bounds for decreasing clocks}
+For $P\ge1$ we have
+\begin{equation}\label{pivot}
+ G(P+z)\le \max\{G(P-1),P+s(P)+G(z)\}\quad(z\ge0).
+\end{equation}
+This follows from $s(P+w)\le s(P)+s(w)$ for $w\ge0$. Equality holds
+when $b^a\mid P$ and $z<b^a$. Also
+$s(b^a-1-x)=Da-s(x)$ for $0\le x<b^a$.
+
+Write $\R_c(H)$ for the supremum of all states, over every depth $n$,
+obtained starting at $H\ge1$ by the updates
+\[
+ Y\gets\max\{H,G(Y)+c-s(i)\},\qquad i=b^n-1,\ldots,0.
+\]
+The coefficient $c$ is integral. Monotonicity covers contiguous clock
+segments, including repeated re-entry at or below the floor. The bound
+is monotone in both $H$ and $c$.
+\begin{lem}\label{reverse}
+At floor $H_*=80016$ the following table bounds $\R_c(H_*)$ by $U$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$c$ & $a$ & $B$ & $U$ \\ \midrule
+0&4&118535&120118\\
+2&5&533461&538092\\
+7&9&10708618&74772231\\
+\bottomrule
+\end{tabular}
+\end{center}
+Moreover
+\[
+ \R_8(H_*)\le b^{20},\qquad
+ \R_{16}(H_*)\le b^{851},\qquad
+ \R_{16}(X)\le b^{X/32}\quad (X>b^{1000}).
+\]
+\end{lem}
+\begin{proof}
+The finite routine \texttt{reverse} starts at $B$ for a word of length
+$b^a$ at coefficients $c-1$ and $c$ separately. Both peaks are at
+most $U$, and the first word ends at most at $B$. Split $i=qb^a+j$.
+Every nonfinal block pays at least one extra digit and the final block
+has $q=0$. Thus the two words suffice. Shorter depths are suffixes.
+
+For $c\le17$ suppose $\R_{c-1}(X)\le b^\ell$, $\ell\ge1$, and set
+$n_0=\ce{3\ell/2}+3$. A depth-$n$ word at any coefficient at most 17
+with $n\ge n_0$ merges any input in $[X,b^\ell]$ with the floor
+trajectory within $b^\ell$ steps. Until hitting the floor, the upper
+trajectory's increase in its first $u\le b^\ell$ steps is at most
+\[
+ (8\ell+17-8n)u+\sum_{j<u}s(j)\le(12\ell+17-8n)u\le-u.
+\]
+Each digit averages at most 4 in a prefix from zero. The estimate
+itself prevents a first violation of the input bound. In a word of
+depth $n+1$ the first eight subwords at depth $n$ have coefficients
+at most $c-1$. Apply the preceding agreement successively, including
+the final subword at coefficient $c$. Hence new maxima are bounded by
+$b^\ell$ and the depth-$n$ maximum at $c$. At depths through $n_0$,
+first crossing gives $X+(16n_0+17)b^{n_0}<b^{2n_0}$. We may therefore
+take the new exponent $n_0+\ce{\log(16n_0+18)}$.
+From $74772231<b^9$ the successive exponents for $c=8,\ldots,16$ are
+$20,36,61,99,156,241,369,562,851$.
+
+For $Y\ge8000$ let $p=\ce{\log Y}$. At coefficient $-8p$ the floor
+is fixed. Beginning at exponent $\max(8,p)$, each step multiplies
+the exponent by at most 4. Thus $\R_{17}(Y)\le b^{Y^{12}}$, since
+$\max(8,p)4^{8p+17}<Y^{12}$. At $p=5$ use $Y\ge8000$;
+for $p\ge6$ use $Y>b^{p-1}$ and compare consecutive ratios.
+For $X>b^{1000}$ use \eqref{pivot} at $b^l$ with $l=\ce{\log X}$.
+The resulting bound is $bX+\R_{17}(8l+16)\le b^{X/32}$,
+as $(8l+16)^{12}+2<X/32$ from $l=1001$ onward.
+\end{proof}
+
+\section{Forward words with restarts}
+Consider $x'=F(x)-s(i)-c$ for a fixed integer $c\ge0$, while
+nonnegative, allowing arbitrary starts and restarts at any clock
+with $0\le x\le H$. A return at exponent $a$ means that every trajectory
+still present at $b^a$ has value at most $H$ there.
+\begin{lem}\label{asc}
+At $H=96$ and $H=768$, respectively, the peaks are at most 819 and
+6651, and the returns hold at all exponents from 4 and 5 onward.
+For $H=b^p$ with $p\ge3$, the peak is at most $H^3$ and the returns
+hold at every exponent $j\ge6p+1$.
+\end{lem}
+\begin{proof}
+The routine \texttt{forward} inserts $[0,H]$ at each step and propagates
+all outputs above $H$ for $b^4$ and $b^5$ steps respectively.
+It checks every $0\le c\le\max_{x\le H}s(x)$; higher costs cannot
+leave the floor range upwards. The return at one depth gives returns
+at all larger depths by splitting the clock into equal blocks, each
+with a fixed additional prefix cost. Keeping actual images is important:
+a fresh maximum over all smaller states can follow a spurious trajectory.
+
+For $p=3$ the estimate at 768 supplies the peak. For $4\le p\le9$
+use $P=b^{10}$. Before time $b^4$, $H+80b^4<P$. On each interval
+$i=db^j+t$ with $1\le d\le8$, $j\ge4$, $0\le t<b^j$, the excess
+over $P$ evolves by the same forward rule with cost $c+d-1$ while
+between 0 and $P-1$. Injections from below have size at most 80.
+The floor 96 estimate therefore gives peak $P+819\le H^3$ and at
+most $P+96$ at each endpoint. A peak $H^3$ gives the claimed return:
+the last $H^3$ costs are at least $8(j-3p)$, so every value above
+the floor decreases, and lower values cannot emerge above it.
+
+For $p\ge10$ use strong induction with
+\[
+ a=3p-1,\quad P=b^a,\quad J=a-\ce{\log(48p)},\quad p'=\ce{\log(24p)}.
+\]
+Here $3\le p'<p$, $H+24p\,b^J<P$ and $J\ge6p'+1$, the last by
+$3p-2-\log(48p)\ge6(\log(24p)+1)+1$ for $p\ge10$.
+Use the same interval argument with floor $b^{p'}$ and peak $b^{3p'}$
+for the excess, giving $P+b^{3p'}\le H^3$.
+\end{proof}
+
+For \eqref{diag}, on $i=db^j+t$ the cost beyond $s(t)$ is $d-1$.
+An entry at most at the floor at $i\ge b^J$ therefore obeys the same
+peak and returns at block endpoints while nonnegative, if returns in
+the lemma hold for all $j\ge J$. This applies to a partial first block
+as arbitrary entries are included.
+
+
+\section{Aligned return and a cap}
+\begin{lem}\label{return}
+Let $B=d b^n$ with $1\le d\le8$. From an aligned checkpoint
+$i\le v_i<B$, \eqref{diag} first exits $[0,B)$ at its upper end by
+time $B$. The same conclusion holds at any checkpoint with $i\le2$,
+even without initial alignment.
+\end{lem}
+\begin{proof}
+First handle aligned checkpoints. Equality follows the diagonal.
+At strict inequality take the highest differing position $k$,
+$L=b^k$, and write
+\[
+ C=E+d'L,\qquad i=C-u,\quad v_i=C+z,\qquad
+ 1\le u\le L,\quad 0\le z<(b-d')L ,
+\]
+where $bL\mid E$, $1\le d'\le8$, and $C+L\le B$.
+Writing $r_i=C-v_i$ gives
+\[
+ r_{i+1}=8k-2-F(z)-s(u-1),\qquad
+ r_{i+1}=F(r_i-1)-s(u-1)\quad\text{when }1\le r_i\le L,
+\]
+where the first formula is for the crossing input and the second for
+a subsequent input below $C$ with $u=C-i$ updated accordingly.
+These follow by subtracting $E$ and complementing the low $k$ digits.
+A loss has $r_{i+1}>u-1$, hence $k\ge1$, $u,z\le8k$ and
+$u+z\equiv0\bmod8$. For $1\le k\le4$, \texttt{small} runs all such
+local inputs up to return. The 240 losses stay inside the prefix
+block and return before $C+L$.
+
+For $k\ge5$ run the upper comparison, from zero,
+\[
+ R\gets\max\{8k-2,G(\max(0,R-1))\}-s(j),
+ \qquad j=8k-1,\ldots,0 .
+\]
+The injection at $j=u-1$ covers the first loss. Before return to a
+checkpoint, $r$ is positive up to $C$ and bounded by the comparison.
+At $C+j$, $0\le j\le4$, loss implies $r+j\ge8$ by alignment.
+Consequently the state is still below $C$ and
+\[
+ r_{C+j+1}=1+F(r_{C+j}-1)-8k+j\qquad(0\le j<4)
+\]
+as long as loss persists. It is enough to start with the comparison
+peak and use $G$ instead of $F$ until the upper bound plus $j$ is
+strictly below 8.
+
+For $5\le k<10^6$ the routine \texttt{carry} uses consecutive groups
+$[l,h]$ with $h=l+\fl{l/16}$. It uses $h$ in the longer comparison
+and $l$ for the subtractions in the last display. The injection
+dominates every shorter start, including a start after a negative
+comparison value. It checks a peak at most $40l$ and recovery in at
+most four steps. These estimates stay within the local blocks:
+$40k+4\cdot 8k<b^k$ for $k\ge5$, and a crossing to the right
+has size at most $8k+1$. This also justifies the formulas by first exit.
+
+For $k\ge10^6$ choose the least $P\ge8k$ of the form $9^j,2\cdot9^j$
+or $3\cdot9^j$. Then $P\le24k$ and $s(P)\le3$.
+Put $l=\fl{\log k}$ and $H=8(l+4)$. By \eqref{pivot},
+the excess of $\max(0,R-1)$ over $P$ is bounded by $\R_2(H)$.
+Indeed its update is $\max(0,\max(8k-3,G(\max(0,R-1))-1)-s(j))$
+and $G(P-1)-P\le H$.
+We have $\R_2(H)\le k$: use 538092 for $H\le80016$, then
+$b^{1000}+\R_3(80016)$ for $80016<H\le b^{1000}$ by a pivot at
+$b^{1000}$ (here $l\ge9999$), and Lemma~\ref{reverse} beyond this.
+The peak is at most $25k+1$. In four steps of persistent lag the upper
+displacement would drop below zero since each decrease is at least
+$8k-8(l+4)-3$ for displacements at most $26k$. This is impossible.
+
+Ordinary steps from checkpoints stay nonnegative and the intervening
+losses were localized. The increasing checkpoints force upper exit.
+Finally, if $i\le2$ one may first advance three steps or stop at
+upper exit. A checkpoint at any clock $j\le4$ gives another at
+$j+1$ since $F(x)\ge2j$ for all $x\ge j$ and $s(j)=j$.
+Three steps give alignment.
+\end{proof}
+
+\begin{lem}\label{cap}
+Let $M=b^k$, $k\ge6$, $P=nM$ where every digit of $n$ is nonzero.
+If $0\le v_i<i$ on $[P,P+M]$ in \eqref{diag}, then
+$v_{P+M}\le P+17M/18$.
+\end{lem}
+\begin{proof}
+The maximum below $P$ equals $G(P-1)=P-1+s(n)-1+8k$.
+For an earlier prefix $n-d$ with $d\ge2$, the part above its low
+$\ce{\log(d+1)}$ digits is unchanged or reduced by one, with no
+increase of digit sum. The possible gain $8\ce{\log(d+1)}+1$ is
+covered by the separation $(d-1)M$. The last block is maximized at
+the endpoint.
+
+At $k=6$, track nonnegative values of $v_{P+j}-P$ starting from
+the empty set. At each step, in addition to the images of existing
+states under \eqref{diag} with clock $j$, insert every integer from
+0 through $47-s(j)$ to cover entries from below $P$. Discard negatives
+and outputs above $j$ by strict lag. The check \texttt{cap} yields
+an empty final set, so in fact $v_{P+M}<P$.
+
+Put $C=P+8M/9$ for the induction step and use the preceding exponent
+on $[C-M/9,C]$, whose prefix is $9n+7$.
+From $[P,C)$ the increase is at most $8k+1$, and from below $P$
+the output is at most $P+8k$. The first crossing time $C+j$ thus
+has $j\ge(C-v_C)/(8k+1)$ if $v_C\ge P$. If $v_C<P$, use the
+same estimate with $P$ in place of $v_C$.
+Any crossing has excess at most $8(k-1)-1$ by the formula for
+$G(C-1)$. While nonnegative this excess follows \eqref{diag} with
+clock $j$.
+
+For $7\le k\le12$ we prove the stronger bound $v_{P+M}\le C+819$.
+At $k=7$ the initial gap is at least $M/9$ by the base.
+At $k=8$ it is at least $M/81-819$ by the stronger bound at 7.
+Both give $j\ge9^4$. For $9\le k\le12$ the ordinary gap $M/162$
+already gives $j\ge9^4$. Use the late-entry bound at floor 96.
+For $13\le k\le96$ the gap $M/162$ gives $j\ge9^5$ and floor
+768 suffices. For $k\ge97$ put $p=\ce{\log(8k+1)}$. Then
+$k-\ce{\log(162(8k+1))}\ge6p+1$ and $9^{3p}\le M/18$
+by replacing ceilings by logarithms plus one. All peaks are at most
+$M/18$, validating the local equation by first crossing.
+\end{proof}
+
+In particular, for $B=8\cdot9^k$, if an aligned trajectory stays
+inside $[0,B)$ for $B-9^k\le i\le B$, there can be no checkpoint
+by Lemma~\ref{return}. Hence $v_B\le B-B/144$ by the cap at prefix 7.
+
+\section{Descent in the signed clock}
+Put $U(K)=9^{\fl{K/16}}$, $W(K)=9^{\fl{K/36}}$.
+Let $\mathcal P_e(K)$ mean that all integer inputs $|y|\le W(K)$
+at clock $U(K)$ agree at clock zero under
+\begin{equation}\label{signed}
+ y'=\begin{cases}
+ F(y)-s(t-1)& y\ge0,\\
+ y+K-s(-1-y)-s(t-1+e)& y<0
+ \end{cases}
+ \qquad(t=U(K),\ldots,1).
+\end{equation}
+The update at $t$ produces the state at $t-1$.
+Define
+\[
+ L_0=79999,\qquad k_r=(L_r+1)/8,\quad P_r=9^{k_r},
+ \quad L_{r+1}=8P_r-1 .
+\]
+\begin{prop}\label{desc}
+For all $r\ge0$ both $\mathcal P_0(L_r)$ and
+$\mathcal P_1(8P_r)$ hold.
+\end{prop}
+
+\lead{Initial reduction and base}
+For the first $9^{\fl{K/32}}$ steps, $s(t-1)\ge8(\fl{K/16}-\fl{K/32})$
+and both costs are at most $K/2$. The digit sums of the state arguments
+are at most $2K/9+8$ up to entry into $[-K/2,K)$.
+A value at least $K$ decreases by at least $K/64$ and a negative
+value increases by at least $K/4$. Neither can jump past the interval.
+For $K\ge79999$, $1+64W(K)/K<9^{\fl{K/32}}$ suffices for entry.
+The interval persists during these steps and the lower bound remains
+valid thereafter.
+At $K=L_0$ use $\R_0(80016)\le120118$ for the nonnegative side.
+The check \texttt{base} sends every integer in $[-39999,120118]$
+at $t=9^7$ to 30365 at $t=4523903$, giving the base.
+
+\lead{Bounds for the step}
+Write $k=k_r$, $P=9^k$, $M=8P$, $K=M-\delta$ with
+$(\delta,e)=(1,0)$ or $(0,1)$. For $0\le z=y-M<P$ the excess
+updates to $F(z)+8-s(t-1)$, and injection from below is at most
+$8k+8$. Thus the excess is bounded by $\R_8(8k+16)$.
+At $k=10000$ this is at most $9^{20}$. For later $k=9^a$,
+\[
+ \R_8(8k+16)\le8k+\R_{16}(8a+16)\le8k+k/2 .
+\]
+Use \eqref{pivot}, then the $9^{851}$ bound when $a=10000$,
+and Lemma~\ref{reverse} for $a\ge9^{10000}$.
+All these bounds are less than $P$. Moreover, since
+$K+1-e\equiv0\bmod8$, on either branch
+\[
+ y'-(t-3)\equiv2(y-(t-2))\pmod8 .
+\]
+Thus after the first three steps we have $y\equiv t-2\bmod8$.
+
+\subsection{Two preparation intervals}
+Read $t=17P-n$, then $t=9P-n$, each for $0\le n<M$.
+Writing $n=jP+i$, $0\le j<8$, $0\le i<P$, the top parts of
+$t-1$ are $16-j$ and $8-j$, both of digit sum $8-j$.
+In either interval $s(t-1)=8k+8-s(n)$.
+Put $v=M-1-y$; the congruence above gives $v\equiv n\bmod8$.
+By complementation, $s(M-1-v)=8k+7-s(v)$ and the updates are
+\begin{align*}
+ 0\le v<M &: \quad v'=F(v)+1-s(n),\\
+ y<0 &: \quad v'=\delta+F(-1-y)+s(t-1+e),\\
+ z\ge0 &: \quad z'=F(z)-8k+s(n).
+\end{align*}
+Here $y\ge-8(k+2)$, since even in the preceding step the negative
+input, if any, was at least $-K/2$ and becomes nonnegative, and a
+new negative output has magnitude at most the cost.
+Consequently any reset or re-entry into $[0,M)$ starts at most at
+$24k$. The final positive-branch cost in each interval is 1.
+Put $p=\ce{\log(24k)}$, $H=9^p$, $J=9^{6p+1}$.
+Then $H^3<M/144$ and $(J+5002)(8k+9)<M/144$ since $H<216k$
+and $k\ge10000$. Re-entry at $n\ge J$ gives the late bound $H^3$.
+
+Apply the cap at the end of the first interval if the last $P$ clocks
+stay inside. Otherwise use the last re-entry if present.
+Thus the second interval starts with $0\le v\le M-M/144$, $y=-1$,
+or $z\ge0$. In the last case at $k=10000$ we need a sharper bound.
+The final $P$ steps in the first interval have $t-1=9P+i$ and hence
+excess coefficient 7. For the first $9^{50}$ such steps
+$s(i)\ge8(k-50)$, whereas $s(z)\le 168$ if $z\le9^{20}$.
+This forces entry below the floor 80016, allowing new injections
+there as well. Comparing the remaining suffix gives $z\le74772231$
+at $t=9P$.
+
+In the interior case Lemma~\ref{return} at time zero forces an upper
+exit no earlier than $J$. From $y=-1$ the reset gives a checkpoint at 1.
+An excess $z\ge0$ disappears in at most 1000 steps at $k=10000$:
+while present in those steps it decreases by at least $8k-120$.
+At later scales two steps suffice by the bound $8k+k/2$ and
+$s(z)\le8(\log k+2)$. If the new $v_i$ is below the diagonal,
+\texttt{early} propagates all $0\le v_i<i$ with $v_i\equiv i\bmod8$
+and $1\le i\le1000$ until a checkpoint or negative exit.
+Every exit is by time 5000 with value between $-40$ and 5100.
+After a negative exit, $0\le z\le39$ gives
+$v_{i+1}=8k-1-F(z)-s(i)\ge i+1$.
+Alignment is inherited even across resets. The resulting checkpoint
+is at most $8k+9$ and the upper exit must again be late.
+After exit use the late bound or the last-step bound. At $t=P$ either
+$y=-1$ or $w=-1-z=v\le H^3$.
+
+\subsection{Exact smaller copy}
+At $t=P-n$ the exceptional input $y=-1$ gives $w'=\delta+s(P-1+e)$
+on the first update. For $-P\le z<P$ we have
+\[
+ z'=\begin{cases}
+ F(z)+8-s(t-1)&z\ge0,\\
+ z+8k+7-s(-1-z)-s(t-1)&z<0 .
+ \end{cases}
+\]
+While negative, $w'=F(w)-7-s(n)$ and every re-entry has size at
+most $8k+1$. Thus $w\le H^9$ by the forward estimate at floor $H^3$.
+The positive bound persists. Both $1+H^9$ and the positive bound are
+at most $W(8k-1)<P$; at $k=10000$ use $p=6$, and thereafter
+$H<216k$. With $t=8P/9+u$ for $u=U(8k-1),\ldots,1$ we have
+$s(t-1)=8+s(u-1)$. Hence the update is exactly \eqref{signed}
+with state $z$, parameter $8k-1=L_r$ and $e=0$.
+The induction hypothesis forces agreement. This proves
+Proposition~\ref{desc}.\hfill$\square$
+
+
+\section{Physical blocks and their clocks}
+Now take $h=P_r=9^k$, $k=k_r$, $A=9^h$, $Q=A/9$,
+$c=A-8h-1$, $d=c-1$. Use $H=9^{\ce{\log(32h)}}$,
+$J=9^{6\log H+1}$. Then $H<288h$, $H^3+1<Q/162$,
+and $162(8h+9)(J+2)<Q$. We also have
+$\R_{14}(8k+16)\le h/2$ by Lemma~\ref{reverse}, using $9^{851}$
+when $k=10000$.
+
+\begin{lem}[Translated diagonal]\label{trans}
+If $v_{q+1}=F(v_q)-6-s(q)$ with $0\le v_q<A$ throughout
+$0\le q\le A$, then $v_A\le8Q+H^3$.
+\end{lem}
+\begin{proof}
+For $x_q=v_q-7Q$ we have $x_{q+1}-q-1\equiv2(x_q-q)\bmod8$
+throughout. Whenever $x_q\ge0$ we also have $x_q<2Q$ and
+$s(v_q)=7+s(x_q)$, so $x$ satisfies \eqref{diag}. No $q<2Q$
+can have $x_q\ge q$, by Lemma~\ref{return} at $2Q$: use the
+early clause for $q\le2$ and alignment from $q=3$ onward.
+For $q\ge2Q$ the strict lag is automatic.
+
+If $x$ stays nonnegative on $[Q-Q/9,Q]$, Lemma~\ref{cap} gives
+$x_Q\le Q-Q/162$. Otherwise $x_Q<0$ or the last re-entry was late
+and at most $8h$ by $G(7Q-1)$. Thus the same gap holds.
+Since the increase is at most $8h$, any subsequent crossing of
+$8Q$ occurs at $q=Q+t$ with $t\ge J$. The injected excess is at
+most $8h$. For $z=v-8Q\ge0$ at $q=lQ+t$, $1\le l\le8$, $0\le t<Q$,
+\[
+ z'=F(z)+(2-l)-s(t).
+\]
+On $l=1$ use late entry. Each subsequent block has constant extra
+cost $l-2\ge0$. Every block returns to at most $H$ if still above
+the pivot, and the peak is at most $H^3$. This proves the bound.
+\end{proof}
+
+Start a $T_d$-orbit at any point of $[0,8A^2]$. Its first overshoot
+at $8A^2$ is at most $d+8(2h+1)<A+8h+8$.
+The consecutive prefixes $8,9,10$ have digit sums $8,1,2$.
+In the three intervals of length $A^2$ the effective drifts are
+$c+7,c,c+1$. For drift $c+\epsilon$ write the relative position as
+$qA+y$, advancing the row index by one. The updates are
+\begin{align}
+ 0\le y<A &: \quad y'=F(y)+s(q)-8h-1+\epsilon,\label{pos}\\
+ -A\le y<0 &: \quad y'=y+s(q-1)-1+\epsilon-s(-1-y).\label{neg}
+\end{align}
+For the first sign take $(v,i)=(A-1-y,q)$ and for the second
+$(v,i)=(-1-y,q-1)$. Both yield $v'=F(v)+1-\epsilon-s(i)$.
+Use the rule for the interval containing the input.
+
+\lead{Boundary estimates}
+For $q<A$ the positive rule is $F(y)-1+\epsilon-s(A-1-q)$.
+If a nonnegative run starts at most at $8h+8$, then through row $A$
+its coordinates are at most $8h+h/2$. Apply \eqref{pivot} at $8h$:
+$s(8h)=8$, $G(8h-1)=8h+8k+6$, so the excess is bounded by
+$\R_{14}(8k+16)$.
+New negative entries satisfy $-1-y\le8h$. For $\epsilon\ge1$
+the negative coordinate obeys the forward comparison with cost
+$\epsilon-1$ and is bounded by $H^3$ when entered below $H$.
+A return to the positive side starts at most at $8h+8$.
+For $\epsilon=0$ the negative bound applies to entries at clocks
+at least $J$.
+
+\lead{First interval}
+Entry is in row zero or row one. Row one is already small.
+From row zero follow the positive complement $v$ while in $[0,A)$.
+If still inside through $A$, Lemma~\ref{trans} gives $y_A\ge Q-1-H^3$.
+An upper exit gives a small negative coordinate. A lower exit gives
+$y'\ge A$; subtract $A$ and advance one more row. This gives a small
+coordinate $-1-v'\le8h+8$, in row one of the next interval if row $A$
+was skipped. Otherwise the boundary estimates apply, ruling out a
+second skip. A negative value in row $A$ is still in the first interval.
+Apply \eqref{neg} once more. If $w'=-1-y'\ge0$ it is at most $H^3$
+and gives a row-zero start $A-1-w'$ in the next interval.
+If negative it gives a row-one start at most $8h+8$.
+Thus the middle interval starts only at
+\[
+ \begin{array}{ll}
+ q=0:& Q-1-H^3\le y<A\quad\text{or}\quad 0\le y\le8h+h/2,\\
+ q=1:& 0\le y\le8h+8.
+ \end{array}
+\]
+
+\lead{Middle interval}
+For a large start in row zero apply the early clause of
+Lemma~\ref{return} to the positive complement with $B=A$.
+The first negative coordinate occurs late since decreases are at most
+$8h+1$ per row. For a small row-zero start a nonnegative first output
+is at most $h/2+8(k+1)$ and becomes negative at the next step.
+For a row-one start the corresponding bound is $8(k+2)$.
+A negative entry at clock 2 therefore has $v_2\ge2$.
+In all cases of small entry we can start the negative branch at a
+checkpoint of clock 0, 1 or 2, except possibly $(i,v_i)=(1,0)$.
+Then $v_2=0$, $v_3=-1$, giving row 4 with $y=0$.
+The next step gives $v_4=8h-s(4)=8h-4$, an aligned checkpoint.
+This verifies the exact hypotheses needed in Lemma~\ref{return}.
+
+For the small starts an upper exit of the negative coordinate is
+therefore forced by clock $A$. Rewrite
+\[
+ (q+1)A-1-v'=qA-1-(v'-A).
+\]
+The repeated row has new coordinate $v'-A\le8h$ and late clock
+$q-1\ge J$, since the rise from at most $8h$ to $A$ takes at least
+$(A-8h)/(8h+1)$ steps. A second repetition is impossible.
+This formula also applies when the last negative input was in row $A$.
+The late and small-coordinate bounds give each orbit a visit to
+\[
+ 10A^2+y_0,\qquad -H^3-1\le y_0\le8h+h/2 .
+\]
+
+\lead{Last interval}
+At $10A^2+jA+y_j$ the first output for $j=0$ is $F(y_0)-8h$ on
+the nonnegative side and $y_0+8h-1-s(-1-y_0)$ on the negative side,
+using the preceding interval. Thus $-2H^3\le y_1\le8h$.
+For $1\le j<A$ put $t=A-j$. The rules become
+\[
+ y_{j+1}=\begin{cases}
+ F(y_j)-s(t-1)&y_j\ge0,\\
+ y_j+8h-s(-1-y_j)-s(t)&y_j<0.
+ \end{cases}
+\]
+The positive bound persists, and $-1-y$ on the negative side is at
+most $H^{12}$ by using floor $H^4$. This keeps the formulas valid
+and puts every state in the input range at $t=U(8h)$, since
+$1+H^{12}<W(8h)$. Proposition~\ref{desc} at $e=1$ gives a common
+point below $12A^2$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For any fixed external drift $e\ge0$ take a large enough scale
+that $d>e$, and put $L=2h+2$, $B=9^L$, $P=\sum_{i=0}^{d-e-1}9^i$.
+The first overshoot at $PB$ for any positive $T_e$-start below or
+at this boundary is at most $8(d-e+L)+e<8A^2$.
+On suffixes $0\le y<B$ the update at $PB+y$ is $PB+T_d(y)$.
+All the local inputs merge below $12A^2<B$. These boundaries are
+unbounded, proving the theorem. When $e>0$, zero reaches $e$.
+\end{proof}
+
+\section*{Scope of the computation}
+The files \texttt{verify.c}, \texttt{crosscheck.c} and \texttt{replay.py}
+implement the fixed finite inputs. The first checks all of them. The
+second independently constructs the full cumulative maximum through
+75 million inputs and uses backward propagation for the forward tests.
+The third revisits the local losses, the capped block, the early entries
+and the signed base. No output of the ternary or quinary verifiers is
+used. The method follows the general research note
+\texttt{uniform/GDRC\_02.tex}. The alignment arguments, induction and
+physical embedding require mathematical review separately from the
+finite runs. The result does not assert the general conjecture in other
+bases.
+\end{document}
