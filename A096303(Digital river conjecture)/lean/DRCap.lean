@@ -1,16 +1,46 @@
 /-
-  A096303 proof candidate, Lemmas 3 and 5: the forward process `asc` (moved from `DRCand`), the
-  late-start estimate, and Lemma 5 (`cap`: the diagonal recurrence on `[B/2, B]` ends at most
-  `7B/8`).
+  A096303 proof candidate, Lemmas 3 and 5: the forward process `asc`, the late-start estimate,
+  and the parts of Lemma 5 kept from the manuscript (admissible prefixes, `G(P − 1)`, the leaf
+  block below the diagonal). The cap itself is round 3, §8 (`DRMid`).
 -/
 import DRReturn
-import DRTables
-import DRDiagChecks
+import DRFwd
 
 namespace DR
 namespace Cand
 
 /-! ## Lemma 3 -/
+
+theorem seven_le_pow (q : Nat) (hq : 6 ≤ q) : 7 * q + 11 ≤ 2 ^ q := by
+  obtain ⟨j, rfl⟩ : ∃ j, q = 6 + j := ⟨q - 6, by omega⟩
+  clear hq
+  induction j with
+  | zero => decide
+  | succ j ih => rw [← Nat.add_assoc, Nat.pow_succ]; omega
+
+/-- Parameters of Lemma 3 at `p ≥ 16`: `p' = ⌈log₂(3p)⌉` (up to the exact power). -/
+theorem asc_params (p : Nat) (hp : 16 ≤ p) :
+    ∃ p', 2 ≤ p' ∧ p' + 1 ≤ p ∧ 3 * p < 2 ^ p' ∧ 7 * p' + 4 ≤ 3 * p := by
+  have h1 := @Nat.lt_log2_self (3 * p)
+  have h2 := Nat.log2_self_le (show 3 * p ≠ 0 by omega)
+  generalize Nat.log2 (3 * p) = q at h1 h2
+  have hq5 : 5 ≤ q := by
+    rcases Nat.lt_or_ge q 5 with h | h
+    · have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show q + 1 ≤ 5 by omega)
+      have : (2 : Nat) ^ 5 = 32 := by decide
+      omega
+    · exact h
+  have hqp : q + 2 < p := by
+    rcases Nat.lt_or_ge q (p - 2) with h | h
+    · omega
+    · have := Nat.pow_le_pow_right (show 0 < 2 by decide) h
+      have := lin_le_pow (p - 2) (by omega)
+      omega
+  refine ⟨q + 1, by omega, by omega, h1, ?_⟩
+  rcases Nat.lt_or_ge q 6 with h | h
+  · omega
+  · have := seven_le_pow q h; omega
+
 
 /-- **Lemma 3, induction step at `p ≥ 16`.** Pivot `P = 2^(3p−1)`, `J = 6p' + 2`: first
     crossing up to time `2^J`; on each `[2^j, 2^(j+1))` the excess over `P` is dominated by
@@ -129,12 +159,14 @@ theorem asc_step (p p' : Nat) (hp : 16 ≤ p) (h2 : 2 ≤ p')
     omega
 
 /-- **Lemma 3.** `H = 2^p`, `p ≥ 2` ⇒ `Z_i ≤ H³` for all `i`: strong induction on `p`;
-    the cases `p ≤ 15` are the `forward` checks (`asc_small`, `native_decide`). -/
+    the cases `p ≤ 15` are round 3, §5 (`asc_low`, `asc_mid`). -/
 theorem asc (p : Nat) (hp : 2 ≤ p) : ∀ i, ascRun (2 ^ p) i ≤ (2 ^ p) ^ 3 := by
   induction p using Nat.strongRecOn with
   | ind p ih =>
     by_cases h : p ≤ 15
-    · exact asc_small p hp h
+    · by_cases h5 : p ≤ 5
+      · exact asc_low p hp h5
+      · exact asc_mid p (by omega) h
     · obtain ⟨p', h2, hpp, h3, h7⟩ := asc_params p (by omega)
       exact asc_step p p' (by omega) h2 h3 h7 (ih p' (by omega) h2)
 
@@ -306,88 +338,7 @@ theorem leaf_below (V : Nat → Int) (m lo k n : Nat)
   have := hr c (by omega) hc2
   omega
 
-theorem capGo_snoc (g : Nat → Nat) (k M : Nat) : ∀ n j z,
-    capGo g k M (n + 1) j z = capStep g k M (j + n) (capGo g k M n j z) := by
-  intro n
-  induction n with
-  | zero => intro j z; rfl
-  | succ n ih =>
-    intro j z
-    show capGo g k M (n + 1) (j + 1) (capStep g k M j z) = _
-    rw [ih, show j + 1 + n = j + (n + 1) by omega]
-    rfl
-
-/-- **Eq. `mid` for `k = 16, 17`**: `v_{P+M} ≤ P + 3M/4`, from the capped recursion (`cap` check). -/
-theorem leaf_mid (V : Nat → Int) (m lo k n : Nat)
-    (hV : ∀ s, lo ≤ s → V (s + 1) = diagStep s (V s))
-    (hr : ∀ t, lo ≤ t → t ≤ 2 ^ m → 0 ≤ V t ∧ V t < ((2 ^ m : Nat) : Int))
-    (hlag : ∀ t, lo ≤ t → t ≤ 2 ^ m → V t < (t : Int) + 16)
-    (hk : k = 16 ∨ k = 17) (hn : Adm n) (hP : lo ≤ n * 2 ^ k) (hPM : n * 2 ^ k + 2 ^ k ≤ 2 ^ m) :
-    4 * V (n * 2 ^ k + 2 ^ k) ≤ 4 * ((n * 2 ^ k : Nat) : Int) + 3 * ((2 ^ k : Nat) : Int) := by
-  have hb := leaf_below V m lo k n hV hr hlag (by omega) (by omega) hn hP hPM
-  have hG := G_pred_adm n k hn (by omega)
-  have inv : ∀ j, j ≤ 2 ^ k → V (n * 2 ^ k + j) - ((n * 2 ^ k : Nat) : Int) ≤
-      capGo G k (2 ^ k) j 0 (-1) := by
-    intro j
-    induction j with
-    | zero =>
-      intro _
-      have := hb (n * 2 ^ k) (Nat.le_refl _) (by have := Nat.two_pow_pos k; omega)
-      simp only [Nat.add_zero, capGo]
-      omega
-    | succ j ih =>
-      intro hj
-      have ihj := ih (by omega)
-      rw [capGo_snoc, Nat.zero_add]
-      generalize capGo G k (2 ^ k) j 0 (-1) = z at ihj
-      have hst := hV (n * 2 ^ k + j) (by omega)
-      rw [← Nat.add_assoc, hst]
-      have hrx := hr (n * 2 ^ k + j) (by omega) (by omega)
-      have hbx := hb (n * 2 ^ k + j) (by omega) (by omega)
-      have hsj := s2_block n k j (by omega)
-      have hcap : j + 1 < 2 ^ k → V (n * 2 ^ k + j + 1) < ((n * 2 ^ k + j + 1 : Nat) : Int) :=
-        fun h => hb _ (by omega) (by omega)
-      rw [hst] at hcap
-      generalize V (n * 2 ^ k + j) = x at hrx hbx ihj hcap
-      -- the bound before capping
-      have hu : diagStep (n * 2 ^ k + j) x - ((n * 2 ^ k : Nat) : Int) ≤
-          (if z < 0 then (k : Int) - 1 else max ((k : Int) - 1) (1 + (G z.toNat : Int))) - s2 j := by
-        unfold diagStep
-        rw [hsj]
-        rcases Nat.lt_or_ge x.toNat (n * 2 ^ k) with hlt | hge
-        · have := step_le_G (show x.toNat ≤ n * 2 ^ k - 1 by omega)
-          unfold step at this
-          split <;> omega
-        · have hz : ¬ z < 0 := by omega
-          rw [if_neg hz]
-          have hyb := s2_block n k (x.toNat - n * 2 ^ k) (by omega)
-          rw [show n * 2 ^ k + (x.toNat - n * 2 ^ k) = x.toNat by omega] at hyb
-          have := step_le_G (show x.toNat - n * 2 ^ k ≤ z.toNat by omega)
-          unfold step at this
-          omega
-      unfold capStep
-      dsimp only
-      generalize (if z < 0 then (k : Int) - 1 else max ((k : Int) - 1) (1 + (G z.toNat : Int))) -
-        (s2 j : Int) = w at hu ⊢
-      by_cases hl : j + 1 = 2 ^ k
-      · rw [if_pos hl]; exact hu
-      · rw [if_neg hl]
-        have := hcap (by omega)
-        omega
-  have := inv (2 ^ k) (Nat.le_refl _)
-  have hleaf : CapLeaf k := by rcases hk with rfl | rfl; exact cap_16; exact cap_17
-  unfold CapLeaf at hleaf
-  omega
-
 /-! ## Late starts -/
-
-theorem FwdRet.up {c : Int} {H M j : Nat} (h : FwdRet c H M j) : ∀ j', j ≤ j' → FwdRet c H M j' := by
-  intro j' hj
-  obtain ⟨e, rfl⟩ : ∃ e, j' = j + e := ⟨j' - j, by omega⟩
-  clear hj
-  induction e with
-  | zero => exact h
-  | succ e ih => exact ih.double
 
 /-- **Late starts.** With a return of Lemma 3's process at exponent `J`, eq. `diag` written as
     `F(v) + 1 − s(j)` with clock `j ≥ 2^b`, `b ≥ J`, restarted from the floor `H`, stays below
@@ -459,236 +410,6 @@ theorem asc_fwd (p : Nat) (hp : 2 ≤ p) : FwdRet 0 (2 ^ p) ((2 ^ p) ^ 3) (6 * p
   refine ⟨fun k _ => ?_, ?_⟩
   · rw [← ascRun_eq]; exact asc p hp k
   · rw [← ascRun_eq]; exact asc_ret p _ hp (Nat.le_refl _)
-
-theorem fwd_mid (p : Nat) (h6 : 6 ≤ p) (h15 : p ≤ 15) : FwdRet 0 (2 ^ p) ((2 ^ p) ^ 3) (p + 6) := by
-  match p, h6, h15 with
-  | 6, _, _ => exact fwd_6.up _ (by decide)
-  | 7, _, _ => exact fwd_7.up _ (by decide)
-  | 8, _, _ => exact fwd_8.up _ (by decide)
-  | 9, _, _ => exact fwd_9.up _ (by decide)
-  | 10, _, _ => exact fwd_10.up _ (by decide)
-  | 11, _, _ => exact fwd_11.up _ (by decide)
-  | 12, _, _ => exact fwd_12.up _ (by decide)
-  | 13, _, _ => exact fwd_13.up _ (by decide)
-  | 14, _, _ => exact fwd_14.up _ (by decide)
-  | 15, _, _ => exact fwd_15.up _ (by decide)
-
-/-- Parameters of the late start in Lemma 5 (`k ≥ 18`): `H = 2^p > k + 1`, `H³ ≤ M/4`, and a
-    return exponent `J` with `J ≤ k − 4 − p`. -/
-theorem late_params (k : Nat) (hk : 18 ≤ k) : ∃ p J, 2 ≤ p ∧ k + 1 < 2 ^ p ∧ 3 * p + 2 ≤ k ∧
-    J + p + 4 ≤ k ∧ FwdRet 0 (2 ^ p) ((2 ^ p) ^ 3) J := by
-  have h1 := @Nat.lt_log2_self (k + 1)
-  have h2 := Nat.log2_self_le (show k + 1 ≠ 0 by omega)
-  generalize Nat.log2 (k + 1) = q at h1 h2
-  have hq4 : 4 ≤ q := by
-    rcases Nat.lt_or_ge q 4 with h | h
-    · have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show q + 1 ≤ 4 by omega)
-      have : (2 : Nat) ^ 4 = 16 := by decide
-      omega
-    · exact h
-  rcases Nat.lt_or_ge q 5 with h5 | h5
-  · have : q = 4 := by omega
-    subst this
-    exact ⟨5, 9, by decide, h1, by omega, by omega, fwd_5⟩
-  rcases Nat.lt_or_ge q 15 with h15 | h15
-  · have hq : 3 * q + 13 ≤ 2 ^ q := by
-      rcases Nat.lt_or_ge q 6 with h | h
-      · have : q = 5 := by omega
-        subst this; decide
-      · have := seven_le_pow q h; omega
-    exact ⟨q + 1, q + 7, by omega, h1, by omega, by omega, fwd_mid (q + 1) (by omega) (by omega)⟩
-  · have := lin_le_pow q (by omega)
-    exact ⟨q + 1, 6 * (q + 1) + 3, by omega, h1, by omega, by omega, asc_fwd (q + 1) (by omega)⟩
-
-/-! ## Lemma 5: the recursion `k ≥ 18` -/
-
-theorem pow_split (k a : Nat) (ha : a ≤ k) : 2 ^ k = 2 ^ a * 2 ^ (k - a) := by
-  rw [← Nat.pow_add, show a + (k - a) = k by omega]
-
-/-- **Eq. `mid` for `k ≥ 18`** from the result for `k − 2` on `[P + M/4, D]`, `D = P + M/2`
-    (prefix `4n + 1`): `v_D ≤ D − M/16`; the first crossing of `D` comes after `2^b` clocks
-    (`b = k − 4 − p`); afterwards every excess over `D` is bounded by the late start, `≤ H³ ≤ M/4`. -/
-theorem mid_step (V : Nat → Int) (m lo k n : Nat)
-    (hV : ∀ s, lo ≤ s → V (s + 1) = diagStep s (V s))
-    (hr : ∀ t, lo ≤ t → t ≤ 2 ^ m → 0 ≤ V t ∧ V t < ((2 ^ m : Nat) : Int))
-    (hk : 18 ≤ k) (hn : Adm n) (hP : lo ≤ n * 2 ^ k) (hPM : n * 2 ^ k + 2 ^ k ≤ 2 ^ m)
-    (IH : 4 * V (n * 2 ^ k + 2 ^ (k - 2) + 2 ^ (k - 2)) ≤
-      4 * ((n * 2 ^ k + 2 ^ (k - 2) : Nat) : Int) + 3 * ((2 ^ (k - 2) : Nat) : Int)) :
-    4 * V (n * 2 ^ k + 2 ^ k) ≤ 4 * ((n * 2 ^ k : Nat) : Int) + 3 * ((2 ^ k : Nat) : Int) := by
-  have hG := G_pred_adm n k hn (by omega)
-  obtain ⟨p, J, hp2, hkH, h3p, hJ, hR⟩ := late_params k hk
-  have hW : 2 ^ k = 16 * 2 ^ (k - 4) := by
-    rw [pow_split k 4 (by omega)]
-  have hW2 : 2 ^ (k - 2) = 4 * 2 ^ (k - 4) := by
-    rw [pow_split (k - 2) 2 (by omega), show k - 2 - 2 = k - 4 by omega]
-  have hW1 : 2 ^ (k - 1) = 8 * 2 ^ (k - 4) := by
-    rw [pow_split (k - 1) 3 (by omega), show k - 1 - 3 = k - 4 by omega]
-  have hbp : 2 ^ (k - 4 - p) * 2 ^ p = 2 ^ (k - 4) := by
-    rw [← Nat.pow_add, show k - 4 - p + p = k - 4 by omega]
-  have hH3 : (2 ^ p) ^ 3 ≤ 2 ^ (k - 2) := by
-    rw [← Nat.pow_mul]; exact Nat.pow_le_pow_right (by decide) (by omega)
-  have hj0 : 1 ≤ 2 ^ (k - 4 - p) := Nat.two_pow_pos _
-  have hjk : 2 ^ (k - 4 - p) * (k + 2) ≤ 2 ^ (k - 4) := by
-    rw [← hbp]; exact Nat.mul_le_mul_left _ (by omega)
-  have hjk' : 2 ^ (k - 4 - p) * (k + 2) = 2 ^ (k - 4 - p) * (k + 1) + 2 ^ (k - 4 - p) := Nat.mul_succ _ _
-  have sP : ∀ y, y < 2 ^ k → s2 (n * 2 ^ k + y) = s2 n + s2 y := fun y hy => s2_prefix n k y hy
-  have sD : ∀ x, x < 2 ^ (k - 1) → s2 (n * 2 ^ k + 2 ^ (k - 1) + x) = s2 n + 1 + s2 x := by
-    intro x hx
-    have h2k : 2 * 2 ^ (k - 1) = 2 ^ k := by omega
-    have e : n * 2 ^ k + 2 ^ (k - 1) + x = (2 * n + 1) * 2 ^ (k - 1) + x := by
-      rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm 2 n, Nat.mul_assoc, h2k]
-    rw [e, s2_prefix (2 * n + 1) (k - 1) x hx, s2_odd]
-  generalize n * 2 ^ k = P at hP hPM IH hG sP sD ⊢
-  have hLS : ∀ i, fwdRun 1 (2 ^ p) (2 ^ (k - 4 - p)) i (2 ^ p) ≤ (2 ^ p) ^ 3 := by
-    intro i
-    have := late_start (2 ^ p) _ J hR i (k - 4 - p) 0 (by omega) (Nat.two_pow_pos _)
-    rwa [Nat.add_zero] at this
-  generalize 2 ^ (k - 4 - p) = j0 at hbp hj0 hjk hjk' hLS
-  -- before the first crossing of `D = P + 2^(k−1)`
-  have pre : ∀ j, j ≤ j0 → V (P + 2 ^ (k - 1) + j) + ((2 ^ (k - 4) : Nat) : Int) ≤
-      ((P + 2 ^ (k - 1) : Nat) : Int) + ((j * (k + 1) : Nat) : Int) := by
-    intro j
-    induction j with
-    | zero =>
-      intro _
-      rw [show P + 2 ^ (k - 1) + 0 = P + 2 ^ (k - 2) + 2 ^ (k - 2) by omega]
-      simp only [Nat.zero_mul]
-      omega
-    | succ j ih =>
-      intro hj
-      have ihj := ih (by omega)
-      have hmul : (j + 1) * (k + 1) = j * (k + 1) + (k + 1) := Nat.succ_mul _ _
-      have hlt : (j + 1) * (k + 1) ≤ j0 * (k + 1) := Nat.mul_le_mul_right _ hj
-      have hst := hV (P + 2 ^ (k - 1) + j) (by omega)
-      rw [show P + 2 ^ (k - 1) + (j + 1) = P + 2 ^ (k - 1) + j + 1 by omega, hst]
-      have hrx := hr (P + 2 ^ (k - 1) + j) (by omega) (by omega)
-      have hsj := sD j (by omega)
-      unfold diagStep
-      rw [hsj]
-      generalize V (P + 2 ^ (k - 1) + j) = x at ihj hrx
-      rcases Nat.lt_or_ge x.toNat P with hlt' | hge
-      · have := step_le_G (show x.toNat ≤ P - 1 by omega)
-        unfold step at this
-        omega
-      · have hyb := sP (x.toNat - P) (by omega)
-        rw [show P + (x.toNat - P) = x.toNat by omega] at hyb
-        have := s2_le_of_lt_pow k (x.toNat - P) (by omega)
-        omega
-  have hcross : V (P + 2 ^ (k - 1) + j0) < ((P + 2 ^ (k - 1) : Nat) : Int) := by
-    have := pre j0 (Nat.le_refl _); omega
-  -- after it: domination by the late start
-  have main : ∀ i, j0 + i ≤ 2 ^ (k - 1) →
-      ((P + 2 ^ (k - 1) : Nat) : Int) ≤ V (P + 2 ^ (k - 1) + (j0 + i)) →
-      V (P + 2 ^ (k - 1) + (j0 + i)) - ((P + 2 ^ (k - 1) : Nat) : Int) ≤
-        (fwdRun 1 (2 ^ p) j0 i (2 ^ p) : Int) := by
-    intro i
-    induction i with
-    | zero => intro _ h; rw [Nat.add_zero] at h; omega
-    | succ i ih =>
-      intro hi hge
-      have hY := hLS i
-      have hadd : fwdRun 1 (2 ^ p) j0 (i + 1) (2 ^ p) =
-          fstep 1 (2 ^ p) (j0 + i) (fwdRun 1 (2 ^ p) j0 i (2 ^ p)) := by
-        rw [fwdRun_add 1 (2 ^ p) i j0 1]; rfl
-      rw [hadd]
-      have ihi := ih (by omega)
-      generalize fwdRun 1 (2 ^ p) j0 i (2 ^ p) = Y at ihi hY
-      have hst := hV (P + 2 ^ (k - 1) + (j0 + i)) (by omega)
-      rw [show P + 2 ^ (k - 1) + (j0 + (i + 1)) = P + 2 ^ (k - 1) + (j0 + i) + 1 by omega, hst] at hge ⊢
-      have hrx := hr (P + 2 ^ (k - 1) + (j0 + i)) (by omega) (by omega)
-      have hsj := sD (j0 + i) (by omega)
-      unfold diagStep at hge ⊢
-      rw [hsj] at hge ⊢
-      unfold fstep
-      generalize V (P + 2 ^ (k - 1) + (j0 + i)) = x at ihi hrx hge ⊢
-      rcases Nat.lt_or_ge x.toNat (P + 2 ^ (k - 1)) with hlt | hgeD
-      · rcases Nat.lt_or_ge x.toNat P with hlt' | hgeP
-        · have := step_le_G (show x.toNat ≤ P - 1 by omega)
-          unfold step at this
-          omega
-        · have hyb := sP (x.toNat - P) (by omega)
-          rw [show P + (x.toNat - P) = x.toNat by omega] at hyb
-          have := s2_le_of_lt_pow k (x.toNat - P) (by omega)
-          omega
-      · have he := ihi (by omega)
-        have hxb := sD (x.toNat - (P + 2 ^ (k - 1))) (by omega)
-        rw [show P + 2 ^ (k - 1) + (x.toNat - (P + 2 ^ (k - 1))) = x.toNat by omega] at hxb
-        have := step_le_G (show x.toNat - (P + 2 ^ (k - 1)) ≤ Y by omega)
-        unfold step at this
-        omega
-  -- the end of the block
-  have hend : P + 2 ^ (k - 1) + (j0 + (2 ^ (k - 1) - j0)) = P + 2 ^ k := by omega
-  by_cases hx : ((P + 2 ^ (k - 1) : Nat) : Int) ≤ V (P + 2 ^ k)
-  · have h1 := main (2 ^ (k - 1) - j0) (by omega) (by rw [hend]; exact hx)
-    rw [hend] at h1
-    have := hLS (2 ^ (k - 1) - j0)
-    omega
-  · omega
-
-/-- **Eq. `mid`** for every `k ≥ 16` and admissible `n`: induction on `k` in steps of two. -/
-theorem mid_all (V : Nat → Int) (m lo : Nat)
-    (hV : ∀ s, lo ≤ s → V (s + 1) = diagStep s (V s))
-    (hr : ∀ t, lo ≤ t → t ≤ 2 ^ m → 0 ≤ V t ∧ V t < ((2 ^ m : Nat) : Int))
-    (hlag : ∀ t, lo ≤ t → t ≤ 2 ^ m → V t < (t : Int) + 16) :
-    ∀ k, 16 ≤ k → ∀ n, Adm n → lo ≤ n * 2 ^ k → n * 2 ^ k + 2 ^ k ≤ 2 ^ m →
-      4 * V (n * 2 ^ k + 2 ^ k) ≤ 4 * ((n * 2 ^ k : Nat) : Int) + 3 * ((2 ^ k : Nat) : Int) := by
-  intro k
-  induction k using Nat.strongRecOn with
-  | ind k ih =>
-  intro hk n hn hP hPM
-  by_cases hk2 : k ≤ 17
-  · exact leaf_mid V m lo k n hV hr hlag (by omega) hn hP hPM
-  · have h4 : 4 * 2 ^ (k - 2) = 2 ^ k := by
-      rw [pow_split k 2 (by omega)]
-    have e1 : (4 * n + 1) * 2 ^ (k - 2) = n * 2 ^ k + 2 ^ (k - 2) := by
-      rw [Nat.add_mul, Nat.one_mul, Nat.mul_comm 4 n, Nat.mul_assoc, h4]
-    have := ih (k - 2) (by omega) (by omega) (4 * n + 1) (adm_four hn) (by rw [e1]; omega)
-      (by rw [e1]; omega)
-    rw [e1] at this
-    exact mid_step V m lo k n hV hr (by omega) hn hP hPM this
-
-/-- The run of eq. `diag` started from `v` at clock `a`, indexed by the clock. -/
-def runFrom (a : Nat) (v : Int) (t : Nat) : Int := diagRun a (t - a) v
-
-theorem runFrom_step (a : Nat) (v : Int) (s : Nat) (hs : a ≤ s) :
-    runFrom a v (s + 1) = diagStep s (runFrom a v s) := by
-  unfold runFrom
-  rw [show s + 1 - a = (s - a) + 1 by omega, diagRun_add, show a + (s - a) = s by omega]
-  rfl
-
-/-- **Lemma 5 (cap).** `m ≥ 32`; if `0 ≤ v_i < B` for `B/2 ≤ i ≤ B`, then `v_B ≤ 7B/8`. -/
-theorem cap_of (m : Nat) (v : Int) (hm : 32 ≤ m)
-    (hin : ∀ j, j ≤ 2 ^ m / 2 →
-      0 ≤ diagRun (2 ^ m / 2) j v ∧ diagRun (2 ^ m / 2) j v < (2 ^ m : Nat)) :
-    8 * diagRun (2 ^ m / 2) (2 ^ m / 2) v ≤ 7 * ((2 ^ m : Nat) : Int) := by
-  have hh : 2 ^ m = 2 * 2 ^ (m - 1) := by
-    rw [pow_split m 1 (by omega)]
-  have hdiv : 2 ^ m / 2 = 2 ^ (m - 1) := by omega
-  rw [hdiv] at hin ⊢
-  have hV := runFrom_step (2 ^ (m - 1)) v
-  have hr : ∀ t, 2 ^ (m - 1) ≤ t → t ≤ 2 ^ m →
-      0 ≤ runFrom (2 ^ (m - 1)) v t ∧ runFrom (2 ^ (m - 1)) v t < ((2 ^ m : Nat) : Int) :=
-    fun t h1 h2 => hin (t - 2 ^ (m - 1)) (by omega)
-  have hlag : ∀ t, 2 ^ (m - 1) ≤ t → t ≤ 2 ^ m → runFrom (2 ^ (m - 1)) v t < (t : Int) + 16 := by
-    intro t h1 h2
-    apply Int.not_le.mp
-    intro hv
-    rcases Nat.lt_or_ge t (2 ^ m) with ht | ht
-    · obtain ⟨c, hc1, hc2, hc3, -⟩ := return_from (runFrom (2 ^ (m - 1)) v) m t
-        (fun s hs => hV s (by omega))
-        (fun Q => no_exception _ m t Q (fun s hs => hV s (by omega)) (Or.inr hv)) ht (by omega)
-        (hr t h1 h2).2
-      have := hr c (by omega) hc2
-      omega
-    · have := hr t h1 h2
-      omega
-  have := mid_all _ m (2 ^ (m - 1)) hV hr hlag (m - 1) (by omega) 1 adm_one (by omega) (by omega)
-  have e : runFrom (2 ^ (m - 1)) v (1 * 2 ^ (m - 1) + 2 ^ (m - 1)) =
-      diagRun (2 ^ (m - 1)) (2 ^ (m - 1)) v := by
-    unfold runFrom
-    rw [show 1 * 2 ^ (m - 1) + 2 ^ (m - 1) - 2 ^ (m - 1) = 2 ^ (m - 1) by omega]
-  rw [e] at this
-  omega
 
 end Cand
 end DR

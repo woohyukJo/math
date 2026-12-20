@@ -28,7 +28,7 @@ import DRCand
 #print axioms DR.Cand.fwdOk_sound
 -- Lemma 2 table (native_decide: Lean.ofReduceBool expected)
 #print axioms DR.Cand.revlem_table
-#print axioms DR.Cand.asc_small
+#print axioms DR.Cand.asc_low
 #print axioms DR.Cand.revlem_mid
 #print axioms DR.Cand.revlem_large
 #print axioms DR.Cand.special
@@ -47,8 +47,8 @@ import DRCand
 #print axioms DR.Cand.short_small
 #print axioms DR.Cand.early_all
 #print axioms DR.Cand.inv_table
-#print axioms DR.Cand.cap_16
-#print axioms DR.Cand.cap_17
+#print axioms DR.Cand.fwd36
+#print axioms DR.Cand.asc_mid
 -- Lemma 4, stage 4c (proved; native checks: carry, short, inverse table)
 #print axioms DR.Cand.frame_unique
 #print axioms DR.Cand.priority_pass
@@ -57,10 +57,12 @@ import DRCand
 #print axioms DR.Cand.return_diag
 -- Lemma 5, stage 4d (proved; native checks: cap, forward tables, and Lemma 4's)
 #print axioms DR.Cand.G_pred_adm
-#print axioms DR.Cand.leaf_mid
+#print axioms DR.Cand.leaf13
+#print axioms DR.Cand.mid_gen
+#print axioms DR.Cand.cap_4096
 #print axioms DR.Cand.late_start
 #print axioms DR.Cand.asc_ret
-#print axioms DR.Cand.mid_step
+#print axioms DR.Cand.mid_all
 #print axioms DR.Cand.cap
 -- Section 5.2, stage 5a (proved)
 #print axioms DR.Cand.phys_step

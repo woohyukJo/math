@@ -4,7 +4,7 @@
 -/
 import DRTables
 import DRDiagChecks
-import DRCap
+import DRMid
 
 namespace DR
 namespace Cand
@@ -273,7 +273,7 @@ theorem cap (m : Nat) (v : Int) (hm : 32 ≤ m)
     (hin : ∀ j, j ≤ 2 ^ m / 2 →
       0 ≤ diagRun (2 ^ m / 2) j v ∧ diagRun (2 ^ m / 2) j v < (2 ^ m : Nat)) :
     8 * diagRun (2 ^ m / 2) (2 ^ m / 2) v ≤ 7 * ((2 ^ m : Nat) : Int) :=
-  cap_of m v hm hin
+  cap_of m v (by omega) hin
 
 end Cand
 end DR

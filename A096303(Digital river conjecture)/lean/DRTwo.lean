@@ -3,7 +3,8 @@
   has digit sum `c`, where both branches follow eq. `diag`; positive and negative excursions;
   the strengthened late start; the general phases of the two intervals.
 -/
-import DRCap
+import DRMid
+import DRDiagChecks
 namespace DR
 namespace Cand
 
