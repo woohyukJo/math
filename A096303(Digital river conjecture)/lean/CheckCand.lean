@@ -79,8 +79,12 @@ import DRCand
 #print axioms DR.Cand.two_common
 #print axioms DR.Cand.two_intervals
 -- Proposition 7 and the theorem
-#print axioms DR.Cand.base_window
-#print axioms DR.Cand.prop_final
+#print axioms DR.Cand.R3.at1930
+#print axioms DR.Cand.IntA.first
+#print axioms DR.Cand.IntA.second
+#print axioms DR.Cand.IntB.final
+#print axioms DR.Cand.base_traj
+#print axioms DR.Cand.hand_final
 #print axioms DR.Cand.base_4096
 #print axioms DR.Cand.descent_step_e
 #print axioms DR.Cand.descent

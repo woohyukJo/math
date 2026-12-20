@@ -38,16 +38,7 @@ lean_lib DRCarry where
 lean_lib DRFwd where
 
 @[default_target]
-lean_lib DRBaseKernel where
-
-@[default_target]
-lean_lib DRBaseProp where
-
-@[default_target]
-lean_lib DRBaseSound where
-
-@[default_target]
-lean_lib DRBaseChain where
+lean_lib DRBaseHand where
 
 @[default_target]
 lean_lib DRBase where

@@ -9,7 +9,6 @@ Lean 4로 형식화한 것. 아래 경로와 명령은 모두 이 폴더 기준�
   - `DRCand.lean` 과 그 아래 `DRSigned`·`DRDescent`·`DRBase`·`DRTwo`·`DRMid`·`DRCap`·`DRReturn` 등:
     증명 후보 형식화 (sorry·native_decide 없음, 공리는 propext·Classical.choice·Quot.sound).
     round 3(`original(astra)/improvement_attempts/round3`)의 논증을 따른다.
-  - `tools/gen_base.py`: 바닥 P₀(4096)의 커널 검사 파일 `DRBaseProp.lean`·`DRBaseChain.lean` 생성기
   - `DRPhase`·`DRCert`·`DRLap`·`DRDensity`: 이전 작업(환원 정리, 증서 등), 후보 증명은 쓰지 않음
 - `original(astra)/`: 처음 받은 원문 (수정하지 않고 보관). `A096303_candidate.tex`(증명 후보), `verify.py`(유한 검사),
   `improvement_attempts/round3/`(유한 표 없이 논리로 닫은 3차 개선안)
@@ -19,7 +18,7 @@ Lean 4로 형식화한 것. 아래 경로와 명령은 모두 이 폴더 기준�
 
 ## 명령 (lean/ 에서)
 - 빌드: `lake build` (Bash 에서는 먼저 `export PATH="$HOME/.elan/bin:$PATH"`)
-- 공리·sorry 검사 (최종 정리 `A096303.statement` 포함): `bash check.sh` (전체 빌드는 `DRBaseProp` 때문에 7분쯤)
+- 공리·sorry 검사 (최종 정리 `A096303.statement` 포함): `bash check.sh`
   결과는 `lean/axioms.txt`(Check.lean), `lean/axioms_cand.txt`(CheckCand.lean)에 저장되고 함께 커밋한다.
 - 후보 형식화 세부 공리 보고: `lake env lean CheckCand.lean`
 - 유한 검사 (이 폴더에서): `python -O` 없이 `python "original(astra)/verify.py"` (단언문이 켜져 있어야 함)
