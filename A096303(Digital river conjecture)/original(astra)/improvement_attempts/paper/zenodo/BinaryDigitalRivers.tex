@@ -1,0 +1,1184 @@
+% Copyright (c) 2026 Woohyuk Cho. Manuscript and TeX source: CC BY 4.0.
+% Companion proof and code: MIT. See the included LICENSE file.
+% Standalone preprint. Use Tectonic or run pdfLaTeX twice.
+% Companion formalization in A096303-Lean.zip, Lean 4.19.0.
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[a4paper,textwidth=154mm,top=28mm,bottom=29mm,headsep=7mm,headheight=13pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage{lmodern}
+\definecolor{links}{HTML}{123D5B}
+\usepackage[unicode,colorlinks,linkcolor=links,citecolor=links,urlcolor=links,
+  pdftitle={Coalescence of binary digital rivers},
+  pdfsubject={The conjecture in OEIS A096303},
+  pdfkeywords={binary digit sum, digital rivers, digitaddition, coalescence, Lean 4}]{hyperref}
+\urlstyle{same}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\widowpenalty=9500
+\clubpenalty=9500
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\numberwithin{equation}{section}
+\newcommand{\lead}[1]{\par\smallskip\noindent\emph{#1.}\enspace}
+\newcommand{\bits}{\operatorname{bits}}
+\newcommand{\R}{\mathcal R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\fl}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\seq}[1]{\href{https://oeis.org/#1}{\textup{#1}}}
+\newcommand{\code}[1]{\texttt{#1}}
+\title[Coalescence of binary digital rivers]{Coalescence of binary digital rivers}
+\author[Woohyuk Cho]{Woohyuk Cho}
+\address{Yonsei University}
+\email{woosng753@gmail.com}
+\thanks{Yonsei University. \href{https://orcid.org/0009-0006-4112-4458}{ORCID 0009-0006-4112-4458}.}
+\thanks{Proof development, formalization and writing were assisted by OpenAI tools.}
+\thanks{\copyright\ 2026 Woohyuk Cho. Text and \LaTeX{} source under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Code under \href{https://opensource.org/license/mit}{MIT}}
+\hypersetup{pdfauthor={Woohyuk Cho}}
+\date{20 December 2026}
+\subjclass[2020]{Primary 11A63. Secondary 11B37, 68V20}
+\keywords{Binary digit sum, digital river, orbit intersection, Lean 4}
+\begin{document}
+\begin{abstract}
+We prove that adding the binary digit sum repeatedly to any positive
+integer eventually gives a term of the orbit of 1. This settles the
+conjecture in OEIS \seq{A096303}. We bound the first joining time and
+the location of a common point for all starts up to a given cutoff.
+The qualitative theorem is formalized in Lean~4.
+\end{abstract}
+\maketitle
+
+\section{Main results}\label{intro}
+Let $s(n)$ count the ones in the binary expansion of $n$, and put
+$F(n)=n+s(n)$. The orbit $x,F(x),F^2(x),\ldots$ is called a binary digital river.
+Two rivers meet if they share a term.
+
+\begin{thm}\label{main}
+For every integer $x\ge1$ there exist $i,j\ge0$ such that
+\[
+                     F^i(x)=F^j(1).
+\]
+\end{thm}
+The two times can differ. For instance, $4$ reaches $5$ in one step,
+whereas $1$ takes three. Once the rivers meet, their tails coincide.
+
+\subsection*{Proof idea}
+It suffices to find arbitrarily large $N$ for which all starts up to
+$N$ visit a single point. We arrange three consecutive binary blocks.
+\begin{enumerate}
+\item \textit{Bring the orbits together.} Divide the first two blocks into
+rows. The distance $v_i$ from a row's right endpoint obeys
+$v_{i+1}=F(v_i)+1-s(i)$. Comparing it with the exact solution
+$v_i=i$ brings every orbit near the start of the third block.
+\item \textit{Reduce the scale.} The third block gives a recurrence for the signed
+displacement $y$. Above the initial scale, the recurrence at $K$
+contains a copy of itself at $\log_2 K-1$.
+\item \textit{Force agreement.} At $K=4096$, the shifted coordinate $z=y-K$
+enters $[-5,5]$. Five updates with digit sums $6,7,6,7,7$ send
+every such $z$ to 1. The descent propagates this agreement to
+all larger scales in the construction.
+\end{enumerate}
+
+\subsection*{Quantitative consequences}
+Set $T_b(x)=F(x)+b$. Write $a(n)$ for the first time the river of
+$n$ reaches the river of 1. All logarithms are to base two.
+\begin{thm}\label{rate}
+For each fixed integer $b\ge0$ and all sufficiently large integers
+$X$, the $T_b$-orbits from $1,\ldots,X$ visit a common point $J_X$ with
+\begin{equation}\label{height}
+ X\le J_X\le X+O_b\!\left(\frac{X\log\log X}{\sqrt{\log X}}\right).
+\end{equation}
+\end{thm}
+\begin{cor}\label{time}
+The joining time satisfies
+$\displaystyle a(n)=O\!\left(\frac{n\log\log n}{(\log n)^{3/2}}\right)$.
+\end{cor}
+% END_ONE_PAGE
+\clearpage
+
+\subsection{The conjecture}
+The orbit of 1 is \seq{A010062} in the On-Line Encyclopedia of
+Integer Sequences~\cite{broukhis}. In 2004, Earls~\cite{earls}
+conjectured in \seq{A096303} that every positive starting value
+eventually reaches it. Writing $\N=\{0,1,2,\ldots\}$, we can now
+define the sequence for all $n\ge1$ by
+\[
+ a(n)=\min\{i\in\N:\ F^i(n)=F^j(1)\ \text{for some }j\in\N\}.
+\]
+Theorem~\ref{main} also gives pairwise coalescence. Given two meeting
+points on the orbit of 1, both rivers pass through the later point.
+At zero drift the positive start condition matters, since 0 is fixed.
+For $b>0$, Theorem~\ref{rate} includes the start 0 once $X\ge b$
+because $T_b(0)=b$.
+
+\subsection{Related work}
+Stolarsky~\cite{stolarsky} studied the same binary iteration under
+the name \emph{digitaddition series}. For each fixed positive start,
+the term of index $m$ is asymptotic to $\tfrac12m\log m$.
+Agreement of these growth rates leaves open whether the two sets of
+values intersect. A related local question asks how many integers
+generate a prescribed value in one step. Alekseyev and
+Sloane~\cite{junction} studied this multiplicity for arbitrary bases.
+Here the absence of particular small values from the image of $F$
+enters both the base case and the analysis of carries.
+
+The term \emph{digital river} occurs in the 1999 British Informatics
+Olympiad~\cite{bio} for the decimal iteration. A general conjecture
+recorded on MathOverflow~\cite{moo} uses doubling on residues
+modulo one less than the radix. In radix two the modulus is 1,
+so this obstruction is vacuous. The present proof concerns the
+binary iteration. The subscript in $T_b$ denotes a drift throughout.
+
+\subsection{Outline of the proof}
+The issue is to make the orbits cross a prescribed large interval at
+the same point while allowing different arrival times. For $A=2^h$
+we choose three consecutive intervals of width $A^2$, each divided
+into $A$ rows of width $A$. Their high digits contribute successively
+$c,c,c+1$ to the step, where $c=A-h-1$. The first two intervals use
+the same dynamics. They have different tasks because the first already
+restricts the input to the second.
+\begin{center}
+\small
+\begin{tabular}{@{}cll@{}}
+\toprule
+Interval & Prefix contribution & Conclusion\\
+\midrule
+First  & $c$   & Two possible ranges for entry into the next block\\
+Second & $c$   & A narrow interval of signed displacements\\
+Third  & $c+1$ & A common endpoint for all those displacements\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sections~\ref{rev}--\ref{forward} establish comparison bounds.
+Sections~\ref{carry}--\ref{cap} prove the return and endpoint estimates
+for the first two intervals. Sections~\ref{signed}--\ref{induction}
+treat the signed recurrence in the third. Its key feature is an exact
+copy of the recurrence at a smaller parameter, preserved even when
+the displacement changes sign. Section~\ref{physical} places the
+three intervals in the original orbit problem, and
+Section~\ref{rateSec} places them near a prescribed cutoff.
+The final section describes the scope of the Lean verification.
+
+\section{Notation and a local identity}\label{plan}
+We use integer intervals unless otherwise specified.
+For a positive integer $m$ write $\bits(m)=1+\fl{\log m}$.
+A primed variable denotes the output of a single step.
+
+Two recurrences will be needed. First, when a point lies in a row
+of width $A$ at distance $y$ from its left endpoint, its complementary
+coordinate $v=A-1-y$ will satisfy
+\begin{equation}\label{diag}
+ v_{i+1}=F(v_i)+1-s(i).
+\end{equation}
+Here $i$ increases by one with each step. The diagonal $v_i=i$ is
+an exact solution. A passage across a large power of two can take a
+trajectory from above to below the diagonal in one step.
+
+Second, the final interval uses a decreasing index $t$ and a signed
+coordinate, with rules given in \eqref{rule}. The parameters form
+the sequence
+\[
+ K_0=11,\qquad K_{r+1}=2^{K_r+1}.
+\]
+We start the proof at $K_1=4096$. The term $K_0$ just specifies the
+exponent at this first scale. For $r\ge2$ we will identify a copy of
+the smaller recurrence inside the one at $K_r$.
+
+\subsection{Comparison by a running maximum}
+Since $F(7)=10>9=F(8)$, we use $G(x)=\max_{0\le y\le x}F(y)$.
+For $q\ge0$ and $0\le z<2^a$,
+\[
+\begin{aligned}
+ s(q2^a+z)&=s(q)+s(z),& s(2^a-1-z)&=a-s(z),\\
+ F(2^a+z)&=2^a+1+F(z),& F(2^a-1-z)&=2^a+a-1-F(z).
+\end{aligned}
+\]
+In particular $G(2^a-1)=2^a+a-1$. For all $z\ge0$,
+\begin{equation}\label{pivot}
+ G(2^a+z)\le 2^a+\max\{a-1,1+G(z)\}.
+\end{equation}
+Indeed $s(2^a+w)\le1+s(w)$, even when there is a carry. For a positive
+multiple $P$ of $2^a$ we have the exact identity
+\[
+ G(P+z)=\max\{G(P-1),P+s(P)+G(z)\}\qquad(0\le z<2^a).
+\]
+We call a digit sum subtracted in an update a \emph{cost}. A \emph{floor}
+is a lower bound enforced by taking a maximum after each update.
+
+\subsection{The last five steps at the initial scale}\label{fold}
+Consider the two maps
+\[
+ S(x)=\begin{cases}F(x)-5&x\ge0,\\5-F(-1-x)&x<0,\end{cases}
+ \qquad T(x)=S(x)+1.
+\]
+These will arise in Section~\ref{base} when the increasing index has
+digit sum 6 or 7.
+\begin{lem}[Five-step identity]\label{foldlemma}
+For $I=[-5,5]\cap\mathbb Z$,
+\[
+ \boxed{(T\circ T\circ S\circ T\circ S)(x)=1\quad(x\in I).}
+\]
+\end{lem}
+\begin{proof}
+\lead{Missing values}
+For $0\le r\le5$ write $r=2b+d$, $d\in\{0,1\}$. Since $b\le2$,
+\[
+ F(r)=2b+[b>0]+2d,
+\]
+where brackets denote an indicator. The values lie between 0 and 7 and
+omit 1, 4 and 6. Only 1 maps to 2, only 0 maps to 0, and $F(3)=F(4)=5$.
+Consequently
+\[
+ \begin{gathered}
+ S(I)\subseteq I\setminus\{-4,-1,1,4\},\\
+ S(x)=-3\ \Longrightarrow\ x=1,\qquad S(x)=5\ \Longrightarrow\ x=-1
+ \quad(x\in I).
+ \end{gathered}
+\]
+
+\lead{Pairing the steps}
+Set $D=T\circ S$ and $A=\{-4,3,4\}$. The two preimages just identified
+are absent from $S(I)$, so $S^2(I)$ also omits $-3$ and 5. Adding 1 gives
+$D(I)\subseteq A\cup\{-1,1\}$. On $A$ we have $S=0$, whence
+$D(A)=\{-4\}$. Also $S(-1)=5$, $S(1)=-3$ and $S(5)=S(-3)=2$,
+so $D(\{-1,1\})=\{3\}$. Thus $D^2(I)\subseteq A$ and $T(A)=\{1\}$.
+\end{proof}
+
+\section{Barriers for decreasing clocks}\label{rev}
+Fix integers $H\ge2$ and $b$. At depth $n$, start at $x=H$ and apply
+\[
+ x\gets\max\{H,G(x)+b-s(i)\},\qquad i=2^n-1,\ldots,0.
+\]
+Let $\R_b(H)$ be the supremum over all depths and times, including the
+start. Each update is monotone in the state, floor and coefficient. A
+contiguous segment started at or below $H$ is dominated by the full run at
+the same times. The same holds for repeated restarts below the floor.
+At depth $n+1$ the first half is a depth-$n$ run at $b-1$ and the second
+half uses $b$, since the clock has one extra leading bit in the first half.
+
+\lead{Barrier principle}
+Suppose $B\ge H+1$, $G(B)\le B+a$ and $G(B-1)\le B+1$, with $a\ge1$.
+At coefficient zero split the decreasing index as $i=q2^a+j$. If $q>0$, a block
+entered at or below $B$ ends at or below $B$. Its first cost is at least
+$a+1$, bringing the state to at most $B-1$. The cost stays at least 2
+while $j>0$, preserving this bound. The last cost is at least 1. Thus
+only the block $q=0$ needs a separate upper estimate. Shorter depths are
+covered by the segment observation.
+
+\lead{A small floor}
+For $H=17$, $B=18$ and $a=2$, we have $G(17)=19$, $G(18)=20$.
+In the last block the first cost 2 prevents growth and the next cost 1
+leaves a value at most 19. For $17\le x\le22$ we have $G(x)\le x+3$,
+since $s(y)\le3$ for $16\le y\le22$ and $G(15)=19$.
+The last two costs sum to 1. Hence
+\[
+ \R_0(17)\le19+2\cdot3-1=24.
+\]
+
+\lead{Three translated floors}
+Let $P=2^d$, $5\le d\le7$. Take $H=P+4$, $B=P+5$, $a=3$.
+Use \eqref{pivot}, $G(4)=5$ and $G(5)=7$ for the barrier conditions.
+In the last block the first four costs sum to 8 and the next four to 4.
+Bound the excess over $P$ starting from 5. For an upper bound between
+5 and 14 the increase before cost is at most 4, since $d-1\le6$ and
+$s(z)\le3$ for $z\le14$. Thus after four steps the bound is $5+16-8=13$.
+Up to 30 we may use an increase of 5, giving $13+20-4=29$.
+Both comparison bounds are nondecreasing, so the estimates justify
+themselves at every intermediate step. This proves
+\begin{equation}\label{translated}
+ \R_0(P+4)\le P+29.
+\end{equation}
+
+\subsection{A bound for the first scale}\label{firstbound}
+We also need $x'=\max(0,\max(10,G(x))-s(i))$, where the constant 10
+appears \emph{before} the cost. In a block of length four with positive
+prefix, a starting value at most 9 gives an endpoint at most 9. Indeed $G(9)=11$
+and $G(8)=10$. The first cost is at least 3 and leaves at most 8,
+which persists up to the final cost of at least 1.
+
+In the last block the first two costs 2 and 1 leave at most 10.
+The other costs are 1 and 0. Since $G(10)=12$, $G(11)=14$, the peak
+is at most 14. Here an arbitrary start at 9 in a truncated block would
+need justification. Section~\ref{signed} uses either a zero start or the bound just
+after a large first cost.
+
+\section{Raising the coefficient}\label{raise}
+First $\R_1(17)\le2048$. At depth $n+1$ the first half is bounded by 24. For $n\ge7$ the first three costs in the second half are
+$n,n-1,n-1$. Since $G(24)=27$, the first output is at most 21.
+On $[17,21]$ the increase before cost is at most 4. The next two steps
+therefore reach the floor. From then on this trajectory agrees with the
+one started at the floor at depth $n$. Depths up to 7 are bounded by
+$17+12\cdot128<2048$, by considering a first violation.
+
+\begin{lem}[Coefficient step]\label{lift}
+Suppose $b\le2$, $H\le2^\ell$ and $\R_{b-1}(H)\le2^\ell$.
+For $n_0=\ceil{3\ell/2}+5$ we have
+\[
+ \R_b(H)\le H+(2n_0+2)2^{n_0}<2^{2n_0}.
+\]
+\end{lem}
+\begin{proof}
+For $n\ge n_0$ the first half at depth $n+1$ stays at most $2^\ell$.
+Run the second half both from the floor and from the first-half endpoint.
+Until the upper trajectory hits the floor, its total increase in a prefix
+of length $a\le2^\ell$ is at most
+\[
+ (\ell+2-n)a+\sum_{j<a}s(j)\le(\ell+2-n+\ell/2)a\le-3a.
+\]
+This uses $s(2^n-1-j)=n-s(j)$ and $G(x)\le x+\ell$ for $x\le2^\ell$.
+Each bit is set at most half the time in an initial segment starting at
+zero. The estimate precludes a first violation and forces the upper
+trajectory to the floor within $2^\ell$ steps. The lower one must agree
+there. Thus larger depths introduce no new maximum above $2^\ell$ and
+the maximum through depth $n_0$.
+
+Below $2^{2n_0}$ the increase is at most $2n_0+2$. The proposed bound
+for depths up to $n_0$ follows by first crossing, since $H\le2^{n_0}$
+and $2n_0+3<2^{n_0}$ for $n_0\ge7$.
+\end{proof}
+
+By \eqref{translated}, $\R_0(132)\le157<2^8$. Taking $\ell=8,34$ successively gives
+\[
+ \R_1(132)\le2^{34},\qquad \R_2(132)\le2^{112}.
+\]
+By \eqref{pivot} the excess over the floor $2^{63}$ at coefficient 1 is dominated
+by the process with floor 132 and coefficient 2. Hence for $H\le2^{63}$
+we have $\R_1(H)\le2^{63}+2^{112}<2^{113}$.
+
+\begin{lem}[Large floors]\label{largerev}
+For $H>2^{63}$ and $b\le2$, $\R_b(H)\le2^{H/4}$.
+\end{lem}
+\begin{proof}
+Put $p=\ceil{\log H}\ge64$. At $b=-p$ the trajectory stays at $H$.
+At each coefficient step with previous exponent $\ell\ge64$ use
+\[
+ \ell'=n_0+\ceil{\log(2n_0+3)}
+\]
+by Lemma~\ref{lift}. Since $n_0\le1.5\ell+5.5$ and $2n_0+3\le4\ell$,
+we have $\ell'\le1.5\ell+8.5+\log\ell\le7\ell/4$.
+After at most $p+2$ steps the exponent is at most $p(7/4)^{p+2}$.
+Its ratio to $2^{p-1}$ is less than $1/4$ at 64 and decreases by
+the factor $(1+1/p)7/8$ thereafter. Now $2^{p-1}<H$.
+\end{proof}
+
+\section{Increasing clocks and late starts}\label{forward}
+Define $Z_H(0)=H$ and $Z_H(i+1)=\max(H,G(Z_H(i))-s(i))$.
+The following bounds apply uniformly in the time index.\par
+\begin{lem}\label{smallfwd}
+For $i\ge0$ and $j\ge9$,
+\[
+ Z_{36}(i)\le68,\qquad Z_{36}(2^j)=36 .
+\]
+\end{lem}
+\begin{proof}
+Split $i=8q+t$. In the first block, the pre-cost increase is at most 5
+below 63. The first seven steps stay at most $36+7\cdot5-9=62$,
+since the comparison line is nondecreasing. The eighth leaves at most
+$36+8\cdot5-12=64$.
+
+\lead{Intermediate barrier}
+For $P=32$ or 64, $G(P+2)\le P+5$ and $G(P+4)\le P+6$.
+In a block of eight with prefix cost at least 1, an input at most $P+2$
+goes to at most $P+4$. Interior costs of at least 2 preserve this bound,
+and the last cost of at least 4 restores $P+2$. Any floor must be at most
+$P+2$. Taking $P=64$ proves the global bound.
+
+\lead{Contraction at the end}
+The last sixteen costs before $2^j$ are $j-4+s(t)\ge5+s(t)$ for
+$0\le t<16$. The initial bound is 66. Since $G(66)=69$, the first
+cost leaves at most 64. The next two costs are at least 6 and
+$G(64)=69$, so the bound falls to 63 and persists. The fourth cost is
+at least 7, leaving at most 62. The remaining twelve costs are at least
+6 each and sum to at least $16\cdot5+32-24=88$. The pre-cost increase
+is at most 5, so without hitting the floor the final state would be at
+most $62+60-88=34$. Once reached, the floor persists to the end.
+\end{proof}
+
+\begin{lem}\label{generalforward}
+If $H=2^p$ and $p\ge6$, then $Z_H(i)\le H^3$ for all $i$.
+For $j\ge6p+1$ we have $Z_H(2^j)=H$, and for $j\ge6p+3$ we also
+have $Z_H(2^j-1)=H$.
+\end{lem}
+\begin{proof}
+For $6\le p\le12$
+take $P=2^{13}$, and for $13\le p\le15$ take $P=2^{16}$.
+Writing $P=2^a$, we have $H+512a<P$. After the first 512 steps, on
+$i=2^j+t$, $j\ge9$, compare with $P+Z_{36}(t)$.
+The extra 1 in \eqref{pivot} cancels that of $s(2^j+t)$, while $a-1\le36$.
+Each interval thus ends at most at $P+36$, and $P+68\le H^3$.
+
+For $p\ge16$ use strong induction. Set
+\[
+ a=3p-1,\quad P=2^a,\quad J=a-\ceil{\log(8p)},\quad
+ p'=\ceil{\log(3p)},\quad H'=2^{p'}.
+\]
+Then $6\le p'<p$ and $J\ge6p'+1$, directly at $p=16$ and for $p\ge17$
+by $3p-2-\log(8p)\ge6(\log(3p)+1)+1$.
+Up to time $2^J$ use $H+3p\,2^J<P$. Thereafter compare on each
+$i=2^j+t$, $j\ge J$, with $P+Z_{H'}(t)$ as above.
+By induction $Z_{H'}\le L=2^{3p'}<P$. The last $L$ costs are at least
+$j-3p'\ge3p'+1$, forcing a return to $H'$. The next interval therefore
+starts at most at $P+H'$, and $P+L\le H^3$.
+
+Whenever $Z_H\le2^b$, the last $2^b$ costs before $2^j$ are at least
+$b+1$ for $j\ge2b+1$, so the process returns to the floor. For $p=6$
+our bound $2^{13}+68<2^{14}$ makes $j\ge29$ sufficient.
+For $j\ge6p+3$, even the last $H^3+1$ costs are at least $j-3p-1$,
+so the return holds one step early and persists.
+\end{proof}
+
+\subsection{Late starts}
+In \eqref{diag}, $i=2^j+t$ gives $v'=F(v)-s(t)$. A start at most 36
+with $i\ge512$ is bounded by 68 while nonnegative and is at most 36
+at the next power of two. Restarts are allowed since $Z_{36}(t)\ge36$.
+For a start at most 30 at $264\le i<512$, write $i=8q+t$.
+Here $33\le q\le63$, so $s(q)-1\ge1$. Use the intermediate barrier
+with $P=32$ to obtain at most 34 at time 512. Even in a truncated first
+block it suffices to maintain 36 up to the last cost, which is at least 4.
+
+\section{Displacement at a binary carry}\label{carry}
+Call a time with $v_i\ge i$ a checkpoint for \eqref{diag}.
+If $v_i>i$, let $k$ be the highest bit at which the two differ,
+with the units bit numbered zero. For some odd $P$ we have
+\[
+ C=P2^k,\quad i=C-u,\quad v_i=C+z,\quad
+ 1\le u\le2^k,\quad 0\le z<2^k .
+\]
+Write $r_i=C-v_i$. Complementation and $s(P)=s(P-1)+1$ give
+\begin{align}
+ r_{i+1}&=k-2-s(u-1)-F(z) &&(v_i=C+z),\label{cliff}\\
+ r_{i+1}&=F(r_i-1)-s(u-1) &&(1\le r_i\le2^k).\label{below}
+\end{align}
+At $i=C+j$ the rules on the adjacent blocks are
+\begin{equation}\label{after}
+ r_{i+1}=\begin{cases}
+ r_i-k+s(r_i-1)+s(j)&r_i>0,\\
+ r_i-1-s(-r_i)+s(j)&r_i\le0 .
+ \end{cases}
+\end{equation}
+
+\begin{lem}[Carry margin]\label{gap}
+For $k\ge9$, start at $R=0$ and apply
+\[
+ R\gets\max\{k-2,G(\max(0,R-1))\}-s(j),\qquad j=k+15,\ldots,0.
+\]
+If $M$ is the maximum and $R_*$ the final value, then
+$M<4k$ and $R_*+2\bits(M)+4\le2k$.
+\end{lem}
+\begin{proof}
+The variable $x=\max(0,R-1)$ updates to
+$\max(0,\max(k-3,G(x)-1)-s(j))$.
+Suppose $D=2^d$, $k\le D+H+3$ and $d-2\le H$. For $x\le D+z$,
+$z\ge H$, inequality \eqref{pivot} gives
+\[
+ x'\le D+\max(H,G(z)-s(j)).
+\]
+Thus $\R_0(H)\le U$ implies $M\le D+U+1$. We prove the stronger estimate $M+2\bits(M)+4\le2k$.
+\begin{itemize}
+\item For $9\le k\le19$ take the least $h\ge k$ in $\{9,10,12,16,22\}$.
+Since $G(h-4)\le h-2$, we keep $x\le h-4$ for $j>0$ and finish
+at $x\le h-3$. Substitute $M\le h-2$ at the respective lower endpoints
+$9,10,11,13,17$.
+\item For $20\le k\le52$ take $(H,U)=(17,24)$ and the least power
+of two $D\ge k-20$. If $D=1$ then $M\le26$. Otherwise
+$2k\ge D+42$ and $M\le D+25\le57$.
+\item For $53\le k\le103$ take $(H,U)=(36,61)$ and the least power
+of two $D\ge k-39$. For $D=16$ we have $M\le78$. For $D=32,64$
+use $M\le D+62\le126$ and $2k\ge D+80$.
+\item For $104\le k\le2^{40}$ use $(H,U)=(132,157)$ and the least power
+of two $D\ge k-135$. For $D=1$, $M\le159$. Otherwise $2k\ge D+272$
+and $M\le D+158$ has at most 41 bits.
+\item For $k>2^{40}$ take the least $D\ge k$ of the form $2^a$ or
+$3\cdot2^{a-1}$. Then $D\le3k/2$, $s(D)\le2$ and the largest power
+of two dividing $D$ is at least $D/3$.
+Put $h=\fl{\log k}+4$. If $0\le x-D<D/3$, the prefix identity gives
+\[
+ G(x)-1-D\le\max\{h,1+G(x-D)\}.
+\]
+Below $D$ use $G(D-1)-1-D\le h$. Thus the excess is dominated by
+the reverse comparison with floor $h$ and coefficient 1.
+For $h\le132$, $2^{34}\le k/8$. For $132<h\le2^{63}$,
+$k\ge2^{129}$ gives $2^{113}\le k/8$. Above this range use
+$2^{h/4}\le k/8$ from Lemma~\ref{largerev}. All three bounds are below
+$D/3$, justifying the comparison. Now $M\le13k/8+1$ and
+$\bits(M)\le\log k+2$ suffice.
+\end{itemize}
+\end{proof}
+
+\section{Return to the diagonal}\label{return}
+\begin{lem}[Diagonal return]\label{ret}
+Let $B=2^m$, $m\ge12$. Start \eqref{diag} with $0\le a<B$ and
+$a\le v_a<B$. If $a\le56$ or $v_a\ge a+16$, the first exit from
+$[0,B)$ is through the upper end at a time at most $B$.
+\end{lem}
+\begin{proof}
+We construct successively later checkpoints. Equality follows the
+diagonal. At a strict checkpoint use $C,u,z,k$ of Section~\ref{carry}.
+Then $C<B$ and $B-C\ge2^k$.
+
+\lead{Priority for large carries}
+For $k\ge9$, if $u\le k+16$ and $v_{i+1}<C$, go directly to the
+checkpoint near $C$ specified below, even if $i+1$ is itself a checkpoint.
+Otherwise $i+1$ qualifies, since either $v_{i+1}\ge C$ or
+$r_{i+1}\le k-2<u-1$ by \eqref{cliff}.
+
+On a priority passage the initial displacement is at most $k-2-s(u-1)$.
+Equations \eqref{cliff} and \eqref{below} then bound $r$ by the
+comparison in Lemma~\ref{gap}. The injection at $j=u-1$ is independent
+of the preceding state, so $r_C\le R_*$. The left displacement is below
+$4k$. On the right a crossing gains at most $k+1$, and subsequent
+increases are at most $k+2$ per step. Including five steps past $C$,
+the bound $(k+21)(k+2)<2^k$ justifies the two-block formulas by first exit.
+
+If $r_C\le0$, take $C$. Otherwise \eqref{after} gives
+$r_{C+1}\le R_*-k+\bits(M)$. A negative value suffices. A positive
+one is at most $M$ and gives
+\[
+ r_{C+2}\le R_*-2k+2\bits(M)+1\le-3.
+\]
+If $r_{C+1}=0$ the next four values are $0,0,1,2-k$. In every case
+we recover a checkpoint by $C+5$.
+
+\lead{Small carries}
+For $k\le8$ skip only when the next step loses the checkpoint. Then
+\[
+ u-1<r_{i+1}=k-2-s(u-1)-F(z)\le k-2,
+\]
+so $k\ge3$. Stop as soon as a checkpoint returns. Until then, before
+$C$, we have $r'=F(r-1)-s(u-1)$.
+\begin{itemize}
+\item For $3\le k\le5$, $G(k-3)\le k-2$ gives $r_C\le k-2$,
+so $r_{C+1}=r_C-k+s(r_C-1)\le-1$ if return is still needed.
+\item For $k=6$ an initial value 4 requires $u=1,z=0$. In every other
+case $G(2)=3$ gives $r_C\le3$, with return by $C+1$.
+\item For $k=7,8$, $G(k-3)\le k-1$. All costs before the last are
+positive, keeping $r\le k-2$ until the last step gives $r_C\le k-1$.
+Thus $r_{C+1}\le1$. If it equals 1 the next value is $2-k$.
+If zero, the next four values are $0,0,1,2-k$, again sufficient.
+\end{itemize}
+The lag at skipped times is at most 7 through $C$ and at most 5 thereafter.
+An early return has $r'\ge-s(u-1)\ge-k$ and the displayed bounds
+after $C$ stay within $2^k$. The only exception is $k=6$, $r_C=4$.
+
+\lead{Why the exception cannot occur}
+Set $D=C-64$. Inside $[D,D+128)$ subtract $D$ from both coordinates.
+The prefix cancels in \eqref{diag}. We show that the local value 60 at
+time 64 cannot have eight predecessors all in these blocks.
+
+For a target $y$ and preceding clock $t$ put $f=y-64+s(t)-1$.
+A predecessor $64+a$ requires $f=1+F(a)$, and $63-a$ requires
+$f=5-F(a)$. By the digit calculation in Lemma~\ref{foldlemma}, $F$ omits 1, 4 and 6, and the preimages of 5
+are 3 and 4. Here $a\ge6$ gives $F(a)\ge8$.
+The following table lists the full sets of possible local predecessors.
+Each column is obtained from the one on its left.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrrrrr@{}}
+\toprule
+Clock & 64 & 63 & 62 & 61 & 60 & 59 & 58 & 57 & 56\\
+\midrule
+Local values & $60$ & $64$ & $66$ & $67,68$ & $67,68$ &
+ $69$ & $69$ & $69$ & $\varnothing$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the first two backward steps force $f=1,4$ successively.
+At 61 the required $f$ is 6, and at 60 it is 6 or 7.
+The value 7 is impossible. At 59 we need 7 or 8, forcing 69.
+At 58 and 57 the digit sums agree and 69 is its own unique predecessor.
+At 56 we would need $f=7$ again.
+
+Consequently some $e\in[C-8,C-1]$ satisfies
+\begin{equation}\label{escape}
+ v_e\notin[D,D+128),\qquad D+60\le v_{e+1}\le D+69 .
+\end{equation}
+If $a>C-8$ then $a>56$ and $v_a\ge a+16>D+69$.
+The inverse chain cannot stop at $a$ inside the two blocks, so again
+we have such an $e\ge a$.
+
+Suppose this is the first exception. If $e$ is inside an earlier priority
+passage, that passage ends between $e+1$ and $C-1$. Its end is within five
+places to the right of a multiple of $2^9$, whereas $C$ is at distance
+at least 64 from any such multiple. Inside a small skipped passage the lag
+is at most 7, contradicting \eqref{escape}. Otherwise $e$ is an inspected
+checkpoint and $v_e\ge D+128$. Its highest differing bit gives a boundary
+$C'\ge C+64$, since the two coordinates lie in different blocks of length
+128. Now $C'-v_{e+1}\ge59$ and \eqref{cliff} implies $k'\ge61$.
+Also $v_{e+1}-e\le13$, whence $C'-e\le k'+11$. Priority would have
+taken us past $C$, a contradiction.
+
+An ordinary checkpoint step cannot exit below zero since $v_i+1-s(i)\ge1$.
+The skipped passages are localized, and the strictly increasing checkpoints
+force upper exit by time $B$.
+\end{proof}
+
+\section{An endpoint bound for confined trajectories}\label{cap}
+\begin{lem}[Endpoint bound]\label{caplemma}
+Suppose $B=2^m$, $m\ge12$ and $0\le v_i<B$ throughout
+$B/2\le i\le B$, with \eqref{diag} holding there. Then $v_B\le7B/8$.
+For $B=4096$ we have $v_B\le2061$.
+\end{lem}
+\begin{proof}
+Lemma~\ref{ret} gives $v_i<i+16$. Put $M=2^k$, $P=nM$ where $n$ is
+odd and has no consecutive zeroes in binary. We show that for $k\ge11$
+\[
+ [P,P+M]\subseteq[B/2,B]\quad\Longrightarrow\quad v_{P+M}\le P+3M/4.
+\]
+We first claim $G(P-1)=P-1+s(n)-1+k$. The last point maximizes $F$
+in the last block. For an earlier prefix $n-d$, $2\le d\le n$, put
+$\ell=\ceil{\log(d+1)}$. The prefix above the low $\ell$ bits is
+unchanged or reduced by one. In the latter case it has at most one trailing
+zero, so its digit sum cannot increase. Hence $s(n-d)\le s(n)+\ell$
+and the separation $(d-1)M\ge\ell+1$ suffices.
+
+\subsection{An invariant on blocks of four}
+For $11\le k\le14$ we prove $v_{P+M}\le P+13$.
+First $v_i<i$ on $[P,P+M)$. Indeed, starting the checkpoint construction
+there, the only obstruction would be an escape \eqref{escape} before
+the new start, for an exceptional $C$ within eight steps.
+Such a $C$ lies at least 64 from each end, since $C\equiv64\bmod128$.
+Escape above is ruled out by $v_e<e+16$. From below $D=C-64$ we have
+$v_{e+1}\le D+k<D+60$, using $G(P-1)$ if $v_e<P$ and
+$s(v_e)\le s(n)+k$ otherwise. This excludes the obstruction.
+
+Put $z_j=v_{P+j}-P$. For $z_j\ge0$ the update is $F(z_j)+1-s(j)$.
+For $z_j<0$ its output is at most $k-1-s(j)$.
+Since $z_{13}\le12$, $G(12)=14$ and the next three costs are at least 3,
+we have $z_{16}\le11$. For $j=4q+t$, $q\ge4$, set $a=s(q)-1$ and
+$x_t=z_{4q+t}$. Then
+\[
+ x_{t+1}=F(x_t)-a-s(t)\quad(x_t\ge0),\qquad
+ x_{t+1}\le12-a-s(t)\quad(x_t<0).
+\]
+We use that $F$ omits 13, 15 and 18 and that only 13 maps to 16.
+This follows from the missing values 1, 4 and 6 in the proof of Lemma~\ref{foldlemma} by splitting at
+8 and 16, with $G(7)=10$.
+
+\lead{Least cost}
+If $a=0$, require $x_0\le13$. Then $x_1\le16$, excluding 13 and 15.
+Up to 16 with 15 excluded, $F\le17$. Hence $x_2\le16$ and equality
+$x_2=15$ would require $x_1=13$. Thus $x_3\le16$, and $x_4\le G(16)-2=17$.
+
+\lead{Positive extra cost}
+Start at most at 17. If $a\ge1$, the facts $G(17)=19$, $G(18)=20$
+give at most 18 after the first step, at most 18 in the interior and at
+most 17 at the end. For $a\ge2$ the first two bounds improve to 17 and 16.
+To have $x_2=15$ would require $F(x_1)=18$ for $a=2$. For $a=3$ it
+would require $x_1=15$, hence $F(x_0)=18$. For $a\ge4$, $x_2\le14$.
+Thus $x_3\le17-3=14$ and $x_4\le17-4=13$.
+
+The case $a=0$ occurs precisely at powers of two $q$. At $q=4$ the
+required entry bound holds already. At every later such $q$ we have
+$s(q-1)\ge3$, so the preceding block supplies the bound 13.
+The same argument applies at the endpoint $q=M/4$.
+
+\subsection{Induction to larger blocks}
+For $k\ge15$ put $D=P+M/2$. Apply the result at $k-2$ on $[P+M/4,D]$,
+whose prefix $4n+1$ is admissible. Inside $[P,D)$ the increase is at most
+$k+1$, and from below $P$ the next value is at most $P+k$.
+Since $D=(2n+1)2^{k-1}$, the formula for $G(D-1)$ and
+$s(D+j)\ge s(2n+1)$ bound the crossing excess by $k-2$.
+While nonnegative it follows \eqref{diag} with clock $j$.
+
+For $15\le k\le38$ we prove $v_{P+M}\le P+M/2+68$.
+At $k=15,16$ the initial gap is at least $M/4-13>511(k+1)$.
+For $17\le k\le38$ it is at least $M/8-68>511(k+1)$ by induction.
+Thus the first crossing has $j\ge512$ and the excess starts at most at
+36. Section~\ref{forward} bounds it by 68, including repeated crossings.
+
+For $k\ge39$ the gap is at least $M/16$, whence
+$\fl{\log j}\ge k-4-\ceil{\log(k+1)}$ at first crossing.
+For $39\le k\le62$ the right side is at least 29, so use floor 64.
+For $k\ge63$ it is at least $6p+3$ with $p=\ceil{\log(k+2)}$,
+so use floor $2^p$. The estimates of Section~\ref{forward} are at most $M/4$, justifying
+the local formula by first crossing. Take $P=M=B/2$ to finish. For
+$B=4096$ we have $k=11$, giving $2048+13=2061$.
+\end{proof}
+
+\section{The signed recurrence}\label{signed}
+Set $K_0=11$, $K_{r+1}=2^{K_r+1}$. For $e\in\{0,1\}$ let $P_e(K)$
+mean the following. Start from any integer
+\[
+ -(8K)^{10}\le y\le20K,\qquad U=2^{K/2}.
+\]
+For $t=U,U-1,\ldots,1$ in that order, apply
+\begin{equation}\label{rule}
+ y'=\begin{cases}
+ F(y)-s(t-1)&y\ge0,\\
+ y+K-s(-1-y)-s(t-1+e)&y<0 .
+ \end{cases}
+\end{equation}
+All starts must give the same final value for the fixed $e$.
+Time $t$ denotes the state just before the indicated update, and the
+output is at time $t-1$. We only impose $P_e$ at even $K$.
+
+\begin{prop}[Descent]\label{descent}
+For all $r\ge1$, both $P_0(K_r)$ and $P_1(K_r)$ hold.
+\end{prop}
+For each $K=2^k$ the proof has three stages. We first bring the
+states into $[-K/2,K)$ while the decreasing index is still large.
+Next, two intervals of length $K$ bring them near $K$ at time
+$t=K$. Finally we subtract $K$ from the state. At the base this
+gives the five-step identity of Lemma~\ref{foldlemma}. At higher
+scales the same change of origin exposes the smaller recurrence.
+The time parameter follows the schedule
+\begin{center}\small
+\begin{tabular}{@{}ccl@{}}
+\toprule
+Initial $t$ & Final $t$ & Purpose\\ \midrule
+$2^{K/2}$ & $3K$ & Entry and control of positive excess\\
+$3K$ & $2K$ & Preparation for a late exit\\
+$2K$ & $K$ & Exit and re-entry near $K$\\
+$K$ & $K/2$ & Coalescence or descent\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining updates preserve agreement. We carry this out in
+Sections~\ref{signed}--\ref{induction}. Write $K=K_r=2^k$,
+$k=K_{r-1}+1$. The first scale has $k=12$, $K=4096$.
+
+\lead{Initial reduction}
+During the first $2^{K/8}$ updates, complementation gives
+$s(t-1)\ge3K/8$ and $s(t-1+e)\le K/2$.
+The state digit sums are bounded by $10(3+k)+1<K/4$ until entry into
+$[-K/2,K)$. Values at least $K$ decrease by at least $K/8$ and negative
+values rise by at least $K/4$. A crossing from the negative side cannot
+exceed $K-1$, and a nonnegative input cannot give less than $-K/2$.
+The interval is invariant during this initial part, and
+\[
+ 161+4(8K)^{10}/K<2^{K/8}
+\]
+suffices for entry. Both size inequalities hold at $K=4096$ and improve
+when $K$ doubles, since the polynomial term grows by a factor of $2^9$
+while the right side is squared. The lower bound $-K/2$ persists throughout, since within
+$[-K/2,0)$ the negative update has positive increment.
+
+\lead{Using the leading bit}
+As long as $t>K/2$, write $t-1=2^j+i$, $j\ge k-1$, $0\le i<2^j$.
+When $0\le z=y-K<K$ the excess updates to $F(z)-s(i)$.
+A crossing from $0\le y<K$ has excess at most $k-2-s(i)$, and
+a negative input gives $y'<K$. Thus $x=\max(0,z)$ satisfies
+\[
+ x'\le\max(0,\max(k-2,G(x))-s(i)).
+\]
+\begin{itemize}
+\item At $k=12$ use Section~\ref{firstbound} to obtain $x\le14$. At the end of the
+initial reduction $x=0$. In a truncated positive-prefix block of four
+the costs before the last are at least 2, giving at most 8 and finally
+at most 9. In a truncated zero-prefix block the comparison started
+at 9 before the missing steps remains nonnegative and dominates a zero
+start. At the beginning of every new dyadic interval the first cost is
+$j\ge11$, so $G(14)-11=6$ suffices to restart the argument.
+\item Otherwise $k=2^u+1$. Compare with floor $k$ at coefficient zero.
+Subtracting $2^u$ and using \eqref{pivot} bounds the excess over that pivot by
+$\R_1(u)$. For $u=12$ use 2048 from Section~\ref{raise}. For $u=4097$ use $2^{113}$.
+Thereafter $u>2^{63}$ and Lemma~\ref{largerev} gives $2^{u/4}$.
+All are at most $2^{u-1}$. Put $B_k=3\cdot2^{u-1}$.
+At a new interval $G(B_k)-(k-1)\le B_k+u+1-(k-1)\le k$,
+so comparison from the floor again suffices.
+\end{itemize}
+These bounds are below $K$ and thus validate the formula up to any
+putative first crossing. We shall need them only down to time $K/2$.
+
+\section{Two consecutive intervals}\label{two}
+By $t=3K$ we also have $y\ge-k-2$. In the preceding step a negative
+input at least $-K/2$ becomes nonnegative, and any newly negative
+value has magnitude at most the clock cost. This holds thereafter.
+
+Take $t=3K-n$, then $t=2K-n$, each for $0\le n<K$.
+Put $v=K-1-y$. Since $s(t-1)=1+k-s(n)$, we have in both intervals
+\[
+ \begin{array}{ll}
+ 0\le v<K &: v'=F(v)+1-s(n),\\
+ y<0 &: v'=F(-1-y)+s(t-1+e),\\
+ z=y-K\ge0 &: z'=F(z)-k+s(n).
+ \end{array}
+\]
+At $k=12$ re-entry into $0\le v<K$ starts at most at $G(13)+14=30$.
+Thus re-entry at $n\ge264$ gives at most 68 thereafter while inside,
+and at most 36 at time $K$, by Section~\ref{forward}. For $k\ge4097$ put
+\[
+ p=\ceil{\log(4k)},\qquad H=2^p,\qquad J=K/(8(k+1)).
+\]
+The re-entry value is at most $4k$ and
+$k-\ceil{\log(8(k+1))}\ge6p+3$. Re-entry at $n\ge J$ is therefore
+controlled by $H^3<K$. These comparisons allow repeated restarts.
+
+In the second half of the first interval, if $v$ stays inside, use
+Lemma~\ref{caplemma}. If it leaves and returns, use the last re-entry.
+If outside at the end, either $y=-1$ or $y\ge K$, since the final cost
+on the nonnegative branch is 1. There are three cases at the start of
+the second interval.
+
+\lead{An interior start}
+For $k\ge4097$ we have $v\le7K/8$. Lemma~\ref{ret} forces an upper
+exit, no earlier than $J$ since increments are at most $k+1$.
+At $k=12$ we have $v\le2061$. Here the bound 13 on a single increment
+is too crude. We need the total cost.
+
+Write $P=2048$ and start an upper bound $P+b$ at $b=13$.
+For inputs $P+w$ below $K$ use $s(P+w)=1+s(w)$.
+For inputs below $P$ use $G(P-1)=P+10$. Thus we may increase $b$
+by $12-s(n)$. Through the first 16, 32 and 64 steps, respectively,
+$13+12n$ stays below 255, 511 and 1023. Hence $s(w)$ is at most
+7, 8 and 9, respectively. We can save one on each of the first 64
+steps, another on the first 32, and another on the first 16.
+This upper bound remains nondecreasing. At time 264 it gives
+\[
+ b\le13+12\cdot264-(256\cdot4+8+12)-(64+32+16)=2025<2048 .
+\]
+The eight costs with indices 256 through 263 contribute one extra bit
+each in addition to the contributions of their three low bits. First crossing excludes an upper exit before 264.
+Lemma~\ref{ret} at time zero excludes a lower exit.
+
+\lead{The start $y=-1$}
+One update gives $1\le v_1\le k+1$.
+
+\lead{A start above or at $K$}
+For $k=12$, $z\le14$ gives $z_1\le G(14)-12=5$ and, if still
+nonnegative, $z_2\le G(5)-11=-4$. At the larger scales the corresponding
+bound is $z_2\le B_k+2(u+1)+1-2k\le-3$.
+Thus the only entry below the diagonal is $(n,v)=(1,0)$.
+The clocks 1 and 2 have cost 1, preserving zero, and clock 3 gives
+$v_4=-1$. Now $z=0$ and $v_5=k-2\ge5$.
+
+In the last two cases we reach a checkpoint with $v\le k+1$ by time 5.
+Even at the first scale $13+264\cdot13<4096$, so the upper exit is late.
+Applying the re-entry bounds after exit, at $t=K$ either $y=-1$
+or $w=-1-z=v$ is at most 36 at the first scale and at most $H^3$ at
+the larger scales. Section~\ref{signed} controls the positive excess.
+
+\section{The first scale and the five clock values}\label{base}
+Let $K=4096$, $t=K-n$, $0\le n<2048$. An exceptional start $y=-1$
+gives $w=s(K-1+e)\le12$ after one step. Otherwise $s(t-1)=12-s(n)$
+gives, while $0\le y<2K$,
+\begin{equation}\label{baseeq}
+ z'=\begin{cases}
+ F(z)+s(n)-11&z\ge0,\\
+ s(n)-1-F(-1-z)&z<0 .
+ \end{cases}
+\end{equation}
+For $w=-1-z\ge0$ we have $w'=F(w)-s(n)$, and any new entry is
+at most $10-s(n)$. Hence $w\le68$ by Section~\ref{forward} and $z\le14$ by Section~\ref{signed}.
+This keeps the coordinates in range.
+
+\lead{Compression from both sides}
+On $n=14\cdot128,\ldots,15\cdot128-1$ we have
+$s(n)=3+s(n\bmod128)$. If $w\ge9$ throughout, $s(w)\le6$ bounds
+the total increase by $128(6-3)-448=-64$, impossible from at most 68.
+Once $w\le8$, the value $G(8)=10$ and the re-entry bound preserve it.
+
+Next take $n=1920+i$, $0\le i<10$. Here $s(n)=4+s(i)$ lies between
+4 and 7, keeping $w\le8$. While $9\le z\le14$, $s(z)\le3$ and the
+total increase over the first nine steps is at most $9(3+4-11)+13=-23$.
+Thus $z\le8$ by the ninth step and this bound persists. Since
+$s(1929)=6$ and $G(8)=10$, both branches of \eqref{baseeq} yield
+$-5\le z_{1930}\le5$.
+
+\lead{Synchronization}
+Write $1930=8\cdot241+2$ with $s(241)=5$. The low three bits run
+from $010$ to $110$, so the five costs are $6,7,6,7,7$.
+The updates in \eqref{baseeq} are precisely $S,T,S,T,T$, in that order.
+Lemma~\ref{foldlemma} gives $z_{1935}=1$. Since $t=K-n$, all trajectories therefore satisfy
+\[
+ t=4096-1935=2161,\qquad y=4096+1=4097
+\]
+at the same point of the decreasing clock. Subsequent updates preserve agreement
+for each fixed $e$. This proves the base for both choices of $e$.
+
+\section{Exact descent to the preceding scale}\label{induction}
+Now $K=2^k$, $k\ge4097$. Starting at $t=K$ the exceptional $y=-1$
+gives $w\le k$ after one update. For $0\le y<2K$ the exact formulas are
+\[
+ z'=\begin{cases}
+ F(z)+1-s(t-1)&z\ge0,\\
+ z+k-s(-1-z)-s(t-1)&z<0 .
+ \end{cases}
+\]
+Indeed $s(K-1-w)=k-s(w)$. On the negative side $w'=F(w)-s(K-t)$.
+The initial value is at most $H^3$ and re-entry is at most $k$, so
+Section~\ref{forward} gives $w\le H^9$ using floor $H^3$. On the other side $z\le B_k$
+by Section~\ref{signed}. These bounds validate the formulas until $K/2$.
+
+Put $D=k-1=K_{r-1}$. Since $H<8k$ and $D\ge4096$,
+$1+H^9\le(8D)^{10}$ and $B_k=3D/2\le20D$.
+For $t=K/2+u$, $u=2^{D/2},\ldots,1$, we have
+$s(t-1)=1+s(u-1)$. The displayed rules now become exactly
+\eqref{rule} for the state $z$, parameter $D$, clock $u$ and $e=0$.
+Thus $P_0(D)$ forces agreement and yields both $P_0(K)$ and $P_1(K)$.
+This completes the proof of Proposition~\ref{descent}.\hfill$\square$
+
+\section{Embedding the descent in the original orbits}\label{physical}
+Take $h=K_r=2^k$ for $r\ge4$, $A=2^h$ and $c=A-h-1$. Write $a=2^{c-1}-1$ and
+\[
+ N=(4a+1)A^2 .
+\]
+Here $k=2^u+1$ with $u=K_{r-2}+1>2^{63}$. We record the estimate
+\[
+ \R_1(k)\le 1.8k.
+\]
+Indeed subtract $2^u$ and compare the excess with the process of floor
+$u+3$ and coefficient 2. Inequality \eqref{pivot} covers crossings and floor resets,
+and Lemma~\ref{largerev} gives $2^{(u+3)/4}<2^{u-1}$. This also explains
+why it suffices to use the subsequence $r\ge4$ here.
+
+Every positive $F$-orbit starting at or before $N$ reaches $N+[0,2c]$, since $s(x)\le c+1+2h\le2c$ below $N$. In the three successive intervals of length $A^2$ starting at $N$, the prefixes are $4a+1,4a+2,4a+3$ with respective digit sums $c,c,c+1$. Thus the first two intervals each use $T_c$ on the distance from their own left endpoint, and the third uses $T_{c+1}$. We always compute a crossing step using the interval containing its input.
+
+\subsection{Two prefixes with the same digit sum}
+In either of the first two intervals write the current relative position as $qA+y$. Normally we advance the row index by one. The following rules hold when the input belongs to the interval.
+\begin{align}
+ 0\le y<A &: \quad y'=F(y)+s(q)-h-1,\quad v=A-1-y,\quad i=q,\label{rowplus}\\
+ -A\le y<0 &: \quad y'=y+s(q-1)-1-s(-1-y),\quad v=-1-y,\quad i=q-1.\label{rowminus}
+\end{align}
+For either sign the indicated $v$ follows \eqref{diag} up to and including the first step out of its range. If the negative branch gives $v'\ge A$, rewrite the new position as
+\begin{equation}\label{relabel}
+ (q+1)A-1-v'=qA-1-(v'-A).
+\end{equation}
+This step advances the physical orbit once but keeps the row index at $q$.
+
+Here are the bounds used in both intervals. In the positive branch the first negative output has $-h-1\le y'<0$. After a negative branch returns to $y'\ge0$ it has $y'\le h$. From that point all nonnegative coordinates, up to and including row $A$, are bounded by $h+1.8k$. In fact
+\[
+ y'=F(y)-1-s(A-1-q)\qquad(0\le q<A).
+\]
+Above $h=2^k$ the excess is governed by the reverse process of floor $k$ and coefficient at most 1, by \eqref{pivot} and the estimate above. The same reasoning holds immediately for a positive start at most $h$.
+
+Put $J=2^{6k+3}$. Each entry into the negative branch has $v\le h$, and a start at $i\ge J$ stays below or equal to $h^3$ while nonnegative in the $v$ coordinate, by the late-start estimate. If it persists through $i=A-1$ it has $v_{A-1}\le h$, by the one-step-early return there. Repeated entries from the positive branch obey the same comparison. If \eqref{relabel} ever occurs, it has $0\le v'-A\le h$, and the new clock is $q-1\ge J$. Indeed, from an entry at most $h$ the increments are at most $h+1$, so $q\ge(A-h)/(h+1)>J+1$. The relabelling can occur only once in that interval.
+
+\lead{First interval}
+Start in row zero or one according as the entry $x\in[0,2c]$ is below $A$ or at least $A$. In row one the positive complement is at least $2h+1$. Lemma~\ref{ret} applied to \eqref{rowplus} gives a negative coordinate by row $A$ in both cases. From now on the preceding bounds apply. In particular the only possible repeated row comes from \eqref{relabel}, so row $A$ is reached.
+
+If $y_A\ge0$ this yields a start in row zero of the next interval with $y\le h+1.8k$. Otherwise row $A$ is still in the first interval. Apply \eqref{rowminus} once more to compute $v_A$. If $v_A\ge A$, then $v_A=A$ because $s(A-1)=h$. After relabelling this gives row $A$ with $y=-1$, and the next computation gives $v_A=1-h$. If $v_A<0$, the next interval starts in row one with $0\le y\le h$.
+
+In the remaining case $0\le v_A<A$, if the last negative excursion started with $i\ge J$, then $v_A\le h^3$. Otherwise it covers the entire clock interval $[A/2,A]$, so $v_A\le7A/8$ by Lemma~\ref{caplemma}. This yields an entry in row zero of the second interval at $A-1-v_A\in[A/8-1,A)$. No boundary has been passed earlier, since the orbit is increasing and all earlier rows $q<A$ have $y<A$.
+
+\lead{Second interval}
+For the large row-zero start $y\in[A/8-1,A)$, Lemma~\ref{ret} again gives a first negative coordinate by row $A$. This occurs with clock $i\ge J$ because the decrease per row is at most $h+1$. It remains to consider starts in row zero with $0\le y\le h+1.8k$ or row one with $0\le y\le h$. They become negative by row three, by \eqref{rowplus} and $s(y)\le k+1$ in this range.
+
+For a small row-zero start the first nonnegative output, if any, is at
+most $2.8k$ and the next one is negative. For a row-one start the
+corresponding bound is $k+1$. If the negative entry then has clock 2,
+its complement is $v_2=h-F(y')-s(2)\ge2$. The only possible entry below
+the diagonal is $(1,0)$, which reaches $(4,-1)$ as in Section~\ref{two}.
+This is physical row 5 with $y=0$, giving $v_5=h-s(5)\ge5$.
+Lemma~\ref{ret} now forces a relabelling by clock $A$. Until then,
+even a negative input in row $A$ is still in the second interval.
+
+Thus each orbit visits a point
+\begin{equation}\label{band}
+ N+2A^2+y_0,\qquad -h-1\le y_0\le h+1.8k .
+\end{equation}
+Indeed after any relabelling the clock is late, and the negative and positive bounds above apply at row $A$. The same is true for the large start which first became negative late. The point in \eqref{band} need not be at the same iterate for different orbits.
+
+\subsection{The third interval}
+\begin{proof}[Proof of Theorem~\ref{main}]
+From \eqref{band} write the physical point as $N+2A^2+jA+y_j$. For $j=0$ and $y_0\ge0$ the next coordinate is $F(y_0)-h$. For $y_0<0$ use the preceding interval to obtain $y_1=y_0+h-1-s(-1-y_0)$. In both cases $-2h\le y_1\le h$.
+
+For $1\le j<A$ set $t=A-j$. In the third interval the two rules are
+\[
+ y_{j+1}=\begin{cases}
+ F(y_j)-s(t-1)&y_j\ge0,\\
+ y_j+h-s(-1-y_j)-s(t)&y_j<0 .
+ \end{cases}
+\]
+These are exactly \eqref{rule} at $K=h$, $e=1$. From $j=1$ onward, the positive excess over $h$ is bounded by $1.8k$ since the excess satisfies $z'=F(z)+1-s(t-1)$ and every new entry is at most $k$. When $y_j<0$, the coordinate $w=-1-y_j$ follows $w'=F(w)-s(j-1)$. Its initial value and each injection are at most $2h$, so the bound of Section~\ref{forward} gives $w\le(2h)^3$. These bounds remain strictly inside $(-A,A)$ and justify all formulas until the last update.
+
+At $t=2^{h/2}$, every orbit is therefore in the input range of $P_1(h)$. Proposition~\ref{descent} gives an identical final coordinate. All orbits from $[1,N]$ share this physical point, even if it lies just outside the third interval. Since $r$ can increase without bound, so can $N$. Taking the two starts $1$ and $x$ proves the claim.
+\end{proof}
+
+\section{A quantitative consequence}\label{rateSec}
+We now place the same three intervals just beyond a prescribed cutoff.
+A prefix contributes its digit sum to each step as long as the orbit
+remains in the corresponding block. This allows us to incorporate
+a fixed external drift.
+\begin{proof}[Proof of Theorem~\ref{rate}]
+Put $M=\ceil{\log X}$ and take the largest $h=K_r$, $r\ge4$, with $4A\le M$, where $A=2^h$. Such a scale exists for sufficiently large $X$. The next value
+of $h$ is $2A$, so $M<4\cdot2^{2A}$. Put $c=A-h-1$ and
+\[
+ p=c-b-3,\quad L=M-p,\quad P=\ceil{X/2^L},\quad Y=P2^L,\qquad d=b+s(P).
+\]
+For large $X$ we have $p\ge1$, $1\le P\le2^p$, $d\le c-3$. Use two additional bit positions $E=2A+3$, $D=A+2h$ and put $w=c-d-3\ge0$. The desired boundary is
+\[
+ N'=Y+2^E+2^D+\big(4(2^w-1)+1\big)A^2 .
+\]
+We have $L>E>D>2h+2+w$. The successive length-$A^2$ intervals starting here have prefix digit sums, including drift $b$, equal to $c,c,c+1$.
+
+We check entry into the first of them. Since $Y\le2^M$, the overshoot at $Y$ is at most $M+b<2^E$. The overshoot at $Y+2^E$ is then at most $d+E<2^D$, and that at $Y+2^E+2^D$ at most $d+1+D<A^2$. The remaining offset is at least $A^2$. At $N'$ the overshoot is therefore at most
+\[
+ d+2+(2h+2+w)=c+2h+1\le2c .
+\]
+The proof in Section~\ref{physical} uses only these three effective prefix sums and the entry bound, so it applies here as well. Its common point lies below $N'+4A^2<Y+2^L$. Consequently $J_X-X<2^{L+1}\le4X\,2^{-p}$. Finally $2^{-p}=2^{b+4}A2^{-A}$, and $A>(\log M-2)/2$. Since $a2^{-a}$ decreases for $a\ge2$, this gives the asserted order.
+\end{proof}
+
+
+\begin{proof}[Proof of Corollary~\ref{time}]
+Set $X=n$ and $b=0$ in Theorem~\ref{rate}. The orbit of $n$ meets
+the orbit of 1 no later than its visit to $J_n$. For large $n$ put
+$m=\ceil{\log n}+1$, so $J_n<2n\le2^m$.
+Since the orbit is strictly increasing, the number of steps starting at
+points with fewer than $m/4$ ones is at most
+\[
+ \#\{0\le v<2^m:s(v)<m/4\}
+ \le 2^{m/4}\sum_{v=0}^{2^m-1}2^{-s(v)}
+ =2^{m/4}(3/2)^m.
+\]
+The final equality follows by choosing each bit independently in
+the sum. This is $O(n^\theta)$ with $\theta=1/4+\log(3/2)<1$.
+Every other step advances by at least $m/4$, so
+\[
+ a(n)\le 2^{m/4}(3/2)^m+\frac{4(J_n-n)}{m}.
+\]
+Substitution of \eqref{height} proves the claim.
+\end{proof}
+
+\section{Formal verification}\label{formal}
+The proof uses the core library of Lean~4.19.0~\cite{lean}.
+In \code{Statement.lean} the digit sum is defined by division by
+two. The file states the proposition independently of its proof.
+The theorem \code{A096303.statement} in \code{Main.lean} establishes
+\[
+ \forall x\in\N,\quad 1\le x\ \Longrightarrow\
+ \exists i,j\in\N,\quad F^i(x)=F^j(1).
+\]
+The additional file \code{Audit.lean} starts from the equations
+$s(0)=0$, $s(2x)=s(x)$ and $s(2x+1)=s(x)+1$ and defines the
+orbit recursively by its preceding term. It verifies existence
+and uniqueness of the digit sum, the common-tail assertion and
+the existence of the least joining time.
+Theorem~\ref{rate} and the estimate in Corollary~\ref{time} are
+proved here as mathematical consequences of the construction.
+They are outside the scope of the formal statements.
+
+\subsection{Proof dependencies}
+The following table gives entry points into the formal argument.
+Unless a full name is shown, the declarations belong to the
+namespace \code{DR.Cand}. The modules are listed in the order
+in which their results are used in the paper.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Argument & Module & Declaration\\
+\midrule
+Reverse estimates & \code{DRCompare} & \code{revlem\_large}\\
+Forward comparison & \code{DRCap} & \code{asc}\\
+Carry margin & \code{DRCarry} & \code{carry\_gap}\\
+Diagonal return & \code{DRReturn} & \code{return\_core}\\
+Endpoint estimate & \code{DRMid} & \code{cap\_of}\\
+Five-step identity & \code{DRBaseHand} & \code{R3.at1930}\\
+First scale & \code{DRBase} & \code{base\_4096}\\
+Copy at the smaller scale & \code{DRDescent} & \code{signed\_window}\\
+First two intervals & \code{DRTwo} & \code{two\_common}\\
+Common endpoint & \code{DRCand} & \code{common\_point}\\
+Main theorem & \code{Main} & \code{A096303.statement}\\
+Joining time & \code{Audit} & \code{BinaryAudit.firstHit}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{The initial scale}
+The formal sequence starts at 4096. Its term of index $q$ is our
+$K_{q+1}$. Only $P_0(4096)$ is required to initiate the induction.
+The formalization~\cite{proofcode} uses the two consecutive intervals
+of Section~\ref{two}, proves $-5\le z_{1930}\le5$, and then applies
+\code{R3.at1930} to obtain $z_{1935}=1$. In particular the value
+$y=4097$ at $t=2161$ is the same in both arguments.
+
+The proofs differ in some estimates. The formalization uses
+$\R_0(17)\le24$ for the excess above $K$ in place of the bound
+14 in Section~\ref{firstbound}. The kernel evaluates a 248-step
+envelope, a 264-step linear bound, the 25 initial excesses from
+0 to 24, and 1934 updates of the final pair of comparison bounds.
+The five-step identity is applied only after the entry condition
+has been proved.
+
+\subsection{Reproduction}
+Unpack the accompanying archive \code{A096303-Lean.zip} and run
+the following commands in its project directory.
+\begin{quote}\ttfamily\small
+lake build\\
+lake env lean Check.lean\\
+lake env lean CheckCand.lean\\
+lake env lean Audit.lean
+\end{quote}
+The final theorem and the common-tail and first-hit statements
+depend only on \code{propext}, \code{Classical.choice} and
+\code{Quot.sound}. All numerical checks in the main proof are
+verified by the kernel. No native evaluation axiom is used.
+The script \code{verify.py} runs the same commands and checks the
+axiom reports. It is optional.
+
+\section*{Availability and licenses}
+The manuscript and its \LaTeX{} source are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution
+4.0 International (CC BY 4.0)}.
+The accompanying Lean and Python code is distributed under the
+\href{https://opensource.org/license/mit}{MIT License}.
+The full license text is included in \code{A096303-Lean.zip}.
+
+\section*{Disclosure of AI assistance}
+OpenAI language models, including those used through Codex,
+generated and refined mathematical arguments, wrote Lean and Python code,
+assisted with the literature search, and drafted and revised the manuscript.
+The author is responsible for the paper and accompanying code.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{junction}
+M.~A. Alekseyev and N.~J.~A. Sloane,
+\emph{On Kaprekar's junction numbers},
+\href{https://arxiv.org/abs/2112.14365v2}{arXiv:2112.14365v2}
+[math.NT] (2022).
+
+\bibitem{bio}
+British Informatics Olympiad,
+\emph{Digital rivers}, 1999 British Informatics Olympiad,
+Round One, Question~1 (1999).
+\href{https://www.olympiad.org.uk/papers/1999/bio/bio99ex.pdf}{Exam paper}.
+
+\bibitem{broukhis}
+L.~Broukhis, \emph{Sequence A010062},
+The On-Line Encyclopedia of Integer Sequences,
+OEIS Foundation Inc., 15 March 1996.
+\url{https://oeis.org/A010062}.
+
+\bibitem{moo}
+butter-imbiber, \emph{Convergence of rivers of numbers},
+MathOverflow, question 385747, 6 March 2021.
+See the author's comment of 7 March 2021 on general bases.
+\url{https://mathoverflow.net/q/385747}.
+
+\bibitem{lean}
+L.~de Moura and S.~Ullrich,
+\emph{The Lean 4 theorem prover and programming language},
+in \emph{Automated Deduction---CADE 28}, Lecture Notes in Comput. Sci.,
+vol.~12699, Springer, 2021, pp.~625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{earls}
+J.~Earls, \emph{Sequence A096303},
+The On-Line Encyclopedia of Integer Sequences,
+OEIS Foundation Inc., 25 June 2004.
+\url{https://oeis.org/A096303}.
+
+\bibitem{stolarsky}
+K.~B. Stolarsky, \emph{The sum of a digitaddition series},
+Proc. Amer. Math. Soc. \textbf{59} (1976), no.~1, 1--5.
+\href{https://doi.org/10.1090/S0002-9939-1976-0409340-X}{doi:10.1090/S0002-9939-1976-0409340-X}.
+
+\bibitem{proofcode}
+W.~Cho, \emph{A096303, Lean 4 formalization of the binary digital river theorem},
+\code{woohyukJo/math}, revision
+\href{https://github.com/woohyukJo/math/tree/9522e7dc1d4ef6551233f483af526b32796328d7/A096303(Digital\%20river\%20conjecture)/lean}{\code{9522e7d}}
+(2026). A self-contained selection of the proof modules accompanies
+this preprint.
+
+\end{thebibliography}
+\end{document}
