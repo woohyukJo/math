@@ -39,6 +39,10 @@ The [exit](SixExit.md), [forward](SixForward.md) and [fixed gap](SixGap.md) esti
 
 [FiniteAlternation](FiniteAlternation.md) treats alternating phase sets on one clock. [FinitePairs](FinitePairs.md) uses a second step dividing the radix to join selected pairs. These are sufficient conditions. No general existence theorem for successful test data is known here. [PhaseSymmetry](PhaseSymmetry.md) explains why simply repeating the phase selection used in decimal cannot join the last three representatives.
 
+## Bounds on growth and return
+
+[GrowthGap](GrowthGap.md) proves a gap between linear and exponential peak growth and gives a fixed-floor compactness argument. [WiderIntervals](WiderIntervals.md) improves the elementary return bound. A stronger route uses [OrderedDigits](OrderedDigits.md), [DigitReversal](DigitReversal.md) and [NearLinear](NearLinear.md), in that order. It gives a sufficient return length $M^{1+o(1)}$ from a ceiling $M$ with the specified restart floors. In the signed reductions the permitted downward change of the parameter then includes $P^\beta$ for every fixed $\beta<1$. [ClockRates](ClockRates.md) treats the growth of a surviving comparison at powers of the base.
+
 ## Comparisons for arbitrary radices
 
 These results describe auxiliary recurrences. An exit through every power is only one ingredient of a proof about the original rivers.
