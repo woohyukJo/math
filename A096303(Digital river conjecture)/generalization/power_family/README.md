@@ -41,11 +41,13 @@ $b^h$가 다음 $h$가 되는 무한한 척도열을 따라 제어가 된다는 
 
 PowerShell에서 `lean` 하위 폴더로 이동해 `./check.ps1`을 실행하면 전체 빌드와
 공리 보고 25건을 검사한다. 마지막 정리는 `propext`, `Classical.choice`, `Quot.sound`만 쓴다.
-§10에서 작은 진법들을 합치는 결론과 §11의 정량적 상계는 별도의 수학적 귀결이다.
+§10에서 작은 진법들을 합친 결론은 [통합 Lean 정리](../classification/lean/Classification.lean)
+`Classification.classification`으로 증명했고, [독립 명세](../classification/lean/Audit.lean)로도
+확인했다. §11의 정량적 상계는 논문에서만 증명한 귀결이다.
 각 작은 진법의 형식화는 다음 경로에서 확인할 수 있다.
 
 - [2진법](../../lean/Main.lean)에서는 이동항이 없는 A096303 명제를 형식화했다.
-  고정된 이동항에 대한 근거는 [초기 원고](../../original(astra)/A096303_candidate.tex) §6이다.
+  임의의 고정된 이동항은 [통합 프로젝트의 이진법 증명](../classification/lean/Classification/Binary.lean)에서 다룬다.
 - [3진법](../삼진법/lean/Audit.lean)과 [5진법](../오진법/lean/Audit.lean)에서는
   고정된 이동항마다 유한한 출발 범위의 공통 도달점을 증명했다.
 - [9진법](../구진법/lean/Audit.lean)에서는 두 출발점의 명제와 일반 디지털 강 추측을 모두 확인했다.

@@ -1,0 +1,29 @@
+name = "classification"
+defaultTargets = ["Classification"]
+
+[[lean_lib]]
+name = "Classification"
+
+[[require]]
+name = "dr"
+path = "../../../lean"
+
+[[require]]
+name = "ternary"
+path = "../../삼진법/lean"
+
+[[require]]
+name = "quaternary"
+path = "../../사진법/lean"
+
+[[require]]
+name = "quinary"
+path = "../../오진법/lean"
+
+[[require]]
+name = "nonary"
+path = "../../구진법/lean"
+
+[[require]]
+name = "power_family"
+path = "../../power_family/lean"

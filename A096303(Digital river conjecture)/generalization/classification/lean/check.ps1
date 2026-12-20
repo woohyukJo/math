@@ -1,0 +1,29 @@
+$ErrorActionPreference = "Stop"
+Push-Location -LiteralPath $PSScriptRoot
+try {
+    lake build
+    if ($LASTEXITCODE) { throw "Build failed" }
+    $report = @()
+    foreach ($file in @("Check.lean","Audit.lean")) {
+        $out = lake env lean $file
+        if ($LASTEXITCODE) { throw ($out -join [Environment]::NewLine) }
+        $report += $out
+    }
+    $lines = @($report | Where-Object { $_ -match "depends on axioms:" })
+    if ($lines.Count -ne 21) { throw "Incomplete audit" }
+    foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
+                         "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary")) {
+        if (!($lines | Where-Object { $_.StartsWith("'$name' depends on axioms:") })) {
+            throw "Missing axiom report for $name"
+        }
+    }
+    foreach ($line in $lines) {
+        if ($line -notmatch "depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$") {
+            throw $line
+        }
+    }
+    $report | Set-Content -Encoding UTF8 axioms.txt
+    $report
+} finally {
+    Pop-Location
+}

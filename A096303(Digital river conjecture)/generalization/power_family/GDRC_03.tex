@@ -1234,8 +1234,14 @@ phase restrictions, the fixed pivot of Section 5, both intermediate
 descents, and the embedding into physical orbits.
 The file \texttt{verify.py} only provides optional regression tests.
 
-Corollary~\ref{oneclass} uses individual small-radix results,
-and Proposition~\ref{rate} requires an additional placement argument.
-The companion project verifies the uniform coalescence theorem.
-It does not claim a single Lean proof of these two further deductions.
+The separate project \texttt{classification/lean/} combines this
+argument with all four small-radix results. Its theorem
+\texttt{Classification.classification} proves Corollary~\ref{oneclass}
+for every fixed drift. It includes a binary drift argument that
+removes a prefix while checking every input used before the meeting,
+allowing the last output to cross the boundary. The independent
+interface \texttt{Audit.classification} recovers the equivalence
+from the append-a-digit law. All 21 axiom reports in that project
+use only the same three axioms or a subset of them.
+Proposition~\ref{rate} remains a separate mathematical deduction.
 \end{document}

@@ -1,0 +1,46 @@
+@[irreducible] def Classification.digits : Nat → Nat → Nat :=
+fun b => Classification.digits._proof_1.fix fun n a => if _h : 2 ≤ b ∧ 0 < n then a (n / b) ⋯ + n % b else 0
+def Classification.step : Nat → Nat → Nat → Nat :=
+fun b d x => x + Classification.digits b x + d
+def Classification.term : Nat → Nat → Nat → Nat → Nat :=
+fun b d x x_1 =>
+  Nat.brecOn x_1 fun x_2 f =>
+    (match (motive := (x : Nat) → Nat.below x → Nat) x_2 with
+      | 0 => fun x_3 => x
+      | n.succ => fun x => Classification.step b d x.1)
+      f
+def Classification.Permitted : Nat → Nat → Prop :=
+fun d x => 0 < d ∨ 0 < x
+def Classification.Meet : Nat → Nat → Nat → Nat → Prop :=
+fun b d x y => ∃ i j, Classification.term b d x i = Classification.term b d y j
+def Classification.Universal : Nat → Nat → Prop :=
+fun b d => ∀ (x y : Nat), Classification.Permitted d x → Classification.Permitted d y → Classification.Meet b d x y
+def Classification.Statement : Prop :=
+∀ (b : Nat), b ≥ 2 → ∀ (d : Nat), Classification.Universal b d ↔ ∃ a, b = 2 ^ a + 1
+Classification.classification (b : Nat) (hb : 2 ≤ b) (d : Nat) : Classification.Universal b d ↔ ∃ a, b = 2 ^ a + 1
+Classification.ordinary (b : Nat) (hb : 2 ≤ b) :
+  (∀ (x y : Nat), 0 < x → 0 < y → Classification.Meet b 0 x y) ↔ ∃ a, b = 2 ^ a + 1
+Classification.allDrifts (b : Nat) (hb : 2 ≤ b) : (∀ (d : Nat), Classification.Universal b d) ↔ ∃ a, b = 2 ^ a + 1
+Classification.base4 (e x y : Nat) (hx : Classification.Permitted e x) (hy : Classification.Permitted e y) :
+  Classification.Meet 4 e x y ↔ ((x + e) % 3 = 0 ↔ (y + e) % 3 = 0)
+'Classification.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.allDrifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.necessary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.divisor' depends on axioms: [propext, Quot.sound]
+'Classification.shifted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.sufficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.base2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.base3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.base5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.base9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.base4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.extend' depends on axioms: [propext, Quot.sound]
+'Classification.Binary.boundedPoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.Binary.lastRows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Classification.Binary.peel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.existsDigits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Audit.quaternary' depends on axioms: [propext, Classical.choice, Quot.sound]

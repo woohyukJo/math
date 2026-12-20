@@ -1,0 +1,46 @@
+# 디지털 강의 보편 합류 분류
+
+## 결론
+
+`Classification.classification b hb d`는 **각각의 고정된 자연수 d**에 대하여 다음 동치를 증명한다.
+
+- b ≥ 2이고 T(x) = x + s_b(x) + d일 때, x+d > 0 및 y+d > 0인 임의의 x와 y에 대해
+  독립적인 자연수 i, j가 존재하여 Tⁱ(x) = Tʲ(y)이다.
+- 어떤 자연수 a에 대해 b = 2ᵃ + 1이다.
+
+`Classification.statement`가 이 명제의 전체 양화를 담는다.
+`ordinary`는 d = 0인 양의 시작점의 경우이고, `allDrifts`는 모든 d에 대한 조건을 한꺼번에 묶은 경우다.
+`base4`는 4진법에 한해 개별 출발점의 판정까지 제공한다.
+두 값 x+d와 y+d의 3의 배수 여부가 같을 때에만 합류한다.
+다른 진법에서 보편 합류가 실패할 때 모든 개별 쌍을 분류하는 문제는 별개의 문제다.
+
+## 빌드와 검사
+
+이 폴더에서 PowerShell `./check.ps1`을 실행한다.
+Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
+`lake env lean Audit.lean`의 결과로 공리 21건을 확인하고 `axioms.txt`를 갱신한다.
+허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
+`lakefile.toml`은 저장소 내부의 원 프로젝트 여섯 개를 상대경로로 참조한다.
+이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
+`../../오진법/lean`, `../../구진법/lean`, `../../power_family/lean`이다.
+소스의 사본이나 별도의 외부 패키지가 필요하지 않다. 각 프로젝트의 빌드 캐시는 Lake가 관리한다.
+
+## 증명 경로
+
+- `Classification/Statement.lean`은 Init만 가져온다. 자연수 나눗셈을 이용한 자릿수 합,
+  직전 항으로부터의 반복, 허용 조건과 합류를 독립적으로 정의한다.
+  `Audit.lean`은 자릿수 합을 한 자리 덧붙이기로 명세하고 첫 스텝부터 진행하는 별도 반복으로
+  같은 정리를 표현한다. `Audit.existsDigits`와 `Audit.unique`가 명세의 존재성과 유일성을 보인다.
+- `Classification/Core.lean`에서 m=b−1, X=m(d+1)−d를 택한다.
+  Tⁿ(x)+d ≡ 2ⁿ(x+d) (mod m)이므로 X와 X+1이 합류하면 m은 2의 어떤 거듭제곱을 나눈다.
+  `divisor`는 이를 지수에 대한 귀납으로 처리한다.
+- `Classification/Odd.lean`은 3진법과 5진법의 기존 국소 증명에 임의의 d를 적용한다.
+  국소 이동량이 c>d이면 1을 c−d개 이어 붙인 접두 숫자를 쓰고, 첫 진입 오차에 d를 포함한다.
+  9진법과 17 이상인 계열은 원 프로젝트의 임의 이동량 정리를 쓴다. 4진법은 별도의 정확한 판정을 가져온다.
+- `Classification/Rows.lean`은 이진법의 `rows_dom`, `phys_rows`와 부호 귀납을 결합한다.
+  마지막 A행의 공통 출력과, 그 직전까지 모든 입력이 같은 접두 블록 안에 있다는 사실을 동시에 얻는다.
+- `Classification/Binary.lean`에서 이진법의 처음 두 구간 정리 `two_intervals`와 위 결과를 잇는다.
+  충분히 큰 q를 골라 상위 d비트를 모두 1로 고정한다. 이 접두 숫자를 떼면 각 입력에서
+  F의 갱신은 정확히 T_d의 갱신이다. 마지막 공통 출력이 블록 경계에 이르거나 넘어도
+  `peel`은 이전 입력들에만 경계 조건을 요구하므로 결론이 유지된다.
+- `Classification.lean`은 a = 0, 1, 2, 3과 a ≥ 4를 합쳐 충분조건을 완성한다.
