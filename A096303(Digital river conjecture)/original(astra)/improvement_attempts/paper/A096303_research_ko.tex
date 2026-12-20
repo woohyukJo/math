@@ -77,10 +77,10 @@ $s(x)$를 음이 아닌 정수 $x$의 이진 표현에 나타나는 1의 개수�
 \]
 \end{thm}
 \lead{검증 범위}
-본문은 원래의 계산 보조 증명과 세 차례의 개선을 통합한 수학적 논증이다.
-작은 정수의 산술과 경우 구분은 남아 있다.
-다섯 단계 합류 항등식 및 시계와의 대응은 Lean 4로 확인하였다.
-본문 전체와 별도로 완료된 Lean 증명의 차이는 부록~\ref{app:record}에 기록했다.
+주정리의 Lean 4 증명은 \S\S10--11과 같은 순서로 기초 사례를 다룬다.
+연속한 두 구간을 거쳐 시계 $n=1930$에서 범위를 압축하고,
+다섯 걸음 뒤인 $t=2161$에 모든 상태가 $y=4097$에서 합쳐진다.
+형식화에 쓰인 상계와 짧은 계산은 부록~\ref{app:record}에 정리했다.
 
 \vfill
 {\small
@@ -760,22 +760,29 @@ $2^{-p}=2^{b+4}A2^{-A}$, $A>(\log M-2)/2$이고 $a2^{-a}$가 $a\ge2$에서 감�
 \S\S3--8은 비교표를 구간별 부등식으로 대체한다. \S7의 예외처럼 작은 산술과 경우 구분은 여전히 쓰지만,
 이전 검증기의 출력이나 실행 기록을 정리~\ref{main}의 전제로 쓰지 않는다.
 
-\subsection{Lean으로 확인한 두 경로}
-국소 증명 파일 \texttt{round3/Fold.lean}은 함수의 상과 원상에 대한 조건으로
-합성 항등식을 보인 뒤 $s(0)=0$, $s(2n)=s(n)$, $s(2n+1)=s(n)+1$로 그 조건을 유도한다.
-$s(q)=5$인 모든 $q$에 대해 $8q+2$부터 같은 다섯 비용이 나타나며,
-\texttt{Round3.at1930}은 그중 $q=241$인 경우이다.
-이 파일이 다루는 시작점은 이미 $I$에 들어온 정수이다.
+\subsection{Lean으로 확인한 내용}
+커밋
+\href{https://github.com/woohyukJo/math/commit/9522e7dc1d4ef6551233f483af526b32796328d7}{\texttt{9522e7d}}에서
+$P_0(4096)$의 증명은 \S\S10--11을 따른다.
+\texttt{DRBaseHand.lean}의 \texttt{IntA.first}와 \texttt{IntA.second}가 연속한 두 구간을 다룬다.
+이어 \texttt{IntB.final}은 $z_{1930}\in I=[-5,5]\cap\mathbb Z$를 보인 뒤
+\texttt{R3.at1930}을 적용해 $z_{1935}=1$을 얻는다.
+따라서 \texttt{DRBase.lean}의 \texttt{hand\_final}은
+$t=4096-1935=2161$일 때 $y=4097$임을 증명한다.
 
-초기 형식화의 \texttt{A096303.statement}에는 네이티브 평가용
-\texttt{Lean.ofReduceBool}이 포함되었다. 이후
-\href{https://github.com/woohyukJo/math/commit/becabfa78df9ee1cd059061b829f5eb0ea6ceda2}{\texttt{becabfa}}
-버전의 최종 정리 공리 보고에는 \texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}만 있다.
-이 버전은 4096을 첫 항으로 두고 $P_0(4096)$에서 시각 8192의 상태를
-$[-2048,4120]$으로 제한한 뒤 커널로 상태 전파를 확인하여 최종값 4130을 얻는다.
-본문 \S11의 4097은 시각 2161의 값이다. 두 숫자는 시각이 서로 다르다.
-결론은 같아도 기초 사례와 일부 비교 부등식의 경로는 다르다.
-이 공리 보고는 명시한 주정리에 관한 것이며 \S14와 일반 진법의 추측은 별개이다.
+독립 파일 \texttt{round3/Fold.lean}은 이진 자릿수 규칙에서 다섯 걸음 합류 항등식을 유도한다.
+$s(q)=5$이면 $8q+2$부터 같은 다섯 비용이 나타나고,
+\texttt{Round3.at1930}은 그중 $q=241$인 경우이다.
+이 파일은 $I$에 들어온 상태에서 출발한다. 전체 증명은 $I$에 도달하는 과정도 보이고
+\texttt{DRBaseHand.lean}으로 옮긴 항등식을 사용한다.
+
+본문과 세부 사항 두 가지가 다르다. Lean은 $K$ 위의 초과량을 제한할 때
+\S3.1의 상계 14 대신 $\R_0(17)\le24$를 쓴다. 또한 포락선 248걸음, 직선 상계 264걸음,
+초기 초과량 $0,\ldots,24$에 해당하는 궤도 25개와 마지막 상계 쌍 $(W,Z)$의
+1934회 갱신은 커널이 계산한다.
+\texttt{A096303.statement}의 공리 보고에는
+\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}만 있다.
+이 정리의 범위에는 \S14의 정량적 귀결과 일반 진법에 관한 논의가 포함되지 않는다.
 
 \lead{두 표기의 대응}
 이 글의 $K_0=11$은 첫 척도 $K_1=4096$을 정하는 데 쓰인다.

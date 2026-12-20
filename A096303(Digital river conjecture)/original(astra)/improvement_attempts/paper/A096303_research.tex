@@ -68,11 +68,11 @@ Put $F(x)=x+s(x)$ and $\N=\{0,1,2,\ldots\}$. Then
 \end{thm}
 
 \lead{Status}
-The proof below replaces the earlier exhaustive computations with explicit
-inequalities and short case arguments. Lean 4 checks the five-step identity
-and its clock specialization. A separate Lean proof of the main theorem
-uses kernel evaluation at the base. Appendix~\ref{app:record} distinguishes
-the two arguments. The manuscript remains open to independent review.
+The Lean 4 proof of Theorem~\ref{main} follows the base argument of
+\S\S10--11. Two consecutive intervals lead to the compression at clock
+$n=1930$, followed by the five-step merger at $t=2161$ with $y=4097$.
+Appendix~\ref{app:record} records the comparison bound and the short
+calculations used in the formalization.
 
 \vfill
 {\small
@@ -960,26 +960,30 @@ earlier drafts nor their code are premises of Theorem~\ref{main}.
 
 \clearpage
 \subsection{What Lean checks}
-The repository contains two distinct checks of interest.
-The local file \texttt{round3/Fold.lean} proves the composition identity
-for functions satisfying the stated image conditions, derives them from
-$s(0)=0$, $s(2n)=s(n)$ and $s(2n+1)=s(n)+1$, and proves the clock
-specialization \texttt{Round3.at1930}. In fact the same word occurs at
-$8q+2$ for any $s(q)=5$. This file does not prove arrival in $I$.
+At revision
+\href{https://github.com/woohyukJo/math/commit/9522e7dc1d4ef6551233f483af526b32796328d7}{\texttt{9522e7d}},
+the proof of $P_0(4096)$ follows \S\S10--11.
+In \texttt{DRBaseHand.lean}, \texttt{IntA.first} and \texttt{IntA.second}
+handle the two intervals. Then \texttt{IntB.final} proves
+$z_{1930}\in I=[-5,5]\cap\mathbb Z$ and applies \texttt{R3.at1930} to obtain
+$z_{1935}=1$. Thus \texttt{hand\_final} in \texttt{DRBase.lean}
+gives $y=4097$ at $t=4096-1935=2161$.
 
-The original \texttt{A096303.statement} used \texttt{Lean.ofReduceBool}
-for native evaluation. A later full proof at repository revision
-\href{https://github.com/woohyukJo/math/commit/becabfa78df9ee1cd059061b829f5eb0ea6ceda2}{\texttt{becabfa}}
-reports only \texttt{propext}, \texttt{Classical.choice} and
-\texttt{Quot.sound} for that theorem. It starts its tower at 4096
-and uses a kernel-checked propagation for $P_0(4096)$:
-at $t=8192$ the input lies in $[-2048,4120]$, and the final value is
-4130. Here \S11 gives an earlier meeting at time 2161 with value 4097.
-The two values refer to different times. The full formal proof and this
-manuscript have the same principal conclusion but differ in their treatment
-of the base and some comparison estimates. The assertion about axioms
-concerns the named theorem. The quantitative consequence and the
-other-base discussion are outside its scope.
+The standalone file \texttt{round3/Fold.lean} derives the five-step
+identity from the binary digit rules. Its \texttt{Round3.at1930}
+specializes the word starting at $8q+2$ for $s(q)=5$ to $q=241$.
+That file assumes entry into $I$. The full proof establishes entry
+and uses the port of the identity in \texttt{DRBaseHand.lean}.
+
+Two details differ. For the excess above $K$, Lean uses
+$\R_0(17)\le24$ in place of the bound 14 from \S3.1.
+The kernel checks the 248-step envelope, the 264-step linear bound,
+the 25 trajectories with initial excess $0,\ldots,24$, and 1934
+updates of the final pair of bounds $(W,Z)$.
+The axiom report for \texttt{A096303.statement} lists only
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The quantitative consequence and the other-base discussion are
+outside that theorem's scope.
 
 \lead{How the indices match}
 This paper uses $K_0=11$ only to specify $K_1=4096$. At the cited
@@ -1006,6 +1010,7 @@ Forward comparison & \texttt{DRCap} & \texttt{asc}\\
 Carry margin & \texttt{DRCarry} & \texttt{carry\_gap}\\
 Checkpoint argument & \texttt{DRReturn} & \texttt{return\_core}\\
 Endpoint estimate & \texttt{DRMid} & \texttt{cap\_of}\\
+Five-step merger & \texttt{DRBaseHand} & \texttt{R3.at1930}\\
 Base at 4096 & \texttt{DRBase} & \texttt{base\_4096}\\
 Entry to the smaller scale & \texttt{DRDescent} & \texttt{signed\_window}\\
 First two intervals & \texttt{DRTwo} & \texttt{two\_common}\\
