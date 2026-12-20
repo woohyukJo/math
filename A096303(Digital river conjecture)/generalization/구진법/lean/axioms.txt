@@ -1,0 +1,51 @@
+@[irreducible] def Nonary.s : Nat → Nat :=
+Nonary.s._proof_1.fix fun n a => if h : n = 0 then 0 else n % 9 + a (n / 9) ⋯
+def Nonary.F : Nat → Nat :=
+fun x => x + Nonary.s x
+def Nonary.iter : (Nat → Nat) → Nat → Nat → Nat :=
+fun f x x_1 =>
+  Nat.brecOn (motive := fun x => Nat → Nat) x
+    (fun x f_1 x_2 =>
+      (match (motive := (x : Nat) → Nat → Nat.below (motive := fun x => Nat → Nat) x → Nat) x, x_2 with
+        | 0, x => fun x_3 => x
+        | k.succ, x => fun x_3 => x_3.1 (f x))
+        f_1)
+    x_1
+def Nonary.Meet : Nat → Nat → Prop :=
+fun x y => ∃ i j, Nonary.iter Nonary.F i x = Nonary.iter Nonary.F j y
+def Nonary.Statement : Prop :=
+∀ (x : Nat), 1 ≤ x → Nonary.Meet x 1
+Nonary.statement : Nonary.Statement
+Nonary.pairwise (x y : Nat) (hx : 0 < x) (hy : 0 < y) : Nonary.Meet x y
+'Nonary.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.returnTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.rev2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.rev8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.cycle192' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.latePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.lastBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.Base.terminal' depends on axioms: [propext, Quot.sound]
+'Nonary.alignedWord' depends on axioms: [propext, Quot.sound]
+'Nonary.doubleBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.exactRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.lastEight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.rowRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.driftPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.driftCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Nonary.dropGap' depends on axioms: [propext, Quot.sound]
+'Nonary.average' depends on axioms: [propext, Quot.sound]
+'Nonary.rev9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonaryAudit.gdrc9' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonaryAudit.existsDigitSum' depends on axioms: [propext, Quot.sound]
+'NonaryAudit.allDrifts' depends on axioms: [propext, Classical.choice, Quot.sound]

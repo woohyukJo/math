@@ -1,0 +1,5 @@
+name = "nonary"
+defaultTargets = ["Nonary"]
+
+[[lean_lib]]
+name = "Nonary"

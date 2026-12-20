@@ -9,7 +9,7 @@ pdftitle={Coalescence of digital rivers in base nine}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL DIGITAL RIVERS}
 \fancyhead[R]{\small\sffamily\color{teal}GDRC \quad / \quad Base 9}
-\fancyfoot[L]{\small\color{ink}Computer-assisted proof candidate}
+\fancyfoot[L]{\small\color{ink}Base nine \enspace / \enspace Companion Lean proof}
 \fancyfoot[R]{\small\bfseries\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.38em plus .12em minus .06em}
@@ -40,8 +40,9 @@ base nine. We restrict it to states aligned with the clock modulo 8,
 a condition forced after three steps. A signed recurrence with parameter
 $8k-1$ then admits an induction from $k=10000$. We give the argument
 with its fixed finite inputs, including programs for independent
-recalculation. This is a computer-assisted proof candidate requiring
-review. It is not a Lean formalization.
+recalculation. A companion Lean 4 proof establishes the same theorem
+starting at $k=800$. The final section records where the two arguments
+differ.
 
 \section{Statement and main obstacle}
 Throughout $b=9$, $D=8$, $\log=\log_9$, $\N=\{0,1,\ldots\}$, and
@@ -578,6 +579,50 @@ and the signed base. No output of the ternary or quinary verifiers is
 used. The method follows the general research note
 \texttt{uniform/GDRC\_02.tex}. The alignment arguments, induction and
 physical embedding require mathematical review separately from the
-finite runs. The result does not assert the general conjecture in other
-bases.
+finite runs.
+
+\clearpage
+\section*{Companion Lean proof}
+The directory \texttt{lean/} contains a separate proof of
+Theorem~\ref{main} in Lean 4.19.0 core. The theorem
+\texttt{Nonary.driftPair} allows independent iteration counts and
+includes zero as a starting value when the drift is positive.
+The companion statement \texttt{NonaryAudit.allDrifts} specifies the
+digit sum by the append-a-digit rule and defines the orbit by ordinary
+forward iteration. The specialization \texttt{NonaryAudit.gdrc9}
+states the equivalence with doubling modulo 8.
+
+The formal proof takes $k_0=800$, hence $L_0=6399$. The initial
+interval at clock $6561$ is $[-3199,6998]$. Its images agree at
+value $6544$ at clock 682. In the preparation step, a fixed pivot
+$9^{10}$ and a lower bound on the last 1024 increments replace the
+larger finite estimates used in this paper. The script \texttt{gap.py}
+illustrates the reduced bounds. The formal proof uses its own verified
+bounds and does not assume the output of any external program.
+
+Running \texttt{./check.ps1} in \texttt{lean/} builds the modules and
+checks 32 axiom reports. The only axioms of the final theorems are
+\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+The formal theorem does not require every numerical statement of the
+$k_0=10000$ argument to hold. Both proofs concern base nine alone.
+
+\subsection*{Correspondence with the formal development}
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean modules under \texttt{Nonary/}\\
+\midrule
+Reverse estimates & \texttt{Average}, \texttt{Coeff}, \texttt{Seeds}, \texttt{Excess}, \texttt{Large}\\
+Forward comparison & \texttt{Period}, \texttt{Cycle}, \texttt{Forward}\\
+Return near a carry & \texttt{Carry}, \texttt{Return}, \texttt{Checkpoint}\\
+Bounds below the diagonal & \texttt{Cap}, \texttt{Lagging}, \texttt{Gap}, \texttt{Bridge}\\
+Signed synchronization & \texttt{Initial}, \texttt{Base}, \texttt{Induction}\\
+Embedding in actual orbits & \texttt{Translate}, \texttt{Neutral}, \texttt{Blocks}, \texttt{Rows}, \texttt{Last}\\
+\bottomrule
+\end{tabular}
+\end{center}
+The module \texttt{Nonary.lean} combines these results and lifts
+the local construction to arbitrary external drift.
+The script-generated modules are included in the repository. The
+Lean kernel checks the finite certificates in the course of the build.
 \end{document}
