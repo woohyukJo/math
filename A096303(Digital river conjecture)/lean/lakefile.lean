@@ -27,6 +27,12 @@ lean_lib DRCompare where
   precompileModules := true
 
 @[default_target]
+lean_lib DRKernel where
+
+@[default_target]
+lean_lib DRBarrier where
+
+@[default_target]
 lean_lib DRTables where
 
 @[default_target]
