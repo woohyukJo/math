@@ -24,7 +24,6 @@ lean_lib DRCand where
 
 @[default_target]
 lean_lib DRCompare where
-  precompileModules := true
 
 @[default_target]
 lean_lib DRKernel where
@@ -61,7 +60,6 @@ lean_lib DRShort where
 
 @[default_target]
 lean_lib DRDiag where
-  precompileModules := true
 
 @[default_target]
 lean_lib DRReturn where

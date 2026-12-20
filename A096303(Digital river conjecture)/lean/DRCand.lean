@@ -1,14 +1,17 @@
 /-
-  A096303 proof candidate (`A096303_candidate.tex`, 19 Dec 2026): the assembly.
+  A096303 proof candidate (`A096303_candidate.tex`, 19 Dec 2026, with the round 3 changes of
+  `original(astra)/improvement_attempts/round3`): the assembly.
 
-  * Proposition 7: `descent_step` from the window `signed_window` and `P₀(K_r)`, the base
-    `descent_base = P₀(1024)` (both in `DRDescent`), hence `descent`, `descent_one`.
+  * Proposition 7: `descent_step` from the window `signed_window` (`DRDescent`) and `P₀(K_r)`,
+    on the tower `K₀ = 4096` with the base `descent_base = P₀(4096)` (`DRBase`), hence
+    `descent`, `descent_one`.
   * Section 5: the first two intervals push every orbit from `[1, N]` into the band
     (`two_intervals`, generic form `two_common` in `DRTwo`); the third interval plus `P₁(h)`
     merges every band point (`third_interval`).
   * `common_point`, `conjecture_of_commonPoints`, `conjecture : ConjectureA`, with no `sorry`.
-    The finite checks (`DRTables`, `DRDiagChecks`, `DRDescent`) use `native_decide`, so the
-    axioms are `propext`, `Classical.choice`, `Quot.sound` and `Lean.ofReduceBool`.
+    Section 5 is used only from `r ≥ 2`, where Lemma 6 is the general part of Lemma 2
+    (round 3, §13). No `native_decide`: the axioms are `propext`, `Classical.choice`,
+    `Quot.sound`.
   * The readable statement is `Statement.lean`; `Main.lean` derives it from `conjecture`.
 
   The parameters (`Ktow`, `hh`, `AA`, `NN`, …) are astronomically large; they are only
@@ -440,9 +443,10 @@ theorem conjecture : ConjectureA :=
 
 /-! ## Lemmas 2–6
 
-  Lemma 2: `revlem_table` (`DRTables`), `revlem_large` (`DRCompare`), `revlem_mid` (below).
-  Lemma 3: `asc` (`DRCap`). Lemma 4: `return_diag` (`DRReturn`). Lemma 5: `cap` (`DRCap`).
-  Lemma 6: `special` (below). Lemmas 4, 5 are not yet referenced by `conjecture`. -/
+  Lemma 2: `rev_0_17`, `rev_1_17`, `rev_mid` (`DRBarrier`, round 3 §§3–4), `revlem_large`
+  (`DRCompare`). Lemma 3: `asc` (`DRCap`, small floors `DRFwd`). Lemma 4: `return_diag`
+  (`DRReturn`, `DRCarry`, `DRShort`). Lemma 5: `cap` (`DRMid`, round 3 §8).
+  Lemma 6: `special` (`r ≥ 2`) and `special0` (`DRSigned`, round 3 §9). -/
 
 
 end Cand

@@ -1,8 +1,9 @@
-# A096303 Lean 형식화 인계 메모 (2026-12-19)
+# A096303 Lean 형식화 인계 메모 (2026-12-20)
 
 ## 현재 상태
-- 증명 후보 형식화 완료: `Statement.lean`의 명제를 `Main.lean`의 `A096303.statement`가 증명 (sorry 없음,
-  공리 propext, Classical.choice, Quot.sound + 유한 검사의 Lean.ofReduceBool).
+- 증명 후보 형식화 완료: `Statement.lean`의 명제를 `Main.lean`의 `A096303.statement`가 증명
+  (sorry 없음, native_decide 없음, 공리 propext, Classical.choice, Quot.sound만).
+  round 3(`original(astra)/improvement_attempts/round3`)의 논증으로 유한 표를 대체함 (아래 7).
 - Lean 4.19.0, core only (Mathlib 없음). `./check.sh`로 빌드 + 공리 보고 + sorry 검사.
 - 순수 논증 정리: 공리 propext, Classical.choice, Quot.sound만 사용.
 - `native_decide` 증서(cert64, descent_1024, verified_below, verified_below_tower)는
@@ -150,6 +151,29 @@
   - 커널 `decide` 측정(비트 연산 s₂, 초당 약 3천 번): early·inv·short·base(33만 번)는 가능권,
     cap(350만), fwd 표(400만 걸음 × 65), rev 1028(2,700만 칸), carry(1.5억)는 직접 계산 불가.
     다음 목표: 증명을 발전시켜 큰 유한 검사 의존을 줄이기 (해석적 대체, 도달 상태만 담은 인증서).
+
+- 2026-12-20 7: round 3로 교체. 후보 증명 체인의 native_decide 전부 제거.
+  - §§3–4 `DRBarrier`: 식 (1), 장벽 보조정리, R₀(17) ≤ 24, R₀(36) ≤ 61, R₀(132) ≤ 157,
+    R₁(17) ≤ 2048, R₁(132) ≤ 2^34, R₂(132) ≤ 2^112, `rev_mid`. 작은 사실은 `DRKernel`의
+    연료형 s₂/G를 커널이 계산 (`decide +kernel`, 공리 추가 없음).
+  - §6 `DRCarry`: 식 gap을 k ≥ 9 전부에서 단일 상계로 (`carry_gap`), carry 표 삭제.
+  - §7 `DRShort`: k ≤ 8 짧은 자리올림을 손으로 (`short_small`), 우선 규칙 문턱 32 → 9,
+    예외 역상은 창 [52, 74]만 계산 (`inv_table`), early는 21개 짧은 궤도를 커널 계산.
+  - §5 `DRFwd`: Z₃₆ ≤ 68, Z₁₆ ≤ 36 (중간 장벽), p = 2..15의 보조정리 3 (fwd 표 14개 삭제).
+  - §8 `DRMid`: k = 11..14 불변성 v_{P+M} ≤ P+13 (4단계 블록, `blkOk` 검사는 시작값만),
+    k ≥ 15 귀납 (`mid_gen`: 15..38은 Z₃₆, 39..62는 바닥 64·지수 29, 그 위는 `asc_fwd`),
+    `cap_of`를 m ≥ 12로, `cap_4096` (v_B ≤ 2061). cap 16·17 표 삭제.
+  - §9: 하강 창에서 시계 최상위 비트 ≥ k인 구간을 계수 0으로 비교 (`rev_top`), `special0`
+    (R₀(k) ≤ 1.8k, R₀(2k) ≤ 12k; r = 0은 R₁(17), r = 1은 `rev_mid`, 이후 `revlem_large`).
+  - §13: 5절은 r ≥ 2에서만 사용 (`common_point (q+2)`), `special`은 `revlem_large`만.
+  - 탑 K₀ = 4096. 바닥 P₀(4096) (`DRBase`): t = 2K까지 하한 −K/2와 `rev_top` + R₀(17) ≤ 24로
+    상태가 [−2048, 4120]에 들어가고, 그 뒤 8192걸음은 상태 집합 전파를 커널이 검사
+    (`tools/gen_base.py`가 만든 `DRBaseProp`, 50개 검사, 빌드 약 7분; 끝값 4130).
+    round 3 §§10–11의 손 논증(두 구간, 압축, 시계 1930의 다섯 번 합류) 대신 이 계산을 씀.
+  - 삭제: `DRTables`, `DRDiagChecks`, 표 검사기(`TableSpec`, `checkRev`, `fwdOk`, carry/early/
+    inv/short/cap 검사기), P₀(1024) 기초 계산. `check.sh`는 CheckCand 오류도 실패로 보고.
+  - 남은 native_decide: 후보 증명이 쓰지 않는 옛 모듈 `DRCert`, `DRLap`뿐.
+  - 다음 후보: 바닥의 t ≤ 2K 부분을 round 3 §§10–11 손 논증으로 바꾸면 큰 커널 계산도 없앨 수 있음.
 
 ## 검토에서 확인된 사실
 - 유한 계산 전부 재현: 역순 표 끝값 384/3898/1657/2681/10987, 정방향 귀환 지수,

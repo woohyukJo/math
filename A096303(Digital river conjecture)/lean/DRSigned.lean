@@ -245,12 +245,6 @@ theorem special (q : Nat) :
 theorem rev_mono_H {b : Int} {H H' M : Nat} (hH : H ≤ H') (h : RevBound b H' M) : RevBound b H M :=
   fun n k hk => Nat.le_trans (runW_mono_H b n hH k hH) (h n k hk)
 
-theorem rev_mono_b {b b' : Int} {H M : Nat} (hb : b ≤ b') (h : RevBound b' H M) : RevBound b H M :=
-  fun n k hk => Nat.le_trans (runW_mono H n hb k (Nat.le_refl H)) (h n k hk)
-
-/-- Round 3, §9 for `k = 2^u + 1`: coefficient 0 at the floors `k` and `2k`. Subtracting the pivot
-    `2^u` (resp. `2^(u+1)`), eq. (1) dominates the excess by the process at floor `u + 3` and
-    coefficient 1. -/
 theorem special0_of (u B : Nat) (hu : 1 ≤ u) (hB : RevBound 1 (u + 3) B) (hBu : B ≤ 2 ^ (u - 1)) :
     RevBound 0 (2 ^ u + 1) (9 * (2 ^ u + 1) / 5) ∧
     RevBound 0 (2 * (2 ^ u + 1)) (12 * (2 ^ u + 1)) := by

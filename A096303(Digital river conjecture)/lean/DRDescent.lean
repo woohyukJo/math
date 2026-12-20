@@ -47,16 +47,6 @@ theorem rev_seg_bound {b : Int} {H M : Nat} (hB : RevBound b H M) (n k0 : Nat)
       exact Nat.le_trans (hstep t (by omega)) (revStep_mono (Int.le_refl b) (ih (by omega)))
   intro t ht; exact ⟨key t ht, Nat.le_trans (key t ht) (hB n (k0 + t) ht)⟩
 
-/-- Reverse domination on a decreasing clock `t = t0, t0 − 1, …` (using `s₂(t − 1)`). -/
-theorem rev_dec_bound {b : Int} {H M : Nat} (hB : RevBound b H M) (n t0 : Nat) (ht0 : t0 ≤ 2 ^ n)
-    (Y : Nat → Nat) (h0 : Y 0 ≤ H)
-    (hstep : ∀ j, j < t0 → Y (j + 1) ≤ revStep b H (t0 - 1 - j) (Y j)) :
-    ∀ j, j ≤ t0 → Y j ≤ M := fun j hj =>
-  (rev_seg_bound hB n (2 ^ n - t0) Y h0 (fun t ht => by
-    rw [show 2 ^ n - 1 - (2 ^ n - t0 + t) = t0 - 1 - t by omega]; exact hstep t (by omega))
-    j (by omega)).2
-
-/-- Lemma 3's return, from the late-start check: `FwdRet` at every `j ≥ 6p + 3`. -/
 theorem fwd_ret_from (p j : Nat) (hp : 2 ≤ p) (hj : 6 * p + 3 ≤ j) :
     FwdRet 0 (2 ^ p) ((2 ^ p) ^ 3) j :=
   (asc_fwd p hp).up j hj
