@@ -72,9 +72,10 @@ base five every phase modulo 4 disappears after two steps.
 Our bound counts final positions, while coalescence permits different
 visit times. Section~\ref{phase} explains the remaining question.
 
-The manuscript builds on the ternary argument, but gives the estimates
-needed here explicitly. The proof is for independent review and is not
-Lean-verified. The finite experiments are premises only where indicated.
+The manuscript builds on the ternary argument and gives the estimates
+needed here explicitly. An independent Lean 4 formalization now proves
+the base-five conclusion. It uses a different starting scale. The
+finite experiments are premises only where indicated.
 
 \section{Reverse comparison in every fixed base}
 Let $G(x)=\max_{0\le u\le x}F(u)$. For every $P\ge1$ and $z\ge0$,
@@ -923,4 +924,18 @@ Infinite comparisons and the physical changes of clock are
 separate arguments. The binary and ternary research manuscripts and
 \texttt{GDRC\_01.tex} motivate the construction; the proof does not
 assume their coalescence conclusions.
+
+\lead{Formal verification of base five}
+The companion project uses Lean 4.19.0 core. Its theorem
+\texttt{Quinary.pairwise} states that for any two positive natural
+numbers there exist independent iterate counts with the same value.
+\texttt{QuinaryAudit.gdrc5} checks the base-five equivalence from
+digit recursion, and \texttt{QuinaryAudit.driftCover} covers every
+fixed nonnegative drift, excluding the zero start at drift zero.
+All three report only \texttt{propext}, \texttt{Classical.choice}
+and \texttt{Quot.sound}. The formal base uses $k_0=750$, $L_0=2999$,
+merging $[-1499,3266]$ at clock 15625 to 2490 at clock 11124.
+The finite witnesses are checked in the kernel. This verifies the
+conclusion for base five without requiring the specific numeric
+certificates in this manuscript.
 \end{document}

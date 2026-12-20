@@ -1,0 +1,47 @@
+@[irreducible] def Quinary.s : Nat → Nat :=
+Quinary.s._proof_1.fix fun n a => if h : n = 0 then 0 else n % 5 + a (n / 5) ⋯
+def Quinary.F : Nat → Nat :=
+fun x => x + Quinary.s x
+def Quinary.iter : (Nat → Nat) → Nat → Nat → Nat :=
+fun f x x_1 =>
+  Nat.brecOn (motive := fun x => Nat → Nat) x
+    (fun x f_1 x_2 =>
+      (match (motive := (x : Nat) → Nat → Nat.below (motive := fun x => Nat → Nat) x → Nat) x, x_2 with
+        | 0, x => fun x_3 => x
+        | k.succ, x => fun x_3 => x_3.1 (f x))
+        f_1)
+    x_1
+def Quinary.Meet : Nat → Nat → Prop :=
+fun x y => ∃ i j, Quinary.iter Quinary.F i x = Quinary.iter Quinary.F j y
+def Quinary.Statement : Prop :=
+∀ (x : Nat), 1 ≤ x → Quinary.Meet x 1
+Quinary.statement : Quinary.Statement
+Quinary.pairwise (x y : Nat) (hx : 1 ≤ x) (hy : 1 ≤ y) : Quinary.Meet x y
+'Quinary.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.pairwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.returnTheorem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.rev3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.rev8' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.cycle80' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.latePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.sharpen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.lastBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.Base.terminal' depends on axioms: [propext, Quot.sound]
+'Quinary.parity' depends on axioms: [propext, Quot.sound]
+'Quinary.doubleBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.exactRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.lastFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.through' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.rowRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.removal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quinary.conditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinaryAudit.gdrc5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuinaryAudit.existsDigitSum' depends on axioms: [propext, Quot.sound]
+'QuinaryAudit.driftCover' depends on axioms: [propext, Classical.choice, Quot.sound]
