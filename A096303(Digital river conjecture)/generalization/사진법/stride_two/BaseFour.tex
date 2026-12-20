@@ -722,7 +722,7 @@ We use the following version of the ordinary-clock reduction.
 \begin{lem}[Input from Note 02]\label{ordinaryinput}
 Let $\lambda\ge0$ be fixed and let $P>0$ have digit sum
 $d_0-\lambda$ and at most $2d_0$ digits. Set
-$N=4PA^2$, $X=N+5A^2$. At all sufficiently large scales from
+$N=16PA^2$, $X=N+5A^2$. At all sufficiently large scales from
 Proposition~\ref{signedprop}, every permitted $T_\lambda$-start
 at most $N$ meets at least one of $X,X+1,X+2$. The shifted
 residues of these three representatives are respectively $1,2,0$.
@@ -787,16 +787,17 @@ Choose a sufficiently large scale for $\lambda$, so $d>\lambda$.
 Let $U$ be the base-four repunit with $d-\lambda$ digits 1. Set
 \begin{equation}\label{choice}
  \tau=\frac{c-d+3}{3}=\frac{B+1}{3},\qquad
- R=U4^\tau,\qquad V=R-3,\qquad P=V-1.
+ R=U4^\tau,\qquad V=R-3,\qquad P=(V-1)/4.
 \end{equation}
 The exponent is an integer since $B\equiv2\bmod3$. Now
 \[
  s(V)=d-\lambda-1+(3\tau-2)=c-\lambda,\qquad
- s(P)=c-1-\lambda .
+ s(P)=s(V-1)=c-1-\lambda .
 \]
-Here $V$ has units digit 1. The length of $P$ is at most
+Here $V$ has units digit 1, so $4P=V-1$ and appending the zero
+digit preserves the digit sum. The length of $P$ is at most
 $d-\lambda+\tau\le2d_0$, so Lemma~\ref{ordinaryinput} applies.
-Its two nonzero representatives are $X=(4V+1)A^2$ and $X+1$.
+Its two nonzero representatives are $X=(16P+5)A^2=(4V+1)A^2$ and $X+1$.
 
 Advance them through the eleven consecutive intervals with prefixes
 $4V+1,\ldots,4R-1$, each of width $A^2$.
