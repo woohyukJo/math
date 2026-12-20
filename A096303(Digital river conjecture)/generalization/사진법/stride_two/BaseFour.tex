@@ -9,7 +9,7 @@ pdftitle={Exactly two digital rivers in base four}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL DIGITAL RIVERS}
 \fancyhead[R]{\small\sffamily\color{teal}GDRC \quad / \quad Base four}
-\fancyfoot[L]{\small\color{ink}Computer-assisted proof candidate}
+\fancyfoot[L]{\small\color{ink}Base four \enspace / \enspace Companion Lean proof}
 \fancyfoot[R]{\small\bfseries\thepage}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{.38em plus .12em minus .06em}
@@ -36,8 +36,8 @@ pdftitle={Exactly two digital rivers in base four}]{hyperref}
 {\large\color{teal}Separating the two nonzero phases by one extra step\par}
 \vspace{3mm}
 \lead{Abstract}
-We give a computer-assisted proof candidate for the base-four instance
-of the general digital river conjecture. In an earlier reduction, three
+We prove the base-four instance of the general digital river
+conjecture, with a companion formalization in Lean 4. In an earlier reduction, three
 states suffice, one for each residue modulo 3. Simultaneous updates
 can never identify two such states. We use rows of width $2\cdot4^k$.
 Their digit sums generate a clock advancing by two, with a different
@@ -835,9 +835,22 @@ and use only the standard library. Neither program iterates over the
 unbounded scales.
 
 The ordinary-clock reduction and its comparisons are imported from
-Note 02. The companion base-four Lean project verifies the original
-three-class bound and its pair criterion. The new claims in this paper
-require their own verification. In particular, the two phase conditions,
-the sign convention at a repeated row, and the timing in \eqref{adj}
-are essential. The result concerns only radix four.
+Note 02. The companion Lean 4.19.0 core project verifies both this
+reduction and Theorem~\ref{main}. In particular
+\texttt{Quaternary.Stride.joinPair} proves \eqref{adj}.
+The declaration \texttt{Quaternary.driftStatement} gives the
+criterion at arbitrary drift. At zero drift \texttt{Quaternary.statement}
+proves the equivalence with doubling orbits and
+\texttt{Quaternary.exactClasses} proves the two-class assertion.
+
+The formal proof uses different numerical bounds in some places.
+For example, the coefficient-3 estimate at floor 768 uses $4^{22}$,
+and the coefficient-6 estimate uses $4^{233}$. It treats carries
+through $k=1023$ by grouped comparisons and uses the sharper pivot
+argument thereafter. The same 498 initial inputs are checked by the
+Lean kernel. No numerical output of the two standalone programs is
+assumed. The file \texttt{Audit.lean} also derives the conclusions from
+the digit recursion and ordinary forward iteration. The build script
+checks 55 axiom reports. The only axioms of the final theorems are
+\texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}.
 \end{document}

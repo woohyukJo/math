@@ -6,16 +6,19 @@
 
 4진 자릿수 합을 $s_4$로 쓰고 $F(n)=n+s_4(n)$라 하자.
 양의 정수 두 개의 궤도가 만날 필요충분조건은 **두 수가 모두 3의 배수이거나,
-모두 3의 배수가 아닌 것**이라는 증명 후보다. 같은 의미로, 모든 양의 정수의
+모두 3의 배수가 아닌 것**이다. 같은 의미로, 모든 양의 정수의
 궤도는 1과 3의 궤도 중 정확히 하나와 만난다.
 
 원고는 더 일반적으로 고정된 정수 $\lambda\ge0$와
 $T_\lambda(n)=F(n)+\lambda$를 다룬다. 이때는 $x+\lambda$와 $y+\lambda$를
 3으로 나누어 같은 기준을 적용한다. $\lambda>0$이면 0에서도 출발할 수 있다.
 
-기존 [Lean 프로젝트](lean/HANDOFF.md)는 합류류가 2개 이상 3개 이하임과
-3의 배수의 합류, 마지막 두 대표의 합류로의 환원까지 검증했다.
-새 논증의 유한 검사는 두 프로그램에서 통과했다. 새 주정리의 Lean 형식화는 별도 단계다.
+[Lean 프로젝트](lean/HANDOFF.md)에서 4.19.0 코어로 이 명제를 증명했다.
+[Quaternary.driftStatement](lean/Quaternary/Stride/Drift.lean)가 임의의 고정된 이동항에서의
+필요충분조건, `Quaternary.exactClasses`가 합류류가 정확히 두 개라는 명제이다.
+[독립 명세](lean/Audit.lean)도 같은 결론을 준다. `lean`에서 `./check.ps1`을 실행하면
+빌드와 공리 보고 55건을 검사한다. 최종 정리의 공리는 `propext`, `Classical.choice`, `Quot.sound`
+세 가지다. [공리 보고서](lean/axioms.txt)와 [손증명과의 차이](lean/HANDOFF.md)를 참조하면 된다.
 
 ## 왜 한 번 더 진행하는가
 

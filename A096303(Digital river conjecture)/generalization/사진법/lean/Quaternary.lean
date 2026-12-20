@@ -1,4 +1,4 @@
-import Quaternary.Criterion
+import Quaternary.Stride.Drift
 
 namespace Quaternary
 

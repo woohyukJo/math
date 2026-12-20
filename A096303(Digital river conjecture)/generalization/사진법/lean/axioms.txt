@@ -60,7 +60,51 @@ Quaternary.criterion :
 'Quaternary.lastThree' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Quaternary.through' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Quaternary.rowRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Quaternary.T : Nat → Nat → Nat :=
+fun c n => n + Quaternary.s n + c
+def Quaternary.MeetD : Nat → Nat → Nat → Prop :=
+fun d x y => ∃ i j, Quaternary.iter (Quaternary.T d) i x = Quaternary.iter (Quaternary.T d) j y
+Quaternary.driftStatement (d x y : Nat) (hx : 0 < d ∨ 0 < x) (hy : 0 < d ∨ 0 < y) :
+  Quaternary.MeetD d x y ↔ ((x + d) % 3 = 0 ↔ (y + d) % 3 = 0)
+Quaternary.driftCompatible (d x y : Nat) (hx : 0 < d ∨ 0 < x) (hy : 0 < d ∨ 0 < y) :
+  Quaternary.MeetD d x y ↔ Quaternary.Compatible (x + d) (y + d)
+Quaternary.statement : Quaternary.GDRC4
+Quaternary.exactClasses : ¬Quaternary.Meet 1 3 ∧ Quaternary.TwoCover
+Quaternary.Stride.localSync (r : Nat) {h B : Nat} (hh : h = 4 ^ Quaternary.scale r) (hb : B = Quaternary.Stride.L h) :
+  ∃ C,
+    C < 2 * B * B ∧
+      ∀ (x : Nat),
+        2 * x ≤ 7 * h →
+          x % 3 ≠ 0 → Quaternary.iter (Quaternary.T (Quaternary.Stride.D h)) (B + if x % 3 = 1 then 1 else 0) x = C
+Quaternary.Stride.joinPair (r : Nat) {h d P : Nat} (hh : h = 4 ^ Quaternary.scale r) (ha : 4 ^ 40 ≤ Quaternary.scale r)
+  (he : Quaternary.Stride.Bridge h d P) :
+  Quaternary.iter (Quaternary.T d) (11 * 4 ^ h + Quaternary.Stride.L h + 1) (Quaternary.Stride.anchor h P) =
+    Quaternary.iter (Quaternary.T d) (11 * 4 ^ h + Quaternary.Stride.L h) (Quaternary.Stride.anchor h P + 1)
+'Quaternary.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.driftStatement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.driftCompatible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.exactClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.twoCover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.diagonalReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.guards' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.cap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.forward' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.latePower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.rev3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.expBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.Base.terminal' depends on axioms: [propext, Quot.sound]
+'Quaternary.Stride.base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.preparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.localSync' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Ordinary.seventh' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Ordinary.traverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.ordinaryInput' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.joinPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Quaternary.Stride.commonTargets' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuaternaryAudit.existsDigitSum' depends on axioms: [propext, Quot.sound]
 'QuaternaryAudit.lowerBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuaternaryAudit.upperBound' depends on axioms: [propext, Classical.choice, Quot.sound]
 'QuaternaryAudit.gdrc4_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternaryAudit.drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuaternaryAudit.exactTwo' depends on axioms: [propext, Classical.choice, Quot.sound]

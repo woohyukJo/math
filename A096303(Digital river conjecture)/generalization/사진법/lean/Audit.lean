@@ -58,3 +58,35 @@ theorem gdrc4_iff (d : Nat → Nat) (hd : DigitSum4 d) :
 #print axioms upperBound
 #print axioms gdrc4_iff
 end QuaternaryAudit
+
+namespace QuaternaryAudit
+open Quaternary
+
+def flow (d : Nat → Nat) (c x : Nat) : Nat → Nat
+  | 0 => x
+  | i+1 => flow d c x i + d (flow d c x i) + c
+
+theorem driftTerms (c x i : Nat) : flow s c x i = iter (T c) i x := by
+  induction i with
+  | zero => rfl
+  | succ i ih =>
+    rw [flow,ih,iter_succ']
+    rfl
+
+theorem drift (d : Nat → Nat) (hd : DigitSum4 d) (c x y : Nat) (hx : 0<x ∨ 0<c) (hy : 0<y ∨ 0<c) :
+    (∃ i j : Nat, flow d c x i = flow d c y j) ↔ (3 ∣ x+c ↔ 3 ∣ y+c) := by
+  simp only [unique d hd,driftTerms,Nat.dvd_iff_mod_eq_zero]
+  exact driftStatement _ _ _ hx.symm hy.symm
+
+theorem exactTwo (d : Nat → Nat) (hd : DigitSum4 d) :
+    (¬share d 1 3) ∧ ∀ x, 0<x → share d x 1 ∨ share d x 3 := by
+  rw [share_eq d hd]
+  refine ⟨lower,?_⟩
+  intro x hx
+  by_cases h : x%3=0
+  · exact .inr ((statement _ _ hx (by decide)).mpr ((labels _ _).mpr (by omega)))
+  exact .inl ((statement _ _ hx (by decide)).mpr ((labels _ _).mpr (by omega)))
+
+#print axioms drift
+#print axioms exactTwo
+end QuaternaryAudit

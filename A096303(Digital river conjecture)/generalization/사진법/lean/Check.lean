@@ -40,3 +40,33 @@ import Quaternary
 #print axioms Quaternary.lastThree
 #print axioms Quaternary.through
 #print axioms Quaternary.rowRun
+#print Quaternary.T
+#print Quaternary.MeetD
+#check Quaternary.driftStatement
+#check Quaternary.driftCompatible
+#check Quaternary.statement
+#check Quaternary.exactClasses
+#check Quaternary.Stride.localSync
+#check Quaternary.Stride.joinPair
+#print axioms Quaternary.statement
+#print axioms Quaternary.driftStatement
+#print axioms Quaternary.driftCompatible
+#print axioms Quaternary.exactClasses
+#print axioms Quaternary.twoCover
+#print axioms Quaternary.Stride.diagonalReturn
+#print axioms Quaternary.Stride.guards
+#print axioms Quaternary.Stride.cap
+#print axioms Quaternary.Stride.forward
+#print axioms Quaternary.Stride.latePower
+#print axioms Quaternary.Stride.rev3
+#print axioms Quaternary.Stride.expBound
+#print axioms Quaternary.Stride.Base.terminal
+#print axioms Quaternary.Stride.base
+#print axioms Quaternary.Stride.preparation
+#print axioms Quaternary.Stride.signed
+#print axioms Quaternary.Stride.localSync
+#print axioms Quaternary.Ordinary.seventh
+#print axioms Quaternary.Ordinary.traverse
+#print axioms Quaternary.Stride.ordinaryInput
+#print axioms Quaternary.Stride.joinPair
+#print axioms Quaternary.Stride.commonTargets
