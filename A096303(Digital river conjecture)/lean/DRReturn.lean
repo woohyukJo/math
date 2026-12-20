@@ -2,11 +2,12 @@
   A096303 proof candidate, Lemma 4 (return to the diagonal): the global argument.
 
   Checkpoints (`v_i ≥ i`) are produced successively: a diagonal step, a checkpoint after
-  `cliff`, a priority passage (`k ≥ 32`, dominated by eq. `R`), or a small passage (`k < 32`,
-  the `short` check). A history invariant on the times already passed excludes the
-  exceptional state of `short` through the escape argument with the inverse table.
+  `cliff`, a priority passage (`k ≥ 9`, dominated by eq. `R`), or a small passage (`k ≤ 8`,
+  `short_small`). A history invariant on the times already passed excludes the exceptional
+  state (`k = 6`, `r_C = 4`) through the escape argument with its predecessors (`inv_table`).
+  Round 3 §7: priority from `k ≥ 9`, so priority endpoints lie near multiples of `2^9`.
 -/
-import DRDiagChecks
+import DRShort
 
 namespace DR
 namespace Cand
@@ -85,7 +86,7 @@ theorem frame_unique {e v Q k Q' k' : Nat} (hf : IsFrame e v Q k) (hf' : IsFrame
   have := Nat.lt_of_mul_lt_mul_right a2
   omega
 
-/-! ## Priority passages (`k ≥ 32`) -/
+/-! ## Priority passages (`k ≥ 9`) -/
 
 /-- Process the clocks `n + l − 1, …, n` of eq. `R` from `(R, M)`. -/
 def carryTop (g : Nat → Nat) (k n : Nat) : Nat → Int → Int → Int × Int
@@ -125,8 +126,8 @@ theorem carryFrom_le (g : Nat → Nat) (k : Nat) : ∀ j R M, R ≤ M →
   | zero => intro R M h; exact h
   | succ j ih => intro R M _; simp only [carryFrom]; exact ih _ _ (by omega)
 
-theorem quad_lt_pow (k : Nat) (hk : 32 ≤ k) : (k + 15) + (k + 16) * (k + 2) + 4 * k < 2 ^ k := by
-  obtain ⟨j, rfl⟩ : ∃ j, k = 32 + j := ⟨k - 32, by omega⟩
+theorem quad_lt_pow (k : Nat) (hk : 9 ≤ k) : (k + 15) + (k + 16) * (k + 2) + 4 * k < 2 ^ k := by
+  obtain ⟨j, rfl⟩ : ∃ j, k = 9 + j := ⟨k - 9, by omega⟩
   clear hk
   induction j with
   | zero => decide
@@ -148,7 +149,7 @@ theorem s2_le_bits (x : Nat) (M : Int) (hx : (x : Int) < M) : s2 x ≤ bitsI M :
 
 /-- **Before `C`.** Along `t = C − j, …, C` the deficit `r_t = C − v_t` stays dominated by eq. `R`
     (cases `below` and `cliff`) and bounded below by `−L_j`, `L_j = (k + 15) + (k + 16 − j)(k + 2)`. -/
-theorem pass_dom (V : Nat → Int) (Q k lo : Nat) (hk : 32 ≤ k)
+theorem pass_dom (V : Nat → Int) (Q k lo : Nat) (hk : 9 ≤ k)
     (hV : ∀ t, lo ≤ t → V (t + 1) = diagStep t (V t)) :
     ∀ j (R M : Int), j ≤ k + 16 → lo + j ≤ Q * 2 ^ (k + 1) + 2 ^ k →
       ((Q * 2 ^ (k + 1) + 2 ^ k : Nat) : Int) - V (Q * 2 ^ (k + 1) + 2 ^ k - j) ≤ R → R ≤ M →
@@ -226,9 +227,9 @@ theorem pass_dom (V : Nat → Int) (Q k lo : Nat) (hk : 32 ≤ k)
 theorem s2_two : s2 2 = 1 := by have := s2_even 1; rw [s2_one] at this; exact this
 theorem s2_four : s2 4 = 1 := by have := s2_even 2; rw [s2_two] at this; exact this
 
-/-- **Priority passage** (`k ≥ 32`, `u ≤ k + 16`, `v_{i+1} < C`): a checkpoint at
+/-- **Priority passage** (`k ≥ 9`, `u ≤ k + 16`, `v_{i+1} < C`): a checkpoint at
     `C`, `C + 1`, `C + 2` or `C + 5`, all states in between within `2^k` of `C`. -/
-theorem priority_pass (V : Nat → Int) (Q k u z : Nat) (hk : 32 ≤ k) (hu1 : 1 ≤ u)
+theorem priority_pass (V : Nat → Int) (Q k u z : Nat) (hk : 9 ≤ k) (hu1 : 1 ≤ u)
     (hu : u ≤ k + 16) (hz : z < 2 ^ k)
     (hV : ∀ t, Q * 2 ^ (k + 1) + 2 ^ k - u ≤ t → V (t + 1) = diagStep t (V t))
     (hVc : V (Q * 2 ^ (k + 1) + 2 ^ k - u) = ((Q * 2 ^ (k + 1) + 2 ^ k + z : Nat) : Int))
@@ -339,10 +340,10 @@ theorem run_of_step (V : Nat → Int) (lo : Nat) (hV : ∀ t, lo ≤ t → V (t 
     rw [show s + (j + 1) = (s + 1) + j by omega, ih (s + 1) (by omega), hV s hs]
     rfl
 
-/-- **Small passage** (`k < 32`, a loss at the first step): the check `short`, translated by the
+/-- **Small passage** (`k ≤ 8`, a loss at the first step): `short_small` (round 3 §7), translated by the
     common prefix `Q·2^(k+1)`. Either the exceptional input, or a checkpoint `c'` with every state
     in between nonnegative and lagging by at most 36. -/
-theorem small_pass (V : Nat → Int) (Q k u z : Nat) (hk : k < 32) (hu1 : 1 ≤ u) (hu : u ≤ 2 ^ k)
+theorem small_pass (V : Nat → Int) (Q k u z : Nat) (hk : k < 9) (hu1 : 1 ≤ u) (hu : u ≤ 2 ^ k)
     (hz : z < 2 ^ k)
     (hV : ∀ t, Q * 2 ^ (k + 1) + 2 ^ k - u ≤ t → V (t + 1) = diagStep t (V t))
     (hVc : V (Q * 2 ^ (k + 1) + 2 ^ k - u) = ((Q * 2 ^ (k + 1) + 2 ^ k + z : Nat) : Int))
@@ -367,7 +368,7 @@ theorem small_pass (V : Nat → Int) (Q k u z : Nat) (hk : k < 32) (hu1 : 1 ≤ 
       show Q * 2 ^ (k + 1) + 2 ^ k + z = Q * 2 ^ (k + 1) + (2 ^ k + z) by omega]
     exact diagStep_shift Q k _ _ (by omega) (by omega)
   rw [hsh0] at hV1
-  rcases short_all k u z (by omega) (by omega) hu1 (by omega) hu (by omega) hz with h | ⟨_, hsp⟩
+  rcases short_small k u z (by omega) (by omega) hu1 (by omega) hu (by omega) hz with h | ⟨_, hsp⟩
   · exfalso; rw [hV1] at hloss; omega
   obtain ⟨n, hpre, hfin⟩ := hsp
   generalize diagStep (2 ^ k - u) ((2 ^ k + z : Nat) : Int) = w at hV1 hpre hfin
@@ -395,15 +396,15 @@ theorem small_pass (V : Nat → Int) (Q k u z : Nat) (hk : k < 32) (hu1 : 1 ≤ 
 
 /-- The priority rule applies at the checkpoint `e`. -/
 def PriorityAt (V : Nat → Int) (e : Nat) : Prop :=
-  ∃ Q k, IsFrame e (V e).toNat Q k ∧ 32 ≤ k ∧ Q * 2 ^ (k + 1) + 2 ^ k ≤ e + k + 16 ∧
+  ∃ Q k, IsFrame e (V e).toNat Q k ∧ 9 ≤ k ∧ Q * 2 ^ (k + 1) + 2 ^ k ≤ e + k + 16 ∧
     V (e + 1) < ((Q * 2 ^ (k + 1) + 2 ^ k : Nat) : Int)
 
 /-- What the construction up to the checkpoint `t` records about an earlier time `e`: inside a
     small passage (lag in `(0, 36]`), inside a priority passage (ending by `t`, at most five
-    after a multiple of `2^32`), or an inspected checkpoint where the priority rule did not apply. -/
+    after a multiple of `2^9`), or an inspected checkpoint where the priority rule did not apply. -/
 def HistAt (V : Nat → Int) (e t : Nat) : Prop :=
   (V e < e ∧ (e : Int) - V e ≤ 36) ∨
-  (∃ c' X, e < c' ∧ c' ≤ t ∧ X * 2 ^ 32 ≤ c' ∧ c' ≤ X * 2 ^ 32 + 5) ∨
+  (∃ c' X, e < c' ∧ c' ≤ t ∧ X * 2 ^ 9 ≤ c' ∧ c' ≤ X * 2 ^ 9 + 5) ∨
   ((e : Int) ≤ V e ∧ ¬ PriorityAt V e)
 
 def Hist (V : Nat → Int) (a t : Nat) : Prop := ∀ e, a ≤ e → e < t → HistAt V e t
@@ -502,10 +503,10 @@ theorem no_exception_gen (V : Nat → Int) (m lo a Q : Nat)
   · exact hearly e h0 hea h2 h3 h4 h5 h6
   rcases hH e h1 (by omega) with hl | ⟨c', X, j1, j2, j3, j4⟩ | ⟨hce, hnp⟩
   · omega
-  · have hX : X * 2 ^ 32 = 128 * (X * 2 ^ 25) := by
-      rw [show (2 : Nat) ^ 32 = 128 * 2 ^ 25 from rfl, Nat.mul_left_comm]
+  · have hX : X * 2 ^ 9 = 128 * (X * 4) := by
+      rw [show (2 : Nat) ^ 9 = 128 * 4 from rfl, Nat.mul_left_comm]
     rw [hX] at j3 j4
-    generalize X * 2 ^ 25 = Y at j3 j4
+    generalize X * 4 = Y at j3 j4
     omega
   · have hre := hr e h1 (by omega)
     obtain ⟨Q', k', hf, -⟩ := frame_exists m e (V e).toNat (by omega) (by omega)
@@ -551,10 +552,10 @@ def NoExc (V : Nat → Int) (m a : Nat) : Prop :=
 
 /-! ## The construction of checkpoints -/
 
-theorem frame_pow32 (Q k : Nat) (hk : 32 ≤ k) :
-    (Q * 2 ^ (k - 31) + 2 ^ (k - 32)) * 2 ^ 32 = Q * 2 ^ (k + 1) + 2 ^ k := by
+theorem frame_pow9 (Q k : Nat) (hk : 9 ≤ k) :
+    (Q * 2 ^ (k - 8) + 2 ^ (k - 9)) * 2 ^ 9 = Q * 2 ^ (k + 1) + 2 ^ k := by
   rw [Nat.add_mul, Nat.mul_assoc, ← Nat.pow_add, ← Nat.pow_add,
-    show k - 31 + 32 = k + 1 by omega, show k - 32 + 32 = k by omega]
+    show k - 8 + 9 = k + 1 by omega, show k - 9 + 9 = k by omega]
 
 /-- From a checkpoint `t < B` (`B = 2^m`) with the history recorded, the run exits `[0, B)`
     upward at a clock `≤ B`. Strong induction on `B − t`. -/
@@ -593,14 +594,14 @@ theorem return_core (V : Nat → Int) (m a : Nat)
     have hVs : ∀ s, Q * 2 ^ (k + 1) + 2 ^ k - u ≤ s → V (s + 1) = diagStep s (V s) :=
       fun s hs => hV s (by omega)
     have hp : 2 ^ (k + 1) = 2 * 2 ^ k := by rw [Nat.pow_succ]; omega
-    by_cases hpri : 32 ≤ k ∧ u ≤ k + 16 ∧
+    by_cases hpri : 9 ≤ k ∧ u ≤ k + 16 ∧
         V (Q * 2 ^ (k + 1) + 2 ^ k - u + 1) < ((Q * 2 ^ (k + 1) + 2 ^ k : Nat) : Int)
     · -- priority passage
       obtain ⟨c', h1, h2, h3, h4⟩ := priority_pass V Q k u z hpri.1 hu1 hpri.2.1 hz hVs hVz hpri.2.2
       have hk8 : 8 ≤ 2 ^ k := by
         have := Nat.pow_le_pow_right (show 0 < 2 by decide) (show 3 ≤ k by omega)
         simpa using this
-      have hX := frame_pow32 Q k hpri.1
+      have hX := frame_pow9 Q k hpri.1
       apply adv c' (by omega) (by omega) h3
       · intro e he1 he2
         rcases Nat.lt_or_ge (Q * 2 ^ (k + 1) + 2 ^ k - u) e with h | h
@@ -609,9 +610,9 @@ theorem return_core (V : Nat → Int) (m a : Nat)
       · intro e he1 he2
         rcases Nat.lt_or_ge e (Q * 2 ^ (k + 1) + 2 ^ k - u) with h | h
         · exact (hH e he1 h).mono (by omega)
-        · exact Or.inr (Or.inl ⟨c', Q * 2 ^ (k - 31) + 2 ^ (k - 32), by omega, Nat.le_refl _,
+        · exact Or.inr (Or.inl ⟨c', Q * 2 ^ (k - 8) + 2 ^ (k - 9), by omega, Nat.le_refl _,
             by rw [hX]; omega, by rw [hX]; omega⟩)
-    · by_cases hsm : k < 32 ∧
+    · by_cases hsm : k < 9 ∧
           V (Q * 2 ^ (k + 1) + 2 ^ k - u + 1) < ((Q * 2 ^ (k + 1) + 2 ^ k - u + 1 : Nat) : Int)
       · rcases small_pass V Q k u z hsm.1 hu1 hu hz hVs hVz hsm.2 with ⟨rfl, rfl, rfl⟩ | ⟨c', h1, h2, h3, h4⟩
         · -- the exceptional input: excluded by the history
@@ -641,7 +642,7 @@ theorem return_core (V : Nat → Int) (m a : Nat)
       · -- an ordinary step: the next time is a checkpoint
         have hchk : ((Q * 2 ^ (k + 1) + 2 ^ k - u + 1 : Nat) : Int) ≤
             V (Q * 2 ^ (k + 1) + 2 ^ k - u + 1) := by
-          by_cases hk32 : k < 32
+          by_cases hk32 : k < 9
           · exact Int.not_lt.mp (fun h => hsm ⟨hk32, h⟩)
           · by_cases huk : u ≤ k + 16
             · have : ((Q * 2 ^ (k + 1) + 2 ^ k : Nat) : Int) ≤ V (Q * 2 ^ (k + 1) + 2 ^ k - u + 1) :=

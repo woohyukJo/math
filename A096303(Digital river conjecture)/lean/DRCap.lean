@@ -5,6 +5,7 @@
 -/
 import DRReturn
 import DRTables
+import DRDiagChecks
 
 namespace DR
 namespace Cand

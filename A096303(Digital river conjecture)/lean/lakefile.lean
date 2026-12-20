@@ -36,6 +36,9 @@ lean_lib DRBarrier where
 lean_lib DRCarry where
 
 @[default_target]
+lean_lib DRShort where
+
+@[default_target]
 lean_lib DRTables where
 
 @[default_target]
