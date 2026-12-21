@@ -49,7 +49,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `octalFromBlocks` | 끝 계수 2에서 (1,2,4), 끝 계수 1에서 (3,6,5)에 대한 각각의 `Blocks` |
+| `Octal.GateBound.fromFirstTwo` | 처음 두 블록의 통과 조건 `InitialTransfer second 1`과 `InitialTransfer first 3` |
 | `decimalFromBlocks` | 끝 계수 2에서 법 9의 단위원에 대한 `Blocks`, (3,6)에 대한 `OneLabel` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
@@ -62,7 +62,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 - `Clock.runTime`, `Clock.phase`는 행 i에서 r회 반복했을 때 실제 걸음 수 i+r와 위상을 증명한다.
 - `Clock.passage`는 충분히 큰 h에서 P = bʰ, H = (b−1)h, 계수 0≤a≤2(b−1)일 때의 첫 통과를 보장한다. 입력 오차가 P+H 이내이면 P−1에서 2P걸음 사이에 다음 블록에 도달하며 출력 오차도 P+H 이내이다. `Clock.recover`는 마지막 행의 부호에 따라 이 오차를 정확히 복원한다.
 - `Reverse.sharp`는 임의의 고정 계수 상한 및 자연수 q에 대해 충분히 큰 X에서 역방향 오차가 X/b^q 이하임을 증명한다. `Reverse.signed`에서 이를 음수 구간에 적용하고, `Clock.recoverTwo`에서 두 시계 자릿수 합이 작을 때 두 걸음 이내의 부호 회복을 보인다.
-- `Clock.blocks`는 `Stages`를 `FourBlocks`로 옮긴다. 진법별로 세 번의 더 좁은 구간 추정과 마지막 블록의 공통 도착점 증명이 남아 있다.
+- `Clock.blocks`는 `Stages`를 `FourBlocks`로 옮긴다. 아래는 이 정리와 병행하여 진행한 8진법 환원 과정을 시간순으로 기록한 것이다.
 
 ### 8진법의 마지막 합류
 
@@ -104,7 +104,7 @@ M은 2H 이상 P 미만이며 척도에 따라 고를 수 있다. 이 가정들�
 올림이 4∼73자리이면 512행 역방향 검사를 이용한다. 74자리부터는 `Ascend.zeroBound`가 자릿수 p를 ⌊p/8⌋로 줄여 귀납한다.
 `Ascend.alignedLower`에는 더 이상 복귀 가정이 없다. 계수 a와 a+1 모두에서 적합한 시작점은 모든 양의 64의 배수 E를 시각 E 이내에 도달하거나 넘는다.
 
-`Octal.fromUpper`가 현재의 조건부 분류 정리다. `Earlier`는 그대로 남는다. `OrdinaryBound`는 `UpperBound`로 줄었다.
+`Octal.fromUpper`는 중간 단계의 조건부 분류 정리다. `Earlier`는 그대로 남는다. `OrdinaryBound`는 `UpperBound`로 줄었다.
 I = P−8192라 할 때 허용된 양의 비교 경로의 시각 j≤I에서 높이 y에 대해 아래를 보이면 된다.
 
 - y<P이다.
@@ -130,7 +130,7 @@ I = P−8192라 할 때 허용된 양의 비교 경로의 시각 j≤I에서 높
 [정수 비용 증명](../../phase_cycles/LeanDelay.md)과 `Octal.Cost.delay`가 두 계수의 `DelayLaw`를 모두 증명했다. 512개 높이의 정수표 두 개를 커널로 검사하고, 자릿수를 한 자리씩 늘릴 때 구간 경계를 넘는 점프까지 포함해 비용 부등식을 보존함을 보였다.
 [별도 검산](../../phase_cycles/verify_octal_cost_seed.py)은 유리수 연산으로 표를 재생성해 Lean의 상수와 비교한다.
 
-현재 `Octal.fromEntries`에서 남은 가정은 `EntryLaw second 1`과 `EntryLaw first 3`이다.
+중간 정리 `Octal.fromEntries`에서 남은 가정은 `EntryLaw second 1`과 `EntryLaw first 3`이다.
 두 물리 라벨 각각에서 앞선 세 블록을 지난 마지막 블록의 입력 u가 8u≤9H 또는 P≤u+8^(h−8)을 만족해야 한다.
 
 ### 8진법의 늦은 반복과 끝에서 두 번째 블록
@@ -162,11 +162,20 @@ P=4096인 기초 사례에서는 시각 545까지만 커널 검사를 하고 64�
 
 `Octal.GateBound.fromTwo`에는 각 순환의 `FirstTwo`와 `GateDelay`만 남아 있다. `GateDelay`의 계수는 a+1이다.
 
+### 8진법 끝에서 두 번째 블록의 지연
+
+[구간별 통과 비용](../../phase_cycles/LeanCell.md)을 이용해 `Octal.Cell.delay`가 h≥16인 두 순환의 `GateDelay`를 증명했다.
+정수로 환산한 64걸음 비용 검사, 경계 양쪽에 대한 절반씩의 부과, 한 번에 건너뛴 구간의 추가 비용 상계, 자릿수 귀납으로 얻은 99% 하한을 결합한다.
+[독립 검산](../../phase_cycles/verify_octal_gate_cell.py)은 여섯 개 정수표를 재생성한다.
+
+현재의 조건부 분류 정리는 `Octal.GateBound.fromFirstTwo`이다. 두 순환 각각에서 충분히 큰 배치의 처음 두 블록을 통과한 오차 u가
+u≤P/8+49h 또는 P≤u+8^⌊h/2⌋임을 증명해야 한다. 이 조건을 받으면 이후의 두 블록과 최종 합류는 모두 증명됐다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 189건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 207건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

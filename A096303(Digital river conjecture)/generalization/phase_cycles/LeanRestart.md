@@ -40,4 +40,4 @@ Above $7R$ use position prefix $7R$ and clock prefix $U$. The excess has coeffic
 
 We now have $x\ge U$ at a clock $U+t$ with $t\le U/64$. The induction hypothesis at scale $U$ and $e=0$ applies to $x$ itself as the shifted height. Its ordinary coefficient is $a$ after the clock prefix is removed. Thus $2U$ is attained by time $2U$. The aligned comparison at coefficient $a+1$ finishes the passage to $P$. In every translation only inputs before the required hit need the digit identity.
 
-The resulting theorem `GateBound.fromTwo` requires FirstTwo and GateDelay for each physical label. The separate delay condition at coefficient $a$ was discharged in [LeanDelay](LeanDelay.md).
+The resulting theorem `GateBound.fromTwo` requires FirstTwo and GateDelay for each physical label. [LeanCell](LeanCell.md) subsequently discharges GateDelay. The separate delay condition at coefficient $a$ was discharged in [LeanDelay](LeanDelay.md).
