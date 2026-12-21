@@ -109,3 +109,15 @@ import Classification
 #print axioms Classification.Octal.Ascend.chooseBoundary
 #print axioms Classification.Octal.Ascend.advance
 #print axioms Classification.Octal.Ascend.lower
+#print axioms Classification.Octal.Ascend.capBound
+#print axioms Classification.Octal.Ascend.cyclic
+#print axioms Classification.Octal.Ascend.mediumFall
+#print axioms Classification.Octal.Ascend.zeroBound
+#print axioms Classification.Octal.Ascend.longCeiling
+#print axioms Classification.Octal.Ascend.nineSteps
+#print axioms Classification.Octal.Ascend.largeFall
+#print axioms Classification.Octal.Ascend.alignedLower
+#print axioms Classification.Octal.Ascend.fromReady
+#print axioms Classification.Octal.Ascend.retention
+#print axioms Classification.Octal.ordinaryOfUpper
+#print axioms Classification.Octal.fromUpper

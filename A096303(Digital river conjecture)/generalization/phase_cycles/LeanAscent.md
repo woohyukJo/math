@@ -6,7 +6,7 @@ $$
 $$
 Write $a=1$ or $2$, $c=a$ or $a+1$. The allowed residues of $v_i-i+c-1$ modulo 7 are $(1,2,4)$ for $a=1$ and $(3,6,5)$ for $a=2$. This membership is preserved as long as the comparison stays nonnegative.
 
-The [Lean theorem](../classification/lean/Classification/OctalAdvance.lean) gives the following implication. Assume the waiting bound of Section 4 for orders at least four. From any permitted start at clock 0 or 1, or at clock 2 with $v_2\ge10$ or $c=a+1$, every positive multiple $E$ of 64 is attained or exceeded by clock $E$, with no negative values up to that hit. The lower estimate alone does not restrict the clock of an early hit.
+The waiting hypothesis below has now been verified in [LeanWait](LeanWait.md). The [Lean theorem](../classification/lean/Classification/OctalAdvance.lean) gives the following implication. Assume the waiting bound of Section 4 for orders at least four. From any permitted start at clock 0 or 1, or at clock 2 with $v_2\ge10$ or $c=a+1$, every positive multiple $E$ of 64 is attained or exceeded by clock $E$, with no negative values up to that hit. The lower estimate alone does not restrict the clock of an early hit.
 
 ## 1. Local exits
 

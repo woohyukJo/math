@@ -98,11 +98,26 @@ M은 2H 이상 P 미만이며 척도에 따라 고를 수 있다. 이 가정들�
 `Ascend.chooseBoundary`가 다음 경계를 정하고, `Ascend.lower`는 올림 자릿수 4 이상의 복귀 가정 `LargeFall`에서 모든 양의 64의 배수에 대한 도달 하한을 유도한다.
 상한은 별도 증명이 필요하다.
 
+### 모든 올림에 대한 복귀와 마지막 블록의 환원
+
+[영문 증명](../../phase_cycles/LeanWait.md)과 `OctalLower.lean`의 `Ascend.largeFall`이 위의 복귀 조건을 증명했다.
+올림이 4∼73자리이면 512행 역방향 검사를 이용한다. 74자리부터는 `Ascend.zeroBound`가 자릿수 p를 ⌊p/8⌋로 줄여 귀납한다.
+`Ascend.alignedLower`에는 더 이상 복귀 가정이 없다. 계수 a와 a+1 모두에서 적합한 시작점은 모든 양의 64의 배수 E를 시각 E 이내에 도달하거나 넘는다.
+
+`Octal.fromUpper`가 현재의 조건부 분류 정리다. `Earlier`는 그대로 남는다. `OrdinaryBound`는 `UpperBound`로 줄었다.
+I = P−8192라 할 때 허용된 양의 비교 경로의 시각 j≤I에서 높이 y에 대해 아래를 보이면 된다.
+
+- y<P이다.
+- y≥I이면 j+4096≥I이다.
+- j=I이면 y<I이다.
+
+`Ascend.retention`과 `Octal.ordinaryOfUpper`가 이 상한과 도달 하한을 결합해 시각 I에서 [I−106,I−1]을 얻는다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 98건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 110건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
