@@ -1,0 +1,25 @@
+import Classification.Decimal.PairCycle.Sync.SeedRows
+
+namespace Classification.Decimal.PairCycle.Sync
+set_option Elab.async false
+set_option maxRecDepth 32768
+set_option maxHeartbeats 16000000
+
+def row10672 : List Nat := [
+  10011,10164,11001,11064,11919,12000,12819,13098,13719,14214,14313,14619,15015,5088,5664,5997,
+  6564,6987,7464,8004,8364,9012,9264,10011,10164,11001,11064,11919,12000,12819,13098,13719,
+  14214,14313,14619,15015,15564,15987,16464,17004,17364,18012,18264]
+
+def row10544 : List Nat := [
+  10009,10027,10999,12106,13240,13411,14311,15004,5527,6004,6427,7012,7327,8002,8227,9001,
+  9127,10009,10027,10999,12106,13240,13411,14311,15004,15427,16012,16327,17002,17227,18001,18127]
+
+theorem at10800 : run 100 10900 row10900=row10800 := by decide +kernel
+
+theorem at10672 : run 128 10800 row10800=row10672 := by decide +kernel
+
+theorem at10544 : run 128 10672 row10672=row10544 := by decide +kernel
+
+theorem at10500 : run 44 10544 row10544=row10500 := by decide +kernel
+
+end Classification.Decimal.PairCycle.Sync

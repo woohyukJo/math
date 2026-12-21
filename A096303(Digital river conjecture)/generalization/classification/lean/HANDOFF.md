@@ -310,11 +310,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 `Sort.criterion`은 `Sort.Cofinal`을 가정한다. 이는 임의로 큰 h에 대해 `Sync (9*h) 1`이 성립한다는 조건이다. 두 시작 척도와 부호 있는 귀납을 Lean으로 증명하는 것이 다음 작업이다.
 
+### 부호 있는 동기화의 첫 기초 사례
+
+[기초 사례 증명](../../phase_cycles/LeanDecimalFirstSeed.md)에서 `PairCycle.Sync.seed`는 `PairCycle.Sort.Sync 9998 0`을 보인다. 시각 10950에서 허용되는 2059개 상태를 커널로 갱신해 시각 6849에서 9993 한 값에 도달한다. 중간 목록은 모두 증명에서 검증했다.
+
+`Sync.boost`는 접두 구간 자릿수 합의 평균 상계를 사용한다. `Sync.secondRev`와 `Sync.reverseTower`는 두 번째 기초 사례와 이후 귀납에 필요한 역방향 상계다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 725건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 742건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

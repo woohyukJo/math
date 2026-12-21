@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+**부호 있는 동기화의 첫 기초 사례 $D_0(9998)$을 Lean으로 증명했다.** 시각 10950의 2059개 허용 상태가 시각 6849에서 9993으로 모인다. [영문 증명](phase_cycles/LeanDecimalFirstSeed.md), [Lean 정리](classification/lean/Classification/Decimal/PairCycle/Sync/Seed.lean), [독립 검산](phase_cycles/verify_decimal_first_seed.py)이 있다. 다음 기초 사례와 이후 귀납을 위한 역방향 상계도 증명했다. 아직 임의로 큰 척도의 동기화가 필요하다.
+
 **10진법의 (3,6) 두 위상을 같은 시각과 위상으로 정렬했다.** [영문 증명](phase_cycles/LeanDecimalPairSort.md)과 [Lean 정리](classification/lean/Classification/Decimal/PairCycle/Sort/Result.lean)가 있다. $K=9h$일 때 $U=10^{\lfloor K/18\rfloor}$에서 $|y|\le10^{\lfloor K/45\rfloor}$이고 $(-1)^U(y-U+3)\equiv3\pmod9$이다. 남은 조건은 이 입력들이 시각 0에서 한 점에 모이는 척도 $h$가 임의로 크게 존재하는 것이다. 전체 판정은 이 조건 아래 Lean을 통과했다.
 
 **10진법의 (3,6) 순환에서 높이 상계와 첫 블록의 분리를 증명했다.** $A=10^h$에서 이동량 $A-9h+7$인 국소 궤도가 $A^2+v$를 방문하고 $v\equiv3\pmod9$이면 $v\le11h$ 또는 $v\ge A/10$이다. 충분히 큰 $h$와 시작점 $u\le A+9h+7$을 가정한다. [영문 증명](phase_cycles/LeanDecimalPairUpper.md)과 [Lean 정리](classification/lean/Classification/Decimal/PairCycle/Front.lean)를 참조한다. 이 분리를 다음 두 블록에서 위상을 정렬할 때 사용한다.

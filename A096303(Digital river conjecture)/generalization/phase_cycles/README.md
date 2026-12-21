@@ -41,6 +41,8 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanDecimalPairSort](LeanDecimalPairSort.md) aligns both phases at the same descending clock. The full decimal criterion now assumes only cofinal signed synchronization.
 
+[LeanDecimalFirstSeed](LeanDecimalFirstSeed.md) proves signed synchronization at parameter 9998 and the reverse bounds for the larger scales.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.

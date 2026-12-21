@@ -17,7 +17,7 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 725) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 742) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -732,7 +732,24 @@ try {
                          "Classification.Decimal.PairCycle.Sort.meetings",
                          "Classification.Decimal.PairCycle.Sort.pair",
                          "Classification.Decimal.PairCycle.Sort.classification",
-                         "Classification.Decimal.PairCycle.Sort.criterion")) {
+                         "Classification.Decimal.PairCycle.Sort.criterion",
+                         "Classification.Decimal.PairCycle.Sync.digitTail",
+                         "Classification.Decimal.PairCycle.Sync.digitDecade",
+                         "Classification.Decimal.PairCycle.Sync.average",
+                         "Classification.Decimal.PairCycle.Sync.boost",
+                         "Classification.Decimal.PairCycle.Sync.roofBound",
+                         "Classification.Decimal.PairCycle.Sync.seedRev",
+                         "Classification.Decimal.PairCycle.Sync.initialRev",
+                         "Classification.Decimal.PairCycle.Sync.secondRev",
+                         "Classification.Decimal.PairCycle.Sync.reverseTower",
+                         "Classification.Decimal.PairCycle.Sync.bulk",
+                         "Classification.Decimal.PairCycle.Sync.initialWindow",
+                         "Classification.Decimal.PairCycle.Sync.seedInput",
+                         "Classification.Decimal.PairCycle.Sync.runAdd",
+                         "Classification.Decimal.PairCycle.Sync.seedSound",
+                         "Classification.Decimal.PairCycle.Sync.joinRun",
+                         "Classification.Decimal.PairCycle.Sync.checked",
+                         "Classification.Decimal.PairCycle.Sync.seed")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }
