@@ -51,7 +51,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `Octal.fromThird` | (3,6,5)의 `SideThree`만 남았다. `SplitAtQ`와 `ThirdDelay` 두 조건이다. |
+| `Octal.Third.classification` | (3,6,5)의 계수 3 지연 `Octal.Third.DelayLaw` |
 | `decimalFromBlocks` | 끝 계수 2에서 법 9의 단위원에 대한 `Blocks`, (3,6)에 대한 `OneLabel` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
@@ -225,13 +225,19 @@ Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했�
 
 관련 모듈은 `Classification/Lag/`에 있다. 512시각의 역방향 표, 3·4차의 짧은 상계, 5·6차의 64걸음 전이, 7∼69차 공통의 17단계 경로를 커널로 검사한다. 70차부터는 기존 18단계 경로를 쓰고, 초기 높이 제한이 커지면 두 차수를 내려가는 귀납을 적용한다.
 
-다음 대상은 (3,6,5)이다. `Octal.fromThird`의 유일한 가정 `SideThree`는 충분히 큰 배치에서 시각 Q의 `SplitAtQ`와 계수 3의 `ThirdDelay`를 요구한다.
+이 단계에서 다음 대상은 (3,6,5)였다. `Octal.fromThird`의 유일한 가정 `SideThree`는 충분히 큰 배치에서 시각 Q의 `SplitAtQ`와 계수 3의 `ThirdDelay`를 요구한다.
+
+### (3,6,5)의 범위 분리 완료
+
+[마지막 구간을 이용한 증명](../../phase_cycles/LeanSplit.md)과 `Octal.Third.split`이 시각 Q의 두 범위를 증명한다. 7R에서 Q까지 마지막 구간만 사용하며, 64의 배수에서 이른 도달을 배제하는 계수 1의 귀납을 쓴다. 기초 사례는 512시각의 역추적과 3584걸음 상계다.
+
+`Octal.Third.classification`의 유일한 가정은 `Octal.Third.DelayLaw`다. 충분히 큰 h에서 (3,6,5)에 속하는 계수 3의 비음수 경로가 5L+8^(h−17) 이하에서 출발하면 시각 2Q+8^(h−8)까지 P에 도달하지 못함을 보이면 된다.
 
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 350건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 373건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

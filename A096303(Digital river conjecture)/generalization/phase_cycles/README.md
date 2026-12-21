@@ -18,6 +18,8 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 
 [LeanLag](LeanLag.md) proves the lag estimate and completes the unconditional Lean meeting criterion for the octal label $(1,2,4)$ at every drift. Only the hypotheses for $(3,6,5)$ remain in the full octal reduction.
 
+[LeanSplit](LeanSplit.md) proves the split at clock $Q$ from the final interval alone. Only the coefficient-three delay remains in the octal reduction.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
@@ -34,7 +36,7 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 |---|---|---|
 | 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the joint finite cost inequality. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
 | 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | Review the four blocks and the finite inequality. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
-| 8 | [Lean proves](LeanLag.md) one class each for $(0)$ and $(1,2,4)$. The [full candidate](EightMeeting.md) gives $R_8(e)=3$. | Prove the split at $Q$ and the coefficient-three delay for $(3,6,5)$ in Lean. |
+| 8 | [Lean proves](LeanLag.md) one class each for $(0)$ and $(1,2,4)$. The [full candidate](EightMeeting.md) gives $R_8(e)=3$. | Prove the coefficient-three delay for $(3,6,5)$ in Lean. |
 | 10 | $R_{10}(e)=3$ in the [proof candidate](DecimalMeeting.md) | Review both grids and the physical passage argument. |
 
 The three-class upper bounds for bases six and seven and the earlier five-class upper bound in decimal have hand proofs for review. The exact counts above include computational steps. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.

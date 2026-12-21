@@ -25,7 +25,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 4 | $0$과 $(1,2)$ | 정확히 2개. Lean 완료 | 없음 |
 | 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | 공통 통과 비용의 검증을 간소화하고 전체 논증 검토 |
 | 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | 유한 부등식의 간소화와 전체 논증 검토 |
-| 8 | $0$, $(1,2,4)$, $(3,6,5)$ | $0$과 $(1,2,4)$는 각각 한 합류류임을 [Lean으로 증명](phase_cycles/LeanLag.md). [증명 후보](phase_cycles/EightMeeting.md)에서 전체 3개 | $(3,6,5)$의 시각 $Q$ 범위 분리 및 계수 3 지연 형식화 |
+| 8 | $0$, $(1,2,4)$, $(3,6,5)$ | $0$과 $(1,2,4)$는 각각 한 합류류임을 [Lean으로 증명](phase_cycles/LeanLag.md). [증명 후보](phase_cycles/EightMeeting.md)에서 전체 3개 | $(3,6,5)$의 계수 3 지연 형식화 |
 | 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | [네 블록 증명 후보](phase_cycles/DecimalMeeting.md)에서 정확히 3개 | 통과 부등식 및 여섯 위상 합류의 검토 |
 
 - **6진법.** [첫 상계](phase_cycles/SixSigned.md) 뒤에 [큰 올림의 위치 선택](phase_cycles/SixCarry.md)과 [접두부 제거](phase_cycles/SixIntervals.md)를 연구했다. 현재 경로는 [첫 통과 시각](phase_cycles/SixFirstExit.md)과 [두 진입값의 고정](phase_cycles/SixLaunch.md)이다. $h=6^l+11$, $P=6^h$, $Q=P/6$, $d=P-5h-4$로 잡으면 충분히 큰 $l$에서 두 대표는 $T_d$의 $(Q+1)P-10$과 $(Q+1)P-8$로 환원된다. 비교 좌표는 9와 7이다. 7 쪽은 속도 6의 정확한 주기적 변위가 확인됐다. [9 쪽의 진행 하계](phase_cycles/SixHalf.md), [통과 비용](phase_cycles/SixWindows.md), [마지막 합류](phase_cycles/SixMeeting.md)를 이어 두 걸음 차이를 얻었다.
@@ -74,7 +74,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-**법 7의 (1,2,4)가 정확히 한 합류류임을 모든 고정 이동량에서 Lean으로 증명했다.** [영문 증명](phase_cycles/LeanLag.md)과 [최종 정리](classification/lean/Classification/OctalOne.lean)를 참조한다. 8진법 전체에는 (3,6,5)의 시각 $Q$에서의 범위 분리와 계수 3의 지연이 남아 있다. 아래에는 환원 과정을 역순으로 기록한다.
+**8진법 전체 분류에 남은 조건은 계수 3의 도달 지연 하나다.** (3,6,5)의 [시각 $Q$ 범위 분리](phase_cycles/LeanSplit.md)를 Lean으로 증명했다. [조건부 정리](classification/lean/Classification/Third/Split.lean)의 가정은 [도달 지연 손증명](phase_cycles/EightWindow.md)에서 다루는 부등식이다.
+
+**법 7의 (1,2,4)가 정확히 한 합류류임을 모든 고정 이동량에서 Lean으로 증명했다.** [영문 증명](phase_cycles/LeanLag.md)과 [최종 정리](classification/lean/Classification/OctalOne.lean)를 참조한다. 이 단계에서 (3,6,5)의 시각 $Q$에서의 범위 분리와 계수 3의 지연이 남았다. 아래에는 환원 과정을 역순으로 기록한다.
 
 [반복 시각의 제한과 지연 정리로의 환원](phase_cycles/LeanTiming.md)을 Lean으로 증명했다. (1,2,4)는 [계수 4의 지연 정리](phase_cycles/EightLag.md)가 남았고, (3,6,5)는 시각 $Q$에서의 범위 분리와 계수 3의 지연이 남았다. [지연 정리 증명 전의 통합 정리](classification/lean/Classification/OctalTimingLag.lean)는 이 세 조건을 가정한다.
 
