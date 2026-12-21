@@ -146,11 +146,18 @@ I = P−8192라 할 때 허용된 양의 비교 경로의 시각 j≤I에서 높
 - `Relaunch`는 이른 반복 뒤 작은 입력이 다시 P에 도달하는 조건이다.
 - `GateDelay`는 계수 a+1에서 작은 양의 비교 입력이 너무 일찍 P에 도달하지 않는다는 조건이다. 계수 a에 대해 이미 증명한 `Cost.delay`와 구분한다.
 
+### 8진법의 조기 통과
+
+[속도 하한 증명](../../phase_cycles/LeanSpeed.md)에서 `Octal.Speed.speedEight`는 계수 8 이상인 비교가 초기 시각 0∼9에서 T = 8^k, k≥3에 대해 시각 T까지 8T에 도달함을 보인다.
+`Octal.Speed.burst`는 h≥64에서 `Burst`를 증명한다. 시계와 위치의 경계가 서로 다를 때도 적용되는 복귀 정리와 90걸음 이내의 커널 계산을 이용한다.
+
+`Octal.GateBound.fromThree`에는 각 순환의 `FirstTwo`, `GateDelay`, `Relaunch`가 남아 있다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 159건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 172건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

@@ -170,3 +170,16 @@ import Classification
 #print axioms Classification.Octal.GateBound.transfer
 #print axioms Classification.Octal.GateBound.entryLaw
 #print axioms Classification.Octal.GateBound.fromGate
+#print axioms Classification.Octal.Speed.control
+#print axioms Classification.Octal.Speed.returnPair
+#print axioms Classification.Octal.Speed.sound
+#print axioms Classification.Octal.Speed.catchLine
+#print axioms Classification.Octal.Speed.catchShort
+#print axioms Classification.Octal.Speed.advance
+#print axioms Classification.Octal.Speed.onLine
+#print axioms Classification.Octal.Speed.speedEight
+#print axioms Classification.Octal.Speed.translate
+#print axioms Classification.Octal.Speed.overSeven
+#print axioms Classification.Octal.Speed.approachSeven
+#print axioms Classification.Octal.Speed.burst
+#print axioms Classification.Octal.GateBound.fromThree

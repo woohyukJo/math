@@ -39,4 +39,4 @@ The [gate transfer](../classification/lean/Classification/OctalGate.lean) and [c
 
 In the right-hand range of FirstTwo the start of the nonnegative comparison in Section 2 already fits GateDelay. Hence the first repeat is late. In the left-hand range Burst gives a repeat on or before input $P/64$. Its reset qualifies for Relaunch. The last uninterrupted nonnegative portion ending at that next repeat starts small, so GateDelay makes this repeat late. In either case (1) puts the path in the two intervals treated by the final block because $\lfloor h/2\rfloor\le h-8$.
 
-These implications are proved in Lean. The four hypotheses are not proved by this reduction.
+These implications are proved in Lean. [LeanSpeed](LeanSpeed.md) subsequently discharges Burst.

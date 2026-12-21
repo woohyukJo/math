@@ -1,4 +1,4 @@
-import Classification.OctalGateTasks
+import Classification.OctalAfterBurst
 
 namespace Classification
 

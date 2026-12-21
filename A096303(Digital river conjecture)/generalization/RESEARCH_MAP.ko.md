@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+8진법에서 [속도 하한과 조기 통과](phase_cycles/LeanSpeed.md)가 Lean을 통과해 `Burst` 가정이 제거됐다. [세 조건으로의 환원](classification/lean/Classification/OctalAfterBurst.lean)은 두 순환 각각의 `FirstTwo`, `GateDelay`, `Relaunch`를 가정한다.
+
 8진법의 [늦은 반복 정리](phase_cycles/LeanGate.md)가 세 선행 블록 모두에 적용된다. [진입 조건의 세부 환원](classification/lean/Classification/OctalGateTasks.lean)은 앞의 두 블록에 대한 진입 추정과 끝에서 두 번째 블록의 세 비교 조건을 가정한다.
 
 8진법의 [상한 환원](phase_cycles/LeanUpper.md)도 Lean으로 검증했다. 길이 4096의 구간별 계산과 임의의 큰 진입 높이에 대한 귀납을 이용한다. 이어 [정수 비용 함수](phase_cycles/LeanDelay.md)로 두 순환의 지연 부등식을 모두 증명했다. [현재 남은 가정](classification/lean/Classification/OctalDelay.lean)은 각 순환에서 앞선 세 블록을 지난 오차 $u$가 $8u\le9H$ 또는 $P\le u+8^{h-8}$이라는 조건이다.
