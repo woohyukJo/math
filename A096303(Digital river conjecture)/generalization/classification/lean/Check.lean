@@ -97,3 +97,15 @@ import Classification
 #print axioms Classification.Octal.marksOfApproach
 #print axioms Classification.Octal.fromNear
 #print axioms Classification.Octal.fromBounds
+#print axioms Classification.Octal.Ascend.sound
+#print axioms Classification.Octal.Ascend.checked
+#print axioms Classification.Octal.Ascend.raise
+#print axioms Classification.Octal.Ascend.direct
+#print axioms Classification.Octal.Ascend.entry
+#print axioms Classification.Octal.Ascend.initial
+#print axioms Classification.Octal.Ascend.aligned
+#print axioms Classification.Octal.Ascend.smallOrders
+#print axioms Classification.Octal.Ascend.smallFall
+#print axioms Classification.Octal.Ascend.chooseBoundary
+#print axioms Classification.Octal.Ascend.advance
+#print axioms Classification.Octal.Ascend.lower

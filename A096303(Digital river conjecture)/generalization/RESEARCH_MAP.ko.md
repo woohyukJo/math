@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+8진법의 [64행 도달 하한](phase_cycles/LeanAscent.md)에서는 새로 생긴 올림 2·3자리의 복귀를 증명하고, 더 긴 올림에서의 복귀를 가정해 목표에 도달하는 하한을 Lean으로 유도했다. 이보다 먼저 목표를 지나지 않는다는 상한도 필요하다.
+
 10진법 이하의 Lean 형식화를 진행 중이다. 7·8진법과 10진법 단위원에서는 네 연속 블록의 첫 통과와 마지막 합류를 보이면 된다. 경계 배치와 최초 진입 오차 $P+H$, 각 블록의 반복 횟수와 오차 유지, 음수 부분의 $H+o(H)$ 상계를 [공통 Lean 정리](phase_cycles/LeanClock.md)로 증명했다. 마지막 합류에 필요한 더 좁은 구간 추정이 남아 있다. 8진법에서는 [두 순환의 마지막 합류](phase_cycles/LeanOctal.md)와 그 자릿수 배치를 Lean으로 증명했다. [마지막 8192행](phase_cycles/LeanWindow.md)도 Lean으로 검증했다. 이제 [남은 두 추정](classification/lean/Classification/OctalBounds.lean)은 각 순환에서 앞선 세 블록의 진입 오차를 제한하는 일과 마지막 블록의 양의 비교가 시각 $I=P-8192$에서 $[I-106,I-1]$에 들어감을 보이는 일이다. [진법별 남은 가정](classification/lean/Classification/Reduction.lean)에는 6진법 비영 순환과 10진법의 $(3,6)$도 따로 명시했다.
 
 6진법의 두 대표가 반복하는 행의 수는 4회와 6회다. 이 차이 덕분에 마지막 구간에서 위상이 일치한다. 이 결론에 필요한 [세 시간 부등식](phase_cycles/SixWindows.md)은 [마지막 통과 시각의 자릿수 제약](phase_cycles/DigitDelay.md)을 이용해 공통 부등식 하나로 줄였다. [정수 연산 검사](phase_cycles/verify_six_windows.py)는 $6^4=1296$개 위치와 36걸음짜리 시계를 사용한다. 손으로 이 부분을 간소화하는 과제가 남아 있다.

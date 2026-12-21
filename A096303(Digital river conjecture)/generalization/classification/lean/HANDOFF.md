@@ -89,11 +89,20 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 
 M은 2H 이상 P 미만이며 척도에 따라 고를 수 있다. 이 가정들이 성립하면 `Octal.fromMarks`로 이어진다.
 
+### 8진법의 64행 도달 하한
+
+[영문 증명](../../phase_cycles/LeanAscent.md)은 기존 4096행 국소 탈출 검사를 64행으로 바꾼다.
+`Ascend.direct`는 나머지별 단조성을 써서 초기 높이 19 미만의 커널 검사를 더 큰 입력으로 확장한다.
+`Ascend.aligned`는 경계 아래로 한 번 떨어질 때의 복구도 포함한다.
+`Ascend.smallFall`은 올림 자릿수가 2, 3인 경우의 최대 복귀 지연을 각각 3, 5로 제한한다.
+`Ascend.chooseBoundary`가 다음 경계를 정하고, `Ascend.lower`는 올림 자릿수 4 이상의 복귀 가정 `LargeFall`에서 모든 양의 64의 배수에 대한 도달 하한을 유도한다.
+상한은 별도 증명이 필요하다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 86건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 98건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
