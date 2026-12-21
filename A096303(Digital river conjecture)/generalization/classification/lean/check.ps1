@@ -17,7 +17,7 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 639) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 678) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -646,7 +646,46 @@ try {
                          "Classification.Decimal.PairCycle.nextBlock",
                          "Classification.Decimal.PairCycle.reach",
                          "Classification.Decimal.PairCycle.existsBoundary",
-                         "Classification.Decimal.PairCycle.exit")) {
+                         "Classification.Decimal.PairCycle.exit",
+                         "Classification.Decimal.PairCycle.Stamp.step",
+                         "Classification.Decimal.PairCycle.Stamp.last",
+                         "Classification.Decimal.PairCycle.Stamp.tag",
+                         "Classification.Decimal.PairCycle.ofTag",
+                         "Classification.Decimal.PairCycle.Stamp.removeClock",
+                         "Classification.Decimal.PairCycle.Stamp.excess",
+                         "Classification.Decimal.PairCycle.excess",
+                         "Classification.Decimal.PairCycle.translate",
+                         "Classification.Decimal.PairCycle.concat",
+                         "Classification.Decimal.PairCycle.extendPower",
+                         "Classification.Decimal.PairCycle.weak",
+                         "Classification.Decimal.PairCycle.lagShort",
+                         "Classification.Decimal.PairCycle.Weak.add",
+                         "Classification.Decimal.PairCycle.suffix",
+                         "Classification.Decimal.PairCycle.peak",
+                         "Classification.Decimal.PairCycle.drain",
+                         "Classification.Decimal.PairCycle.floorStep",
+                         "Classification.Decimal.PairCycle.floors",
+                         "Classification.Decimal.PairCycle.floorAt",
+                         "Classification.Decimal.PairCycle.longFloor",
+                         "Classification.Decimal.PairCycle.late",
+                         "Classification.Decimal.PairCycle.waitBelow",
+                         "Classification.Decimal.PairCycle.afterGap",
+                         "Classification.Decimal.PairCycle.Lag.track",
+                         "Classification.Decimal.PairCycle.Lag.cut",
+                         "Classification.Decimal.PairCycle.lastTenth",
+                         "Classification.Decimal.PairCycle.smallEnd",
+                         "Classification.Decimal.PairCycle.quarter",
+                         "Classification.Decimal.PairCycle.Strip.path",
+                         "Classification.Decimal.PairCycle.Strip.unique",
+                         "Classification.Decimal.PairCycle.Strip.noHit",
+                         "Classification.Decimal.PairCycle.Strip.lag",
+                         "Classification.Decimal.PairCycle.Strip.squeeze",
+                         "Classification.Decimal.PairCycle.Front.roofs",
+                         "Classification.Decimal.PairCycle.Front.along",
+                         "Classification.Decimal.PairCycle.Front.transfer",
+                         "Classification.Decimal.PairCycle.Front.follow",
+                         "Classification.Decimal.PairCycle.Front.backTag",
+                         "Classification.Decimal.PairCycle.Front.separation")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }

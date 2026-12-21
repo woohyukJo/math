@@ -37,6 +37,8 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanDecimalPairExit](LeanDecimalPairExit.md) proves both aligned lower comparisons needed for residues 3 and 6. The comparison targets may be arbitrary positive multiples of 100.
 
+[LeanDecimalPairUpper](LeanDecimalPairUpper.md) proves upper bounds, the lag estimate and a forbidden interval in the first sorting block of the decimal two-cycle.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.

@@ -1,5 +1,5 @@
 import Classification.Decimal.Front.Wide
-import Classification.Decimal.PairCycle.Exit
+import Classification.Decimal.PairCycle.Front
 import Classification.OctalComplete
 
 namespace Classification

@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+**10진법의 (3,6) 순환에서 높이 상계와 첫 블록의 분리를 증명했다.** $A=10^h$에서 이동량 $A-9h+7$인 국소 궤도가 $A^2+v$를 방문하고 $v\equiv3\pmod9$이면 $v\le11h$ 또는 $v\ge A/10$이다. 충분히 큰 $h$와 시작점 $u\le A+9h+7$을 가정한다. [영문 증명](phase_cycles/LeanDecimalPairUpper.md)과 [Lean 정리](classification/lean/Classification/Decimal/PairCycle/Front.lean)를 참조한다. 다음 두 블록의 위상 정렬과 그 뒤의 합류가 남아 있다.
+
 **10진법의 나머지 3·6 순환에서 도달 하한을 Lean으로 증명했다.** 계수 0의 위상 6과 계수 1의 두 위상을 [한 정리](classification/lean/Classification/Decimal/PairCycle/Exit.lean)로 묶었다. [시작 조건과 증명](phase_cycles/LeanDecimalPairExit.md)을 참조한다. 임의의 양의 100의 배수를 목표로 쓸 수 있다. 앞으로 필요한 것은 상계와 위상 정렬, 정렬된 경로의 합류다.
 
 **10진법 단위원 전체의 합류를 Lean으로 증명했다.** 모든 고정 이동량 $e\ge0$에서 $3\nmid x+e$이면 $x,y$가 합류할 필요충분조건은 $3\nmid y+e$이다. 특히 보통의 10진 강에서는 1의 강과 만나는 시작점이 정확히 3의 배수가 아닌 자연수다. [영문 증명](phase_cycles/LeanDecimalUnits.md), [전체 정리](classification/lean/Classification/Decimal/Units.lean), [별도 명세](classification/lean/Audit.lean)가 있다. 0번 순환은 앞에서 처리했다. **10진법 전체 판정의 유일한 남은 가정은 (3,6) 순환의 합류다.**
