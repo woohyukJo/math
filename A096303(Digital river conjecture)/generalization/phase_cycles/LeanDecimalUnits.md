@@ -17,7 +17,7 @@ Necessity follows from $T_e(x)+e\equiv2(x+e)\pmod9$. For sufficiency, the
 [previous reduction](LeanDecimalFive.md) requires one low state at coefficient five.
 This note proves its existence. Together with the [zero class](../zero_cycle/AlignedZero.md),
 the formal results settle two of the three residue cycles. The global statement
-for residues 3 and 6 has its own [proof candidate](DecimalThree.md).
+for residues 3 and 6 is proved in [the signed induction](LeanDecimalComplete.md).
 
 ## One interval suffices for the split
 
@@ -154,4 +154,4 @@ The coefficient-five delay excludes repeats in the critical window, and
 [the final three transfers](LeanDecimalFour.md) apply. The resulting point is common
 to all unit starts below a cutoff that grows without bound.
 In Lean, `Decimal.dip` discharges the last hypothesis for `Decimal.allUnits`.
-The only remaining hypothesis of `Decimal.fromThree` is meeting on the other nonzero cycle.
+The other nonzero cycle supplies the hypothesis of `Decimal.fromThree`.

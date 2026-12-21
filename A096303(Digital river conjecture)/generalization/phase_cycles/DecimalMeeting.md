@@ -2,13 +2,13 @@
 
 Let $s=s_{10}$ be decimal digit sum and $T_e(x)=x+s(x)+e$, where $e$ is any fixed nonnegative integer. Use starts $x\ge0$, $x+e>0$. We say that two starts meet if some iterates agree, with independent iteration counts.
 
-**Theorem (proof candidate).** The meeting classes are exactly the three sets distinguished by
+**Theorem.** The meeting classes are exactly the three sets distinguished by
 $$
  \gcd(x+e,9)\in\{1,3,9\}.
 $$
 Thus $R_{10}(e)=3$. For the ordinary decimal river, a positive integer $x$ meets $\gcd(x,9)$.
 
-The argument uses finite comparisons with integer and rational checks. Lean verifies the [unit cycle](LeanDecimalUnits.md) and the zero cycle. The cycle of 3 and 6 still awaits formalization. The purpose of the numerical work is to establish uniform inequalities and local passage data used at arbitrarily high powers.
+The argument uses finite comparisons with integer and rational checks. The [Lean proof](LeanDecimalComplete.md) covers all three cycles and includes an alternative direct ending for the [unit cycle](LeanDecimalUnits.md). The purpose of the numerical work is to establish uniform inequalities and local passage data used at arbitrarily high powers.
 
 ## 1. The unit cycle
 

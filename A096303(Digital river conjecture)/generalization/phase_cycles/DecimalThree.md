@@ -6,6 +6,8 @@ Let $s=s_{10}$, $F(x)=x+s(x)$ and $T_e(x)=F(x)+e$ with $e$ a fixed nonnegative i
 
 Together with the [zero-cycle theorem](../zero_cycle/AlignedZero.md) this gives the exact classification on all starts with $3\mid x+e$. There are two classes there, separated by divisibility of $x+e$ by 9. The six residues prime to 9 are treated in [the formal unit proof](LeanDecimalUnits.md).
 
+The [Lean proof](LeanDecimalComplete.md) combines both starting scales and the large-scale induction with a common comparison. It uses a [direct calculation](LeanDecimalFirstSeed.md) for the first seed.
+
 ## 1. Choice of the signed word
 
 The physical reduction in [DecimalReduction](DecimalReduction.md), Sections 2–6, brings the two residues to phase 3 in its last interval, of coefficient $-1$. Keep the clock $t=A-q$ on this interval, where $A=10^h$ and $q$ is the assigned row. At the last $U(9h)$ clocks the physical rule is exactly

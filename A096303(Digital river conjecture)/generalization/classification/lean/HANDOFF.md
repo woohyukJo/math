@@ -38,6 +38,8 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 
 8진법은 [최종 정리](Classification/OctalComplete.lean)의 `octalIff`와 `octalCount`로 세 순환 모두에 대해 합류 판정과 합류류의 개수를 증명했다.
 
+10진법도 [최종 정리](Classification/Decimal/Complete.lean)의 `decimalIff`와 `decimalCount`로 전체 판정과 정확히 세 합류류의 존재를 증명했다. `Audit.decimal`은 별도 궤도 명세에 같은 결론을 적용한다.
+
 ### 네 블록을 이용하는 충분조건
 
 `Gate.lean`은 경계 직전의 한 블록을 이용한 오차 추정과 나머지의 이동을 처리한다.
@@ -45,13 +47,12 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 `Chain.lean`의 `Gate.fromChains`는 서로 다른 걸음 수를 허용하여 각 블록의 첫 통과를 실제 궤도로 옮긴다.
 [영문 증명](../../phase_cycles/LeanBlocks.md)에 정확한 입력 범위와 증명 경로가 있다.
 
-아래 정리의 가정이 남아 있다. 이 표의 세 줄은 모두 **조건부 환원**이다.
+아래 정리의 가정이 남아 있다. 이 표의 두 줄은 모두 **조건부 환원**이다.
 
 | 정리 | 아직 증명해야 할 가정 |
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `Decimal.PairCycle.Sort.criterion` | 임의로 큰 척도에서의 부호 있는 동기화 `Sort.Cofinal` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
 `decimalOfExact`는 전체 판정을 가정할 때 최대공약수 조건을 얻는 마지막 단계다.
@@ -308,7 +309,7 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 [정렬 증명](../../phase_cycles/LeanDecimalPairSort.md)과 [통합 정리](Classification/Decimal/PairCycle/Sort/Result.lean)를 참조한다. `Decimal.PairCycle.Sort.commonClock`는 두 위상에서 출발한 모든 허용된 국소 궤도가 같은 감소 시각과 같은 위상에 도달함을 증명한다. 이때 부호 있는 좌표 y는 경로별로 다를 수 있다.
 
-`Sort.criterion`은 `Sort.Cofinal`을 가정한다. 이는 임의로 큰 h에 대해 `Sync (9*h) 1`이 성립한다는 조건이다. 두 시작 척도와 부호 있는 귀납을 Lean으로 증명하는 것이 다음 작업이다.
+`Sort.criterion`은 `Sort.Cofinal`을 가정한다. 이는 임의로 큰 h에 대해 `Sync (9*h) 1`이 성립한다는 조건이다. 이 조건은 뒤의 `Decimal.signedClocks`에서 증명했다.
 
 ### 부호 있는 동기화의 첫 기초 사례
 
@@ -316,11 +317,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 `Sync.boost`는 접두 구간 자릿수 합의 평균 상계를 사용한다. `Sync.secondRev`와 `Sync.reverseTower`는 두 번째 기초 사례와 이후 귀납에 필요한 역방향 상계다.
 
+### 10진법 전체 판정 완료
+
+[영문 증명과 의존 관계](../../phase_cycles/LeanDecimalComplete.md), [최종 명제](Classification/Decimal/Complete.lean), [재귀 명세에 의한 판정](Audit.lean)을 참조한다. 모든 고정 이동량 e에서 x+e와 y+e가 양수이면 두 강이 합류할 필요충분조건은 두 이동값의 9와의 최대공약수가 같다는 것이다. `decimalCycles`, `decimalIff`, `decimalCount`, `decimalRepresentative`에 미해결 가정이 없다.
+
+`Decimal.PairCycle.Sync.smallFinish`가 두 번째 기초 사례와 큰 척도에서 공통으로 쓰는 마지막 상계를 증명한다. `Sync.replay`가 작은 점화식을 복사하고 `Sync.cofinal`로 임의로 큰 척도를 얻었다. `Decimal.signedClocks`가 이전의 `Sort.Cofinal` 가정을 증명해 `decimalThree`로 (3,6) 순환 전체를 합쳤다. 아래의 검사는 이 최종 결과들과 조건부 중간 정리를 모두 포함한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 742건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 792건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

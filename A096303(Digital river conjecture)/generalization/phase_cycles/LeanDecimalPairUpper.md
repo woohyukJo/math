@@ -110,4 +110,4 @@ A portion starting at or after $Q$ has the same bound by its small entry.
 This proves the asserted endpoint estimate and the theorem.
 
 The separation theorem addresses only the first sorting block.
-The remaining blocks must still align the two phases and deliver a common visit.
+The [remaining sorting blocks](LeanDecimalPairSort.md) align both phases before the [common visit](LeanDecimalComplete.md).

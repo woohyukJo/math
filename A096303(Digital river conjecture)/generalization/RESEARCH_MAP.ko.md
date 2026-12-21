@@ -14,7 +14,7 @@ $b-1=2^\alpha m$에서 $m$은 홀수다. 법 $m$에서 $x+e$의 나머지를 계
 | 어느 시작점들이 0번 강에 속하는가? | 모든 진법에서 정확히 $m\mid x+e$인 시작점들이다. | [손증명](zero_cycle/AlignedZero.md) · [Lean 정리](classification/lean/Classification/Basin.lean) |
 | 임의의 두 강이 같은 라벨이면 항상 합류하는가? | 다른 라벨끼리 만날 수 없다는 방향은 일반적으로 성립한다. 같은 라벨이면 충분하다는 방향은 일부 진법과 순환에서 성립한다. | [4진법 완결](사진법/stride_two/BaseFour.tex) · 아래의 개별 결과 |
 
-2·3·5·9진법과 17 이상인 $2^\alpha+1$ 계열은 첫 질문의 충분조건에 함께 들어간다. 이들 개별 증명 중 일부는 4진법이 끝나기 전에 이미 나왔다. 4진법 이후에는 이들을 통합하고 0번 강 정리를 확장했다. [통합 Lean 프로젝트](classification/lean/HANDOFF.md)에는 모든 진법의 나머지 정렬, 8·10진법에서 적어도 세 강이 존재한다는 정리, [네 블록에 대한 조건부 환원](phase_cycles/LeanBlocks.md)도 추가했다. [공리 보고](classification/lean/axioms.txt)에는 조건부 정리도 포함된다. 6·7·10진법의 증명 후보에는 별도의 유한 계산도 들어간다. 8진법에서는 필요한 유한 부등식까지 커널로 검증했다.
+2·3·5·9진법과 17 이상인 $2^\alpha+1$ 계열은 첫 질문의 충분조건에 함께 들어간다. 이들 개별 증명 중 일부는 4진법이 끝나기 전에 이미 나왔다. 4진법 이후에는 이들을 통합하고 0번 강 정리를 확장했다. [통합 Lean 프로젝트](classification/lean/HANDOFF.md)에는 모든 진법의 나머지 정렬, 8·10진법에서 정확히 세 강이 존재한다는 정리, [네 블록에 대한 조건부 환원](phase_cycles/LeanBlocks.md)도 추가했다. [공리 보고](classification/lean/axioms.txt)에는 조건부 정리도 포함된다. 6·7진법의 증명 후보에는 별도의 유한 계산도 들어간다. 8·10진법에서는 필요한 유한 부등식까지 커널로 검증했다.
 
 ## 2. 개별 진법에서 실제로 줄어든 수
 
@@ -26,7 +26,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | 공통 통과 비용의 검증을 간소화하고 전체 논증 검토 |
 | 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | 유한 부등식의 간소화와 전체 논증 검토 |
 | 8 | $0$, $(1,2,4)$, $(3,6,5)$ | 정확히 3개. [Lean 완료](classification/lean/Classification/OctalComplete.lean) | 없음 |
-| 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | [네 블록 증명 후보](phase_cycles/DecimalMeeting.md)에서 정확히 3개 | [단위원 전체](phase_cycles/LeanDecimalUnits.md) 및 [(3,6) 정렬](phase_cycles/LeanDecimalPairSort.md) 완료, 부호 있는 동기화가 남음 |
+| 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | 정확히 3개 | [전체 판정과 개수](phase_cycles/LeanDecimalComplete.md) Lean 완료 |
 
 - **6진법.** [첫 상계](phase_cycles/SixSigned.md) 뒤에 [큰 올림의 위치 선택](phase_cycles/SixCarry.md)과 [접두부 제거](phase_cycles/SixIntervals.md)를 연구했다. 현재 경로는 [첫 통과 시각](phase_cycles/SixFirstExit.md)과 [두 진입값의 고정](phase_cycles/SixLaunch.md)이다. $h=6^l+11$, $P=6^h$, $Q=P/6$, $d=P-5h-4$로 잡으면 충분히 큰 $l$에서 두 대표는 $T_d$의 $(Q+1)P-10$과 $(Q+1)P-8$로 환원된다. 비교 좌표는 9와 7이다. 7 쪽은 속도 6의 정확한 주기적 변위가 확인됐다. [9 쪽의 진행 하계](phase_cycles/SixHalf.md), [통과 비용](phase_cycles/SixWindows.md), [마지막 합류](phase_cycles/SixMeeting.md)를 이어 두 걸음 차이를 얻었다.
 - **7진법.** [초기 논증](phase_cycles/Seven.md)의 부호 상태 집합 계산을 [짧은 상계 비교](phase_cycles/SevenHand.md)로 바꾸었다. 결론은 같은 상계 3이다. 이어 [두 위상이 기준선에 다르게 반응하는 경우](phase_cycles/SevenDelay.md)를 무한히 큰 척도에서 구성했다. [실제 궤도](phase_cycles/SevenSeparation.md)에서는 같은 라벨에서 처음 2만큼 떨어진 두 점이 $R$걸음 뒤 $(6/7-o(1))R$ 이상 벌어질 수 있다. 바로 그때 [큰 올림을 배치](phase_cycles/SevenFirstMeeting.md)하면 $R$회와 $R+1$회에 처음 만나게 할 수 있다. 주위 41개 연속 정수 중 0번 라벨 밖의 점도 같은 합류점을 지난다. [다른 배치](phase_cycles/SevenLaunch.md)에서는 $P=7^h$일 때 첫 구간 왼쪽에서 약 $(6h)^2$만큼 떨어진 위치로도 한쪽에만 행 반복을 일으켜 한 걸음 차이로 합류시킬 수 있다. 이후 [첫 통과 시각](phase_cycles/SevenExit.md) $P-228,P-186$의 차이를 이용해 [길이가 커지는 구간의 합류](phase_cycles/SevenTerminal.md)까지 얻었다. [직전 블록](phase_cycles/SevenPenultimate.md)을 붙이면 입구에서 허용하는 범위가 $P/7+48h$까지 늘어난다. [네 블록 논증](phase_cycles/SevenMeeting.md)은 여기에 앞의 두 블록을 더 붙여 임의의 시작점까지 포괄한다.
@@ -74,15 +74,17 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-**부호 있는 동기화의 첫 기초 사례 $D_0(9998)$을 Lean으로 증명했다.** 시각 10950의 2059개 허용 상태가 시각 6849에서 9993으로 모인다. [영문 증명](phase_cycles/LeanDecimalFirstSeed.md), [Lean 정리](classification/lean/Classification/Decimal/PairCycle/Sync/Seed.lean), [독립 검산](phase_cycles/verify_decimal_first_seed.py)이 있다. 다음 기초 사례와 이후 귀납을 위한 역방향 상계도 증명했다. 아직 임의로 큰 척도의 동기화가 필요하다.
+**10진법의 전체 판정과 합류류 세 개를 Lean으로 증명했다.** $x+e>0$, $y+e>0$인 모든 자연수에서 두 궤도가 합류할 필요충분조건은 $\gcd(x+e,9)=\gcd(y+e,9)$이다. $e=0$일 때는 각 양의 정수 $x$가 $\gcd(x,9)$의 강과 만난다. [최종 정리](classification/lean/Classification/Decimal/Complete.lean), [독립 명세](classification/lean/Audit.lean), [영문 증명](phase_cycles/LeanDecimalComplete.md)을 참조한다. 다음 목표는 6·7진법의 형식화를 마친 뒤 모든 진법에 대해 비영 순환의 합류를 증명하는 것이다. 아래의 10진법 기록은 정렬, 상계, 기초 사례의 순서로 쌓아 온 중간 결과다.
 
-**10진법의 (3,6) 두 위상을 같은 시각과 위상으로 정렬했다.** [영문 증명](phase_cycles/LeanDecimalPairSort.md)과 [Lean 정리](classification/lean/Classification/Decimal/PairCycle/Sort/Result.lean)가 있다. $K=9h$일 때 $U=10^{\lfloor K/18\rfloor}$에서 $|y|\le10^{\lfloor K/45\rfloor}$이고 $(-1)^U(y-U+3)\equiv3\pmod9$이다. 남은 조건은 이 입력들이 시각 0에서 한 점에 모이는 척도 $h$가 임의로 크게 존재하는 것이다. 전체 판정은 이 조건 아래 Lean을 통과했다.
+**부호 있는 동기화의 첫 기초 사례 $D_0(9998)$을 Lean으로 증명했다.** 시각 10950의 2059개 허용 상태가 시각 6849에서 9993으로 모인다. [영문 증명](phase_cycles/LeanDecimalFirstSeed.md), [Lean 정리](classification/lean/Classification/Decimal/PairCycle/Sync/Seed.lean), [독립 검산](phase_cycles/verify_decimal_first_seed.py)이 있다. 다음 기초 사례와 이후 귀납을 위한 역방향 상계도 증명했다. 이 단계에서 임의로 큰 척도로 확장하는 귀납이 남아 있었다.
+
+**10진법의 (3,6) 두 위상을 같은 시각과 위상으로 정렬했다.** [영문 증명](phase_cycles/LeanDecimalPairSort.md)과 [Lean 정리](classification/lean/Classification/Decimal/PairCycle/Sort/Result.lean)가 있다. $K=9h$일 때 $U=10^{\lfloor K/18\rfloor}$에서 $|y|\le10^{\lfloor K/45\rfloor}$이고 $(-1)^U(y-U+3)\equiv3\pmod9$이다. 이 단계에서는 시각 0에서 한 점에 모이는 척도 $h$가 임의로 크게 존재한다는 조건을 사용했다. 전체 판정은 이 조건 아래 Lean을 통과했다.
 
 **10진법의 (3,6) 순환에서 높이 상계와 첫 블록의 분리를 증명했다.** $A=10^h$에서 이동량 $A-9h+7$인 국소 궤도가 $A^2+v$를 방문하고 $v\equiv3\pmod9$이면 $v\le11h$ 또는 $v\ge A/10$이다. 충분히 큰 $h$와 시작점 $u\le A+9h+7$을 가정한다. [영문 증명](phase_cycles/LeanDecimalPairUpper.md)과 [Lean 정리](classification/lean/Classification/Decimal/PairCycle/Front.lean)를 참조한다. 이 분리를 다음 두 블록에서 위상을 정렬할 때 사용한다.
 
 **10진법의 나머지 3·6 순환에서 도달 하한을 Lean으로 증명했다.** 계수 0의 위상 6과 계수 1의 두 위상을 [한 정리](classification/lean/Classification/Decimal/PairCycle/Exit.lean)로 묶었다. [시작 조건과 증명](phase_cycles/LeanDecimalPairExit.md)을 참조한다. 임의의 양의 100의 배수를 목표로 쓸 수 있다. 앞으로 필요한 것은 상계와 위상 정렬, 정렬된 경로의 합류다.
 
-**10진법 단위원 전체의 합류를 Lean으로 증명했다.** 모든 고정 이동량 $e\ge0$에서 $3\nmid x+e$이면 $x,y$가 합류할 필요충분조건은 $3\nmid y+e$이다. 특히 보통의 10진 강에서는 1의 강과 만나는 시작점이 정확히 3의 배수가 아닌 자연수다. [영문 증명](phase_cycles/LeanDecimalUnits.md), [전체 정리](classification/lean/Classification/Decimal/Units.lean), [별도 명세](classification/lean/Audit.lean)가 있다. 0번 순환은 앞에서 처리했다. **10진법 전체 판정의 유일한 남은 가정은 (3,6) 순환의 합류다.**
+**10진법 단위원 전체의 합류를 Lean으로 증명했다.** 모든 고정 이동량 $e\ge0$에서 $3\nmid x+e$이면 $x,y$가 합류할 필요충분조건은 $3\nmid y+e$이다. 특히 보통의 10진 강에서는 1의 강과 만나는 시작점이 정확히 3의 배수가 아닌 자연수다. [영문 증명](phase_cycles/LeanDecimalUnits.md), [전체 정리](classification/lean/Classification/Decimal/Units.lean), [별도 명세](classification/lean/Audit.lean)가 있다. 0번 순환은 앞에서 처리했다. 이 단계에서 (3,6) 순환의 합류만 가정으로 남았다.
 
 **10진법 계수 5의 지연 상계를 Lean으로 증명했다.** $P=10^h$, $Q=P/10$일 때 시작 높이 $0.0061P$ 이하의 단위원 비교 경로는 시각 $0.20000001P$까지 $0.9P$에 이르지 못한다. [영문 증명](phase_cycles/LeanDecimalFive.md)과 [Lean 환원](classification/lean/Classification/Decimal/Front/Dip.lean)을 참조한다. 이 단계에서 단위원 쪽을 시각 $Q$ 이상 $3Q$ 미만에 높이가 $1.061Q$ 이하인 순간을 한 번 찾는 문제로 환원했다.
 

@@ -39,9 +39,11 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanDecimalPairUpper](LeanDecimalPairUpper.md) proves upper bounds, the lag estimate and a forbidden interval in the first sorting block of the decimal two-cycle.
 
-[LeanDecimalPairSort](LeanDecimalPairSort.md) aligns both phases at the same descending clock. The full decimal criterion now assumes only cofinal signed synchronization.
+[LeanDecimalPairSort](LeanDecimalPairSort.md) aligns both phases at the same descending clock. This reduces the decimal criterion to cofinal signed synchronization.
 
 [LeanDecimalFirstSeed](LeanDecimalFirstSeed.md) proves signed synchronization at parameter 9998 and the reverse bounds for the larger scales.
+
+[LeanDecimalComplete](LeanDecimalComplete.md) completes the signed induction and the decimal classification. For every fixed drift, the meeting classes are exactly the three gcd values with nine.
 
 ## Arbitrary bases, without local test hypotheses
 
@@ -60,7 +62,7 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 | 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the joint finite cost inequality. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
 | 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | Review the four blocks and the finite inequality. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
 | 8 | $R_8(e)=3$ for every fixed drift, [proved in Lean](LeanCubic.md). | [Original argument](EightMeeting.md) and [formal statements](../classification/lean/Classification/OctalComplete.lean) |
-| 10 | $R_{10}(e)=3$ in the [proof candidate](DecimalMeeting.md) | [All units](LeanDecimalUnits.md) and the zero cycle are formalized. For the class $(3,6)$ only [signed synchronization](LeanDecimalPairSort.md) remains. |
+| 10 | $R_{10}(e)=3$ | [All three cycles](LeanDecimalComplete.md) and the count are formalized. |
 
 The three-class upper bounds for bases six and seven and the earlier five-class upper bound in decimal have hand proofs for review. The exact counts above include computational steps. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. The table records the formal status of each case. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
 

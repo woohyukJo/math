@@ -99,3 +99,16 @@ theorem decimalUnits (e x y : Nat) (s : Nat → Nat) (hs : DigitSum 10 s)
 
 #print axioms decimalUnits
 end Audit
+
+namespace Audit
+
+/-- The full decimal theorem in terms of the independent orbit recursion. -/
+theorem decimal (e x y : Nat) (s : Nat → Nat) (hs : DigitSum 10 s)
+    (hx : 0<x+e) (hy : 0<y+e) :
+    (∃ i j, orbit s e i x=orbit s e j y) ↔ Nat.gcd (x+e) 9=Nat.gcd (y+e) 9 := by
+  simp only [terms 10 (by decide) s hs]
+  exact Classification.decimalIff (by unfold Classification.Permitted;omega)
+    (by unfold Classification.Permitted;omega)
+
+#print axioms decimal
+end Audit

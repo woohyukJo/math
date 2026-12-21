@@ -34,8 +34,7 @@ $$
  x\sim_e y\quad\Longleftrightarrow\quad
  \gcd(x+e,9)=\gcd(y+e,9).
 $$
-This is `Sort.criterion`. The signed synchronization hypothesis is the remaining
-formalization task in this reduction. The [hand proof](DecimalThree.md)
+This is `Sort.criterion`. The [signed induction](LeanDecimalComplete.md) proves the synchronization hypothesis. The [hand proof](DecimalThree.md)
 uses [two starting scales](DecimalSeed.md).
 
 ## Exact transitions between the blocks
