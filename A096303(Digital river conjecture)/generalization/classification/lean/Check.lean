@@ -40,3 +40,23 @@ import Classification
 #check Classification.decimal
 #print axioms Classification.decimal
 #print axioms Classification.zeroRepresentative
+#print axioms Classification.Meet.cycle
+#print axioms Classification.SameCycle.align
+#print axioms Classification.equalResidue_iff
+#print axioms Classification.CycleTable.cycle
+#print axioms Classification.octalNecessary
+#print axioms Classification.decimalNecessary
+#print axioms Classification.octalLower
+#print axioms Classification.decimalLower
+#print axioms Classification.Gate.exitLift
+#print axioms Classification.Gate.arrival
+#print axioms Classification.Gate.enter
+#print axioms Classification.Gate.sevenEntry
+#print axioms Classification.Gate.place
+#print axioms Classification.Gate.chainLift
+#print axioms Classification.Gate.fromChains
+#print axioms Classification.sixFromNonzero
+#print axioms Classification.sevenFromBlocks
+#print axioms Classification.octalFromBlocks
+#print axioms Classification.decimalFromBlocks
+#print axioms Classification.decimalOfExact

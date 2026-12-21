@@ -14,7 +14,7 @@ $b-1=2^\alpha m$에서 $m$은 홀수다. 법 $m$에서 $x+e$의 나머지를 계
 | 어느 시작점들이 0번 강에 속하는가? | 모든 진법에서 정확히 $m\mid x+e$인 시작점들이다. | [손증명](zero_cycle/AlignedZero.md) · [Lean 정리](classification/lean/Classification/Basin.lean) |
 | 임의의 두 강이 같은 라벨이면 항상 합류하는가? | 다른 라벨끼리 만날 수 없다는 방향은 일반적으로 성립한다. 같은 라벨이면 충분하다는 방향은 일부 진법과 순환에서 성립한다. | [4진법 완결](사진법/stride_two/BaseFour.tex) · 아래의 개별 결과 |
 
-2·3·5·9진법과 17 이상인 $2^\alpha+1$ 계열은 첫 질문의 충분조건에 함께 들어간다. 이들 개별 증명 중 일부는 4진법이 끝나기 전에 이미 나왔다. 4진법 이후에는 이들을 통합하고 0번 강 정리를 확장했다. 저장된 [Lean 공리 보고](classification/lean/axioms.txt)에서 확인할 수 있는 범위는 여기까지다. 아래의 새로운 결과는 검토용 초안이다. 6·7·8·10진법의 최종 분류 증명 후보에는 별도의 유한 계산도 들어간다.
+2·3·5·9진법과 17 이상인 $2^\alpha+1$ 계열은 첫 질문의 충분조건에 함께 들어간다. 이들 개별 증명 중 일부는 4진법이 끝나기 전에 이미 나왔다. 4진법 이후에는 이들을 통합하고 0번 강 정리를 확장했다. [통합 Lean 프로젝트](classification/lean/HANDOFF.md)에는 모든 진법의 나머지 정렬, 8·10진법에서 적어도 세 강이 존재한다는 정리, [네 블록에 대한 조건부 환원](phase_cycles/LeanBlocks.md)도 추가했다. [공리 보고](classification/lean/axioms.txt)에는 조건부 정리도 포함된다. 6·7·8·10진법의 최종 분류 증명 후보에는 별도의 유한 계산도 들어간다.
 
 ## 2. 개별 진법에서 실제로 줄어든 수
 
@@ -73,6 +73,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 [FiniteReduction](phase_cycles/FiniteReduction.md)과 [FinitePairs](phase_cycles/FinitePairs.md)는 필요한 유한 검사를 통과한 진법에서 합류류 수를 제한한다. 모든 진법에서 그 검사가 성공하는지는 열려 있다. [주기 2](phase_cycles/OrderTwoReturn.md), [주기 2∼6](phase_cycles/ShortCycles.md), [전형적인 나머지](phase_cycles/TypicalCycles.md), [같은 주기에서 다른 거동](phase_cycles/SparseCycles.md)은 비교식의 조건을 연구한다. 주기만 같다고 동일한 탈출 규칙을 쓸 수는 없다.
 
 ## 5. 현재 연구의 초점
+
+10진법 이하의 Lean 형식화를 진행 중이다. 7·8진법과 10진법 단위원에서는 네 연속 블록의 첫 통과와 마지막 합류를 보이면 된다. 경계 배치와 최초 진입 오차 $P+H$는 공통으로 증명했다. [진법별 남은 가정](classification/lean/Classification/Reduction.lean)에는 6진법 비영 순환과 10진법의 $(3,6)$도 따로 명시했다.
 
 6진법의 두 대표가 반복하는 행의 수는 4회와 6회다. 이 차이 덕분에 마지막 구간에서 위상이 일치한다. 이 결론에 필요한 [세 시간 부등식](phase_cycles/SixWindows.md)은 [마지막 통과 시각의 자릿수 제약](phase_cycles/DigitDelay.md)을 이용해 공통 부등식 하나로 줄였다. [정수 연산 검사](phase_cycles/verify_six_windows.py)는 $6^4=1296$개 위치와 36걸음짜리 시계를 사용한다. 손으로 이 부분을 간소화하는 과제가 남아 있다.
 

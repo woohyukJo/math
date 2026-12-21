@@ -10,9 +10,29 @@ try {
         $report += $out
     }
     $lines = @($report | Where-Object { $_ -match "depends on axioms:" })
-    if ($lines.Count -ne 29) { throw "Incomplete audit" }
+    if ($lines.Count -ne 49) { throw "Incomplete audit" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
-                         "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Classification.oddClass")) {
+                         "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Classification.oddClass",
+                         "Classification.Meet.cycle",
+                         "Classification.SameCycle.align",
+                         "Classification.equalResidue_iff",
+                         "Classification.CycleTable.cycle",
+                         "Classification.octalNecessary",
+                         "Classification.decimalNecessary",
+                         "Classification.octalLower",
+                         "Classification.decimalLower",
+                         "Classification.Gate.exitLift",
+                         "Classification.Gate.arrival",
+                         "Classification.Gate.enter",
+                         "Classification.Gate.sevenEntry",
+                         "Classification.Gate.place",
+                         "Classification.Gate.chainLift",
+                         "Classification.Gate.fromChains",
+                         "Classification.sixFromNonzero",
+                         "Classification.sevenFromBlocks",
+                         "Classification.octalFromBlocks",
+                         "Classification.decimalFromBlocks",
+                         "Classification.decimalOfExact")) {
         if (!($lines | Where-Object { $_.StartsWith("'$name' depends on axioms:") })) {
             throw "Missing axiom report for $name"
         }

@@ -25,11 +25,41 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 특히 `decimal`은 10진법에서 양의 정수 x가 9의 강과 합류할 필요충분조건이 9 ∣ x임을 보인다.
 6 이상인 진법은 `zero_cycle`의 두 결과를 가져오고 2, 3, 4, 5는 기존 판정을 사용한다.
 
+## 여러 순환의 합류 판정
+
+`Classification/Cycles.lean`의 `Meet.cycle`은 합류하면 두 이동값이 법 m에서 같은 두 배 순환에 속함을 보인다.
+`SameCycle.align`은 순환이 같을 때 법 m에서 나머지가 일치하는 시각으로부터 양쪽에 a걸음씩 더 진행하여 법 b−1에서 나머지를 맞춘다.
+따라서 `equalResidue_iff`에 의해 전체 판정은 법 b−1에서 **같은 0 이외의 나머지**를 가진 모든 쌍을 합치는 문제와 동치다.
+출발 시각에 나머지가 같더라도 멀리 있는 블록에 진입할 때 서로 다른 위상에 놓일 수 있다.
+
+`Labels.lean`은 6·7·8·10진법의 나머지 순환표를 검사한다.
+`Reduction.lean`의 `octalLower`, `decimalLower`는 각 이동량에서 서로 만나지 않는 양의 시작점 세 개가 존재함을 증명한다.
+`decimalNecessary`는 10진법에서 합류하면 두 이동값과 9의 최대공약수가 같음을 보인다.
+
+### 네 블록을 이용하는 충분조건
+
+`Gate.lean`은 경계 직전의 한 블록을 이용한 오차 추정과 나머지의 이동을 처리한다.
+`Carry.lean`은 필요한 자릿수 합을 1을 이어 붙인 접두부로 실현한다.
+`Chain.lean`의 `Gate.fromChains`는 서로 다른 걸음 수를 허용하여 각 블록의 첫 통과를 실제 궤도로 옮긴다.
+[영문 증명](../../phase_cycles/LeanBlocks.md)에 정확한 입력 범위와 증명 경로가 있다.
+
+아래 정리의 가정이 남아 있다. 이 표의 네 줄은 모두 **조건부 환원**이다.
+
+| 정리 | 아직 증명해야 할 가정 |
+|---|---|
+| `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
+| `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
+| `octalFromBlocks` | 끝 계수 2에서 (1,2,4), 끝 계수 1에서 (3,6,5)에 대한 각각의 `Blocks` |
+| `decimalFromBlocks` | 끝 계수 2에서 법 9의 단위원에 대한 `Blocks`, (3,6)에 대한 `OneLabel` |
+
+`Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
+`decimalOfExact`는 전체 판정을 가정할 때 최대공약수 조건을 얻는 마지막 단계다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 29건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 49건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

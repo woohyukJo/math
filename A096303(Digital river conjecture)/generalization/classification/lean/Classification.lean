@@ -1,4 +1,4 @@
-import Classification.Basin
+import Classification.Reduction
 
 namespace Classification
 
