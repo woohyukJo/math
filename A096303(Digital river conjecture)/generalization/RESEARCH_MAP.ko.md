@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+두 번째 블록에서 [반복 시각을 제한하는 정리](phase_cycles/LeanFourth.md)가 Lean을 통과했다. 물리 라벨 (1,2,4)에서는 첫 블록의 출력 범위와 계수 4의 조기 도달 배제가 충분하다.
+
 [유한 격자의 시간 하한](phase_cycles/LeanGrid.md)이 Lean을 통과했다. 두 순환 모두에서 계수 a+1의 한 거듭제곱 구간 상계와 큰 입력의 지연을 극한 없이 얻었다.
 
 8진법에서 현재 필요한 것은 두 순환 각각에 대한 [두 번째 블록의 반복 배제](phase_cycles/LeanQuiet.md)다. $P=8^h$, $Q=P/8$일 때 첫 블록의 출력을 받아 $Q+2\le i<2Q+8^{h-8}$ 동안 같은 행을 반복하지 않아야 한다. 이 조건을 가정한 [전체 분류 정리](classification/lean/Classification/OctalNoMiddle.lean)는 Lean을 통과했다.
