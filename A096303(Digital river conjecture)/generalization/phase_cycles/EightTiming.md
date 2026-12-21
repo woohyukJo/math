@@ -20,9 +20,9 @@ $$
 $$
 
 There is also a necessary condition throughout the last nonnegative portion of the interval from the first repetition to clock $Q$. For each power $C$ of eight with $2(H+5)\le C\le R$ one must have
-$
+$$
  7C<w_{R+C}<8C .
-$
+$$
 
 The restriction on $w_0$ enlarges the directly covered input set in this block to include both $Z\le Q+5H-1$ and $Z\ge3Q-1$ in the allowed range.
 
@@ -58,4 +58,4 @@ Exclusion 1 now implies that $R+j$ was the first repetition, and that $w_0>5Q$. 
 
 For the further necessary condition, $j'<2(H+5)$ places each indicated $C$ in the last nonnegative portion. If $w_{R+C}\le7C$, the same successive bound through $7R$ is a contradiction. If $w_{R+C}\ge8C$, use the moving targets of EightFourth from this aligned checkpoint. In detail, either the target $7Q$ is already attained or one follows the level $8C$ up to local clock $C+2$. A fall there invokes the new target rule at a multiple of 64 and recovery by its clock plus two. Otherwise the ordinary advance to $8(C+64)$ starts at $C+2$. Thus $7Q$ is attained by clock $7R+2$ in the auxiliary comparison, again impossible by retention or the bound on two final gains. $\square$
 
-The remaining task is to rule out these two short delays occurring together, or to join the resulting offsets by another argument.
+[EightMeeting](EightMeeting.md) uses the finite lag estimate of [EightLag](EightLag.md) to exclude this case.
