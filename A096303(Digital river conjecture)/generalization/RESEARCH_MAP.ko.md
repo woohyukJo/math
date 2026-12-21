@@ -14,7 +14,7 @@ $b-1=2^\alpha m$에서 $m$은 홀수다. 법 $m$에서 $x+e$의 나머지를 계
 | 어느 시작점들이 0번 강에 속하는가? | 모든 진법에서 정확히 $m\mid x+e$인 시작점들이다. | [손증명](zero_cycle/AlignedZero.md) · [Lean 정리](classification/lean/Classification/Basin.lean) |
 | 임의의 두 강이 같은 라벨이면 항상 합류하는가? | 다른 라벨끼리 만날 수 없다는 방향은 일반적으로 성립한다. 같은 라벨이면 충분하다는 방향은 일부 진법과 순환에서 성립한다. | [4진법 완결](사진법/stride_two/BaseFour.tex) · 아래의 개별 결과 |
 
-2·3·5·9진법과 17 이상인 $2^\alpha+1$ 계열은 첫 질문의 충분조건에 함께 들어간다. 이들 개별 증명 중 일부는 4진법이 끝나기 전에 이미 나왔다. 4진법 이후에는 이들을 통합하고 0번 강 정리를 확장했다. [통합 Lean 프로젝트](classification/lean/HANDOFF.md)에는 모든 진법의 나머지 정렬, 8·10진법에서 정확히 세 강이 존재한다는 정리, [네 블록에 대한 조건부 환원](phase_cycles/LeanBlocks.md)도 추가했다. [공리 보고](classification/lean/axioms.txt)에는 조건부 정리도 포함된다. 6·7진법의 증명 후보에는 별도의 유한 계산도 들어간다. 8·10진법에서는 필요한 유한 부등식까지 커널로 검증했다.
+2·3·5·9진법과 17 이상인 $2^\alpha+1$ 계열은 첫 질문의 충분조건에 함께 들어간다. 이들 개별 증명 중 일부는 4진법이 끝나기 전에 이미 나왔다. 4진법 이후에는 이들을 통합하고 0번 강 정리를 확장했다. [통합 Lean 프로젝트](classification/lean/HANDOFF.md)에는 모든 진법의 나머지 정렬, 8·10진법에서 정확히 세 강이 존재한다는 정리, [네 블록에 대한 조건부 환원](phase_cycles/LeanBlocks.md)도 추가했다. [공리 보고](classification/lean/axioms.txt)에는 조건부 정리도 포함된다. 7진법의 증명 후보에는 별도의 유한 계산이 들어간다. 6·8·10진법에서는 필요한 유한 부등식까지 커널로 검증했다.
 
 ## 2. 개별 진법에서 실제로 줄어든 수
 
@@ -23,7 +23,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 진법 | 법 $m$에서의 순환 | 현재 결론 | 마지막 과제 |
 |---|---|---|---|
 | 4 | $0$과 $(1,2)$ | 정확히 2개. Lean 완료 | 없음 |
-| 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | [공통 경계까지 완료](phase_cycles/LeanSixReduction.md), [지연 하한과 두 대표의 합류](phase_cycles/LeanSixLaunch.md)가 남음 |
+| 6 | $0$과 $(1,2,4,3)$ | 정확히 두 합류류. $5$의 배수 여부로 판정 | [영문 증명](phase_cycles/LeanSixComplete.md)과 [Lean 검증 완료](classification/lean/Classification/Six/Complete.lean) |
 | 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | 유한 부등식의 간소화와 전체 논증 검토 |
 | 8 | $0$, $(1,2,4)$, $(3,6,5)$ | 정확히 3개. [Lean 완료](classification/lean/Classification/OctalComplete.lean) | 없음 |
 | 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | 정확히 3개 | [전체 판정과 개수](phase_cycles/LeanDecimalComplete.md) Lean 완료 |
@@ -74,11 +74,11 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-### 6진법에서 남은 명제
+### 6진법의 형식 검증 완료
 
 **두 대표를 시각 $4P$의 같은 위상까지 추적하고 마지막 부호 점화식으로 환원했다.** $h=6^\ell+11$, $P=6^h$, $Q=P/6$이다. [두 궤도의 진행](phase_cycles/LeanSixRows.md)과 [조건부 판정](classification/lean/Classification/Six/Signed/Reduction.lean)을 참조한다.
 
-현재 Lean의 유일한 추가 가정은 [Signed.Closing](classification/lean/Classification/Six/Signed/Defs.lean)이다. 임의로 큰 $\ell$에서 $K=5h$, 시계 $U=6^{\lfloor K/10\rfloor}$일 때 $|y|\le6^{\lfloor K/25\rfloor}$이고 $2^U(y-U+2)\equiv1\bmod5$인 입력들이 시계 0에서 모두 같아짐을 보여야 한다. [손증명](phase_cycles/SixMeeting.md)은 [부호 점화식의 귀납](phase_cycles/SixSigned.md)과 [지수 구간 확장](phase_cycles/SixIntervals.md)을 사용한다.
+[Signed.closingLaw](classification/lean/Classification/Six/Signed/Scales.lean)로 마지막 가정까지 증명했다. [영문 증명](phase_cycles/LeanSixComplete.md)은 $K=1294$에서 위상 1의 허용 입력이 모두 1349로 가는 기초 사례와 큰 척도로의 귀납을 설명한다. [최종 정리](classification/lean/Classification/Six/Complete.lean)에는 별도 합류 가정이 없다.
 
 | 검증한 단계 | 핵심 결과 |
 |---|---|
@@ -88,9 +88,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | [세 도달 하한](phase_cycles/LeanSixHalf.md) | 9 쪽의 두 번째 통과는 $2Q+P/6^7<I\le7Q/2+1$에서 일어난다. |
 | [마지막 행 진입](classification/lean/Classification/Six/Rows/Pair.lean) | 두 경로가 위상 3으로 들어간다. 높이의 절댓값은 $6h+1$ 이하다. |
 
-6·7진법 형식화를 마친 뒤 모든 진법의 합류 판정에 집중한다.
+7진법 형식화를 마친 뒤 모든 진법의 합류 판정에 집중한다.
 
-**10진법의 전체 판정과 합류류 세 개를 Lean으로 증명했다.** $x+e>0$, $y+e>0$인 모든 자연수에서 두 궤도가 합류할 필요충분조건은 $\gcd(x+e,9)=\gcd(y+e,9)$이다. $e=0$일 때는 각 양의 정수 $x$가 $\gcd(x,9)$의 강과 만난다. [최종 정리](classification/lean/Classification/Decimal/Complete.lean), [독립 명세](classification/lean/Audit.lean), [영문 증명](phase_cycles/LeanDecimalComplete.md)을 참조한다. 다음 목표는 6·7진법의 형식화를 마친 뒤 모든 진법에 대해 비영 순환의 합류를 증명하는 것이다. 아래의 10진법 기록은 정렬, 상계, 기초 사례의 순서로 쌓아 온 중간 결과다.
+**10진법의 전체 판정과 합류류 세 개를 Lean으로 증명했다.** $x+e>0$, $y+e>0$인 모든 자연수에서 두 궤도가 합류할 필요충분조건은 $\gcd(x+e,9)=\gcd(y+e,9)$이다. $e=0$일 때는 각 양의 정수 $x$가 $\gcd(x,9)$의 강과 만난다. [최종 정리](classification/lean/Classification/Decimal/Complete.lean), [독립 명세](classification/lean/Audit.lean), [영문 증명](phase_cycles/LeanDecimalComplete.md)을 참조한다. 다음 목표는 7진법의 형식화를 마친 뒤 모든 진법에 대해 비영 순환의 합류를 증명하는 것이다. 아래의 10진법 기록은 정렬, 상계, 기초 사례의 순서로 쌓아 온 중간 결과다.
 
 **부호 있는 동기화의 첫 기초 사례 $D_0(9998)$을 Lean으로 증명했다.** 시각 10950의 2059개 허용 상태가 시각 6849에서 9993으로 모인다. [영문 증명](phase_cycles/LeanDecimalFirstSeed.md), [Lean 정리](classification/lean/Classification/Decimal/PairCycle/Sync/Seed.lean), [독립 검산](phase_cycles/verify_decimal_first_seed.py)이 있다. 다음 기초 사례와 이후 귀납을 위한 역방향 상계도 증명했다. 이 단계에서 임의로 큰 척도로 확장하는 귀납이 남아 있었다.
 
@@ -138,7 +138,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 끝에서 두 번째 블록 | [조기 통과](phase_cycles/LeanSpeed.md), [재도달](phase_cycles/LeanRestart.md), [지연](phase_cycles/LeanCell.md)을 결합해 두 진입 구간에서 마지막 블록의 허용 범위까지 옮겼다. |
 | 세 선행 블록 공통 | [늦은 반복](phase_cycles/LeanGate.md)이 한 번 일어나면 다시 반복하지 않고 다음 블록의 진입 오차가 작거나 P 근방에 놓인다. |
 
-다른 진법의 형식화는 [통합 프로젝트](classification/lean/HANDOFF.md)와 [진법별 조건부 환원](classification/lean/Classification/Reduction.lean)을 참조한다. 6진법 비영 순환과 10진법의 $(3,6)$에는 각각 별도 증명이 필요하다.
+다른 진법의 형식화는 [통합 프로젝트](classification/lean/HANDOFF.md)와 [진법별 조건부 환원](classification/lean/Classification/Reduction.lean)을 참조한다. 6진법의 비영 순환과 10진법의 $(3,6)$도 각각 별도의 증명으로 해결했다.
 
 6진법의 두 대표가 반복하는 행의 수는 4회와 6회다. 이 차이 덕분에 마지막 구간에서 위상이 일치한다. 이 결론에 필요한 [세 시간 부등식](phase_cycles/SixWindows.md)은 [마지막 통과 시각의 자릿수 제약](phase_cycles/DigitDelay.md)을 이용해 공통 부등식 하나로 줄였다. [정수 연산 검사](phase_cycles/verify_six_windows.py)는 $6^4=1296$개 위치와 36걸음짜리 시계를 사용한다. 손으로 이 부분을 간소화하는 과제가 남아 있다.
 

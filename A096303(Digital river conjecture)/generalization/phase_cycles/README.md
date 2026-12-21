@@ -61,7 +61,9 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanSixHalf](LeanSixHalf.md) proves three lower bounds and locates the second reset from 9. The [independent checks](verify_six_half.py) cover base cases, recovery, lagging states and level transitions.
 
-[LeanSixRows](LeanSixRows.md) follows the two orbits into the last row. The remaining formal task is phase-one synchronization in the signed recurrence. [Small examples](verify_six_rows.py) illustrate the clock convention.
+[LeanSixRows](LeanSixRows.md) follows the two orbits into the last row. [Phase-one synchronization](LeanSixComplete.md) completes the proof. [Small examples](verify_six_rows.py) illustrate the clock convention.
+
+[LeanSixComplete](LeanSixComplete.md) proves the base-six theorem. It gives the signed induction, [independent integer checks](verify_six_signed.py) and a guide to the Lean modules.
 
 ## Arbitrary bases, without local test hypotheses
 
@@ -77,7 +79,7 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 | Base | Result for every fixed $e$ | What remains |
 |---|---|---|
-| 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | The [sorting reduction](LeanSixReduction.md) is formalized. [The next step](LeanSixLaunch.md) uses two hypotheses. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
+| 6 | $R_6(e)=2$ | [Lean proof](LeanSixComplete.md) for every fixed drift. The shifted residues are both zero or both nonzero modulo five exactly when the paths meet. |
 | 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | Review the four blocks and the finite inequality. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
 | 8 | $R_8(e)=3$ for every fixed drift, [proved in Lean](LeanCubic.md). | [Original argument](EightMeeting.md) and [formal statements](../classification/lean/Classification/OctalComplete.lean) |
 | 10 | $R_{10}(e)=3$ | [All three cycles](LeanDecimalComplete.md) and the count are formalized. |

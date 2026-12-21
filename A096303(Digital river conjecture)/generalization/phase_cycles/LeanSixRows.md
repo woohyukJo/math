@@ -39,7 +39,7 @@ On the second branch, the path regains $4Q$ by local clock two. Subtracting this
 
 **Arrival at $3P$ and $4P$.** Both paths reset in the coefficient-two row. On the [first branch](../classification/lean/Classification/Six/Rows/FirstEnd.lean) the initial gap to $P$ gives a sufficient delay by a simple bound on each gain. On the [second branch](../classification/lean/Classification/Six/Rows/SecondEnd.lean) the finite speed bound puts the reset in the last sixth. In the coefficient-one row [only phase 4 needs another reset](../classification/lean/Classification/Six/Rows/FinalRow.lean). Both branches end in phase 3.
 
-## The precise remaining assertion
+## The signed assertion
 
 Set $K=5h$, $U=6^{\lfloor K/10\rfloor}$ and $W=6^{\lfloor K/25\rfloor}$. During the last row put $t=P-1-i$ and $y=-1-w$. [Complementing the clock](../classification/lean/Classification/Six/Signed/Complement.lean) gives the following update from $t$ to $t-1$.
 $$
@@ -53,7 +53,7 @@ $$
  |y|\le W,\qquad 2^U(y-U+2)\equiv1\bmod5.
 $$
 
-**Open in Lean.** For arbitrarily large $\ell$, put $h=6^\ell+11$. Show that every pair of inputs in this set has the same value at clock zero. The [hand proof](SixIntervals.md) invokes [signed descent](SixSigned.md) to obtain this condition.
+**[Proved in Lean](LeanSixComplete.md).** For arbitrarily large $\ell$, put $h=6^\ell+11$. Every pair of inputs in this set has the same value at clock zero. The [hand proof](SixIntervals.md) invokes [signed descent](SixSigned.md) to obtain this condition.
 
 The [formal implication](../classification/lean/Classification/Six/Signed/Reduction.lean) shows that this assertion suffices. Equal terminal heights give a common physical position within the translated suffix, and the earlier sorting argument gives the full criterion for every drift.
 

@@ -36,6 +36,8 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 `Reduction.lean`의 `octalLower`, `decimalLower`는 각 이동량에서 서로 만나지 않는 양의 시작점 세 개가 존재함을 증명한다.
 `decimalNecessary`는 10진법에서 합류하면 두 이동값과 9의 최대공약수가 같음을 보인다.
 
+6진법은 [최종 정리](Classification/Six/Complete.lean)의 `senaryCycles`, `senaryIff`, `senaryCount`로 법 5의 두 순환과 정확히 두 합류류의 존재를 증명했다. `Audit.senary`는 자릿수 합과 궤도를 별도로 정의해 같은 판정을 얻는다.
+
 8진법은 [최종 정리](Classification/OctalComplete.lean)의 `octalIff`와 `octalCount`로 세 순환 모두에 대해 합류 판정과 합류류의 개수를 증명했다.
 
 10진법도 [최종 정리](Classification/Decimal/Complete.lean)의 `decimalIff`와 `decimalCount`로 전체 판정과 정확히 세 합류류의 존재를 증명했다. `Audit.decimal`은 별도 궤도 명세에 같은 결론을 적용한다.
@@ -47,12 +49,10 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 `Chain.lean`의 `Gate.fromChains`는 서로 다른 걸음 수를 허용하여 각 블록의 첫 통과를 실제 궤도로 옮긴다.
 [영문 증명](../../phase_cycles/LeanBlocks.md)에 정확한 입력 범위와 증명 경로가 있다.
 
-아래 정리의 가정이 남아 있다. 이 표의 두 줄은 모두 **조건부 환원**이다.
+다음 표는 아직 조건부인 환원이다.
 
 | 정리 | 아직 증명해야 할 가정 |
 |---|---|
-| `Six.Fast.criterion` | 두 대표의 합류 `Fast.Join` |
-| `Six.Signed.criterion` | 역방향 시계의 위상 1 동기화 `Signed.Closing` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
@@ -328,7 +328,7 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 [36행 도달 정리](../../phase_cycles/LeanSixExit.md)와 [Lean 명제](Classification/Six/Exit.lean)를 참조한다. `Six.exit`는 비교 위상 집합 {1,4}의 계수 1·2와 {2,3}의 계수 2·3을 한 정리로 처리한다. 36의 배수 E를 목표로 하고 초기 시각 i와 높이 x가 i≤E, i+1≤x+c이면 시각 E 이내에 E 이상에 이른다.
 
-`Six.Path`는 도중에 음수가 되지 않는 정확한 비교 경로다. 다음 목표는 높이 상계와 첫 통과의 시각 제약이다. `sixFromNonzero`의 비영 순환 전체 합류 가정은 아직 남아 있다.
+`Six.Path`는 도중에 음수가 되지 않는 정확한 비교 경로다. 이후 상계와 첫 통과 시각을 구하는 데 이 경로를 사용한다.
 
 ### 6진법의 상계와 공통 경계 환원
 
@@ -356,13 +356,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 ### 6진법의 마지막 부호 점화식
 
-[진행 경로](../../phase_cycles/LeanSixRows.md)와 [조건부 최종 판정](Classification/Six/Signed/Reduction.lean)을 참조한다. `Rows.pair`는 두 대표가 마지막 행에 정규화 위상 3으로 들어감을 보인다. `Signed.entry`에서 역방향 시계로 바꾸면 두 입력이 모두 위상 1이다. `Signed.criterion`은 임의로 큰 l에서 h=6^l+11일 때 `Signed.Same (5*h) 1 0 1`을 요구한다. 이 조건이 `Signed.Closing`이며 현재 미해결이다.
+[진행 경로](../../phase_cycles/LeanSixRows.md)와 [조건부 최종 판정](Classification/Six/Signed/Reduction.lean)을 참조한다. `Rows.pair`는 두 대표가 마지막 행에 정규화 위상 3으로 들어감을 보인다. `Signed.entry`에서 역방향 시계로 바꾸면 두 입력이 모두 위상 1이다. `Signed.criterion`은 임의로 큰 l에서 h=6^l+11일 때 `Signed.Same (5*h) 1 0 1`을 요구한다. 이 조건은 `Signed.closingLaw`로 증명했다.
+
+### 6진법의 전체 판정
+
+[영문 증명](../../phase_cycles/LeanSixComplete.md)의 마지막 귀납은 `Signed.base`에서 시작한다. `Signed.anchorSync`는 지수 (6^259−1)/5에서 필요한 동기화를 증명한다. 이어 `Signed.grow`에서 다음 지수로의 전이와 55를 더한 최종 매개변수를 함께 다룬다. `Signed.closingLaw`와 기존 환원으로 [senaryIff, senaryCount](Classification/Six/Complete.lean)를 얻었다. `Audit.senary`에는 공통 자릿수 재귀식만 남는다.
 
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 1150건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 1227건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

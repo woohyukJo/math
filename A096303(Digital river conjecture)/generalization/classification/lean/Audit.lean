@@ -112,3 +112,17 @@ theorem decimal (e x y : Nat) (s : Nat → Nat) (hs : DigitSum 10 s)
 
 #print axioms decimal
 end Audit
+
+namespace Audit
+
+/-- Independent base-six statement using only the digit recurrence,
+    nonnegative inputs, and two possibly different iteration counts. -/
+theorem senary (e x y : Nat) (s : Nat → Nat) (hs : DigitSum 6 s)
+    (hx : 0<x+e) (hy : 0<y+e) :
+    (∃ i j, orbit s e i x=orbit s e j y) ↔ (5 ∣ x+e ↔ 5 ∣ y+e) := by
+  simp only [terms 6 (by decide) s hs]
+  exact Classification.senaryIff (by unfold Classification.Permitted;omega)
+    (by unfold Classification.Permitted;omega)
+
+#print axioms senary
+end Audit
