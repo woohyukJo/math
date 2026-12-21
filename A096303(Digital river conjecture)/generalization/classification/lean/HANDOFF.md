@@ -256,11 +256,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 `Classification/Decimal/`에 모듈을 모았다. `Decimal.merge`는 여섯 지점에서 합류점까지, `Decimal.Window.fromWindow`는 10,000행 전부터 여섯 지점까지를 증명한다. 전체 판정 `Decimal.fromMarks`는 첫 세 블록을 통과한 모든 단위원 입력이 여섯 지점 중 하나에 도달한다는 `Decimal.ToMarks`와 (3,6) 합류를 가정한다.
 
+### 10진법의 100행 단위 도달 하한
+
+[도달과 복귀](../../phase_cycles/LeanDecimalAscent.md)는 계수 2∼5에서 임의의 양의 100의 배수에 대한 도달 하한을 준다. 올림 차수가 2, 3, 4 이상인 경우 각각 3, 4, 11걸음의 지연을 처리한다. `Decimal.Ascend.retained`는 I=P−10000에 도달한 뒤 시각 I에서 적어도 I−225임을 증명한다. 이때 시각 I까지 P 미만이라는 상계가 필요하다.
+
+`Decimal.fromBounds`는 첫 세 블록의 진입 범위, 마지막 블록의 상한, (3,6) 합류를 가정한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 424건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 452건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

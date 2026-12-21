@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+[10진법의 도달 하한과 복귀](phase_cycles/LeanDecimalAscent.md)를 Lean으로 증명했다. [전체 판정으로의 환원](classification/lean/Classification/Decimal/Approach.lean)에서 단위원 경로에는 앞 세 블록의 진입 범위와 마지막 블록에서 시각 $10^h-10000$까지의 상계가 필요하다.
+
 **10진법 단위원의 국소 합류를 Lean으로 증명했다.** [세 차례의 빌림](phase_cycles/LeanDecimalTerminal.md)으로 마지막 여섯 경로를 직접 합쳤다. 각 이동량에서 임의로 먼 곳에 연속 370개 정수의 구간을 만들고, 그 안에서 x+e가 3의 배수가 아닌 246개를 하나의 합류점으로 보낸다. [전체 분류로의 환원](classification/lean/Classification/Decimal/Blocks.lean)에는 앞선 구간의 통과 증명과 (3,6) 합류가 남아 있다.
 
 **8진법은 모든 고정 이동량에 대해 합류류가 정확히 세 개임을 Lean으로 증명했다.** 출발점 $x,y$에 대해 $y+e$의 법 7 나머지가 $x+e$의 1배, 2배, 4배 중 하나의 나머지와 일치하면 두 강이 합류하고, 그 역도 성립한다. [통합 정리](classification/lean/Classification/OctalComplete.lean)와 [다른 방식으로 정의한 궤도에서의 검증](classification/lean/Audit.lean)을 참조한다.
