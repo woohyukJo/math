@@ -20,7 +20,7 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 |---|---|---|
 | 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the joint finite cost inequality. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
 | 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | Review the four blocks and the finite inequality. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
-| 8 | [Local three-phase mergers](EightTerminal.md) for each nonzero cycle | Prove that arbitrary earlier orbits reach the requisite positions. |
+| 8 | One class on $(3,6,5)$ in the [proof candidate](EightCycle.md), and one on the zero label | Prove global sufficiency on $(1,2,4)$. |
 | 10 | $3\le R_{10}(e)\le5$ by [DecimalThree](DecimalThree.md) and [DecimalPairs](DecimalPairs.md) | Join the three remaining representatives of the cycle of units modulo 9. |
 
 The three-class bounds for bases six and seven and the decimal results have hand proofs for review. Each two-class argument here includes a computational step. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
@@ -46,6 +46,8 @@ Start with [SevenMeeting](SevenMeeting.md) for the four-block proof. A split at 
 [SevenCheckpoints](SevenCheckpoints.md) gives two lower estimates. [SevenLate](SevenLate.md) allows an entry by $P/49$ at coefficient 2. Thus the [preceding block](SevenPenultimate.md) feeds the terminal carry from an interval starting at zero of length $P/7+48h$, or from just below or above $P$.
 
 ## Base eight
+
+[EightCycle](EightCycle.md) gives the global argument on the physical cycle $(3,6,5)$. The comparison uses the opposite residues $(1,2,4)$. [EightEarly](EightEarly.md) and [EightWindow](EightWindow.md) give the two passage bounds. Their [lower tests](verify_eight_early.py) and [cost test](verify_eight_window.py) are computational. The other physical cycle still needs a global entry argument.
 
 [EightTerminal](EightTerminal.md) uses a change of digit sum inside the suffix and one change of drift at the next boundary. Each of the two nonzero cycles has its own placement. Run `python verify_eight_terminal.py --direct` to check the six paths and the finite comparison at the end of the block with the [verifier](verify_eight_terminal.py). [EightExit](EightExit.md) extends this to a growing interval of offsets from the start of each prescribed block by proving exact first passages for both coefficients. Its [finite checks](verify_eight_exit.py) use integer and rational arithmetic. The [preceding block](EightGate.md) extends the input interval to $P/8+49h$ using the [entry and delay checks](verify_eight_gate.py). The global count conjectured here is three.
 
