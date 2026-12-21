@@ -14,7 +14,7 @@ $b-1=2^\alpha m$에서 $m$은 홀수다. 법 $m$에서 $x+e$의 나머지를 계
 | 어느 시작점들이 0번 강에 속하는가? | 모든 진법에서 정확히 $m\mid x+e$인 시작점들이다. | [손증명](zero_cycle/AlignedZero.md) · [Lean 정리](classification/lean/Classification/Basin.lean) |
 | 임의의 두 강이 같은 라벨이면 항상 합류하는가? | 다른 라벨끼리 만날 수 없다는 방향은 일반적으로 성립한다. 같은 라벨이면 충분하다는 방향은 일부 진법과 순환에서 성립한다. | [4진법 완결](사진법/stride_two/BaseFour.tex) · 아래의 개별 결과 |
 
-2·3·5·9진법과 17 이상인 $2^\alpha+1$ 계열은 첫 질문의 충분조건에 함께 들어간다. 이들 개별 증명 중 일부는 4진법이 끝나기 전에 이미 나왔다. 4진법 이후에는 이들을 통합하고 0번 강 정리를 확장했다. 저장된 [Lean 공리 보고](classification/lean/axioms.txt)에서 확인할 수 있는 범위는 여기까지다. 아래의 새로운 결과는 검토용 초안이다. 6진법의 최종 분류에는 별도의 유한 계산도 들어간다.
+2·3·5·9진법과 17 이상인 $2^\alpha+1$ 계열은 첫 질문의 충분조건에 함께 들어간다. 이들 개별 증명 중 일부는 4진법이 끝나기 전에 이미 나왔다. 4진법 이후에는 이들을 통합하고 0번 강 정리를 확장했다. 저장된 [Lean 공리 보고](classification/lean/axioms.txt)에서 확인할 수 있는 범위는 여기까지다. 아래의 새로운 결과는 검토용 초안이다. 6·7진법의 최종 분류에는 별도의 유한 계산도 들어간다.
 
 ## 2. 개별 진법에서 실제로 줄어든 수
 
@@ -24,11 +24,11 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 |---|---|---|---|
 | 4 | $0$과 $(1,2)$ | 정확히 2개. Lean 완료 | 없음 |
 | 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | 공통 통과 비용의 검증을 간소화하고 전체 논증 검토 |
-| 7 | $0$과 $(1,2)$ | $2\le R_7(e)\le3$. 0 이외는 두 대표로 축소 | 홀수 시간차의 합류 |
+| 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | 유한 부등식의 간소화와 전체 논증 검토 |
 | 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | $3\le R_{10}(e)\le5$. 앞의 두 순환은 각각 한 강 | 남은 세 대표를 연결. 서로 다른 둘의 시간차는 $2$ 또는 $4\bmod6$ |
 
 - **6진법.** [첫 상계](phase_cycles/SixSigned.md) 뒤에 [큰 올림의 위치 선택](phase_cycles/SixCarry.md)과 [접두부 제거](phase_cycles/SixIntervals.md)를 연구했다. 현재 경로는 [첫 통과 시각](phase_cycles/SixFirstExit.md)과 [두 진입값의 고정](phase_cycles/SixLaunch.md)이다. $h=6^l+11$, $P=6^h$, $Q=P/6$, $d=P-5h-4$로 잡으면 충분히 큰 $l$에서 두 대표는 $T_d$의 $(Q+1)P-10$과 $(Q+1)P-8$로 환원된다. 비교 좌표는 9와 7이다. 7 쪽은 속도 6의 정확한 주기적 변위가 확인됐다. [9 쪽의 진행 하계](phase_cycles/SixHalf.md), [통과 비용](phase_cycles/SixWindows.md), [마지막 합류](phase_cycles/SixMeeting.md)를 이어 두 걸음 차이를 얻었다.
-- **7진법.** [초기 논증](phase_cycles/Seven.md)의 부호 상태 집합 계산을 [짧은 상계 비교](phase_cycles/SevenHand.md)로 바꾸었다. 결론은 같은 상계 3이다. 이어 [두 위상이 기준선에 다르게 반응하는 경우](phase_cycles/SevenDelay.md)를 무한히 큰 척도에서 구성했다. [실제 궤도](phase_cycles/SevenSeparation.md)에서는 같은 라벨에서 처음 2만큼 떨어진 두 점이 $R$걸음 뒤 $(6/7-o(1))R$ 이상 벌어질 수 있다. 바로 그때 [큰 올림을 배치](phase_cycles/SevenFirstMeeting.md)하면 $R$회와 $R+1$회에 처음 만나게 할 수 있다. 주위 41개 연속 정수 중 0번 라벨 밖의 점도 같은 합류점을 지난다. [다른 배치](phase_cycles/SevenLaunch.md)에서는 $P=7^h$일 때 첫 구간 왼쪽에서 약 $(6h)^2$만큼 떨어진 위치로도 한쪽에만 행 반복을 일으켜 한 걸음 차이로 합류시킬 수 있다. 이후 [첫 통과 시각](phase_cycles/SevenExit.md) $P-228,P-186$의 차이를 이용해 [길이가 커지는 구간의 합류](phase_cycles/SevenTerminal.md)까지 얻었다. [직전 블록](phase_cycles/SevenPenultimate.md)을 붙이면 입구에서 허용하는 범위가 $P/7+48h$까지 늘어난다. 여전히 임의의 두 강을 허용 범위에 보내는 단계가 남아 있다.
+- **7진법.** [초기 논증](phase_cycles/Seven.md)의 부호 상태 집합 계산을 [짧은 상계 비교](phase_cycles/SevenHand.md)로 바꾸었다. 결론은 같은 상계 3이다. 이어 [두 위상이 기준선에 다르게 반응하는 경우](phase_cycles/SevenDelay.md)를 무한히 큰 척도에서 구성했다. [실제 궤도](phase_cycles/SevenSeparation.md)에서는 같은 라벨에서 처음 2만큼 떨어진 두 점이 $R$걸음 뒤 $(6/7-o(1))R$ 이상 벌어질 수 있다. 바로 그때 [큰 올림을 배치](phase_cycles/SevenFirstMeeting.md)하면 $R$회와 $R+1$회에 처음 만나게 할 수 있다. 주위 41개 연속 정수 중 0번 라벨 밖의 점도 같은 합류점을 지난다. [다른 배치](phase_cycles/SevenLaunch.md)에서는 $P=7^h$일 때 첫 구간 왼쪽에서 약 $(6h)^2$만큼 떨어진 위치로도 한쪽에만 행 반복을 일으켜 한 걸음 차이로 합류시킬 수 있다. 이후 [첫 통과 시각](phase_cycles/SevenExit.md) $P-228,P-186$의 차이를 이용해 [길이가 커지는 구간의 합류](phase_cycles/SevenTerminal.md)까지 얻었다. [직전 블록](phase_cycles/SevenPenultimate.md)을 붙이면 입구에서 허용하는 범위가 $P/7+48h$까지 늘어난다. [네 블록 논증](phase_cycles/SevenMeeting.md)은 여기에 앞의 두 블록을 더 붙여 임의의 시작점까지 포괄한다.
 - **10진법.** [3과 6의 합류](phase_cycles/DecimalThree.md)를 증명한 뒤 [일반 시계](phase_cycles/DecimalUnits.md)로 나머지 여섯 대표를 얻어 전체 상계 8을 증명했다. 이어 [두 칸씩 가는 시계](phase_cycles/DecimalPairs.md)로 $9\mid X+e$인 공통 $X$에서 $(X+1,X+2)$, $(X+4,X+8)$, $(X+7,X+5)$를 각각 합쳤다. 이때 실제로 전체 상계가 8에서 5로 줄었다. 남은 대표는 $X+1,X+4,X+7$이다.
 
 같은 횟수로 진행해서 만난 두 점은 처음부터 법 $m$에서 같은 위상이어야 한다. 다른 위상끼리는 합류하려면 걸음 수가 달라야 한다. [위상 대칭성](phase_cycles/PhaseSymmetry.md)은 특정한 위상 선택법만 반복하면 7진법과 10진법에서 이 한계를 넘을 수 없는 이유를 설명한다. 실제 강이 영원히 갈라진다는 주장은 아니다.
@@ -72,4 +72,6 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-6진법의 두 대표가 반복하는 행의 수는 4회와 6회다. 이 차이 덕분에 마지막 구간에서 위상이 일치한다. 이 결론에 필요한 [세 시간 부등식](phase_cycles/SixWindows.md)은 [마지막 통과 시각의 자릿수 제약](phase_cycles/DigitDelay.md)을 이용해 공통 부등식 하나로 줄였다. [정수 연산 검사](phase_cycles/verify_six_windows.py)는 $6^4=1296$개 위치와 36걸음짜리 시계를 사용한다. 손으로 이 부분을 간소화하는 과제가 남아 있다. 7진법과 10진법, 임의의 순환으로 옮기는 논증도 별도로 필요하다.
+6진법의 두 대표가 반복하는 행의 수는 4회와 6회다. 이 차이 덕분에 마지막 구간에서 위상이 일치한다. 이 결론에 필요한 [세 시간 부등식](phase_cycles/SixWindows.md)은 [마지막 통과 시각의 자릿수 제약](phase_cycles/DigitDelay.md)을 이용해 공통 부등식 하나로 줄였다. [정수 연산 검사](phase_cycles/verify_six_windows.py)는 $6^4=1296$개 위치와 36걸음짜리 시계를 사용한다. 손으로 이 부분을 간소화하는 과제가 남아 있다.
+
+7진법에서는 $P=7^h$이고 $h=7^l-l^2$이다. 네 블록의 계수가 $4,3,2,1$ 순으로 내려간다. 첫 블록에서 시계 $P/7$의 위치를 두 범위로 나누면 [큰 입력의 이른 통과](phase_cycles/SevenEarly.md)와 [작은 입력의 지연](phase_cycles/SevenWindow.md)이 같은 위험 구간을 피한다. 마지막에는 42걸음 차이가 만든 간격에 맞춰 다음 올림을 선택한다. [정수 검산](phase_cycles/verify_seven_window.py)은 높이 구간 97개와 시계 위치 49개를 쓴다. 이 증명 후보의 검토와 10진법의 남은 세 대표, 임의의 순환으로의 확장이 다음 과제다.

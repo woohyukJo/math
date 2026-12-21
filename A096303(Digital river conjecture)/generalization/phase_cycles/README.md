@@ -19,10 +19,10 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 | Base | Result for every fixed $e$ | What remains |
 |---|---|---|
 | 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the joint finite cost inequality. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
-| 7 | $2\le R_7(e)\le3$ by [SevenHand](SevenHand.md) | Join the two nonzero representatives. |
+| 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | Review the four blocks and the finite inequality. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
 | 10 | $3\le R_{10}(e)\le5$ by [DecimalThree](DecimalThree.md) and [DecimalPairs](DecimalPairs.md) | Join the three remaining representatives of the cycle of units modulo 9. |
 
-The three-class bound for base six and the results for seven and ten have hand proofs for review. The two-class proof for base six includes a computational step. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
+The three-class bounds for bases six and seven and the decimal results have hand proofs for review. Each two-class argument here includes a computational step. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
 
 ## Routes avoiding the signed starting calculations
 
@@ -33,6 +33,8 @@ The three-class bound for base six and the results for seven and ten have hand p
 The constructive variant in [ChosenDrift, Section 5](ChosenDrift.md) uses one localization and no probability argument. It also works for [SevenHand](SevenHand.md).
 
 ## Base seven
+
+Start with [SevenMeeting](SevenMeeting.md) for the four-block proof. A split at clock $P/7$ lets [SevenEarly](SevenEarly.md) force an early passage on one side and [SevenWindow](SevenWindow.md) delay passage on the other. The finite inequality uses 97 bins and a 49-step clock. Run `python verify_seven_window.py` in this directory to reproduce the [integer check](verify_seven_window.py). The construction below from SevenDelay to SevenLaunch is independent of the four-block proof.
 
 [SevenHand](SevenHand.md) gives the three-class bound. [SevenDelay](SevenDelay.md) constructs two phases that make opposite decisions at the diagonal at every level of an explicit sequence. The construction gives [linear separation](SevenSeparation.md) for actual rivers in every fixed drift. Two starts a distance 2 apart can be at least $(6/7-o(1))R$ apart at time $R$, although each of the $R$ changes in their signed difference is $O(\log R)$. [SevenFirstMeeting](SevenFirstMeeting.md) places a carry at the end of the interval. The two starts first meet at times $R,R+1$ in either prescribed order, and all nonzero-label starts on a surrounding interval of length 41 visit the same point. [SevenLaunch](SevenLaunch.md) makes just one path repeat a row at coefficient 1 from starting offsets of order the square of the number of digits of the drift. A global reduction to these starts remains open.
 
