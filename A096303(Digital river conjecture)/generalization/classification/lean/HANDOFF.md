@@ -292,11 +292,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 `Decimal.Lag.splitAtQ`는 [9R,Q)만 사용해 높이의 두 범위를 분리한다. 큰 쪽은 `Decimal.Early.jump`와 `highDip`으로 첫 반복을 강제한다. `Decimal.dip`가 완성되었고 `Decimal.fromThree`에는 (3,6) 합류만 남아 있다.
 
+### 10진법의 나머지 3과 6에 대한 도달 정리
+
+[새 도달 증명](../../phase_cycles/LeanDecimalPairExit.md)과 `Decimal.PairCycle.exit`는 계수 0의 위상 6, 계수 1의 위상 3과 6을 한꺼번에 다룬다. 초기 시각과 높이에 각각의 조건이 있으며, 도달 목표는 임의의 양의 100의 배수다. 한 자리 올림의 예외는 100행 단위로 처리했다.
+
+이 정리는 합류 증명에서 쓰는 하한이다. 상계와 위상 정렬, 정렬 뒤 공통점의 존재는 별도로 증명해야 한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 617건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 639건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

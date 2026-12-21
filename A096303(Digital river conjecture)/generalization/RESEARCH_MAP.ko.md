@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+**10진법의 나머지 3·6 순환에서 도달 하한을 Lean으로 증명했다.** 계수 0의 위상 6과 계수 1의 두 위상을 [한 정리](classification/lean/Classification/Decimal/PairCycle/Exit.lean)로 묶었다. [시작 조건과 증명](phase_cycles/LeanDecimalPairExit.md)을 참조한다. 임의의 양의 100의 배수를 목표로 쓸 수 있다. 앞으로 필요한 것은 상계와 위상 정렬, 정렬된 경로의 합류다.
+
 **10진법 단위원 전체의 합류를 Lean으로 증명했다.** 모든 고정 이동량 $e\ge0$에서 $3\nmid x+e$이면 $x,y$가 합류할 필요충분조건은 $3\nmid y+e$이다. 특히 보통의 10진 강에서는 1의 강과 만나는 시작점이 정확히 3의 배수가 아닌 자연수다. [영문 증명](phase_cycles/LeanDecimalUnits.md), [전체 정리](classification/lean/Classification/Decimal/Units.lean), [별도 명세](classification/lean/Audit.lean)가 있다. 0번 순환은 앞에서 처리했다. **10진법 전체 판정의 유일한 남은 가정은 (3,6) 순환의 합류다.**
 
 **10진법 계수 5의 지연 상계를 Lean으로 증명했다.** $P=10^h$, $Q=P/10$일 때 시작 높이 $0.0061P$ 이하의 단위원 비교 경로는 시각 $0.20000001P$까지 $0.9P$에 이르지 못한다. [영문 증명](phase_cycles/LeanDecimalFive.md)과 [Lean 환원](classification/lean/Classification/Decimal/Front/Dip.lean)을 참조한다. 이 단계에서 단위원 쪽을 시각 $Q$ 이상 $3Q$ 미만에 높이가 $1.061Q$ 이하인 순간을 한 번 찾는 문제로 환원했다.

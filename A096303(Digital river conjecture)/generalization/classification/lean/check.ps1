@@ -17,7 +17,7 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 617) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 639) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -624,7 +624,29 @@ try {
                          "Classification.Decimal.allUnits",
                          "Classification.Decimal.fromThree",
                          "Classification.decimalUnitIff",
-                         "Classification.decimalOne")) {
+                         "Classification.decimalOne",
+                         "Classification.Decimal.PairCycle.Tag.shift",
+                         "Classification.Decimal.PairCycle.Tag.step",
+                         "Classification.Decimal.PairCycle.Tag.path",
+                         "Classification.Decimal.PairCycle.Short.checks",
+                         "Classification.Decimal.PairCycle.Short.sound",
+                         "Classification.Decimal.PairCycle.Short.rounded",
+                         "Classification.Decimal.PairCycle.Short.ceiling",
+                         "Classification.Decimal.PairCycle.Short.small",
+                         "Classification.Decimal.PairCycle.large",
+                         "Classification.Decimal.PairCycle.after",
+                         "Classification.Decimal.PairCycle.Boundary.aligned",
+                         "Classification.Decimal.PairCycle.Deficit.ofTag",
+                         "Classification.Decimal.PairCycle.control",
+                         "Classification.Decimal.PairCycle.before",
+                         "Classification.Decimal.PairCycle.returnAt",
+                         "Classification.Decimal.PairCycle.start100",
+                         "Classification.Decimal.PairCycle.return100",
+                         "Classification.Decimal.PairCycle.wait",
+                         "Classification.Decimal.PairCycle.nextBlock",
+                         "Classification.Decimal.PairCycle.reach",
+                         "Classification.Decimal.PairCycle.existsBoundary",
+                         "Classification.Decimal.PairCycle.exit")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }
