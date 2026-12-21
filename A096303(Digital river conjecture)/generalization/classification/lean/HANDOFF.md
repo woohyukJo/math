@@ -211,11 +211,17 @@ Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했�
 
 `Octal.GateBound.fromGap`은 (1,2,4)의 `GapLaw`와 (3,6,5)의 `SideThree`를 가정한다. 전자는 2Q에서 4L+8^(h−17)보다 크고 6L−35(h−2)보다 작은 값이 없다는 조건이다. 다음 작업은 [반복 시각](../../phase_cycles/EightTiming.md)과 [지연](../../phase_cycles/EightLag.md)을 이용해 이 구간을 배제하는 것이다.
 
+### 중간 구간에서 지연 정리로의 환원
+
+[반복 시각과 남은 지연 정리](../../phase_cycles/LeanTiming.md)를 참조한다. h≥80과 충분히 큰 h에서의 두 걸음 회복을 가정하면, 중간 구간에 있는 상태는 시각 Q+2R에서 8^(h−8)개 행 안에 반복을 강제한다. 시각 Q의 상태는 4Q보다 크고 6Q−35h보다 작아야 한다. `Grid.lagPeak`는 m≥70에서 계수 3의 7R 구간을 18단계로 처리한다.
+
+`Octal.Timing.fromLag`는 `LagLaw`와 `SideThree`를 가정한다. 전자는 m=h−2에 대해 계수 4의 경로가 시각 C+2까지 높이 8C에 도달하지 못하면 시각 8^m의 값이 7·8^m 이하라는 명제다. C는 0 이상 8^m 이하인 64의 배수이며, 초기 높이는 7m+19 이하이다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 300건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 320건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

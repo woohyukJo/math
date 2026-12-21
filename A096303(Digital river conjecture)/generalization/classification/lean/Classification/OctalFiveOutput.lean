@@ -24,26 +24,26 @@ theorem fifthBound (hh : 80≤h) (delay : SmallFive h)
 /-- Trace the final nonnegative segment back either to the designated
     row or to a subsequent reset or sign change. Only the advancing
     input at the designated row needs to be small. -/
-private theorem lastPortion (s : Scene h 2 3 u) (wide : 7*h+5≤M)
+theorem lastPortion (s : Scene h 2 3 u) (wide : 7*h+5≤M)
     (small : ∀ t z, Run O h 5 u i t z →
       trial O h 5 i z<((8^h:Nat):Int) → z≤(M:Int))
     (p : Run O h 5 u j r w) (lo : i≤j) (pos : 0≤w)
-    (ready : trial O h 5 j w<((8^h:Nat):Int)) :
+    (ready : i=j → trial O h 5 j w<((8^h:Nat):Int)) :
     ∃ k x, i≤k ∧ x≤M ∧ Tagged 2 5 0 k x ∧ Ascend.Path 5 k x j w.toNat := by
   induction p with
   | init =>
     have h0 : i=0 := by omega
     subst i
-    have b := small _ _ .init ready
+    have b := small _ _ .init (ready rfl)
     exact ⟨0,_,lo,by omega,runTag s .init pos,.refl _ _⟩
   | @advance t m z prev ok lt ih =>
     have next : Run O h 5 u (t+1) m (trial O h 5 t z) := .advance prev ok lt
     by_cases eq : i=t+1
     · subst i
-      have b := small _ _ next ready
+      have b := small _ _ next (ready rfl)
       exact ⟨t+1,_,lo,by omega,runTag s next pos,.refl _ _⟩
     by_cases good : 0≤z
-    · obtain ⟨k,x,l,b,g,q⟩ := ih (by omega) good lt
+    · obtain ⟨k,x,l,b,g,q⟩ := ih (by omega) good (fun _ => lt)
       refine ⟨k,x,l,b,g,q.trans (.step ?_ (.refl _ _))⟩
       rw [trial,if_pos good] at pos ⊢
       omega
@@ -90,7 +90,7 @@ private theorem fifthFrom (s : Scene h 2 3 u) (hh : 80≤h)
   right
   by_cases top : 0≤W
   · obtain ⟨k,x,l,b,tag,path⟩ := lastPortion s (fifthWidth hh) small p
-      (by omega) (by omega) ready
+      (by omega) (by omega) (fun _ => ready)
     have step : W.toNat+O.s (8^h-1)=w.toNat+O.s w.toNat+5 := by
       unfold W at *
       rw [trial,if_pos (by omega : 0≤w)] at top ⊢

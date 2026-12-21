@@ -74,7 +74,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-[큰 입력의 귀납](phase_cycles/LeanHigh.md)이 Lean을 통과했다. $P=8^h$, $Q=P/8$, $L=P/512$로 둔다. [현재 분류 정리](classification/lean/Classification/OctalHighGap.lean)는 여전히 조건부다. (1,2,4)의 시각 $2Q$에서 $4L+8^{h-17}<w<6L-35(h-2)$를 배제해야 한다. (3,6,5)의 조건은 시각 $Q$의 범위 분리와 계수 3의 지연이다.
+[반복 시각의 제한과 지연 정리로의 환원](phase_cycles/LeanTiming.md)을 Lean으로 증명했다. (1,2,4)는 [계수 4의 지연 정리](phase_cycles/EightLag.md)가 남았고, (3,6,5)는 시각 $Q$에서의 범위 분리와 계수 3의 지연이 남았다. [현재 통합 정리](classification/lean/Classification/OctalTimingLag.lean)는 이 세 조건을 가정한다.
+
+[큰 입력의 귀납](phase_cycles/LeanHigh.md)이 Lean을 통과했다. $P=8^h$, $Q=P/8$, $L=P/512$로 둔다. [양끝 구간 처리 후의 분류 정리](classification/lean/Classification/OctalHighGap.lean)는 여전히 조건부다. (1,2,4)의 시각 $2Q$에서 $4L+8^{h-17}<w<6L-35(h-2)$를 배제해야 한다. (3,6,5)의 조건은 시각 $Q$의 범위 분리와 계수 3의 지연이다.
 
 [계수 4 지연과 계수 5의 작은 입력](phase_cycles/LeanQuartic.md)을 Lean으로 증명했다. [작은 입력 단계](classification/lean/Classification/OctalRemaining.lean)에서 (1,2,4)는 첫 블록 시각 $2Q$의 작은 값 또는 이후 반복을 요구한다. (3,6,5)는 시각 $Q$의 범위 분리와 계수 3의 지연이 남아 있다.
 

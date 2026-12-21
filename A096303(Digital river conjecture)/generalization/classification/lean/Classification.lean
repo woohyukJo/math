@@ -1,4 +1,4 @@
-import Classification.OctalHighGap
+import Classification.OctalTimingLag
 
 namespace Classification
 

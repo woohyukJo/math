@@ -11,9 +11,9 @@ DIG = [sum(map(int, oct(i)[2:])) for i in range(32768)]
 MASS = [0, *accumulate(5**s * 6**(35-s) for s in DIG)]
 
 
-def route(first, finish, end=4096):
+def route(first, finish, end=4096, gain=201):
     # Each round keeps the latest time at each position. Use a
-    # slightly weaker mass ratio, 201/200, for the search.
+    # slightly weaker mass ratio, gain/200, for the search.
     seen = {first: (0, [])}
     while True:
         best = None
@@ -21,12 +21,12 @@ def route(first, finish, end=4096):
         for y in range(first+1, end+1):
             if y-1 in seen:
                 t, path = seen[y-1]
-                score = 200*MASS[t] - 201*MASS[y-1]
+                score = 200*MASS[t] - gain*MASS[y-1]
                 if best is None or score > best:
                     best, prefix, start = score, path, t
             if best is None:
                 continue
-            cap = (best + 201*MASS[y] - 1)//200
+            cap = (best + gain*MASS[y] - 1)//200
             z = min(finish, bisect_left(MASS, cap+1)-1)
             u = z
             if z < finish and DIG[z] >= DIG[y]+1:
@@ -48,7 +48,7 @@ def route(first, finish, end=4096):
         seen.update(updates)
 
 
-def verify(first, finish, name, source=SOURCE, end=4096):
+def verify(first, finish, name, source=SOURCE, end=4096, gain=201):
     data = source.read_text(encoding="utf-8").split("def "+name+" : Rows := [")[1].split("]")[0]
     rows = [tuple(map(int, xyz)) for xyz in findall(r"\((\d+),(\d+),(\d+)\)", data)]
     x, t = first, 0
@@ -64,7 +64,7 @@ def verify(first, finish, name, source=SOURCE, end=4096):
         margins.append((rhs-lhs)/rhs)
     if (x,t) != finish:
         raise ArithmeticError((x,t))
-    candidate = route(first, finish[1], end)
+    candidate = route(first, finish[1], end, gain)
     if candidate != rows:
         raise ArithmeticError(("route differs", candidate))
     print(name, len(rows), "arrows", "minimum relative slack", min(margins))
@@ -74,3 +74,4 @@ if __name__ == "__main__":
     verify(0, (4096,32768), "shortRoute")
     verify(448, (4082,4097), "highRoute")
     verify(448, (3439,4097), "extraRoute", SOURCE.with_name("OctalShortEntry.lean"), 3583)
+    verify(448, (1728,3584), "lagRoute", SOURCE.with_name("OctalLagPeak.lean"), 2047, 202)
