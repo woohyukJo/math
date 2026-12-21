@@ -32,7 +32,7 @@ In base seven, [linear separation](phase_cycles/SevenSeparation.md) holds on the
 
 [Exact first passage in base seven](phase_cycles/SevenExit.md) gives a [single carry](phase_cycles/SevenTerminal.md) that merges all nonzero-label starts in a growing interval. The [preceding block](phase_cycles/SevenPenultimate.md) extends the input interval to roughly one seventh of the drift. The [four-block argument](phase_cycles/SevenMeeting.md) adds two preceding blocks and covers arbitrary earlier starts.
 
-In decimal a [terminal construction](phase_cycles/DecimalTerminal.md) joins all six unit phases on specific intervals by placing two nested powers. The entry problem is still open.
+In decimal a [terminal construction](phase_cycles/DecimalTerminal.md) joins all six unit phases on specific intervals by placing two nested powers. The [first passage theorem](phase_cycles/DecimalPassage.md) allows intervals of growing length. The entry problem is still open.
 
 The general equivalence remains open. Failure of universal coalescence when $m>1$ follows already from the modular obstruction. The unresolved direction requires proving sufficiency **within** each nonzero label.
 
