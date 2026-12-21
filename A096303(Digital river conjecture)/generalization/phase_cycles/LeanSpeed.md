@@ -40,4 +40,4 @@ Write $P=8^h$, $H=7h$, $Q=P/8$, $h\ge64$. For $a=1,2$ the coefficient is now $a+
 
 Above $7Q$ subtract that prefix from the position, giving coefficient $a+8$. The speed theorem with $T=P/64$ supplies the remaining $Q$ by clock $T$. Only inputs before the first hit require the suffix identity. Thus the comparison reaches $P$ by clock $P/64$, and the corresponding physical row repeats early.
 
-The [reduction after Burst](../classification/lean/Classification/OctalAfterBurst.lean) still assumes FirstTwo, GateDelay and Relaunch for each cycle.
+The [reduction after Burst](../classification/lean/Classification/OctalAfterBurst.lean) assumes FirstTwo, GateDelay and Relaunch for each cycle. [LeanRestart](LeanRestart.md) subsequently establishes Relaunch.

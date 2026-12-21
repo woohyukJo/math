@@ -1,4 +1,4 @@
-import Classification.OctalAfterBurst
+import Classification.OctalRestart
 
 namespace Classification
 

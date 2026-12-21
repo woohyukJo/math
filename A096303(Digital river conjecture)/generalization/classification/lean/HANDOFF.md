@@ -153,11 +153,20 @@ I = P−8192라 할 때 허용된 양의 비교 경로의 시각 j≤I에서 높
 
 `Octal.GateBound.fromThree`에는 각 순환의 `FirstTwo`, `GateDelay`, `Relaunch`가 남아 있다.
 
+### 8진법의 이른 반복 후 재도달
+
+[재도달 증명](../../phase_cycles/LeanRestart.md)에서 `Octal.Restart.every`는 부호 있는 높이 w를 P+w로 바꿔 임의의 초기 시각 i≤P/64를 처리한다.
+P=4096인 기초 사례에서는 시각 545까지만 커널 검사를 하고 64행 정리에 연결한다.
+`Octal.Restart.relaunch`가 h≥64에서 두 순환의 `Relaunch`를 증명한다.
+[독립 검산](../../phase_cycles/verify_octal_restart.py)은 유한 시작점의 집합을 직접 전파한다.
+
+`Octal.GateBound.fromTwo`에는 각 순환의 `FirstTwo`와 `GateDelay`만 남아 있다. `GateDelay`의 계수는 a+1이다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 172건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 189건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
