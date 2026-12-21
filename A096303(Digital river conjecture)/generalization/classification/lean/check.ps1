@@ -17,7 +17,7 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 1036) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 1055) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.decimal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -1042,7 +1042,26 @@ try {
                          "Classification.Six.One.through",
                          "Classification.Six.One.offset",
                          "Classification.Six.One.entrance",
-                         "Classification.Six.One.window")) {
+                         "Classification.Six.One.window",
+                         "Classification.Six.Grid.extraWeight",
+                         "Classification.Six.Grid.priced",
+                         "Classification.Six.Grid.clockCap",
+                         "Classification.Six.Grid.strict",
+                         "Classification.Six.Grid.exclude",
+                         "Classification.Six.Grid.timeLimit",
+                         "Classification.Six.Grid.move",
+                         "Classification.Six.Grid.follow",
+                         "Classification.Six.Grid.initial",
+                         "Classification.Six.Grid.valid",
+                         "Classification.Six.Grid.limit",
+                         "Classification.Six.Grid.window",
+                         "Classification.Six.Grid.inspectSound",
+                         "Classification.Six.Grid.checked",
+                         "Classification.Six.Grid.spaceDigits",
+                         "Classification.Six.Grid.below",
+                         "Classification.Six.Grid.heavy",
+                         "Classification.Six.Grid.wait",
+                         "Classification.Six.windows")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }

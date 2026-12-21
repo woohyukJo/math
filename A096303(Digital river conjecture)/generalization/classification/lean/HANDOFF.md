@@ -343,13 +343,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 ### 6진법 계수 3, 위상 1
 
-[정확한 궤도의 비용표](../../phase_cycles/LeanSixOne.md)와 [One.window](Classification/Six/One/Window.lean)에서 h≥10, 초기 높이 <6^(h−6), 출력 시각 ≤6^(h−1)+6^(h−6)일 때 6^h 미만임을 보였다. 이 정리는 비음수 구간마다 실제 등식과 위상 1을 요구한다. SixWindows의 II에 해당한다. III는 아직 남아 있다.
+[정확한 궤도의 비용표](../../phase_cycles/LeanSixOne.md)와 [One.window](Classification/Six/One/Window.lean)에서 h≥10, 초기 높이 <6^(h−6), 출력 시각 ≤6^(h−1)+6^(h−6)일 때 6^h 미만임을 보였다. 이 정리는 비음수 구간마다 실제 등식과 위상 1을 요구한다. SixWindows의 II에 해당한다. III는 다음 절의 격자 비교로 증명했다.
+
+### 6진법의 세 시간 구간
+
+[여덟 단계의 격자 비교](../../phase_cycles/LeanSixGrid.md)에서 계수 3과 라벨 2의 통과를 입력 시각 2P/9까지 배제했다. [Six.windows](Classification/Six/Windows.lean)는 세 구간을 모두 포함한다. h≥88이고 진입 높이가 6^(h−18) 이하일 때 I과 III은 상계 경로를, II는 위상 1의 정확한 경로를 다룬다. 전체 판정에 필요한 `Six.Fast.Join`은 남아 있다.
 
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 1036건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 1055건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
