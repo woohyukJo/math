@@ -1,4 +1,4 @@
-import Classification.Decimal.Gate.Wide
+import Classification.Decimal.Front.Wide
 import Classification.OctalComplete
 
 namespace Classification

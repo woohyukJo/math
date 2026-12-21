@@ -29,6 +29,8 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanDecimalGate](LeanDecimalGate.md) proves both final transfers and gives selected intervals of width at least nine tenths of the digit length of their right endpoints. All unit starts in such an interval share a common visit.
 
+[LeanDecimalFour](LeanDecimalFour.md) proves the final three transfers and raises the width bound to 3.6 times the digit length. The reduction now needs the coefficient-five repeat exclusion and the separate meeting theorem for residues 3 and 6.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.

@@ -51,7 +51,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `Decimal.fromTwo` | 단위원 경로의 앞 두 블록에 대한 `Decimal.FirstTwo`, (3,6)에 대한 `OneLabel` |
+| `Decimal.fromFifth` | 계수 5의 짧은 구간에서 반복을 배제하는 `Decimal.FifthWindow`, (3,6)에 대한 `OneLabel` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
 `decimalOfExact`는 전체 판정을 가정할 때 최대공약수 조건을 얻는 마지막 단계다.
@@ -274,12 +274,18 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 `Decimal.lastTwo`는 계수 3의 진입점 u가 Q+81h 이하거나 P−10^(h/2) 이상이면 마지막 두 블록에서 합류를 보인다. `Decimal.Restart.every`의 기초 사례는 시각 339까지 계산한 뒤 100행 단위 도달 정리에 연결한다. `Decimal.fromTwo`에는 앞의 두 블록과 (3,6) 합류가 남는다.
 
+### 10진법의 마지막 세 블록과 계수 5의 남은 조건
+
+[계수 4의 11단계 상계](../../phase_cycles/LeanDecimalFour.md)와 `Decimal.tripleIntervals`는 선택한 단위원 합류 구간의 폭을 오른쪽 끝 자릿수의 18/5 이상으로 높인다. `Decimal.Grid.delayFour`는 계수 3에서 단위 속도 상계를 별도로 가정하지 않는다. `Decimal.lastThree`는 진입 범위가 u≤4Q+81h 또는 P≤u+10^(h/2)일 때 마지막 세 블록을 연결한다.
+
+`Decimal.FifthWindow`는 충분히 큰 h에서 계수 5의 모든 허용된 단위원 진입에 대해 [3Q,3Q+P/10^8)에서 반복이 없다는 조건이다. `Decimal.fromFifth`는 이 조건과 (3,6)의 합류를 가정한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 522건을 확인하고 `axioms.txt`를 갱신한다.
-허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
+`lake env lean Audit.lean`의 결과로 공리 보고 557건을 확인하고 `axioms.txt`를 갱신한다.
+허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
 `../../오진법/lean`, `../../구진법/lean`, `../../power_family/lean`, `../../zero_cycle/lean`이다.

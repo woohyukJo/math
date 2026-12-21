@@ -74,7 +74,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-**10진법에서 선택한 합류 구간의 폭을 오른쪽 끝 자릿수의 9/10 이상으로 확보했다.** 임의의 고정 이동량 $e$에서 이런 구간을 임의로 멀리, 임의로 길게 잡을 수 있다. 구간 안의 모든 $3\nmid x+e$인 시작점이 한 점을 방문한다. [마지막 두 블록의 증명](phase_cycles/LeanDecimalGate.md)과 [Lean 정리](classification/lean/Classification/Decimal/Gate/Wide.lean)를 참조한다. 전체 판정까지는 계수 5와 4에서의 진입 범위 및 (3,6)의 합류가 남았다.
+**10진법에서 선택한 단위원 합류 구간의 폭을 오른쪽 끝 자릿수의 3.6배 이상으로 높였다.** 각 $e,n\ge0$에 대해 $a>n$, $w\ge n$, $9\mid a+e$로 잡아 $[a,a+w]$ 안에서 $3\nmid x+e$인 모든 시작점이 한 점을 지나게 할 수 있다. [11단계 상계](phase_cycles/LeanDecimalFour.md)와 [Lean 정리](classification/lean/Classification/Decimal/Front/Wide.lean)를 참조한다. [전체 판정](classification/lean/Classification/Decimal/Front/Result.lean)에 남은 두 가정은 계수 5에서 $[3Q,3Q+P/10^8)$의 반복 배제와 (3,6) 합류다.
+
+**10진법에서 선택한 합류 구간의 폭을 오른쪽 끝 자릿수의 9/10 이상으로 확보했다.** 임의의 고정 이동량 $e$에서 이런 구간을 임의로 멀리, 임의로 길게 잡을 수 있다. 구간 안의 모든 $3\nmid x+e$인 시작점이 한 점을 방문한다. [마지막 두 블록의 증명](phase_cycles/LeanDecimalGate.md)과 [Lean 정리](classification/lean/Classification/Decimal/Gate/Wide.lean)를 참조한다. 이 단계에서는 계수 5와 4에서의 진입 범위 및 (3,6)의 합류를 가정해 전체 판정을 얻었다.
 
 **10진법에서 임의 길이의 단위원 합류 구간을 Lean으로 증명했다.** 임의의 e와 n에 대해 $a>n$이고 $9\mid a+e$인 위치를 골라 $0\le t\le n$, $3\nmid t$인 모든 $a+t$가 한 점을 지나도록 할 수 있다. [상계 증명](phase_cycles/LeanDecimalBands.md)과 [통합 정리](classification/lean/Classification/Decimal/Bands.lean)가 있다. 이 단계에서 둔 세 블록의 진입 조건 중 계수 3은 위에서 해결했다.
 

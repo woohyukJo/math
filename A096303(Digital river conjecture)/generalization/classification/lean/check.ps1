@@ -9,8 +9,15 @@ try {
         if ($LASTEXITCODE) { throw ($out -join [Environment]::NewLine) }
         $report += $out
     }
-    $lines = @($report | Where-Object { $_ -match "depends on axioms:" })
-    if ($lines.Count -ne 522) { throw "Incomplete audit" }
+    $audited = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
+    foreach ($line in $report) {
+        if ($line -notmatch "depends on axioms:|does not depend on any axioms") { continue }
+        if ($line -cnotmatch "^'([^']+)' (does not depend on any axioms|depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\])$") {
+            throw $line
+        }
+        if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
+    }
+    if ($audited.Count -ne 557) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -523,14 +530,44 @@ try {
                          "Classification.Decimal.entryLaw",
                          "Classification.Decimal.fromTwo",
                          "Classification.Decimal.compact",
-                         "Classification.Decimal.wideIntervals")) {
-        if (!($lines | Where-Object { $_.StartsWith("'$name' depends on axioms:") })) {
+                         "Classification.Decimal.wideIntervals",
+                         "Classification.Decimal.GateBound.runUnique",
+                         "Classification.Decimal.GateBound.runOrder",
+                         "Classification.Decimal.GateBound.approachSix",
+                         "Classification.Decimal.GateBound.firstFour",
+                         "Classification.Decimal.GateBound.quietFour",
+                         "Classification.Decimal.GateBound.reachHigh",
+                         "Classification.Decimal.GateBound.retainTo",
+                         "Classification.Decimal.GateBound.retainHigh",
+                         "Classification.Decimal.GateBound.retainMiddle",
+                         "Classification.Decimal.GateBound.quietResult",
+                         "Classification.Decimal.GateBound.fromFiveBand",
+                         "Classification.Decimal.GateBound.fourResult",
+                         "Classification.Decimal.Grid.timeLimit",
+                         "Classification.Decimal.Grid.extraWeight",
+                         "Classification.Decimal.Grid.priced",
+                         "Classification.Decimal.Grid.clockCap",
+                         "Classification.Decimal.Grid.strict",
+                         "Classification.Decimal.Grid.exclude",
+                         "Classification.Decimal.Grid.heavy",
+                         "Classification.Decimal.Grid.wait",
+                         "Classification.Decimal.Grid.inspectSound",
+                         "Classification.Decimal.Grid.checked",
+                         "Classification.Decimal.Grid.startFour",
+                         "Classification.Decimal.Grid.move",
+                         "Classification.Decimal.Grid.follow",
+                         "Classification.Decimal.Grid.initial",
+                         "Classification.Decimal.Grid.firstOK",
+                         "Classification.Decimal.Grid.lastOK",
+                         "Classification.Decimal.Grid.limitFour",
+                         "Classification.Decimal.Grid.delayFourCore",
+                         "Classification.Decimal.Grid.delayFour",
+                         "Classification.Decimal.lastThree",
+                         "Classification.Decimal.firstTwoOfWindow",
+                         "Classification.Decimal.fromFifth",
+                         "Classification.Decimal.tripleIntervals")) {
+        if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
-        }
-    }
-    foreach ($line in $lines) {
-        if ($line -notmatch "depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\]$") {
-            throw $line
         }
     }
     $report | Set-Content -Encoding UTF8 axioms.txt
