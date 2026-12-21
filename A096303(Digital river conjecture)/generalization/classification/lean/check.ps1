@@ -10,7 +10,7 @@ try {
         $report += $out
     }
     $lines = @($report | Where-Object { $_ -match "depends on axioms:" })
-    if ($lines.Count -ne 400) { throw "Incomplete audit" }
+    if ($lines.Count -ne 424) { throw "Incomplete audit" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -401,7 +401,31 @@ try {
                          "Classification.octal",
                          "Classification.octalIff",
                          "Classification.octalThree",
-                         "Classification.octalCount")) {
+                         "Classification.octalCount",
+                         "Classification.Decimal.digEq",
+                         "Classification.Decimal.scales",
+                         "Classification.Decimal.Scale.valSmall",
+                         "Classification.Decimal.Scale.valDigits",
+                         "Classification.Decimal.Scale.xMinus",
+                         "Classification.Decimal.Scale.yMinus",
+                         "Classification.Decimal.Scale.zMinus",
+                         "Classification.Decimal.Scale.up",
+                         "Classification.Decimal.Scale.down",
+                         "Classification.Decimal.Scale.step",
+                         "Classification.Decimal.Scale.initialSpec",
+                         "Classification.Decimal.Scale.beforeSpec",
+                         "Classification.Decimal.Scale.afterSpec",
+                         "Classification.Decimal.Scale.terminal",
+                         "Classification.Decimal.merge",
+                         "Classification.Decimal.carry",
+                         "Classification.Decimal.blocksFromMarks",
+                         "Classification.Decimal.units",
+                         "Classification.Decimal.fromMarks",
+                         "Classification.Decimal.Window.localStep",
+                         "Classification.Decimal.Window.runSound",
+                         "Classification.Decimal.Window.checkedMarks",
+                         "Classification.Decimal.Window.fromWindow",
+                         "Classification.Decimal.interval")) {
         if (!($lines | Where-Object { $_.StartsWith("'$name' depends on axioms:") })) {
             throw "Missing axiom report for $name"
         }

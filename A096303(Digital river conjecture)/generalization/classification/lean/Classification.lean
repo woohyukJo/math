@@ -1,3 +1,4 @@
+import Classification.Decimal.Interval
 import Classification.OctalComplete
 
 namespace Classification

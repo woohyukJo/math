@@ -51,7 +51,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `decimalFromBlocks` | 끝 계수 2에서 법 9의 단위원에 대한 `Blocks`, (3,6)에 대한 `OneLabel` |
+| `Decimal.fromMarks` | 법 9의 단위원에 대한 `Decimal.ToMarks`, (3,6)에 대한 `OneLabel` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
 `decimalOfExact`는 전체 판정을 가정할 때 최대공약수 조건을 얻는 마지막 단계다.
@@ -250,11 +250,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 }
 ```
 
+### 10진법의 여섯 위상 합류
+
+[세 번의 빌림을 쓰는 증명](../../phase_cycles/LeanDecimalTerminal.md)을 참조한다. `Classification.Decimal.interval`은 고정 이동량 e마다 임의로 멀리 떨어진 연속 370개 정수의 구간을 잡아, 그중 x+e가 3의 배수가 아닌 246개가 한 점에 모임을 보인다. 앞의 물리 구간 세 개에서 특정 여섯 지점에 도달하는 모든 경로에도 같은 합류점이 적용된다.
+
+`Classification/Decimal/`에 모듈을 모았다. `Decimal.merge`는 여섯 지점에서 합류점까지, `Decimal.Window.fromWindow`는 10,000행 전부터 여섯 지점까지를 증명한다. 전체 판정 `Decimal.fromMarks`는 첫 세 블록을 통과한 모든 단위원 입력이 여섯 지점 중 하나에 도달한다는 `Decimal.ToMarks`와 (3,6) 합류를 가정한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 400건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 424건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

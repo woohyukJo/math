@@ -19,6 +19,10 @@ The [meeting criterion](LeanCubic.md) and [final Lean statements](../classificat
 
 The intermediate notes describe the hypotheses at each stage of the reduction. The final theorems discharge them.
 
+## Decimal formalization
+
+[LeanDecimalTerminal](LeanDecimalTerminal.md) proves a common visit for all unit starts in selected intervals of length 370, for every fixed drift. Three borrows give a direct merger of the six terminal signatures.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
