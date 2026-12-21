@@ -56,6 +56,7 @@ def passage(phases):
     bad = z**3 + z**j*((1+F(7*j, B))/(1-z) + F(7, B)*z/(1-z)**2)
     skipped = r**(B-H-4)/(1-r**B)
     gain = D*(1-bad)/(1+D*skipped*L**3)
+    check(gain > F(88, 100))
     check(gain*(r**6+r**7-r**6/L) > 1+r/L**5)
     print("adjusted lower bound > 1+13/(14*L^5)")
 
