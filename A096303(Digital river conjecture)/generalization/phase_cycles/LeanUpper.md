@@ -1,6 +1,6 @@
 # Upper bounds from a single delay inequality
 
-The [Lean reduction](../classification/lean/Classification/OctalLaws.lean) separates the first three block transfers from the remaining task in the last block. The latter is a delay inequality, denoted by `DelayLaw` below. The reduction is verified. The delay inequality and the preceding transfers are hypotheses.
+The [Lean reduction](../classification/lean/Classification/OctalLaws.lean) separates the first three block transfers from the remaining task in the last block. The latter is a delay inequality, denoted by `DelayLaw` below. The reduction is verified. The [delay inequality](LeanDelay.md) has since been proved. The preceding transfers are hypotheses.
 
 ## 1. Local comparison and hypotheses
 

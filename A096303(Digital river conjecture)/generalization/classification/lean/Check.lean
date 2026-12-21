@@ -142,3 +142,17 @@ import Classification
 #print axioms Classification.Octal.Envelope.upper
 #print axioms Classification.Octal.tasksOfLaws
 #print axioms Classification.Octal.fromLaws
+#print axioms Classification.Octal.Cost.blend
+#print axioms Classification.Octal.Cost.crossingPrice
+#print axioms Classification.Octal.Cost.seedValid
+#print axioms Classification.Octal.Cost.lossSpec
+#print axioms Classification.Octal.Cost.across
+#print axioms Classification.Octal.Cost.extended
+#print axioms Classification.Octal.Cost.family
+#print axioms Classification.Octal.Cost.massLower
+#print axioms Classification.Octal.Cost.potential
+#print axioms Classification.Octal.Cost.whole
+#print axioms Classification.Octal.Cost.compare
+#print axioms Classification.Octal.Cost.pathCost
+#print axioms Classification.Octal.Cost.delay
+#print axioms Classification.Octal.fromEntries
