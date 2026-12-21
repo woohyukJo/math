@@ -18,11 +18,11 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 
 | Base | Result for every fixed $e$ | What remains |
 |---|---|---|
-| 6 | $2\le R_6(e)\le3$ by [SixSigned](SixSigned.md) | Join two representatives whose shifted residues differ by a sign modulo 5. |
+| 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the three finite cost inequalities. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
 | 7 | $2\le R_7(e)\le3$ by [SevenHand](SevenHand.md) | Join the two nonzero representatives. |
 | 10 | $3\le R_{10}(e)\le5$ by [DecimalThree](DecimalThree.md) and [DecimalPairs](DecimalPairs.md) | Join the three remaining representatives of the cycle of units modulo 9. |
 
-The new proofs for bases six, seven and ten are hand proofs for review. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
+The three-class bound for base six and the results for seven and ten have hand proofs for review. The two-class proof for base six includes a computational step. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
 
 ## Routes avoiding the signed starting calculations
 
@@ -48,6 +48,8 @@ The comparison clock has the form $v'=v+s_b(v)+c-s_b(i)$. Its even-clock version
 For $3,6$ the successful proof keeps the constant $+1$ in the final signed interval. The earlier [two ranges](DecimalRanges.md), [acceleration](DecimalAcceleration.md) and [conditional induction](DecimalDescent.md) concern a separate uncharged route. Its proposed estimate $B(k)$ is not assumed in the meeting proof.
 
 ## Base six
+
+Start with [SixMeeting](SixMeeting.md) for the two-class argument. The counts differ by two when the two paths enter the same signed word. [SixTwoThirds](SixTwoThirds.md) and [SixDoubleExit](SixDoubleExit.md) supply the remaining lower bounds. [SixWindows](SixWindows.md) excludes three early passages by a weighted cost argument. Its fixed finite inequalities can be reproduced by running `python verify_six_windows.py` from this directory with the [integer verifier](verify_six_windows.py).
 
 The [exit](SixExit.md), [forward](SixForward.md) and [fixed gap](SixGap.md) estimates feed the [physical reduction](SixReduction.md) and [signed induction](SixSigned.md). For the remaining pair, [SixCarry](SixCarry.md) varies the next drift while keeping both offsets fixed. [SixTail](SixTail.md) strips a common digit string. [SixIntervals](SixIntervals.md) gives whole intervals of exponents with identical outputs and allows digits $2,3,4,5$. All claims about arbitrary depth there fix the depth before taking a sufficiently large scale. [SixFast](SixFast.md) bounds the time of the first row repetition at coefficient 4. This upper time bound does not prescribe the difference of the final repetition counts.
 
