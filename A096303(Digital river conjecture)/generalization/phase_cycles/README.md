@@ -59,6 +59,8 @@ The [exit](SixExit.md), [forward](SixForward.md) and [fixed gap](SixGap.md) esti
 
 ## Bounds on growth and return
 
+[RowSpeed](RowSpeed.md) proves the unconditional upper bound $O(H+n(1+\log_b^* n))$ on a forward comparison with $n$ steps, even with arbitrary restarts up to $H$ and arbitrary initial clock. It also bounds physical row repetitions in a block by $O(1+\log_b^*h)$. [AnyStride](AnyStride.md) gives a reverse estimate with error $O(H b^{-\gamma\sqrt{\log_b H}})$ for $0<\gamma<\sqrt{2/(b-1)}$, a quadratic upper bound on the logarithm of the peak as the coefficient grows, and a large-coefficient crossing lemma. Both notes allow any fixed positive integer stride.
+
 [GrowthGap](GrowthGap.md) proves a gap between linear and exponential peak growth and gives a fixed-floor compactness argument. [WiderIntervals](WiderIntervals.md) improves the elementary return bound. A stronger route uses [OrderedDigits](OrderedDigits.md), [DigitReversal](DigitReversal.md) and [NearLinear](NearLinear.md), in that order. It gives a sufficient return length $M^{1+o(1)}$ from a ceiling $M$ with the specified restart floors. In the signed reductions the permitted downward change of the parameter then includes $P^\beta$ for every fixed $\beta<1$. [ClockRates](ClockRates.md) treats the growth of a surviving comparison at powers of the base.
 
 ## Comparisons for arbitrary radices
