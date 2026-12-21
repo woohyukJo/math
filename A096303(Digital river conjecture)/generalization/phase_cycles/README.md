@@ -36,6 +36,8 @@ The constructive variant in [ChosenDrift, Section 5](ChosenDrift.md) uses one lo
 
 [SevenHand](SevenHand.md) gives the three-class bound. [SevenDelay](SevenDelay.md) constructs two phases that make opposite decisions at the diagonal at every level of an explicit sequence. The construction gives [linear separation](SevenSeparation.md) for actual rivers in every fixed drift. Two starts a distance 2 apart can be at least $(6/7-o(1))R$ apart at time $R$, although each of the $R$ changes in their signed difference is $O(\log R)$. [SevenFirstMeeting](SevenFirstMeeting.md) places a carry at the end of the interval. The two starts first meet at times $R,R+1$ in either prescribed order, and all nonzero-label starts on a surrounding interval of length 41 visit the same point. [SevenLaunch](SevenLaunch.md) makes just one path repeat a row at coefficient 1 from starting offsets of order the square of the number of digits of the drift. A global reduction to these starts remains open.
 
+[SevenCost](SevenCost.md) uses alternating weights to bound passage times at coefficient 2. [SevenSpeed](SevenSpeed.md) strengthens the digit constraint on these times and proves a unit upper speed with logarithmic error, one coefficient above the threshold.
+
 ## Decimal proof guide
 
 * The residues $0$, $\{3,6\}$ and $\{1,2,4,5,7,8\}$ modulo 9 form three disjoint labels. The first is covered by the zero-label theorem. [DecimalThree](DecimalThree.md) gives one class on the second label. Thus for $3\mid x+e$ and $3\mid y+e$, the two starts meet precisely when they agree on divisibility of the shifted starts by 9.
