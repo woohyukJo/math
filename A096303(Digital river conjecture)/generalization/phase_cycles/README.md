@@ -12,6 +12,8 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 
 [MultipleSums](MultipleSums.md) constructs digit strings that separately adjust the sums of successive multiples, except where multiplication by the radix forces equality. [ChosenDrift](ChosenDrift.md) uses these strings to merge each residue on a prescribed interval of width comparable to $\log_b\log_b J$ by a single drift $J\le d<2J$ and $O_b(1+\log\log\log J)$ steps, under the stated first-image bound.
 
+[PowerDrift](PowerDrift.md) raises the interval to $[0,J^{1/16384}]$ with a common time at most $2J^{1/4096}$ in every base. The construction uses [WindowChange](WindowChange.md) to prescribe the contribution of a block of digits over a whole interval of multipliers. The drift may be prescribed modulo $b-1$. It is selected separately at each scale.
+
 ## Meeting results
 
 | Base | Result for every fixed $e$ | What remains |
@@ -22,7 +24,9 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 
 The new proofs for bases six, seven and ten are hand proofs for review. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
 
-## A route avoiding the signed starting calculations
+## Routes avoiding the signed starting calculations
+
+[DirectEnding](DirectEnding.md) needs only the original physical scale. It combines Sections 1–5 of MovableClock with PowerDrift and applies at every sufficiently large exponent. The input estimates for all four applications in bases six, seven and ten are listed there.
 
 [TwoDescents](TwoDescents.md) gives a second proof of the bounds in bases six and ten. It uses [TerminalOffsets](TerminalOffsets.md) to localize both leading digits, [MovableClock](MovableClock.md) to place an adjustable carry, and [RandomDrift](RandomDrift.md) for the choice at that carry. [StrideThree](StrideThree.md) supplies the additional exit for the decimal units. The argument still uses the early comparison estimates. It avoids the signed starting calculations and their intermediate gap calculations.
 

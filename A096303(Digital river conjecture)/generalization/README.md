@@ -10,6 +10,8 @@ Two starts meet if some forward iterates agree. The iteration counts may differ.
 
 For fixed $h\ge1$, the starts $x$ and $x+h$ meet **at equal times** for a set of $x$ of natural density one if $m\mid h$. Otherwise equal-time meeting is impossible. A second result bounds the number of distinct meeting classes represented up to $X$ by $o(\log_b^*X)$, where $\log_b^*$ is the iterated logarithm. These hand proofs do not assume the conjecture. See [the density theorem](phase_cycles/LocalMeeting.md) and [the counting theorem](phase_cycles/SparseBoundary.md).
 
+A [constructive theorem for all bases](phase_cycles/PowerDrift.md) allows a single choice of drift $J\le d<2J$ in any residue modulo $b-1$ to merge, simultaneously, all starts in $[0,J^{1/16384}]$ within each residue modulo $m$. This gives a [direct ending](phase_cycles/DirectEnding.md) for the comparison arguments below without descent on the signed parameter.
+
 ## Results and scope
 
 | Question | Status | Starting point |
