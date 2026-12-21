@@ -1,6 +1,6 @@
 # Linear separation from a gap of two in base seven
 
-Let $s=s_7$, $F(x)=x+s(x)$ and $T_e=F+e$. We give a pair whose two nonzero phases select different paths at arbitrarily large scales. The construction records a separation at a specified common time. Eventual meeting allows a difference of times and is a separate question.
+Let $s=s_7$, $F(x)=x+s(x)$ and $T_e=F+e$. We give a pair whose two nonzero phases select different paths at arbitrarily large scales. The construction records a separation at a specified common time. A different choice of the high prefix produces a [first meeting after one additional step](SevenFirstMeeting.md).
 
 **Theorem.** For every fixed integer $e\ge0$ there are starts $x\to\infty$ with $x+e\equiv2\bmod6$ and integers $R\to\infty$ with
 $$
@@ -78,4 +78,4 @@ $$
 $$
 This proves (1) and the assertions on the increments. $\square$
 
-The differing behavior depends on the position in the interval. In particular this construction is consistent with [PhaseSymmetry](PhaseSymmetry.md). To turn it into a proof of meeting one would need both a way of placing the relevant starting positions for the incoming rivers and a subsequent identification of the two phases at distinct times. Equation (1) alone provides neither implication.
+The differing behavior depends on the position in the interval. In particular this construction is consistent with [PhaseSymmetry](PhaseSymmetry.md). For the related choice of prefix in [SevenFirstMeeting](SevenFirstMeeting.md) the two phases meet at distinct times. A reduction of all incoming rivers to such pairs remains open.

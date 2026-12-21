@@ -53,14 +53,14 @@ In both branches $v_{i+1}-(i+1)\equiv2(v_i-i)\pmod6$. The cost on the negative b
 
 **Theorem.** Set
 $$
- (K_0,U_0,c_0)=(42,643,11).
+ (K_0,U_0,c_0)=(42,643,11)\quad\text{or}\quad(36,397,5).
 $$
 Inductively, given $(K,U,c)$, set
 $$
  J=7^{K/6},\qquad
  (K',U',c')=(J+K+c,\ (J-1)J+U,\ K+c). \tag{3}
 $$
-At every level start (2) at clock zero with $v_0=-1-u$, where $u=U,U+2$. Exactly one of these starts reaches a checkpoint. The other stays strictly below the clock forever. At level zero the one reaching a checkpoint has $u=645$. At each step of (3) their roles interchange.
+At every level start (2) at clock zero with $v_0=-1-u$, where $u=U,U+2$. Exactly one of these starts reaches a checkpoint. The other stays strictly below the clock forever. At level zero the one reaching a checkpoint has $u=U_0+2$. At each step of (3) their roles interchange.
 
 At each level after the first application of (3), put $A'=7J$. The successful start reaches a checkpoint by $A'$. The other has $v_T\le T/2$ at every power of seven $T\ge A'$. Also $U'<(K')^2$.
 
@@ -80,6 +80,15 @@ The last is a checkpoint. For $u=643$, start at $-644$. The following table give
 | 50 through 98 | $42,53,50,43,40,39,36$ | $42,58,58,53,53,53,44$ |
 
 In the group ending at 42 the outputs begin $-2,33,36$. The gap $i-v_i$ is at least 2 on the full segment. At the beginning of the group ending at 63 the first two outputs are $47,56$ at clocks 57 and 58 respectively, so the maximum 58 gives strict lag there as well.
+
+For the second choice $K=36$, the path from $399$ has values $-400,-241,-86,-3,26$ at clocks $0,7,14,17,18$, so clock 18 is a checkpoint. The path from $397$ starts at $-398$ and has seven-step ends and maxima through 49 given by
+$
+ \begin{array}{c|rrrrrrr}
+ \text{ends}&-237&-72&11&8&7&-2&15\\
+ \text{maxima}&-237&-72&16&16&14&14&30 .
+ \end{array}
+$
+The output at clock 15 is $-43$. These bounds give strict lag, and clocks 49 through 98 agree with the first calculation since all inputs are nonnegative there.
 
 For $98\le i<343$ use the five blocks $i=49j+t$, $2\le j\le6$. Their coefficients are $1-j$ on $t$ when the state is nonnegative. Every entry by a negative input is at most $40+1-j-s(t)$. For coefficient $-1$ represent this allowance by taking $\max(40,F(x))$ before the addition of $-1-s(t)$. At initial ceiling 40 round the input down to its required residue $x-t-2\equiv(-1)^t p\bmod6$ and round the resulting output down to the required next residue. With an absent input use only 40 before the cost. The seven-step ends and peaks are
 
@@ -106,7 +115,7 @@ $$
  6\mid K,\quad c\equiv5\bmod6,\quad 0<c<K,\quad U\equiv1\bmod6,\qquad
  F(U)-c=U+2,\quad F(U+2)-c=U .
 $$
-Indeed the initial digit sums are $13,9$, and the two new sums each acquire exactly $K$ from the digits of $J-1$. For this addition $U+2<J$ follows from $U<K^2$ and $K\ge42$. The new bound $U'<(K')^2$ follows from the same inequality.
+Indeed the initial digit sums are $13,9$ or $7,3$, and the two new sums each acquire exactly $K$ from the digits of $J-1$. For this addition $U+2<J$ follows from $U<K^2$ and $K\ge36$. The new bound $U'<(K')^2$ follows from the same inequality.
 
 Let $V$ be the process at the new level. During the first $J$ steps use the coordinate
 $$
@@ -127,13 +136,13 @@ $$
 $$
 continues in the next output by (2). In fact $s(J+t)=1+s(t)$. For $v_t\ge0$ the two prefixes cancel, and for $v_t<0$ we have $s(J+v_t)=K-s(-1-v_t)$. Thus both branches of the old process appear on the nonnegative branch of the new one. A checkpoint corresponds exactly to a checkpoint.
 
-For the first application copy through $t=2401$ or the first checkpoint, whichever comes earlier. For the other path, and before an old checkpoint on the successful path, $v_t<t$, and an uninterrupted negative run has magnitude at most $1+U+2+Kt$ there. On an input of magnitude below $J$ its loss is at most $K$, and a fresh negative entry is at most $K$ in magnitude. This bound is less than $J=7^7$ throughout, validating (4) by first crossing. On the unsuccessful path $V_{J+2401}\le J+120$. From here through $7J$ split into blocks of length 2401. The excess over $J$ on its nonnegative portions has coefficient at most zero since every clock prefix on those blocks has weight at least 2. Each crossing from a nonnegative input below $J$ enters at most at $K$, and any entry from $V_i<0$ gives excess at most $K+c-1$. Both are within 120. The peak 411 above $J$ and the return to 120 therefore apply throughout, since $411<J$. We obtain $V_i<i$ on this segment and $V_{7J}\le7J/2$.
+For the first application copy through $t=2401$ or the first checkpoint, whichever comes earlier. For the other path, and before an old checkpoint on the successful path, $v_t<t$, and an uninterrupted negative run has magnitude at most $1+U+2+Kt$ there. On an input of magnitude below $J$ its loss is at most $K$, and a fresh negative entry is at most $K$ in magnitude. This bound is less than $J$ throughout. This includes $K=36$ where $399+1+36\cdot2401<7^6$. It validates (4) by first crossing. On the unsuccessful path $V_{J+2401}\le J+120$. From here through $7J$ split into blocks of length 2401. The excess over $J$ on its nonnegative portions has coefficient at most zero since every clock prefix on those blocks has weight at least 2. Each crossing from a nonnegative input below $J$ enters at most at $K$, and any entry from $V_i<0$ gives excess at most $K+c-1$. Both are within 120. The peak 411 above $J$ and the return to 120 therefore apply throughout, since $411<J$. We obtain $V_i<i$ on this segment and $V_{7J}\le7J/2$.
 
 For any subsequent application let $A$ denote the preceding value of $A'$ in the theorem. Then $A$ is a power of seven with
 $$
  3K\le A\le7K,\qquad 1+U+2+KA<J .
 $$
-For the first inequality use (3) and $4K_{\rm old}<7^{K_{\rm old}/6}$, and for the second use $U<K^2$ and the present $K\ge7^7$. Copy (4) through $t=A$ or through an earlier checkpoint using the same magnitude argument. This covers the successful path by induction.
+For the first inequality use (3) and $4K_{\rm old}<7^{K_{\rm old}/6}$, and for the second use $U<K^2$ and the present $K\ge7^6$. Copy (4) through $t=A$ or through an earlier checkpoint using the same magnitude argument. This covers the successful path by induction.
 
 For the other path put $w_t=V_{J+t}-J$ on $A\le t\le J$. Initially $w_A\le A/2$. When $0\le w_t<J$ and $t<J$, the comparison is (1) on clock $t$. Entries from below are at most $K+c-1$ or $K$ as before. In fact $K+c\le A/2$ since $K=J_{\rm old}+c$, $c<2K_{\rm old}$ and $4K_{\rm old}<J_{\rm old}$. Thus Section 1 applies from $A$ at $d=1$. It gives $w_t<t$ throughout and $w_J\le J/2$, validating the upper range used in the comparison. A negative $w_t$ already gives strict lag.
 
