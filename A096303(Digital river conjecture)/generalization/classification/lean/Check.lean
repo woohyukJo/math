@@ -225,3 +225,14 @@ import Classification
 #print axioms Classification.Octal.GateBound.quietTransfer
 #print axioms Classification.Octal.GateBound.firstTwoOfQuiet
 #print axioms Classification.Octal.GateBound.fromQuiet
+#print axioms Classification.Octal.Grid.passage
+#print axioms Classification.Octal.Grid.weightScale
+#print axioms Classification.Octal.Grid.priced
+#print axioms Classification.Octal.Grid.clockCap
+#print axioms Classification.Octal.Grid.exclude
+#print axioms Classification.Octal.Grid.suffix
+#print axioms Classification.Octal.Grid.move
+#print axioms Classification.Octal.Grid.follow
+#print axioms Classification.Octal.Grid.onePower
+#print axioms Classification.Octal.Grid.largeEntry
+#print axioms Classification.Octal.Grid.seven

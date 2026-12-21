@@ -1,4 +1,4 @@
-import Classification.OctalNoMiddle
+import Classification.OctalGridBounds
 
 namespace Classification
 

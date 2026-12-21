@@ -178,11 +178,16 @@ Q = P/8일 때 첫 블록을 통과한 모든 허용 입력에 대해 두 번째
 Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했다.
 `quietTransfer`가 이 조건에서 `FirstTwo`의 오차 범위를 증명한다. 두 순환에서 이 구간의 반복을 실제로 배제하는 증명은 아직 남아 있다.
 
+### 8진법의 유한 격자와 구간 비용
+
+[유한 시간 하한](../../phase_cycles/LeanGrid.md)을 22단계와 12단계의 정수 부등식으로 검증했다. `Octal.Grid.passage`는 임의의 두 시각 사이에 통과한 구간만 과금한다.
+`Grid.onePower`와 `Grid.seven`은 계수 a+1의 상계를 준다. `Grid.largeEntry`는 h≥72, 초기 높이 7·8^(h−2)+8^(h−17) 이하에서 8^(h−1)+8^(h−5)시각까지 8^h에 도달하지 않음을 증명한다. [독립 검산](../../phase_cycles/verify_octal_grid.py)이 두 경로를 재생성한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 214건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 225건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

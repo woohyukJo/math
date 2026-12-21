@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+[유한 격자의 시간 하한](phase_cycles/LeanGrid.md)이 Lean을 통과했다. 두 순환 모두에서 계수 a+1의 한 거듭제곱 구간 상계와 큰 입력의 지연을 극한 없이 얻었다.
+
 8진법에서 현재 필요한 것은 두 순환 각각에 대한 [두 번째 블록의 반복 배제](phase_cycles/LeanQuiet.md)다. $P=8^h$, $Q=P/8$일 때 첫 블록의 출력을 받아 $Q+2\le i<2Q+8^{h-8}$ 동안 같은 행을 반복하지 않아야 한다. 이 조건을 가정한 [전체 분류 정리](classification/lean/Classification/OctalNoMiddle.lean)는 Lean을 통과했다.
 
 8진법에서 [구간별 비용 지연 정리](phase_cycles/LeanCell.md)까지 Lean으로 증명했다. [바로 앞 단계의 조건](classification/lean/Classification/OctalGateDelay.lean)은 두 순환 각각의 `FirstTwo`이다. 처음 두 블록을 지난 오차 $u$가 $u\le P/8+49h$ 또는 $P\le u+8^{\lfloor h/2\rfloor}$이면 다음 두 블록과 마지막 합류가 모두 이어진다.
