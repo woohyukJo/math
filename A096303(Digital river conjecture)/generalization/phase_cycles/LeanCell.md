@@ -65,4 +65,4 @@ $$
 $$
 After division by $L^{h-4}$ the right side is less than 980474. Lean verifies the strict comparison by integer arithmetic.
 
-Consequently the penultimate block needs only the input ranges specified by FirstTwo. The [remaining reduction](../classification/lean/Classification/OctalGateDelay.lean) requires those ranges for the two physical labels separately.
+Consequently the penultimate block needs only the input ranges specified by FirstTwo. The [remaining reduction](../classification/lean/Classification/OctalGateDelay.lean) requires those ranges for the two physical labels separately. [LeanQuiet](LeanQuiet.md) reduces them to a repeat exclusion.

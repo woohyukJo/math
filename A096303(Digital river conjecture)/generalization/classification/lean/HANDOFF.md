@@ -49,7 +49,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `Octal.GateBound.fromFirstTwo` | 처음 두 블록의 통과 조건 `InitialTransfer second 1`과 `InitialTransfer first 3` |
+| `Octal.GateBound.fromQuiet` | 두 번째 블록에서 `NoMiddleRepeats second 1`과 `NoMiddleRepeats first 3` |
 | `decimalFromBlocks` | 끝 계수 2에서 법 9의 단위원에 대한 `Blocks`, (3,6)에 대한 `OneLabel` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
@@ -168,14 +168,21 @@ P=4096인 기초 사례에서는 시각 545까지만 커널 검사를 하고 64�
 정수로 환산한 64걸음 비용 검사, 경계 양쪽에 대한 절반씩의 부과, 한 번에 건너뛴 구간의 추가 비용 상계, 자릿수 귀납으로 얻은 99% 하한을 결합한다.
 [독립 검산](../../phase_cycles/verify_octal_gate_cell.py)은 여섯 개 정수표를 재생성한다.
 
-현재의 조건부 분류 정리는 `Octal.GateBound.fromFirstTwo`이다. 두 순환 각각에서 충분히 큰 배치의 처음 두 블록을 통과한 오차 u가
+앞선 조건부 분류 정리는 `Octal.GateBound.fromFirstTwo`이다. 두 순환 각각에서 충분히 큰 배치의 처음 두 블록을 통과한 오차 u가
 u≤P/8+49h 또는 P≤u+8^⌊h/2⌋임을 증명해야 한다. 이 조건을 받으면 이후의 두 블록과 최종 합류는 모두 증명됐다.
+
+### 8진법의 두 번째 블록에서 반복을 배제할 구간
+
+[공통 구간 환원](../../phase_cycles/LeanQuiet.md)에서 `Octal.GateBound.fromQuiet`는 두 순환의 `NoMiddleRepeats`를 가정한다.
+Q = P/8일 때 첫 블록을 통과한 모든 허용 입력에 대해 두 번째 블록의 행 i가 Q+2 ≤ i < 2Q+8^(h−8)인 동안 반복이 없다는 조건이다.
+Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했다.
+`quietTransfer`가 이 조건에서 `FirstTwo`의 오차 범위를 증명한다. 두 순환에서 이 구간의 반복을 실제로 배제하는 증명은 아직 남아 있다.
 
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 207건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 214건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

@@ -218,3 +218,10 @@ import Classification
 #print axioms Classification.Octal.Cell.strictBudget
 #print axioms Classification.Octal.Cell.delay
 #print axioms Classification.Octal.GateBound.fromFirstTwo
+#print axioms Classification.Octal.GateBound.readEnd
+#print axioms Classification.Octal.GateBound.chooseStart
+#print axioms Classification.Octal.GateBound.tight
+#print axioms Classification.Octal.GateBound.reachSeven
+#print axioms Classification.Octal.GateBound.quietTransfer
+#print axioms Classification.Octal.GateBound.firstTwoOfQuiet
+#print axioms Classification.Octal.GateBound.fromQuiet

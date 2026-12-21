@@ -74,7 +74,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-8진법에서 [구간별 비용 지연 정리](phase_cycles/LeanCell.md)까지 Lean으로 증명했다. [현재 남은 조건](classification/lean/Classification/OctalGateDelay.lean)은 두 순환 각각의 `FirstTwo`이다. 처음 두 블록을 지난 오차 $u$가 $u\le P/8+49h$ 또는 $P\le u+8^{\lfloor h/2\rfloor}$이면 다음 두 블록과 마지막 합류가 모두 이어진다.
+8진법에서 현재 필요한 것은 두 순환 각각에 대한 [두 번째 블록의 반복 배제](phase_cycles/LeanQuiet.md)다. $P=8^h$, $Q=P/8$일 때 첫 블록의 출력을 받아 $Q+2\le i<2Q+8^{h-8}$ 동안 같은 행을 반복하지 않아야 한다. 이 조건을 가정한 [전체 분류 정리](classification/lean/Classification/OctalNoMiddle.lean)는 Lean을 통과했다.
+
+8진법에서 [구간별 비용 지연 정리](phase_cycles/LeanCell.md)까지 Lean으로 증명했다. [바로 앞 단계의 조건](classification/lean/Classification/OctalGateDelay.lean)은 두 순환 각각의 `FirstTwo`이다. 처음 두 블록을 지난 오차 $u$가 $u\le P/8+49h$ 또는 $P\le u+8^{\lfloor h/2\rfloor}$이면 다음 두 블록과 마지막 합류가 모두 이어진다.
 
 8진법의 네 블록에서 공통으로 쓰는 [첫 통과와 반복 횟수](phase_cycles/LeanClock.md)를 먼저 증명했다. 아래 표에는 각 단계에서 검증한 결론을 정리했다.
 
