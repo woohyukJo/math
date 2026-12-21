@@ -55,11 +55,20 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
 `decimalOfExact`는 전체 판정을 가정할 때 최대공약수 조건을 얻는 마지막 단계다.
 
+### 행 반복과 첫 통과
+
+[부호가 있는 행 비교](../../phase_cycles/LeanClock.md)는 기존 0번 강의 보조정리를 이용한다. 범위는 6≤b≤16이다.
+
+- `Clock.runTime`, `Clock.phase`는 행 i에서 r회 반복했을 때 실제 걸음 수 i+r와 위상을 증명한다.
+- `Clock.passage`는 충분히 큰 h에서 P = bʰ, H = (b−1)h, 계수 0≤a≤2(b−1)일 때의 첫 통과를 보장한다. 입력 오차가 P+H 이내이면 P−1에서 2P걸음 사이에 다음 블록에 도달하며 출력 오차도 P+H 이내이다. `Clock.recover`는 마지막 행의 부호에 따라 이 오차를 정확히 복원한다.
+- `Reverse.sharp`는 임의의 고정 계수 상한 및 자연수 q에 대해 충분히 큰 X에서 역방향 오차가 X/b^q 이하임을 증명한다. `Reverse.signed`에서 이를 음수 구간에 적용하고, `Clock.recoverTwo`에서 두 시계 자릿수 합이 작을 때 두 걸음 이내의 부호 회복을 보인다.
+- `Clock.blocks`는 `Stages`를 `FourBlocks`로 옮긴다. 진법별로 세 번의 더 좁은 구간 추정과 마지막 블록의 공통 도착점 증명이 남아 있다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 49건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 67건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

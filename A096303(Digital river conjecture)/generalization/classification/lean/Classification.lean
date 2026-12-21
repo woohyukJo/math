@@ -1,3 +1,4 @@
+import Classification.Recovery
 import Classification.Reduction
 
 namespace Classification
