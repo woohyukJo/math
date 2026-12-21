@@ -25,7 +25,9 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanDecimalAscent](LeanDecimalAscent.md) proves the aligned lower bound and the deficit estimate at the start of the last 10000 clocks.
 
-[LeanDecimalBands](LeanDecimalBands.md) proves a common visit for all decimal units on selected intervals of arbitrary length. The global reduction now requires the preceding three transfers and the separate class of residues 3 and 6.
+[LeanDecimalBands](LeanDecimalBands.md) proves a common visit for all decimal units on selected intervals of arbitrary length. This stage treats the last transfer.
+
+[LeanDecimalGate](LeanDecimalGate.md) proves both final transfers and gives selected intervals of width at least nine tenths of the digit length of their right endpoints. All unit starts in such an interval share a common visit.
 
 ## Arbitrary bases, without local test hypotheses
 

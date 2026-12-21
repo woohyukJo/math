@@ -10,7 +10,7 @@ try {
         $report += $out
     }
     $lines = @($report | Where-Object { $_ -match "depends on axioms:" })
-    if ($lines.Count -ne 483) { throw "Incomplete audit" }
+    if ($lines.Count -ne 522) { throw "Incomplete audit" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -484,7 +484,46 @@ try {
                          "Classification.Decimal.bands",
                          "Classification.Decimal.longIntervals",
                          "Classification.Decimal.marksOfEntries",
-                         "Classification.Decimal.fromEntries")) {
+                         "Classification.Decimal.fromEntries",
+                         "Classification.Decimal.GateBound.lateCap",
+                         "Classification.Decimal.GateBound.eventually",
+                         "Classification.Decimal.GateBound.runTag",
+                         "Classification.Decimal.GateBound.freshStep",
+                         "Classification.Decimal.GateBound.finishRows",
+                         "Classification.Decimal.GateBound.lateRepeat",
+                         "Classification.Decimal.GateBound.truncate",
+                         "Classification.Decimal.GateBound.hasRepeat",
+                         "Classification.Decimal.GateBound.fromRight",
+                         "Classification.Decimal.GateBound.exitLate",
+                         "Classification.Decimal.GateBound.transfer",
+                         "Classification.Decimal.Speed.catchShort",
+                         "Classification.Decimal.Speed.catchLine",
+                         "Classification.Decimal.Speed.control",
+                         "Classification.Decimal.Speed.returnPair",
+                         "Classification.Decimal.Speed.advance",
+                         "Classification.Decimal.Speed.ten",
+                         "Classification.Decimal.Speed.speed100",
+                         "Classification.Decimal.Speed.translate",
+                         "Classification.Decimal.Speed.approachNine",
+                         "Classification.Decimal.Speed.burst",
+                         "Classification.Decimal.Restart.base",
+                         "Classification.Decimal.Restart.Win.plain",
+                         "Classification.Decimal.Restart.earlyStep",
+                         "Classification.Decimal.Restart.atClock",
+                         "Classification.Decimal.Restart.approach",
+                         "Classification.Decimal.Restart.localTrial",
+                         "Classification.Decimal.Restart.hold",
+                         "Classification.Decimal.Restart.available",
+                         "Classification.Decimal.Restart.runUp",
+                         "Classification.Decimal.Restart.recurse",
+                         "Classification.Decimal.Restart.every",
+                         "Classification.Decimal.Restart.relaunch",
+                         "Classification.Decimal.gatePass",
+                         "Classification.Decimal.lastTwo",
+                         "Classification.Decimal.entryLaw",
+                         "Classification.Decimal.fromTwo",
+                         "Classification.Decimal.compact",
+                         "Classification.Decimal.wideIntervals")) {
         if (!($lines | Where-Object { $_.StartsWith("'$name' depends on axioms:") })) {
             throw "Missing axiom report for $name"
         }
