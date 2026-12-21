@@ -6,7 +6,7 @@ namespace Classification.Six.Fast
 
 variable {h i j x y I J : Nat}
 
-theorem approach (law : Delay) (hh : 22≤h) (early : i≤2) (low : x≤5*h+3)
+theorem approach (hh : 22≤h) (early : i≤2) (low : x≤5*h+3)
     (tag : Tagged 2 4 0 i x) (div : 216 ∣ J) (lo : 6^(h-1)≤J+648)
     (hi : J<6^(h-1)) : To i x J (6*J+404) (6*J+29) := by
   let C := 6^(h-1)-6^19
@@ -21,7 +21,7 @@ theorem approach (law : Delay) (hh : 22≤h) (early : i≤2) (low : x≤5*h+3)
     apply origin hh (by omega) (m:=19) (by unfold C;omega) (n:=3)
       (Nat.dvd_add mul (Nat.dvd_mul_left _ _)) (by decide) (by decide) short
   have block := concat (r:=1296) (by omega) family
-  have prev := descend (r:=19) law hh (by decide) (by omega) early low tag
+  have prev := descend (r:=19) hh (by decide) (by omega) early low tag
   have near : J+648≥C+6^19 := by unfold C;omega
   have g := extend (Z:=6*J+404) prev tag block (by change C≤_ → _;unfold C;omega)
     (by omega) (by change 6*C+6^19≤_;omega) (by omega) (by omega)
@@ -43,16 +43,16 @@ theorem above (hh : 22≤h) (eq : I+432=6^(h-1)) (j2 : I≤j ∧ j≤I+1)
   rw [Nat.add_sub_of_le (by omega : 6*I≤z),d,digEq (z-6*I) (by omega)] at sum
   unfold dig at sum;omega
 
-theorem nearEnd (law : Delay) (hh : 22≤h) (eq : I+432=6^(h-1))
+theorem nearEnd (hh : 22≤h) (eq : I+432=6^(h-1))
     (early : i≤2) (low : x≤5*h+3) (tag : Tagged 2 4 0 i x)
     (p : Track 4 0 i x j y) (hj : j≤I+2) :
     y<6^h ∧ (j≤I-216 → y<6*I) ∧ (j=I+2 → y≤6*I+60) := by
   have size : 6^21≤6^(h-1) := R.pow_mono (by omega : 21≤h-1)
   have div : 216 ∣ I := (lastBoundary hh eq).align
   have pow : 6^h=6*6^(h-1) := by rw [← Nat.pow_succ',show (h-1).succ=h by omega]
-  have g := approach law hh early low tag div (by omega) (by omega)
+  have g := approach hh early low tag div (by omega) (by omega)
   by_cases before : j≤I-216
-  · have f := approach law hh early low tag (by omega : 216 ∣ I-216) (by omega) (by omega)
+  · have f := approach hh early low tag (by omega : 216 ∣ I-216) (by omega) (by omega)
     have := (f p before).1;omega
   by_cases aligned : j≤I
   · have := (g p aligned).1;omega

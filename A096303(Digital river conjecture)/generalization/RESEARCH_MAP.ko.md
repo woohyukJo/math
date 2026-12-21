@@ -74,7 +74,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-**6진법의 계수 4∼7에 대한 도달 하한을 Lean으로 증명했다.** 정확한 첫 통과에 필요한 마지막 24개 경로와 주기 12의 변위도 검증했다. [영문 증명](phase_cycles/LeanSixLaunch.md)과 [통합 환원](classification/lean/Classification/Six/Fast/Launch.lean)에서 전체 판정은 두 가정에 의존한다. 먼저 계수 4의 조기 통과 배제인 $\mathrm{Delay}$가 필요하다. 그 뒤 $h=6^l+11$, $P=6^h$, $Q=P/6$에서 두 물리 위치 $(Q+1)P-10$과 $(2Q+2)P-12$의 합류인 $\mathrm{Join}$이 남는다.
+**6진법 첫 통과까지 Lean 검증을 마쳤다.** [첫 통과와 두 출발점](phase_cycles/LeanSixLaunch.md), [비용표와 상계](phase_cycles/LeanSixCells.md), [통합 환원](classification/lean/Classification/Six/Fast/Launch.lean) 순으로 읽을 수 있다. $h=6^l+11$, $P=6^h$, $Q=P/6$에서 남은 조건은 두 위치 $(Q+1)P-10$과 $(2Q+2)P-12$의 합류인 $\mathrm{Join}$이다. [손증명](phase_cycles/SixMeeting.md)에서 이 부분은 여전히 형식화 중이다.
+
+[세 가지 시간 구간](phase_cycles/SixWindows.md) 중 I는 필요한 초기 크기에서 검증했다. 계수 3의 II는 위상 1이라 현재 표에 포함되지 않고, III는 $7P/36+6^{-7}P$까지 추가 배제가 필요하다. 계수 1과 2에는 별도 표 없이 $j+2\cdot6^{h-8}+4$ 상계를 얻었다.
 
 **6진법의 네 비영 위상을 두 나머지로 줄이는 환원을 Lean으로 증명했다.** 모든 고정 이동량과 유한한 시작 범위에 대해 하나의 경계를 정할 수 있다. 그곳의 이동량은 $d=6^m-5m-4$이고 도착 오프셋은 $u\le6(m+1)$이며 $u+d\bmod5$는 1 또는 4이다. [영문 증명](phase_cycles/LeanSixReduction.md)과 [환원 정리](classification/lean/Classification/Six/Sort/Reduction.lean)가 있다. 아직 각 나머지에 여러 오프셋이 허용된다. 계수 4의 첫 통과를 이용해 이를 두 대표로 압축하고, 서로 다른 걸음 수로 합류시켜야 한다.
 

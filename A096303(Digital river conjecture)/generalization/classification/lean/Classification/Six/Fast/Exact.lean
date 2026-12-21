@@ -19,19 +19,19 @@ theorem below (p : Path c i x j y)
     have := tail.order
     exact .step (safe _ _ (.refl _ _) (by omega)) eq (ih (fun a b q => safe a b (.step eq q)))
 
-theorem reachLast (law : Delay) (hh : 22≤h) (eq : I+432=6^(h-1))
+theorem reachLast (hh : 22≤h) (eq : I+432=6^(h-1))
     (time : i≤2) (small : x≤5*h+3) (tag : Tagged 2 4 0 i x) :
     ∃ v≤60, Path 4 i x (I+2) (6*I+v) ∧ Below 4 (6^h) i x (I+2) (6*I+v) := by
   have bd := lastBoundary hh eq
   obtain ⟨t,z,lim,hit,p⟩ := six (by decide : 4≤4 ∧ 4≤7) bd.div bd.pos time tag
-  have near := (nearEnd law hh eq time small tag (fromPath p) lim).2.1
+  have near := (nearEnd hh eq time small tag (fromPath p) lim).2.1
   obtain ⟨y,hy,q⟩ := hold hh eq (by omega : I≤t+216) lim hit
-    (fun _ _ r l => (nearEnd law hh eq time small tag (fromPath (p.trans r)) l).1)
+    (fun _ _ r l => (nearEnd hh eq time small tag (fromPath (p.trans r)) l).1)
   have whole := p.trans q
-  have cap := (nearEnd law hh eq time small tag (fromPath whole) (Nat.le_refl _)).2.2 rfl
+  have cap := (nearEnd hh eq time small tag (fromPath whole) (Nat.le_refl _)).2.2 rfl
   refine ⟨y-6*I,by omega,?_⟩
   rw [Nat.add_sub_of_le hy]
-  exact ⟨whole,below whole (fun _ _ r l => (nearEnd law hh eq time small tag (fromPath r) l).1)⟩
+  exact ⟨whole,below whole (fun _ _ r l => (nearEnd hh eq time small tag (fromPath r) l).1)⟩
 
 def signAt (i : Nat) := [2,4,3,1][i%4]?.getD 0
 
@@ -48,7 +48,7 @@ theorem rotate {a : Nat} (path : Track c 0 i x j y) (start : phase c 0 i x=signA
   | start => exact start
   | step _ _ e ih => rw [e,ih,← signNext,Nat.add_assoc]
 
-theorem signatures (law : Delay) (hh : 22≤h) (time : i≤2)
+theorem signatures (hh : 22≤h) (time : i≤2)
     (small : x≤5*h+3) (tag : Tagged 2 4 0 i x) :
     (phase 4 0 i x=signAt i ∧ Below 4 (6^h) i x (6^(h-1)-5) (6^h+6)) ∨
     (phase 4 0 i x=signAt (2+i) ∧ Below 4 (6^h) i x (6^(h-1)-13) (6^h)) := by
@@ -56,7 +56,7 @@ theorem signatures (law : Delay) (hh : 22≤h) (time : i≤2)
   let I := 6^(h-1)-432
   have eq : I+432=6^(h-1) := by unfold I;omega
   have m := (lastBoundary hh eq).div
-  obtain ⟨v,lim,p,r⟩ := reachLast law hh eq time small tag
+  obtain ⟨v,lim,p,r⟩ := reachLast hh eq time small tag
   have a : phase 4 0 i x=signAt (0+i) ∨ phase 4 0 i x=signAt (2+i) := by
     unfold Tagged side at tag
     rcases (show i=0 ∨ i=1 ∨ i=2 by omega) with rfl|rfl|rfl <;>

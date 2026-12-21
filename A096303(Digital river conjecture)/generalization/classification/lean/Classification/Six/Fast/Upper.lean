@@ -54,7 +54,7 @@ theorem origin (hh : 22≤h) (before : C<6^(h-1)) (near : 6^(h-1)≤C+6^m)
     intro z hz;have := inject hh before near hz;omega
   rwa [← eq] at g
 
-theorem descend {r : Nat} (law : Delay) (hh : 22≤h) (hr : 19≤r) (level : r≤h-1)
+theorem descend {r : Nat} (hh : 22≤h) (hr : 19≤r) (level : r≤h-1)
     (early : i≤2) (low : x≤5*h+3) (tag : Tagged 2 4 0 i x) :
     let J := 6^(h-1)-6^r
     To i x J (6*J+6^r) (6*J+(5*r+8)) := by
@@ -77,9 +77,9 @@ theorem descend {r : Nat} (law : Delay) (hh : 22≤h) (hr : 19≤r) (level : r�
     rw [e]
     have a := Nat.mul_le_mul_right (6^r) ht
     apply origin hh (by omega) (m:=r+1) (by rw [Nat.pow_succ'];omega)
-      (Nat.dvd_add div (Nat.dvd_mul_left _ _)) (by omega) (by omega) (word law hr)
+      (Nat.dvd_add div (Nat.dvd_mul_left _ _)) (by omega) (by omega) (word hr)
   have block := concat (r:=6*6^r) (by omega) family
-  have prev := descend (r:=r+1) law hh (by omega) (by omega) early low tag
+  have prev := descend (r:=r+1) hh (by omega) (by omega) early low tag
   have enter : C≤i → x≤6*C+(5*r+13) := by
     intro le
     by_cases base : r+1=h-1

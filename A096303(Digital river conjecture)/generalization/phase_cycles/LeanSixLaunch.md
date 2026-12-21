@@ -10,15 +10,15 @@ The phase sets are $A=\{1,4\}$ and $B=\{2,3\}$.
 entry at clock 0, 1 or 2 reaches $6T$ by clock $T+2$ without a negative state,
 for every positive multiple $T$ of 36. This is [Fast.six](../classification/lean/Classification/Six/Fast/Speed.lean).
 
-**Conditional first passage.** Use the following hypothesis, called
-[Fast.Delay](../classification/lean/Classification/Six/Fast/Word.lean).
+**First passage.** The [cell argument](LeanSixCells.md) proves
+[Fast.delay](../classification/lean/Classification/Six/Fast/Word.lean).
 For every $r\ge19$, a coefficient-four upper comparison in $B$ starting at any
 nonnegative clock with height at most $5r+13$ stays below $6^{r+1}$ through
 clock $19\cdot6^{r-2}$. An upper comparison permits an inequality in the update,
 with exact phase doubling.
 
 Take $h\ge22$, $P=6^h$, $Q=P/6$, $c=4$, $p\in B$, initial clock at most two
-and initial height at most $5h+3$. Under this hypothesis the
+and initial height at most $5h+3$. Then the
 [first passage theorem](../classification/lean/Classification/Six/Fast/Exact.lean) gives
 
 | $p$ | First output clock at or above $P$ | Output |
@@ -26,8 +26,8 @@ and initial height at most $5h+3$. Under this hypothesis the
 | 2 | $Q-13$ | $P$ |
 | 3 | $Q-5$ | $P+6$ |
 
-The cost hypothesis remains to be proved in Lean. The following proof separates
-its use from the exact local computations.
+Both rows are proved in Lean. Its phase variable is the negative of the
+unnormalized residue used here.
 
 ## Speed six
 
@@ -64,7 +64,7 @@ boundary cannot exceed the final target before the hit. This proves the speed bo
 
 ## Approaching the last 432 clocks
 
-For $L=6^r$ the cost hypothesis excludes height $6L$ through $19L/36$.
+For $L=6^r$ the cost bound excludes height $6L$ through $19L/36$.
 After that clock every two-digit prefix has sum at least four.
 The excess over $6L$ has effective coefficient at most one in $B$.
 The [floor and return estimates](LeanSixReduction.md) apply on each remaining
@@ -106,7 +106,7 @@ satisfies $u+d\bmod5\in A$.
 
 The [initial step](../classification/lean/Classification/Six/Fast/Initial.lean)
 produces a comparison input at clock zero or one with height at most $5h+3$.
-Under the delay hypothesis the initial shifted residue 1 leads to phase 3
+The initial shifted residue 1 leads to phase 3
 and the residue 4 to phase 2. At each crossing remove $P$ from the height
 and keep the input clock. The [post-crossing calculation](../classification/lean/Classification/Six/Fast/Landing.lean)
 uses $5h=5\cdot6^l+55$ to obtain the physical points
@@ -123,10 +123,9 @@ The next hit at $2Q$ has height $P+7$. After resetting and advancing
 two steps, the path is at $X(2Q+1,11)$.
 
 The [integrated reduction](../classification/lean/Classification/Six/Fast/Launch.lean)
-has two hypotheses. The first is the delay estimate above. The second,
-`Fast.Join`, requires that $X(Q,9)$ and $X(2Q+1,11)$ meet under $T_d$
+has one remaining hypothesis. `Fast.Join` requires that $X(Q,9)$ and $X(2Q+1,11)$ meet under $T_d$
 before leaving the suffix for arbitrarily large $l$. They may use different times.
-Under these hypotheses the only distinction between the two meeting classes
+Under this hypothesis the only distinction between the two meeting classes
 is divisibility of the shifted start by five.
 
 The [independent checks](verify_six_fast.py) recompute the finite reverse,

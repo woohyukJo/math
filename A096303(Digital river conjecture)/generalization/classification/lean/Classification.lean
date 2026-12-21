@@ -1,4 +1,5 @@
 import Classification.Six.Fast.Launch
+import Classification.Six.Unit.Speed
 import Classification.Decimal.Front.Wide
 import Classification.Decimal.Complete
 import Classification.OctalComplete

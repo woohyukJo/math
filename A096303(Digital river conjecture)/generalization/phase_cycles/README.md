@@ -51,7 +51,9 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanSixReduction](LeanSixReduction.md) gives the upper bounds and a common carry reducing all nonzero starts in a bounded range to offsets of shifted residue 1 or 4.
 
-[LeanSixLaunch](LeanSixLaunch.md) proves a speed-six lower bound. The exact first passage assumes a delay inequality. The global criterion also requires a meeting of the resulting two trajectories.
+[LeanSixLaunch](LeanSixLaunch.md) proves a speed-six bound and the exact first passage. The remaining condition is the meeting of the two trajectories.
+
+[LeanSixCells](LeanSixCells.md) gives the clock budget for the first passage and finite-horizon upper bounds at coefficients one and two. The [integer reconstruction](verify_six_cells.py) reproduces all three packed tables.
 
 ## Arbitrary bases, without local test hypotheses
 

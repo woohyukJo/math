@@ -339,13 +339,13 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 [영문 증명](../../phase_cycles/LeanSixLaunch.md)과 [환원 정리](Classification/Six/Fast/Launch.lean)를 참조한다. `Six.Fast.six`는 계수 4∼7, 0이 아닌 모든 위상에서 36의 배수인 양의 T에 대해 시각 0∼2의 임의의 비음수 진입으로부터 시각 T+2까지 6T에 도달함을 증명한다.
 
-`Six.Fast.signatures`와 `Six.Fast.launch`는 `Six.Fast.Delay`를 가정한다. `Six.Fast.criterion`은 이 가정과 `Six.Fast.Join`을 사용한다. 두 번째 조건은 h=6^l+11인 임의로 큰 척도에서 (Q,9)와 (2Q+1,11)에 해당하는 실제 궤도가 접미부를 떠나기 전에 만난다는 것이다.
+[셀 비용 증명](../../phase_cycles/LeanSixCells.md)으로 `Six.Fast.delay`를 증명했다. `Six.Fast.signatures`와 `Six.Fast.launch`에 지연 가정이 남아 있지 않다. `Six.Fast.criterion`에는 h=6^l+11인 임의로 큰 척도에서 (Q,9)와 (2Q+1,11)에 해당하는 실제 궤도가 접미부를 떠나기 전에 만난다는 `Six.Fast.Join`만 남았다. `Six.Unit.speed`는 계수와 위상 라벨이 모두 1 또는 모두 2일 때 h≥38, 초기 높이 ≤20h인 비교 경로의 높이가 시각 j≤6^h에서 j+2·6^(h−8)+4 이하임을 보인다.
 
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 956건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 1008건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
