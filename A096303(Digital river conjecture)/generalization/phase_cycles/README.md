@@ -61,6 +61,8 @@ The [exit](SixExit.md), [forward](SixForward.md) and [fixed gap](SixGap.md) esti
 
 [LinearComparison](LinearComparison.md) proves a uniform $O(H+n)$ peak for each fixed coefficient using digit weights. [BoundedRepetitions](BoundedRepetitions.md) bounds the number of repeated rows in a physical block by a constant. These sharpen the earlier iterated-logarithm estimates in [RowSpeed](RowSpeed.md). For exact increasing comparisons, [LimitPaths](LimitPaths.md) shows that at every point of positive finite derivative, a limiting graph has tangent slope $b^j$ and intercept in $\mathbb Z[1/b]$.
 
+[CriticalSpeed](CriticalSpeed.md) identifies an attained fastest power of $b$ at the first coefficient admitting growth on the scale of the clock. It also proves that the last passage through a level with finitely many digits occurs at a time with finitely many digits. [DepartureTimes](DepartureTimes.md) applies this to actual rivers, with an explicit digit sum budget for each limiting row departure.
+
 [AnyStride](AnyStride.md) gives a reverse estimate with error $O(H b^{-\gamma\sqrt{\log_b H}})$ for $0<\gamma<\sqrt{2/(b-1)}$, a quadratic upper bound on the logarithm of the peak as the coefficient grows, and a large-coefficient crossing lemma. These estimates allow any fixed positive integer stride.
 
 [BalancedPrefixes](BalancedPrefixes.md) reverses the order of all $p$-digit words with an extra $O_b(\sqrt p)$ digits and digit sum. Controlling the lengths also at intermediate prefixes costs $O_b(\sqrt{p\log(2+p)})$. [SquareRootReturn](SquareRootReturn.md) uses this tree to improve the exponent overhead for the forward return and to give $a^2/\log(2+a)\ll\log_b R_a(1)\ll a^2$ as $a\to\infty$ for every fixed positive integer stride.
