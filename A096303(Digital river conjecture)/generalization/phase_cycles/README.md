@@ -10,7 +10,9 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 
 [LeanSides](LeanSides.md) establishes the early passage at coefficient three and isolates the remaining side conditions for the two octal labels.
 
-[LeanQuartic](LeanQuartic.md) proves the coefficient-four delay and the small-input and repeat cases at coefficient five. The first label still requires a disjunction at clock $2Q$. The second still requires both hypotheses in LeanSides.
+[LeanQuartic](LeanQuartic.md) proves the coefficient-four delay and the small-input and repeat cases at coefficient five. At this stage the first label requires a disjunction at clock $2Q$.
+
+[LeanHigh](LeanHigh.md) proves the large-input case at coefficient five. On $(1,2,4)$ the remaining condition is to exclude an open interval at clock $2Q$. On $(3,6,5)$ both conditions of LeanSides remain.
 
 ## Arbitrary bases, without local test hypotheses
 

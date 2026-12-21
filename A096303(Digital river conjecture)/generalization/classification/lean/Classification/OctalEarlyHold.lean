@@ -19,14 +19,16 @@ private theorem boundaryDigits (t m : Nat) (ht : 0<t) :
 /-- In these three transfers the clock has one extra free digit.
     The difference of the two left digit sums is exactly two, so
     the coefficient-three comparison gives reverse coefficient -1. -/
-theorem hold (hm : 4≤m)
-    (pair : p=8 ∧ q=13 ∨ p=16 ∧ q=28 ∨ p=8 ∧ q=20)
-    (time : i≤p*8^m) (since : p*8^m≤i+5*8^m) (top : q*8^m≤x) :
+theorem holdWide (hm : 3≤m)
+    (pair : p=8 ∧ q=13 ∨ p=16 ∧ q=28 ∨ p=8 ∧ q=20 ∨ p=16 ∧ q=84)
+    (time : i≤p*8^m) (since : p*8^m≤i+8*8^m) (top : q*8^m≤x) :
     ∃ y, (q-1)*8^m≤y ∧ Path 3 i x (p*8^m) y := by
   obtain ⟨V,S,f,ctl⟩ := control (m+1) (by omega)
   have b := ctl.cap
   have size : V<8^m := by
     have := ctl.nine
+    by_cases d : m=3
+    · subst m;omega
     by_cases e : m=4
     · subst m;omega
     have g : 300*m+600<8^m := Reverse.growth O m (by omega)
@@ -38,8 +40,8 @@ theorem hold (hm : 4≤m)
     rw [Nat.pow_succ',Nat.mul_comm 8,Nat.mul_comm p]
     exact Nat.mul_dvd_mul_left _ (by omega : 8 ∣ p)
   have weights : O.s (p-1)≤8 ∧ O.s (p-1)=O.s (q-1)+2 := by
-    rw [digit (x:=p-1) (by omega),digit (x:=q-1) (by omega),sum,sum]
-    omega
+    rcases pair with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;>
+      rw [digEq _ (by decide),digEq _ (by decide)] <;> decide
   suffices go : ∀ n t z, t+n=p*8^m → n≤8^(m+1) → q*8^m≤z+1+f n →
       ∃ y, (q-1)*8^m≤y ∧ Path 3 t z (p*8^m) y from
     go (p*8^m-i) i x (by omega) (by rw [Nat.pow_succ];omega) (by omega)
@@ -70,5 +72,11 @@ theorem hold (hm : 4≤m)
     have step : y+O.s t=z+O.s z+3 := by unfold y;omega
     obtain ⟨v,h,g⟩ := ih (t+1) y (by omega) (by omega) (by omega)
     exact ⟨v,h,.step step g⟩
+
+theorem hold (hm : 4≤m)
+    (pair : p=8 ∧ q=13 ∨ p=16 ∧ q=28 ∨ p=8 ∧ q=20)
+    (time : i≤p*8^m) (since : p*8^m≤i+5*8^m) (top : q*8^m≤x) :
+    ∃ y, (q-1)*8^m≤y ∧ Path 3 i x (p*8^m) y := by
+  exact holdWide (by omega : 3≤m) (by omega) time (by omega) top
 
 end Classification.Octal.Early

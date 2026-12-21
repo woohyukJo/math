@@ -10,7 +10,7 @@ try {
         $report += $out
     }
     $lines = @($report | Where-Object { $_ -match "depends on axioms:" })
-    if ($lines.Count -ne 280) { throw "Incomplete audit" }
+    if ($lines.Count -ne 300) { throw "Incomplete audit" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -282,7 +282,27 @@ try {
                          "Classification.Octal.GateBound.fifthOutput",
                          "Classification.Octal.GateBound.fifthRepeat",
                          "Classification.Octal.GateBound.sideOne",
-                         "Classification.Octal.GateBound.fromRemaining")) {
+                         "Classification.Octal.GateBound.fromRemaining",
+                         "Classification.Octal.Early.holdWide",
+                         "Classification.Octal.Early.transferTwo",
+                         "Classification.Octal.Speed.remainingTwice",
+                         "Classification.Octal.Speed.advanceTwice",
+                         "Classification.Octal.Speed.twice",
+                         "Classification.Octal.High.localTwo",
+                         "Classification.Octal.High.legTwo",
+                         "Classification.Octal.High.quick",
+                         "Classification.Octal.High.hold",
+                         "Classification.Octal.High.recover",
+                         "Classification.Octal.High.start",
+                         "Classification.Octal.High.base",
+                         "Classification.Octal.High.extend",
+                         "Classification.Octal.High.copy",
+                         "Classification.Octal.High.raise",
+                         "Classification.Octal.High.finalLeg",
+                         "Classification.Octal.High.jump",
+                         "Classification.Octal.GateBound.highAtTwo",
+                         "Classification.Octal.GateBound.fifthLaw",
+                         "Classification.Octal.GateBound.fromGap")) {
         if (!($lines | Where-Object { $_.StartsWith("'$name' depends on axioms:") })) {
             throw "Missing axiom report for $name"
         }

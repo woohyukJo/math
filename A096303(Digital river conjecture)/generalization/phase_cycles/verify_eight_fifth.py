@@ -42,17 +42,23 @@ def main():
                 if x < 0:
                     break
             check(x < 0)
-    for p in (3, 5, 6):
-        x = 6*4096-5*35
-        for t in range(3*4096):
-            u = x+(p+t-x-2) % 7
-            x = min(y+s[y] for y in range(u,u+s[u]+1,7))+3-s[t]
-            p = p*2 % 7
-            check(x >= 0)
-            if x >= 65536:
-                break
-        check(x >= 65536)
-        print("base", t+1, x)
+    # Check both the paper threshold and the smaller Lean induction.
+    # Beyond u+s[u], the position alone exceeds the candidate at u.
+    for name, start, target, limit in (
+        ("paper", 6*4096-5*35, 65536, 10753),
+        ("Lean", 6*512-9*7*3, 8192, 963),
+    ):
+        for phase in (3, 5, 6):
+            x, p = start, phase
+            for t in range(limit):
+                u = x+(p+t-x-2) % 7
+                x = min(y+s[y] for y in range(u,u+s[u]+1,7))+3-s[t]
+                p = p*2 % 7
+                check(x >= 0)
+                if x >= target:
+                    break
+            check(x >= target)
+            print(name, "base", phase, t+1, x)
     from fractions import Fraction
     r = Fraction(13,14)
     check(Fraction(88,100)*sum(r**i for i in range(4,8))/r > 1+r)

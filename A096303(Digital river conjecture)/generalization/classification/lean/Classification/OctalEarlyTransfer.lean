@@ -6,13 +6,13 @@ open Ascend
 variable {m p q i j x r V : Nat}
 
 private def Match (p q : Nat) :=
-  p=3 ∧ q=8 ∨ p=9 ∧ q=16 ∨ p=12 ∧ q=24 ∨ p=1 ∧ q=8 ∨ p=4 ∧ q=16
+  p=3 ∧ q=8 ∨ p=9 ∧ q=16 ∨ p=12 ∧ q=24 ∨ p=1 ∧ q=8 ∨ p=4 ∧ q=16 ∨ p=2 ∧ q=64 ∨ p=3 ∧ q=16 ∨ p=2 ∧ q=8
 
 private theorem digits (pair : Match p q) :
     1≤p ∧ 1≤q ∧ O.s (p-1)≤4 ∧ O.s (p-1)+7≤O.s (q-1)+3 ∧
     O.s p+7≤O.s (q-1)+3 := by
   have lp : p≤12 := by unfold Match at pair;omega
-  have lq : q≤24 := by unfold Match at pair;omega
+  have lq : q≤64 := by unfold Match at pair;omega
   rw [digit (by omega : p-1<64),digit (by omega : q-1<64),digit (by omega : p<64)]
   unfold sum
   unfold Match at pair
@@ -60,17 +60,17 @@ private theorem backwards (pair : Match p q) (time : i+1+j=p*8^m)
   rw [a,e,b]
   omega
 
-private theorem last (hm : 4≤m) (pair : Match p q)
+private theorem last (hm : 3≤m) (pair : Match p q)
     (room : V<8^m) (le : q*8^m≤x+1+V)
     (post : ∀ u≤V, ∀ z : Nat, z+(7*m+7)≤u+O.s u → z+O.s z+1<7*m+7) :
-    ∃ t y, t≤3 ∧ q*8^m≤y ∧ Path 3 (p*8^m) x (p*8^m+t) y := by
+    ∃ t y, t≤2 ∧ q*8^m≤y ∧ Path 3 (p*8^m) x (p*8^m+t) y := by
   let C := p*8^m
   let B := q*8^m
   by_cases done : B≤x
   · exact ⟨0,x,by decide,done,.refl _ _⟩
   obtain ⟨_,hq,_,_,budget⟩ := digits pair
   have size : 8*8^m≤B := Nat.mul_le_mul_right _ (by unfold Match at pair;omega : 8≤q)
-  have big : 4096≤8^m := O.pow_mono hm
+  have big : 512≤8^m := O.pow_mono hm
   change B≤x+1+V at le
   let u := B-1-x
   have hu : u≤V := by change B≤x+1+V at le;unfold u;omega
@@ -95,17 +95,17 @@ private theorem last (hm : 4≤m) (pair : Match p q)
   have eq : w+O.s (C+1)=y+O.s y+3 := by unfold w;omega
   exact ⟨2,w,by decide,high,.step step (.step eq (.refl _ _))⟩
 
-theorem transfer {m p q i x : Nat} (hm : 4≤m)
-    (pair : p=3 ∧ q=8 ∨ p=9 ∧ q=16 ∨ p=12 ∧ q=24 ∨ p=1 ∧ q=8 ∨ p=4 ∧ q=16)
+theorem transferTwo {m p q i x : Nat} (hm : 3≤m)
+    (pair : p=3 ∧ q=8 ∨ p=9 ∧ q=16 ∨ p=12 ∧ q=24 ∨ p=1 ∧ q=8 ∨ p=4 ∧ q=16 ∨ p=2 ∧ q=64 ∨ p=3 ∧ q=16 ∨ p=2 ∧ q=8)
     (time : i≤p*8^m) (since : p/8*8*8^m≤i) (top : q*8^m≤x) :
-    ∃ t y, t≤3 ∧ q*8^m≤y ∧ Path 3 i x (p*8^m+t) y := by
+    ∃ t y, t≤2 ∧ q*8^m≤y ∧ Path 3 i x (p*8^m+t) y := by
   obtain ⟨V,room,rev,post⟩ := Fast.fastBand m (by omega)
   obtain ⟨f,g⟩ := rev (-7) (by decide)
   obtain ⟨_,hq,low,pre,_⟩ := digits (show Match p q from pair)
   have size : 8^m≤q*8^m := Nat.le_mul_of_pos_left _ hq
-  have big : 4096≤8^m := O.pow_mono hm
+  have big : 512≤8^m := O.pow_mono hm
   suffices run : ∀ n l v, l+n=p*8^m → p/8*8*8^m≤l → q*8^m≤v+1+f n →
-      ∃ t y, t≤3 ∧ q*8^m≤y ∧ Path 3 l v (p*8^m+t) y from
+      ∃ t y, t≤2 ∧ q*8^m≤y ∧ Path 3 l v (p*8^m+t) y from
     run (p*8^m-i) i x (by omega) since (by omega)
   intro n
   induction n with
@@ -136,5 +136,18 @@ theorem transfer {m p q i x : Nat} (hm : 4≤m)
     have step : w+O.s l=v+O.s v+3 := by unfold w;omega
     obtain ⟨t,y,lim,high,path⟩ := ih (l+1) w (by omega) (by omega) (by omega)
     exact ⟨t,y,lim,high,.step step path⟩
+
+theorem transfer {m p q i x : Nat} (hm : 4≤m)
+    (pair : p=3 ∧ q=8 ∨ p=9 ∧ q=16 ∨ p=12 ∧ q=24 ∨ p=1 ∧ q=8 ∨ p=4 ∧ q=16)
+    (time : i≤p*8^m) (since : p/8*8*8^m≤i) (top : q*8^m≤x) :
+    ∃ t y, t≤3 ∧ q*8^m≤y ∧ Path 3 i x (p*8^m+t) y := by
+  obtain ⟨t,y,l,h,r⟩ := transferTwo (by omega : 3≤m) (p:=p) (q:=q) (by
+    rcases pair with h|h|h|h|h
+    · exact .inl h
+    · exact .inr (.inl h)
+    · exact .inr (.inr (.inl h))
+    · exact .inr (.inr (.inr (.inl h)))
+    · exact .inr (.inr (.inr (.inr (.inl h))))) time since top
+  exact ⟨t,y,by omega,h,r⟩
 
 end Classification.Octal.Early

@@ -203,13 +203,19 @@ Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했�
 
 [증명과 수치](../../phase_cycles/LeanQuartic.md)는 위 네 조건 중 `FourthDelay`를 h≥74에서 증명한다. `Classification/Quartic/`에 관련 모듈을 모았다. 13/14 가중치로 첫 진입 비용과 위상을 보존한다. 초기 빌드에서 Start와 Full의 커널 계산에 시간이 걸린다.
 
-`Octal.GateBound.fromRemaining`의 가정은 `FifthLaw`와 `SideThree`이다. (1,2,4)의 첫 블록에서 시각 2Q의 모든 값이 4L+8^(h−17) 이하이거나 [2Q,P)에 반복이 있으면 h≥80에서 다음 블록의 입력 조건이 성립한다. 이 양자택일 자체와 (3,6,5)의 두 조건은 남아 있다.
+`Octal.GateBound.fromRemaining`의 가정은 `FifthLaw`와 `SideThree`이다. (1,2,4)의 첫 블록에서 시각 2Q의 모든 값이 4L+8^(h−17) 이하이거나 [2Q,P)에 반복이 있으면 h≥80에서 다음 블록의 입력 조건이 성립한다. 아래 단계에서 큰 입력을 처리해 이 양자택일을 중간 구간의 배제로 환원한다.
+
+### 계수 5의 큰 입력과 남은 열린 구간
+
+[큰 입력의 귀납](../../phase_cycles/LeanHigh.md)은 작은 규모의 도달 뒤 계수 2 구간을 한 번 더 사용한다. `Octal.High.all`의 기초 사례는 m=3에서 세 위상을 최대 963걸음 전개한다. `Octal.GateBound.highAtTwo`는 h≥80에서 2Q의 높이가 6L−35(h−2) 이상이면 [2Q,5Q)에 반복이 있음을 보인다.
+
+`Octal.GateBound.fromGap`은 (1,2,4)의 `GapLaw`와 (3,6,5)의 `SideThree`를 가정한다. 전자는 2Q에서 4L+8^(h−17)보다 크고 6L−35(h−2)보다 작은 값이 없다는 조건이다. 다음 작업은 [반복 시각](../../phase_cycles/EightTiming.md)과 [지연](../../phase_cycles/EightLag.md)을 이용해 이 구간을 배제하는 것이다.
 
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 280건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 300건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
