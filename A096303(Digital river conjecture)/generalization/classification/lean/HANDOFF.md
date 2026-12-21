@@ -189,11 +189,21 @@ Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했�
 `Octal.Fast.speed`는 계수 4에서 두 순환에 대해 각각 4걸음, 2걸음의 지연을 허용한 속도 하한을 준다.
 `Octal.GateBound.fourthQuiet`는 물리 라벨 (1,2,4)에 대해 첫 블록의 출력 범위 `FourthInput`과 초기 지연 `FourthDelay`를 가정한다.
 
+### 두 순환의 남은 조건
+
+[두 순환의 조건 정리](../../phase_cycles/LeanSides.md)와 `Octal.GateBound.fromSides`를 참조한다.
+`Octal.Early.jump`는 h≥64에서 계수 3의 허용 비교가 8^(h−2)−14h 이상에서 시작하면 시각 2Q까지 P에 도달함을 증명한다. 초기 시각 0∼3에서 시각 3Q까지 도달하는 귀납을 거친다.
+
+- 물리 라벨 (1,2,4)에서는 `SideOne`이 첫 블록의 `FourthInput`과 `FourthDelay`를 요구한다.
+- 물리 라벨 (3,6,5)에서는 `SideThree`가 첫 블록 시각 Q의 `SplitAtQ`와 계수 3의 `ThirdDelay`를 요구한다.
+
+이 네 조건은 전체 분류를 위한 충분조건이며 현재 조건부 정리의 가정이다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 242건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 260건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+8진법의 [두 순환별 충분조건](phase_cycles/LeanSides.md)에서 계수 3의 조기 도달 귀납이 통과했다. 현재 [조건부 분류 정리](classification/lean/Classification/OctalSides.lean)는 두 순환 각각에 대해 첫 블록의 상태 제한 한 가지와 도달 지연 한 가지를 요구한다.
+
 두 번째 블록에서 [반복 시각을 제한하는 정리](phase_cycles/LeanFourth.md)가 Lean을 통과했다. 물리 라벨 (1,2,4)에서는 첫 블록의 출력 범위와 계수 4의 조기 도달 배제가 충분하다.
 
 [유한 격자의 시간 하한](phase_cycles/LeanGrid.md)이 Lean을 통과했다. 두 순환 모두에서 계수 a+1의 한 거듭제곱 구간 상계와 큰 입력의 지연을 극한 없이 얻었다.

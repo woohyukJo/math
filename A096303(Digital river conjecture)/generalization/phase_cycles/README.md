@@ -8,6 +8,8 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 
 [LeanFourth](LeanFourth.md) places a sufficient repeat by combining the grid estimates with a coefficient-four speed bound. The input and early delay conditions remain hypotheses.
 
+[LeanSides](LeanSides.md) establishes the early passage at coefficient three and isolates the remaining side conditions for the two octal labels.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
