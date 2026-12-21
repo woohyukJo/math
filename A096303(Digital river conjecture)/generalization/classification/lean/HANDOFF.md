@@ -36,6 +36,8 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 `Reduction.lean`의 `octalLower`, `decimalLower`는 각 이동량에서 서로 만나지 않는 양의 시작점 세 개가 존재함을 증명한다.
 `decimalNecessary`는 10진법에서 합류하면 두 이동값과 9의 최대공약수가 같음을 보인다.
 
+8진법은 [최종 정리](Classification/OctalOne.lean)의 `octalOneIff`까지 확인했다. (1,2,4)에 속하는 출발점의 합류 판정은 무조건 성립한다.
+
 ### 네 블록을 이용하는 충분조건
 
 `Gate.lean`은 경계 직전의 한 블록을 이용한 오차 추정과 나머지의 이동을 처리한다.
@@ -49,7 +51,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `Octal.GateBound.fromQuiet` | 두 번째 블록에서 `NoMiddleRepeats second 1`과 `NoMiddleRepeats first 3` |
+| `Octal.fromThird` | (3,6,5)의 `SideThree`만 남았다. `SplitAtQ`와 `ThirdDelay` 두 조건이다. |
 | `decimalFromBlocks` | 끝 계수 2에서 법 9의 단위원에 대한 `Blocks`, (3,6)에 대한 `OneLabel` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
@@ -118,7 +120,7 @@ I = P−8192라 할 때 허용된 양의 비교 경로의 시각 j≤I에서 높
 [영문 증명](../../phase_cycles/LeanUpper.md)의 두 후보 공식과 길이 4096의 상한 계산을 Lean 커널로 검증했다. `Envelope.weak`는 계수가 a−1 이하일 때의 진입 한도 140을 처리하고 `Envelope.longFloor`가 임의의 큰 거듭제곱 한도로 확장한다.
 `Envelope.upper`는 아래 지연 가정을 받아 앞서 요구한 세 상한을 모두 보인다.
 
-중간 충분조건은 `Octal.fromLaws`에 명시되어 있다. 두 순환 각각에서 다음 두 조건이 남아 있다.
+중간 충분조건은 `Octal.fromLaws`에 명시되어 있다. 이 단계는 두 순환 각각에 다음 두 조건을 요구한다.
 
 - `Envelope.DelayLaw a`는 k≥10일 때 임의의 허용 시작 시각에서 높이 8^(k−7) 이하로 출발하면 시각 4097·8^(k−5)까지 8^k에 도달하지 않는다는 조건이다. 위상은 정확히 두 배가 되고 증가는 상한 부등식을 만족해야 한다.
 - `EntryLaw`는 앞선 세 블록 통과 후의 조건이다. 앞서 `Earlier`에 쓰였던 M을 8^(h−8)로 고정한다.
@@ -176,7 +178,7 @@ u≤P/8+49h 또는 P≤u+8^⌊h/2⌋임을 증명해야 한다. 이 조건을 �
 [공통 구간 환원](../../phase_cycles/LeanQuiet.md)에서 `Octal.GateBound.fromQuiet`는 두 순환의 `NoMiddleRepeats`를 가정한다.
 Q = P/8일 때 첫 블록을 통과한 모든 허용 입력에 대해 두 번째 블록의 행 i가 Q+2 ≤ i < 2Q+8^(h−8)인 동안 반복이 없다는 조건이다.
 Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했다.
-`quietTransfer`가 이 조건에서 `FirstTwo`의 오차 범위를 증명한다. 두 순환에서 이 구간의 반복을 실제로 배제하는 증명은 아직 남아 있다.
+`quietTransfer`가 이 조건에서 `FirstTwo`의 오차 범위를 증명한다. 아래에서 (1,2,4)에 대해 이 구간의 반복을 배제한다. (3,6,5)는 두 가지 충분조건으로 환원했다.
 
 ### 8진법의 유한 격자와 구간 비용
 
@@ -209,7 +211,7 @@ Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했�
 
 [큰 입력의 귀납](../../phase_cycles/LeanHigh.md)은 작은 규모의 도달 뒤 계수 2 구간을 한 번 더 사용한다. `Octal.High.all`의 기초 사례는 m=3에서 세 위상을 최대 963걸음 전개한다. `Octal.GateBound.highAtTwo`는 h≥80에서 2Q의 높이가 6L−35(h−2) 이상이면 [2Q,5Q)에 반복이 있음을 보인다.
 
-`Octal.GateBound.fromGap`은 (1,2,4)의 `GapLaw`와 (3,6,5)의 `SideThree`를 가정한다. 전자는 2Q에서 4L+8^(h−17)보다 크고 6L−35(h−2)보다 작은 값이 없다는 조건이다. 다음 작업은 [반복 시각](../../phase_cycles/EightTiming.md)과 [지연](../../phase_cycles/EightLag.md)을 이용해 이 구간을 배제하는 것이다.
+`Octal.GateBound.fromGap`은 (1,2,4)의 `GapLaw`와 (3,6,5)의 `SideThree`를 가정한다. 전자는 2Q에서 4L+8^(h−17)보다 크고 6L−35(h−2)보다 작은 값이 없다는 조건이다. 이후 단계에서는 [반복 시각](../../phase_cycles/EightTiming.md)과 [지연](../../phase_cycles/EightLag.md)을 이용해 이 구간을 배제한다.
 
 ### 중간 구간에서 지연 정리로의 환원
 
@@ -217,11 +219,19 @@ Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했�
 
 `Octal.Timing.fromLag`는 `LagLaw`와 `SideThree`를 가정한다. 전자는 m=h−2에 대해 계수 4의 경로가 시각 C+2까지 높이 8C에 도달하지 못하면 시각 8^m의 값이 7·8^m 이하라는 명제다. C는 0 이상 8^m 이하인 64의 배수이며, 초기 높이는 7m+19 이하이다.
 
+### (1,2,4) 합류 완료
+
+[지연 정리와 전체 연결](../../phase_cycles/LeanLag.md)을 참조한다. `Classification.octalOneIff`는 임의의 고정 이동량 e와 허용된 시작점 x, y에 대해, x+e의 법 7 나머지가 1, 2, 4 중 하나라면 y+e의 나머지도 이 셋 중 하나일 때에만 두 강이 합류함을 양방향으로 증명한다. 별도 지연 가정이 없다.
+
+관련 모듈은 `Classification/Lag/`에 있다. 512시각의 역방향 표, 3·4차의 짧은 상계, 5·6차의 64걸음 전이, 7∼69차 공통의 17단계 경로를 커널로 검사한다. 70차부터는 기존 18단계 경로를 쓰고, 초기 높이 제한이 커지면 두 차수를 내려가는 귀납을 적용한다.
+
+다음 대상은 (3,6,5)이다. `Octal.fromThird`의 유일한 가정 `SideThree`는 충분히 큰 배치에서 시각 Q의 `SplitAtQ`와 계수 3의 `ThirdDelay`를 요구한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 320건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 350건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

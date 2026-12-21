@@ -25,7 +25,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 4 | $0$과 $(1,2)$ | 정확히 2개. Lean 완료 | 없음 |
 | 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | 공통 통과 비용의 검증을 간소화하고 전체 논증 검토 |
 | 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | 유한 부등식의 간소화와 전체 논증 검토 |
-| 8 | $0$, $(1,2,4)$, $(3,6,5)$ | [증명 후보](phase_cycles/EightMeeting.md)에서 정확히 3개 | 두 순환 논증과 유한 계산 검토 |
+| 8 | $0$, $(1,2,4)$, $(3,6,5)$ | $0$과 $(1,2,4)$는 각각 한 합류류임을 [Lean으로 증명](phase_cycles/LeanLag.md). [증명 후보](phase_cycles/EightMeeting.md)에서 전체 3개 | $(3,6,5)$의 시각 $Q$ 범위 분리 및 계수 3 지연 형식화 |
 | 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | [네 블록 증명 후보](phase_cycles/DecimalMeeting.md)에서 정확히 3개 | 통과 부등식 및 여섯 위상 합류의 검토 |
 
 - **6진법.** [첫 상계](phase_cycles/SixSigned.md) 뒤에 [큰 올림의 위치 선택](phase_cycles/SixCarry.md)과 [접두부 제거](phase_cycles/SixIntervals.md)를 연구했다. 현재 경로는 [첫 통과 시각](phase_cycles/SixFirstExit.md)과 [두 진입값의 고정](phase_cycles/SixLaunch.md)이다. $h=6^l+11$, $P=6^h$, $Q=P/6$, $d=P-5h-4$로 잡으면 충분히 큰 $l$에서 두 대표는 $T_d$의 $(Q+1)P-10$과 $(Q+1)P-8$로 환원된다. 비교 좌표는 9와 7이다. 7 쪽은 속도 6의 정확한 주기적 변위가 확인됐다. [9 쪽의 진행 하계](phase_cycles/SixHalf.md), [통과 비용](phase_cycles/SixWindows.md), [마지막 합류](phase_cycles/SixMeeting.md)를 이어 두 걸음 차이를 얻었다.
@@ -74,7 +74,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-[반복 시각의 제한과 지연 정리로의 환원](phase_cycles/LeanTiming.md)을 Lean으로 증명했다. (1,2,4)는 [계수 4의 지연 정리](phase_cycles/EightLag.md)가 남았고, (3,6,5)는 시각 $Q$에서의 범위 분리와 계수 3의 지연이 남았다. [현재 통합 정리](classification/lean/Classification/OctalTimingLag.lean)는 이 세 조건을 가정한다.
+**법 7의 (1,2,4)가 정확히 한 합류류임을 모든 고정 이동량에서 Lean으로 증명했다.** [영문 증명](phase_cycles/LeanLag.md)과 [최종 정리](classification/lean/Classification/OctalOne.lean)를 참조한다. 8진법 전체에는 (3,6,5)의 시각 $Q$에서의 범위 분리와 계수 3의 지연이 남아 있다. 아래에는 환원 과정을 역순으로 기록한다.
+
+[반복 시각의 제한과 지연 정리로의 환원](phase_cycles/LeanTiming.md)을 Lean으로 증명했다. (1,2,4)는 [계수 4의 지연 정리](phase_cycles/EightLag.md)가 남았고, (3,6,5)는 시각 $Q$에서의 범위 분리와 계수 3의 지연이 남았다. [지연 정리 증명 전의 통합 정리](classification/lean/Classification/OctalTimingLag.lean)는 이 세 조건을 가정한다.
 
 [큰 입력의 귀납](phase_cycles/LeanHigh.md)이 Lean을 통과했다. $P=8^h$, $Q=P/8$, $L=P/512$로 둔다. [양끝 구간 처리 후의 분류 정리](classification/lean/Classification/OctalHighGap.lean)는 여전히 조건부다. (1,2,4)의 시각 $2Q$에서 $4L+8^{h-17}<w<6L-35(h-2)$를 배제해야 한다. (3,6,5)의 조건은 시각 $Q$의 범위 분리와 계수 3의 지연이다.
 
@@ -86,7 +88,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 [유한 격자의 시간 하한](phase_cycles/LeanGrid.md)이 Lean을 통과했다. 두 순환 모두에서 계수 a+1의 한 거듭제곱 구간 상계와 큰 입력의 지연을 극한 없이 얻었다.
 
-8진법에서 현재 필요한 것은 두 순환 각각에 대한 [두 번째 블록의 반복 배제](phase_cycles/LeanQuiet.md)다. $P=8^h$, $Q=P/8$일 때 첫 블록의 출력을 받아 $Q+2\le i<2Q+8^{h-8}$ 동안 같은 행을 반복하지 않아야 한다. 이 조건을 가정한 [전체 분류 정리](classification/lean/Classification/OctalNoMiddle.lean)는 Lean을 통과했다.
+8진법에서 처음 목표로 삼은 것은 두 순환 각각에 대한 [두 번째 블록의 반복 배제](phase_cycles/LeanQuiet.md)다. $P=8^h$, $Q=P/8$일 때 첫 블록의 출력을 받아 $Q+2\le i<2Q+8^{h-8}$ 동안 같은 행을 반복하지 않아야 한다. 이 조건을 가정한 [전체 분류 정리](classification/lean/Classification/OctalNoMiddle.lean)는 Lean을 통과했다.
 
 8진법에서 [구간별 비용 지연 정리](phase_cycles/LeanCell.md)까지 Lean으로 증명했다. [바로 앞 단계의 조건](classification/lean/Classification/OctalGateDelay.lean)은 두 순환 각각의 `FirstTwo`이다. 처음 두 블록을 지난 오차 $u$가 $u\le P/8+49h$ 또는 $P\le u+8^{\lfloor h/2\rfloor}$이면 다음 두 블록과 마지막 합류가 모두 이어진다.
 

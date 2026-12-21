@@ -10,7 +10,7 @@ try {
         $report += $out
     }
     $lines = @($report | Where-Object { $_ -match "depends on axioms:" })
-    if ($lines.Count -ne 320) { throw "Incomplete audit" }
+    if ($lines.Count -ne 350) { throw "Incomplete audit" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -322,7 +322,37 @@ try {
                          "Classification.Octal.Timing.excludeMiddle",
                          "Classification.Octal.Timing.split",
                          "Classification.Octal.Timing.gapLaw",
-                         "Classification.Octal.Timing.fromLag")) {
+                         "Classification.Octal.Timing.fromLag",
+                         "Classification.Octal.Lag.base",
+                         "Classification.Octal.Lag.Upper.sound",
+                         "Classification.Octal.Lag.three",
+                         "Classification.Octal.Lag.four",
+                         "Classification.Octal.Lag.prepaid",
+                         "Classification.Octal.Lag.paid",
+                         "Classification.Octal.Lag.wordSound",
+                         "Classification.Octal.Lag.localWord",
+                         "Classification.Octal.Lag.lookupWord",
+                         "Classification.Octal.Lag.along",
+                         "Classification.Octal.Lag.travel",
+                         "Classification.Octal.Lag.five",
+                         "Classification.Octal.Lag.six",
+                         "Classification.Octal.Lag.trimmed",
+                         "Classification.Octal.Lag.atTwo",
+                         "Classification.Octal.Lag.wait",
+                         "Classification.Octal.Lag.move",
+                         "Classification.Octal.Lag.middle",
+                         "Classification.Octal.Lag.climb",
+                         "Classification.Octal.Lag.prefixBound",
+                         "Classification.Octal.Lag.delayed",
+                         "Classification.Octal.Lag.step",
+                         "Classification.Octal.Lag.uniform",
+                         "Classification.Octal.Lag.lag",
+                         "Classification.Octal.Lag.law",
+                         "Classification.Octal.secondSide",
+                         "Classification.Octal.secondMarks",
+                         "Classification.Octal.fromThird",
+                         "Classification.octalOne",
+                         "Classification.octalOneIff")) {
         if (!($lines | Where-Object { $_.StartsWith("'$name' depends on axioms:") })) {
             throw "Missing axiom report for $name"
         }
