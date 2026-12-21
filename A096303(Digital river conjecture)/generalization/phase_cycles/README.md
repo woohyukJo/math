@@ -51,7 +51,7 @@ For $3,6$ the successful proof keeps the constant $+1$ in the final signed inter
 
 The [exit](SixExit.md), [forward](SixForward.md) and [fixed gap](SixGap.md) estimates feed the [physical reduction](SixReduction.md) and [signed induction](SixSigned.md). For the remaining pair, [SixCarry](SixCarry.md) varies the next drift while keeping both offsets fixed. [SixTail](SixTail.md) strips a common digit string. [SixIntervals](SixIntervals.md) gives whole intervals of exponents with identical outputs and allows digits $2,3,4,5$. All claims about arbitrary depth there fix the depth before taking a sufficiently large scale. [SixFast](SixFast.md) bounds the time of the first row repetition at coefficient 4. This upper time bound does not prescribe the difference of the final repetition counts.
 
-[SixFirstExit](SixFirstExit.md) determines the exact first crossing on the two relevant phases. [SixLaunch](SixLaunch.md) chooses the next exponent to put the two trajectories at comparison values 7 and 9. The former follows an exact periodic displacement at speed six to its next repeat.
+[SixFirstExit](SixFirstExit.md) determines the exact first crossing on the two relevant phases. [SixLaunch](SixLaunch.md) chooses the next exponent to put the two trajectories at comparison values 7 and 9. The former follows an exact periodic displacement at speed six to its next repeat. [SixHalf](SixHalf.md) bounds the time of the next repeat from 9 by a simultaneous induction using [SixLevels](SixLevels.md) and [SixShiftExit](SixShiftExit.md).
 
 ## What can be certified in a fixed base?
 
