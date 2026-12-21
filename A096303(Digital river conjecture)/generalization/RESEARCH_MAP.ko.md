@@ -24,7 +24,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 |---|---|---|---|
 | 4 | $0$과 $(1,2)$ | 정확히 2개. Lean 완료 | 없음 |
 | 6 | $0$과 $(1,2,4,3)$ | 정확히 두 합류류. $5$의 배수 여부로 판정 | [영문 증명](phase_cycles/LeanSixComplete.md)과 [Lean 검증 완료](classification/lean/Classification/Six/Complete.lean) |
-| 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | 유한 부등식의 간소화와 전체 논증 검토 |
+| 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | [계수 1의 첫 통과](phase_cycles/LeanSevenExit.md)까지 Lean 검증. 네 블록의 연결은 진행 중 |
 | 8 | $0$, $(1,2,4)$, $(3,6,5)$ | 정확히 3개. [Lean 완료](classification/lean/Classification/OctalComplete.lean) | 없음 |
 | 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | 정확히 3개 | [전체 판정과 개수](phase_cycles/LeanDecimalComplete.md) Lean 완료 |
 
@@ -73,6 +73,10 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 [FiniteReduction](phase_cycles/FiniteReduction.md)과 [FinitePairs](phase_cycles/FinitePairs.md)는 필요한 유한 검사를 통과한 진법에서 합류류 수를 제한한다. 모든 진법에서 그 검사가 성공하는지는 열려 있다. [주기 2](phase_cycles/OrderTwoReturn.md), [주기 2∼6](phase_cycles/ShortCycles.md), [전형적인 나머지](phase_cycles/TypicalCycles.md), [같은 주기에서 다른 거동](phase_cycles/SparseCycles.md)은 비교식의 조건을 연구한다. 주기만 같다고 동일한 탈출 규칙을 쓸 수는 없다.
 
 ## 5. 현재 연구의 초점
+
+### 7진법 형식화 진행 상황
+
+[계수 1의 첫 통과](phase_cycles/LeanSevenExit.md)를 Lean으로 증명했다. $P=7^h$, $h\ge8$, $i\le x_i<7^{h-4}$에서 위상 2와 4의 첫 통과는 각각 $(P-228,P+4)$와 $(P-186,P+8)$이다. [최종 블록의 합류](phase_cycles/SevenTerminal.md)에 쓰이는 42걸음 차이를 확보했다. [네 블록 전체의 합류](phase_cycles/SevenMeeting.md)는 아직 형식화 중이다.
 
 ### 6진법의 형식 검증 완료
 

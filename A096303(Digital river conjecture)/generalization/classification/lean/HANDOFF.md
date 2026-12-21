@@ -362,11 +362,15 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 [영문 증명](../../phase_cycles/LeanSixComplete.md)의 마지막 귀납은 `Signed.base`에서 시작한다. `Signed.anchorSync`는 지수 (6^259−1)/5에서 필요한 동기화를 증명한다. 이어 `Signed.grow`에서 다음 지수로의 전이와 55를 더한 최종 매개변수를 함께 다룬다. `Signed.closingLaw`와 기존 환원으로 [senaryIff, senaryCount](Classification/Six/Complete.lean)를 얻었다. `Audit.senary`에는 공통 자릿수 재귀식만 남는다.
 
+### 7진법의 정확한 첫 통과
+
+[영문 증명](../../phase_cycles/LeanSevenExit.md)과 [Seven.firstPassage](Classification/Seven/Exact.lean)를 참조한다. h≥8, P=7^h, i≤x<7^(h−4)일 때 계수 1의 비교에서 두 위상의 첫 통과는 각각 (P−228,P+4), (P−186,P+8)이다. `Seven.exit`은 계수 1과 2에서 49의 배수인 임의의 목표까지 도달을 보장한다. 계수 3의 시간 구간과 네 블록의 연결은 남아 있다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 1227건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 1371건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

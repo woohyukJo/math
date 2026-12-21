@@ -18,6 +18,8 @@ There is no negative output before this passage. In particular the two phases ha
 
 The proof reduces the approach to the target to two final blocks of 343 steps. The input heights on these blocks are controlled on both sides, so only seven possible displacements need to be checked in the final calculation. The [terminal application](SevenTerminal.md) uses the resulting fixed difference of 42 steps.
 
+The [Lean version](LeanSevenExit.md) gives explicit hypotheses $h\ge8$ and $i\le x_i<7^{h-4}$, with a cell calculation for the delay.
+
 ## 1. Large blocks
 
 For $r\ge7$ put $L=7^r$. In this section allow the upper inequality in (1) with the same phase rule and fresh entries of size at most $6r+6$. We claim

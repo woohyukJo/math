@@ -6,7 +6,7 @@ Let $s=s_7$ and $T_e(x)=x+s(x)+e$ on $x\ge0$, $x+e>0$, for a fixed integer $e\ge
 $$
  3\mid x+e\quad\Longleftrightarrow\quad 3\mid y+e .
 $$
-In particular $R_7(e)=2$. The argument contains one computational crossing inequality in [SevenWindow](SevenWindow.md), with a [reproducible integer check](verify_seven_window.py). It has not been formalized in Lean.
+In particular $R_7(e)=2$. The argument contains one computational crossing inequality in [SevenWindow](SevenWindow.md), with a [reproducible integer check](verify_seven_window.py). The [coefficient-one first passage](LeanSevenExit.md) has been formalized. The full meeting theorem remains open in Lean.
 
 The necessary condition follows from $T_e(x)+e\equiv 2(x+e)\bmod 6$. Both labels occur. The [zero-label result](../zero_cycle/AlignedZero.md) handles the multiples of three. We prove sufficiency on the remaining label.
 
