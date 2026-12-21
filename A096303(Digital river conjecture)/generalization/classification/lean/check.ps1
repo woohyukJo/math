@@ -10,7 +10,7 @@ try {
         $report += $out
     }
     $lines = @($report | Where-Object { $_ -match "depends on axioms:" })
-    if ($lines.Count -ne 110) { throw "Incomplete audit" }
+    if ($lines.Count -ne 131) { throw "Incomplete audit" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Classification.oddClass",
                          "Classification.Meet.cycle",

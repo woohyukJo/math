@@ -113,11 +113,23 @@ I = P−8192라 할 때 허용된 양의 비교 경로의 시각 j≤I에서 높
 
 `Ascend.retention`과 `Octal.ordinaryOfUpper`가 이 상한과 도달 하한을 결합해 시각 I에서 [I−106,I−1]을 얻는다.
 
+### 8진법 상한을 지연 부등식으로 환원
+
+[영문 증명](../../phase_cycles/LeanUpper.md)의 두 후보 공식과 길이 4096의 상한 계산을 Lean 커널로 검증했다. `Envelope.weak`는 계수가 a−1 이하일 때의 진입 한도 140을 처리하고 `Envelope.longFloor`가 임의의 큰 거듭제곱 한도로 확장한다.
+`Envelope.upper`는 아래 지연 가정을 받아 앞서 요구한 세 상한을 모두 보인다.
+
+현재 충분조건은 `Octal.fromLaws`에 명시되어 있다. 두 순환 각각에서 다음 두 조건이 남아 있다.
+
+- `Envelope.DelayLaw a`는 k≥10일 때 임의의 허용 시작 시각에서 높이 8^(k−7) 이하로 출발하면 시각 4097·8^(k−5)까지 8^k에 도달하지 않는다는 조건이다. 위상은 정확히 두 배가 되고 증가는 상한 부등식을 만족해야 한다.
+- `EntryLaw`는 앞선 세 블록 통과 후의 조건이다. 앞서 `Earlier`에 쓰였던 M을 8^(h−8)로 고정한다.
+
+두 조건의 결합 및 전체 궤도로의 복귀를 증명했다. 지연 부등식 자체와 앞선 세 블록에 대한 진입 조건은 아직 가정이다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 110건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 131건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

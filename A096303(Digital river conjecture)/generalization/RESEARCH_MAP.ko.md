@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+8진법의 [상한 환원](phase_cycles/LeanUpper.md)도 Lean으로 검증했다. 길이 4096의 구간별 계산과 임의의 큰 진입 높이에 대한 귀납을 이용한다. [현재 남은 가정](classification/lean/Classification/OctalLaws.lean)은 두 순환 각각의 지연 부등식과 앞선 세 블록의 진입 오차 조건이다.
+
 8진법에서 [64행 국소 검사](phase_cycles/LeanAscent.md)와 [모든 자릿수의 복귀](phase_cycles/LeanWait.md)를 Lean으로 증명했다. 마지막 두 계수에서 적합한 시작점은 모든 양의 64의 배수 $E$를 시각 $E$까지 도달하거나 넘는다.
 
 10진법 이하의 Lean 형식화를 진행 중이다. 7·8진법과 10진법 단위원에서는 네 연속 블록의 첫 통과와 마지막 합류를 보이면 된다. 경계 배치와 최초 진입 오차 $P+H$, 각 블록의 반복 횟수와 오차 유지, 음수 부분의 $H+o(H)$ 상계를 [공통 Lean 정리](phase_cycles/LeanClock.md)로 증명했다. 마지막 합류에 필요한 더 좁은 구간 추정이 남아 있다. 8진법에서는 [두 순환의 마지막 합류](phase_cycles/LeanOctal.md)와 그 자릿수 배치를 Lean으로 증명했다. [마지막 8192행](phase_cycles/LeanWindow.md)도 Lean으로 검증했다. 이제 [남은 두 추정](classification/lean/Classification/OctalUpperTasks.lean)은 각 순환에서 앞선 세 블록의 진입 오차를 제한하는 일과 마지막 블록에서 $I=P-8192$까지 비교 경로의 높이를 제한하는 일이다. 이 상한으로부터 $[I-106,I-1]$ 진입을 유도하는 단계는 Lean을 통과했다. [진법별 남은 가정](classification/lean/Classification/Reduction.lean)에는 6진법 비영 순환과 10진법의 $(3,6)$도 따로 명시했다.

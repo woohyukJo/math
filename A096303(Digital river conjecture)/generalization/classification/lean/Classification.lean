@@ -1,4 +1,4 @@
-import Classification.OctalUpperTasks
+import Classification.OctalLaws
 
 namespace Classification
 
