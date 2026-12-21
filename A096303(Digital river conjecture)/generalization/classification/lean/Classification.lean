@@ -1,3 +1,4 @@
+import Classification.Six.Exit
 import Classification.Decimal.Front.Wide
 import Classification.Decimal.Complete
 import Classification.OctalComplete

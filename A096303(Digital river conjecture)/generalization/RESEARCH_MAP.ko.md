@@ -23,7 +23,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 진법 | 법 $m$에서의 순환 | 현재 결론 | 마지막 과제 |
 |---|---|---|---|
 | 4 | $0$과 $(1,2)$ | 정확히 2개. Lean 완료 | 없음 |
-| 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | 공통 통과 비용의 검증을 간소화하고 전체 논증 검토 |
+| 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | [도달 하한 완료](phase_cycles/LeanSixExit.md), 상계·첫 통과·비영 순환의 합류가 남음 |
 | 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | 유한 부등식의 간소화와 전체 논증 검토 |
 | 8 | $0$, $(1,2,4)$, $(3,6,5)$ | 정확히 3개. [Lean 완료](classification/lean/Classification/OctalComplete.lean) | 없음 |
 | 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | 정확히 3개 | [전체 판정과 개수](phase_cycles/LeanDecimalComplete.md) Lean 완료 |
@@ -73,6 +73,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 [FiniteReduction](phase_cycles/FiniteReduction.md)과 [FinitePairs](phase_cycles/FinitePairs.md)는 필요한 유한 검사를 통과한 진법에서 합류류 수를 제한한다. 모든 진법에서 그 검사가 성공하는지는 열려 있다. [주기 2](phase_cycles/OrderTwoReturn.md), [주기 2∼6](phase_cycles/ShortCycles.md), [전형적인 나머지](phase_cycles/TypicalCycles.md), [같은 주기에서 다른 거동](phase_cycles/SparseCycles.md)은 비교식의 조건을 연구한다. 주기만 같다고 동일한 탈출 규칙을 쓸 수는 없다.
 
 ## 5. 현재 연구의 초점
+
+**6진법의 도달 하한 네 가지를 한 정리로 증명했다.** 비교 위상 집합 $\{1,4\}$의 계수 1·2와 $\{2,3\}$의 계수 2·3이 대상이다. [영문 증명](phase_cycles/LeanSixExit.md)과 [Lean 정리](classification/lean/Classification/Six/Exit.lean)를 참조한다. 다음에는 상계와 첫 통과 시각을 제어해 비영 순환의 합류에 연결한다. 6·7진법 형식화를 마친 뒤 모든 진법의 합류 판정에 집중한다.
 
 **10진법의 전체 판정과 합류류 세 개를 Lean으로 증명했다.** $x+e>0$, $y+e>0$인 모든 자연수에서 두 궤도가 합류할 필요충분조건은 $\gcd(x+e,9)=\gcd(y+e,9)$이다. $e=0$일 때는 각 양의 정수 $x$가 $\gcd(x,9)$의 강과 만난다. [최종 정리](classification/lean/Classification/Decimal/Complete.lean), [독립 명세](classification/lean/Audit.lean), [영문 증명](phase_cycles/LeanDecimalComplete.md)을 참조한다. 다음 목표는 6·7진법의 형식화를 마친 뒤 모든 진법에 대해 비영 순환의 합류를 증명하는 것이다. 아래의 10진법 기록은 정렬, 상계, 기초 사례의 순서로 쌓아 온 중간 결과다.
 

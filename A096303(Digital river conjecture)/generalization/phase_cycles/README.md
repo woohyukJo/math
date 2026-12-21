@@ -45,6 +45,10 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanDecimalComplete](LeanDecimalComplete.md) completes the signed induction and the decimal classification. For every fixed drift, the meeting classes are exactly the three gcd values with nine.
 
+## Base six formalization
+
+[LeanSixExit](LeanSixExit.md) proves a common aligned exit theorem for four comparison modes. It gives a lower bound on the height attained by each target clock.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
@@ -59,7 +63,7 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 | Base | Result for every fixed $e$ | What remains |
 |---|---|---|
-| 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the joint finite cost inequality. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
+| 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | The [aligned exit theorem](LeanSixExit.md) is formalized. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
 | 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | Review the four blocks and the finite inequality. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
 | 8 | $R_8(e)=3$ for every fixed drift, [proved in Lean](LeanCubic.md). | [Original argument](EightMeeting.md) and [formal statements](../classification/lean/Classification/OctalComplete.lean) |
 | 10 | $R_{10}(e)=3$ | [All three cycles](LeanDecimalComplete.md) and the count are formalized. |

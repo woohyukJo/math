@@ -323,11 +323,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 `Decimal.PairCycle.Sync.smallFinish`가 두 번째 기초 사례와 큰 척도에서 공통으로 쓰는 마지막 상계를 증명한다. `Sync.replay`가 작은 점화식을 복사하고 `Sync.cofinal`로 임의로 큰 척도를 얻었다. `Decimal.signedClocks`가 이전의 `Sort.Cofinal` 가정을 증명해 `decimalThree`로 (3,6) 순환 전체를 합쳤다. 아래의 검사는 이 최종 결과들과 조건부 중간 정리를 모두 포함한다.
 
+### 6진법 네 도달 하한 통합
+
+[36행 도달 정리](../../phase_cycles/LeanSixExit.md)와 [Lean 명제](Classification/Six/Exit.lean)를 참조한다. `Six.exit`는 비교 위상 집합 {1,4}의 계수 1·2와 {2,3}의 계수 2·3을 한 정리로 처리한다. 36의 배수 E를 목표로 하고 초기 시각 i와 높이 x가 i≤E, i+1≤x+c이면 시각 E 이내에 E 이상에 이른다.
+
+`Six.Path`는 도중에 음수가 되지 않는 정확한 비교 경로다. 다음 목표는 높이 상계와 첫 통과의 시각 제약이다. `sixFromNonzero`의 비영 순환 전체 합류 가정은 아직 남아 있다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 792건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 829건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

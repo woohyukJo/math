@@ -17,7 +17,7 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 792) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 829) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.decimal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -798,7 +798,44 @@ try {
                          "Classification.decimalCycles",
                          "Classification.decimalIff",
                          "Classification.decimalCount",
-                         "Classification.decimalRepresentative")) {
+                         "Classification.decimalRepresentative",
+                         "Classification.Six.digEq",
+                         "Classification.Six.residue",
+                         "Classification.Six.power",
+                         "Classification.Six.Path.order",
+                         "Classification.Six.Path.strict",
+                         "Classification.Six.Path.trans",
+                         "Classification.Six.Tagged.step",
+                         "Classification.Six.Tagged.next",
+                         "Classification.Six.Path.tag",
+                         "Classification.Six.highest",
+                         "Classification.Six.digitBetween",
+                         "Classification.Six.chooseBoundary",
+                         "Classification.Six.leftDigits",
+                         "Classification.Six.rightDigits",
+                         "Classification.Six.Boundary.div",
+                         "Classification.Six.Tagged.shift",
+                         "Classification.Six.roofBound",
+                         "Classification.Six.ReverseWord.sound",
+                         "Classification.Six.ReverseWord.periodic",
+                         "Classification.Six.ReverseWord.raised",
+                         "Classification.Six.ReverseWord.revOne",
+                         "Classification.Six.ReverseWord.revWide",
+                         "Classification.Six.ReverseWord.ceiling",
+                         "Classification.Six.ReverseWord.small",
+                         "Classification.Six.largeRev",
+                         "Classification.Six.start36",
+                         "Classification.Six.return36",
+                         "Classification.Six.shortReturn",
+                         "Classification.Six.size",
+                         "Classification.Six.control",
+                         "Classification.Six.budget",
+                         "Classification.Six.afterLarge",
+                         "Classification.Six.after",
+                         "Classification.Six.before",
+                         "Classification.Six.wait",
+                         "Classification.Six.attain",
+                         "Classification.Six.exit")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }
