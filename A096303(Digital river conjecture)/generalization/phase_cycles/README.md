@@ -10,6 +10,8 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 
 [RandomDrift](RandomDrift.md) reverses the quantifiers. For a specified pair with $m\mid y-x$, almost every positive integer drift gives equal-time coalescence. Its estimate allows a growing finite list of prescribed pairs and restriction to a residue class of the drift. The proof uses [TriangularDigits](TriangularDigits.md) to handle the dependence between consecutive iterates.
 
+[MultipleSums](MultipleSums.md) constructs digit strings that separately adjust the sums of successive multiples, except where multiplication by the radix forces equality. [ChosenDrift](ChosenDrift.md) uses these strings to merge each residue on a prescribed interval of width comparable to $\log_b\log_b J$ by a single drift $J\le d<2J$ and $O_b(1+\log\log\log J)$ steps, under the stated first-image bound.
+
 ## Meeting results
 
 | Base | Result for every fixed $e$ | What remains |
@@ -23,6 +25,8 @@ The new proofs for bases six, seven and ten are hand proofs for review. Their fi
 ## A route avoiding the signed starting calculations
 
 [TwoDescents](TwoDescents.md) gives a second proof of the bounds in bases six and ten. It uses [TerminalOffsets](TerminalOffsets.md) to localize both leading digits, [MovableClock](MovableClock.md) to place an adjustable carry, and [RandomDrift](RandomDrift.md) for the choice at that carry. [StrideThree](StrideThree.md) supplies the additional exit for the decimal units. The argument still uses the early comparison estimates. It avoids the signed starting calculations and their intermediate gap calculations.
+
+The constructive variant in [ChosenDrift, Section 5](ChosenDrift.md) uses one localization and no probability argument. It also works for [SevenHand](SevenHand.md).
 
 ## Decimal proof guide
 
