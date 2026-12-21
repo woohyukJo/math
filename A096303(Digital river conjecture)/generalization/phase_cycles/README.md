@@ -15,10 +15,10 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 | Base | Result for every fixed $e$ | What remains |
 |---|---|---|
 | 6 | $2\le R_6(e)\le3$ by [SixSigned](SixSigned.md) | Join two representatives whose shifted residues differ by a sign modulo 5. |
-| 7 | $2\le R_7(e)\le3$ by [Seven](Seven.md) | Join the two nonzero representatives. This earlier argument uses numerical premises. |
+| 7 | $2\le R_7(e)\le3$ by [SevenHand](SevenHand.md) | Join the two nonzero representatives. |
 | 10 | $3\le R_{10}(e)\le5$ by [DecimalThree](DecimalThree.md) and [DecimalPairs](DecimalPairs.md) | Join the three remaining representatives of the cycle of units modulo 9. |
 
-The new base-six and decimal arguments are hand proofs for review. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The base-seven checks are [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
+The new proofs for bases six, seven and ten are hand proofs for review. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
 
 ## A route avoiding the signed starting calculations
 
