@@ -133,11 +133,24 @@ I = P−8192라 할 때 허용된 양의 비교 경로의 시각 j≤I에서 높
 현재 `Octal.fromEntries`에서 남은 가정은 `EntryLaw second 1`과 `EntryLaw first 3`이다.
 두 물리 라벨 각각에서 앞선 세 블록을 지난 마지막 블록의 입력 u가 8u≤9H 또는 P≤u+8^(h−8)을 만족해야 한다.
 
+### 8진법의 늦은 반복과 끝에서 두 번째 블록
+
+[영문 증명](../../phase_cycles/LeanGate.md)과 `Octal.GateBound.lateRepeat`는 끝에서 d번째 앞 블록(d=1,2,3)에서
+시각 d·P/8+8^(h−8) 이후의 반복이 다음 오차 v를 8v≤9H 또는 P≤v+8^⌊h/2⌋ 안으로 보냄을 증명한다.
+`hasRepeat`는 계수 a+1 블록에서 반드시 반복이 일어남을 보인다.
+
+`Octal.GateBound.fromGate`는 남은 `EntryLaw`를 각 순환의 네 조건으로 나눴다. 아래 조건은 이 정리의 **가정**이다.
+
+- `FirstTwo`는 처음 두 블록의 통과 오차를 제한한다.
+- `Burst`는 큰 비교 입력에서 시각 P/64+1까지 P에 도달하는 조건이다.
+- `Relaunch`는 이른 반복 뒤 작은 입력이 다시 P에 도달하는 조건이다.
+- `GateDelay`는 계수 a+1에서 작은 양의 비교 입력이 너무 일찍 P에 도달하지 않는다는 조건이다. 계수 a에 대해 이미 증명한 `Cost.delay`와 구분한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 145건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 159건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

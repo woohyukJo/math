@@ -156,3 +156,17 @@ import Classification
 #print axioms Classification.Octal.Cost.pathCost
 #print axioms Classification.Octal.Cost.delay
 #print axioms Classification.Octal.fromEntries
+#print axioms Classification.Octal.GateBound.lateCap
+#print axioms Classification.Octal.GateBound.eventually
+#print axioms Classification.Octal.GateBound.runTag
+#print axioms Classification.Octal.GateBound.freshStep
+#print axioms Classification.Octal.GateBound.finishRows
+#print axioms Classification.Octal.GateBound.lateResult
+#print axioms Classification.Octal.GateBound.lateRepeat
+#print axioms Classification.Octal.GateBound.fromEarly
+#print axioms Classification.Octal.GateBound.hasRepeat
+#print axioms Classification.Octal.GateBound.fromRight
+#print axioms Classification.Octal.GateBound.exitLate
+#print axioms Classification.Octal.GateBound.transfer
+#print axioms Classification.Octal.GateBound.entryLaw
+#print axioms Classification.Octal.GateBound.fromGate
