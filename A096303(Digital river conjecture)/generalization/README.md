@@ -23,7 +23,7 @@ At the first coefficient admitting growth on the clock scale, the [fastest compa
 | When do all permitted starts meet? | Exactly for $m=1$, for every fixed $e$. Formalized in Lean. | [Uniform argument](power_family/GDRC_03.tex) and [integrated statements](classification/lean/HANDOFF.md) |
 | Which starts meet the zero label? | Exactly those with $m\mid x+e$. Formalized in Lean. | [Zero-cycle argument](zero_cycle/AlignedZero.md) and [integrated theorem](classification/lean/Classification/Basin.lean) |
 | What happens in base four? | Exactly two classes, distinguished by $3\mid x+e$. Formalized in Lean. | [Base-four argument](사진법/stride_two/BaseFour.tex) |
-| What happens in base six? | A proof candidate gives exactly two, distinguished by divisibility of the shifted start by 5. Three finite cost inequalities are checked by integer arithmetic. | [Meeting proof](phase_cycles/SixMeeting.md) and [finite step](phase_cycles/SixWindows.md) |
+| What happens in base six? | A proof candidate gives exactly two, distinguished by divisibility of the shifted start by 5. One finite inequality on 1296 heights is checked by integer arithmetic. | [Meeting proof](phase_cycles/SixMeeting.md) and [finite step](phase_cycles/SixWindows.md) |
 | How many classes in base seven? | Between two and three. Hand proof for review. | [Base seven](phase_cycles/SevenHand.md) |
 | How many classes in decimal? | Between three and five. The shifted residues 3 and 6 modulo 9 form one class. The six units have at most three classes. Hand proofs for review. | [Residues 3 and 6](phase_cycles/DecimalThree.md) and [unit pairs](phase_cycles/DecimalPairs.md) |
 

@@ -1,11 +1,10 @@
-# Three exclusions for the base-six clock
+# Three exclusions from a single base-six calculation
 
-Write $s=s_6$, $F(x)=x+s(x)$, $P=6^h$, $Q=P/6$ and $\delta=6^{-7}$. Consider exact nonnegative portions of
+Put $s=s_6$, $F(x)=x+s(x)$, $P=6^h$, $Q=P/6$ and $\delta=6^{-7}$. On a nonnegative portion of
 $$
- x'=F(x)+a-s(i),\qquad x-i+a-1\equiv 2^i p\pmod5 ,
- \tag{1}
+ x'=F(x)+a-s(i),\qquad x-i+a-1\equiv 2^i p\pmod5, \tag{1}
 $$
-with $i$ increasing by one. A portion ends when a state becomes negative. For this note a hit means an **output** at least $P$.
+the input clock $i$ increases by one. A portion ends at any negative output. A hit is an output at least $P$.
 
 **Theorem.** From an entry of size $o(P)$ at any nonnegative index, the following hits are impossible for all sufficiently large $h$.
 
@@ -13,112 +12,95 @@ with $i$ increasing by one. A portion ends when a state becomes negative. For th
 |---|---:|---|---|
 | I |2|2 or 3|$i\le Q+\delta P$|
 | II |3|1|$i\le Q+\delta P$|
-| III |3|2|$i\le Q+Q/6+\delta P$|
+| III |3|2|$i\le 2P/9$|
 
-The proof is a weighted argument with a finite calculation. Its bounds for all exponents follow from three fixed finite inequalities in Section 3. The largest uses 7776 local positions. An exact integer verifier is included. This is the computational part of the base-six argument and has not been formalized in Lean.
+In particular III covers the required cut $7P/36+\delta P$. We use one finite inequality for all three cases and [DigitDelay](DigitDelay.md) to extend the third exclusion. The finite part uses 1296 heights and a clock of length 36. A separate [integer verifier](verify_six_windows.py) reproduces it.
 
-## 1. The weight and the spatial cells
+## 1. A local cost
 
-Use the following parameters. The clock block length is $M=6^m$, the cell width is $B=6^b$ and $H=5(b+k)-2$. Here $b$ denotes a length in base six. The letter $r$ is a rational weight, unrelated to an initial residue.
-
-| Case | $b$ | $k$ | $m$ | $H$ | $r$ | $D_0$ |
-|---|---:|---:|---:|---:|---:|---:|
-| I |3|2|2|23|$4/5$|$107/100$|
-| II |4|2|2|28|$9/11$|$1025/1000$|
-| III |5|4|3|43|$3/4$|$1236/1000$|
-
-Put $w(n)=r^{s(n)}$ and $L=\sum_{j=0}^5 r^j$. The weight of a block $[6^u A,6^u(A+1))$ is $w(A)L^u$. In particular the total mass of the indices $0\le A<P/B$ of the spatial cells is $L^{h-b}$. The available clock weight through the excluded input indices is at most $(V+o(1))L^{h-1}$, where
+Put
 $$
- V=\begin{cases}
- 1+L^{-6},&\text{I and II},\\
- 1+r/L+r^2/L^6,&\text{III}.
- \end{cases} \tag{2}
+ r=4/5,\quad L=1+r+\cdots+r^5,\quad w(j)=r^{s(j)},\qquad
+ B=6^4,\quad M=36,\quad H=33 .
 $$
-In the first two cases the clocks after the initial $Q$ use a prefix of weight one in the digit sum, which we can bound by dropping the factor $r$. In the third case the next $Q/6$ clocks use a prefix of digit sum 1, and the last $6^{h-7}$ clocks one of sum 2. A final single index costs at most 1.
+We price a step at its clock weight $w(i)$. In a spatial cell $[BA,B(A+1))$ use $y=x-BA$. On a clock block $i=MJ+u$ put $c=a+s(A)-s(J)$. As long as the input lies in the cell,
+$$
+ y'=F(y)+c-s(u),\qquad y-u+c-1\equiv 2^u p\pmod5. \tag{2}
+$$
+Indeed $4\mid M$ and $B\equiv M\equiv1\bmod5$. The price divided by $w(A)$ is $r^{a-c+s(u)}$, at least $r^{3-c+s(u)}$ for every case. We always use the latter, smaller price.
 
-Call cell $A$ good when
+Call a cell good if
 $$
- F(x)\le BA+s(A)+H\qquad(0\le x<BA). \tag{3}
+ F(x)\le BA+s(A)+H\qquad (0\le x<BA). \tag{3}
 $$
-The fraction of cell mass that is not good is at most
+If the path enters it from below at an update with $v=c-s(u)$, the **output** $y$ of this entry satisfies
 $$
- \eta=L^{-k-1}+\sum_{\ell>k+B/5}(1+5\ell/B)L^{-\ell}. \tag{4}
+ 0\le y\le H+v,\qquad y-u+c-2\equiv2^{u+1}p\pmod5 . \tag{4}
 $$
-Indeed, for $x=B(A-d)+z$ with $1\le d\le A$ and $0\le z<B$, use
-$$
- F(x)\le BA-(d-1)B-1+5b+s(A-d).
-$$
-For $d=1$ a failure needs $\nu_6(A)>k$, a suffix of $k+1$ zeros. For $d\ge2$ let $\ell$ be the highest differing digit position of $A$ and $A-d$. Then $s(A-d)-s(A)\le5\ell-1$. A failure requires $\ell>k+(d-1)B/5$ and $A\bmod 6^\ell<d<1+5\ell/B$. At most $1+5\ell/B$ low strings occur, each of weight at most 1. This gives the sum in (4) by factorization.
+The congruence follows from the absolute output at index $i+1$ with the old $J$, even at $u=M-1$.
 
-## 2. One passage
+Consider a passage from below a good cell to its upper boundary or higher, with all intermediate states in the cell and at least one intermediate state. Charge half the price of the entry and exit steps and the full prices of all intervening steps. In addition to the original freedoms, allow an independent choice of coefficient and phase $p\in\{1,2,3\}$ at each clock block boundary. One may also decrease the height inside the cell for free at such a boundary.
 
-Suppose a path has reached $P$. Ignore the cells that contain or precede the initial position. Their mass is $o(L^{h-b})$ by rounding their number up to a power of 6. For each remaining good cell take the last step entering from below $BA$ before the first attainment of $B(A+1)$. From this entry until the upper attainment all intermediate states are in this cell.
+**Finite inequality.** In these enlarged choices the price in units of $w(A)$ is at least $D_0 L^3$, where $D_0=101/100$.
 
-A single step from below the cell may skip it completely. With overshoot $v=x'-B(A+1)\ge0$, (3) then gives
+Here is the full finite recurrence. Use the vertices $0,\ldots,B-1$ for heights at clock block boundaries and $B$ for the goal. Initialize the cost $C(x)$ of each vertex at $2L^3$ as a cap. Use the following operation $\operatorname{run}(y,j,c,z)$ with starting cost $z$.
+
+* For $u=j,\ldots,M-1$, put $k=c-s(u)$ and replace $y$ by $F(y)+k$. A negative output discards the operation. At $y\ge B$, lower $C(B)$ to the smaller of itself and $z+r^{3-k}/2$, and stop. Otherwise add $r^{3-k}$ to $z$ and continue.
+* At the end of the block lower $C(y)$ to the smaller of itself and $z$. This also specifies the empty operation at $j=M$.
+
+First use all $0\le u<M$, $-H\le v\le26$, $c=v+s(u)$ and the heights in (4) for any of the three phases. Apply $\operatorname{run}(y,u+1,c,r^{3-v}/2)$. Then process $x=0,\ldots,B-1$ in increasing order. For each $-19\le c\le26$ with $x+c-1$ congruent to 1, 2 or 3 modulo 5 use
 $$
- w(A)\le r^{B-H-a+v} w(i).
+ \operatorname{run}\left(x,0,c,\min_{x\le z<B} C(z)\right).
 $$
-For one step the overshoots of distinct skipped cells differ by at least $B$. Summing the geometric series, the total skipped mass is at most $\zeta$ times the available clock weight, where
+The result is
 $$
- \zeta=r^{B-H-a}/(1-r^B).
+ \frac{C(B)}{L^3}=\frac{1941524825620823}{1915512236111250}>D_0 . \tag{5}
 $$
+The verifier uses only nonnegative integer prices in this recurrence. On multiplying by $2\cdot4^{33}5^{46}$ each half-price is $4^{36-k}5^{43+k}$, with $-43\le k\le36$.
 
-For the other passages charge half of the entry step's clock weight, all of each internal step's weight and half of the last step's weight. The passages are ordered and overlapping steps can only be an exit and the following entry. Thus the total charged is at most the available clock weight, even if the path has downward steps.
+To check sufficiency of the recurrence, a block with $c\le-20$ cannot increase the height since $s(y)\le20$ inside the cell. The first cost for $v\ge27$ or for a full block with $c\ge27$ already exceeds the cap even at half price. The remaining entry choices have $H+v<B$. Finally, in a least-cost passage the paid inputs at successive full block boundaries can be taken strictly increasing. If a later input is no larger than an earlier one, one may instead drop to it for free before the earlier operation, omitting the intervening costs. The minimum in the display allows precisely a free decrease before a new paid input. This proves the finite inequality, with (5) its computational step.
 
-On the clock block $i=MJ+u$ let
+## 2. Accounting for exceptional cells
+
+For $x=B(A-d)+z$, $1\le d\le A$, $0\le z<B$, we have
 $$
- y=x-BA,\qquad c=a+s(A)-s(J).
+ F(x)\le BA-(d-1)B-1+20+s(A-d).
 $$
-Within the cell a step reads
+A failure of (3) for $d=1$ needs $\nu_6(A)>3$. For $d\ge2$ let $\ell$ be the highest differing digit position of $A$ and $A-d$. Then $s(A-d)-s(A)\le5\ell-1$. A failure requires $\ell>3+(d-1)B/5$ and $A\bmod6^\ell<d<1+5\ell/B$.
+
+Use the mass function $M_r$ of [DigitDelay](DigitDelay.md), equation (2), writing a subscript to distinguish it from the clock length. On an interval of scaled spatial levels $[x,y]$ the mass of cell indices, divided by $L^{h-4}$, tends to $M_r(y)-M_r(x)$. We count only whole cells. This follows immediately for aligned intervals of any fixed depth by factoring over the low digits of $A$, and then for arbitrary fixed intervals by continuity. The same holds for convergent endpoints. In this normalization the mass of bad cells has limsup at most
 $$
- y'=F(y)+c-s(u),\qquad y-u+c-1\equiv2^u p\bmod5 . \tag{5}
+ \eta\big(M_r(y)-M_r(x)\big),\qquad
+ \eta=L^{-4}+\sum_{\ell>3+B/5}(1+5\ell/B)L^{-\ell}. \tag{6}
 $$
-Here $B\equiv M\equiv1\bmod5$ and $4\mid M$. The cost of a full step divided by $w(A)$ is $r^{a-c+s(u)}$. At the entry step $x<BA$ formula (5) for the update is not used. Put $v=c-s(u)$. Its output $y$ satisfies
+Indeed trailing zeroes of length 4 cost a fraction $L^{-4}$ of the mass. For the other failures each permitted low string has weight at most one. On an aligned interval use this bound for $\ell$ up to the number of free digits. Larger $\ell$ can occur only a bounded number of orders further up at fixed depth in a bounded scaled range. Each such order allows only $O(h)$ indices in that interval, of negligible normalized mass. Approximation by aligned intervals then gives (6).
+
+A single step may skip a good cell completely. Writing $u$ for its overshoot of $B(A+1)$, (3) gives $w(A)\le r^{B-H-3+u}w(i)$. For a given step the overshoots of distinct skipped cells are spaced by at least $B$. Thus their total weight is at most $\zeta w(i)$ with
 $$
- 0\le y\le H+v,\qquad y-u+c-2\equiv2^{u+1}p\bmod5 . \tag{6}
+ \zeta=r^{B-H-3}/(1-r^B) .
 $$
-The congruence follows from the output at absolute index $i+1$ using the old $J$, even if $u=M-1$. This step costs $\tfrac12 r^{a-v}$ in the same units.
+For the other good cells traversed, select the last entry from below before the first attainment of the upper edge. These passages are ordered, and consecutive passages can share only an endpoint step. The half-prices ensure that the total charge does not exceed the available clock weight.
 
-## 3. A fixed finite inequality
+## 3. An inequality on every intervening interval
 
-We allow the block coefficient to change independently at every clock block boundary. The phase can also be chosen anew within the listed set at a boundary. A downward change of position at a boundary is free. All these permissions enlarge the set of passages. The exact rule is retained **within** a block.
+Suppose an exclusion failed along an unbounded sequence of scales. Stop at the first hit of $P$, and pass to a record limit $f$ in the convention of [CriticalSpeed](CriticalSpeed.md). A single jump before the hit has upward size $O(h)$, so $f$ goes from 0 to 1. Let $T$ be the limit of the scaled hitting times along this subsequence. Extend constantly after the hit, and let $g(y)$ be the last time at $0\le y<1$.
 
-The vertices are a source, the integers $0,\ldots,B-1$ for heights at block boundaries, and a goal for reaching $B$. Use the following operation $\operatorname{run}(y,j,c)$, starting at $0\le y<B$. For $u=j,\ldots,M-1$ in order compute $Y=F(y)+c-s(u)$.
+Take $0\le x<y<1$ and apply the preceding bookkeeping to the steps between times approaching $g(x)$ and $g(y)$ at which the corresponding records are attained. To avoid any issue at a plateau, one can start at $g(x)$ and take the first record exceeding the earlier record by $o(P)$ on its right. For each fixed positive time increment within the range the record is strictly larger, so the first such strict record converges in time to $g(x)$ and in scaled height to $x$. The same argument applies at $g(y)$. The starting cell is discarded at negligible normalized cost. The endpoint $y=1$ is also allowed if we use $T$ in place of $g(1)$.
 
-* If $Y<0$ discard the edge.
-* If $Y\ge B$ add half of $r^{a-c+s(u)}$ and end the edge at the goal.
-* Otherwise add all of $r^{a-c+s(u)}$ and set $y=Y$.
-
-At the end of the block return the current vertex $y$ and accumulated cost. The empty operation at $j=M$ has zero cost. Construct these edges.
-
-1. From the source try $0\le u<M$, $-H\le v\le60$ and $c=v+s(u)$, and every $y$ allowed by (6) for a listed phase. Charge $\tfrac12 r^{a-v}$ and continue with $\operatorname{run}(y,u+1,c)$.
-2. From $x$ try $-5b<c\le60$ with $x+c-1$ equal to a listed phase modulo 5. Use $\operatorname{run}(x,0,c)$.
-3. From each $x\ge1$ one may go to $x-1$ at cost zero.
-
-The lower cutoff in step 2 is valid because $s(y)\le5b$ throughout the cell. A block with $c\le-5b$ cannot advance at all. Any edge ending at or below its initial height may be discarded by step 3. In step 1 the lower cutoff is necessary for (6). The two upper cutoffs suffice because $\tfrac12 r^{a-60}>2L^{b-1}$ in all three lines. No passage costing less than $2L^{b-1}$ can use an omitted transition. These cutoffs also give $H+v<B$ at entry.
-
-Let $D$ be the minimum source-to-goal cost divided by $L^{b-1}$, capped at 2. The finite inequalities are $D\ge D_0$. The exact results are
-
-| Case | $D$ | Lower bound for $D_0(1-\eta-\zeta V/L^{b-1})-V$ |
-|---|---:|---:|
-| I | $5525/5124$ | $0.04829$ |
-| II | $3492227937814187/3405674267088800$ | $0.00673$ |
-| III | $1452366962221869/1175044731270592$ | $0.00424$ |
-
-[The integer verifier](verify_six_windows.py) constructs the indicated edges and computes the distances with nonnegative costs. For $r=n/d$ it multiplies costs by $2(nd)^{80}$, so a half-price $\tfrac12 r^e$ becomes $n^{80+e}d^{80-e}$. Every power used on an edge has $|e|\le80$. The series in (4) is evaluated as a geometric tail and its first moment. The check uses no floating point operations.
-
-For an alternative evaluation, retain the least known cost to reach **at least** each height at a boundary, starting with the source edges. Process input heights $0,1,\ldots,B-1$ in increasing order, propagating each price to its output and every smaller height. It suffices to use each input height once. Indeed a cheapest route can be organized by successive record heights. If a later block begins below the input of a previous block, one can instead drop to that later input for free before the previous block, omitting the intervening costs. Hence the necessary paid input heights can be taken strictly increasing. This gives the same fractions without a shortest-path search.
-
-## 4. Summing over the cells
-
-Each nonskipped good passage costs at least $D_0 L^{b-1} w(A)$. Therefore (2) and (4) imply
+Let $\Delta$ be the difference of $M_r$ at these two clock endpoints and let $\Delta_x=M_r(y)-M_r(x)$. The clock mass divided by $L^h$ tends to $\Delta$. The available good cell mass divided by $L^{h-4}$ has lower limit at least $(1-\eta)\Delta_x-\zeta L^4\Delta$. Each unit of this cell mass needs $D_0L^3$ units of clock cost. Thus
 $$
- V+o(1)\ \ge\ D_0\left(1-\eta-\zeta V/L^{b-1}-o(1)\right).
+ L\Delta\ge D_0\big((1-\eta)\Delta_x-\zeta L^4\Delta\big),\qquad
+ L\Delta\ge\kappa\Delta_x,\qquad
+ \kappa=\frac{D_0(1-\eta)}{1+D_0\zeta L^3}>\frac{251}{250}. \tag{7}
 $$
-Here the factor $L^{b-1}$ converts $L^{h-b}$ to $L^{h-1}$. The positive margins of Section 3 contradict the inequality. The same argument excludes a hit of $P-o(P)$ since a final interval of $o(P)$ positions has negligible cell mass. This proves all three exclusions. $\square$
+The final rational comparison uses (6). Its infinite sum is a geometric tail and its first moment.
 
-**Consequence of I.** For $a=2$ in phases 2 and 3 the fastest critical speed in [CriticalSpeed](CriticalSpeed.md) is 1. Indeed [SixExit](SixExit.md) and [SixForward](SixForward.md) give the threshold 2 and the lower speed 1. A speed at least 6 would give a limiting line attaining 1 by normalized time $1/6$ from zero, contrary to I. Equivalently, use the block criterion of [LogarithmicError](LogarithmicError.md) directly with $V=1$, $\beta=1/6+\delta$ and $r=7$ in that criterion. All seven-place clock prefixes at or after this cut have digit sum at least 2, so their excess coefficients are at most 1. Thus an exact portion from height $O(h)$ has
+Since $M_r(6t)=L M_r(t)$, (7) applied to the entire traversal gives $M_r(6T)\ge\kappa$. But $M_r(1+6^{-6})=1+r/L^6<251/250$. This proves I and II.
+
+In III the phase belongs to $\{2,3\}$. For that set the critical coefficient is 2 by [SixForward](SixForward.md) and [SixExit](SixExit.md), as explained in [DepartureTimes](DepartureTimes.md), Section 4. At coefficient 3 the last passage theorem of CriticalSpeed therefore gives
 $$
- x_i\le i+O(h)\qquad (0\le i\le P) .
+ S(6g(y))=S(g(y))\le S(y)+1
 $$
-A fresh start at a later index of the same word is allowed. The same upper bound at coefficient one in phases 1 and 4 follows from [CrossingCost](CrossingCost.md) and LogarithmicError.
+at every level with a finite expansion. Apply the lemma of DigitDelay with $H(y)=6g(y)$. Its interval hypothesis follows from (7) and its two weight inequalities hold at $r=4/5$. We obtain $6T>1+2/6$, proving III. $\square$
+
+**Consequence of I.** In the coefficient-two comparison of phases 2 and 3, an entry of size $O(h)$ at any index gives $x_i\le i+O(h)$ through $0\le i\le P$ on its nonnegative portion. Indeed use Sections 1–2 of [LogarithmicError](LogarithmicError.md) with $V=1$, $\beta=1/6+\delta$ and depth 7. Every seven-digit prefix at or after this cut has digit sum at least 2, so the excess coefficients are at most 1, covered by SixForward. The same unit bound at coefficient one in phases 1 and 4 follows from [CrossingCost](CrossingCost.md) and LogarithmicError.

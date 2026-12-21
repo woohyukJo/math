@@ -23,11 +23,11 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 진법 | 법 $m$에서의 순환 | 현재 결론 | 마지막 과제 |
 |---|---|---|---|
 | 4 | $0$과 $(1,2)$ | 정확히 2개. Lean 완료 | 없음 |
-| 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | 세 통과 비용의 검증을 간소화하고 전체 논증 검토 |
+| 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | 공통 통과 비용의 검증을 간소화하고 전체 논증 검토 |
 | 7 | $0$과 $(1,2)$ | $2\le R_7(e)\le3$. 0 이외는 두 대표로 축소 | 홀수 시간차의 합류 |
 | 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | $3\le R_{10}(e)\le5$. 앞의 두 순환은 각각 한 강 | 남은 세 대표를 연결. 서로 다른 둘의 시간차는 $2$ 또는 $4\bmod6$ |
 
-- **6진법.** [첫 상계](phase_cycles/SixSigned.md) 뒤에 [큰 올림의 위치 선택](phase_cycles/SixCarry.md)과 [접두부 제거](phase_cycles/SixIntervals.md)를 연구했다. 현재 경로는 [첫 통과 시각](phase_cycles/SixFirstExit.md)과 [두 진입값의 고정](phase_cycles/SixLaunch.md)이다. $h=6^l+11$, $P=6^h$, $Q=P/6$, $d=P-5h-4$로 잡으면 충분히 큰 $l$에서 두 대표는 $T_d$의 $(Q+1)P-10$과 $(Q+1)P-8$로 환원된다. 비교 좌표는 9와 7이다. 7 쪽은 속도 6의 정확한 주기적 변위가 확인됐다. [9 쪽의 진행 하계](phase_cycles/SixHalf.md), [세 통과 비용](phase_cycles/SixWindows.md), [마지막 합류](phase_cycles/SixMeeting.md)를 이어 두 걸음 차이를 얻었다.
+- **6진법.** [첫 상계](phase_cycles/SixSigned.md) 뒤에 [큰 올림의 위치 선택](phase_cycles/SixCarry.md)과 [접두부 제거](phase_cycles/SixIntervals.md)를 연구했다. 현재 경로는 [첫 통과 시각](phase_cycles/SixFirstExit.md)과 [두 진입값의 고정](phase_cycles/SixLaunch.md)이다. $h=6^l+11$, $P=6^h$, $Q=P/6$, $d=P-5h-4$로 잡으면 충분히 큰 $l$에서 두 대표는 $T_d$의 $(Q+1)P-10$과 $(Q+1)P-8$로 환원된다. 비교 좌표는 9와 7이다. 7 쪽은 속도 6의 정확한 주기적 변위가 확인됐다. [9 쪽의 진행 하계](phase_cycles/SixHalf.md), [통과 비용](phase_cycles/SixWindows.md), [마지막 합류](phase_cycles/SixMeeting.md)를 이어 두 걸음 차이를 얻었다.
 - **7진법.** [초기 논증](phase_cycles/Seven.md)의 부호 상태 집합 계산을 [짧은 상계 비교](phase_cycles/SevenHand.md)로 바꾸었다. 결론은 같은 상계 3이다. 4진법과 순환 구조가 같아도 기존의 위상 선택 규칙을 그대로 옮기기 어렵다.
 - **10진법.** [3과 6의 합류](phase_cycles/DecimalThree.md)를 증명한 뒤 [일반 시계](phase_cycles/DecimalUnits.md)로 나머지 여섯 대표를 얻어 전체 상계 8을 증명했다. 이어 [두 칸씩 가는 시계](phase_cycles/DecimalPairs.md)로 $9\mid X+e$인 공통 $X$에서 $(X+1,X+2)$, $(X+4,X+8)$, $(X+7,X+5)$를 각각 합쳤다. 이때 실제로 전체 상계가 8에서 5로 줄었다. 남은 대표는 $X+1,X+4,X+7$이다.
 
@@ -72,4 +72,4 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-6진법의 두 대표가 반복하는 행의 수는 4회와 6회다. 이 차이 덕분에 마지막 구간에서 위상이 일치한다. 이 결론에 필요한 [세 부등식](phase_cycles/SixWindows.md)은 [정수 연산 검사](phase_cycles/verify_six_windows.py)로 확인했다. 가장 큰 경우의 위치 수는 $6^5=7776$이다. 손으로 이 부분을 간소화하는 과제가 남아 있다. 7진법과 10진법, 임의의 순환으로 옮기는 논증도 별도로 필요하다.
+6진법의 두 대표가 반복하는 행의 수는 4회와 6회다. 이 차이 덕분에 마지막 구간에서 위상이 일치한다. 이 결론에 필요한 [세 시간 부등식](phase_cycles/SixWindows.md)은 [마지막 통과 시각의 자릿수 제약](phase_cycles/DigitDelay.md)을 이용해 공통 부등식 하나로 줄였다. [정수 연산 검사](phase_cycles/verify_six_windows.py)는 $6^4=1296$개 위치와 36걸음짜리 시계를 사용한다. 손으로 이 부분을 간소화하는 과제가 남아 있다. 7진법과 10진법, 임의의 순환으로 옮기는 논증도 별도로 필요하다.

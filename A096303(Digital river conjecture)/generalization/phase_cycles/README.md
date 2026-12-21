@@ -18,7 +18,7 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 
 | Base | Result for every fixed $e$ | What remains |
 |---|---|---|
-| 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the three finite cost inequalities. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
+| 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the joint finite cost inequality. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
 | 7 | $2\le R_7(e)\le3$ by [SevenHand](SevenHand.md) | Join the two nonzero representatives. |
 | 10 | $3\le R_{10}(e)\le5$ by [DecimalThree](DecimalThree.md) and [DecimalPairs](DecimalPairs.md) | Join the three remaining representatives of the cycle of units modulo 9. |
 
@@ -49,7 +49,7 @@ For $3,6$ the successful proof keeps the constant $+1$ in the final signed inter
 
 ## Base six
 
-Start with [SixMeeting](SixMeeting.md) for the two-class argument. The counts differ by two when the two paths enter the same signed word. [SixTwoThirds](SixTwoThirds.md) and [SixDoubleExit](SixDoubleExit.md) supply the remaining lower bounds. [SixWindows](SixWindows.md) excludes three early passages by a weighted cost argument. Its fixed finite inequalities can be reproduced by running `python verify_six_windows.py` from this directory with the [integer verifier](verify_six_windows.py).
+Start with [SixMeeting](SixMeeting.md) for the two-class argument. The counts differ by two when the two paths enter the same signed word. [SixTwoThirds](SixTwoThirds.md) and [SixDoubleExit](SixDoubleExit.md) supply the remaining lower bounds. [SixWindows](SixWindows.md) excludes three early passages by a weighted cost argument. [DigitDelay](DigitDelay.md) uses the order of the last passage times to deduce all three exclusions from one finite inequality on 1296 heights. It can be reproduced by running `python verify_six_windows.py` from this directory with the [integer verifier](verify_six_windows.py).
 
 The [exit](SixExit.md), [forward](SixForward.md) and [fixed gap](SixGap.md) estimates feed the [physical reduction](SixReduction.md) and [signed induction](SixSigned.md). For the remaining pair, [SixCarry](SixCarry.md) varies the next drift while keeping both offsets fixed. [SixTail](SixTail.md) strips a common digit string. [SixIntervals](SixIntervals.md) gives whole intervals of exponents with identical outputs and allows digits $2,3,4,5$. All claims about arbitrary depth there fix the depth before taking a sufficiently large scale. [SixFast](SixFast.md) bounds the time of the first row repetition at coefficient 4. This upper time bound does not prescribe the difference of the final repetition counts.
 
