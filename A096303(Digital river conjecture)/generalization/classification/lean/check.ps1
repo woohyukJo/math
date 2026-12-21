@@ -10,9 +10,9 @@ try {
         $report += $out
     }
     $lines = @($report | Where-Object { $_ -match "depends on axioms:" })
-    if ($lines.Count -ne 373) { throw "Incomplete audit" }
+    if ($lines.Count -ne 400) { throw "Incomplete audit" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
-                         "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Classification.oddClass",
+                         "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
                          "Classification.SameCycle.align",
                          "Classification.equalResidue_iff",
@@ -375,7 +375,33 @@ try {
                          "Classification.Octal.Third.fromBoundary",
                          "Classification.Octal.Third.split",
                          "Classification.Octal.Third.ofDelay",
-                         "Classification.Octal.Third.classification")) {
+                         "Classification.Octal.Third.classification",
+                         "Classification.CycleTable.three",
+                         "Classification.octalCountOfCycles",
+                         "Classification.decimalCountOfCycles",
+                         "Classification.Octal.Cubic.fullWord",
+                         "Classification.Octal.Cubic.starting",
+                         "Classification.Octal.Cubic.advance",
+                         "Classification.Octal.Cubic.charge",
+                         "Classification.Octal.Cubic.through",
+                         "Classification.Octal.Cubic.entrance",
+                         "Classification.Octal.Cubic.update",
+                         "Classification.Octal.cubicWindow",
+                         "Classification.Octal.Cubic.passage",
+                         "Classification.Octal.Cubic.range",
+                         "Classification.Octal.Cubic.strict",
+                         "Classification.Octal.Cubic.exclude",
+                         "Classification.Octal.Cubic.shift",
+                         "Classification.Octal.Cubic.wait",
+                         "Classification.Octal.Cubic.move",
+                         "Classification.Octal.Cubic.slide",
+                         "Classification.Octal.Cubic.follow",
+                         "Classification.Octal.Cubic.delay",
+                         "Classification.Octal.cubicDelay",
+                         "Classification.octal",
+                         "Classification.octalIff",
+                         "Classification.octalThree",
+                         "Classification.octalCount")) {
         if (!($lines | Where-Object { $_.StartsWith("'$name' depends on axioms:") })) {
             throw "Missing axiom report for $name"
         }

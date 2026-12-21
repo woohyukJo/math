@@ -4,21 +4,20 @@ Write $s_b$ for the base-$b$ digit sum, $T_e(x)=x+s_b(x)+e$, $e\ge0$, and restri
 
 The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\equiv2(x+e)\pmod{b-1}$. The [zero label](../zero_cycle/AlignedZero.md) is settled in every base. This directory studies the other labels.
 
-[LeanBlocks](LeanBlocks.md) gives the formal reduction from four local passages to a full label. The [Lean project](../classification/lean/HANDOFF.md) also proves the lower bounds of three classes in bases eight and ten. [LeanClock](LeanClock.md) proves the signed comparison, sharp reverse estimate and first-passage bounds. [LeanOctal](LeanOctal.md) proves the terminal mergers for both octal cycles, assuming the prescribed positions are reached. [LeanWindow](LeanWindow.md) verifies the last 8192 rows and the change from the two input intervals to the nonnegative comparison. [LeanAscent](LeanAscent.md) and [LeanWait](LeanWait.md) prove the aligned lower bound using a 64-step local comparison and all carry orders. [LeanUpper](LeanUpper.md) proves the upper comparison conditional on a single delay inequality for each cycle. [LeanDelay](LeanDelay.md) establishes both delay inequalities with integer potentials. [LeanGate](LeanGate.md) proves the late-repeat bound and states the transfer hypotheses. [LeanSpeed](LeanSpeed.md) proves the speed-eight bound and discharges Burst. [LeanRestart](LeanRestart.md) discharges Relaunch. [LeanCell](LeanCell.md) proves GateDelay for both labels. [LeanQuiet](LeanQuiet.md) reduces FirstTwo to a common interval of forbidden repeats. [LeanGrid](LeanGrid.md) proves two supporting comparison bounds on a finite grid. The later notes discharge the exclusion for $(1,2,4)$.
+## Lean proof of the octal classification
 
-[LeanFourth](LeanFourth.md) places a sufficient repeat by combining the grid estimates with a coefficient-four speed bound. This step assumes the input and early delay conditions.
+The [meeting criterion](LeanCubic.md) and [final Lean statements](../classification/lean/Classification/OctalComplete.lean) cover all permitted starts and every fixed drift. The [project guide](../classification/lean/HANDOFF.md) gives the build and audit commands.
 
-[LeanSides](LeanSides.md) establishes the early passage at coefficient three and isolates the remaining side conditions for the two octal labels.
+| Part of the proof | Reading order |
+|---|---|
+| Reduction and terminal mergers | [Four blocks](LeanBlocks.md) · [Signed clock](LeanClock.md) · [Terminal positions](LeanOctal.md) · [Final 8192 rows](LeanWindow.md) |
+| Reaching the last rows | [Local ascent](LeanAscent.md) · [Waiting at carries](LeanWait.md) · [Upper comparison](LeanUpper.md) · [Integer delay potentials](LeanDelay.md) |
+| Three preceding blocks | [Late repeats](LeanGate.md) · [Speed eight](LeanSpeed.md) · [Restart](LeanRestart.md) · [Cell prices](LeanCell.md) · [Forbidden interval](LeanQuiet.md) |
+| Shared estimates and the two labels | [Grid bounds](LeanGrid.md) · [Repeat timing](LeanFourth.md) · [Sufficient conditions](LeanSides.md) |
+| Physical cycle $(1,2,4)$ | [Coefficient four](LeanQuartic.md) · [Large input](LeanHigh.md) · [Forced repeat](LeanTiming.md) · [Lag and conclusion](LeanLag.md) |
+| Physical cycle $(3,6,5)$ | [Split at the first eighth](LeanSplit.md) · [Coefficient three and conclusion](LeanCubic.md) |
 
-[LeanQuartic](LeanQuartic.md) proves the coefficient-four delay and the small-input and repeat cases at coefficient five. At this stage the first label requires a disjunction at clock $2Q$.
-
-[LeanHigh](LeanHigh.md) proves the large-input case at coefficient five. On $(1,2,4)$ the remaining condition is to exclude an open interval at clock $2Q$. On $(3,6,5)$ both conditions of LeanSides remain.
-
-[LeanTiming](LeanTiming.md) reduces the open interval to a single lag estimate. The repeat window and the preceding bounds at clock $Q$ are formalized.
-
-[LeanLag](LeanLag.md) proves the lag estimate and completes the unconditional Lean meeting criterion for the octal label $(1,2,4)$ at every drift. Only the hypotheses for $(3,6,5)$ remain in the full octal reduction.
-
-[LeanSplit](LeanSplit.md) proves the split at clock $Q$ from the final interval alone. Only the coefficient-three delay remains in the octal reduction.
+The intermediate notes describe the hypotheses at each stage of the reduction. The final theorems discharge them.
 
 ## Arbitrary bases, without local test hypotheses
 
@@ -36,7 +35,7 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 |---|---|---|
 | 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the joint finite cost inequality. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
 | 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | Review the four blocks and the finite inequality. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
-| 8 | [Lean proves](LeanLag.md) one class each for $(0)$ and $(1,2,4)$. The [full candidate](EightMeeting.md) gives $R_8(e)=3$. | Prove the coefficient-three delay for $(3,6,5)$ in Lean. |
+| 8 | $R_8(e)=3$ for every fixed drift, [proved in Lean](LeanCubic.md). | [Original argument](EightMeeting.md) and [formal statements](../classification/lean/Classification/OctalComplete.lean) |
 | 10 | $R_{10}(e)=3$ in the [proof candidate](DecimalMeeting.md) | Review both grids and the physical passage argument. |
 
 The three-class upper bounds for bases six and seven and the earlier five-class upper bound in decimal have hand proofs for review. The exact counts above include computational steps. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.

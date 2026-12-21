@@ -36,7 +36,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 `Reduction.lean`의 `octalLower`, `decimalLower`는 각 이동량에서 서로 만나지 않는 양의 시작점 세 개가 존재함을 증명한다.
 `decimalNecessary`는 10진법에서 합류하면 두 이동값과 9의 최대공약수가 같음을 보인다.
 
-8진법은 [최종 정리](Classification/OctalOne.lean)의 `octalOneIff`까지 확인했다. (1,2,4)에 속하는 출발점의 합류 판정은 무조건 성립한다.
+8진법은 [최종 정리](Classification/OctalComplete.lean)의 `octalIff`와 `octalCount`로 세 순환 모두에 대해 합류 판정과 합류류의 개수를 증명했다.
 
 ### 네 블록을 이용하는 충분조건
 
@@ -45,13 +45,12 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 `Chain.lean`의 `Gate.fromChains`는 서로 다른 걸음 수를 허용하여 각 블록의 첫 통과를 실제 궤도로 옮긴다.
 [영문 증명](../../phase_cycles/LeanBlocks.md)에 정확한 입력 범위와 증명 경로가 있다.
 
-아래 정리의 가정이 남아 있다. 이 표의 네 줄은 모두 **조건부 환원**이다.
+아래 정리의 가정이 남아 있다. 이 표의 세 줄은 모두 **조건부 환원**이다.
 
 | 정리 | 아직 증명해야 할 가정 |
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `Octal.Third.classification` | (3,6,5)의 계수 3 지연 `Octal.Third.DelayLaw` |
 | `decimalFromBlocks` | 끝 계수 2에서 법 9의 단위원에 대한 `Blocks`, (3,6)에 대한 `OneLabel` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
@@ -64,7 +63,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 - `Clock.runTime`, `Clock.phase`는 행 i에서 r회 반복했을 때 실제 걸음 수 i+r와 위상을 증명한다.
 - `Clock.passage`는 충분히 큰 h에서 P = bʰ, H = (b−1)h, 계수 0≤a≤2(b−1)일 때의 첫 통과를 보장한다. 입력 오차가 P+H 이내이면 P−1에서 2P걸음 사이에 다음 블록에 도달하며 출력 오차도 P+H 이내이다. `Clock.recover`는 마지막 행의 부호에 따라 이 오차를 정확히 복원한다.
 - `Reverse.sharp`는 임의의 고정 계수 상한 및 자연수 q에 대해 충분히 큰 X에서 역방향 오차가 X/b^q 이하임을 증명한다. `Reverse.signed`에서 이를 음수 구간에 적용하고, `Clock.recoverTwo`에서 두 시계 자릿수 합이 작을 때 두 걸음 이내의 부호 회복을 보인다.
-- `Clock.blocks`는 `Stages`를 `FourBlocks`로 옮긴다. 아래는 이 정리와 병행하여 진행한 8진법 환원 과정을 시간순으로 기록한 것이다.
+- `Clock.blocks`는 `Stages`를 `FourBlocks`로 옮긴다. 아래는 8진법 환원 과정을 시간순으로 기록한 것이다. 각 단계에서 남았던 가정은 마지막 절까지 모두 증명했다.
 
 ### 8진법의 마지막 합류
 
@@ -233,11 +232,29 @@ Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했�
 
 `Octal.Third.classification`의 유일한 가정은 `Octal.Third.DelayLaw`다. 충분히 큰 h에서 (3,6,5)에 속하는 계수 3의 비음수 경로가 5L+8^(h−17) 이하에서 출발하면 시각 2Q+8^(h−8)까지 P에 도달하지 못함을 보이면 된다.
 
+### 8진법 합류 판정 완료
+
+[계수 3 지연 정리와 전체 증명](../../phase_cycles/LeanCubic.md)을 참조한다. `Octal.cubicWindow`는 h≥88에서 높이 5L+8^(h−17) 이하인 계수 3 경로가 시각 8193·8^(h−5)까지 3986·8^(h−4)+8^(h−21) 이하임을 보인다. 이 정리로 `Octal.Third.DelayLaw`를 증명해 마지막 가정을 제거한다.
+
+- `Classification.octal e`는 `ExactCycles 8 7 e`를 증명한다.
+- `octalIff`는 법 7의 세 라벨로 판정한다. `octalThree`는 (3,6,5)의 합류를 따로 제공한다.
+- `octalCount e`는 세 양의 대표가 서로 만나지 않으며 모든 허용된 출발점이 이들 중 하나와 만난다는 명제다.
+- `Audit.octal`은 한 자리 덧붙이기로 정의한 임의의 자릿수 합에 대해, 다른 방식으로 반복을 정의하여 y+e의 나머지가 x+e의 1배, 2배, 4배 중 하나와 같은지로 판정한다.
+
+`Classification/Cubic/`에 512걸음 구간의 비용 증명과 유한 격자 증명을 모았다. 32개 높이 구간과 512개 진입 위치를 검사한다. 한 번에 처리하는 계산량을 제한하기 위해 각 검사 파일에서는 작은 묶음의 정리를 순서대로 검사한다. 메모리가 부족하면 전체 빌드 전에 다음 명령으로 무거운 부분을 먼저 순차 빌드할 수 있다.
+
+```powershell
+foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start6','Start7','Full0','Full1')) {
+    lake build "Classification.Cubic.$name"
+    if ($LASTEXITCODE) { throw "Build failed for $name" }
+}
+```
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 373건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 400건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

@@ -1,6 +1,6 @@
 # 4진법 이후의 증명 경로
 
-**현재 가장 큰 미해결 단계는 한 순환 안의 서로 다른 나머지를 합치는 일이다.** 4진법에서는 이 단계까지 끝났다. 전 진법에서는 언제 모든 강이 하나가 되는지, 어느 시작점들이 0번 강에 속하는지까지 Lean으로 증명했다. 아래는 연구 기록의 흐름을 정리한 안내서다. 영문 증명 원문과 [전체 색인](phase_cycles/README.md)을 함께 참조하면 된다.
+**현재 가장 큰 미해결 단계는 한 순환 안의 서로 다른 나머지를 합치는 일이다.** 4진법과 8진법에서는 이 단계까지 끝났다. 전 진법에서는 언제 모든 강이 하나가 되는지, 어느 시작점들이 0번 강에 속하는지까지 Lean으로 증명했다. 아래는 연구 기록의 흐름을 정리한 안내서다. 영문 증명 원문과 [전체 색인](phase_cycles/README.md)을 함께 참조하면 된다.
 
 ## 1. 세 가지 질문을 구별한다
 
@@ -14,7 +14,7 @@ $b-1=2^\alpha m$에서 $m$은 홀수다. 법 $m$에서 $x+e$의 나머지를 계
 | 어느 시작점들이 0번 강에 속하는가? | 모든 진법에서 정확히 $m\mid x+e$인 시작점들이다. | [손증명](zero_cycle/AlignedZero.md) · [Lean 정리](classification/lean/Classification/Basin.lean) |
 | 임의의 두 강이 같은 라벨이면 항상 합류하는가? | 다른 라벨끼리 만날 수 없다는 방향은 일반적으로 성립한다. 같은 라벨이면 충분하다는 방향은 일부 진법과 순환에서 성립한다. | [4진법 완결](사진법/stride_two/BaseFour.tex) · 아래의 개별 결과 |
 
-2·3·5·9진법과 17 이상인 $2^\alpha+1$ 계열은 첫 질문의 충분조건에 함께 들어간다. 이들 개별 증명 중 일부는 4진법이 끝나기 전에 이미 나왔다. 4진법 이후에는 이들을 통합하고 0번 강 정리를 확장했다. [통합 Lean 프로젝트](classification/lean/HANDOFF.md)에는 모든 진법의 나머지 정렬, 8·10진법에서 적어도 세 강이 존재한다는 정리, [네 블록에 대한 조건부 환원](phase_cycles/LeanBlocks.md)도 추가했다. [공리 보고](classification/lean/axioms.txt)에는 조건부 정리도 포함된다. 6·7·8·10진법의 최종 분류 증명 후보에는 별도의 유한 계산도 들어간다.
+2·3·5·9진법과 17 이상인 $2^\alpha+1$ 계열은 첫 질문의 충분조건에 함께 들어간다. 이들 개별 증명 중 일부는 4진법이 끝나기 전에 이미 나왔다. 4진법 이후에는 이들을 통합하고 0번 강 정리를 확장했다. [통합 Lean 프로젝트](classification/lean/HANDOFF.md)에는 모든 진법의 나머지 정렬, 8·10진법에서 적어도 세 강이 존재한다는 정리, [네 블록에 대한 조건부 환원](phase_cycles/LeanBlocks.md)도 추가했다. [공리 보고](classification/lean/axioms.txt)에는 조건부 정리도 포함된다. 6·7·10진법의 증명 후보에는 별도의 유한 계산도 들어간다. 8진법에서는 필요한 유한 부등식까지 커널로 검증했다.
 
 ## 2. 개별 진법에서 실제로 줄어든 수
 
@@ -25,12 +25,12 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 4 | $0$과 $(1,2)$ | 정확히 2개. Lean 완료 | 없음 |
 | 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | 공통 통과 비용의 검증을 간소화하고 전체 논증 검토 |
 | 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | 유한 부등식의 간소화와 전체 논증 검토 |
-| 8 | $0$, $(1,2,4)$, $(3,6,5)$ | $0$과 $(1,2,4)$는 각각 한 합류류임을 [Lean으로 증명](phase_cycles/LeanLag.md). [증명 후보](phase_cycles/EightMeeting.md)에서 전체 3개 | $(3,6,5)$의 계수 3 지연 형식화 |
+| 8 | $0$, $(1,2,4)$, $(3,6,5)$ | 정확히 3개. [Lean 완료](classification/lean/Classification/OctalComplete.lean) | 없음 |
 | 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | [네 블록 증명 후보](phase_cycles/DecimalMeeting.md)에서 정확히 3개 | 통과 부등식 및 여섯 위상 합류의 검토 |
 
 - **6진법.** [첫 상계](phase_cycles/SixSigned.md) 뒤에 [큰 올림의 위치 선택](phase_cycles/SixCarry.md)과 [접두부 제거](phase_cycles/SixIntervals.md)를 연구했다. 현재 경로는 [첫 통과 시각](phase_cycles/SixFirstExit.md)과 [두 진입값의 고정](phase_cycles/SixLaunch.md)이다. $h=6^l+11$, $P=6^h$, $Q=P/6$, $d=P-5h-4$로 잡으면 충분히 큰 $l$에서 두 대표는 $T_d$의 $(Q+1)P-10$과 $(Q+1)P-8$로 환원된다. 비교 좌표는 9와 7이다. 7 쪽은 속도 6의 정확한 주기적 변위가 확인됐다. [9 쪽의 진행 하계](phase_cycles/SixHalf.md), [통과 비용](phase_cycles/SixWindows.md), [마지막 합류](phase_cycles/SixMeeting.md)를 이어 두 걸음 차이를 얻었다.
 - **7진법.** [초기 논증](phase_cycles/Seven.md)의 부호 상태 집합 계산을 [짧은 상계 비교](phase_cycles/SevenHand.md)로 바꾸었다. 결론은 같은 상계 3이다. 이어 [두 위상이 기준선에 다르게 반응하는 경우](phase_cycles/SevenDelay.md)를 무한히 큰 척도에서 구성했다. [실제 궤도](phase_cycles/SevenSeparation.md)에서는 같은 라벨에서 처음 2만큼 떨어진 두 점이 $R$걸음 뒤 $(6/7-o(1))R$ 이상 벌어질 수 있다. 바로 그때 [큰 올림을 배치](phase_cycles/SevenFirstMeeting.md)하면 $R$회와 $R+1$회에 처음 만나게 할 수 있다. 주위 41개 연속 정수 중 0번 라벨 밖의 점도 같은 합류점을 지난다. [다른 배치](phase_cycles/SevenLaunch.md)에서는 $P=7^h$일 때 첫 구간 왼쪽에서 약 $(6h)^2$만큼 떨어진 위치로도 한쪽에만 행 반복을 일으켜 한 걸음 차이로 합류시킬 수 있다. 이후 [첫 통과 시각](phase_cycles/SevenExit.md) $P-228,P-186$의 차이를 이용해 [길이가 커지는 구간의 합류](phase_cycles/SevenTerminal.md)까지 얻었다. [직전 블록](phase_cycles/SevenPenultimate.md)을 붙이면 입구에서 허용하는 범위가 $P/7+48h$까지 늘어난다. [네 블록 논증](phase_cycles/SevenMeeting.md)은 여기에 앞의 두 블록을 더 붙여 임의의 시작점까지 포괄한다.
-- **8진법.** 접미부 안에서 자릿수 합이 한 번 낮아지도록 정한 뒤, 큰 올림이 일어나는 경계에서 더하는 상수를 바꾼다. 순환마다 별도로 잡은 연속 250개 정수의 구간에서 해당 라벨의 세 위상을 모두 합친다. 경계 뒤의 추가 걸음 수는 $(3,6,5)$ 순환에서 $8,3,1$의 세 값이고 $(1,2,4)$ 순환에서 $26,7,0$의 세 값이다. [검산 코드](phase_cycles/verify_eight_terminal.py)로 확인했다. [첫 통과 정리](phase_cycles/EightExit.md)와 [유한 검사](phase_cycles/verify_eight_exit.py)를 붙여 $P=8^h$의 제곱을 폭으로 하는 블록 입구에서 $7h+o(h)$까지의 구간으로 확장했다. 그 [앞 블록](phase_cycles/EightGate.md)까지 붙이면 입구에서 $P/8+49h$까지 허용된다. 이제 [네 블록 논증](phase_cycles/EightCycle.md)으로 실제 순환 $(3,6,5)$의 모든 강을 이 범위까지 보낼 수 있다. 비교 좌표가 원래 나머지의 음수이므로 이 증명의 비교 순환은 $(1,2,4)$이다. 실제 순환 $(1,2,4)$에 대해서는 [계수 4의 블록](phase_cycles/EightFourth.md)에서 입구의 뒷부분 $49/64$를 처리했다. 시작점의 자연밀도에 대한 수치가 아니다. [계수 5 블록](phase_cycles/EightFifth.md)의 시계 $2Q$에서 비교 좌표가 $4L$ 이하이거나 $6L-35(h-2)$ 이상이면 합류시킬 수 있다. 여기서 $Q=P/8,\ L=P/512$이다. [중간 구간에 남는 데 필요한 조건](phase_cycles/EightTiming.md)은 $R=P/64$일 때 $R+O(h)$와 $Q+2R+O(h^2)$의 두 시점에 모두 행이 반복되는 것이다. [지연 상계](phase_cycles/EightLag.md)로 이 경우에 필요한 $w_{2R}>7R$을 배제했다. [전체 증명 후보](phase_cycles/EightMeeting.md)에서 두 비영 순환 모두를 다룬다.
+- **8진법.** 접미부 안에서 자릿수 합이 한 번 낮아지도록 정한 뒤, 큰 올림이 일어나는 경계에서 더하는 상수를 바꾼다. 순환마다 별도로 잡은 연속 250개 정수의 구간에서 해당 라벨의 세 위상을 모두 합친다. 경계 뒤의 추가 걸음 수는 $(3,6,5)$ 순환에서 $8,3,1$의 세 값이고 $(1,2,4)$ 순환에서 $26,7,0$의 세 값이다. [검산 코드](phase_cycles/verify_eight_terminal.py)로 확인했다. [첫 통과 정리](phase_cycles/EightExit.md)와 [유한 검사](phase_cycles/verify_eight_exit.py)를 붙여 $P=8^h$의 제곱을 폭으로 하는 블록 입구에서 $7h+o(h)$까지의 구간으로 확장했다. 그 [앞 블록](phase_cycles/EightGate.md)까지 붙이면 입구에서 $P/8+49h$까지 허용된다. 이제 [네 블록 논증](phase_cycles/EightCycle.md)으로 실제 순환 $(3,6,5)$의 모든 강을 이 범위까지 보낼 수 있다. 비교 좌표가 원래 나머지의 음수이므로 이 증명의 비교 순환은 $(1,2,4)$이다. 실제 순환 $(1,2,4)$에 대해서는 [계수 4의 블록](phase_cycles/EightFourth.md)에서 입구의 뒷부분 $49/64$를 처리했다. 시작점의 자연밀도에 대한 수치가 아니다. [계수 5 블록](phase_cycles/EightFifth.md)의 시계 $2Q$에서 비교 좌표가 $4L$ 이하이거나 $6L-35(h-2)$ 이상이면 합류시킬 수 있다. 여기서 $Q=P/8,\ L=P/512$이다. [중간 구간에 남는 데 필요한 조건](phase_cycles/EightTiming.md)은 $R=P/64$일 때 $R+O(h)$와 $Q+2R+O(h^2)$의 두 시점에 모두 행이 반복되는 것이다. [지연 상계](phase_cycles/EightLag.md)로 이 경우에 필요한 $w_{2R}>7R$을 배제했다. [기존 손증명](phase_cycles/EightMeeting.md)과 [최종 Lean 증명](phase_cycles/LeanCubic.md)은 두 비영 순환을 모두 다룬다.
 - **10진법.** [3과 6의 합류](phase_cycles/DecimalThree.md)를 증명한 뒤 [일반 시계](phase_cycles/DecimalUnits.md)로 나머지 여섯 대표를 얻어 전체 상계 8을 증명했다. 이어 [두 칸씩 가는 시계](phase_cycles/DecimalPairs.md)로 $9\mid X+e$인 공통 $X$에서 $(X+1,X+2)$, $(X+4,X+8)$, $(X+7,X+5)$를 각각 합쳤다. 이때 실제로 전체 상계가 8에서 5로 줄었다. 남은 대표는 $X+1,X+4,X+7$이다. 별도의 [두 번의 자릿수 합 변화](phase_cycles/DecimalTerminal.md)를 이용하면 특정 구간에서 단위원 여섯 위상이 모두 합류한다. [첫 통과 정리](phase_cycles/DecimalPassage.md)는 큰 블록의 입구에서 $9h+o(h)$까지의 구간을 처리한다. [계수 3 블록](phase_cycles/DecimalGate.md)을 붙이면 $P/10+81h$까지 허용한다. [계수 4의 통과 시간 하계](phase_cycles/DecimalWindow.md)도 얻었다. [이른 통과](phase_cycles/DecimalEarly.md)와 [늦은 통과](phase_cycles/DecimalSpeed.md)를 나눠 [전체 합류](phase_cycles/DecimalMeeting.md)까지 연결했다. 두 번의 자릿수 합 변화를 거치면 남은 시간 $u$가 비교 위상 $p$에 대해 $2^u\equiv p\pmod9$를 만족한다. 이 경로에서는 앞서 구한 세 대표를 따로 연결할 필요가 없다.
 
 같은 횟수로 진행해서 만난 두 점은 처음부터 법 $m$에서 같은 위상이어야 한다. 다른 위상끼리는 합류하려면 걸음 수가 달라야 한다. [위상 대칭성](phase_cycles/PhaseSymmetry.md)은 특정한 위상 선택법만 반복하면 7진법과 10진법에서 이 한계를 넘을 수 없는 이유를 설명한다. 실제 강이 영원히 갈라진다는 주장은 아니다.
@@ -74,25 +74,21 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-**8진법 전체 분류에 남은 조건은 계수 3의 도달 지연 하나다.** (3,6,5)의 [시각 $Q$ 범위 분리](phase_cycles/LeanSplit.md)를 Lean으로 증명했다. [조건부 정리](classification/lean/Classification/Third/Split.lean)의 가정은 [도달 지연 손증명](phase_cycles/EightWindow.md)에서 다루는 부등식이다.
+**8진법은 모든 고정 이동량에 대해 합류류가 정확히 세 개임을 Lean으로 증명했다.** 출발점 $x,y$에 대해 $y+e$의 법 7 나머지가 $x+e$의 1배, 2배, 4배 중 하나의 나머지와 일치하면 두 강이 합류하고, 그 역도 성립한다. [통합 정리](classification/lean/Classification/OctalComplete.lean)와 [다른 방식으로 정의한 궤도에서의 검증](classification/lean/Audit.lean)을 참조한다.
 
-**법 7의 (1,2,4)가 정확히 한 합류류임을 모든 고정 이동량에서 Lean으로 증명했다.** [영문 증명](phase_cycles/LeanLag.md)과 [최종 정리](classification/lean/Classification/OctalOne.lean)를 참조한다. 이 단계에서 (3,6,5)의 시각 $Q$에서의 범위 분리와 계수 3의 지연이 남았다. 아래에는 환원 과정을 역순으로 기록한다.
+### 8진법 형식화의 경로
 
-[반복 시각의 제한과 지연 정리로의 환원](phase_cycles/LeanTiming.md)을 Lean으로 증명했다. (1,2,4)는 [계수 4의 지연 정리](phase_cycles/EightLag.md)가 남았고, (3,6,5)는 시각 $Q$에서의 범위 분리와 계수 3의 지연이 남았다. [지연 정리 증명 전의 통합 정리](classification/lean/Classification/OctalTimingLag.lean)는 이 세 조건을 가정한다.
+아래 표의 중간 단계는 해당 조건을 가정한 정리다. 두 순환에서 그 조건을 모두 증명해 최종 판정에 연결했다.
 
-[큰 입력의 귀납](phase_cycles/LeanHigh.md)이 Lean을 통과했다. $P=8^h$, $Q=P/8$, $L=P/512$로 둔다. [양끝 구간 처리 후의 분류 정리](classification/lean/Classification/OctalHighGap.lean)는 여전히 조건부다. (1,2,4)의 시각 $2Q$에서 $4L+8^{h-17}<w<6L-35(h-2)$를 배제해야 한다. (3,6,5)의 조건은 시각 $Q$의 범위 분리와 계수 3의 지연이다.
+| 단계 | 결과 |
+|---|---|
+| 공통 환원 | [네 블록](phase_cycles/LeanBlocks.md)의 [부호 시계](phase_cycles/LeanClock.md)를 따라간다. [늦은 반복](phase_cycles/LeanGate.md)과 [두 번째 블록의 반복 배제](phase_cycles/LeanQuiet.md)를 이용해 첫 두 블록 뒤의 입력 범위를 제한한다. |
+| 공통 비교 | [시간 하한](phase_cycles/LeanGrid.md)과 [계수 4의 속도](phase_cycles/LeanFourth.md)를 이용해 두 순환 각각의 [충분조건](phase_cycles/LeanSides.md)을 얻는다. |
+| $(1,2,4)$ | [작은 입력](phase_cycles/LeanQuartic.md)과 [큰 입력](phase_cycles/LeanHigh.md)을 처리한 뒤 [반복 시각 제한](phase_cycles/LeanTiming.md)과 [지연 귀납](phase_cycles/LeanLag.md)으로 중간 구간을 배제했다. |
+| $(3,6,5)$ | 마지막 8분의 1 구간에서 [시각 $Q$의 범위 분리](phase_cycles/LeanSplit.md)를 증명했다. [계수 3의 지연 부등식](phase_cycles/LeanCubic.md)은 비용 비교 38회와 계수 2로의 변환 12회를 사용한다. |
+| 전체 분류 | 모든 허용된 시작점을 포괄하는 서로 다른 양의 대표 세 개가 존재한다. [공리 검사](classification/lean/axioms.txt)는 최종 정리와 중간 정리를 함께 확인한다. |
 
-[계수 4 지연과 계수 5의 작은 입력](phase_cycles/LeanQuartic.md)을 Lean으로 증명했다. [작은 입력 단계](classification/lean/Classification/OctalRemaining.lean)에서 (1,2,4)는 첫 블록 시각 $2Q$의 작은 값 또는 이후 반복을 요구한다. (3,6,5)는 시각 $Q$의 범위 분리와 계수 3의 지연이 남아 있다.
-
-8진법의 [두 순환별 충분조건](phase_cycles/LeanSides.md)에서 계수 3의 조기 도달 귀납이 통과했다. 이전 단계의 [조건부 분류 정리](classification/lean/Classification/OctalSides.lean)는 두 순환 각각에 대해 첫 블록의 상태 제한 한 가지와 도달 지연 한 가지를 요구한다.
-
-두 번째 블록에서 [반복 시각을 제한하는 정리](phase_cycles/LeanFourth.md)가 Lean을 통과했다. 물리 라벨 (1,2,4)에서는 첫 블록의 출력 범위와 계수 4의 조기 도달 배제가 충분하다.
-
-[유한 격자의 시간 하한](phase_cycles/LeanGrid.md)이 Lean을 통과했다. 두 순환 모두에서 계수 a+1의 한 거듭제곱 구간 상계와 큰 입력의 지연을 극한 없이 얻었다.
-
-8진법에서 처음 목표로 삼은 것은 두 순환 각각에 대한 [두 번째 블록의 반복 배제](phase_cycles/LeanQuiet.md)다. $P=8^h$, $Q=P/8$일 때 첫 블록의 출력을 받아 $Q+2\le i<2Q+8^{h-8}$ 동안 같은 행을 반복하지 않아야 한다. 이 조건을 가정한 [전체 분류 정리](classification/lean/Classification/OctalNoMiddle.lean)는 Lean을 통과했다.
-
-8진법에서 [구간별 비용 지연 정리](phase_cycles/LeanCell.md)까지 Lean으로 증명했다. [바로 앞 단계의 조건](classification/lean/Classification/OctalGateDelay.lean)은 두 순환 각각의 `FirstTwo`이다. 처음 두 블록을 지난 오차 $u$가 $u\le P/8+49h$ 또는 $P\le u+8^{\lfloor h/2\rfloor}$이면 다음 두 블록과 마지막 합류가 모두 이어진다.
+### 네 블록 안에서의 역할
 
 8진법의 네 블록에서 공통으로 쓰는 [첫 통과와 반복 횟수](phase_cycles/LeanClock.md)를 먼저 증명했다. 아래 표에는 각 단계에서 검증한 결론을 정리했다.
 

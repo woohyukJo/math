@@ -11,6 +11,9 @@ import Classification
 #check Classification.ordinary
 #check Classification.allDrifts
 #check Classification.base4
+#check Classification.octal
+#check Classification.octalIff
+#check Classification.octalCount
 #print axioms Classification.statement
 #print axioms Classification.classification
 #print axioms Classification.ordinary
@@ -384,3 +387,29 @@ import Classification
 #print axioms Classification.Octal.Third.split
 #print axioms Classification.Octal.Third.ofDelay
 #print axioms Classification.Octal.Third.classification
+#print axioms Classification.CycleTable.three
+#print axioms Classification.octalCountOfCycles
+#print axioms Classification.decimalCountOfCycles
+#print axioms Classification.Octal.Cubic.fullWord
+#print axioms Classification.Octal.Cubic.starting
+#print axioms Classification.Octal.Cubic.advance
+#print axioms Classification.Octal.Cubic.charge
+#print axioms Classification.Octal.Cubic.through
+#print axioms Classification.Octal.Cubic.entrance
+#print axioms Classification.Octal.Cubic.update
+#print axioms Classification.Octal.cubicWindow
+#print axioms Classification.Octal.Cubic.passage
+#print axioms Classification.Octal.Cubic.range
+#print axioms Classification.Octal.Cubic.strict
+#print axioms Classification.Octal.Cubic.exclude
+#print axioms Classification.Octal.Cubic.shift
+#print axioms Classification.Octal.Cubic.wait
+#print axioms Classification.Octal.Cubic.move
+#print axioms Classification.Octal.Cubic.slide
+#print axioms Classification.Octal.Cubic.follow
+#print axioms Classification.Octal.Cubic.delay
+#print axioms Classification.Octal.cubicDelay
+#print axioms Classification.octal
+#print axioms Classification.octalIff
+#print axioms Classification.octalThree
+#print axioms Classification.octalCount

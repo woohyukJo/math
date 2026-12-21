@@ -69,3 +69,22 @@ theorem zeroCycle (b : Nat) (hb : 2≤b) (s : Nat → Nat) (hs : DigitSum b s)
 
 #print axioms zeroCycle
 end Audit
+
+namespace Audit
+
+/-- The octal criterion with no reference to the internal phase labels. -/
+theorem octal (e x y : Nat) (s : Nat → Nat) (hs : DigitSum 8 s)
+    (hx : 0<x+e) (hy : 0<y+e) :
+    (∃ i j, orbit s e i x=orbit s e j y) ↔
+      ((y+e)%7=(x+e)%7 ∨ (y+e)%7=(2*(x+e))%7 ∨ (y+e)%7=(4*(x+e))%7) := by
+  have residues : ∀ u v : Fin 7,
+      Classification.octLabel u.val=Classification.octLabel v.val ↔
+      v.val=u.val ∨ v.val=(2*u.val)%7 ∨ v.val=(4*u.val)%7 := by decide
+  simp only [terms 8 (by decide) s hs]
+  have a := Classification.octalIff (e:=e) (x:=x) (y:=y)
+    (by unfold Classification.Permitted;omega) (by unfold Classification.Permitted;omega)
+  have r := residues ⟨(x+e)%7,Nat.mod_lt _ (by decide)⟩ ⟨(y+e)%7,Nat.mod_lt _ (by decide)⟩
+  simpa only [Nat.mul_mod_mod] using a.trans r
+
+#print axioms octal
+end Audit
