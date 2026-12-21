@@ -59,7 +59,9 @@ The [exit](SixExit.md), [forward](SixForward.md) and [fixed gap](SixGap.md) esti
 
 ## Bounds on growth and return
 
-[RowSpeed](RowSpeed.md) proves the unconditional upper bound $O(H+n(1+\log_b^* n))$ on a forward comparison with $n$ steps, even with arbitrary restarts up to $H$ and arbitrary initial clock. It also bounds physical row repetitions in a block by $O(1+\log_b^*h)$. [AnyStride](AnyStride.md) gives a reverse estimate with error $O(H b^{-\gamma\sqrt{\log_b H}})$ for $0<\gamma<\sqrt{2/(b-1)}$, a quadratic upper bound on the logarithm of the peak as the coefficient grows, and a large-coefficient crossing lemma. Both notes allow any fixed positive integer stride.
+[LinearComparison](LinearComparison.md) proves a uniform $O(H+n)$ peak for each fixed coefficient using digit weights. [BoundedRepetitions](BoundedRepetitions.md) bounds the number of repeated rows in a physical block by a constant. These sharpen the earlier iterated-logarithm estimates in [RowSpeed](RowSpeed.md). For exact increasing comparisons, [LimitPaths](LimitPaths.md) shows that at every point of positive finite derivative, a limiting graph has tangent slope $b^j$ and intercept in $\mathbb Z[1/b]$.
+
+[AnyStride](AnyStride.md) gives a reverse estimate with error $O(H b^{-\gamma\sqrt{\log_b H}})$ for $0<\gamma<\sqrt{2/(b-1)}$, a quadratic upper bound on the logarithm of the peak as the coefficient grows, and a large-coefficient crossing lemma. These estimates allow any fixed positive integer stride.
 
 [BalancedPrefixes](BalancedPrefixes.md) reverses the order of all $p$-digit words with an extra $O_b(\sqrt p)$ digits and digit sum. Controlling the lengths also at intermediate prefixes costs $O_b(\sqrt{p\log(2+p)})$. [SquareRootReturn](SquareRootReturn.md) uses this tree to improve the exponent overhead for the forward return and to give $a^2/\log(2+a)\ll\log_b R_a(1)\ll a^2$ as $a\to\infty$ for every fixed positive integer stride.
 

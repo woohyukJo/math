@@ -12,6 +12,8 @@ For fixed $h\ge1$, the starts $x$ and $x+h$ meet **at equal times** for a set of
 
 A [constructive theorem for all bases](phase_cycles/PowerDrift.md) allows a single choice of drift $J\le d<2J$ in any residue modulo $b-1$ to merge, simultaneously, all starts in $[0,J^{1/16384}]$ within each residue modulo $m$. This gives a [direct ending](phase_cycles/DirectEnding.md) for the comparison arguments below without descent on the signed parameter.
 
+For the comparison $x'=x+s_b(x)+a-s_b(t)$ with fixed $a$ and fixed integer stride, the [linear estimate](phase_cycles/LinearComparison.md) gives a [constant bound on row repetitions](phase_cycles/BoundedRepetitions.md). [Limiting graphs](phase_cycles/LimitPaths.md) have tangent slopes in $\{b^j:j\in\mathbb Z\}$ wherever their derivatives are positive and finite. These statements concern the comparison used in the proofs.
+
 ## Results and scope
 
 | Question | Status | Starting point |
