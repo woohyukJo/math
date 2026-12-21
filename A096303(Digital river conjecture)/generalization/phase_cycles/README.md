@@ -47,7 +47,7 @@ Start with [SevenMeeting](SevenMeeting.md) for the four-block proof. A split at 
 
 ## Base eight
 
-[EightTerminal](EightTerminal.md) uses a change of digit sum inside the suffix and one change of drift at the next boundary. Each of the two nonzero cycles has its own placement. Run `python verify_eight_terminal.py --direct` to check the six paths and the finite comparison at the end of the block with the [verifier](verify_eight_terminal.py). The global count conjectured here is three.
+[EightTerminal](EightTerminal.md) uses a change of digit sum inside the suffix and one change of drift at the next boundary. Each of the two nonzero cycles has its own placement. Run `python verify_eight_terminal.py --direct` to check the six paths and the finite comparison at the end of the block with the [verifier](verify_eight_terminal.py). [EightExit](EightExit.md) extends this to a growing interval of offsets from the start of each prescribed block by proving exact first passages for both coefficients. Its [finite checks](verify_eight_exit.py) use integer and rational arithmetic. The global count conjectured here is three.
 
 ## Decimal proof guide
 
