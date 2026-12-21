@@ -20,6 +20,7 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 |---|---|---|
 | 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the joint finite cost inequality. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
 | 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | Review the four blocks and the finite inequality. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
+| 8 | [Local three-phase mergers](EightTerminal.md) for each nonzero cycle | Prove that arbitrary earlier orbits reach the requisite positions. |
 | 10 | $3\le R_{10}(e)\le5$ by [DecimalThree](DecimalThree.md) and [DecimalPairs](DecimalPairs.md) | Join the three remaining representatives of the cycle of units modulo 9. |
 
 The three-class bounds for bases six and seven and the decimal results have hand proofs for review. Each two-class argument here includes a computational step. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
@@ -43,6 +44,10 @@ Start with [SevenMeeting](SevenMeeting.md) for the four-block proof. A split at 
 [SevenExit](SevenExit.md) locates the first passage through $P=7^h$ at $P-228$ and $P-186$ on the two phases of coefficient 1. [SevenTerminal](SevenTerminal.md) uses the 42 extra steps to merge the nonzero label on intervals of growing length, with an explicit next drift. It needs incoming offsets near a row boundary in the indicated ranges.
 
 [SevenCheckpoints](SevenCheckpoints.md) gives two lower estimates. [SevenLate](SevenLate.md) allows an entry by $P/49$ at coefficient 2. Thus the [preceding block](SevenPenultimate.md) feeds the terminal carry from an interval starting at zero of length $P/7+48h$, or from just below or above $P$.
+
+## Base eight
+
+[EightTerminal](EightTerminal.md) uses a change of digit sum inside the suffix and one change of drift at the next boundary. Each of the two nonzero cycles has its own placement. Run `python verify_eight_terminal.py --direct` to check the six paths and the finite comparison at the end of the block with the [verifier](verify_eight_terminal.py). The global count conjectured here is three.
 
 ## Decimal proof guide
 
