@@ -26,7 +26,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | 공통 통과 비용의 검증을 간소화하고 전체 논증 검토 |
 | 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | 유한 부등식의 간소화와 전체 논증 검토 |
 | 8 | $0$, $(1,2,4)$, $(3,6,5)$ | 정확히 3개. [Lean 완료](classification/lean/Classification/OctalComplete.lean) | 없음 |
-| 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | [네 블록 증명 후보](phase_cycles/DecimalMeeting.md)에서 정확히 3개 | [국소 합류 완료](phase_cycles/LeanDecimalTerminal.md), 앞선 블록과 (3,6) 형식화 |
+| 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | [네 블록 증명 후보](phase_cycles/DecimalMeeting.md)에서 정확히 3개 | [임의 길이의 구간에서 국소 합류 완료](phase_cycles/LeanDecimalBands.md), 앞선 블록과 (3,6) 형식화 |
 
 - **6진법.** [첫 상계](phase_cycles/SixSigned.md) 뒤에 [큰 올림의 위치 선택](phase_cycles/SixCarry.md)과 [접두부 제거](phase_cycles/SixIntervals.md)를 연구했다. 현재 경로는 [첫 통과 시각](phase_cycles/SixFirstExit.md)과 [두 진입값의 고정](phase_cycles/SixLaunch.md)이다. $h=6^l+11$, $P=6^h$, $Q=P/6$, $d=P-5h-4$로 잡으면 충분히 큰 $l$에서 두 대표는 $T_d$의 $(Q+1)P-10$과 $(Q+1)P-8$로 환원된다. 비교 좌표는 9와 7이다. 7 쪽은 속도 6의 정확한 주기적 변위가 확인됐다. [9 쪽의 진행 하계](phase_cycles/SixHalf.md), [통과 비용](phase_cycles/SixWindows.md), [마지막 합류](phase_cycles/SixMeeting.md)를 이어 두 걸음 차이를 얻었다.
 - **7진법.** [초기 논증](phase_cycles/Seven.md)의 부호 상태 집합 계산을 [짧은 상계 비교](phase_cycles/SevenHand.md)로 바꾸었다. 결론은 같은 상계 3이다. 이어 [두 위상이 기준선에 다르게 반응하는 경우](phase_cycles/SevenDelay.md)를 무한히 큰 척도에서 구성했다. [실제 궤도](phase_cycles/SevenSeparation.md)에서는 같은 라벨에서 처음 2만큼 떨어진 두 점이 $R$걸음 뒤 $(6/7-o(1))R$ 이상 벌어질 수 있다. 바로 그때 [큰 올림을 배치](phase_cycles/SevenFirstMeeting.md)하면 $R$회와 $R+1$회에 처음 만나게 할 수 있다. 주위 41개 연속 정수 중 0번 라벨 밖의 점도 같은 합류점을 지난다. [다른 배치](phase_cycles/SevenLaunch.md)에서는 $P=7^h$일 때 첫 구간 왼쪽에서 약 $(6h)^2$만큼 떨어진 위치로도 한쪽에만 행 반복을 일으켜 한 걸음 차이로 합류시킬 수 있다. 이후 [첫 통과 시각](phase_cycles/SevenExit.md) $P-228,P-186$의 차이를 이용해 [길이가 커지는 구간의 합류](phase_cycles/SevenTerminal.md)까지 얻었다. [직전 블록](phase_cycles/SevenPenultimate.md)을 붙이면 입구에서 허용하는 범위가 $P/7+48h$까지 늘어난다. [네 블록 논증](phase_cycles/SevenMeeting.md)은 여기에 앞의 두 블록을 더 붙여 임의의 시작점까지 포괄한다.
@@ -74,7 +74,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-[10진법의 도달 하한과 복귀](phase_cycles/LeanDecimalAscent.md)를 Lean으로 증명했다. [전체 판정으로의 환원](classification/lean/Classification/Decimal/Approach.lean)에서 단위원 경로에는 앞 세 블록의 진입 범위와 마지막 블록에서 시각 $10^h-10000$까지의 상계가 필요하다.
+**10진법에서 임의 길이의 단위원 합류 구간을 Lean으로 증명했다.** 임의의 e와 n에 대해 $a>n$이고 $9\mid a+e$인 위치를 골라 $0\le t\le n$, $3\nmid t$인 모든 $a+t$가 한 점을 지나도록 할 수 있다. [상계 증명](phase_cycles/LeanDecimalBands.md)과 [통합 정리](classification/lean/Classification/Decimal/Bands.lean)가 있다. 전체 10진법 판정에는 첫 세 블록에서의 진입 조건과 (3,6)의 합류가 남아 있다. 아래의 이전 단계들도 이 증명에 사용한다.
+
+[10진법의 도달 하한과 복귀](phase_cycles/LeanDecimalAscent.md)를 Lean으로 증명했다. [전체 판정으로의 환원](classification/lean/Classification/Decimal/Approach.lean)의 중간 단계에서는 앞 세 블록의 진입 범위와 마지막 블록에서 시각 $10^h-10000$까지의 상계가 필요했다.
 
 **10진법 단위원의 국소 합류를 Lean으로 증명했다.** [세 차례의 빌림](phase_cycles/LeanDecimalTerminal.md)으로 마지막 여섯 경로를 직접 합쳤다. 각 이동량에서 임의로 먼 곳에 연속 370개 정수의 구간을 만들고, 그 안에서 x+e가 3의 배수가 아닌 246개를 하나의 합류점으로 보낸다. [전체 분류로의 환원](classification/lean/Classification/Decimal/Blocks.lean)에는 앞선 구간의 통과 증명과 (3,6) 합류가 남아 있다.
 

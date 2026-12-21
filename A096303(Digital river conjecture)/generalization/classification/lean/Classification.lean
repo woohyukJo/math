@@ -1,4 +1,4 @@
-import Classification.Decimal.Approach
+import Classification.Decimal.Bands
 import Classification.OctalComplete
 
 namespace Classification

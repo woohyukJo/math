@@ -51,7 +51,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `Decimal.fromMarks` | 법 9의 단위원에 대한 `Decimal.ToMarks`, (3,6)에 대한 `OneLabel` |
+| `Decimal.fromEntries` | 단위원 경로의 앞 세 블록에 대한 `Decimal.EntryLaw`, (3,6)에 대한 `OneLabel` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
 `decimalOfExact`는 전체 판정을 가정할 때 최대공약수 조건을 얻는 마지막 단계다.
@@ -262,11 +262,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 `Decimal.fromBounds`는 첫 세 블록의 진입 범위, 마지막 블록의 상한, (3,6) 합류를 가정한다.
 
+### 10진법 마지막 블록과 임의 길이의 구간
+
+[영문 증명](../../phase_cycles/LeanDecimalBands.md)과 `Decimal.longIntervals`를 참조한다. 각 e와 n에서 n보다 큰 a와 공통점 z를 잡을 수 있다. 이때 9가 a+e를 나누며 0≤t≤n, 3∤t인 모든 a+t가 z를 방문한다. 위치는 n에 따라 선택한다.
+
+`Decimal.Cell.passage`는 계수 5 이하를 하나의 비용표로 처리한다. `Decimal.Cell.delay`는 그 표를 가정하며, 표 자체는 `Decimal.Cell.certified`로 증명했다. 작은 구간에 대한 10,000걸음 상계와 결합하면 `Decimal.arrival`이 두 진입 구간을 모두 처리한다. `Decimal.fromEntries`에는 `Decimal.EntryLaw`와 (3,6) 합류가 남아 있다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 452건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 483건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

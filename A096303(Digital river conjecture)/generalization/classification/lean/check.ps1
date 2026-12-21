@@ -10,7 +10,7 @@ try {
         $report += $out
     }
     $lines = @($report | Where-Object { $_ -match "depends on axioms:" })
-    if ($lines.Count -ne 452) { throw "Incomplete audit" }
+    if ($lines.Count -ne 483) { throw "Incomplete audit" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -453,7 +453,38 @@ try {
                          "Classification.Decimal.marksOfUpper",
                          "Classification.Decimal.fromNear",
                          "Classification.Decimal.toMarks",
-                         "Classification.Decimal.fromBounds")) {
+                         "Classification.Decimal.fromBounds",
+                         "Classification.Decimal.Envelope.Track.tagged",
+                         "Classification.Decimal.Envelope.excess",
+                         "Classification.Decimal.Envelope.translate",
+                         "Classification.Decimal.Envelope.concat",
+                         "Classification.Decimal.Envelope.extendPower",
+                         "Classification.Decimal.Envelope.terminal",
+                         "Classification.Decimal.Envelope.weak",
+                         "Classification.Decimal.Envelope.peak",
+                         "Classification.Decimal.Envelope.drain",
+                         "Classification.Decimal.Envelope.longFloor",
+                         "Classification.Decimal.Cell.majorant",
+                         "Classification.Decimal.Cell.advance",
+                         "Classification.Decimal.Cell.charge",
+                         "Classification.Decimal.Cell.skipRate",
+                         "Classification.Decimal.Cell.through",
+                         "Classification.Decimal.Cell.entrance",
+                         "Classification.Decimal.Cell.update",
+                         "Classification.Decimal.Cell.goodBound",
+                         "Classification.Decimal.Cell.range",
+                         "Classification.Decimal.Cell.passage",
+                         "Classification.Decimal.Cell.delay",
+                         "Classification.Decimal.Envelope.upperWord",
+                         "Classification.Decimal.Envelope.endgame",
+                         "Classification.Decimal.Envelope.nine",
+                         "Classification.Decimal.Envelope.cascade",
+                         "Classification.Decimal.Envelope.upper",
+                         "Classification.Decimal.arrival",
+                         "Classification.Decimal.bands",
+                         "Classification.Decimal.longIntervals",
+                         "Classification.Decimal.marksOfEntries",
+                         "Classification.Decimal.fromEntries")) {
         if (!($lines | Where-Object { $_.StartsWith("'$name' depends on axioms:") })) {
             throw "Missing axiom report for $name"
         }

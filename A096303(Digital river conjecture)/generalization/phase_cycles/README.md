@@ -25,6 +25,8 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanDecimalAscent](LeanDecimalAscent.md) proves the aligned lower bound and the deficit estimate at the start of the last 10000 clocks.
 
+[LeanDecimalBands](LeanDecimalBands.md) proves a common visit for all decimal units on selected intervals of arbitrary length. The global reduction now requires the preceding three transfers and the separate class of residues 3 and 6.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
@@ -42,7 +44,7 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 | 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the joint finite cost inequality. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
 | 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | Review the four blocks and the finite inequality. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
 | 8 | $R_8(e)=3$ for every fixed drift, [proved in Lean](LeanCubic.md). | [Original argument](EightMeeting.md) and [formal statements](../classification/lean/Classification/OctalComplete.lean) |
-| 10 | $R_{10}(e)=3$ in the [proof candidate](DecimalMeeting.md) | Review both grids and the physical passage argument. |
+| 10 | $R_{10}(e)=3$ in the [proof candidate](DecimalMeeting.md) | [Arbitrary-length intervals](LeanDecimalBands.md) are formalized. The preceding unit blocks and the class $(3,6)$ remain. |
 
 The three-class upper bounds for bases six and seven and the earlier five-class upper bound in decimal have hand proofs for review. The exact counts above include computational steps. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
 
