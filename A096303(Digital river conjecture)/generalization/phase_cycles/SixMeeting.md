@@ -1,6 +1,6 @@
 # The two nonzero representatives meet in base six
 
-**Status.** Proof for review. Its last step uses the signed comparison already developed for this base. The three exclusions of [SixWindows](SixWindows.md) share a single finite inequality on 1296 heights with a separate [integer verifier](verify_six_windows.py). The proof has not been formalized in Lean.
+**Status.** Proof for review. Its last step uses the signed comparison already developed for this base. The three exclusions of [SixWindows](SixWindows.md) share a single finite inequality on 1296 heights with a separate [integer verifier](verify_six_windows.py). Lean proves the [sorting reduction](LeanSixReduction.md) and the [speed-six estimate](LeanSixLaunch.md). The current formal reduction still assumes a delay estimate and the meeting of the two resulting trajectories.
 
 Write $s=s_6$, $F(x)=x+s(x)$, $T_e(x)=F(x)+e$ and take any fixed integer $e\ge0$. Starts are nonnegative integers with $x+e>0$. They meet when some forward iterates agree, with possibly different counts.
 

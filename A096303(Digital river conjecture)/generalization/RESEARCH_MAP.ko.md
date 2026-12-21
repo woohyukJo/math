@@ -23,7 +23,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 진법 | 법 $m$에서의 순환 | 현재 결론 | 마지막 과제 |
 |---|---|---|---|
 | 4 | $0$과 $(1,2)$ | 정확히 2개. Lean 완료 | 없음 |
-| 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | [도달 하한 완료](phase_cycles/LeanSixExit.md), 상계·첫 통과·비영 순환의 합류가 남음 |
+| 6 | $0$과 $(1,2,4,3)$ | 손증명으로 $2\le R_6(e)\le3$. [유한 계산을 포함한 증명 후보](phase_cycles/SixMeeting.md)는 정확히 2개 | [공통 경계까지 완료](phase_cycles/LeanSixReduction.md), [지연 하한과 두 대표의 합류](phase_cycles/LeanSixLaunch.md)가 남음 |
 | 7 | $0$과 $(1,2)$ | [네 블록 증명 후보](phase_cycles/SevenMeeting.md)에서 정확히 2개 | 유한 부등식의 간소화와 전체 논증 검토 |
 | 8 | $0$, $(1,2,4)$, $(3,6,5)$ | 정확히 3개. [Lean 완료](classification/lean/Classification/OctalComplete.lean) | 없음 |
 | 10 | $0$, $(3,6)$, $(1,2,4,8,7,5)$ | 정확히 3개 | [전체 판정과 개수](phase_cycles/LeanDecimalComplete.md) Lean 완료 |
@@ -73,6 +73,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 [FiniteReduction](phase_cycles/FiniteReduction.md)과 [FinitePairs](phase_cycles/FinitePairs.md)는 필요한 유한 검사를 통과한 진법에서 합류류 수를 제한한다. 모든 진법에서 그 검사가 성공하는지는 열려 있다. [주기 2](phase_cycles/OrderTwoReturn.md), [주기 2∼6](phase_cycles/ShortCycles.md), [전형적인 나머지](phase_cycles/TypicalCycles.md), [같은 주기에서 다른 거동](phase_cycles/SparseCycles.md)은 비교식의 조건을 연구한다. 주기만 같다고 동일한 탈출 규칙을 쓸 수는 없다.
 
 ## 5. 현재 연구의 초점
+
+**6진법의 계수 4∼7에 대한 도달 하한을 Lean으로 증명했다.** 정확한 첫 통과에 필요한 마지막 24개 경로와 주기 12의 변위도 검증했다. [영문 증명](phase_cycles/LeanSixLaunch.md)과 [통합 환원](classification/lean/Classification/Six/Fast/Launch.lean)에서 전체 판정은 두 가정에 의존한다. 먼저 계수 4의 조기 통과 배제인 $\mathrm{Delay}$가 필요하다. 그 뒤 $h=6^l+11$, $P=6^h$, $Q=P/6$에서 두 물리 위치 $(Q+1)P-10$과 $(2Q+2)P-12$의 합류인 $\mathrm{Join}$이 남는다.
 
 **6진법의 네 비영 위상을 두 나머지로 줄이는 환원을 Lean으로 증명했다.** 모든 고정 이동량과 유한한 시작 범위에 대해 하나의 경계를 정할 수 있다. 그곳의 이동량은 $d=6^m-5m-4$이고 도착 오프셋은 $u\le6(m+1)$이며 $u+d\bmod5$는 1 또는 4이다. [영문 증명](phase_cycles/LeanSixReduction.md)과 [환원 정리](classification/lean/Classification/Six/Sort/Reduction.lean)가 있다. 아직 각 나머지에 여러 오프셋이 허용된다. 계수 4의 첫 통과를 이용해 이를 두 대표로 압축하고, 서로 다른 걸음 수로 합류시켜야 한다.
 

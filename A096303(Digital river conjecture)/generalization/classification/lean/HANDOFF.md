@@ -51,7 +51,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 
 | 정리 | 아직 증명해야 할 가정 |
 |---|---|
-| `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
+| `Six.Fast.criterion` | 계수 4의 지연 하한 `Fast.Delay`, 두 대표의 합류 `Fast.Join` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
@@ -335,11 +335,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 `Six.Sort.criterion`은 임의로 큰 m에서 이 오프셋들이 주어진 접미부 안에서 공통점을 지난다는 `LocalMeeting`을 가정한다. 다음 단계는 계수 4의 첫 통과 시각과 두 대표의 합류다.
 
+### 6진법의 첫 통과와 두 출발점
+
+[영문 증명](../../phase_cycles/LeanSixLaunch.md)과 [환원 정리](Classification/Six/Fast/Launch.lean)를 참조한다. `Six.Fast.six`는 계수 4∼7, 0이 아닌 모든 위상에서 36의 배수인 양의 T에 대해 시각 0∼2의 임의의 비음수 진입으로부터 시각 T+2까지 6T에 도달함을 증명한다.
+
+`Six.Fast.signatures`와 `Six.Fast.launch`는 `Six.Fast.Delay`를 가정한다. `Six.Fast.criterion`은 이 가정과 `Six.Fast.Join`을 사용한다. 두 번째 조건은 h=6^l+11인 임의로 큰 척도에서 (Q,9)와 (2Q+1,11)에 해당하는 실제 궤도가 접미부를 떠나기 전에 만난다는 것이다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 915건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 956건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

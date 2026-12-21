@@ -17,7 +17,7 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 915) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 956) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.decimal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -921,7 +921,48 @@ try {
                          "Classification.Six.Sort.reduction",
                          "Classification.Six.Sort.nonzero",
                          "Classification.Six.Sort.cycles",
-                         "Classification.Six.Sort.criterion")) {
+                         "Classification.Six.Sort.criterion",
+                         "Classification.Six.Fast.localBlock",
+                         "Classification.Six.Fast.control",
+                         "Classification.Six.Fast.twoSteps",
+                         "Classification.Six.Fast.recover",
+                         "Classification.Six.Fast.reachSix",
+                         "Classification.Six.Fast.six",
+                         "Classification.Six.Fast.parameters",
+                         "Classification.Six.Fast.tailCost",
+                         "Classification.Six.Fast.raw",
+                         "Classification.Six.Fast.word",
+                         "Classification.Six.Fast.short",
+                         "Classification.Six.Fast.extra",
+                         "Classification.Six.Fast.extend",
+                         "Classification.Six.Fast.inject",
+                         "Classification.Six.Fast.origin",
+                         "Classification.Six.Fast.descend",
+                         "Classification.Six.Fast.approach",
+                         "Classification.Six.Fast.above",
+                         "Classification.Six.Fast.nearEnd",
+                         "Classification.Six.Fast.lastBoundary",
+                         "Classification.Six.Fast.hold",
+                         "Classification.Six.Fast.last",
+                         "Classification.Six.Fast.clockDigits",
+                         "Classification.Six.Fast.positionDigits",
+                         "Classification.Six.Fast.close",
+                         "Classification.Six.Fast.Below.trans",
+                         "Classification.Six.Fast.below",
+                         "Classification.Six.Fast.reachLast",
+                         "Classification.Six.Fast.signNext",
+                         "Classification.Six.Fast.rotate",
+                         "Classification.Six.Fast.signatures",
+                         "Classification.Six.Fast.liftBelow",
+                         "Classification.Six.Fast.prepare",
+                         "Classification.Six.Fast.land",
+                         "Classification.Six.Fast.reland",
+                         "Classification.Six.Fast.periodic",
+                         "Classification.Six.Fast.readReset",
+                         "Classification.Six.Fast.launch",
+                         "Classification.Six.Fast.speedBranch",
+                         "Classification.Six.Fast.localMeeting",
+                         "Classification.Six.Fast.criterion")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }

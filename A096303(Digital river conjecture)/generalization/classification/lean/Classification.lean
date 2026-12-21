@@ -1,4 +1,4 @@
-import Classification.Six.Sort.Result
+import Classification.Six.Fast.Launch
 import Classification.Decimal.Front.Wide
 import Classification.Decimal.Complete
 import Classification.OctalComplete
