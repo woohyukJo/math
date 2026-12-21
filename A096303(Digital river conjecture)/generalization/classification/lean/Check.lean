@@ -88,3 +88,12 @@ import Classification
 #print axioms Classification.Octal.scales
 #print axioms Classification.Octal.blocksFromMarks
 #print axioms Classification.Octal.fromMarks
+#print axioms Classification.Octal.Window.localStep
+#print axioms Classification.Octal.Window.runSound
+#print axioms Classification.Octal.Window.checkedMarks
+#print axioms Classification.Octal.Window.fromDeficit
+#print axioms Classification.Octal.prepare
+#print axioms Classification.Octal.preparedLabel
+#print axioms Classification.Octal.marksOfApproach
+#print axioms Classification.Octal.fromNear
+#print axioms Classification.Octal.fromBounds

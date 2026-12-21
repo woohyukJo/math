@@ -1,4 +1,4 @@
-import Classification.Octal
+import Classification.OctalBounds
 
 namespace Classification
 

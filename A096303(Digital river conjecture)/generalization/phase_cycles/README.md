@@ -4,7 +4,7 @@ Write $s_b$ for the base-$b$ digit sum, $T_e(x)=x+s_b(x)+e$, $e\ge0$, and restri
 
 The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\equiv2(x+e)\pmod{b-1}$. The [zero label](../zero_cycle/AlignedZero.md) is settled in every base. This directory studies the other labels.
 
-[LeanBlocks](LeanBlocks.md) gives the formal reduction from four local passages to a full label. The [Lean project](../classification/lean/HANDOFF.md) also proves the lower bounds of three classes in bases eight and ten. [LeanClock](LeanClock.md) proves the signed comparison, sharp reverse estimate and first-passage bounds. [LeanOctal](LeanOctal.md) proves the terminal mergers for both octal cycles, assuming the prescribed positions are reached. The preceding interval transfers remain open in Lean.
+[LeanBlocks](LeanBlocks.md) gives the formal reduction from four local passages to a full label. The [Lean project](../classification/lean/HANDOFF.md) also proves the lower bounds of three classes in bases eight and ten. [LeanClock](LeanClock.md) proves the signed comparison, sharp reverse estimate and first-passage bounds. [LeanOctal](LeanOctal.md) proves the terminal mergers for both octal cycles, assuming the prescribed positions are reached. [LeanWindow](LeanWindow.md) verifies the last 8192 rows and the change from the two input intervals to the nonnegative comparison. The preceding transfers and the middle part of that comparison remain open in Lean.
 
 ## Arbitrary bases, without local test hypotheses
 

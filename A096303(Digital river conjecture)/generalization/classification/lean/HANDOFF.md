@@ -75,11 +75,25 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 세 블록을 지나 마지막 블록에 들어온 모든 허용 궤도가 세 지정 위치 중 하나를 방문한다는 두 명제이다.
 지정 위치에 도달한 이후의 합류는 두 순환 모두에서 Lean으로 증명했다.
 
+### 8진법의 마지막 8192행
+
+[영문 증명](../../phase_cycles/LeanWindow.md)에서 P = 8ʰ, H = 7h, I = P−8192로 둔다.
+`Octal.Window.fromDeficit`은 마지막 블록에서 IP+8192부터 IP+8297까지의 구간에 도달하면
+해당 라벨의 세 지정 위치 중 하나를 방문함을 증명한다. `OctalWord`의 두 커널 검사는 106가지 오차에 각각 위상 조건을 적용한다.
+`Octal.prepare`는 두 진입 구간에서 시각 0, 1 또는 2의 비교로 옮기며 시각 2에서는 높이가 10 이상이다.
+
+`Octal.fromBounds`의 가정은 순환별로 다음 두 추정이다. 두 추정이 같은 M을 써야 한다.
+
+- `Earlier`에서 앞의 세 블록을 지난 오차 u가 8u≤9H 또는 P≤u+M을 만족한다.
+- `OrdinaryBound`에서 높이 M 이하의 허용 비교가 음수가 되거나 P에 도달하지 않고 I에서 [I−106,I−1]에 들어간다.
+
+M은 2H 이상 P 미만이며 척도에 따라 고를 수 있다. 이 가정들이 성립하면 `Octal.fromMarks`로 이어진다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 77건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 86건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
