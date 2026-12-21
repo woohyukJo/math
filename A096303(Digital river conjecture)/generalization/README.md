@@ -32,6 +32,8 @@ In base seven, [linear separation](phase_cycles/SevenSeparation.md) holds on the
 
 [Exact first passage in base seven](phase_cycles/SevenExit.md) gives a [single carry](phase_cycles/SevenTerminal.md) that merges all nonzero-label starts in a growing interval. The [preceding block](phase_cycles/SevenPenultimate.md) extends the input interval to roughly one seventh of the drift. The [four-block argument](phase_cycles/SevenMeeting.md) adds two preceding blocks and covers arbitrary earlier starts.
 
+In decimal a [terminal construction](phase_cycles/DecimalTerminal.md) joins all six unit phases on specific intervals by placing two nested powers. The entry problem is still open.
+
 The general equivalence remains open. Failure of universal coalescence when $m>1$ follows already from the modular obstruction. The unresolved direction requires proving sufficiency **within** each nonzero label.
 
 [Two descents and one choice of drift](phase_cycles/TwoDescents.md) recovers the base-six and decimal bounds without the signed starting calculations. The proof uses [a density-one theorem for the drift](phase_cycles/RandomDrift.md), with the two starts specified beforehand. A [constructive variant](phase_cycles/ChosenDrift.md) uses one descent and specifies the digits of a working drift. It also applies in base seven. The remaining comparison estimates depend on the base.

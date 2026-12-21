@@ -55,6 +55,8 @@ Start with [SevenMeeting](SevenMeeting.md) for the four-block proof. A split at 
 
 ## Decimal proof guide
 
+[DecimalTerminal](DecimalTerminal.md) uses two changes of digit sum to align six unit phases at one carry, with a [finite word check](verify_decimal_terminal.py). This construction uses different starting positions from the three pairs below. The reduction of all unit orbits to the six terminal inputs remains open.
+
 * The residues $0$, $\{3,6\}$ and $\{1,2,4,5,7,8\}$ modulo 9 form three disjoint labels. The first is covered by the zero-label theorem. [DecimalThree](DecimalThree.md) gives one class on the second label. Thus for $3\mid x+e$ and $3\mid y+e$, the two starts meet precisely when they agree on divisibility of the shifted starts by 9.
 * [DecimalUnits](DecimalUnits.md) reduces the third label to six representatives on each of an unbounded sequence of initial ranges. [DecimalPairs](DecimalPairs.md) pairs $X+1$ with $X+2$, $X+4$ with $X+8$, and $X+7$ with $X+5$, where $9\mid X+e$. The member on the left takes one extra step. This leaves $X+1,X+4,X+7$. A meeting between distinct remaining residues needs a time difference of 2 or 4 modulo 6.
 
