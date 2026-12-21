@@ -329,11 +329,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 `Six.Path`는 도중에 음수가 되지 않는 정확한 비교 경로다. 다음 목표는 높이 상계와 첫 통과의 시각 제약이다. `sixFromNonzero`의 비영 순환 전체 합류 가정은 아직 남아 있다.
 
+### 6진법의 상계와 공통 경계 환원
+
+[영문 증명](../../phase_cycles/LeanSixReduction.md)과 `Six.Sort.reduction`은 고정된 이동량 e와 임의의 초기 범위 n에서, 충분히 큰 m을 이용해 법 5의 비영 시작점들을 공통 경계에 보낸다. 경계에서의 이동량은 d=6^m−5m−4, 진입 오프셋은 u≤6(m+1), u+d의 나머지는 1 또는 4다. 각 나머지에 여러 오프셋이 남을 수 있다.
+
+`Six.Sort.criterion`은 임의로 큰 m에서 이 오프셋들이 주어진 접미부 안에서 공통점을 지난다는 `LocalMeeting`을 가정한다. 다음 단계는 계수 4의 첫 통과 시각과 두 대표의 합류다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 829건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 915건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

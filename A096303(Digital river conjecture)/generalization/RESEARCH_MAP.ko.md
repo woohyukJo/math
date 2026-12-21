@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+**6진법의 네 비영 위상을 두 나머지로 줄이는 환원을 Lean으로 증명했다.** 모든 고정 이동량과 유한한 시작 범위에 대해 하나의 경계를 정할 수 있다. 그곳의 이동량은 $d=6^m-5m-4$이고 도착 오프셋은 $u\le6(m+1)$이며 $u+d\bmod5$는 1 또는 4이다. [영문 증명](phase_cycles/LeanSixReduction.md)과 [환원 정리](classification/lean/Classification/Six/Sort/Reduction.lean)가 있다. 아직 각 나머지에 여러 오프셋이 허용된다. 계수 4의 첫 통과를 이용해 이를 두 대표로 압축하고, 서로 다른 걸음 수로 합류시켜야 한다.
+
 **6진법의 도달 하한 네 가지를 한 정리로 증명했다.** 비교 위상 집합 $\{1,4\}$의 계수 1·2와 $\{2,3\}$의 계수 2·3이 대상이다. [영문 증명](phase_cycles/LeanSixExit.md)과 [Lean 정리](classification/lean/Classification/Six/Exit.lean)를 참조한다. 다음에는 상계와 첫 통과 시각을 제어해 비영 순환의 합류에 연결한다. 6·7진법 형식화를 마친 뒤 모든 진법의 합류 판정에 집중한다.
 
 **10진법의 전체 판정과 합류류 세 개를 Lean으로 증명했다.** $x+e>0$, $y+e>0$인 모든 자연수에서 두 궤도가 합류할 필요충분조건은 $\gcd(x+e,9)=\gcd(y+e,9)$이다. $e=0$일 때는 각 양의 정수 $x$가 $\gcd(x,9)$의 강과 만난다. [최종 정리](classification/lean/Classification/Decimal/Complete.lean), [독립 명세](classification/lean/Audit.lean), [영문 증명](phase_cycles/LeanDecimalComplete.md)을 참조한다. 다음 목표는 6·7진법의 형식화를 마친 뒤 모든 진법에 대해 비영 순환의 합류를 증명하는 것이다. 아래의 10진법 기록은 정렬, 상계, 기초 사례의 순서로 쌓아 온 중간 결과다.

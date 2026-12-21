@@ -49,6 +49,8 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanSixExit](LeanSixExit.md) proves a common aligned exit theorem for four comparison modes. It gives a lower bound on the height attained by each target clock.
 
+[LeanSixReduction](LeanSixReduction.md) gives the upper bounds and a common carry reducing all nonzero starts in a bounded range to offsets of shifted residue 1 or 4.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
