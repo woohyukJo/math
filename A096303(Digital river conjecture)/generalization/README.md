@@ -27,6 +27,8 @@ At the first coefficient admitting growth on the clock scale, the [fastest compa
 | How many classes in base seven? | Between two and three. Hand proof for review. | [Base seven](phase_cycles/SevenHand.md) |
 | How many classes in decimal? | Between three and five. The shifted residues 3 and 6 modulo 9 form one class. The six units have at most three classes. Hand proofs for review. | [Residues 3 and 6](phase_cycles/DecimalThree.md) and [unit pairs](phase_cycles/DecimalPairs.md) |
 
+In base seven, [linear separation](phase_cycles/SevenSeparation.md) holds on the nonzero cycle at special starting positions. Two starts a distance 2 apart can separate by order $R$ in $R$ steps, for arbitrarily large $R$, even when both step sizes stay within $O(\log R)$ of $7R$.
+
 The general equivalence remains open. Failure of universal coalescence when $m>1$ follows already from the modular obstruction. The unresolved direction requires proving sufficiency **within** each nonzero label.
 
 [Two descents and one choice of drift](phase_cycles/TwoDescents.md) recovers the base-six and decimal bounds without the signed starting calculations. The proof uses [a density-one theorem for the drift](phase_cycles/RandomDrift.md), with the two starts specified beforehand. A [constructive variant](phase_cycles/ChosenDrift.md) uses one descent and specifies the digits of a working drift. It also applies in base seven. The remaining comparison estimates depend on the base.
