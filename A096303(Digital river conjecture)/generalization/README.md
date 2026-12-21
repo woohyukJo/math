@@ -22,6 +22,8 @@ For fixed $h\ge1$, the starts $x$ and $x+h$ meet **at equal times** for a set of
 
 The general equivalence remains open. Failure of universal coalescence when $m>1$ follows already from the modular obstruction. The unresolved direction requires proving sufficiency **within** each nonzero label.
 
+[Two descents and one choice of drift](phase_cycles/TwoDescents.md) recovers the base-six and decimal bounds without the signed starting calculations. The proof uses [a density-one theorem for the drift](phase_cycles/RandomDrift.md), with the two starts specified beforehand. The remaining comparison estimates depend on the base.
+
 ## Reading the project
 
 * [Note 01](GDRC_01.tex) develops the drift reduction, automatic invariants and prefix tests. [Note 02](uniform/GDRC_02.tex) contains the reverse comparison and earlier base-four and base-five results.

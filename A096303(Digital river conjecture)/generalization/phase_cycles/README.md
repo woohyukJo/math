@@ -20,6 +20,10 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 
 The new base-six and decimal arguments are hand proofs for review. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The base-seven checks are [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
 
+## A route avoiding the signed starting calculations
+
+[TwoDescents](TwoDescents.md) gives a second proof of the bounds in bases six and ten. It uses [TerminalOffsets](TerminalOffsets.md) to localize both leading digits, [MovableClock](MovableClock.md) to place an adjustable carry, and [RandomDrift](RandomDrift.md) for the choice at that carry. [StrideThree](StrideThree.md) supplies the additional exit for the decimal units. The argument still uses the early comparison estimates. It avoids the signed starting calculations and their intermediate gap calculations.
+
 ## Decimal proof guide
 
 * The residues $0$, $\{3,6\}$ and $\{1,2,4,5,7,8\}$ modulo 9 form three disjoint labels. The first is covered by the zero-label theorem. [DecimalThree](DecimalThree.md) gives one class on the second label. Thus for $3\mid x+e$ and $3\mid y+e$, the two starts meet precisely when they agree on divisibility of the shifted starts by 9.
