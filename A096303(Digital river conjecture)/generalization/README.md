@@ -32,6 +32,8 @@ The general equivalence remains open. Failure of universal coalescence when $m>1
 
 ## Reading the project
 
+The [Korean research map after base four](RESEARCH_MAP.ko.md) separates the formalized results, the individual bases, alternate proofs of the same bounds, and the general comparison theory.
+
 * [Note 01](GDRC_01.tex) develops the drift reduction, automatic invariants and prefix tests. [Note 02](uniform/GDRC_02.tex) contains the reverse comparison and earlier base-four and base-five results.
 * The individual projects include [base three](삼진법/README.md), [base four](사진법/README.md), [base five](오진법/lean/HANDOFF.md) and [base nine](구진법/README.md). The [classification project](classification/lean/HANDOFF.md) records the scope of the combined Lean results.
 * The [nonzero-cycle research guide](phase_cycles/README.md) distinguishes the current meeting proofs from conditional reductions and comparison results in growing bases. It lists the intermediate lemmas needed for each proof.
