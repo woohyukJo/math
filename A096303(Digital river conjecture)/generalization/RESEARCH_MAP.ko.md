@@ -74,7 +74,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-**10진법에서 선택한 단위원 합류 구간의 폭을 오른쪽 끝 자릿수의 3.6배 이상으로 높였다.** 각 $e,n\ge0$에 대해 $a>n$, $w\ge n$, $9\mid a+e$로 잡아 $[a,a+w]$ 안에서 $3\nmid x+e$인 모든 시작점이 한 점을 지나게 할 수 있다. [11단계 상계](phase_cycles/LeanDecimalFour.md)와 [Lean 정리](classification/lean/Classification/Decimal/Front/Wide.lean)를 참조한다. [전체 판정](classification/lean/Classification/Decimal/Front/Result.lean)에 남은 두 가정은 계수 5에서 $[3Q,3Q+P/10^8)$의 반복 배제와 (3,6) 합류다.
+**10진법 계수 5의 지연 상계를 Lean으로 증명했다.** $P=10^h$, $Q=P/10$일 때 시작 높이 $0.0061P$ 이하의 단위원 비교 경로는 시각 $0.20000001P$까지 $0.9P$에 이르지 못한다. [영문 증명](phase_cycles/LeanDecimalFive.md)과 [Lean 환원](classification/lean/Classification/Decimal/Front/Dip.lean)을 참조한다. 이제 단위원 쪽은 모든 허용 입력에 대해 시각 $Q$ 이상 $3Q$ 미만에 높이가 $1.061Q$ 이하인 순간을 한 번 찾으면 된다. 시각 $Q$의 높이 분리와 큰 쪽의 조기 통과, 별도의 (3,6) 합류가 미형식화 상태다.
+
+**10진법에서 선택한 단위원 합류 구간의 폭을 오른쪽 끝 자릿수의 3.6배 이상으로 높였다.** 각 $e,n\ge0$에 대해 $a>n$, $w\ge n$, $9\mid a+e$로 잡아 $[a,a+w]$ 안에서 $3\nmid x+e$인 모든 시작점이 한 점을 지나게 할 수 있다. [11단계 상계](phase_cycles/LeanDecimalFour.md)와 [Lean 정리](classification/lean/Classification/Decimal/Front/Wide.lean)를 참조한다. [전체 판정](classification/lean/Classification/Decimal/Front/Result.lean)의 이 단계에서 사용한 두 가정은 계수 5에서 $[3Q,3Q+P/10^8)$의 반복 배제와 (3,6) 합류다.
 
 **10진법에서 선택한 합류 구간의 폭을 오른쪽 끝 자릿수의 9/10 이상으로 확보했다.** 임의의 고정 이동량 $e$에서 이런 구간을 임의로 멀리, 임의로 길게 잡을 수 있다. 구간 안의 모든 $3\nmid x+e$인 시작점이 한 점을 방문한다. [마지막 두 블록의 증명](phase_cycles/LeanDecimalGate.md)과 [Lean 정리](classification/lean/Classification/Decimal/Gate/Wide.lean)를 참조한다. 이 단계에서는 계수 5와 4에서의 진입 범위 및 (3,6)의 합류를 가정해 전체 판정을 얻었다.
 

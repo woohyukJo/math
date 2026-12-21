@@ -33,7 +33,7 @@ theorem wait {k Y Z U i j x y c : Nat} (hk : 80≤k) (hc : 2≤c ∧ c≤5)
     (cost : D.s Y+c≤D.s Z+2 ∧ ∀ t, Z<t → t<U → D.s Y+c≤D.s t+1)
     (lo : time k Z+slack k≤i) (hi : j≤time k U)
     (small : x≤space k Y) (tag : Tagged c 0 i x) (p : Track c 0 i x j y) :
-    y≤space k Y+10^(k-13) := by
+    y≤space k Y+pad k c := by
   let L := 10^(k-9)
   let B := Z*10^12+1
   let n := U*10^12-B-1
@@ -63,7 +63,7 @@ theorem wait {k Y Z U i j x y c : Nat} (hk : 80≤k) (hc : 2≤c ∧ c≤5)
   rw [start] at lo
   rw [stop] at hi
   have v := (b lo hi (Nat.le_trans small (Nat.le_add_right _ _)) tag p).1
-  have : 2*10^(u+4)<10^(k-13) := D.double (by unfold u;omega : u+4<k-13)
+  have : 2*10^(u+4)<pad k c := D.double (by unfold u;omega : u+4<k-(4*c+1))
   omega
 
 end Classification.Decimal.Grid

@@ -7,6 +7,8 @@ def space (k X : Nat) := X*10^(k+4)
 def time (k T : Nat) := T*10^(k+3)
 def slack (k : Nat) := 10^(k-9)
 
+def pad (k c : Nat) := 10^(k-(4*c+1))
+
 def budget (c X T Y Z : Nat) :=
   10004*7^(5-c)*((quick 5 Z-quick 5 T)*radixSum^12+den^17) <
     (2108*998*8^(5-c))*radixSum^9*(den^3*(quick 5 Y-quick 5 X))

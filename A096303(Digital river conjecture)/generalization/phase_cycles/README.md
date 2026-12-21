@@ -29,7 +29,9 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanDecimalGate](LeanDecimalGate.md) proves both final transfers and gives selected intervals of width at least nine tenths of the digit length of their right endpoints. All unit starts in such an interval share a common visit.
 
-[LeanDecimalFour](LeanDecimalFour.md) proves the final three transfers and raises the width bound to 3.6 times the digit length. The reduction now needs the coefficient-five repeat exclusion and the separate meeting theorem for residues 3 and 6.
+[LeanDecimalFour](LeanDecimalFour.md) proves the final three transfers and raises the width bound to 3.6 times the digit length. This reduction uses the coefficient-five repeat exclusion and the separate meeting theorem for residues 3 and 6.
+
+[LeanDecimalFive](LeanDecimalFive.md) proves the coefficient-five delay with three finite grids. A single state of height at most 1.061Q between clocks Q inclusive and 3Q exclusive suffices for the unit argument.
 
 ## Arbitrary bases, without local test hypotheses
 

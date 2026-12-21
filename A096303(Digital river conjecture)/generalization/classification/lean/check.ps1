@@ -17,7 +17,7 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 557) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 576) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -565,7 +565,26 @@ try {
                          "Classification.Decimal.lastThree",
                          "Classification.Decimal.firstTwoOfWindow",
                          "Classification.Decimal.fromFifth",
-                         "Classification.Decimal.tripleIntervals")) {
+                         "Classification.Decimal.tripleIntervals",
+                         "Classification.Decimal.Grid.slideBlock",
+                         "Classification.Decimal.Grid.validSound",
+                         "Classification.Decimal.Grid.slide800",
+                         "Classification.Decimal.Grid.slide",
+                         "Classification.Decimal.Grid.walk",
+                         "Classification.Decimal.Grid.unitOfRoute",
+                         "Classification.Decimal.Grid.threeOK",
+                         "Classification.Decimal.Grid.fourOK",
+                         "Classification.Decimal.Grid.fiveOK",
+                         "Classification.Decimal.Grid.unitThree",
+                         "Classification.Decimal.Grid.unitFour",
+                         "Classification.Decimal.Grid.limitFive",
+                         "Classification.Decimal.GateBound.afterSmall",
+                         "Classification.Decimal.GateBound.smallCore",
+                         "Classification.Decimal.GateBound.smallFive",
+                         "Classification.Decimal.GateBound.dipOfRepeat",
+                         "Classification.Decimal.GateBound.quietOfDip",
+                         "Classification.Decimal.windowOfDip",
+                         "Classification.Decimal.fromDip")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }

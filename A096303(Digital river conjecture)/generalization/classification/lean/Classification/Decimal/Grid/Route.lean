@@ -13,7 +13,7 @@ def last : Rows := [(4100,12200,12130),(6400,15000,14702),
 theorem firstOK : verify 4 200 300 2000 10000 first=true := by decide +kernel
 theorem lastOK : verify 4 2000 10000 9606 20001 last=true := by decide +kernel
 
-theorem limitFour {k i x : Nat} (hk : 80≤k) (small : x≤10^(k-13)) (tag : Tagged 4 0 i x) :
+theorem limitFour {k i x : Nat} (hk : 80≤k) (small : x≤pad k 4) (tag : Tagged 4 0 i x) :
     At 4 k i x 9606 20001 := by
   have s : At 4 k i x 0 0 := initial (by rw [space,Nat.zero_mul,Nat.zero_add];exact small)
   have coeff : 2≤4 ∧ 4≤5 := by decide
@@ -22,7 +22,7 @@ theorem limitFour {k i x : Nat} (hk : 80≤k) (small : x≤10^(k-13)) (tag : Tag
 
 theorem delayFourCore {k : Nat} (hk : 80≤k) : GateBound.FourDelay (8+k) := by
   intro i j x y timeBound low tag path
-  have cap : 10^((8+k)/2)≤10^(k-13) := D.pow_mono (by omega : (8+k)/2≤k-13)
+  have cap : 10^((8+k)/2)≤pad k 4 := D.pow_mono (by omega : (8+k)/2≤k-(4*4+1))
   have cut : GateBound.late (8+k) 2≤time k 20001 := by
     unfold GateBound.late time
     rw [Nat.add_sub_cancel_left,show k+3=3+k by omega,Nat.pow_add,← Nat.mul_assoc 20001]
@@ -31,7 +31,7 @@ theorem delayFourCore {k : Nat} (hk : 80≤k) : GateBound.FourDelay (8+k) := by
   have top : 10^(8+k)=10000*10^(k+4) := by
     change _=10^4*10^(k+4)
     rw [← Nat.pow_add,show 4+(k+4)=8+k by omega]
-  have : 10^(k-13)<10^(k+4) := D.powStrict (by omega : k-13<k+4)
+  have : pad k 4<10^(k+4) := D.powStrict (by omega : k-(4*4+1)<k+4)
   unfold space at g;omega
 
 theorem delayFour {h : Nat} (hh : 88≤h) : GateBound.FourDelay h := by

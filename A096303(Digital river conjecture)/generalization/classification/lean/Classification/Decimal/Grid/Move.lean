@@ -10,13 +10,13 @@ variable {c X T Y U Z k i x j y : Nat}
 /-- Every prefix of the given comparison up to clock T stays below X
     with an explicit allowance for the next change of coordinates. -/
 def At (c k i x X T : Nat) :=
-  x≤space k X+10^(k-13) ∧ ∀ ⦃j y⦄, Track c 0 i x j y →
-    j≤time k T → y≤space k X+10^(k-13)
+  x≤space k X+pad k c ∧ ∀ ⦃j y⦄, Track c 0 i x j y →
+    j≤time k T → y≤space k X+pad k c
 
 theorem move (hk : 80≤k) (hc : 2≤c ∧ c≤5) (tag : Tagged c 0 i x)
     (start : At c k i x X T) (g : Arrow c X T Y U Z) : At c k i x Y U := by
   have lim := Nat.le_of_lt g.range
-  have size : 10^(k-13)≤slack k := D.pow_mono (by omega : k-13≤k-9)
+  have size : pad k c≤slack k := D.pow_mono (by omega : k-(4*c+1)≤k-9)
   have sx := start.1
   have gap : space k X+slack k<space k Y := by
     have t := Nat.mul_le_mul_right (10^(k+4)) g.grow
@@ -65,7 +65,7 @@ theorem follow {F G : Nat} {rows : Rows} (hk : 80≤k) (hc : 2≤c ∧ c≤5)
     rw [verify,Bool.and_eq_true] at test
     exact ih (move hk hc tag start (checked test.1)) test.2
 
-theorem initial (small : x≤space k X+10^(k-13)) : At c k i x X 0 := by
+theorem initial (small : x≤space k X+pad k c) : At c k i x X 0 := by
   refine ⟨small,?_⟩
   intro j y p hi
   rw [time,Nat.zero_mul] at hi
