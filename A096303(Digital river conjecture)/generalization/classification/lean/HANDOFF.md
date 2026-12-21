@@ -51,7 +51,8 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 
 | 정리 | 아직 증명해야 할 가정 |
 |---|---|
-| `Six.Fast.criterion` | 계수 4의 지연 하한 `Fast.Delay`, 두 대표의 합류 `Fast.Join` |
+| `Six.Fast.criterion` | 두 대표의 합류 `Fast.Join` |
+| `Six.Signed.criterion` | 역방향 시계의 위상 1 동기화 `Signed.Closing` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
@@ -347,17 +348,21 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 ### 6진법의 세 시간 구간
 
-[여덟 단계의 격자 비교](../../phase_cycles/LeanSixGrid.md)에서 계수 3과 라벨 2의 통과를 입력 시각 2P/9까지 배제했다. [Six.windows](Classification/Six/Windows.lean)는 세 구간을 모두 포함한다. h≥88이고 진입 높이가 6^(h−18) 이하일 때 I과 III은 상계 경로를, II는 위상 1의 정확한 경로를 다룬다. 전체 판정에 필요한 `Six.Fast.Join`은 남아 있다.
+[여덟 단계의 격자 비교](../../phase_cycles/LeanSixGrid.md)에서 계수 3과 라벨 2의 통과를 입력 시각 2P/9까지 배제했다. [Six.windows](Classification/Six/Windows.lean)는 세 구간을 모두 포함한다. h≥88이고 진입 높이가 6^(h−18) 이하일 때 I과 III은 상계 경로를, II는 위상 1의 정확한 경로를 다룬다. `Six.Fast.Join`은 아래의 `Signed.Closing`으로 환원된다.
 
 ### 6진법 두 번째 통과와 도달 하한
 
 [영문 증명](../../phase_cycles/LeanSixHalf.md)과 [Half.second](Classification/Six/Half/Second.lean)를 참조한다. h≥96일 때 (Q,9)에서 시작한 경로의 다음 재설정은 2Q+P/6^7보다 늦고 7Q/2+1 이하다. 직후 높이는 5h+3 이하이고 정규화한 위상은 2이다. `Half.pair`와 `Half.twoThirds`는 뒤에서 쓰는 세 도달 하한도 증명한다.
 
+### 6진법의 마지막 부호 점화식
+
+[진행 경로](../../phase_cycles/LeanSixRows.md)와 [조건부 최종 판정](Classification/Six/Signed/Reduction.lean)을 참조한다. `Rows.pair`는 두 대표가 마지막 행에 정규화 위상 3으로 들어감을 보인다. `Signed.entry`에서 역방향 시계로 바꾸면 두 입력이 모두 위상 1이다. `Signed.criterion`은 임의로 큰 l에서 h=6^l+11일 때 `Signed.Same (5*h) 1 0 1`을 요구한다. 이 조건이 `Signed.Closing`이며 현재 미해결이다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 1097건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 1150건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

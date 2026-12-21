@@ -74,15 +74,21 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-**6진법 두 번째 통과 시각을 양쪽에서 제한했다.** [세 가지 도달 하한](phase_cycles/LeanSixHalf.md)과 두 번째 시간 구간을 결합했다. $(Q,9)$에서 시작하면 $2Q+P/6^7<I\le7Q/2+1$에서 재설정되며 직후 높이는 $5h+3$ 이하이고 위상은 2이다. [Lean 정리](classification/lean/Classification/Six/Half/Second.lean)는 $h\ge96$에서 실제 강의 도달 관계까지 증명한다.
+### 6진법에서 남은 명제
 
-**6진법 첫 통과까지 Lean 검증을 마쳤다.** [첫 통과와 두 출발점](phase_cycles/LeanSixLaunch.md), [비용표와 상계](phase_cycles/LeanSixCells.md), [통합 환원](classification/lean/Classification/Six/Fast/Launch.lean) 순으로 읽을 수 있다. $h=6^l+11$, $P=6^h$, $Q=P/6$에서 남은 조건은 두 위치 $(Q+1)P-10$과 $(2Q+2)P-12$의 합류인 $\mathrm{Join}$이다. [손증명](phase_cycles/SixMeeting.md)에서 이 부분은 여전히 형식화 중이다.
+**두 대표를 시각 $4P$의 같은 위상까지 추적하고 마지막 부호 점화식으로 환원했다.** $h=6^\ell+11$, $P=6^h$, $Q=P/6$이다. [두 궤도의 진행](phase_cycles/LeanSixRows.md)과 [조건부 판정](classification/lean/Classification/Six/Signed/Reduction.lean)을 참조한다.
 
-[세 가지 시간 구간](phase_cycles/SixWindows.md)을 모두 Lean으로 검증했다. [통합 정리](classification/lean/Classification/Six/Windows.lean)는 $h\ge88$, 초기 높이 $x\le6^{h-18}$을 가정한다. [I](phase_cycles/LeanSixCells.md)과 [II](phase_cycles/LeanSixOne.md)는 입력 시각 $P/6+P/6^7$까지, [III](phase_cycles/LeanSixGrid.md)는 $2P/9$까지 통과를 배제한다. II에는 실제 궤도의 등식이 필요하다. 계수 1과 2에는 $j+2\cdot6^{h-8}+4$ 상계를 얻었다. 이후에는 두 경로의 도달 하한, 재설정 횟수, 마지막 부호 구간의 합류를 이어야 한다.
+현재 Lean의 유일한 추가 가정은 [Signed.Closing](classification/lean/Classification/Six/Signed/Defs.lean)이다. 임의로 큰 $\ell$에서 $K=5h$, 시계 $U=6^{\lfloor K/10\rfloor}$일 때 $|y|\le6^{\lfloor K/25\rfloor}$이고 $2^U(y-U+2)\equiv1\bmod5$인 입력들이 시계 0에서 모두 같아짐을 보여야 한다. [손증명](phase_cycles/SixMeeting.md)은 [부호 점화식의 귀납](phase_cycles/SixSigned.md)과 [지수 구간 확장](phase_cycles/SixIntervals.md)을 사용한다.
 
-**6진법의 네 비영 위상을 두 나머지로 줄이는 환원을 Lean으로 증명했다.** 모든 고정 이동량과 유한한 시작 범위에 대해 하나의 경계를 정할 수 있다. 그곳의 이동량은 $d=6^m-5m-4$이고 도착 오프셋은 $u\le6(m+1)$이며 $u+d\bmod5$는 1 또는 4이다. [영문 증명](phase_cycles/LeanSixReduction.md)과 [환원 정리](classification/lean/Classification/Six/Sort/Reduction.lean)가 있다. 아직 각 나머지에 여러 오프셋이 허용된다. 계수 4의 첫 통과를 이용해 이를 두 대표로 압축하고, 서로 다른 걸음 수로 합류시켜야 한다.
+| 검증한 단계 | 핵심 결과 |
+|---|---|
+| [도달 하한](phase_cycles/LeanSixExit.md)과 [공통 경계](phase_cycles/LeanSixReduction.md) | 유계 시작 범위의 비영 위상을 한 경계에서 나머지 1과 4로 줄인다. |
+| [첫 통과](phase_cycles/LeanSixLaunch.md) | 두 대표를 $(Q,9)$와 $(2Q+1,11)$로 줄인다. |
+| [세 시간 구간](classification/lean/Classification/Six/Windows.lean) | [I](phase_cycles/LeanSixCells.md)·[II](phase_cycles/LeanSixOne.md)는 $P/6+P/6^7$까지, [III](phase_cycles/LeanSixGrid.md)는 $2P/9$까지 통과를 배제한다. II에는 등식이 필요하다. |
+| [세 도달 하한](phase_cycles/LeanSixHalf.md) | 9 쪽의 두 번째 통과는 $2Q+P/6^7<I\le7Q/2+1$에서 일어난다. |
+| [마지막 행 진입](classification/lean/Classification/Six/Rows/Pair.lean) | 두 경로가 위상 3으로 들어간다. 높이의 절댓값은 $6h+1$ 이하다. |
 
-**6진법의 도달 하한 네 가지를 한 정리로 증명했다.** 비교 위상 집합 $\{1,4\}$의 계수 1·2와 $\{2,3\}$의 계수 2·3이 대상이다. [영문 증명](phase_cycles/LeanSixExit.md)과 [Lean 정리](classification/lean/Classification/Six/Exit.lean)를 참조한다. 다음에는 상계와 첫 통과 시각을 제어해 비영 순환의 합류에 연결한다. 6·7진법 형식화를 마친 뒤 모든 진법의 합류 판정에 집중한다.
+6·7진법 형식화를 마친 뒤 모든 진법의 합류 판정에 집중한다.
 
 **10진법의 전체 판정과 합류류 세 개를 Lean으로 증명했다.** $x+e>0$, $y+e>0$인 모든 자연수에서 두 궤도가 합류할 필요충분조건은 $\gcd(x+e,9)=\gcd(y+e,9)$이다. $e=0$일 때는 각 양의 정수 $x$가 $\gcd(x,9)$의 강과 만난다. [최종 정리](classification/lean/Classification/Decimal/Complete.lean), [독립 명세](classification/lean/Audit.lean), [영문 증명](phase_cycles/LeanDecimalComplete.md)을 참조한다. 다음 목표는 6·7진법의 형식화를 마친 뒤 모든 진법에 대해 비영 순환의 합류를 증명하는 것이다. 아래의 10진법 기록은 정렬, 상계, 기초 사례의 순서로 쌓아 온 중간 결과다.
 

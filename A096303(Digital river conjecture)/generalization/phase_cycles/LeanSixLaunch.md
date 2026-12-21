@@ -125,7 +125,8 @@ two steps, the path is at $X(2Q+1,11)$.
 The [integrated reduction](../classification/lean/Classification/Six/Fast/Launch.lean)
 has one remaining hypothesis. `Fast.Join` requires that $X(Q,9)$ and $X(2Q+1,11)$ meet under $T_d$
 before leaving the suffix for arbitrarily large $l$. They may use different times.
-Under this hypothesis the only distinction between the two meeting classes
+The [later reduction](LeanSixRows.md) derives this meeting from a signed recurrence in phase 1.
+Under the meeting hypothesis the only distinction between the two meeting classes
 is divisibility of the shifted start by five.
 
 The [independent checks](verify_six_fast.py) recompute the finite reverse,
