@@ -14,6 +14,8 @@ A [constructive theorem for all bases](phase_cycles/PowerDrift.md) allows a sing
 
 For the comparison $x'=x+s_b(x)+a-s_b(t)$ with fixed $a$ and fixed integer stride, the [linear estimate](phase_cycles/LinearComparison.md) gives a [constant bound on row repetitions](phase_cycles/BoundedRepetitions.md). [Limiting graphs](phase_cycles/LimitPaths.md) have tangent slopes in $\{b^j:j\in\mathbb Z\}$ wherever their derivatives are positive and finite. These statements concern the comparison used in the proofs.
 
+At the first coefficient admitting growth on the clock scale, the [fastest comparison](phase_cycles/CriticalSpeed.md) attains a power of $b$ as its limiting speed. For actual rivers with drift close to $q b^h-(b-1)h$, [AllTimeLag](phase_cycles/AllTimeLag.md) bounds lag over all time and locates the first gain of a whole row.
+
 ## Results and scope
 
 | Question | Status | Starting point |

@@ -63,6 +63,8 @@ The [exit](SixExit.md), [forward](SixForward.md) and [fixed gap](SixGap.md) esti
 
 [CriticalSpeed](CriticalSpeed.md) identifies an attained fastest power of $b$ at the first coefficient admitting growth on the scale of the clock. It also proves that the last passage through a level with finitely many digits occurs at a time with finitely many digits. [DepartureTimes](DepartureTimes.md) applies this to actual rivers, with an explicit digit sum budget for each limiting row departure.
 
+[AllTimeLag](AllTimeLag.md) proves a finite-time version for the actual river, valid on intervals of arbitrary length. For $P=b^h$, $B=qP$ and $d=B-(b-1)h+O(1)$, the first time $\tau$ with $T_d^\tau(x)-\tau B\ge B$ satisfies $\log_b(q\tau/P)=h^{1/2+o(1)}$ for $x=O(h)$. It also bounds the maximal lag over all time.
+
 [AnyStride](AnyStride.md) gives a reverse estimate with error $O(H b^{-\gamma\sqrt{\log_b H}})$ for $0<\gamma<\sqrt{2/(b-1)}$, a quadratic upper bound on the logarithm of the peak as the coefficient grows, and a large-coefficient crossing lemma. These estimates allow any fixed positive integer stride.
 
 [BalancedPrefixes](BalancedPrefixes.md) reverses the order of all $p$-digit words with an extra $O_b(\sqrt p)$ digits and digit sum. Controlling the lengths also at intermediate prefixes costs $O_b(\sqrt{p\log(2+p)})$. [SquareRootReturn](SquareRootReturn.md) uses this tree to improve the exponent overhead for the forward return and to give $a^2/\log(2+a)\ll\log_b R_a(1)\ll a^2$ as $a\to\infty$ for every fixed positive integer stride.

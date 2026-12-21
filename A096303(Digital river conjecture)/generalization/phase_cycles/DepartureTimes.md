@@ -77,7 +77,7 @@ $$
 $$
 Indeed choose $l$ so $b^{-l}<\delta$, and truncate each boundary departure time up to $T$ at that fractional place. By the spacing these truncations are distinct. Each has digit sum at most $K$, by (4). In $O_{b,q,a}(1+\log(2+T))$ digit places there are at most $O_{b,q,a}((1+\log(2+T))^K)$ such strings: specify at most $K$ places with repetition. This proves (5). In particular every such limit satisfies $f(T)/T\to0$.
 
-The order of limits matters. The proof also bounds the limsup of the scaled lag at each **fixed** $T$ by the right-hand side of (5), by subsequential compactness with the same constants. It gives no uniform estimate for a growing $T=T(h)$ without a quantitative convergence argument. A departure time in (3) is the end of any limiting plateau. It need not be the time of the first microscopic crossing of the corresponding row.
+[AllTimeLag](AllTimeLag.md) gives a finite-scale version, including growing horizons, when a lower-coefficient linear peak estimate is available. Here the order of limits matters. The proof also bounds the limsup of the scaled lag at each **fixed** $T$ by the right-hand side of (5), by subsequential compactness with the same constants. It gives no uniform estimate for a growing $T=T(h)$ without a quantitative convergence argument. A departure time in (3) is the end of any limiting plateau. It need not be the time of the first microscopic crossing of the corresponding row.
 
 ## 4. Thresholds already determined by the comparisons
 
