@@ -29,6 +29,8 @@ At the first coefficient admitting growth on the clock scale, the [fastest compa
 
 In base seven, [linear separation](phase_cycles/SevenSeparation.md) holds on the nonzero cycle at special starting positions. Two starts a distance 2 apart can separate by order $R$ in $R$ steps, for arbitrarily large $R$, even when both step sizes stay within $O(\log R)$ of $7R$. For a [chosen carry](phase_cycles/SevenFirstMeeting.md) the lower position then hits the upper position in one step. This gives a family with prescribed first meeting times. A [second construction](phase_cycles/SevenLaunch.md) works from smaller starting offsets, with one row repetition on just one of the two paths.
 
+[Exact first passage in base seven](phase_cycles/SevenExit.md) gives a [single carry](phase_cycles/SevenTerminal.md) that merges all nonzero-label starts in a growing interval. It remains to control arrivals at its left boundary.
+
 The general equivalence remains open. Failure of universal coalescence when $m>1$ follows already from the modular obstruction. The unresolved direction requires proving sufficiency **within** each nonzero label.
 
 [Two descents and one choice of drift](phase_cycles/TwoDescents.md) recovers the base-six and decimal bounds without the signed starting calculations. The proof uses [a density-one theorem for the drift](phase_cycles/RandomDrift.md), with the two starts specified beforehand. A [constructive variant](phase_cycles/ChosenDrift.md) uses one descent and specifies the digits of a working drift. It also applies in base seven. The remaining comparison estimates depend on the base.
