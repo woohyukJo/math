@@ -16,6 +16,8 @@ the input clock $i$ increases by one. A portion ends at any negative output. A h
 
 In particular III covers the required cut $7P/36+\delta P$. We use one finite inequality for all three cases and [DigitDelay](DigitDelay.md) to extend the third exclusion. The finite part uses 1296 heights and a clock of length 36. A separate [integer verifier](verify_six_windows.py) reproduces it.
 
+**Lean coverage.** For the entry sizes used here, [the two-phase certificate](LeanSixCells.md) covers I and [the exact certificate](LeanSixOne.md) covers II. The later exclusion in III remains to be formalized.
+
 ## 1. A local cost
 
 Put

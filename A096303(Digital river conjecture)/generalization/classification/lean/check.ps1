@@ -17,7 +17,7 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 1008) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 1036) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.decimal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -1014,7 +1014,35 @@ try {
                          "Classification.Six.Unit.delay",
                          "Classification.Six.Unit.control",
                          "Classification.Six.Unit.line",
-                         "Classification.Six.Unit.speed")) {
+                         "Classification.Six.Unit.speed",
+                         "Classification.Six.One.digitSpec",
+                         "Classification.Six.One.feeMono",
+                         "Classification.Six.One.freeEntry",
+                         "Classification.Six.One.finish",
+                         "Classification.Six.One.fullWord",
+                         "Classification.Six.One.starting",
+                         "Classification.Six.One.advance",
+                         "Classification.Six.One.budget",
+                         "Classification.Six.One.start",
+                         "Classification.Six.One.full",
+                         "Classification.Six.One.certified",
+                         "Classification.Six.One.alignedIndex",
+                         "Classification.Six.One.phaseMem",
+                         "Classification.Six.One.restartWord",
+                         "Classification.Six.One.changeWord",
+                         "Classification.Six.One.costIndex",
+                         "Classification.Six.One.ledger",
+                         "Classification.Six.One.passage",
+                         "Classification.Six.One.Mark.next",
+                         "Classification.Six.One.Route.time",
+                         "Classification.Six.One.Route.mark",
+                         "Classification.Six.One.ofPath",
+                         "Classification.Six.One.growLive",
+                         "Classification.Six.One.update",
+                         "Classification.Six.One.through",
+                         "Classification.Six.One.offset",
+                         "Classification.Six.One.entrance",
+                         "Classification.Six.One.window")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }

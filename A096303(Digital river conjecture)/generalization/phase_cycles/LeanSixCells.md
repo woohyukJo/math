@@ -17,7 +17,7 @@ For $d=0$, label 2 and an arbitrary starting clock, we have the following strict
 | $2,3$ | $x<6^{h-6}$, $h\ge10$ | $6^{h-1}+2\cdot6^{h-6}$ | $y<6^h$ |
 
 The [first row](../classification/lean/Classification/Six/Cell/Delay.lean) with $k=r-3$ proves [Fast.delay](../classification/lean/Classification/Six/Fast/Word.lean) since $5r+13<6^{r-2}$ for $r\ge19$.
-The [second row](../classification/lean/Classification/Six/Cell/Window.lean) covers case I of [SixWindows](SixWindows.md) for the indicated entries. It also gives part of the coefficient-three exclusion for label 2. It does not reach $7P/36+6^{-7}P$, and the phase $p=1$ of case II is outside this table.
+The [second row](../classification/lean/Classification/Six/Cell/Window.lean) covers case I of [SixWindows](SixWindows.md) for the indicated entries. It also gives part of the coefficient-three exclusion for label 2. It does not reach $7P/36+6^{-7}P$, and case II uses a [separate proof for exact phase-one paths](LeanSixOne.md).
 
 ## A certificate for the cost of crossing one cell
 
