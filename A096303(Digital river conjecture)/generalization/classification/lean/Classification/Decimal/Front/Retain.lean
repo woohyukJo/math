@@ -4,18 +4,19 @@ namespace Classification.Decimal.GateBound
 open Clock
 
 /-- As long as the clock does not repeat, a high position stays within
-    81h of any attained threshold J for which the complementary prefix
+    11h of any attained threshold J for which the complementary prefix
     has digit sum at most 17. -/
-theorem retainTo : ∃ L, ∀ h≥L, ∀ {d u J i r x j : Nat},
+theorem retainFixed : ∃ L, ∀ h≥L, ∀ {d u J i r x j : Nat},
     Scene h d u → 81*h≤J → J≤10^h → D.s (10^h-J)≤17 →
     i≤j → j≤10^h → J≤x → Run D h (2+d) u i r (x:Nat) →
-    (∀ t, i≤t → t<j → ¬ RepeatAt h (2+d) u t) →
-    ∃ y : Nat, Run D h (2+d) u j r (y:Nat) ∧ J≤y+81*h := by
-  obtain ⟨T,sharp⟩ := Reverse.sharp D 17 0
+    (∀ t z, i≤t → t<j → Run D h (2+d) u t r z →
+      trial D h (2+d) t z<((10^h:Nat):Int)) →
+    ∃ y : Nat, Run D h (2+d) u j r (y:Nat) ∧ J≤y+11*h := by
+  obtain ⟨T,sharp⟩ := Reverse.sharp D 17 1
   refine ⟨T+64,?_⟩
   intro h hh d u J i r x j s large size digits order time high p quiet
   obtain ⟨E,lim,rev⟩ := sharp (9*h) (by omega)
-  change 1*E≤9*h at lim
+  change 10*E≤9*h at lim
   obtain ⟨f,b⟩ := rev 17 (by decide)
   suffices g : ∀ t, i≤t → t≤j → ∃ z : Nat, Run D h (2+d) u t r (z:Nat) ∧
       J≤z+1+f (10^h-t) by
@@ -61,10 +62,7 @@ theorem retainTo : ∃ L, ∀ h≥L, ∀ {d u J i r x j : Nat},
     have out : trial D h (2+d) t z=(y:Int) := by
       rw [trial,if_pos (by omega),Int.toNat_ofNat]
       unfold y;omega
-    have small : trial D h (2+d) t z<((10^h:Nat):Int) := by
-      by_cases a : (10^h:Nat)≤trial D h (2+d) t z
-      · exact False.elim (quiet t (by omega) hi ⟨r,z,path,a⟩)
-      omega
+    have small : trial D h (2+d) t z<((10^h:Nat):Int) := quiet t z (by omega) hi path
     refine ⟨y,?_,by change J≤y+1+f n;unfold y;omega⟩
     rw [← out]
     exact .advance path (by change -((10^h:Nat):Int)≤(z:Int) ∧ (z:Int)<((10^h:Nat):Int);omega) small
@@ -99,6 +97,20 @@ private theorem endValue {h d u i r n v : Nat} {w : Int} (s : Scene h d u)
     rw [trial,if_pos good,cost] at small ⊢
     change ((((10^h:Nat):Int)-1-z-D.s z.toNat-(2+d:Nat)+(9*h:Nat)).toNat:Int)+1+_ = _
     omega
+
+theorem retainTo : ∃ L, ∀ h≥L, ∀ {d u J i r x j : Nat},
+    Scene h d u → 81*h≤J → J≤10^h → D.s (10^h-J)≤17 →
+    i≤j → j≤10^h → J≤x → Run D h (2+d) u i r (x:Nat) →
+    (∀ t, i≤t → t<j → ¬ RepeatAt h (2+d) u t) →
+    ∃ y : Nat, Run D h (2+d) u j r (y:Nat) ∧ J≤y+81*h := by
+  obtain ⟨L,keep⟩ := retainFixed
+  refine ⟨L,?_⟩
+  intro h hh d u J i r x j s large size digits order time high p quiet
+  obtain ⟨y,q,lim⟩ := keep h hh s large size digits order time high p (fun t z lo hi run => by
+    by_cases a : (10^h:Nat)≤trial D h (2+d) t z
+    · exact False.elim (quiet t lo hi ⟨r,z,run,a⟩)
+    omega)
+  exact ⟨y,q,by omega⟩
 
 theorem retainHigh : ∃ L, ∀ h≥L, ∀ {d u k i r x n v : Nat},
     Scene h d u → ((d=2 ∧ k=1) ∨ (d=3 ∧ k=3)) → i≤10^h →

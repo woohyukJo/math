@@ -17,9 +17,9 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 576) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 617) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
-                         "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.existsDigits", "Classification.oddClass",
+                         "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
                          "Classification.SameCycle.align",
                          "Classification.equalResidue_iff",
@@ -584,7 +584,47 @@ try {
                          "Classification.Decimal.GateBound.dipOfRepeat",
                          "Classification.Decimal.GateBound.quietOfDip",
                          "Classification.Decimal.windowOfDip",
-                         "Classification.Decimal.fromDip")) {
+                         "Classification.Decimal.fromDip",
+                         "Classification.Decimal.Lag.Trail.cut",
+                         "Classification.Decimal.Lag.short",
+                         "Classification.Decimal.Lag.waitBelow",
+                         "Classification.Decimal.Lag.charge",
+                         "Classification.Decimal.Lag.afterGap",
+                         "Classification.Decimal.Lag.smallEnd",
+                         "Classification.Decimal.Lag.lastTenth",
+                         "Classification.Decimal.Lag.quarter",
+                         "Classification.Decimal.Lag.noExtra",
+                         "Classification.Decimal.Lag.liftPath",
+                         "Classification.Decimal.Lag.behind",
+                         "Classification.Decimal.Lag.State.step",
+                         "Classification.Decimal.Lag.State.bound",
+                         "Classification.Decimal.Lag.update",
+                         "Classification.Decimal.Lag.history",
+                         "Classification.Decimal.Lag.splitAtQ",
+                         "Classification.Decimal.Early.control",
+                         "Classification.Decimal.Early.twoSteps",
+                         "Classification.Decimal.Early.recover",
+                         "Classification.Decimal.Early.localSix",
+                         "Classification.Decimal.Early.six",
+                         "Classification.Decimal.Early.base",
+                         "Classification.Decimal.Early.pair",
+                         "Classification.Decimal.Early.hold",
+                         "Classification.Decimal.Early.sprint",
+                         "Classification.Decimal.Early.climb",
+                         "Classification.Decimal.Early.goThree",
+                         "Classification.Decimal.Early.goFive",
+                         "Classification.Decimal.Early.promote",
+                         "Classification.Decimal.Early.fast",
+                         "Classification.Decimal.Early.jump",
+                         "Classification.Decimal.Early.highDip",
+                         "Classification.Decimal.GateBound.retainFixed",
+                         "Classification.Decimal.Ascend.checkpoint",
+                         "Classification.Decimal.dip",
+                         "Classification.Decimal.allMarks",
+                         "Classification.Decimal.allUnits",
+                         "Classification.Decimal.fromThree",
+                         "Classification.decimalUnitIff",
+                         "Classification.decimalOne")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }

@@ -33,6 +33,8 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanDecimalFive](LeanDecimalFive.md) proves the coefficient-five delay with three finite grids. A single state of height at most 1.061Q between clocks Q inclusive and 3Q exclusive suffices for the unit argument.
 
+[LeanDecimalUnits](LeanDecimalUnits.md) proves the global meeting criterion for every shifted unit. The formal decimal classification now requires only the meeting theorem for residues 3 and 6.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
@@ -50,9 +52,9 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 | 6 | $R_6(e)=2$ in the [proof candidate](SixMeeting.md) | Review the proof and the joint finite cost inequality. The [hand bound](SixSigned.md) is $2\le R_6(e)\le3$. |
 | 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | Review the four blocks and the finite inequality. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
 | 8 | $R_8(e)=3$ for every fixed drift, [proved in Lean](LeanCubic.md). | [Original argument](EightMeeting.md) and [formal statements](../classification/lean/Classification/OctalComplete.lean) |
-| 10 | $R_{10}(e)=3$ in the [proof candidate](DecimalMeeting.md) | [Arbitrary-length intervals](LeanDecimalBands.md) are formalized. The preceding unit blocks and the class $(3,6)$ remain. |
+| 10 | $R_{10}(e)=3$ in the [proof candidate](DecimalMeeting.md) | [All units](LeanDecimalUnits.md) and the zero cycle are formalized. The class $(3,6)$ remains. |
 
-The three-class upper bounds for bases six and seven and the earlier five-class upper bound in decimal have hand proofs for review. The exact counts above include computational steps. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. They have not been formalized in Lean. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
+The three-class upper bounds for bases six and seven and the earlier five-class upper bound in decimal have hand proofs for review. The exact counts above include computational steps. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. The table records the formal status of each case. The earlier [base-seven argument](Seven.md) has separate numerical checks in [verify_seven.py](verify_seven.py) and [crosscheck_seven.py](crosscheck_seven.py). The older [uniform note](../uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
 
 ## Routes avoiding the signed starting calculations
 

@@ -4,7 +4,7 @@ Let $s=s_{10}$, $F(x)=x+s(x)$ and $T_e(x)=F(x)+e$ with $e$ a fixed nonnegative i
 
 **Theorem.** The permitted starts satisfying $x+e\equiv3$ or $6\bmod9$ form exactly one meeting class under $T_e$. In particular all positive decimal multiples of 3 outside the multiples of 9 meet under $F$.
 
-Together with the [zero-cycle theorem](../zero_cycle/AlignedZero.md) this gives the exact classification on all starts with $3\mid x+e$. There are two classes there, separated by divisibility of $x+e$ by 9. The six residues prime to 9 still require a separate argument.
+Together with the [zero-cycle theorem](../zero_cycle/AlignedZero.md) this gives the exact classification on all starts with $3\mid x+e$. There are two classes there, separated by divisibility of $x+e$ by 9. The six residues prime to 9 are treated in [the formal unit proof](LeanDecimalUnits.md).
 
 ## 1. Choice of the signed word
 

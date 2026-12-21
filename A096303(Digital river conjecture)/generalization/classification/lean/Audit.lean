@@ -88,3 +88,14 @@ theorem octal (e x y : Nat) (s : Nat → Nat) (hs : DigitSum 8 s)
 
 #print axioms octal
 end Audit
+
+namespace Audit
+
+theorem decimalUnits (e x y : Nat) (s : Nat → Nat) (hs : DigitSum 10 s)
+    (hx : ¬3 ∣ x+e) :
+    (∃ i j, orbit s e i x=orbit s e j y) ↔ ¬3 ∣ y+e := by
+  simp only [terms 10 (by decide) s hs]
+  exact Classification.decimalUnitIff hx
+
+#print axioms decimalUnits
+end Audit

@@ -51,7 +51,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `Decimal.fromDip` | 계수 5에서 낮은 상태가 한 번 존재한다는 `Decimal.FifthDip`, (3,6)에 대한 `OneLabel` |
+| `Decimal.fromThree` | (3,6)에 대한 `OneLabel` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
 `decimalOfExact`는 전체 판정을 가정할 때 최대공약수 조건을 얻는 마지막 단계다.
@@ -286,11 +286,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 `Decimal.FifthDip`는 계수 5의 각 허용 입력에서 Q 이상 3Q 미만의 시각에 높이 1.061Q 이하인 상태가 한 번 존재한다는 조건이다. `Decimal.fromDip`는 이 조건과 (3,6)의 합류를 가정한다. 다음 단계는 시각 Q의 높이 분리와 큰 쪽의 조기 통과다.
 
+### 10진법 단위원 전체의 합류
+
+[영문 증명](../../phase_cycles/LeanDecimalUnits.md)과 [Lean 정리](Classification/Decimal/Units.lean)를 참조한다. `decimalUnitIff`는 3이 x+e를 나누지 않으면 x와 y가 합류할 필요충분조건이 3이 y+e를 나누지 않는 것임을 증명한다. `decimalOne`은 이동량 0의 1번 강에 대한 판정이다. `Audit.decimalUnits`는 자릿수 합을 한 자리 덧붙이기로 명세한 경우에도 같은 판정을 보인다.
+
+`Decimal.Lag.splitAtQ`는 [9R,Q)만 사용해 높이의 두 범위를 분리한다. 큰 쪽은 `Decimal.Early.jump`와 `highDip`으로 첫 반복을 강제한다. `Decimal.dip`가 완성되었고 `Decimal.fromThree`에는 (3,6) 합류만 남아 있다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 576건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 617건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

@@ -1,5 +1,5 @@
 import Classification.Decimal.Front.Wide
-import Classification.Decimal.Front.Dip
+import Classification.Decimal.Units
 import Classification.OctalComplete
 
 namespace Classification

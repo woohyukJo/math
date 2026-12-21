@@ -8,7 +8,7 @@ $$
 $$
 Thus $R_{10}(e)=3$. For the ordinary decimal river, a positive integer $x$ meets $\gcd(x,9)$.
 
-The argument uses finite comparisons with integer and rational checks. It awaits independent review and Lean formalization. The purpose of the numerical work is to establish uniform inequalities and local passage data used at arbitrarily high powers.
+The argument uses finite comparisons with integer and rational checks. Lean verifies the [unit cycle](LeanDecimalUnits.md) and the zero cycle. The cycle of 3 and 6 still awaits formalization. The purpose of the numerical work is to establish uniform inequalities and local passage data used at arbitrarily high powers.
 
 ## 1. The unit cycle
 
