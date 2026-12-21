@@ -197,13 +197,19 @@ Q와 Q+1의 반복은 허용하고 이후의 늦은 반복은 이미 처리했�
 - 물리 라벨 (1,2,4)에서는 `SideOne`이 첫 블록의 `FourthInput`과 `FourthDelay`를 요구한다.
 - 물리 라벨 (3,6,5)에서는 `SideThree`가 첫 블록 시각 Q의 `SplitAtQ`와 계수 3의 `ThirdDelay`를 요구한다.
 
-이 네 조건은 전체 분류를 위한 충분조건이며 현재 조건부 정리의 가정이다.
+이 네 가지는 `fromSides`의 충분조건이다. 아래 단계에서 하나를 증명하고 다른 하나를 더 구체적인 조건으로 바꾼다.
+
+### 계수 4의 지연과 계수 5의 작은 입력
+
+[증명과 수치](../../phase_cycles/LeanQuartic.md)는 위 네 조건 중 `FourthDelay`를 h≥74에서 증명한다. `Classification/Quartic/`에 관련 모듈을 모았다. 13/14 가중치로 첫 진입 비용과 위상을 보존한다. 초기 빌드에서 Start와 Full의 커널 계산에 시간이 걸린다.
+
+`Octal.GateBound.fromRemaining`의 가정은 `FifthLaw`와 `SideThree`이다. (1,2,4)의 첫 블록에서 시각 2Q의 모든 값이 4L+8^(h−17) 이하이거나 [2Q,P)에 반복이 있으면 h≥80에서 다음 블록의 입력 조건이 성립한다. 이 양자택일 자체와 (3,6,5)의 두 조건은 남아 있다.
 
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 260건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 280건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

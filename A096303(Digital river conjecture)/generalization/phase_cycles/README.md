@@ -6,9 +6,11 @@ The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\
 
 [LeanBlocks](LeanBlocks.md) gives the formal reduction from four local passages to a full label. The [Lean project](../classification/lean/HANDOFF.md) also proves the lower bounds of three classes in bases eight and ten. [LeanClock](LeanClock.md) proves the signed comparison, sharp reverse estimate and first-passage bounds. [LeanOctal](LeanOctal.md) proves the terminal mergers for both octal cycles, assuming the prescribed positions are reached. [LeanWindow](LeanWindow.md) verifies the last 8192 rows and the change from the two input intervals to the nonnegative comparison. [LeanAscent](LeanAscent.md) and [LeanWait](LeanWait.md) prove the aligned lower bound using a 64-step local comparison and all carry orders. [LeanUpper](LeanUpper.md) proves the upper comparison conditional on a single delay inequality for each cycle. [LeanDelay](LeanDelay.md) establishes both delay inequalities with integer potentials. [LeanGate](LeanGate.md) proves the late-repeat bound and states the transfer hypotheses. [LeanSpeed](LeanSpeed.md) proves the speed-eight bound and discharges Burst. [LeanRestart](LeanRestart.md) discharges Relaunch. [LeanCell](LeanCell.md) proves GateDelay for both labels. [LeanQuiet](LeanQuiet.md) reduces FirstTwo to a common interval of forbidden repeats. [LeanGrid](LeanGrid.md) proves two supporting comparison bounds on a finite grid. Both exclusions are open in Lean.
 
-[LeanFourth](LeanFourth.md) places a sufficient repeat by combining the grid estimates with a coefficient-four speed bound. The input and early delay conditions remain hypotheses.
+[LeanFourth](LeanFourth.md) places a sufficient repeat by combining the grid estimates with a coefficient-four speed bound. This step assumes the input and early delay conditions.
 
 [LeanSides](LeanSides.md) establishes the early passage at coefficient three and isolates the remaining side conditions for the two octal labels.
+
+[LeanQuartic](LeanQuartic.md) proves the coefficient-four delay and the small-input and repeat cases at coefficient five. The first label still requires a disjunction at clock $2Q$. The second still requires both hypotheses in LeanSides.
 
 ## Arbitrary bases, without local test hypotheses
 

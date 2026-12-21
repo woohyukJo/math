@@ -74,7 +74,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
-8진법의 [두 순환별 충분조건](phase_cycles/LeanSides.md)에서 계수 3의 조기 도달 귀납이 통과했다. 현재 [조건부 분류 정리](classification/lean/Classification/OctalSides.lean)는 두 순환 각각에 대해 첫 블록의 상태 제한 한 가지와 도달 지연 한 가지를 요구한다.
+[계수 4 지연과 계수 5의 작은 입력](phase_cycles/LeanQuartic.md)을 Lean으로 증명했다. [현재 조건부 정리](classification/lean/Classification/OctalRemaining.lean)에서 (1,2,4)는 첫 블록 시각 $2Q$의 작은 값 또는 이후 반복을 요구한다. (3,6,5)는 시각 $Q$의 범위 분리와 계수 3의 지연이 남아 있다.
+
+8진법의 [두 순환별 충분조건](phase_cycles/LeanSides.md)에서 계수 3의 조기 도달 귀납이 통과했다. 이전 단계의 [조건부 분류 정리](classification/lean/Classification/OctalSides.lean)는 두 순환 각각에 대해 첫 블록의 상태 제한 한 가지와 도달 지연 한 가지를 요구한다.
 
 두 번째 블록에서 [반복 시각을 제한하는 정리](phase_cycles/LeanFourth.md)가 Lean을 통과했다. 물리 라벨 (1,2,4)에서는 첫 블록의 출력 범위와 계수 4의 조기 도달 배제가 충분하다.
 

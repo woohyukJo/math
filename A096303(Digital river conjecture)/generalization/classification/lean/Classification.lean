@@ -1,4 +1,4 @@
-import Classification.OctalSides
+import Classification.OctalRemaining
 
 namespace Classification
 

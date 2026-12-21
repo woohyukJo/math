@@ -11,14 +11,14 @@ DIG = [sum(map(int, oct(i)[2:])) for i in range(32768)]
 MASS = [0, *accumulate(5**s * 6**(35-s) for s in DIG)]
 
 
-def route(first, finish):
+def route(first, finish, end=4096):
     # Each round keeps the latest time at each position. Use a
     # slightly weaker mass ratio, 201/200, for the search.
     seen = {first: (0, [])}
     while True:
         best = None
         updates = {}
-        for y in range(first+1, 4097):
+        for y in range(first+1, end+1):
             if y-1 in seen:
                 t, path = seen[y-1]
                 score = 200*MASS[t] - 201*MASS[y-1]
@@ -48,8 +48,8 @@ def route(first, finish):
         seen.update(updates)
 
 
-def verify(first, finish, name):
-    data = SOURCE.read_text(encoding="utf-8").split("def "+name+" : Rows := [")[1].split("]")[0]
+def verify(first, finish, name, source=SOURCE, end=4096):
+    data = source.read_text(encoding="utf-8").split("def "+name+" : Rows := [")[1].split("]")[0]
     rows = [tuple(map(int, xyz)) for xyz in findall(r"\((\d+),(\d+),(\d+)\)", data)]
     x, t = first, 0
     margins = []
@@ -64,7 +64,7 @@ def verify(first, finish, name):
         margins.append((rhs-lhs)/rhs)
     if (x,t) != finish:
         raise ArithmeticError((x,t))
-    candidate = route(first, finish[1])
+    candidate = route(first, finish[1], end)
     if candidate != rows:
         raise ArithmeticError(("route differs", candidate))
     print(name, len(rows), "arrows", "minimum relative slack", min(margins))
@@ -73,3 +73,4 @@ def verify(first, finish, name):
 if __name__ == "__main__":
     verify(0, (4096,32768), "shortRoute")
     verify(448, (4082,4097), "highRoute")
+    verify(448, (3439,4097), "extraRoute", SOURCE.with_name("OctalShortEntry.lean"), 3583)
