@@ -64,11 +64,22 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 - `Reverse.sharp`는 임의의 고정 계수 상한 및 자연수 q에 대해 충분히 큰 X에서 역방향 오차가 X/b^q 이하임을 증명한다. `Reverse.signed`에서 이를 음수 구간에 적용하고, `Clock.recoverTwo`에서 두 시계 자릿수 합이 작을 때 두 걸음 이내의 부호 회복을 보인다.
 - `Clock.blocks`는 `Stages`를 `FourBlocks`로 옮긴다. 진법별로 세 번의 더 좁은 구간 추정과 마지막 블록의 공통 도착점 증명이 남아 있다.
 
+### 8진법의 마지막 합류
+
+[영문 검증 범위](../../phase_cycles/LeanOctal.md)에 여섯 경로의 매개변수와 결론을 정리했다.
+`Terminal.fromMark`는 통과 위치에서 남은 행과 다음 블록의 경로를 연결한다.
+`OctalCheck`에서 여섯 번의 유한 검사를 커널이 계산한다. `OctalScale`과 `OctalMerge`는 계산한 좌표의 자릿수 합과 실제 경로를 증명한다.
+`Octal.scales`는 l≥5이고 l≥e인 모든 l에서 필요한 배치를 만든다.
+
+`Octal.fromMarks`는 8진법의 남은 가정을 `ToMarks second 1`과 `ToMarks first 3`으로 줄였다.
+세 블록을 지나 마지막 블록에 들어온 모든 허용 궤도가 세 지정 위치 중 하나를 방문한다는 두 명제이다.
+지정 위치에 도달한 이후의 합류는 두 순환 모두에서 Lean으로 증명했다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 67건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 77건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

@@ -78,3 +78,13 @@ import Classification
 #print axioms Classification.Reverse.sharp
 #print axioms Classification.Reverse.signed
 #print axioms Classification.Clock.recoverTwo
+#print axioms Classification.Terminal.fromMark
+#print axioms Classification.Octal.Scale.digits
+#print axioms Classification.Octal.Scale.afterSpec
+#print axioms Classification.Octal.Scale.beforeSpec
+#print axioms Classification.Octal.Scale.terminal
+#print axioms Classification.Octal.mergeFirst
+#print axioms Classification.Octal.mergeSecond
+#print axioms Classification.Octal.scales
+#print axioms Classification.Octal.blocksFromMarks
+#print axioms Classification.Octal.fromMarks
