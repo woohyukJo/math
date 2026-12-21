@@ -17,7 +17,7 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 1055) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 1097) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.decimal", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -1061,7 +1061,49 @@ try {
                          "Classification.Six.Grid.below",
                          "Classification.Six.Grid.heavy",
                          "Classification.Six.Grid.wait",
-                         "Classification.Six.windows")) {
+                         "Classification.Six.windows",
+                         "Classification.Six.One.rotate",
+                         "Classification.Six.Half.baseA",
+                         "Classification.Six.Half.baseB",
+                         "Classification.Six.Half.baseC",
+                         "Classification.Six.Half.boost",
+                         "Classification.Six.Half.checkpoint",
+                         "Classification.Six.Half.Hit.enter",
+                         "Classification.Six.Half.finish",
+                         "Classification.Six.Half.hold",
+                         "Classification.Six.Half.lift",
+                         "Classification.Six.Half.mark",
+                         "Classification.Six.Half.tagged",
+                         "Classification.Six.Half.pathMark",
+                         "Classification.Six.Half.early",
+                         "Classification.Six.Half.stepA",
+                         "Classification.Six.Half.stepB",
+                         "Classification.Six.Half.pair",
+                         "Classification.Six.Half.recover",
+                         "Classification.Six.Half.scaled",
+                         "Classification.Six.Half.prior",
+                         "Classification.Six.Half.room",
+                         "Classification.Six.Half.row",
+                         "Classification.Six.Half.deadline",
+                         "Classification.Six.Half.crossing",
+                         "Classification.Six.Half.resetMark",
+                         "Classification.Six.Half.second",
+                         "Classification.Six.Half.splitPrefix",
+                         "Classification.Six.Half.Hit.loosen",
+                         "Classification.Six.Half.Hit.pre",
+                         "Classification.Six.Half.scaleEq",
+                         "Classification.Six.Half.div36",
+                         "Classification.Six.Half.transfer",
+                         "Classification.Six.Half.stepC",
+                         "Classification.Six.Half.twoThirds",
+                         "Classification.Six.Half.trim",
+                         "Classification.Six.Half.pushClock",
+                         "Classification.Six.Half.Turn.move",
+                         "Classification.Six.Half.Hit.lower",
+                         "Classification.Six.Half.fast",
+                         "Classification.Six.Half.launch",
+                         "Classification.Six.Half.twelve",
+                         "Classification.Six.Half.nine")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }

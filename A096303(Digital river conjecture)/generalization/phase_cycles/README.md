@@ -59,6 +59,8 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanSixGrid](LeanSixGrid.md) combines the three exclusions and proves the third one by eight weighted comparisons and digit bounds. Use the [grid verifier](verify_six_grid.py) to reproduce the inequalities.
 
+[LeanSixHalf](LeanSixHalf.md) proves three lower bounds and locates the second reset from 9. The [independent checks](verify_six_half.py) cover base cases, recovery, lagging states and level transitions.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.

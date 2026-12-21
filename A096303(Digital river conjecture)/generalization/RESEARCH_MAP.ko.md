@@ -74,6 +74,8 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ## 5. 현재 연구의 초점
 
+**6진법 두 번째 통과 시각을 양쪽에서 제한했다.** [세 가지 도달 하한](phase_cycles/LeanSixHalf.md)과 두 번째 시간 구간을 결합했다. $(Q,9)$에서 시작하면 $2Q+P/6^7<I\le7Q/2+1$에서 재설정되며 직후 높이는 $5h+3$ 이하이고 위상은 2이다. [Lean 정리](classification/lean/Classification/Six/Half/Second.lean)는 $h\ge96$에서 실제 강의 도달 관계까지 증명한다.
+
 **6진법 첫 통과까지 Lean 검증을 마쳤다.** [첫 통과와 두 출발점](phase_cycles/LeanSixLaunch.md), [비용표와 상계](phase_cycles/LeanSixCells.md), [통합 환원](classification/lean/Classification/Six/Fast/Launch.lean) 순으로 읽을 수 있다. $h=6^l+11$, $P=6^h$, $Q=P/6$에서 남은 조건은 두 위치 $(Q+1)P-10$과 $(2Q+2)P-12$의 합류인 $\mathrm{Join}$이다. [손증명](phase_cycles/SixMeeting.md)에서 이 부분은 여전히 형식화 중이다.
 
 [세 가지 시간 구간](phase_cycles/SixWindows.md)을 모두 Lean으로 검증했다. [통합 정리](classification/lean/Classification/Six/Windows.lean)는 $h\ge88$, 초기 높이 $x\le6^{h-18}$을 가정한다. [I](phase_cycles/LeanSixCells.md)과 [II](phase_cycles/LeanSixOne.md)는 입력 시각 $P/6+P/6^7$까지, [III](phase_cycles/LeanSixGrid.md)는 $2P/9$까지 통과를 배제한다. II에는 실제 궤도의 등식이 필요하다. 계수 1과 2에는 $j+2\cdot6^{h-8}+4$ 상계를 얻었다. 이후에는 두 경로의 도달 하한, 재설정 횟수, 마지막 부호 구간의 합류를 이어야 한다.

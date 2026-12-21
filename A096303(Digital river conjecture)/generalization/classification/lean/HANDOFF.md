@@ -349,11 +349,15 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 [여덟 단계의 격자 비교](../../phase_cycles/LeanSixGrid.md)에서 계수 3과 라벨 2의 통과를 입력 시각 2P/9까지 배제했다. [Six.windows](Classification/Six/Windows.lean)는 세 구간을 모두 포함한다. h≥88이고 진입 높이가 6^(h−18) 이하일 때 I과 III은 상계 경로를, II는 위상 1의 정확한 경로를 다룬다. 전체 판정에 필요한 `Six.Fast.Join`은 남아 있다.
 
+### 6진법 두 번째 통과와 도달 하한
+
+[영문 증명](../../phase_cycles/LeanSixHalf.md)과 [Half.second](Classification/Six/Half/Second.lean)를 참조한다. h≥96일 때 (Q,9)에서 시작한 경로의 다음 재설정은 2Q+P/6^7보다 늦고 7Q/2+1 이하다. 직후 높이는 5h+3 이하이고 정규화한 위상은 2이다. `Half.pair`와 `Half.twoThirds`는 뒤에서 쓰는 세 도달 하한도 증명한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 1055건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 1097건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

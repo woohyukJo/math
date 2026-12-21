@@ -4,7 +4,7 @@ namespace Classification.Six.One
 
 variable {c i j x y : Nat}
 
-private theorem rotate (i : Nat) :
+theorem rotate (i : Nat) :
     code (36-(i+1)%36)=2*code (36-i%36)%5 := by
   have e : ∀ u<36, code (36-(u+1)%36)=2*code (36-u)%5 := by
     have q : (List.range 36).all (fun u =>
