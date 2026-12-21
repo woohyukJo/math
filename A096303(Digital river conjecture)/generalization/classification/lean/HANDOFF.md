@@ -51,7 +51,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 |---|---|
 | `sixFromNonzero` | 법 5의 0 이외 순환 전체에 대한 `OneLabel` |
 | `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
-| `Decimal.fromThree` | (3,6)에 대한 `OneLabel` |
+| `Decimal.PairCycle.Sort.criterion` | 임의로 큰 척도에서의 부호 있는 동기화 `Sort.Cofinal` |
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
 `decimalOfExact`는 전체 판정을 가정할 때 최대공약수 조건을 얻는 마지막 단계다.
@@ -304,11 +304,17 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 다음에는 이동량 A−9h−1과 A−9h인 두 블록에 이 분리를 적용해 위상을 정렬한다.
 
+### 10진법의 두 위상 정렬과 남은 동기화
+
+[정렬 증명](../../phase_cycles/LeanDecimalPairSort.md)과 [통합 정리](Classification/Decimal/PairCycle/Sort/Result.lean)를 참조한다. `Decimal.PairCycle.Sort.commonClock`는 두 위상에서 출발한 모든 허용된 국소 궤도가 같은 감소 시각과 같은 위상에 도달함을 증명한다. 이때 부호 있는 좌표 y는 경로별로 다를 수 있다.
+
+`Sort.criterion`은 `Sort.Cofinal`을 가정한다. 이는 임의로 큰 h에 대해 `Sync (9*h) 1`이 성립한다는 조건이다. 두 시작 척도와 부호 있는 귀납을 Lean으로 증명하는 것이 다음 작업이다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 678건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 725건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
