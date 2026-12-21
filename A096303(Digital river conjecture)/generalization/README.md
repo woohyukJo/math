@@ -29,7 +29,7 @@ At the first coefficient admitting growth on the clock scale, the [fastest compa
 
 In base seven, [linear separation](phase_cycles/SevenSeparation.md) holds on the nonzero cycle at special starting positions. Two starts a distance 2 apart can separate by order $R$ in $R$ steps, for arbitrarily large $R$, even when both step sizes stay within $O(\log R)$ of $7R$. For a [chosen carry](phase_cycles/SevenFirstMeeting.md) the lower position then hits the upper position in one step. This gives a family with prescribed first meeting times. A [second construction](phase_cycles/SevenLaunch.md) works from smaller starting offsets, with one row repetition on just one of the two paths.
 
-[Exact first passage in base seven](phase_cycles/SevenExit.md) gives a [single carry](phase_cycles/SevenTerminal.md) that merges all nonzero-label starts in a growing interval. It remains to control arrivals at its left boundary.
+[Exact first passage in base seven](phase_cycles/SevenExit.md) gives a [single carry](phase_cycles/SevenTerminal.md) that merges all nonzero-label starts in a growing interval. The [preceding block](phase_cycles/SevenPenultimate.md) extends the input interval to roughly one seventh of the drift. A global result would require further control of arrivals.
 
 The general equivalence remains open. Failure of universal coalescence when $m>1$ follows already from the modular obstruction. The unresolved direction requires proving sufficiency **within** each nonzero label.
 

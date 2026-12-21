@@ -40,6 +40,8 @@ The constructive variant in [ChosenDrift, Section 5](ChosenDrift.md) uses one lo
 
 [SevenExit](SevenExit.md) locates the first passage through $P=7^h$ at $P-228$ and $P-186$ on the two phases of coefficient 1. [SevenTerminal](SevenTerminal.md) uses the 42 extra steps to merge the nonzero label on intervals of growing length, with an explicit next drift. It needs incoming offsets near a row boundary in the indicated ranges.
 
+[SevenCheckpoints](SevenCheckpoints.md) gives two lower estimates. [SevenLate](SevenLate.md) allows an entry by $P/49$ at coefficient 2. Thus the [preceding block](SevenPenultimate.md) feeds the terminal carry from an interval starting at zero of length $P/7+48h$, or from just below or above $P$.
+
 ## Decimal proof guide
 
 * The residues $0$, $\{3,6\}$ and $\{1,2,4,5,7,8\}$ modulo 9 form three disjoint labels. The first is covered by the zero-label theorem. [DecimalThree](DecimalThree.md) gives one class on the second label. Thus for $3\mid x+e$ and $3\mid y+e$, the two starts meet precisely when they agree on divisibility of the shifted starts by 9.
