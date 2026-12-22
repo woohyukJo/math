@@ -36,3 +36,12 @@ Install [elan](https://github.com/leanprover/elan), which selects the Lean versi
 The final theorems depend only on Lean's standard axioms `propext`, `Classical.choice` and `Quot.sound`.
 
 The general build is memory intensive. With 16 parallel jobs it exhausted 32 GB of RAM. Set the environment variable `LEAN_NUM_THREADS` to a small number such as 3 before building.
+
+## License
+
+© 2026 Woohyuk Cho. Unless a file or folder states otherwise:
+
+- Code, including Lean, Python, C, scripts and build configuration, is under the [MIT License](LICENSE).
+- Papers, notes and other documentation, including LaTeX sources and PDFs, are under [CC BY 4.0](LICENSE-CC-BY-4.0). To credit the base-two paper, use the citation above.
+
+Referenced works and external tools keep their own terms.
