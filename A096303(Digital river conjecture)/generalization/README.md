@@ -10,7 +10,9 @@ Two starts meet if some forward iterates agree. The iteration counts may differ.
 
 ## Results for arbitrary bases
 
-**Current quantitative criterion.** Let $p_h$ be the number of permitted pairs $x,x+m$ below $b^h$ that never meet, divided by $b^h$. The [neighbor threshold](phase_cycles/NeighborThreshold.md) shows that $\liminf h p_h<2/(b-1)$ suffices for the conjecture at the given base and drift. The [uniform interval estimate](phase_cycles/UniformWindows.md) gives $p_h\ll_b(\log h)^{-1/14}$, which leaves a gap. It also divides the class count below by $(1+\log(1+\log(1+H_X)))^{1/14}$.
+**Current quantitative criterion.** Let $p_h$ be the number of permitted pairs $x,x+m$ below $b^h$ that never meet, divided by $b^h$. The [return-window argument](phase_cycles/ReturnWindows.md) strengthens the [neighbor threshold](phase_cycles/NeighborThreshold.md) and shows that $\liminf h p_h<4/(b-1)$ suffices for the conjecture at the given base and drift. The [uniform interval estimate](phase_cycles/UniformWindows.md) gives $p_h\ll_b(\log h)^{-1/14}$, which leaves a gap. It also divides the class count below by $(1+\log(1+\log(1+H_X)))^{1/14}$.
+
+**Finite exit test.** The [one-step interval theorem](phase_cycles/CutColors.md) gives a sufficient condition at a moving drift. A [separate finite certificate](phase_cycles/ExitCertificate.md) at $d=256$ covers $2\le b\le64$, $0\le e\le255$ and starts up to the explicit bound in its Section 3. It uses two exact integer algorithms. The unrestricted theorem beyond base ten remains open. [Fast meetings](phase_cycles/FastScale.md) require a large common block of maximal digits in a bounded multiple of the drift on the stated time scale.
 
 [Frequent intervals](phase_cycles/FrequentIntervals.md) gives simultaneous meetings along perturbed trajectories at one fixed drift. The proof combines the uniform estimate with a [separate construction](phase_cycles/SimultaneousIntervals.md) that selects a common drift for several sets.
 
