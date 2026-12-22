@@ -370,11 +370,15 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 [영문 증명](../../phase_cycles/LeanSevenWindow.md)과 [Seven.Grid.window](Classification/Seven/Grid/Route.lean)를 참조한다. h≥89에서 초기 높이가 4P/343+P/7^19 이하면 입력 시각 2P/7+P/7^5까지 통과할 수 없다. 이 정리는 임의의 시각에서 시작하는 상계 경로에도 적용한다. 7진법 전체 판정은 아직 네 블록의 연결이 필요하다.
 
+### 7진법 마지막 올림과 세 블록 환원
+
+[영문 증명](../../phase_cycles/LeanSevenTerminal.md)에서 h=7^l−300l을 택한다. `Seven.Terminal.meet`와 `placement`는 마지막 블록의 두 출구를 한 걸음 차이로 합친다. [조건부 환원](Classification/Seven/Terminal/Reduction.lean)의 `Seven.Transfers`는 앞선 세 블록의 범위 전달을 뜻한다. `Seven.Early.trigger`와 `Seven.Late.force`는 각각 계수 3의 큰 초기 입력과 계수 2의 늦은 진입에 대한 통과를 보장한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 1389건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 1462건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

@@ -2,7 +2,11 @@ import Classification.Six.Fast.Launch
 import Classification.Six.Unit.Speed
 import Classification.Six.Complete
 import Classification.Seven.Exact
-import Classification.Seven.Grid.Route
+import Classification.Seven.Grid.Shift
+import Classification.Seven.Terminal.Reduction
+import Classification.Seven.Early.Trigger
+import Classification.Seven.Late.Force
+import Classification.Seven.Lag
 import Classification.Decimal.Front.Wide
 import Classification.Decimal.Complete
 import Classification.OctalComplete
