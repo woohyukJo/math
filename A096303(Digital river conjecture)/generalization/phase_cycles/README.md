@@ -75,6 +75,10 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 ## Arbitrary bases, without local test hypotheses
 
+[SparseClocks](SparseClocks.md) strengthens the earlier class count. For $H_X=1+\log(2+e+\log_b^*X)$ it gives $R_b(e;X)\ll_b H_X^{57(b-1)}\log(2+H_X)$. [ExplicitCeilings](ExplicitCeilings.md) supplies the constants. [CommonPair](CommonPair.md) shows that a counterexample would supply the same two separated inputs for an entire progression of drifts at each large scale, up to an explicit finite time.
+
+[FastMeetings](FastMeetings.md) counts short meetings with a fixed positive time difference. [PrescribedLag](PrescribedLag.md) constructs intervals on opposite sides of a carry with a prescribed difference in the numbers of steps. [Integer checks](verify_sparse_clocks.py) cover the clock identities and the single-carry arithmetic. These are hand arguments and do not prove coalescence for all prescribed pairs.
+
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
 
 [RandomDrift](RandomDrift.md) reverses the quantifiers. For a specified pair with $m\mid y-x$, almost every positive integer drift gives equal-time coalescence. Its estimate allows a growing finite list of prescribed pairs and restriction to a residue class of the drift. The proof uses [TriangularDigits](TriangularDigits.md) to handle the dependence between consecutive iterates.

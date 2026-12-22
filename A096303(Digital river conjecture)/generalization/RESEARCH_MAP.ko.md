@@ -55,7 +55,7 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 | 결과 | 정확한 범위 | 남는 한계 |
 |---|---|---|
 | [시작점의 밀도](phase_cycles/LocalMeeting.md) | 고정된 간격 $g>0$에 $m\mid g$이면 $x,x+g$가 같은 시각에 만나는 $x$의 자연밀도는 1이다. | 특정한 예외 쌍을 배제하지 못한다. |
-| [합류류 개수](phase_cycles/SparseBoundary.md) | $X$ 이하에서 보이는 합류류의 수는 $o(\log_b^*X)$이다. 반복로그는 로그를 몇 번 취해야 1 이하가 되는지 센다. | 전체 합류류가 유한하다는 결론은 아직 없다. |
+| [합류류 개수](phase_cycles/SparseClocks.md) | [기존 결과](phase_cycles/SparseBoundary.md)를 강화해 고정 이동량에서 $R_b(e;X)=o((\log_b^*X)^\epsilon)$을 모든 $\epsilon>0$에 대해 얻었다. | 전체 합류류가 유한하다는 결론은 아직 없다. |
 | [상수의 밀도](phase_cycles/RandomDrift.md) | 같은 위상의 두 출발점을 먼저 고정하면 거의 모든 양의 덧셈 상수에서 같은 시각에 만난다. | 미리 지정한 상수에 자동으로 적용되지는 않는다. |
 | [상수의 직접 구성](phase_cycles/PowerDrift.md) | 충분히 큰 $J$에서 $J\le d<2J$인 상수 하나로 $[0,J^{1/16384}]$ 전체를 법 $m$에서 같은 나머지끼리 동시에 합친다. $d\bmod(b-1)$도 지정할 수 있다. | 서로 다른 위상을 합치려면 추가 논증이 필요하다. |
 | [시간 전체의 지연](phase_cycles/AllTimeLag.md) | $P=b^h$, $B=qP$, $d=B-(b-1)h+O(1)$일 때 실제 강이 기준선 $nB$보다 얼마나 뒤처질 수 있는지 제한한다. $O(h)$의 시작점에서 처음 한 행 앞서는 시각 $\tau$는 $\log_b(q\tau/P)=h^{1/2+o(1)}$을 만족한다. | 두 강이 각각 언제 합류하는지까지 정하지는 않는다. |
@@ -76,7 +76,21 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 ### 임의 진법의 일반 증명
 
-[통합 정리](classification/lean/Classification/ThroughTen.lean)와 [독립 명세](classification/lean/Audit.lean)에서 모든 $2\le b\le10$과 모든 $e\ge0$에 대한 합류 판정을 증명했다. 다음 목표는 임의의 $b\ge2$에서 법 $b-1$의 같은 비영 나머지로 시작하는 두 경로를 합치는 것이다. [기존 환원](classification/lean/Classification/Cycles.lean)에 의해 이 명제는 일반 추측과 동치다. 개별 진법을 더 추가하지 않고 일반 증명에 집중한다.
+[통합 정리](classification/lean/Classification/ThroughTen.lean)와 [독립 명세](classification/lean/Audit.lean)에서 모든 $2\le b\le10$과 모든 $e\ge0$에 대한 합류 판정을 증명했다. 임의 진법에서는 법 $b-1$의 같은 비영 나머지로 시작하는 두 경로의 합류만 보이면 충분하다. [기존 환원](classification/lean/Classification/Cycles.lean)에 의해 이 명제는 일반 추측과 동치다.
+
+**현재의 핵심 환원은 [여러 이동량에 공통인 한 쌍](phase_cycles/CommonPair.md)이다.** $p=57(b-1)$, $P=b^h$, $L=\lfloor P/h^{p+4}\rfloor$로 둔다. 일반 추측이 어떤 고정 이동량에서 실패한다면 모든 충분히 큰 $h$마다 다음 조건을 만족하는 쌍이 생긴다.
+
+- 두 시작점은 $[0,P+P/h^2]$ 안에 있다.
+- $[P-P/h^2,P]$ 안에 공차 $b-1$, 길이 $\lfloor L/3\rfloor$ 이상인 이동량 수열이 있다.
+- 이 수열의 **모든** 이동량에서 같은 두 시작점이 동일한 두 배 순환에 속하고 $b^{\lfloor L/4\rfloor}$걸음까지 합류하지 않는다. 걸음 수를 서로 다르게 잡아도 마찬가지다.
+
+따라서 이 조건을 임의로 큰 척도에서 배제하면 충분하다. [이동량을 고르는 기존 정리](phase_cycles/PowerDrift.md)는 작은 입력 구간을, [시각차 구성](phase_cycles/PrescribedLag.md)은 선택한 올림 주변의 여러 구간을 처리한다. 이 결과들을 위 공통 쌍 전체에 적용할 방법이 아직 필요하다.
+
+### 임의 진법의 손증명 결과
+
+1. [희소한 시각을 세는 증명](phase_cycles/SparseClocks.md)과 [명시적 상수](phase_cycles/ExplicitCeilings.md)로 $H_X=1+\log(2+e+\log_b^*X)$일 때 $R_b(e;X)\ll_b H_X^p\log(2+H_X)$를 얻었다. 고정 $e$에서 $\log_b^*X$의 모든 양의 거듭제곱보다 느리게 증가하는 상계다. 전체 합류류 개수의 유한성은 열려 있다.
+2. [정해진 시각차의 빠른 합류](phase_cycles/FastMeetings.md)에서 $g,r>0$을 고정한다. $T_e^n(x)=T_e^{n+r}(x+g)$인 시작점이 존재할 필요충분조건은 $\gcd(2^r-1,m)\mid g$이다. 조건이 맞으면 $n=1$만 허용해도 시작점 수가 $X^{\beta+o(1)}$이다. $n\le N$, $N\log\log X=o(\log X)$에서도 지수는 같다. $\beta$는 $\sum_{j=0}^{b-1} b^{-\beta(1+rj/(b-1))}=1$의 해다.
+3. [정수 검산](phase_cycles/verify_sparse_clocks.py)은 올림과 시계 항등식의 표본을 확인한다. 이 절의 새 결과는 Lean 형식화 전이며 임의 진법의 완전증명은 아직 없다.
 
 ### 7진법의 형식 검증 완료
 

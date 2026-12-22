@@ -10,7 +10,9 @@ Two starts meet if some forward iterates agree. The iteration counts may differ.
 
 ## Results for arbitrary bases
 
-For fixed $h\ge1$, the starts $x$ and $x+h$ meet **at equal times** for a set of $x$ of natural density one if $m\mid h$. Otherwise equal-time meeting is impossible. A second result bounds the number of distinct meeting classes represented up to $X$ by $o(\log_b^*X)$, where $\log_b^*$ is the iterated logarithm. These hand proofs do not assume the conjecture. See [the density theorem](phase_cycles/LocalMeeting.md) and [the counting theorem](phase_cycles/SparseBoundary.md).
+For fixed $g>0$ with $m\mid g$, almost all translates $x,x+g$ meet at equal times. The [density proof](phase_cycles/LocalMeeting.md) concerns starting positions. The [new counting bound](phase_cycles/SparseClocks.md) controls all permitted starts up to $X$. With $H_X=1+\log(2+e+\log_b^*X)$ it gives $R_b(e;X)\ll_b H_X^{57(b-1)}\log(2+H_X)$. The [common-pair reduction](phase_cycles/CommonPair.md) uses this compression to constrain a possible counterexample simultaneously at many drifts.
+
+The [prescribed-lag construction](phase_cycles/PrescribedLag.md) controls both sides of one carry, and the [short-meeting estimate](phase_cycles/FastMeetings.md) gives a sharp exponent for the number of translates meeting with a prescribed positive lag. These hand proofs still leave the uniform meeting criterion open.
 
 A [constructive theorem for all bases](phase_cycles/PowerDrift.md) allows a single choice of drift $J\le d<2J$ in any residue modulo $b-1$ to merge, simultaneously, all starts in $[0,J^{1/16384}]$ within each residue modulo $m$. This gives a [direct ending](phase_cycles/DirectEnding.md) for the comparison arguments below without descent on the signed parameter.
 
