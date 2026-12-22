@@ -12,7 +12,7 @@ This independent Lean 4.19.0 core project adapts the large-radix proof in
   assertions for 6 ≤ b ≤ 16. `CycleAudit.uniform` joins the two ranges
   for an arbitrary digit-sum function specified by appending one digit.
   The all-radix statement including bases 2 through 5 is in
-  `../../classification/lean/Classification/Basin.lean`.
+  `../../all_bases/lean/Classification/Basin.lean`.
 - `ZeroCycle.Radix.basin` allows independent exponents on the two shifted
   starts. It covers exactly the basin of zero under doubling modulo b−1.
   No claim about the other cycles is required for this result.
@@ -48,7 +48,7 @@ basin to aligned inputs.
 
 ## Radices 6 through 16
 
-`ZeroCycle/Short/` follows §4 of `../AlignedZero.md`. In this directory
+`ZeroCycle/Short/` follows §4 of `../notes/AlignedZero.md`. In this directory
 D = b−1, M = b², B = b³, H = 28D. The base-six parameters are
 k₀ = 5, p = 6, T = 40 and Δ = 930. The other ten bases use
 k₀ = 6, p = 9, T = M+2b and Δ = (8D+1)T.

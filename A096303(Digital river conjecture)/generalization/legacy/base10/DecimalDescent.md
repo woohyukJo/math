@@ -1,10 +1,10 @@
 # A sufficient upper bound for the decimal descent
 
-> **Historical note.** This descent assumes $B(k)$ and a starting case. [DecimalThree](../../notes/base10/DecimalThree.md) proves the meeting theorem by a different induction.
+> **Historical note.** This descent assumes $B(k)$ and a starting case. [DecimalThree](../../base10/notes/DecimalThree.md) proves the meeting theorem by a different induction.
 
-**Alternative route.** [DecimalThree](../../notes/base10/DecimalThree.md) now proves the meeting theorem on this cycle by keeping the added 1 in the signed map. The argument below concerns an earlier sufficient condition. The separate inequality $B(k)$ remains open here.
+**Alternative route.** [DecimalThree](../../base10/notes/DecimalThree.md) now proves the meeting theorem on this cycle by keeping the added 1 in the signed map. The argument below concerns an earlier sufficient condition. The separate inequality $B(k)$ remains open here.
 
-We retain the phase 3 in [the physical reduction](../../notes/base10/DecimalReduction.md). This note gives a **conditional** induction step. It isolates a question about the coefficient **two** on a single increasing clock. A starting case for the induction would also be needed.
+We retain the phase 3 in [the physical reduction](../../base10/notes/DecimalReduction.md). This note gives a **conditional** induction step. It isolates a question about the coefficient **two** on a single increasing clock. A starting case for the induction would also be needed.
 
 Let $P=10^k$, $Q=P/10$, $T=9P$. Use the following hypothesis at $k$.
 
@@ -33,7 +33,7 @@ $$
 
 ## 1. A shifted clock
 
-The following slight extension of [DecimalExit.md](../../notes/base10/DecimalExit.md) will be useful. The conclusion remains true if the right side of the update $w'=F(w)-s(i)$ is increased by a nonnegative multiple of 9 constant on each ten-clock block. Such an increase may vary from block to block. We need only initial indices $0,1,2$.
+The following slight extension of [DecimalExit.md](../../base10/notes/DecimalExit.md) will be useful. The conclusion remains true if the right side of the update $w'=F(w)-s(i)$ is increased by a nonnegative multiple of 9 constant on each ten-clock block. Such an increase may vary from block to block. We need only initial indices $0,1,2$.
 
 Here are the checks in the original proof. The residue is unchanged. At a long boundary of order $l$ with point $C$, each displacement formula acquires a nonpositive extra term. Keep the same priority rule, with one further stopping condition: if before $C$ the state is at least $C+10^l$, stop that passage at this new checkpoint. This keeps the local formulas valid. For a pre-boundary input $r\le0$, only the injection bound when $r'>0$ is needed. It remains valid without a bound on the size of the added term. For $r>0$ the upper comparison also remains valid, so the first nonpositive post-boundary displacement occurs by time $C+10$ if there has been no earlier stop.
 
@@ -90,7 +90,7 @@ Thus $r\le R_0(9k)=9k+o(k)$ by the unrestricted reverse estimate, and $v$ stays 
 
 From $i=Q+j$, $w=v-P$ follows the shifted rule of Section 1 until it reaches $8P$. If it starts negative, the preceding bound on $r$ and $r'=F(r)-9k+s(i)$ give nonnegative entry by $j=2$, again at a checkpoint. At $j=0$ or 1 the residue itself suffices, and at $j=2$ a surviving preceding deficit was $o(k)$. The shifted exit with target $8P$ proves the claim.
 
-This upper exit of $v$ gives a negative $y$. It occurs late since (3) leaves a distance at least $P$ and each increment was at most $9k+8$. The reset and all further nonnegative entries of $v$ are of size at most $30k$. By late entry for coefficient zero in [the forward estimate](../../notes/base10/DecimalForward.md), subsequent nonnegative values of $v$ have polynomial size. In particular there cannot be a second upper exit. The positive excess $z$ remains at most $9k+o(k)$ as before.
+This upper exit of $v$ gives a negative $y$. It occurs late since (3) leaves a distance at least $P$ and each increment was at most $9k+8$. The reset and all further nonnegative entries of $v$ are of size at most $30k$. By late entry for coefficient zero in [the forward estimate](../../base10/notes/DecimalForward.md), subsequent nonnegative values of $v$ have polynomial size. In particular there cannot be a second upper exit. The positive excess $z$ remains at most $9k+o(k)$ as before.
 
 ## 4. Copy of the smaller word
 

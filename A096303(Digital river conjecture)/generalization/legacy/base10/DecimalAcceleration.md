@@ -1,6 +1,6 @@
 # An accelerated decimal comparison
 
-> **Historical note.** This speed-ten estimate sharpens [DecimalRanges](DecimalRanges.md). [DecimalThree](../../notes/base10/DecimalThree.md) gives the current proof for residues 3 and 6.
+> **Historical note.** This speed-ten estimate sharpens [DecimalRanges](DecimalRanges.md). [DecimalThree](../../base10/notes/DecimalThree.md) gives the current proof for residues 3 and 6.
 
 For $F(x)=x+s(x)$ consider
 $$
@@ -33,7 +33,7 @@ Loss requires $r'>10(u-1)-1$, so $k\ge3$. If the checkpoint has not yet returned
 $$
  x'=F(x)-18-s(j),\qquad x\equiv j-1-3(-1)^j .
 $$
-The injection is bounded by $H-20-s(j)$. In particular $r\le1+A_{-18}(H-2)$ in the notation of [the exit note](../../notes/base10/DecimalExit.md). All formulas can be used up to a first failure of the block bounds.
+The injection is bounded by $H-20-s(j)$. In particular $r\le1+A_{-18}(H-2)$ in the notation of [the exit note](../../base10/notes/DecimalExit.md). All formulas can be used up to a first failure of the block bounds.
 
 For $3\le k\le11$ the bound $r\le H-19$ is preserved since $s(x)\le18$ there. At clock $C/10+j$ with $r>0$, the update is
 $$
@@ -69,8 +69,8 @@ it reaches $P$ by $Q/10$. Indeed the deficit $r=9Q-1-x$ below $9Q$ now satisfies
 
 ## A sharper displacement when a decimal block ends
 
-In both [DecimalExit.md](../../notes/base10/DecimalExit.md) and [DecimalDiagonal.md](../../notes/base10/DecimalDiagonal.md), consider a checkpoint continuation as in those proofs, up to a clock $m10^k$ with $m$ a fixed digit, and with target at most $9\cdot10^k$. Suppose it has not exited by that clock. Its value there is at least
+In both [DecimalExit.md](../../base10/notes/DecimalExit.md) and [DecimalDiagonal.md](../../base10/notes/DecimalDiagonal.md), consider a checkpoint continuation as in those proofs, up to a clock $m10^k$ with $m$ a fixed digit, and with target at most $9\cdot10^k$. Suppose it has not exited by that clock. Its value there is at least
 $$
  m10^k-9k-o(k).
 $$
-Indeed the lag at a checkpoint is nonpositive. A one-digit return costs at most 11. During longer recoveries, the first displacement is at most $9k$, and the later pre-boundary displacements $r$ have $r-1$ bounded by the unrestricted reverse comparison $R_0(9k)$: both coefficients are nonpositive and new injections are at most $9k$. The post-boundary part lasts at most 12 steps with individual increases of the lag bounded by $O(\log k)$ whenever the displacement is positive, by the local formulas. The small repairs have bounded lag. Now apply $R_0(9k)=9k+o(k)$ from [Note 02](../../papers/uniform/GDRC_02.tex). In particular the upper range in (2) of the two-range lemma improves to $[8P-9k-o(k),9P)$, justifying the first application above.
+Indeed the lag at a checkpoint is nonpositive. A one-digit return costs at most 11. During longer recoveries, the first displacement is at most $9k$, and the later pre-boundary displacements $r$ have $r-1$ bounded by the unrestricted reverse comparison $R_0(9k)$: both coefficients are nonpositive and new injections are at most $9k$. The post-boundary part lasts at most 12 steps with individual increases of the lag bounded by $O(\log k)$ whenever the displacement is positive, by the local formulas. The small repairs have bounded lag. Now apply $R_0(9k)=9k+o(k)$ from [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex). In particular the upper range in (2) of the two-range lemma improves to $[8P-9k-o(k),9P)$, justifying the first application above.

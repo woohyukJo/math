@@ -1,10 +1,10 @@
 # Two possible ranges after the long decimal comparison
 
-> **Historical note.** The two-range bound stands independently of $B(k)$. [DecimalThree](../../notes/base10/DecimalThree.md) avoids the split into two ranges.
+> **Historical note.** The two-range bound stands independently of $B(k)$. [DecimalThree](../../base10/notes/DecimalThree.md) avoids the split into two ranges.
 
-The dichotomy is part of the route through [DecimalDescent](DecimalDescent.md). The later proof in [DecimalThree](../../notes/base10/DecimalThree.md) uses a different signed word and avoids this dichotomy.
+The dichotomy is part of the route through [DecimalDescent](DecimalDescent.md). The later proof in [DecimalThree](../../base10/notes/DecimalThree.md) uses a different signed word and avoids this dichotomy.
 
-This note concerns the next step after [the single-phase reduction](../../notes/base10/DecimalReduction.md). It proves a dichotomy that takes the place of a uniform small-entry estimate in one of the internal comparisons. Throughout $P=10^k$, $T=9P$, $k$ is sufficiently large, and a small quantity means a fixed polynomial in $k$.
+This note concerns the next step after [the single-phase reduction](../../base10/notes/DecimalReduction.md). It proves a dichotomy that takes the place of a uniform small-entry estimate in one of the internal comparisons. Throughout $P=10^k$, $T=9P$, $k$ is sufficiently large, and a small quantity means a fixed polynomial in $k$.
 
 ## 1. The forward comparison
 
@@ -27,15 +27,15 @@ $$
  x_t=v_{P+t},\qquad x_{t+1}=F(x_t)-s(t),\qquad
  x_t-t-1\equiv6(-1)^t .
 $$
-Suppose a checkpoint $x_t\ge t+1$ is present at some $t<P$ with $t\equiv1\pmod {10}$. This is automatic at $t=1$ if present, since $x_1\equiv5$. The [coefficient-zero proof](../../notes/base10/DecimalExit.md), with the [extended starting clocks](../../notes/base10/DecimalDiagonal.md), applies up to $E=9P$. It gives more than eventual exit. Until exit the lag of $x$ behind its clock is at most $100(k+1)$. Indeed the short returns cost at most 11 in lag. In each longer return of order $l\le k$, (7) there bounds the pre-boundary displacement by $80(l+1)$, and the post-boundary control adds at most 11 in clock time. Positive displacements during the short repairs are at most 5. At clock $8P$ no exit has yet occurred by hypothesis. The lag estimate gives the second range in (2).
+Suppose a checkpoint $x_t\ge t+1$ is present at some $t<P$ with $t\equiv1\pmod {10}$. This is automatic at $t=1$ if present, since $x_1\equiv5$. The [coefficient-zero proof](../../base10/notes/DecimalExit.md), with the [extended starting clocks](../../base10/notes/DecimalDiagonal.md), applies up to $E=9P$. It gives more than eventual exit. Until exit the lag of $x$ behind its clock is at most $100(k+1)$. Indeed the short returns cost at most 11 in lag. In each longer return of order $l\le k$, (7) there bounds the pre-boundary displacement by $80(l+1)$, and the post-boundary control adds at most 11 in clock time. Positive displacements during the short repairs are at most 5. At clock $8P$ no exit has yet occurred by hypothesis. The lag estimate gives the second range in (2).
 
-Otherwise all present clocks $t\equiv1\bmod10$ up to $P-1$ have $x_t<t+1$. The run can only start after $P+1$. If it starts before $2P$, translate to $j=t+1$. The inequality $s(j)\le s(t)+1$ puts $x_t$ under the comparison of [the lag bound](../../notes/base10/DecimalLag.md) with phase 3. The same bound at depth $k$ allows a first entry of size $30k$ for large $k$. Indeed Section 3 of that proof needs the original entry ceiling only below $9M$ for $M=10^{k-2}$, and the translated comparison at depth $k-2$ has its ordinary crossing ceiling $9(k-2)$. We obtain $v_{2P-1}\le P/5$ and $v_{2P}\le P/5+9k+1$.
+Otherwise all present clocks $t\equiv1\bmod10$ up to $P-1$ have $x_t<t+1$. The run can only start after $P+1$. If it starts before $2P$, translate to $j=t+1$. The inequality $s(j)\le s(t)+1$ puts $x_t$ under the comparison of [the lag bound](../../base10/notes/DecimalLag.md) with phase 3. The same bound at depth $k$ allows a first entry of size $30k$ for large $k$. Indeed Section 3 of that proof needs the original entry ceiling only below $9M$ for $M=10^{k-2}$, and the translated comparison at depth $k-2$ has its ordinary crossing ceiling $9(k-2)$. We obtain $v_{2P-1}\le P/5$ and $v_{2P}\le P/5+9k+1$.
 
 For $i=dP+t$, $2\le d\le8$, the excess $z=v-P$ while nonnegative obeys
 $$
  z'=F(z)+2-d-s(t),\qquad z-t+1-d\equiv6(-1)^t .
 $$
-Every crossing injects at most $9k$. In the block $d=2$ the starting gap delays a crossing by at least $(4P/5-9k-1)/(9k+1)$ clocks. This also holds for a new start there by its initial ceiling. The late-entry estimate of [the forward bound](../../notes/base10/DecimalForward.md) applies, and subsequent blocks have negative coefficient. Taking the floor there to be the least power of ten above $30k$, increased to 1000 if necessary, bounds every excess by a polynomial in $k$. If the interval begins in any later block only the negative coefficient case is needed. This proves the first range. $\square$
+Every crossing injects at most $9k$. In the block $d=2$ the starting gap delays a crossing by at least $(4P/5-9k-1)/(9k+1)$ clocks. This also holds for a new start there by its initial ceiling. The late-entry estimate of [the forward bound](../../base10/notes/DecimalForward.md) applies, and subsequent blocks have negative coefficient. Taking the floor there to be the least power of ten above $30k$, increased to 1000 if necessary, bounds every excess by a polynomial in $k$. If the interval begins in any later block only the negative coefficient case is needed. This proves the first range. $\square$
 
 ## 2. Application inside the signed word
 
@@ -53,7 +53,7 @@ $$
 $$
 the digit identity $s(t-1)=9k+9-s(i)$ holds. For $0\le y<T$ the coordinate $v=T-1-y$ satisfies (1), since $s(T-1-v)=9k+8-s(v)$.
 
-Suppose the signed run has already entered the usual lower half bound $y\ge-K/2$ and upper range $y\le T+9k+o(k)$ before these intervals, with the lower cost estimate also available one step earlier. These bounds hold for the runs from the large signed window. The initial reduction in [Note 03](../../power_family/GDRC_03.tex), Section 6, uses no phase, and the upper excess over $T$ obeys the reverse bound $R_9(9k+18)=9k+o(k)$ of [Note 02](../../papers/uniform/GDRC_02.tex). A negative input returns to $[0,T)$ in one step here. Since the local costs are at most $9k+18$, after the first step a negative state has $-1-y\le9k+17$. Thus a reset gives $v\le18k+O(\log k)\le30k$. A re-entry from $y\ge T$ gives $v\le 9k+9$.
+Suppose the signed run has already entered the usual lower half bound $y\ge-K/2$ and upper range $y\le T+9k+o(k)$ before these intervals, with the lower cost estimate also available one step earlier. These bounds hold for the runs from the large signed window. The initial reduction in [Note 03](../../power_family/papers/GDRC_03.tex), Section 6, uses no phase, and the upper excess over $T$ obeys the reverse bound $R_9(9k+18)=9k+o(k)$ of [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex). A negative input returns to $[0,T)$ in one step here. Since the local costs are at most $9k+18$, after the first step a negative state has $-1-y\le9k+17$. Thus a reset gives $v\le18k+O(\log k)\le30k$. A re-entry from $y\ge T$ gives $v\le 9k+9$.
 
 At the end of either interval its last positive-branch cost was 1, so $y\ge-1$. Take the last uninterrupted run in the interior if present. Formula (2) and the two exterior possibilities therefore give
 $$

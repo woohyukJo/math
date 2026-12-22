@@ -2,7 +2,7 @@
 
 **The meeting criterion is proved in Lean for bases 2 through 10, for every nonnegative drift and every permitted pair of starts.** The criterion for arbitrary bases remains open.
 
-[한국어 연구 지도](RESEARCH_MAP.ko.md) · [Proof and research index](notes/README.md) · [Papers](papers/README.md) · [Lean build and checks](classification/lean/HANDOFF.md)
+[한국어 연구 지도](RESEARCH_MAP.ko.md) · [Proof and research index](PROOF_INDEX.md) · [Papers](all_bases/papers/README.md) · [Lean build and checks](all_bases/lean/HANDOFF.md)
 
 ## The question
 
@@ -20,27 +20,40 @@ Factor $b-1=2^\alpha m$ with $m$ odd. Call $x+e\bmod m$ the **phase** of $x$ and
 
 | Scope | Conclusion | Source |
 |---|---|---|
-| All bases | All permitted starts meet exactly when $b=2^\alpha+1$. | [Classification](classification/lean/Classification.lean) · [Uniform proof](power_family/GDRC_03.tex) |
-| All bases | The zero label is a single meeting class, consisting exactly of the starts with $m\mid x+e$. | [Zero basin](classification/lean/Classification/Basin.lean) · [Proof](zero_cycle/AlignedZero.md) |
-| All bases | For sufficiency it is enough to handle pairs with the same nonzero shifted residue modulo $b-1$. | [Alignment and reduction](classification/lean/Classification/Cycles.lean) |
-| $2\le b\le10$ | The full equivalence holds. | [ThroughTen](classification/lean/Classification/ThroughTen.lean) · [Independent specification](classification/lean/Audit.lean) |
+| All bases | All permitted starts meet exactly when $b=2^\alpha+1$. | [Classification](all_bases/lean/Classification.lean) · [Uniform proof](power_family/papers/GDRC_03.tex) |
+| All bases | The zero label is a single meeting class, consisting exactly of the starts with $m\mid x+e$. | [Zero basin](all_bases/lean/Classification/Basin.lean) · [Proof](zero_cycle/notes/AlignedZero.md) |
+| All bases | For sufficiency it is enough to handle pairs with the same nonzero shifted residue modulo $b-1$. | [Alignment and reduction](all_bases/lean/Classification/Cycles.lean) |
+| $2\le b\le10$ | The full equivalence holds. | [ThroughTen](all_bases/lean/Classification/ThroughTen.lean) · [Independent specification](all_bases/lean/Audit.lean) |
 
 For example, in decimal the labels are $(0)$, $(3,6)$ and $(1,2,4,8,7,5)$ modulo 9. Thus two starts meet exactly when $\gcd(x+e,9)=\gcd(y+e,9)$. In base eight the two nonzero cycles modulo 7 are distinct even though both consist entirely of units.
 
 | Base | Number of classes | How to distinguish them | Proof guide |
 |---|---:|---|---|
-| 2, 3, 5, 9 | 1 | $m=1$ | [Combined argument](classification/lean/HANDOFF.md) |
-| 4 | 2 | Divisibility of $x+e$ by 3 | [Base four](사진법/stride_two/BaseFour.tex) |
-| 6 | 2 | Divisibility of $x+e$ by 5 | [Base six](notes/base06/LeanSixComplete.md) |
-| 7 | 2 | Divisibility of $x+e$ by 3 | [Base seven](notes/base07/LeanSevenComplete.md) |
-| 8 | 3 | $(0)$, $(1,2,4)$, $(3,6,5)$ modulo 7 | [Base eight](notes/base08/LeanCubic.md) |
-| 10 | 3 | $\gcd(x+e,9)$ | [Decimal](notes/base10/LeanDecimalComplete.md) |
+| 2, 3, 5, 9 | 1 | $m=1$ | [Combined argument](all_bases/lean/HANDOFF.md) |
+| 4 | 2 | Divisibility of $x+e$ by 3 | [Base four](base04/papers/BaseFour.tex) |
+| 6 | 2 | Divisibility of $x+e$ by 5 | [Base six](base06/notes/LeanSixComplete.md) |
+| 7 | 2 | Divisibility of $x+e$ by 3 | [Base seven](base07/notes/LeanSevenComplete.md) |
+| 8 | 3 | $(0)$, $(1,2,4)$, $(3,6,5)$ modulo 7 | [Base eight](base08/notes/LeanCubic.md) |
+| 10 | 3 | $\gcd(x+e,9)$ | [Decimal](base10/notes/LeanDecimalComplete.md) |
+
+## Folders
+
+Each topic keeps its Lean project, manuscripts and notes together in `lean/`, `papers/` and `notes/`, as far as it has them.
+
+| Folder | Contents |
+|---|---|
+| [all_bases](all_bases/) | Results for arbitrary bases, and the [combined Lean project](all_bases/lean/HANDOFF.md) that proves the classification. It also contains the Lean proofs for bases 6, 7, 8 and 10. |
+| [base03](base03/README.md) · [base04](base04/README.md) · [base05](base05/lean/HANDOFF.md) · [base09](base09/README.md) | A separate Lean project for each base, with its manuscript where there is one |
+| [base06](base06/notes/) · [base07](base07/notes/) · [base08](base08/notes/) · [base10](base10/notes/) | Hand proofs, Lean proof guides and checks |
+| [power_family](power_family/README.md) | Bases $2^\alpha+1$, where all rivers meet |
+| [zero_cycle](zero_cycle/README.md) | The class of the zero label in every base |
+| [legacy](legacy/README.md) | Superseded arguments |
 
 ## Where to start
 
-- **To check the theorem**, read the [statement](classification/lean/Classification/Statement.lean), the [combined proof](classification/lean/Classification/ThroughTen.lean) and the [audit](classification/lean/Audit.lean). The [verification guide](classification/lean/HANDOFF.md) covers the build and axiom checks.
-- **To follow the proofs by base**, use the [proof index](notes/README.md). The [Korean research map](RESEARCH_MAP.ko.md) traces the decisive arguments and explains what the earlier bounds established.
-- **To work on arbitrary bases**, start with [NaturalRanks](notes/all_bases/rivers/NaturalRanks.md), [RisingEdges](notes/all_bases/rivers/RisingEdges.md) and [RankDensity, §5](notes/all_bases/rivers/RankDensity.md). These hand proofs reduce one sufficient test to a single selected neighboring pair per drift. [Moving pairs](notes/all_bases/rivers/AffineWindows.md) and [digit-sum formulas](notes/all_bases/rivers/DigitSpace.md) restrict how such a pair could depend on the drift. The required frequency of success is open.
-- **To reproduce the finite experiment**, use [ExitCertificate, §3](notes/all_bases/rivers/ExitCertificate.md). At drift 256 two integer algorithms agree on 40,832 inputs across bases 2 through 64. The transfer theorem covers an explicit finite range of starts for $0\le e\le255$.
-- **For finite-memory questions**, see [invariants at a fixed drift](notes/all_bases/rivers/InvariantMatrix.md) and [selecting a witness as the drift varies](notes/all_bases/rivers/FiniteSelectors.md). The former shows that any invariant computed by a finite automaton on the digits factors through the doubling cycle.
-- **For the original reductions**, see the [papers and their verification scripts](papers/README.md). The [archive](legacy/README.md) records which earlier arguments were superseded.
+- **To check the theorem**, read the [statement](all_bases/lean/Classification/Statement.lean), the [combined proof](all_bases/lean/Classification/ThroughTen.lean) and the [audit](all_bases/lean/Audit.lean). The [verification guide](all_bases/lean/HANDOFF.md) covers the build and axiom checks.
+- **To follow the proofs by base**, use the [proof index](PROOF_INDEX.md). The [Korean research map](RESEARCH_MAP.ko.md) traces the decisive arguments and explains what the earlier bounds established.
+- **To work on arbitrary bases**, start with [NaturalRanks](all_bases/notes/rivers/NaturalRanks.md), [RisingEdges](all_bases/notes/rivers/RisingEdges.md) and [RankDensity, §5](all_bases/notes/rivers/RankDensity.md). These hand proofs reduce one sufficient test to a single selected neighboring pair per drift. [Moving pairs](all_bases/notes/rivers/AffineWindows.md) and [digit-sum formulas](all_bases/notes/rivers/DigitSpace.md) restrict how such a pair could depend on the drift. The required frequency of success is open.
+- **To reproduce the finite experiment**, use [ExitCertificate, §3](all_bases/notes/rivers/ExitCertificate.md). At drift 256 two integer algorithms agree on 40,832 inputs across bases 2 through 64. The transfer theorem covers an explicit finite range of starts for $0\le e\le255$.
+- **For finite-memory questions**, see [invariants at a fixed drift](all_bases/notes/rivers/InvariantMatrix.md) and [selecting a witness as the drift varies](all_bases/notes/rivers/FiniteSelectors.md). The former shows that any invariant computed by a finite automaton on the digits factors through the doubling cycle.
+- **For the original reductions**, see the [papers and their verification scripts](all_bases/papers/README.md). The [archive](legacy/README.md) records which earlier arguments were superseded.

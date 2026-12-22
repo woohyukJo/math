@@ -1,0 +1,33 @@
+name = "classification"
+defaultTargets = ["Classification"]
+
+[[lean_lib]]
+name = "Classification"
+
+[[require]]
+name = "dr"
+path = "../../../lean"
+
+[[require]]
+name = "ternary"
+path = "../../base03/lean"
+
+[[require]]
+name = "quaternary"
+path = "../../base04/lean"
+
+[[require]]
+name = "quinary"
+path = "../../base05/lean"
+
+[[require]]
+name = "nonary"
+path = "../../base09/lean"
+
+[[require]]
+name = "power_family"
+path = "../../power_family/lean"
+
+[[require]]
+name = "zero_cycle"
+path = "../../zero_cycle/lean"

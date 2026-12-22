@@ -1,6 +1,6 @@
 # The fixed gap for the even clock
 
-> **Historical note.** This even-clock lag estimate supports [StrideSeed](StrideSeed.md). The current construction uses the ordinary clock in [DecimalPassage](../../notes/base10/DecimalPassage.md).
+> **Historical note.** This even-clock lag estimate supports [StrideSeed](StrideSeed.md). The current construction uses the ordinary clock in [DecimalPassage](../../base10/notes/DecimalPassage.md).
 
 Use $s=s_{10}$, $F(x)=x+s(x)$ and the even input clock $t=2i$. This is the one intermediate estimate needed in [StrideSeed](StrideSeed.md).
 
@@ -10,7 +10,7 @@ $$
 $$
 assume $v<t$ at all inputs with $t\equiv0,2,4\bmod10$ and allow fresh starts of size at most 40000 at any clock. Then $v<P$ at each power $N=10^n$, $n\ge5$, if present.
 
-In fact the absence of a nonnegative excess over $P$ lasts through clock $N+60$. To initialize this assertion at $N=P$, translate both clock and position by 90000 on the last 10000 even clock units before $P$. The excess starts absent, has entries of size at most 36 from below, and has the same lag tests in phase set $A$. By part 4 of [StrideForward](../../notes/base10/StrideForward.md) at depth 4, $v_P\le95000$. In the following 30 updates an increment is at most 47 before crossing, which proves the initial assertion.
+In fact the absence of a nonnegative excess over $P$ lasts through clock $N+60$. To initialize this assertion at $N=P$, translate both clock and position by 90000 on the last 10000 even clock units before $P$. The excess starts absent, has entries of size at most 36 from below, and has the same lag tests in phase set $A$. By part 4 of [StrideForward](../../base10/notes/StrideForward.md) at depth 4, $v_P\le95000$. In the following 30 updates an increment is at most 47 before crossing, which proves the initial assertion.
 
 ## 1. Propagating a peak
 

@@ -1,6 +1,6 @@
 # Lifting the three signed phases on the even clock
 
-> **Historical note.** This induction lifts the even-clock pairings. [DecimalTerminal](../../notes/base10/DecimalTerminal.md) brings the six unit phases together on the ordinary clock.
+> **Historical note.** This induction lifts the even-clock pairings. [DecimalTerminal](../../base10/notes/DecimalTerminal.md) brings the six unit phases together on the ordinary clock.
 
 Use $S_\epsilon(K)$, $\rho(i)=s_{10}(2i)$ and the phase $\chi=2^t(y-2t+2)\in B$ of [StrideSeed](StrideSeed.md). Put
 $$
@@ -15,7 +15,7 @@ For $k=k_j$, $j\ge2$, we need
 $$
  R_7(9k+20)\le9k+k/2 . \tag{1}
 $$
-Here $R$ denotes the reverse bound on even clocks in [StrideExit](../../notes/base10/StrideExit.md). At floor 10020 remove the pivot 10000. The bound $R_2(100)<10^7$ gives $R_1(10020)<10^8$. Starting at exponent 8, the raises in (2) of StrideExit give
+Here $R$ denotes the reverse bound on even clocks in [StrideExit](../../base10/notes/StrideExit.md). At floor 10020 remove the pivot 10000. The bound $R_2(100)<10^7$ gives $R_1(10020)<10^8$. Starting at exponent 8, the raises in (2) of StrideExit give
 
 | $c$ |2|3|4|5|6|7|8|
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -42,7 +42,7 @@ z\ge0:&z'=F(z)-1-9k+\rho(i).
 $$
 Here $2t_0\equiv1\bmod9$ and $t_0$ is even, so the interior phase belongs to $A$. Fresh entries are bounded by $40k$. At either endpoint $y\ge-3$ by the last clock cost 1.
 
-Put $r=\lceil\log_{10}(40k)\rceil$, $a=\max(7,r+1)$ and $J=10^{2a+1}$. By [StrideForward](../../notes/base10/StrideForward.md) any fresh interior entry at $2i\ge J$ has peak below $2\cdot10^a$. We have $2\cdot10^a<P/20$ and $(J+20)(9k+10)<P/20$ since $k\ge k_2$ and $a\le4+\log_{10}k$.
+Put $r=\lceil\log_{10}(40k)\rceil$, $a=\max(7,r+1)$ and $J=10^{2a+1}$. By [StrideForward](../../base10/notes/StrideForward.md) any fresh interior entry at $2i\ge J$ has peak below $2\cdot10^a$. We have $2\cdot10^a<P/20$ and $(J+20)(9k+10)<P/20$ since $k\ge k_2$ and $a\le4+\log_{10}k$.
 
 At the first endpoint, a final uninterrupted interior segment must lag at each even input clock ending in 0, 2 or 4. Otherwise StrideExit forces an upper exit through $T$. If the segment begins during the last $Q=P/10$ even clock units it is late. Otherwise subtract $T-Q=89Q$ from position and even clock during these last units. The nonnegative excess starts absent, receives entries at most $9(k-1)$ by the digit bound at $89Q-1$, and obeys the same lag tests in $A$. The lag estimate gives $v\le T-Q+Q/2$ at the end. Thus any interior input at the start of the second word has gap at least $P/20$.
 

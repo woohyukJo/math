@@ -2,7 +2,7 @@
 
 **2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다.** 임의 진법에서는 모든 강이 하나가 되는 조건과 0번 강의 범위를 증명했다. 남은 문제는 한 비영 순환 안에서 서로 다른 두 강이 영원히 분리될 수 있는가이다.
 
-[영문 개요](README.md) · [논증별 색인](notes/README.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](classification/lean/HANDOFF.md)
+[영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
 일반 증명에 참여하려면 2절의 출구 검사와 3절의 밀도 추정을 먼저 읽으면 된다. 4절은 개별 진법에서 마지막 장애를 어떻게 넘었는지, 5절은 어떤 중간 성과를 재사용할 수 있는지 설명한다.
 
@@ -20,11 +20,11 @@ $$
 
 | 질문 | 결론과 범위 |
 |---|---|
-| 모든 강이 하나가 되는가? | [임의 진법에서의 판정](classification/lean/Classification.lean)은 정확히 $m=1$, 즉 $b=2^\alpha+1$이다. |
-| 0번 강에는 누가 들어가는가? | 모든 진법에서 $m\mid x+e$인 시작점들이 정확히 한 합류류를 이룬다. [손증명](zero_cycle/AlignedZero.md)과 [Lean 정리](classification/lean/Classification/Basin.lean)가 있다. |
-| 같은 라벨이면 항상 합류하는가? | [2~10진법 전체 정리](classification/lean/Classification/ThroughTen.lean)와 [별도 명세](classification/lean/Audit.lean)에서 증명했다. 일반적인 충분조건의 증명은 열려 있다. |
+| 모든 강이 하나가 되는가? | [임의 진법에서의 판정](all_bases/lean/Classification.lean)은 정확히 $m=1$, 즉 $b=2^\alpha+1$이다. |
+| 0번 강에는 누가 들어가는가? | 모든 진법에서 $m\mid x+e$인 시작점들이 정확히 한 합류류를 이룬다. [손증명](zero_cycle/notes/AlignedZero.md)과 [Lean 정리](all_bases/lean/Classification/Basin.lean)가 있다. |
+| 같은 라벨이면 항상 합류하는가? | [2~10진법 전체 정리](all_bases/lean/Classification/ThroughTen.lean)와 [별도 명세](all_bases/lean/Audit.lean)에서 증명했다. 일반적인 충분조건의 증명은 열려 있다. |
 
-[나머지 정렬 정리](classification/lean/Classification/Cycles.lean)에 따라 일반 추측은 **법 $D$에서 같은 비영 나머지로 출발하는 모든 쌍의 합류**와 동치다. 같은 순환이면 먼저 양쪽에서 적당한 횟수만큼 진행해 법 $m$의 위상을 맞출 수 있다. 이어서 양쪽에 $\alpha$걸음씩 더하면 법 $D$에서도 나머지가 맞는다. 다만 더 먼 경계를 통과할 때까지 각자 소요한 걸음 수가 다르면 두 위상은 다시 달라질 수 있다.
+[나머지 정렬 정리](all_bases/lean/Classification/Cycles.lean)에 따라 일반 추측은 **법 $D$에서 같은 비영 나머지로 출발하는 모든 쌍의 합류**와 동치다. 같은 순환이면 먼저 양쪽에서 적당한 횟수만큼 진행해 법 $m$의 위상을 맞출 수 있다. 이어서 양쪽에 $\alpha$걸음씩 더하면 법 $D$에서도 나머지가 맞는다. 다만 더 먼 경계를 통과할 때까지 각자 소요한 걸음 수가 다르면 두 위상은 다시 달라질 수 있다.
 
 ## 2. 현재의 일반화 경로 ① 출구와 분할
 
@@ -32,7 +32,7 @@ $$
 
 ### 최초 출구를 세는 이유
 
-[유한 출구 정리](notes/all_bases/rivers/ExitCertificate.md)에서 검사할 라벨 하나를 고르고, 양의 이동량 $d$와 지수 $k\ge1$에 대해
+[유한 출구 정리](all_bases/notes/rivers/ExitCertificate.md)에서 검사할 라벨 하나를 고르고, 양의 이동량 $d$와 지수 $k\ge1$에 대해
 
 $$
 Q=b^k,\qquad J(d,k)=d+Dk\le Q
@@ -42,20 +42,20 @@ $$
 
 한 출구로 모인 입력들은 이미 합류했다. 출구가 여러 개이면 그 뒤에 만날 가능성이 남아 있다. 따라서 $R(d,k)$는 전체 합류류 수 $R_b(e)$와 구별해야 한다.
 
-**확인한 유한 범위.** $d=256$, $k=4\lceil\log_b256\rceil+4$에서 두 정수 알고리즘이 $2\le b\le64$의 입력 40,832개에서 일치했다. 조사한 210개 라벨 각각에서 출구는 하나였다. 이 계산과 [경계로 옮기는 논증](notes/all_bases/rivers/ExitCertificate.md)을 합치면 $0\le e\le255$에서 두 시작점이 모두
+**확인한 유한 범위.** $d=256$, $k=4\lceil\log_b256\rceil+4$에서 두 정수 알고리즘이 $2\le b\le64$의 입력 40,832개에서 일치했다. 조사한 210개 라벨 각각에서 출구는 하나였다. 이 계산과 [경계로 옮기는 논증](all_bases/notes/rivers/ExitCertificate.md)을 합치면 $0\le e\le255$에서 두 시작점이 모두
 
 $$
 (bM_{255-e}+1)b^{4\lceil\log_b256\rceil+4}
 $$
 
-이하일 때 판정이 성립한다. $M_j$는 [한 걸음 초과량의 극값](notes/all_bases/rivers/SparseBoundary.md)이다. 아무리 큰 유한 범위라도 시작점 상한을 없애려면 추가 논증이 필요하다.
+이하일 때 판정이 성립한다. $M_j$는 [한 걸음 초과량의 극값](all_bases/notes/rivers/SparseBoundary.md)이다. 아무리 큰 유한 범위라도 시작점 상한을 없애려면 추가 논증이 필요하다.
 
 ### 공통 대표에서 거의 모든 검사로
 
-1. [공통 쌍](notes/all_bases/rivers/CommonPair.md)은 반례가 있으면 이동량을 바꿔도 아주 오래 분리되는 **같은 두 점**이 있어야 한다는 결과다. $P=b^h$, $p=57D$, $L=\lfloor P/h^{p+4}\rfloor$라 하자. 모든 충분히 큰 $h$에서 두 점은 $[0,P+P/h^2]$ 안에 있고, $[P-P/h^2,P]$ 안의 공차 $D$, 길이 $\lfloor L/3\rfloor$ 이상의 수열에 속하는 모든 이동량에서 각각 $b^{\lfloor L/4\rfloor}$걸음까지 만나지 않는다.
-2. [공통 대표 집합](notes/all_bases/rivers/CommonTransversals.md)은 한 쌍을 넘어서 입력의 분할과 출구 집합의 관계를 준다. 큰 블록의 출구 함수는 하위 블록 $b$개의 출구 함수를 합성한 것이다. 출구 수가 일정한 직사각형에서 분할은 $d$에만, 출구 집합 $A_J$는 $J=d+Dk$에만 의존한다. $J\equiv d-1\pmod D$인 조합에서 $A_J$는 각 입력 그룹을 정확히 한 점씩 대표한다. [지수 탑에서의 분할](notes/all_bases/rivers/TowerPartitions.md)은 이 구조를 여러 차례 지수적으로 커지는 경계까지 이어 간다.
-3. [자연스러운 입력 범위에서의 출구 수](notes/all_bases/rivers/NaturalRanks.md)는 입력 범위를 각 검사의 $[0,J(d,k))$로 둔다. 이 경우 두 지수에서 출구 수만 같으면 기존 출구의 소멸을 새 입력이 메웠을 수도 있다. 공통으로 지나는 중간 블록을 확보하면 지정한 범위에서 이러한 교체가 불가능해진다.
-4. [출구 수의 밀도 정리](notes/all_bases/rivers/RankDensity.md)는 출구 수가 유지되는 구간이 존재한다는 결과를 강화한다. 지수들을 먼저 정하더라도 대부분의 검사 위치에서 이 구조가 나타난다. 여기에는 입력의 크기가 선형인 경우와 분리되는 시간이 지수 탑 규모인 경우가 있다. 두 결론은 서로 다른 지수열을 쓴다.
+1. [공통 쌍](all_bases/notes/rivers/CommonPair.md)은 반례가 있으면 이동량을 바꿔도 아주 오래 분리되는 **같은 두 점**이 있어야 한다는 결과다. $P=b^h$, $p=57D$, $L=\lfloor P/h^{p+4}\rfloor$라 하자. 모든 충분히 큰 $h$에서 두 점은 $[0,P+P/h^2]$ 안에 있고, $[P-P/h^2,P]$ 안의 공차 $D$, 길이 $\lfloor L/3\rfloor$ 이상의 수열에 속하는 모든 이동량에서 각각 $b^{\lfloor L/4\rfloor}$걸음까지 만나지 않는다.
+2. [공통 대표 집합](all_bases/notes/rivers/CommonTransversals.md)은 한 쌍을 넘어서 입력의 분할과 출구 집합의 관계를 준다. 큰 블록의 출구 함수는 하위 블록 $b$개의 출구 함수를 합성한 것이다. 출구 수가 일정한 직사각형에서 분할은 $d$에만, 출구 집합 $A_J$는 $J=d+Dk$에만 의존한다. $J\equiv d-1\pmod D$인 조합에서 $A_J$는 각 입력 그룹을 정확히 한 점씩 대표한다. [지수 탑에서의 분할](all_bases/notes/rivers/TowerPartitions.md)은 이 구조를 여러 차례 지수적으로 커지는 경계까지 이어 간다.
+3. [자연스러운 입력 범위에서의 출구 수](all_bases/notes/rivers/NaturalRanks.md)는 입력 범위를 각 검사의 $[0,J(d,k))$로 둔다. 이 경우 두 지수에서 출구 수만 같으면 기존 출구의 소멸을 새 입력이 메웠을 수도 있다. 공통으로 지나는 중간 블록을 확보하면 지정한 범위에서 이러한 교체가 불가능해진다.
+4. [출구 수의 밀도 정리](all_bases/notes/rivers/RankDensity.md)는 출구 수가 유지되는 구간이 존재한다는 결과를 강화한다. 지수들을 먼저 정하더라도 대부분의 검사 위치에서 이 구조가 나타난다. 여기에는 입력의 크기가 선형인 경우와 분리되는 시간이 지수 탑 규모인 경우가 있다. 두 결론은 서로 다른 지수열을 쓴다.
 
 세 번째 결과의 핵심은 $\psi(k)=k+\lfloor(b^k+1)/D\rfloor$로 둘 때
 
@@ -64,19 +64,19 @@ R(d-s,n)\le R(d,k)
 \quad(1\le s<d,\quad k+s\le n\le\psi^s(k))
 $$
 
-라는 전파 법칙이다. $\psi^s$는 $s$회 합성이다. 따라서 허용되는 지수에서의 최솟값 $\rho(d)=\min_k R(d,k)$는 $d$에 대해 비감소한다. 최초 최소 지수 $K_d$를 찾는 유한 종료 규칙은 아직 없다. $\rho$가 일정한 구간에서는 전파된 지수 범위 안에서 작은 입력들에 대한 분할도 유지된다. 최솟값이 결국 일정해지고 이 범위들이 계속 겹치면 그 값이 실제 합류류 수가 된다. 자세한 겹침 조건은 [NaturalRanks §4](notes/all_bases/rivers/NaturalRanks.md)에 있다.
+라는 전파 법칙이다. $\psi^s$는 $s$회 합성이다. 따라서 허용되는 지수에서의 최솟값 $\rho(d)=\min_k R(d,k)$는 $d$에 대해 비감소한다. 최초 최소 지수 $K_d$를 찾는 유한 종료 규칙은 아직 없다. $\rho$가 일정한 구간에서는 전파된 지수 범위 안에서 작은 입력들에 대한 분할도 유지된다. 최솟값이 결국 일정해지고 이 범위들이 계속 겹치면 그 값이 실제 합류류 수가 된다. 자세한 겹침 조건은 [NaturalRanks §4](all_bases/notes/rivers/NaturalRanks.md)에 있다.
 
 ### 이동량마다 이웃 한 쌍만 고르는 검사
 
-[증가하는 이웃쌍](notes/all_bases/rivers/RisingEdges.md)은 출구가 여러 개일 때 확인할 입력 쌍을 좁힌다. $F(x)=x+s_b(x)$라 하자. 간격이 $m$인 이웃에 대해
+[증가하는 이웃쌍](all_bases/notes/rivers/RisingEdges.md)은 출구가 여러 개일 때 확인할 입력 쌍을 좁힌다. $F(x)=x+s_b(x)$라 하자. 간격이 $m$인 이웃에 대해
 
 $$
 F(x+m)-F(x)=2m-Dc
 $$
 
-이고, $c$는 $x$에 $m$을 더할 때 일어나는 올림 횟수다. 출구가 다르면서 이 차가 양수인 쌍을 찾으면 첫 출력의 간격은 $m$ 또는 $2m$이다. 차가 음수인 이웃쌍은 주변의 증가하는 쌍이나 그 쌍을 가로지르는 이전 입력으로 추적할 수 있다. 그래서 [명시된 크기 조건](notes/all_bases/rivers/RisingEdges.md)을 만족하는 범위에서 출구가 둘 이상이면 반드시 증가하는 증인이 있다.
+이고, $c$는 $x$에 $m$을 더할 때 일어나는 올림 횟수다. 출구가 다르면서 이 차가 양수인 쌍을 찾으면 첫 출력의 간격은 $m$ 또는 $2m$이다. 차가 음수인 이웃쌍은 주변의 증가하는 쌍이나 그 쌍을 가로지르는 이전 입력으로 추적할 수 있다. 그래서 [명시된 크기 조건](all_bases/notes/rivers/RisingEdges.md)을 만족하는 범위에서 출구가 둘 이상이면 반드시 증가하는 증인이 있다.
 
-[RankDensity §5](notes/all_bases/rivers/RankDensity.md)의 검사를 한 라벨에 적용하는 절차는 다음과 같다. $X=2^v$, $p=57D$, $L=\lfloor X/(1+\log X)^{p+2}\rfloor$로 둔다.
+[RankDensity §5](all_bases/notes/rivers/RankDensity.md)의 검사를 한 라벨에 적용하는 절차는 다음과 같다. $X=2^v$, $p=57D$, $L=\lfloor X/(1+\log X)^{p+2}\rfloor$로 둔다.
 
 1. $X\le d<2X$마다 $j=\lfloor(2X-d)/2\rfloor$, $k=8bX+6j$, $k'=k+6L$을 선택한다.
 2. $f_{d,k}$의 정의역에서 $F(x+m)>F(x)$이고 두 출구가 다른 **최소의** $x$를 찾는다.
@@ -86,68 +86,68 @@ $$
 
 출구 수의 최솟값이 1보다 큰 라벨이 있다면 성공할 수 있는 검사 위치는 드물다. $B(X)=(1+\log X)^p\log(2+\log X)$라 하면, 어떤 $d_*$에서 $\rho(d_*)>1$일 경우 위 검사에서 성공하는 이동량은 $O_b(LB(X))=o(X)$개에 그친다. 지수의 증가폭을 더 크게 선택하는 경우에는 지수 탑을 여러 층 올리는 동안에도 분리되어야 하는 대표들을 얻는다. 이것만으로 영원한 분리를 결론 내릴 수는 없다.
 
-[자릿수 조절 정리](notes/all_bases/rivers/DigitSteering.md)는 같은 위상의 **고정된** 두 점에 적절한 이동량을 준다. 첫 출력 간격 $g$가 양수이면 길이 $C_b b^{\lceil(g+1+s_b(g-1))/D\rceil}$ 이상인 모든 이동량 구간에서, 법 $D$의 나머지를 지정한 채 $1+\max(1,\alpha)$걸음 이내에 합칠 수 있다. 따라서 길이 $L$의 이동량 구간에 걸쳐 살아남는 공통 대표들은 같은 위상에서 $g\ge D\log_b L-D\log_b\log_b L-O_b(1)$만큼 떨어져야 한다. 반면 위 검사에서 고르는 이웃쌍은 $d$마다 바뀔 수 있다. 이 양화 순서의 차이가 현재 장애다.
+[자릿수 조절 정리](all_bases/notes/rivers/DigitSteering.md)는 같은 위상의 **고정된** 두 점에 적절한 이동량을 준다. 첫 출력 간격 $g$가 양수이면 길이 $C_b b^{\lceil(g+1+s_b(g-1))/D\rceil}$ 이상인 모든 이동량 구간에서, 법 $D$의 나머지를 지정한 채 $1+\max(1,\alpha)$걸음 이내에 합칠 수 있다. 따라서 길이 $L$의 이동량 구간에 걸쳐 살아남는 공통 대표들은 같은 위상에서 $g\ge D\log_b L-D\log_b\log_b L-O_b(1)$만큼 떨어져야 한다. 반면 위 검사에서 고르는 이웃쌍은 $d$마다 바뀔 수 있다. 이 양화 순서의 차이가 현재 장애다.
 
 ### 이동량에 따라 달라지는 이웃쌍의 위치
 
 위 검사의 증인으로 쓸 수 있는 쌍은 $x,x+m$ 중에서 첫 출력의 순서가 유지되고 두 출구가 다른 쌍이다. 반례가 있다면 거의 모든 큰 이동량에서 이런 쌍이 필요하다. 그렇다면 $x$를 이동량의 간단한 함수로 고를 수 있을까?
 
-**직선과 그 주변.** [이동 이웃쌍 정리](notes/all_bases/rivers/AffineWindows.md)에서 $x=x_0+cu$, $d=d_0+ru$로 두고 정수 $u$를 길이 $L$의 구간에서 움직인다. $r>0$이고 $c$는 음수여도 된다. 고정된 기울기에서 증가하는 이웃쌍이 짧은 시간 뒤에도 합류하지 않는 매개변수의 비율은 $O_b((1+|c|+r)^2\log(2n)/\sqrt n)$ 이하이다. 여기서 $n$은 $(\log\log L)^{1/8}$ 규모다. 절편에는 크기 제한이 없다. 이 결과는 어느 유리수 기울기의 직선에서 출발해 처음 여러 걸음을 진행한 위치들의 주변까지 확장된다. [자리올림 위치의 분리](notes/all_bases/rivers/AffineCarries.md)와 [낮은 자릿수의 분포](notes/all_bases/rivers/AffineMixing.md)가 핵심이다.
+**직선과 그 주변.** [이동 이웃쌍 정리](all_bases/notes/rivers/AffineWindows.md)에서 $x=x_0+cu$, $d=d_0+ru$로 두고 정수 $u$를 길이 $L$의 구간에서 움직인다. $r>0$이고 $c$는 음수여도 된다. 고정된 기울기에서 증가하는 이웃쌍이 짧은 시간 뒤에도 합류하지 않는 매개변수의 비율은 $O_b((1+|c|+r)^2\log(2n)/\sqrt n)$ 이하이다. 여기서 $n$은 $(\log\log L)^{1/8}$ 규모다. 절편에는 크기 제한이 없다. 이 결과는 어느 유리수 기울기의 직선에서 출발해 처음 여러 걸음을 진행한 위치들의 주변까지 확장된다. [자리올림 위치의 분리](all_bases/notes/rivers/AffineCarries.md)와 [낮은 자릿수의 분포](all_bases/notes/rivers/AffineMixing.md)가 핵심이다.
 
-**자릿수 합을 사용하는 규칙.** [계산 규칙의 정량적 상계](notes/all_bases/rivers/DigitRules.md)는 덧셈·뺄셈·자릿수 합을 중첩한 경우를 다룬다. 계산 길이를 늘리는 결론에는 중간 효과가 상쇄되지 않는다는 조건이 있다. [고정 길이에 대한 증명](notes/all_bases/rivers/DigitSpace.md)에서는 상쇄가 생길 때 독립적으로 바꿀 수 있는 변수를 추가해 그 조건을 없앴다. 이때는 예외 비율이 0으로 수렴한다는 결론만 쓴다.
+**자릿수 합을 사용하는 규칙.** [계산 규칙의 정량적 상계](all_bases/notes/rivers/DigitRules.md)는 덧셈·뺄셈·자릿수 합을 중첩한 경우를 다룬다. 계산 길이를 늘리는 결론에는 중간 효과가 상쇄되지 않는다는 조건이 있다. [고정 길이에 대한 증명](all_bases/notes/rivers/DigitSpace.md)에서는 상쇄가 생길 때 독립적으로 바꿀 수 있는 변수를 추가해 그 조건을 없앴다. 이때는 예외 비율이 0으로 수렴한다는 결론만 쓴다.
 
 구체적으로 $[X,2X)$를 연속 구간들로 나누고 각 구간에 임의의 정수 상수들을 정해 두자. 상수 개수와 허용 연산 횟수는 $X$와 무관하게 고정한다. 연산은 위의 세 가지이며, 이동량마다 다른 식을 골라도 된다. 이런 방식으로 증인이 필요한 이동량 중 양의 비율을 처리하려면, 반례가 있는 경우 구간 수가 적어도 $X$에 비례해야 한다. 반대로 구간 $o(X)$개로 그 비율을 처리할 수 있음을 보이면 해당 라벨에 대한 반례를 배제한다. **실제 출구 검사에서 그처럼 짧은 규칙으로 증인을 고를 수 있는지는 미해결이다.** 이는 가능한 모든 알고리즘에 대한 하한이 아니다.
 
 ### 실수 기울기와 유한 상태로의 확장
 
-**직선의 분모 제한을 없애기.** [자리올림과 불변분포](notes/all_bases/rivers/CarryAction.md)에서는 이동량과 출발점을 함께 바꿀 때 각 시각의 자릿수가 변하는 법칙을 쓴다. 높은 자리 하나를 바꿔 이후 시각들에 공통으로 $b-1$만큼의 이동을 만들 수 있다. 이 이동은 모든 $b$의 거듭제곱을 법으로 한 순환 전체를 돈다. 이로부터 [실수 기울기 정리](notes/all_bases/rivers/RealLines.md)는 기울기의 절댓값과 허용 오차만 고정하면 모든 직선에 대해 균일하게 증인의 비율이 0으로 간다는 결론을 얻는다. 기울기가 천천히 변하는 곡선과 그 반올림에도 적용된다. 앞의 유리수 정리와 달리 이 결론은 수렴 속도를 주지 않는다.
+**직선의 분모 제한을 없애기.** [자리올림과 불변분포](all_bases/notes/rivers/CarryAction.md)에서는 이동량과 출발점을 함께 바꿀 때 각 시각의 자릿수가 변하는 법칙을 쓴다. 높은 자리 하나를 바꿔 이후 시각들에 공통으로 $b-1$만큼의 이동을 만들 수 있다. 이 이동은 모든 $b$의 거듭제곱을 법으로 한 순환 전체를 돈다. 이로부터 [실수 기울기 정리](all_bases/notes/rivers/RealLines.md)는 기울기의 절댓값과 허용 오차만 고정하면 모든 직선에 대해 균일하게 증인의 비율이 0으로 간다는 결론을 얻는다. 기울기가 천천히 변하는 곡선과 그 반올림에도 적용된다. 앞의 유리수 정리와 달리 이 결론은 수렴 속도를 주지 않는다.
 
-**위치 변화량이 알려 주는 정보.** 반례를 가정하고 이동량마다 증인의 위치를 택하자. 인접한 이동량 사이의 위치 변화가 확률적으로 유계라면 [변화량에 대한 필요조건](notes/all_bases/rivers/WitnessIncrements.md)이 적용된다. 예컨대 평균 절대 변화량이 유계이면 충분하다. 극한분포를 하나 고르면, 임의의 작은 $\epsilon>0$에 대해 유한 구간의 변화량만으로 위치의 나머지 후보를 법 $b^h$의 전체 나머지 중 $\epsilon$ 비율 이하로 좁히면서 적중률을 $1-\epsilon$ 이상으로 만들 수 있다. 구간 길이와 $h$는 극한분포와 $\epsilon$에 따라 다르다.
+**위치 변화량이 알려 주는 정보.** 반례를 가정하고 이동량마다 증인의 위치를 택하자. 인접한 이동량 사이의 위치 변화가 확률적으로 유계라면 [변화량에 대한 필요조건](all_bases/notes/rivers/WitnessIncrements.md)이 적용된다. 예컨대 평균 절대 변화량이 유계이면 충분하다. 극한분포를 하나 고르면, 임의의 작은 $\epsilon>0$에 대해 유한 구간의 변화량만으로 위치의 나머지 후보를 법 $b^h$의 전체 나머지 중 $\epsilon$ 비율 이하로 좁히면서 적중률을 $1-\epsilon$ 이상으로 만들 수 있다. 구간 길이와 $h$는 극한분포와 $\epsilon$에 따라 다르다.
 
-**유한 상태로 증인 선택하기.** [유한 상태 선택 정리](notes/all_bases/rivers/FiniteSelectors.md)는 이동량과 후보 위치의 자릿수를 같은 자리부터 짝지어 읽는 유한 오토마타를 다룬다. 입력 하나당 허용 경로 수에 고정된 상한이 있으면, 실제로 오래 분리되는 증가 이웃쌍을 골라내는 입력의 비율이 0으로 간다. [위아래 두 자릿수 묶음의 교체](notes/all_bases/rivers/BlockVariation.md)가 핵심이다. 따라서 무한히 많은 척도에서 증인 여부를 일정한 수의 상태로 정확히 판정할 수 있다면 해당 라벨에서 반례가 배제된다. 지금의 출구 계산은 척도에 따라 표가 커진다. 이 결과로 결정불가능성을 주장할 수는 없다.
+**유한 상태로 증인 선택하기.** [유한 상태 선택 정리](all_bases/notes/rivers/FiniteSelectors.md)는 이동량과 후보 위치의 자릿수를 같은 자리부터 짝지어 읽는 유한 오토마타를 다룬다. 입력 하나당 허용 경로 수에 고정된 상한이 있으면, 실제로 오래 분리되는 증가 이웃쌍을 골라내는 입력의 비율이 0으로 간다. [위아래 두 자릿수 묶음의 교체](all_bases/notes/rivers/BlockVariation.md)가 핵심이다. 따라서 무한히 많은 척도에서 증인 여부를 일정한 수의 상태로 정확히 판정할 수 있다면 해당 라벨에서 반례가 배제된다. 지금의 출구 계산은 척도에 따라 표가 커진다. 이 결과로 결정불가능성을 주장할 수는 없다.
 
 ## 3. 현재의 일반화 경로 ② 고정 이동량의 밀도
 
 이번에는 $b,e$를 고정한다. $0\le x<x+m<b^h$인 허용 이웃쌍 중 서로 다른 횟수로 진행해도 영원히 합류하지 않는 쌍의 수를 $b^h$로 나눈 값을 $p_h$라 하자.
 
-- [이웃쌍 추정](notes/all_bases/rivers/NeighborThreshold.md)을 강화한 [복귀 구간 논증](notes/all_bases/rivers/ReturnWindows.md)은 한 위상으로 되돌아올 때의 합류류 변화를 센다. 한 라벨 $\mathcal R$의 합류류 수를 $q_{\mathcal R}$라 하면
+- [이웃쌍 추정](all_bases/notes/rivers/NeighborThreshold.md)을 강화한 [복귀 구간 논증](all_bases/notes/rivers/ReturnWindows.md)은 한 위상으로 되돌아올 때의 합류류 변화를 센다. 한 라벨 $\mathcal R$의 합류류 수를 $q_{\mathcal R}$라 하면
   $$
   \liminf_{h\to\infty} h p_h
   \ge \frac{2}{D}\sum_{\mathcal R:\,q_{\mathcal R}\ge2}q_{\mathcal R}.
   $$
   그래서 $\liminf h p_h<4/D$면 충분하다. 길이 $\ell$인 각 순환에서 위상 하나만 고르고 분모를 여전히 $b^h$로 두면 해당 문턱은 $4/(D\ell)$이다.
-- [RisingEdges §1](notes/all_bases/rivers/RisingEdges.md)에 따라 증가하는 이웃쌍만 셀 수도 있다. 한 라벨에서 서로 다른 합류류를 잇는 증가 이웃쌍의 수를 $V_+(b^h)$라 하면 $\liminf hV_+(b^h)/b^h<4/(3D)$로 그 라벨의 합류를 얻는다.
-- [고정 간격의 밀도 1 결과](notes/all_bases/rivers/LocalMeeting.md)와 [임의 구간의 균일 추정](notes/all_bases/rivers/UniformWindows.md)은 같은 시각의 합류를 다룬다. 길이가 $L$인 임의의 구간에서 고정 간격 $g$가 $m$의 배수이면 같은 시각의 합류에 실패하는 비율은 $O_b((1+g)(\log\log L)^{-1/14})$ 이하이다. 따라서 $p_h\ll_b(\log h)^{-1/14}$이다. 위 문턱을 넘으려면 $1/h$ 규모까지 개선해야 한다.
+- [RisingEdges §1](all_bases/notes/rivers/RisingEdges.md)에 따라 증가하는 이웃쌍만 셀 수도 있다. 한 라벨에서 서로 다른 합류류를 잇는 증가 이웃쌍의 수를 $V_+(b^h)$라 하면 $\liminf hV_+(b^h)/b^h<4/(3D)$로 그 라벨의 합류를 얻는다.
+- [고정 간격의 밀도 1 결과](all_bases/notes/rivers/LocalMeeting.md)와 [임의 구간의 균일 추정](all_bases/notes/rivers/UniformWindows.md)은 같은 시각의 합류를 다룬다. 길이가 $L$인 임의의 구간에서 고정 간격 $g$가 $m$의 배수이면 같은 시각의 합류에 실패하는 비율은 $O_b((1+g)(\log\log L)^{-1/14})$ 이하이다. 따라서 $p_h\ll_b(\log h)^{-1/14}$이다. 위 문턱을 넘으려면 $1/h$ 규모까지 개선해야 한다.
 
-[한 걸음 구간](notes/all_bases/rivers/CutColors.md)은 긴 구간의 모든 합류류를 짧은 구간에서 포착한다. 정리에 적힌 위치와 이동량 조건 아래 거의 모든 $x$에 대해 $[x,T_e(x)]$의 양쪽을 조금 잘라내도 이전까지 나타난 모든 합류류가 남는다. 이로부터 $d=h$에서 폭 $1+(D+1)h$ 이하의 구간만 조사하는 대안이 나온다. 각 라벨에서 출구가 하나인 구간의 비율이 무한히 많은 높이에서 일정한 양수 이상이면 충분하다.
+[한 걸음 구간](all_bases/notes/rivers/CutColors.md)은 긴 구간의 모든 합류류를 짧은 구간에서 포착한다. 정리에 적힌 위치와 이동량 조건 아래 거의 모든 $x$에 대해 $[x,T_e(x)]$의 양쪽을 조금 잘라내도 이전까지 나타난 모든 합류류가 남는다. 이로부터 $d=h$에서 폭 $1+(D+1)h$ 이하의 구간만 조사하는 대안이 나온다. 각 라벨에서 출구가 하나인 구간의 비율이 무한히 많은 높이에서 일정한 양수 이상이면 충분하다.
 
 ### 고정 이동량에서 불변량이 구분할 수 있는 범위
 
-**[불변량의 자릿수 행렬](notes/all_bases/rivers/InvariantMatrix.md)**은 출구 수와 다른 의미의 랭크를 사용한다. $c(T_e(x))=c(x)$인 함수를 놓고, 앞 $h$자리 $u$와 뒤 $h$자리 $v$에 대해 $c(ub^h+v)$를 행렬로 만든다. 같은 라벨의 두 시작점을 이 함수가 구분하면, 그 행렬의 선형대수적 랭크는 모든 충분히 큰 $h$에서 적어도 $(\log\log h)^{1/14}$의 상수배가 된다. 접두부마다 색이 달라지는 이웃쌍이 필요하지만 한 접미부가 그런 변화를 보이는 접두부는 드물다는 사실을 이용한다.
+**[불변량의 자릿수 행렬](all_bases/notes/rivers/InvariantMatrix.md)**은 출구 수와 다른 의미의 랭크를 사용한다. $c(T_e(x))=c(x)$인 함수를 놓고, 앞 $h$자리 $u$와 뒤 $h$자리 $v$에 대해 $c(ub^h+v)$를 행렬로 만든다. 같은 라벨의 두 시작점을 이 함수가 구분하면, 그 행렬의 선형대수적 랭크는 모든 충분히 큰 $h$에서 적어도 $(\log\log h)^{1/14}$의 상수배가 된다. 접두부마다 색이 달라지는 이웃쌍이 필요하지만 한 접미부가 그런 변화를 보이는 접두부는 드물다는 사실을 이용한다.
 
 따라서 유한 상태로 계산되는 불변량이나 고정된 크기의 행렬을 자릿수마다 곱해 얻는 불변량은 두 배 순환보다 강을 더 세밀하게 분류할 수 없다. 실제 합류류의 지시함수도 불변량이지만, 그 함수의 행렬 랭크가 유계라는 증명은 아직 없다.
 
-**[두 국소 이동량을 이용한 강화](notes/all_bases/rivers/TwoLocalDrifts.md)**에서는 열 전체를 사용한다. 같은 라벨의 두 점이 다른 합류류에 속한다면, 그중 한 합류류의 지시함수에 대해 행렬 랭크가 적어도 $\log h$의 상수배로 커진다. 두 접두부에서 같은 색끼리 묶은 분할이 특정 구간에서 일치한다고 가정하면 두 이동량 중 하나를 골라 진행해도 그 구간 안에서는 색이 보존된다. 이 선택으로 위상을 맞춘 뒤 마지막 경계를 원래 이동량으로 건너면 모순을 얻는다. 자유로운 이동량 선택은 분할이 같다는 가정에서만 허용된다. 실제로 그 분할이 일치하는 경우가 무한히 많다는 증명이 남아 있다.
+**[두 국소 이동량을 이용한 강화](all_bases/notes/rivers/TwoLocalDrifts.md)**에서는 열 전체를 사용한다. 같은 라벨의 두 점이 다른 합류류에 속한다면, 그중 한 합류류의 지시함수에 대해 행렬 랭크가 적어도 $\log h$의 상수배로 커진다. 두 접두부에서 같은 색끼리 묶은 분할이 특정 구간에서 일치한다고 가정하면 두 이동량 중 하나를 골라 진행해도 그 구간 안에서는 색이 보존된다. 이 선택으로 위상을 맞춘 뒤 마지막 경계를 원래 이동량으로 건너면 모순을 얻는다. 자유로운 이동량 선택은 분할이 같다는 가정에서만 허용된다. 실제로 그 분할이 일치하는 경우가 무한히 많다는 증명이 남아 있다.
 
 ### 희소한 행에서만 보정하는 방법
 
-[희소한 행을 이용한 위상 정렬](notes/all_bases/rivers/SparseControl.md)은 모든 진법에 공통인 새 충분조건을 준다. 진법에 따라 충분히 큰 상수 $u$를 정하고 $P=b^r$, $A=P-D(r+u)$, $Q=b^{2r+u}$로 둔다. 행 번호 $i$가 $s_b(i-1)\le Du+27D$를 만족할 때만 음의 좌표에서 양의 좌표로 옮기는 보정을 허용하면, 필요한 위상에 맞춰 마지막 구간에 도달할 수 있다. 실제 강에 적용하려면 보정 전후의 두 위치가 같은 합류류에 속한다는 조건을 별도로 증명해야 한다.
+[희소한 행을 이용한 위상 정렬](all_bases/notes/rivers/SparseControl.md)은 모든 진법에 공통인 새 충분조건을 준다. 진법에 따라 충분히 큰 상수 $u$를 정하고 $P=b^r$, $A=P-D(r+u)$, $Q=b^{2r+u}$로 둔다. 행 번호 $i$가 $s_b(i-1)\le Du+27D$를 만족할 때만 음의 좌표에서 양의 좌표로 옮기는 보정을 허용하면, 필요한 위상에 맞춰 마지막 구간에 도달할 수 있다. 실제 강에 적용하려면 보정 전후의 두 위치가 같은 합류류에 속한다는 조건을 별도로 증명해야 한다.
 
-**첫 경계에서의 한계.** 보정이 필요한 곳 근처에서 간격 $m$인 이웃쌍 중 첫 걸음 뒤에도 순서가 유지되는 쌍을 고르면 후보는 $O_b(r^{Du+27D+1})$개다. 그러나 주기 $\ell>1$이면 경계 $Q$에서 첫 출구가 서로 다른 쌍은 반례 여부와 관계없이 반드시 남는다. 같은 출발점에서 한 걸음 차이로 끝나는 두 보정 경로의 위상이 다르기 때문이다. 앞서 제시한 후보 전체의 첫 출구 일치 조건은 이 경우 충족할 수 없다. [작은 모형의 보정 검산](notes/all_bases/rivers/verify_sparse_control.py)은 보정 전후의 실제 합류까지 보장하지 않는다.
+**첫 경계에서의 한계.** 보정이 필요한 곳 근처에서 간격 $m$인 이웃쌍 중 첫 걸음 뒤에도 순서가 유지되는 쌍을 고르면 후보는 $O_b(r^{Du+27D+1})$개다. 그러나 주기 $\ell>1$이면 경계 $Q$에서 첫 출구가 서로 다른 쌍은 반례 여부와 관계없이 반드시 남는다. 같은 출발점에서 한 걸음 차이로 끝나는 두 보정 경로의 위상이 다르기 때문이다. 앞서 제시한 후보 전체의 첫 출구 일치 조건은 이 경우 충족할 수 없다. [작은 모형의 보정 검산](all_bases/notes/rivers/verify_sparse_control.py)은 보정 전후의 실제 합류까지 보장하지 않는다.
 
-[하나의 목표 위상과 걸음 수 차이](notes/all_bases/rivers/SingleTarget.md)에서는 목표 위상 하나를 고정한다. 반례가 있다면 모든 충분히 큰 $r$에서 희소한 행 하나로부터 $c_bP$걸음 동안 보정 없이 음의 좌표에 머무는 궤도가 있다. 그 구간의 각 행에서 같은 위상의 작은 비음수 좌표를 어느 것으로 골라도 실제 강에서 영원히 합류하지 않는다. 처음 $r^C$걸음에 쓸 시계 정보는 $O_{b,C}((1+\log r)^{Du+27D})$종류로 압축할 수 있다. 단, 두 궤도가 같은 걸음 수에 만나는지만 검사하면 목표를 하나로 고정해도 반드시 후보가 남는다.
+[하나의 목표 위상과 걸음 수 차이](all_bases/notes/rivers/SingleTarget.md)에서는 목표 위상 하나를 고정한다. 반례가 있다면 모든 충분히 큰 $r$에서 희소한 행 하나로부터 $c_bP$걸음 동안 보정 없이 음의 좌표에 머무는 궤도가 있다. 그 구간의 각 행에서 같은 위상의 작은 비음수 좌표를 어느 것으로 골라도 실제 강에서 영원히 합류하지 않는다. 처음 $r^C$걸음에 쓸 시계 정보는 $O_{b,C}((1+\log r)^{Du+27D})$종류로 압축할 수 있다. 단, 두 궤도가 같은 걸음 수에 만나는지만 검사하면 목표를 하나로 고정해도 반드시 후보가 남는다.
 
-**남은 충분조건.** 각 후보에서 비교할 쌍 하나만 고른 뒤 실제 강에서 서로 다른 걸음 수로도 합류를 허용한다. 라벨마다 무한히 많은 $r$에서 이 쌍들이 모두 합류하면 추측이 성립한다. 모두 합류할 때는 걸음 수 차이들의 최대공약수가 정확히 $\ell$이고, 적어도 한 쌍은 한쪽에서 $c'_bP$걸음보다 많이 필요하다. [작은 정수 모형](notes/all_bases/rivers/verify_single_target.py)에서 이 최대공약수 관계를 확인했다. 일반적인 합류 시점의 상계는 아직 얻지 못했다.
+**남은 충분조건.** 각 후보에서 비교할 쌍 하나만 고른 뒤 실제 강에서 서로 다른 걸음 수로도 합류를 허용한다. 라벨마다 무한히 많은 $r$에서 이 쌍들이 모두 합류하면 추측이 성립한다. 모두 합류할 때는 걸음 수 차이들의 최대공약수가 정확히 $\ell$이고, 적어도 한 쌍은 한쪽에서 $c'_bP$걸음보다 많이 필요하다. [작은 정수 모형](all_bases/notes/rivers/verify_single_target.py)에서 이 최대공약수 관계를 확인했다. 일반적인 합류 시점의 상계는 아직 얻지 못했다.
 
 ### 행 경계 주위의 실제 합류
 
-[행 너비에 비례하는 구간의 합류](notes/all_bases/rivers/LinearWindows.md)는 보정 없이 특정 구간의 합류를 보인다. $P=b^r$, $N=b^{r-\kappa}$, $\kappa\ge28$로 두고 첫 구간의 이동량을 $A=P-D(r-\kappa)+h$로 잡는다. 행 번호의 자릿수 합이 일정한 상한 이하이면 행 경계 오른쪽에서 길이 $cP$인 구간을 쓸 수 있다. 오른쪽에서는 $P$보다 작은 거듭제곱을 기준으로 보수를 취해 첫 부호 전환을 강제한다. 왼쪽에서는 깊이의 증가를 막는 상계를 그대로 유지한다. $1\le i\le N/2$인 모든 행에서 왼쪽으로도 $P b^{-C\sqrt{r\log(2+r)}}$만큼 합류 범위를 확보한다.
+[행 너비에 비례하는 구간의 합류](all_bases/notes/rivers/LinearWindows.md)는 보정 없이 특정 구간의 합류를 보인다. $P=b^r$, $N=b^{r-\kappa}$, $\kappa\ge28$로 두고 첫 구간의 이동량을 $A=P-D(r-\kappa)+h$로 잡는다. 행 번호의 자릿수 합이 일정한 상한 이하이면 행 경계 오른쪽에서 길이 $cP$인 구간을 쓸 수 있다. 오른쪽에서는 $P$보다 작은 거듭제곱을 기준으로 보수를 취해 첫 부호 전환을 강제한다. 왼쪽에서는 깊이의 증가를 막는 상계를 그대로 유지한다. $1\le i\le N/2$인 모든 행에서 왼쪽으로도 $P b^{-C\sqrt{r\log(2+r)}}$만큼 합류 범위를 확보한다.
 
-이 점들은 행 $i$부터 정확히 $N-i$걸음 뒤에 첫 경계를 넘어 너비 $O_b(r)$ 안으로 들어간다. 다음 구간에서 도착 위상이 같은 점끼리 한 시각에 만난다. 따라서 서로 다른 행에서 온 두 점의 걸음 수 차이는 행 번호 차이다. 반면 왼쪽 폭을 $P$의 일정 비율로 늘리면 지정한 시각에 경계를 넘지 못하는 점들이 생긴다. 이들은 이후에도 유한 시간 동안 서로 떨어질 수 있다. [정수 모형](notes/all_bases/rivers/verify_linear_windows.py)은 작은 매개변수로 부호 점화식과 합류 시각을 확인한다. 모든 초기 궤도가 이 구간들을 지난다는 보장과 서로 다른 도착 위상 사이의 합류가 남아 있다.
+이 점들은 행 $i$부터 정확히 $N-i$걸음 뒤에 첫 경계를 넘어 너비 $O_b(r)$ 안으로 들어간다. 다음 구간에서 도착 위상이 같은 점끼리 한 시각에 만난다. 따라서 서로 다른 행에서 온 두 점의 걸음 수 차이는 행 번호 차이다. 반면 왼쪽 폭을 $P$의 일정 비율로 늘리면 지정한 시각에 경계를 넘지 못하는 점들이 생긴다. 이들은 이후에도 유한 시간 동안 서로 떨어질 수 있다. [정수 모형](all_bases/notes/rivers/verify_linear_windows.py)은 작은 매개변수로 부호 점화식과 합류 시각을 확인한다. 모든 초기 궤도가 이 구간들을 지난다는 보장과 서로 다른 도착 위상 사이의 합류가 남아 있다.
 
 ### 합류류의 개수와 걸리는 시간
 
-$R_b(e;X)$는 $X$ 이하의 허용 시작점이 대표하는 합류류 수다. [경계 초과량](notes/all_bases/rivers/SparseBoundary.md), [희소한 시각의 기록](notes/all_bases/rivers/SparseClocks.md), [균일 추정 §5](notes/all_bases/rivers/UniformWindows.md)를 차례로 적용하면
+$R_b(e;X)$는 $X$ 이하의 허용 시작점이 대표하는 합류류 수다. [경계 초과량](all_bases/notes/rivers/SparseBoundary.md), [희소한 시각의 기록](all_bases/notes/rivers/SparseClocks.md), [균일 추정 §5](all_bases/notes/rivers/UniformWindows.md)를 차례로 적용하면
 
 $$
 H_X=1+\log(2+e+\log_b^*X),\qquad
@@ -159,9 +159,9 @@ $$
 
 여기서 $\log_b^*$는 반복 로그다. 고정된 $e$에서는 모든 $\epsilon>0$에 대해 $R_b(e;X)=o((\log_b^*X)^\epsilon)$이지만, 전체 합류류 수가 유한한지는 아직 모른다.
 
-[시각차 지정](notes/all_bases/rivers/PrescribedLag.md)은 고정된 양의 간격 $g$와 걸음 수 차이 $r$에 대해 $T_e^i(x)=T_e^{i+r}(x+g)$인 시작점이 존재할 조건을 $\gcd(2^r-1,m)\mid g$로 판정한다. 조건이 맞으면 [빠른 합류의 개수](notes/all_bases/rivers/FastMeetings.md)는 $i=1$일 때도 $X^{\beta+o(1)}$이다. $1\le i\le N$과 $N\log\log X=o(\log X)$에서도 지수는 같고 $\sum_{j=0}^D b^{-\beta(1+rj/D)}=1$이다. 시작 위치를 선택하는 결과이므로 미리 정한 두 궤도에 곧바로 적용할 수는 없다.
+[시각차 지정](all_bases/notes/rivers/PrescribedLag.md)은 고정된 양의 간격 $g$와 걸음 수 차이 $r$에 대해 $T_e^i(x)=T_e^{i+r}(x+g)$인 시작점이 존재할 조건을 $\gcd(2^r-1,m)\mid g$로 판정한다. 조건이 맞으면 [빠른 합류의 개수](all_bases/notes/rivers/FastMeetings.md)는 $i=1$일 때도 $X^{\beta+o(1)}$이다. $1\le i\le N$과 $N\log\log X=o(\log X)$에서도 지수는 같고 $\sum_{j=0}^D b^{-\beta(1+rj/D)}=1$이다. 시작 위치를 선택하는 결과이므로 미리 정한 두 궤도에 곧바로 적용할 수는 없다.
 
-반대로 [소요 시간 하한](notes/all_bases/rivers/ExitTimeScale.md)은 길이 $\ell$인 한 순환에서 $d$ 미만의 모든 해당 시작점이 공통점에 이르려면 적어도 $(2\ell/D-o(1))d/\log_b d$걸음이 필요함을 보인다. [빠른 합류의 필요조건](notes/all_bases/rivers/FastScale.md)에 따르면 이 시간 규모에서 가능하려면 $d$의 유계 배수에 최댓값 숫자가 길게 연속되어야 한다.
+반대로 [소요 시간 하한](all_bases/notes/rivers/ExitTimeScale.md)은 길이 $\ell$인 한 순환에서 $d$ 미만의 모든 해당 시작점이 공통점에 이르려면 적어도 $(2\ell/D-o(1))d/\log_b d$걸음이 필요함을 보인다. [빠른 합류의 필요조건](all_bases/notes/rivers/FastScale.md)에 따르면 이 시간 규모에서 가능하려면 $d$의 유계 배수에 최댓값 숫자가 길게 연속되어야 한다.
 
 ## 4. 개별 진법에서 전역 증명까지
 
@@ -169,57 +169,57 @@ $$
 
 | 진법 | 법 $m$에서의 순환 | 합류류 수와 근거 |
 |---|---|---|
-| 2, 3, 5, 9 | $(0)$ | [1개](classification/lean/Classification.lean) |
-| 4 | $(0),(1,2)$ | [2개](사진법/stride_two/BaseFour.tex) |
-| 6 | $(0),(1,2,4,3)$ | [2개](classification/lean/Classification/Six/Complete.lean) |
-| 7 | $(0),(1,2)$ | [2개](classification/lean/Classification/Seven/Complete.lean) |
-| 8 | $(0),(1,2,4),(3,6,5)$ | [3개](classification/lean/Classification/OctalComplete.lean) |
-| 10 | $(0),(3,6),(1,2,4,8,7,5)$ | [3개](classification/lean/Classification/Decimal/Complete.lean) |
+| 2, 3, 5, 9 | $(0)$ | [1개](all_bases/lean/Classification.lean) |
+| 4 | $(0),(1,2)$ | [2개](base04/papers/BaseFour.tex) |
+| 6 | $(0),(1,2,4,3)$ | [2개](all_bases/lean/Classification/Six/Complete.lean) |
+| 7 | $(0),(1,2)$ | [2개](all_bases/lean/Classification/Seven/Complete.lean) |
+| 8 | $(0),(1,2,4),(3,6,5)$ | [3개](all_bases/lean/Classification/OctalComplete.lean) |
+| 10 | $(0),(3,6),(1,2,4,8,7,5)$ | [3개](all_bases/lean/Classification/Decimal/Complete.lean) |
 
 ### 공통 출발점과 4진법
 
-[첫 원고](papers/GDRC_01/GDRC_01.tex)에서 이동량과 접두부를 이용하는 방법을 정리했다. [두 번째 원고](papers/uniform/GDRC_02.tex)는 역방향 비교와 초기 4·5진법 논증을 담는다. [3진법](삼진법/README.md), [5진법](오진법/lean/HANDOFF.md), [9진법](구진법/README.md)의 개별 논증은 결국 [거듭제곱 계열](power_family/GDRC_03.tex)과 함께 $m=1$인 경우의 통합 증명으로 이어졌다. [4진법](사진법/README.md)에서는 비영 순환의 두 위상을 합쳐 $3\mid x+e$ 여부로 판정을 마쳤다.
+[첫 원고](all_bases/papers/GDRC_01/GDRC_01.tex)에서 이동량과 접두부를 이용하는 방법을 정리했다. [두 번째 원고](all_bases/papers/GDRC_02/GDRC_02.tex)는 역방향 비교와 초기 4·5진법 논증을 담는다. [3진법](base03/README.md), [5진법](base05/lean/HANDOFF.md), [9진법](base09/README.md)의 개별 논증은 결국 [거듭제곱 계열](power_family/papers/GDRC_03.tex)과 함께 $m=1$인 경우의 통합 증명으로 이어졌다. [4진법](base04/README.md)에서는 비영 순환의 두 위상을 합쳐 $3\mid x+e$ 여부로 판정을 마쳤다.
 
-이후 진법들의 공통 도구는 [블록 간 전달](notes/all_bases/common/LeanBlocks.md)과 [행 시계](notes/all_bases/common/LeanClock.md)다. 큰 구간을 일정한 폭의 행으로 나누고 현재 위치와 행 경계의 차이를 추적한다. 한 걸음에 행이 하나씩 진행되다가 같은 행을 반복하거나 건너뛰면, 같은 경계까지 필요한 실제 걸음 수가 달라진다. 아래에서는 각 진법에서 $P=b^h$, $Q=P/b$로 둔다.
+이후 진법들의 공통 도구는 [블록 간 전달](all_bases/notes/common/LeanBlocks.md)과 [행 시계](all_bases/notes/common/LeanClock.md)다. 큰 구간을 일정한 폭의 행으로 나누고 현재 위치와 행 경계의 차이를 추적한다. 한 걸음에 행이 하나씩 진행되다가 같은 행을 반복하거나 건너뛰면, 같은 경계까지 필요한 실제 걸음 수가 달라진다. 아래에서는 각 진법에서 $P=b^h$, $Q=P/b$로 둔다.
 
 ### 6진법에서 필요한 차이는 두 걸음이었다
 
-[처음 얻은 상계](notes/base06/SixSigned.md)는 0번 강과 비영 대표 두 개를 남겼다. [큰 올림의 위치 선택](notes/base06/SixCarry.md)과 [접두부 제거](notes/base06/SixIntervals.md)는 그 두 대표를 더 작은 문제로 옮겼다. 완결 경로에서는 다음 세 단계로 두 대표 자체를 합쳤다.
+[처음 얻은 상계](base06/notes/SixSigned.md)는 0번 강과 비영 대표 두 개를 남겼다. [큰 올림의 위치 선택](base06/notes/SixCarry.md)과 [접두부 제거](base06/notes/SixIntervals.md)는 그 두 대표를 더 작은 문제로 옮겼다. 완결 경로에서는 다음 세 단계로 두 대표 자체를 합쳤다.
 
-1. [첫 통과 시각](notes/base06/SixFirstExit.md)과 [진입값의 고정](notes/base06/SixLaunch.md)을 사용한다. $h=6^\ell+11$, $d=P-5h-4$에서 두 점은 $(Q+1)P-10$과 $(Q+1)P-8$로 환원된다. 비교 좌표는 9와 7이다. 7 쪽의 속도 6인 주기적 변위를 추적하면 [두 출발 상태](notes/base06/LeanSixLaunch.md)는 $(Q,9)$와 $(2Q+1,11)$이 된다.
-2. [9 쪽의 진행 하계](notes/base06/SixHalf.md)와 [세 시간 구간](notes/base06/SixWindows.md)으로 반복이 가능한 시각을 제한한다. I·II는 $P/6+P/6^7$까지, III는 $2P/9$까지 조기 통과를 배제한다. II에서는 정확한 등식을 쓴다. [두 궤도의 추적](notes/base06/LeanSixRows.md)에서 행 반복은 4회와 6회다. 그 차이로 마지막 구간의 위상이 3으로 맞는다.
-3. [부호를 허용하는 점화식의 귀납](notes/base06/LeanSixComplete.md)에서 $K=1294$의 위상 1 입력이 모두 1349로 가는 기초 사례를 큰 척도로 확장했다. [마지막 합류](notes/base06/SixMeeting.md)에 필요했던 [동기화 조건](classification/lean/Classification/Six/Signed/Scales.lean)까지 증명했다.
+1. [첫 통과 시각](base06/notes/SixFirstExit.md)과 [진입값의 고정](base06/notes/SixLaunch.md)을 사용한다. $h=6^\ell+11$, $d=P-5h-4$에서 두 점은 $(Q+1)P-10$과 $(Q+1)P-8$로 환원된다. 비교 좌표는 9와 7이다. 7 쪽의 속도 6인 주기적 변위를 추적하면 [두 출발 상태](base06/notes/LeanSixLaunch.md)는 $(Q,9)$와 $(2Q+1,11)$이 된다.
+2. [9 쪽의 진행 하계](base06/notes/SixHalf.md)와 [세 시간 구간](base06/notes/SixWindows.md)으로 반복이 가능한 시각을 제한한다. I·II는 $P/6+P/6^7$까지, III는 $2P/9$까지 조기 통과를 배제한다. II에서는 정확한 등식을 쓴다. [두 궤도의 추적](base06/notes/LeanSixRows.md)에서 행 반복은 4회와 6회다. 그 차이로 마지막 구간의 위상이 3으로 맞는다.
+3. [부호를 허용하는 점화식의 귀납](base06/notes/LeanSixComplete.md)에서 $K=1294$의 위상 1 입력이 모두 1349로 가는 기초 사례를 큰 척도로 확장했다. [마지막 합류](base06/notes/SixMeeting.md)에 필요했던 [동기화 조건](all_bases/lean/Classification/Six/Signed/Scales.lean)까지 증명했다.
 
 ### 7진법에서는 42걸음의 차이를 다음 올림에 이용했다
 
-[초기 계산](legacy/base07/Seven.md)과 [짧은 상계 비교](notes/base07/SevenHand.md)는 둘 다 합류류 수의 상계 3을 주었다. [위상별 지연](notes/base07/SevenDelay.md)에서 나온 [실제 궤도의 분리](notes/base07/SevenSeparation.md)는 처음 2만큼 떨어진 점이 $R$걸음 뒤 $(6/7-o(1))R$ 이상 벌어질 수 있음을 보인다. 이 간격을 이용해 [41개 정수 주변의 합류](notes/base07/SevenFirstMeeting.md)와 [작은 입력에서의 한쪽 반복](notes/base07/SevenLaunch.md)을 얻었다. 이 단계에서는 시작 위치를 골라야 했다.
+[초기 계산](legacy/base07/Seven.md)과 [짧은 상계 비교](base07/notes/SevenHand.md)는 둘 다 합류류 수의 상계 3을 주었다. [위상별 지연](base07/notes/SevenDelay.md)에서 나온 [실제 궤도의 분리](base07/notes/SevenSeparation.md)는 처음 2만큼 떨어진 점이 $R$걸음 뒤 $(6/7-o(1))R$ 이상 벌어질 수 있음을 보인다. 이 간격을 이용해 [41개 정수 주변의 합류](base07/notes/SevenFirstMeeting.md)와 [작은 입력에서의 한쪽 반복](base07/notes/SevenLaunch.md)을 얻었다. 이 단계에서는 시작 위치를 골라야 했다.
 
-전역 증명은 [계수 1의 첫 통과](notes/base07/LeanSevenExit.md)에서 출발한다. $h\ge8$, $i\le x_i<7^{h-4}$에서 위상 2와 4의 첫 통과는 각각 $(P-228,P+4)$, $(P-186,P+8)$이다. 이 시간 차이로 생긴 간격에 맞게 다음 이동량을 선택해 [마지막 블록에서 합류](notes/base07/SevenTerminal.md)시킨다. [직전 블록](notes/base07/SevenPenultimate.md)을 붙이면 허용 범위가 $P/7+48h$까지 늘어난다.
+전역 증명은 [계수 1의 첫 통과](base07/notes/LeanSevenExit.md)에서 출발한다. $h\ge8$, $i\le x_i<7^{h-4}$에서 위상 2와 4의 첫 통과는 각각 $(P-228,P+4)$, $(P-186,P+8)$이다. 이 시간 차이로 생긴 간격에 맞게 다음 이동량을 선택해 [마지막 블록에서 합류](base07/notes/SevenTerminal.md)시킨다. [직전 블록](base07/notes/SevenPenultimate.md)을 붙이면 허용 범위가 $P/7+48h$까지 늘어난다.
 
-[네 블록 논증](notes/base07/SevenMeeting.md)은 계수를 4, 3, 2, 1 순서로 내린다. 첫 블록에서 시각 $Q$의 높이를 두 범위로 분리한 뒤 [큰 입력의 이른 통과](notes/base07/SevenEarly.md)와 [작은 입력의 지연](notes/base07/SevenWindow.md)을 적용한다. 손증명에서는 $h=7^\ell-\ell^2$와 97개 높이 구간을 쓰고, [Lean 증명](notes/base07/LeanSevenComplete.md)에서는 $h=7^\ell-300\ell$과 [66단계의 격자 비교](notes/base07/LeanSevenWindow.md)를 쓴다.
+[네 블록 논증](base07/notes/SevenMeeting.md)은 계수를 4, 3, 2, 1 순서로 내린다. 첫 블록에서 시각 $Q$의 높이를 두 범위로 분리한 뒤 [큰 입력의 이른 통과](base07/notes/SevenEarly.md)와 [작은 입력의 지연](base07/notes/SevenWindow.md)을 적용한다. 손증명에서는 $h=7^\ell-\ell^2$와 97개 높이 구간을 쓰고, [Lean 증명](base07/notes/LeanSevenComplete.md)에서는 $h=7^\ell-300\ell$과 [66단계의 격자 비교](base07/notes/LeanSevenWindow.md)를 쓴다.
 
 ### 8진법에서는 두 비영 순환을 따로 처리했다
 
-먼저 각 순환의 연속 250개 정수 구간에서 세 위상을 합쳤다. 큰 올림 뒤의 추가 걸음 수는 $(3,6,5)$에서 $8,3,1$이고 $(1,2,4)$에서 $26,7,0$이다. [첫 통과 정리](notes/base08/EightExit.md)는 블록 입구의 $7h+o(h)$까지, [직전 블록](notes/base08/EightGate.md)은 $P/8+49h$까지 허용 범위를 확장한다. 비교 좌표의 부호 때문에 실제 순환과 비교에 쓰는 순환은 서로 반대다.
+먼저 각 순환의 연속 250개 정수 구간에서 세 위상을 합쳤다. 큰 올림 뒤의 추가 걸음 수는 $(3,6,5)$에서 $8,3,1$이고 $(1,2,4)$에서 $26,7,0$이다. [첫 통과 정리](base08/notes/EightExit.md)는 블록 입구의 $7h+o(h)$까지, [직전 블록](base08/notes/EightGate.md)은 $P/8+49h$까지 허용 범위를 확장한다. 비교 좌표의 부호 때문에 실제 순환과 비교에 쓰는 순환은 서로 반대다.
 
-- **실제 순환 $(3,6,5)$**에서는 [네 블록](notes/base08/EightCycle.md)의 범위 분리와 [계수 3의 지연](notes/base08/LeanCubic.md)이 핵심이다. 형식 증명에는 비용 비교 38회와 계수 2로의 변환 12회가 들어간다.
-- **실제 순환 $(1,2,4)$**에서는 [계수 4 블록](notes/base08/EightFourth.md)이 입구 뒤쪽 $49/64$를 처리했다. 이는 시작점의 자연밀도가 아니다. $R=P/64$, $L=P/512$라 하면 [계수 5 블록](notes/base08/EightFifth.md)은 시각 $2Q$의 좌표가 $4L$ 이하이거나 $6L-35(h-2)$ 이상인 경우를 처리한다. 중간에 남으려면 [두 시점의 행 반복](notes/base08/EightTiming.md)이 필요하고, [지연 귀납](notes/base08/EightLag.md)이 이때 필요한 $w_{2R}>7R$을 배제한다.
+- **실제 순환 $(3,6,5)$**에서는 [네 블록](base08/notes/EightCycle.md)의 범위 분리와 [계수 3의 지연](base08/notes/LeanCubic.md)이 핵심이다. 형식 증명에는 비용 비교 38회와 계수 2로의 변환 12회가 들어간다.
+- **실제 순환 $(1,2,4)$**에서는 [계수 4 블록](base08/notes/EightFourth.md)이 입구 뒤쪽 $49/64$를 처리했다. 이는 시작점의 자연밀도가 아니다. $R=P/64$, $L=P/512$라 하면 [계수 5 블록](base08/notes/EightFifth.md)은 시각 $2Q$의 좌표가 $4L$ 이하이거나 $6L-35(h-2)$ 이상인 경우를 처리한다. 중간에 남으려면 [두 시점의 행 반복](base08/notes/EightTiming.md)이 필요하고, [지연 귀납](base08/notes/EightLag.md)이 이때 필요한 $w_{2R}>7R$을 배제한다.
 
-[손증명](notes/base08/EightMeeting.md)과 [Lean의 최종 경로](notes/base08/LeanCubic.md)가 두 순환을 모두 다룬다. [마지막 8192행](notes/base08/LeanWindow.md)과 [세 위상의 합류](notes/base08/LeanOctal.md)는 공통으로 쓰인다.
+[손증명](base08/notes/EightMeeting.md)과 [Lean의 최종 경로](base08/notes/LeanCubic.md)가 두 순환을 모두 다룬다. [마지막 8192행](base08/notes/LeanWindow.md)과 [세 위상의 합류](base08/notes/LeanOctal.md)는 공통으로 쓰인다.
 
 ### 십진법에서는 두 종류의 비영 순환에 다른 방법을 썼다
 
-**$(3,6)$ 순환.** [도달 하한](notes/base10/LeanDecimalPairExit.md)과 [높이의 분리](notes/base10/LeanDecimalPairUpper.md)를 이용해 [두 위상을 같은 시각과 위상으로 정렬](notes/base10/LeanDecimalPairSort.md)했다. [첫 기초 사례](notes/base10/LeanDecimalFirstSeed.md)에서는 $K=9998$일 때 시각 10950의 허용 상태 2059개가 시각 6849에서 9993으로 모인다. 두 번째 기초 사례와 그 뒤의 귀납으로 [임의로 큰 척도에서의 동기화](notes/base10/LeanDecimalComplete.md)를 증명했다.
+**$(3,6)$ 순환.** [도달 하한](base10/notes/LeanDecimalPairExit.md)과 [높이의 분리](base10/notes/LeanDecimalPairUpper.md)를 이용해 [두 위상을 같은 시각과 위상으로 정렬](base10/notes/LeanDecimalPairSort.md)했다. [첫 기초 사례](base10/notes/LeanDecimalFirstSeed.md)에서는 $K=9998$일 때 시각 10950의 허용 상태 2059개가 시각 6849에서 9993으로 모인다. 두 번째 기초 사례와 그 뒤의 귀납으로 [임의로 큰 척도에서의 동기화](base10/notes/LeanDecimalComplete.md)를 증명했다.
 
 **나머지 여섯 위상.** [일반 시계](legacy/base10/DecimalUnits.md)가 전체 상계 8을 주었고 [두 칸 시계](legacy/base10/DecimalPairs.md)는 $9\mid X+e$인 위치에서 $(X+1,X+2)$, $(X+4,X+8)$, $(X+7,X+5)$를 각각 합쳐 5로 낮췄다. 이 단계에서는 대표 $X+1,X+4,X+7$이 남았다.
 
-완결 경로에서는 [접미부의 자릿수 합 변화](notes/base10/DecimalTerminal.md)를 이용해 여섯 위상을 한꺼번에 맞춘다. 비교 위상 $p$와 남은 시간 $u$ 사이의 $2^u\equiv p\pmod9$가 핵심이다. [첫 통과](notes/base10/DecimalPassage.md)와 [직전 블록](notes/base10/DecimalGate.md)이 허용 범위를 $9h+o(h)$에서 $P/10+81h$까지 넓힌다. [이른 통과](notes/base10/DecimalEarly.md)와 [늦은 통과](notes/base10/DecimalSpeed.md)를 조합해 [임의의 시작점으로 확장](notes/base10/DecimalMeeting.md)했다.
+완결 경로에서는 [접미부의 자릿수 합 변화](base10/notes/DecimalTerminal.md)를 이용해 여섯 위상을 한꺼번에 맞춘다. 비교 위상 $p$와 남은 시간 $u$ 사이의 $2^u\equiv p\pmod9$가 핵심이다. [첫 통과](base10/notes/DecimalPassage.md)와 [직전 블록](base10/notes/DecimalGate.md)이 허용 범위를 $9h+o(h)$에서 $P/10+81h$까지 넓힌다. [이른 통과](base10/notes/DecimalEarly.md)와 [늦은 통과](base10/notes/DecimalSpeed.md)를 조합해 [임의의 시작점으로 확장](base10/notes/DecimalMeeting.md)했다.
 
-[Lean의 국소 합류](notes/base10/LeanDecimalTerminal.md)에서는 370개 연속 정수 중 단위원 246개를 한 점으로 보낸다. [계수 5에서의 지연](notes/base10/LeanDecimalFive.md)은 높이 $0.0061P$ 이하의 입력이 시각 $0.20000001P$까지 $0.9P$에 도달하지 못함을 보인다. [단위원 전체](notes/base10/LeanDecimalUnits.md)와 앞의 $(3,6)$ 순환, 0번 강을 합치면 최종 판정은 $\gcd(x+e,9)=\gcd(y+e,9)$이다.
+[Lean의 국소 합류](base10/notes/LeanDecimalTerminal.md)에서는 370개 연속 정수 중 단위원 246개를 한 점으로 보낸다. [계수 5에서의 지연](base10/notes/LeanDecimalFive.md)은 높이 $0.0061P$ 이하의 입력이 시각 $0.20000001P$까지 $0.9P$에 도달하지 못함을 보인다. [단위원 전체](base10/notes/LeanDecimalUnits.md)와 앞의 $(3,6)$ 순환, 0번 강을 합치면 최종 판정은 $\gcd(x+e,9)=\gcd(y+e,9)$이다.
 
 ## 5. 일반화에 남은 도구와 우회 경로
 
-전 진법의 연구 노트는 세 갈래다. `notes/all_bases/common/`은 여러 증명이 공유하는 환원, `rivers/`는 실제 강에 대한 결과, `comparison/`은 증명에 쓰는 보조 점화식을 다룬다.
+전 진법의 연구 노트는 세 갈래다. `all_bases/notes/common/`은 여러 증명이 공유하는 환원, `rivers/`는 실제 강에 대한 결과, `comparison/`은 증명에 쓰는 보조 점화식을 다룬다.
 
 ### 같은 위상을 합치는 네 가지 방법
 
@@ -227,20 +227,20 @@ $$
 
 | 경로 | 얻는 것 |
 |---|---|
-| [부호 점화식 귀납](notes/all_bases/common/FiniteSigned.md) | 큰 매개변수를 낮추고 작은 기초 사례를 검증한다. 특정 이동량에서 직접 합류를 증명하는 데 유용하다. |
-| [두 번 축소](notes/all_bases/common/TwoDescents.md) | 접두부를 두 번 제거하고 [거의 모든 이동량에서의 합류](notes/all_bases/rivers/RandomDrift.md)를 적용한다. |
-| [한 번 축소](notes/all_bases/rivers/ChosenDrift.md) | 남은 구간을 올림 경계에 걸치도록 이동량의 자릿수를 선택한다. |
-| [축소 생략](notes/all_bases/common/DirectEnding.md) | [올림 위치 선택](notes/all_bases/common/MovableClock.md) 뒤에 [PowerDrift](notes/all_bases/rivers/PowerDrift.md)를 바로 적용한다. 충분히 큰 $J$에서 법 $D$의 나머지를 지정하면서 $J\le d<2J$ 하나로 $[0,J^{1/16384}]$의 같은 위상끼리 동시에 합친다. |
+| [부호 점화식 귀납](all_bases/notes/common/FiniteSigned.md) | 큰 매개변수를 낮추고 작은 기초 사례를 검증한다. 특정 이동량에서 직접 합류를 증명하는 데 유용하다. |
+| [두 번 축소](all_bases/notes/common/TwoDescents.md) | 접두부를 두 번 제거하고 [거의 모든 이동량에서의 합류](all_bases/notes/rivers/RandomDrift.md)를 적용한다. |
+| [한 번 축소](all_bases/notes/rivers/ChosenDrift.md) | 남은 구간을 올림 경계에 걸치도록 이동량의 자릿수를 선택한다. |
+| [축소 생략](all_bases/notes/common/DirectEnding.md) | [올림 위치 선택](all_bases/notes/common/MovableClock.md) 뒤에 [PowerDrift](all_bases/notes/rivers/PowerDrift.md)를 바로 적용한다. 충분히 큰 $J$에서 법 $D$의 나머지를 지정하면서 $J\le d<2J$ 하나로 $[0,J^{1/16384}]$의 같은 위상끼리 동시에 합친다. |
 
-[여러 구간의 동시 합류](notes/all_bases/rivers/SimultaneousIntervals.md)는 [공통 숫자 묶음의 조절](notes/all_bases/rivers/ClusterSwitches.md)을 이용한다. 첫 출력 폭과 자릿수 조건 아래 멀리 떨어진 집합들에도 한 이동량을 적용한다. [고정 이동량에서의 응용](notes/all_bases/rivers/FrequentIntervals.md)은 초기 몇 시각에 정수 오차를 허용할 때 이후 합류가 가능한 구간의 빈도를 다룬다. [이동량 구간 추정](notes/all_bases/rivers/ShiftedWindows.md)은 위치 크기 조건 아래 이동량 선택의 성공 비율을 준다. 미리 지정한 두 궤도가 해당 구간을 반드시 지난다는 보장은 별도로 필요하다.
+[여러 구간의 동시 합류](all_bases/notes/rivers/SimultaneousIntervals.md)는 [공통 숫자 묶음의 조절](all_bases/notes/rivers/ClusterSwitches.md)을 이용한다. 첫 출력 폭과 자릿수 조건 아래 멀리 떨어진 집합들에도 한 이동량을 적용한다. [고정 이동량에서의 응용](all_bases/notes/rivers/FrequentIntervals.md)은 초기 몇 시각에 정수 오차를 허용할 때 이후 합류가 가능한 구간의 빈도를 다룬다. [이동량 구간 추정](all_bases/notes/rivers/ShiftedWindows.md)은 위치 크기 조건 아래 이동량 선택의 성공 비율을 준다. 미리 지정한 두 궤도가 해당 구간을 반드시 지난다는 보장은 별도로 필요하다.
 
 ### 반복 시각과 비교식이 알려 주는 범위
 
-[위상 대칭성](notes/all_bases/common/PhaseSymmetry.md)은 높은 자리에서의 이동에 불변인 판정을 반복하는 방법이 어떤 위상들을 구별할 수 없는지 설명한다. 7진법과 십진법에서 나온 이 장애는 판정 방법의 한계다. 실제 강의 영구 분리를 뜻하지 않는다.
+[위상 대칭성](all_bases/notes/common/PhaseSymmetry.md)은 높은 자리에서의 이동에 불변인 판정을 반복하는 방법이 어떤 위상들을 구별할 수 없는지 설명한다. 7진법과 십진법에서 나온 이 장애는 판정 방법의 한계다. 실제 강의 영구 분리를 뜻하지 않는다.
 
-- 비교식 $x'=x+s_b(x)+a-s_b(t)$의 [선형 상계](notes/all_bases/comparison/LinearComparison.md)는 고정된 보폭에서 [한 구간의 행 반복 횟수](notes/all_bases/comparison/BoundedRepetitions.md)를 지수 $h$와 무관하게 제한한다. [자릿수 순서](notes/all_bases/comparison/BalancedPrefixes.md), [역방향 상계](notes/all_bases/comparison/AnyStride.md), [복귀 시간](notes/all_bases/comparison/SquareRootReturn.md)은 역순으로 시계를 읽는 비교를 다룬다.
-- [극한 궤도](notes/all_bases/comparison/LimitPaths.md)의 양의 유한한 미분계수는 $b$의 정수 거듭제곱이다. [임계 속도](notes/all_bases/comparison/CriticalSpeed.md), [마지막 통과 시각](notes/all_bases/comparison/DepartureTimes.md), [통과 비용](notes/all_bases/comparison/CrossingCost.md), [로그 오차](notes/all_bases/comparison/LogarithmicError.md)는 이러한 제약을 구체적인 구간에서 쓰는 방법을 제공한다.
-- [실제 궤도의 지연](notes/all_bases/comparison/AllTimeLag.md)에서는 $P=b^h$, $B=qP$, $d=B-Dh-q+1-a$로 두고 $q,a$를 고정한다. $O(h)$의 시작점에서 처음으로 기준선 $nB$보다 한 행 앞서는 시각 $\tau$는 $\log_b(q\tau/P)=h^{1/2+o(1)}$을 만족한다. 한 궤도의 진행 속도를 아는 것만으로 두 궤도의 합류 시각은 결정되지 않는다.
-- [유한 조건에서의 환원](notes/all_bases/common/FiniteReduction.md)과 [짝짓기](notes/all_bases/common/FinitePairs.md)는 검사에 성공한 경우에 적용한다. [주기 2](notes/all_bases/comparison/OrderTwoReturn.md), [주기 2~6](notes/all_bases/comparison/ShortCycles.md), [전형적인 순환](notes/all_bases/comparison/TypicalCycles.md)에 대한 연구가 있다. [같은 주기에서 다른 거동](notes/all_bases/comparison/SparseCycles.md)은 주기만으로 동일한 탈출 규칙을 가정할 수 없는 이유를 보여 준다.
+- 비교식 $x'=x+s_b(x)+a-s_b(t)$의 [선형 상계](all_bases/notes/comparison/LinearComparison.md)는 고정된 보폭에서 [한 구간의 행 반복 횟수](all_bases/notes/comparison/BoundedRepetitions.md)를 지수 $h$와 무관하게 제한한다. [자릿수 순서](all_bases/notes/comparison/BalancedPrefixes.md), [역방향 상계](all_bases/notes/comparison/AnyStride.md), [복귀 시간](all_bases/notes/comparison/SquareRootReturn.md)은 역순으로 시계를 읽는 비교를 다룬다.
+- [극한 궤도](all_bases/notes/comparison/LimitPaths.md)의 양의 유한한 미분계수는 $b$의 정수 거듭제곱이다. [임계 속도](all_bases/notes/comparison/CriticalSpeed.md), [마지막 통과 시각](all_bases/notes/comparison/DepartureTimes.md), [통과 비용](all_bases/notes/comparison/CrossingCost.md), [로그 오차](all_bases/notes/comparison/LogarithmicError.md)는 이러한 제약을 구체적인 구간에서 쓰는 방법을 제공한다.
+- [실제 궤도의 지연](all_bases/notes/comparison/AllTimeLag.md)에서는 $P=b^h$, $B=qP$, $d=B-Dh-q+1-a$로 두고 $q,a$를 고정한다. $O(h)$의 시작점에서 처음으로 기준선 $nB$보다 한 행 앞서는 시각 $\tau$는 $\log_b(q\tau/P)=h^{1/2+o(1)}$을 만족한다. 한 궤도의 진행 속도를 아는 것만으로 두 궤도의 합류 시각은 결정되지 않는다.
+- [유한 조건에서의 환원](all_bases/notes/common/FiniteReduction.md)과 [짝짓기](all_bases/notes/common/FinitePairs.md)는 검사에 성공한 경우에 적용한다. [주기 2](all_bases/notes/comparison/OrderTwoReturn.md), [주기 2~6](all_bases/notes/comparison/ShortCycles.md), [전형적인 순환](all_bases/notes/comparison/TypicalCycles.md)에 대한 연구가 있다. [같은 주기에서 다른 거동](all_bases/notes/comparison/SparseCycles.md)은 주기만으로 동일한 탈출 규칙을 가정할 수 없는 이유를 보여 준다.
 
-임의 진법에서 남은 핵심은 고정된 강의 **모든** 허용 시작점을 통제하는 일이다. [출구 검사](notes/all_bases/rivers/RankDensity.md)에서는 이동량에 따라 바뀌는 이웃쌍을, [밀도 경로](notes/all_bases/rivers/ReturnWindows.md)에서는 영원히 만나지 않는 예외 쌍의 수를 더 강하게 제한해야 한다.
+임의 진법에서 남은 핵심은 고정된 강의 **모든** 허용 시작점을 통제하는 일이다. [출구 검사](all_bases/notes/rivers/RankDensity.md)에서는 이동량에 따라 바뀌는 이웃쌍을, [밀도 경로](all_bases/notes/rivers/ReturnWindows.md)에서는 영원히 만나지 않는 예외 쌍의 수를 더 강하게 제한해야 한다.

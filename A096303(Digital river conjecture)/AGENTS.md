@@ -10,6 +10,8 @@ Lean 4로 형식화한 것. 아래 경로와 명령은 모두 이 폴더 기준�
     증명 후보 형식화 (sorry·native_decide 없음, 공리는 propext·Classical.choice·Quot.sound).
     round 3(`original(astra)/improvement_attempts/round3`)의 논증을 따른다.
   - `DRPhase`·`DRCert`·`DRLap`·`DRDensity`: 이전 작업(환원 정리, 증서 등), 후보 증명은 쓰지 않음
+- `generalization/`: 일반 진법 연구. 주제별 폴더(`base03/`…`base10/`, `power_family/`, `zero_cycle/`, `all_bases/`) 안에
+  `lean/`·`papers/`·`notes/` 를 둔다. 규칙은 `generalization/AGENTS.md`.
 - `original(astra)/`: 처음 받은 원문 (수정하지 않고 보관). `A096303_candidate.tex`(증명 후보), `verify.py`(유한 검사),
   `improvement_attempts/round3/`(유한 표 없이 논리로 닫은 3차 개선안)
 - `handoff/A096303/`: 인계 묶음 zip 을 푼 내용 (zip 자체는 git 이력에만 남김).

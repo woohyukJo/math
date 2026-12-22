@@ -1,6 +1,6 @@
 # Three pairs in the decimal unit cycle
 
-> **Historical note.** These three pairings give an explicit one-step difference. [DecimalMeeting](../../notes/base10/DecimalMeeting.md) joins all six unit phases.
+> **Historical note.** These three pairings give an explicit one-step difference. [DecimalMeeting](../../base10/notes/DecimalMeeting.md) joins all six unit phases.
 
 Let $s=s_{10}$, $F(x)=x+s(x)$ and $T_e=F+e$ with $e$ a fixed nonnegative integer. A permitted start is a nonnegative integer with $x+e>0$. As before write $x\sim_e y$ for intersection of forward orbits with independent iteration counts. Let $R_{10}(e)$ denote the total number of meeting classes.
 
@@ -14,7 +14,7 @@ $$
 $$
 In each displayed pair the left start uses exactly one more iteration to reach the meeting point.
 
-The other two classes are known: the [zero cycle](../../zero_cycle/AlignedZero.md) and the [cycle of 3 and 6](../../notes/base10/DecimalThree.md). The remaining question is whether the three representatives in the unit cycle meet. This note uses the six-representative reduction in [DecimalUnits](DecimalUnits.md) and a second clock with rows of width twice a power of ten, following the approach of [the base-four proof](../../사진법/stride_two/BaseFour.tex).
+The other two classes are known: the [zero cycle](../../zero_cycle/notes/AlignedZero.md) and the [cycle of 3 and 6](../../base10/notes/DecimalThree.md). The remaining question is whether the three representatives in the unit cycle meet. This note uses the six-representative reduction in [DecimalUnits](DecimalUnits.md) and a second clock with rows of width twice a power of ten, following the approach of [the base-four proof](../../base04/papers/BaseFour.tex).
 
 ## 1. A local meeting with one extra iteration
 
@@ -44,11 +44,11 @@ $$
 Indeed $Z+d\equiv 2q+y-1$. If $w'\ge B$ then
 $(q+1)B-1-w'=qB-1-(w'-B)$, so we repeat the row with a small new negative value and double $\chi$. Multiplication by $-2$ preserves the residue modulo 3, whereas doubling interchanges $A_1,A_2$.
 
-All positive portions have polynomial size in $k$. To see this use $\rho(q)=9k+8-\rho(5P-1-q)$, so the positive rule is the reverse comparison with coefficient 5 on the even clock. Each fresh positive entry has size at most $9k+6$ by (2), and the original starts fit under $10k$ for large $k$. Thus $R_5(10k)$ of [StrideExit](../../notes/base10/StrideExit.md) suffices. This excludes all skips. Each fresh negative entry has $w\le K+1$ and after a repeated row $w\le K+2$. These bounds justify the asserted ranges up to any first possible violation.
+All positive portions have polynomial size in $k$. To see this use $\rho(q)=9k+8-\rho(5P-1-q)$, so the positive rule is the reverse comparison with coefficient 5 on the even clock. Each fresh positive entry has size at most $9k+6$ by (2), and the original starts fit under $10k$ for large $k$. Thus $R_5(10k)$ of [StrideExit](../../base10/notes/StrideExit.md) suffices. This excludes all skips. Each fresh negative entry has $w\le K+1$ and after a repeated row $w\le K+2$. These bounds justify the asserted ranges up to any first possible violation.
 
 If $r\in A_1$, the first negative entry is at $i=0$ or 1. A first output still nonnegative is $o(k)$ by (2), so in the latter case the entering value of $w$ is $K-o(k)$. Hence this is a checkpoint $w\ge2i$ in phase set $A_1$. StrideExit forces an upper exit through $B$ at even clock at most $B$, without an earlier negative value of $w$. The row consequently repeats by row $P$. The new phase lies in $A_2$.
 
-For $r\in A_2$ from the outset, and for all paths after this repetition, [StrideForward](../../notes/base10/StrideForward.md) gives a polynomial bound for $w$ on all negative portions. No further row repetition occurs. In particular, by row $M-U(K)>P$ the two paths in (1) have the same assigned phase $2r$. Their actual counts differ by one.
+For $r\in A_2$ from the outset, and for all paths after this repetition, [StrideForward](../../base10/notes/StrideForward.md) gives a polynomial bound for $w$ on all negative portions. No further row repetition occurs. In particular, by row $M-U(K)>P$ the two paths in (1) have the same assigned phase $2r$. Their actual counts differ by one.
 
 At $q=M-t$, $1\le t\le U(K)$, we have
 $$
@@ -83,7 +83,7 @@ $$
 $$
 beginning at $(l,b)=(0,1)$. The coefficient is $2-l-b\le1$. This follows since $V$ ends in 1, and the last prefix is $100(W+1)-1$.
 
-Each interval takes $D$ steps and returns a nonnegative coordinate at most $9h+o(h)$ when started in row zero with this bound. Indeed the positive estimate of DecimalUnits and the negative bound of [UnitForward](../../notes/base10/UnitForward.md) apply for every coefficient here, uniformly over the finite list. They exclude repetitions and skips. For the endpoint take a polynomial number of final rows exceeding the bound on the negative magnitude by a factor of $h$. In these rows $s(q-1)\ge9h-O(\log h)$. Thus an old negative portion must end, and a new negative entry of size $O(\log h)$ returns in one step. A last positive-branch output can be negative only at $c=1,y=0$ in row $D-1$. That input has shifted residue zero, excluded here. This proves the endpoint assertion.
+Each interval takes $D$ steps and returns a nonnegative coordinate at most $9h+o(h)$ when started in row zero with this bound. Indeed the positive estimate of DecimalUnits and the negative bound of [UnitForward](../../base10/notes/UnitForward.md) apply for every coefficient here, uniformly over the finite list. They exclude repetitions and skips. For the endpoint take a polynomial number of final rows exceeding the bound on the negative magnitude by a factor of $h$. In these rows $s(q-1)\ge9h-O(\log h)$. Thus an old negative portion must end, and a new negative entry of size $O(\log h)$ returns in one step. A last positive-branch output can be negative only at $c=1,y=0$ in row $D-1$. That input has shifted residue zero, excluded here. This proves the endpoint assertion.
 
 We have reached
 $$

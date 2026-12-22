@@ -1,8 +1,8 @@
 # Three signed phases on the even clock
 
-> **Historical note.** These even-clock starting cases support [DecimalPairs](DecimalPairs.md). [DecimalTerminal](../../notes/base10/DecimalTerminal.md) gives the current ordinary-clock construction.
+> **Historical note.** These even-clock starting cases support [DecimalPairs](DecimalPairs.md). [DecimalTerminal](../../base10/notes/DecimalTerminal.md) gives the current ordinary-clock construction.
 
-Use $s=s_{10}$, $F(x)=x+s(x)$, $\rho(i)=s(2i)$, $A=\{1,4,7\}$, $B=\{2,5,8\}$ modulo 9. In a signed word the positive integer $t$ counts **steps remaining**. The even clock of [StrideExit](../../notes/base10/StrideExit.md) is twice a step count. Put
+Use $s=s_{10}$, $F(x)=x+s(x)$, $\rho(i)=s(2i)$, $A=\{1,4,7\}$, $B=\{2,5,8\}$ modulo 9. In a signed word the positive integer $t$ counts **steps remaining**. The even clock of [StrideExit](../../base10/notes/StrideExit.md) is twice a step count. Put
 $$
  U(K)=10^{\lfloor K/18\rfloor}/2,\qquad W(K)=10^{\lfloor K/45\rfloor}.
 $$
@@ -29,7 +29,7 @@ $$
 $$
 The local phase is in $A$ since $P$ is even. A negative input resets to $v'=4+F(-1-y)+\rho(t-1)$, and an entry from $z\ge0$ has $v'\le9k+1$. Thus all fresh entries are bounded by 216 and 40000 respectively.
 
-At $t=P/2$, $y\ge-3$ since the last clock cost was 1. If the path ends this word in the interior, the last uninterrupted interior segment must lag at each even input clock $2i\equiv0,2,4\bmod10$ by StrideExit with target $P$. In particular it did not start at $i=0$. Thus the fresh entry bounds apply, also to a single endpoint. By [StrideForward](../../notes/base10/StrideForward.md) and [StrideGap](StrideGap.md) the respective endpoint ceilings are 188 and $10^5$.
+At $t=P/2$, $y\ge-3$ since the last clock cost was 1. If the path ends this word in the interior, the last uninterrupted interior segment must lag at each even input clock $2i\equiv0,2,4\bmod10$ by StrideExit with target $P$. In particular it did not start at $i=0$. Thus the fresh entry bounds apply, also to a single endpoint. By [StrideForward](../../base10/notes/StrideForward.md) and [StrideGap](StrideGap.md) the respective endpoint ceilings are 188 and $10^5$.
 
 On $t=P/2-i$, $0\le2i<P$, the interior now obeys
 $$

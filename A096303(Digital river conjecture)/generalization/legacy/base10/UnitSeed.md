@@ -1,6 +1,6 @@
 # Signed starting cases for the decimal units
 
-> **Historical note.** These starting cases support [DecimalUnits](DecimalUnits.md). The current proof uses the six first passages in [DecimalPassage](../../notes/base10/DecimalPassage.md).
+> **Historical note.** These starting cases support [DecimalUnits](DecimalUnits.md). The current proof uses the six first passages in [DecimalPassage](../../base10/notes/DecimalPassage.md).
 
 Write $s=s_{10}$, $F(x)=x+s(x)$ and $\mathcal U=\{1,2,4,5,7,8\}$ modulo 9. Use $U(K)=10^{\lfloor K/18\rfloor}$ and $W(K)=10^{\lfloor K/45\rfloor}$. For $K+1-\epsilon\equiv0\bmod9$, $\epsilon=0,1$, read
 $$
@@ -15,7 +15,7 @@ The phase $\chi=2^t(y-t+1)\bmod9$ is unchanged. Let $V_\epsilon(K)$ mean that **
 
 ## 1. A reverse bound
 
-Use the notation of [UnitExit](../../notes/base10/UnitExit.md), Section 1. The two additional comparisons from 224 at floor 100 on $j=99,\ldots,0$ are as follows.
+Use the notation of [UnitExit](../../base10/notes/UnitExit.md), Section 1. The two additional comparisons from 224 at floor 100 on $j=99,\ldots,0$ are as follows.
 
 | Coefficient | Successive ten-step ends | Peak among outputs |
 |---:|---|---:|
@@ -26,11 +26,11 @@ In a descending comparison of coefficient zero, a block of length 100 with prefi
 $$
  R_0(100)\le480 .
 $$
-For the larger floor, first bound $R_{-1}(10000)$. At the pivot 10000 the excess for coefficient $-1$ has coefficient zero, with entry at most 36 since $F(9999)=10035$. Thus $R_{-1}(10000)\le10480<10^5$. The raise of [Note 02](../../papers/uniform/GDRC_02.tex), Section 2, with depth 8 gives $R_0(10000)\le10000+144\cdot10^8<10^{11}$. Here we use $13.5\cdot5-9\cdot8\le-1$ in that proof.
+For the larger floor, first bound $R_{-1}(10000)$. At the pivot 10000 the excess for coefficient $-1$ has coefficient zero, with entry at most 36 since $F(9999)=10035$. Thus $R_{-1}(10000)\le10480<10^5$. The raise of [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex), Section 2, with depth 8 gives $R_0(10000)\le10000+144\cdot10^8<10^{11}$. Here we use $13.5\cdot5-9\cdot8\le-1$ in that proof.
 
 ## 2. The two intervals at a single-digit pivot
 
-Take $k=4,1111$ and put $P=10^k$, $K=P-2$, $\epsilon=0$. The initial reduction of [DecimalSeed](../../notes/base10/DecimalSeed.md) applies with the constant lowered from $+1$ to $-1$. The same losses and gains used there follow from $K\ge9998$. The persistent lower bound can be taken as $-K/2-1$, because the positive update is at least $-K/2-1$ and negative inputs have positive gain.
+Take $k=4,1111$ and put $P=10^k$, $K=P-2$, $\epsilon=0$. The initial reduction of [DecimalSeed](../../base10/notes/DecimalSeed.md) applies with the constant lowered from $+1$ to $-1$. The same losses and gains used there follow from $K\ge9998$. The persistent lower bound can be taken as $-K/2-1$, because the positive update is at least $-K/2-1$ and negative inputs have positive gain.
 
 Put $z=y-P$ and $v=P-1-y$. After initial reduction we have $y<P$. While $0\le z<P$, $z'=F(z)-s(t-1)$ with entries from below of size at most $9k$ by $F(P-1)$. Thus $z\le480$ or $z<10^{11}$, respectively. Both bounds are below $P$. On the final $2P$ clocks, and two preceding steps, a negative input returns to the nonnegative side in one step by the lower bound and the digit costs at most $9k+2$. Every negative input in the two intervals has magnitude at most $9k+3$.
 
@@ -42,7 +42,7 @@ $$
 $$
 for a unit $p$, since at these clocks $v-i+1\equiv-(y-t+1)$. A reset from $y<0$ gives $v'=3+F(-1-y)+s(t-1)$ and entry from $z\ge0$ gives $v'\le9k+1$. Hence fresh interior entries are bounded by 216 and 40000, respectively.
 
-At $t=P$ the state has $y\ge-2$ by the last cost. If in the interior, its final uninterrupted segment strictly lags, by [UnitExit](../../notes/base10/UnitExit.md) with target $P$. Indeed any input with $v_i\ge i$ would force exit and $v_i=i-1$ is excluded by the phase. Thus this segment cannot start at $i=0$, and its first value is a fresh entry. By [UnitForward](../../notes/base10/UnitForward.md) and [UnitGap](UnitGap.md) the interior endpoint is bounded respectively by 240 and $10^5$.
+At $t=P$ the state has $y\ge-2$ by the last cost. If in the interior, its final uninterrupted segment strictly lags, by [UnitExit](../../base10/notes/UnitExit.md) with target $P$. Indeed any input with $v_i\ge i$ would force exit and $v_i=i-1$ is excluded by the phase. Thus this segment cannot start at $i=0$, and its first value is a fresh entry. By [UnitForward](../../base10/notes/UnitForward.md) and [UnitGap](UnitGap.md) the interior endpoint is bounded respectively by 240 and $10^5$.
 
 ### The second interval
 

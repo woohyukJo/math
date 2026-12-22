@@ -1,6 +1,6 @@
 # Six representatives for the remaining decimal cycle
 
-> **Historical note.** The six representatives gave an upper bound of eight classes. [DecimalMeeting](../../notes/base10/DecimalMeeting.md) proves there are three.
+> **Historical note.** The six representatives gave an upper bound of eight classes. [DecimalMeeting](../../base10/notes/DecimalMeeting.md) proves there are three.
 
 **Continuation.** [DecimalPairs](DecimalPairs.md) uses this reduction to prove three explicit pairings. Its improved upper bound is $R_{10}(e)\le5$.
 
@@ -12,7 +12,7 @@ Consequently the total number of decimal meeting classes satisfies
 $$
  3\le R_{10}(e)\le8 .
 $$
-Indeed the doubling cycles are $\{0\}$, $\{3,6\}$ and $\mathcal U$. Each of the first two gives one whole class by [the zero-cycle theorem](../../zero_cycle/AlignedZero.md) and [the decimal length-two theorem](../../notes/base10/DecimalThree.md). The proof below does not assert that all six representatives in the last cycle meet.
+Indeed the doubling cycles are $\{0\}$, $\{3,6\}$ and $\mathcal U$. Each of the first two gives one whole class by [the zero-cycle theorem](../../zero_cycle/notes/AlignedZero.md) and [the decimal length-two theorem](../../base10/notes/DecimalThree.md). The proof below does not assert that all six representatives in the last cycle meet.
 
 ## 1. Rows and phases
 
@@ -39,7 +39,7 @@ $$
 $$
 Its new negative chart value is at most $K+2$. Fresh negative entries from the positive side have the same bound, and positive returns have $y\le K+6$.
 
-Call a magnitude small if it is bounded by a fixed polynomial in $h$. On nonnegative portions starting at most at $K+o(h)$, write the update as $F(y)-c-s(P-1-q)$. The reverse estimate of [Note 02](../../papers/uniform/GDRC_02.tex) bounds the peak by $K+o(h)$ including restarts. Thus these portions cannot skip rows. For negative portions we use [UnitForward](../../notes/base10/UnitForward.md), including its late-entry estimate. With small entries its peak and sufficient late clock are polynomial in $h$ in the stated cases.
+Call a magnitude small if it is bounded by a fixed polynomial in $h$. On nonnegative portions starting at most at $K+o(h)$, write the update as $F(y)-c-s(P-1-q)$. The reverse estimate of [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex) bounds the peak by $K+o(h)$ including restarts. Thus these portions cannot skip rows. For negative portions we use [UnitForward](../../base10/notes/UnitForward.md), including its late-entry estimate. With small entries its peak and sufficient late clock are polynomial in $h$ in the stated cases.
 
 ## 2. The interval of coefficient $-6$
 
@@ -47,7 +47,7 @@ Start anywhere in $[0,9P^2]$ with $Z+d\bmod9\in\mathcal U$. The first overshoot 
 
 Every negative portion has small size. Once the original positive chart exits, the preceding bounds apply. A negative input in row $P$ still uses this old interval once more, giving either row one of the next interval with $0\le y\le K+6$, or row zero there with $y\ge P-1-\text{a small bound}$. A skip over row $P$ likewise gives a small row-one input.
 
-Suppose the original row-zero positive chart survives through row $P$. Put $z=v-8Q$ while nonnegative. Then $z'=F(z)+2-s(i)$ in a unit phase, since $s(8Q+z)=8+s(z)$ for $0\le z<2Q$. By [UnitExit](../../notes/base10/UnitExit.md) there can be no checkpoint $z\ge i$ before clock $2Q$, since that would force exit through $2Q$. In particular the initial excess is absent. The unit condition excludes $z=i-1$, hence there is strict lag. Crossings of $8Q$ give at most $9(h-1)$, since $F(8Q-1)=8Q+9(h-1)+6$. Therefore UnitForward gives $v_Q\le8Q+Q/4$.
+Suppose the original row-zero positive chart survives through row $P$. Put $z=v-8Q$ while nonnegative. Then $z'=F(z)+2-s(i)$ in a unit phase, since $s(8Q+z)=8+s(z)$ for $0\le z<2Q$. By [UnitExit](../../base10/notes/UnitExit.md) there can be no checkpoint $z\ge i$ before clock $2Q$, since that would force exit through $2Q$. In particular the initial excess is absent. The unit condition excludes $z=i-1$, hence there is strict lag. Crossings of $8Q$ give at most $9(h-1)$, since $F(8Q-1)=8Q+9(h-1)+6$. Therefore UnitForward gives $v_Q\le8Q+Q/4$.
 
 On $i=lQ+t$, $1\le l\le9$, the excess over $9Q$ has coefficient $3-l$ in a unit phase. The gap $3Q/4$ delays the first crossing on $l=1$ beyond the late threshold, since increments and entry sizes are at most $K+2$. The subsequent coefficients are at most one. Hence $v_P\le9Q+\text{a small bound}$ and $y_P\ge Q/2$.
 
