@@ -113,3 +113,5 @@ Call the test successful if no such pair exists, or if the chosen pair has equal
 This is a finite test for each $d$, not a proof of the condition on the successful fractions. In fact a merger at the second check after a successful search for (5) can occur only at an exceptional cell. The criterion makes explicit how much uniformity is needed in a proposed selection of persistent witnesses.
 
 The first image gap in (5) is always $m$ or $2m$. In Section 1 the starts of the common transversal are fixed across a progression of drifts. In (5) the neighboring pair can depend on the drift. The fixed-pair conclusion of [DigitSteering](DigitSteering.md) therefore does not directly apply to this selection.
+
+[AffineWindows](AffineWindows.md) handles moving locations near rational affine functions and their early iterates. [DigitSpace, Section 5](DigitSpace.md) gives a sufficient condition using a bounded number of additions, subtractions and digit sums on each of a sublinear number of drift intervals. The least witness has not been shown to admit such descriptions.

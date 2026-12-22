@@ -58,6 +58,16 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [RankDensity](all_bases/rivers/RankDensity.md) | Most exit sets persist under changes of drift | — |
 | [CutColors](all_bases/rivers/CutColors.md) | A one-step interval representing every earlier class | [verify_cut_colors](all_bases/rivers/verify_cut_colors.py) |
 
+### Selecting a neighboring pair as the drift varies
+
+| Note | Subject | Checks and code |
+|---|---|---|
+| [AffineWindows](all_bases/rivers/AffineWindows.md) | Moving pairs, neighborhoods of their orbits and the exit test | [verify_affine_windows](all_bases/rivers/verify_affine_windows.py) |
+| [AffineCarries](all_bases/rivers/AffineCarries.md) | Separating carry locations with signed slopes | [verify_affine_carries](all_bases/rivers/verify_affine_carries.py) · [verify_affine_roots](all_bases/rivers/verify_affine_roots.py) |
+| [AffineMixing](all_bases/rivers/AffineMixing.md) | Low residues when the start and drift move together | [verify_affine_mixing](all_bases/rivers/verify_affine_mixing.py) |
+| [DigitRules](all_bases/rivers/DigitRules.md) | Quantitative bounds for digit-sum formulas under a noncancellation condition | — |
+| [DigitSpace](all_bases/rivers/DigitSpace.md) | Removing cancellation for fixed formulas and counting local descriptions | [verify_digit_space](all_bases/rivers/verify_digit_space.py) |
+
 ### Counting and local coalescence
 
 | Note | Subject | Checks and code |
