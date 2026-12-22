@@ -75,6 +75,10 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 ## Arbitrary bases, without local test hypotheses
 
+[NeighborThreshold](NeighborThreshold.md) bounds the density of permanently separated neighbors from below in terms of the number of excess classes. [UniformWindows](UniformWindows.md) proves the local coalescence estimate on every interval, uniformly in the drift, and saves a further factor in the class count. [Integer checks](verify_uniform_windows.py) illustrate its two switches.
+
+[FrequentIntervals](FrequentIntervals.md) gives two estimates for simultaneous meetings after perturbations at one fixed drift. Its constructive input is [SimultaneousIntervals](SimultaneousIntervals.md), which selects one drift for several sets at arbitrary locations under a digit-length bound. [ClusterSwitches](ClusterSwitches.md) supplies its adjustable digit sums. The finite examples cover [one pattern](verify_unit_switches.py), [several patterns](verify_cluster_switches.py), [grouped folds](verify_group_folds.py) and [perturbed trajectories](verify_simultaneous.py).
+
 [TowerPartitions](TowerPartitions.md) keeps the same input partitions through a tower of increasing domains and derives a permutation rule for adding digits. [Small models](verify_tower.py) check changes of domain and prefix identities.
 
 [DigitSteering](DigitSteering.md) prescribes finitely many low residues by varying one drift. For every pair of equal phases in a common transversal it gives a logarithmic lower bound on the gap of their first images, regardless of input size. [ShiftedWindows](ShiftedWindows.md) gives a quantitative estimate with a growing time horizon and a size hypothesis. See the [steering examples](verify_steering.py) and [digit switches](verify_shifted_windows.py).

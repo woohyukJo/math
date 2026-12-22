@@ -10,6 +10,10 @@ Two starts meet if some forward iterates agree. The iteration counts may differ.
 
 ## Results for arbitrary bases
 
+**Current quantitative criterion.** Let $p_h$ be the number of permitted pairs $x,x+m$ below $b^h$ that never meet, divided by $b^h$. The [neighbor threshold](phase_cycles/NeighborThreshold.md) shows that $\liminf h p_h<2/(b-1)$ suffices for the conjecture at the given base and drift. The [uniform interval estimate](phase_cycles/UniformWindows.md) gives $p_h\ll_b(\log h)^{-1/14}$, which leaves a gap. It also divides the class count below by $(1+\log(1+\log(1+H_X)))^{1/14}$.
+
+[Frequent intervals](phase_cycles/FrequentIntervals.md) gives simultaneous meetings along perturbed trajectories at one fixed drift. The proof combines the uniform estimate with a [separate construction](phase_cycles/SimultaneousIntervals.md) that selects a common drift for several sets.
+
 For fixed $g>0$ with $m\mid g$, almost all translates $x,x+g$ meet at equal times. The [density proof](phase_cycles/LocalMeeting.md) concerns starting positions. The [new counting bound](phase_cycles/SparseClocks.md) controls all permitted starts up to $X$. With $H_X=1+\log(2+e+\log_b^*X)$ it gives $R_b(e;X)\ll_b H_X^{57(b-1)}\log(2+H_X)$. The [common-pair reduction](phase_cycles/CommonPair.md) uses this compression to constrain a possible counterexample simultaneously at many drifts. The [rectangle of exit maps](phase_cycles/CommonTransversals.md) further couples their input partitions and output sets.
 
 [Partitions across a tower](phase_cycles/TowerPartitions.md) shows how the same parts persist through successive increases in input size. [Steering finitely many residues](phase_cycles/DigitSteering.md) gives equal-time meetings for a suitable drift in every sufficiently long interval, with a length bound depending only on the base and the first image gap of an equal-phase pair. This forces logarithmic separation within each phase of a common set of representatives. [Shifted windows](phase_cycles/ShiftedWindows.md) gives quantitative estimates under a size condition. These hand proofs leave the fixed-drift conjecture open.
