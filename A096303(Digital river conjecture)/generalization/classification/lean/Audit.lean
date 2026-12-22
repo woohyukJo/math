@@ -126,3 +126,27 @@ theorem senary (e x y : Nat) (s : Nat → Nat) (hs : DigitSum 6 s)
 
 #print axioms senary
 end Audit
+
+namespace Audit
+
+theorem septenary (e x y : Nat) (s : Nat → Nat) (hs : DigitSum 7 s)
+    (hx : 0<x+e) (hy : 0<y+e) :
+    (∃ i j, orbit s e i x=orbit s e j y) ↔ (3 ∣ x+e ↔ 3 ∣ y+e) := by
+  simp only [terms 7 (by decide) s hs]
+  exact Classification.septenaryIff (by unfold Classification.Permitted;omega)
+    (by unfold Classification.Permitted;omega)
+
+/-- The orbit and doubling witnesses are independent pairs of natural
+    numbers. Any factorization removing a power of two is allowed. -/
+theorem throughTen (b : Nat) (hb : 2≤b) (top : b≤10)
+    (s : Nat → Nat) (hs : DigitSum b s) (e a m x y : Nat)
+    (factor : b-1=2^a*m) (hx : 0<x+e) (hy : 0<y+e) :
+    (∃ i j, orbit s e i x=orbit s e j y) ↔
+      ∃ i j : Nat, (2^i*(x+e))%m=(2^j*(y+e))%m := by
+  simp only [terms b hb s hs]
+  exact Classification.throughTen hb top e factor x y
+    (by unfold Classification.Permitted;omega) (by unfold Classification.Permitted;omega)
+
+#print axioms septenary
+#print axioms throughTen
+end Audit

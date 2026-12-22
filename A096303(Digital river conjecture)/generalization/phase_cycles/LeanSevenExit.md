@@ -11,7 +11,7 @@ the [first passage theorem](../classification/lean/Classification/Seven/Exact.le
 | 2 | $P-228$ | $P+4$ |
 | 4 | $P-186$ | $P+8$ |
 
-Every preceding input is nonnegative and strictly below $P$. The two clocks differ by 42, as required for the [terminal carry](SevenTerminal.md). This is a theorem about the comparison. The complete base-seven meeting criterion remains to be formalized.
+Every preceding input is nonnegative and strictly below $P$. The two clocks differ by 42, as required for the [terminal carry](SevenTerminal.md). This is a theorem about the comparison. The [complete base-seven meeting theorem](LeanSevenComplete.md) uses it in the terminal block.
 
 ## Lower bound
 

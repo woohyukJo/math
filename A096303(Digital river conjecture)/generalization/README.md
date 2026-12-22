@@ -6,6 +6,8 @@ $$
 $$
 Two starts meet if some forward iterates agree. The iteration counts may differ. Write $b-1=2^\alpha m$ with $m$ odd. The general conjecture asks whether meeting is equivalent to $x+e$ and $y+e$ lying in the same cycle of doubling modulo $m$. The usual river has $e=0$.
 
+**Lean result through base ten.** [The combined theorem](classification/lean/Classification/ThroughTen.lean) establishes the full criterion for every base from 2 through 10, every nonnegative drift and all permitted starts. [The audit](classification/lean/Audit.lean) states it using a separately specified digit recurrence and independent iteration counts. The unrestricted assertion remains open.
+
 ## Results for arbitrary bases
 
 For fixed $h\ge1$, the starts $x$ and $x+h$ meet **at equal times** for a set of $x$ of natural density one if $m\mid h$. Otherwise equal-time meeting is impossible. A second result bounds the number of distinct meeting classes represented up to $X$ by $o(\log_b^*X)$, where $\log_b^*$ is the iterated logarithm. These hand proofs do not assume the conjecture. See [the density theorem](phase_cycles/LocalMeeting.md) and [the counting theorem](phase_cycles/SparseBoundary.md).
@@ -24,7 +26,7 @@ At the first coefficient admitting growth on the clock scale, the [fastest compa
 | Which starts meet the zero label? | Exactly those with $m\mid x+e$. Formalized in Lean. | [Zero-cycle argument](zero_cycle/AlignedZero.md) and [integrated theorem](classification/lean/Classification/Basin.lean) |
 | What happens in base four? | Exactly two classes, distinguished by $3\mid x+e$. Formalized in Lean. | [Base-four argument](사진법/stride_two/BaseFour.tex) |
 | What happens in base six? | Exactly two classes for every drift, distinguished by divisibility of the shifted start by 5. | [Proof](phase_cycles/LeanSixComplete.md) and [Lean theorem](classification/lean/Classification/Six/Complete.lean) |
-| How many classes in base seven? | A proof candidate gives exactly two, distinguished by divisibility of the shifted start by 3. It uses one finite cost inequality. | [Four-block proof](phase_cycles/SevenMeeting.md) and [finite step](phase_cycles/SevenWindow.md) |
+| How many classes in base seven? | Exactly two, distinguished by divisibility of the shifted start by 3. | [Four-block proof](phase_cycles/LeanSevenComplete.md) and [Lean theorem](classification/lean/Classification/Seven/Complete.lean) |
 | What happens in base eight? | Exactly three classes at every drift, distinguished by $(0)$, $(1,2,4)$ and $(3,6,5)$ modulo 7. Formalized in Lean. | [Proof guide](phase_cycles/LeanCubic.md) and [final statements](classification/lean/Classification/OctalComplete.lean) |
 | How many classes in decimal? | Exactly three classes at every drift, distinguished by $\gcd(x+e,9)$. Formalized in Lean. | [Proof guide](phase_cycles/LeanDecimalComplete.md) and [final statements](classification/lean/Classification/Decimal/Complete.lean) |
 

@@ -14,6 +14,10 @@
 두 값 x+d와 y+d의 3의 배수 여부가 같을 때에만 합류한다.
 다른 진법에서 보편 합류가 실패할 때 모든 개별 쌍을 분류하는 문제는 별개의 문제다.
 
+## 2진법부터 10진법까지의 전체 판정
+
+[ThroughTen.lean](Classification/ThroughTen.lean)의 `throughTen`은 2≤b≤10, b−1=2ᵃm에서 모든 고정 이동량과 모든 허용된 입력 쌍에 대해 합류와 법 m의 두 배 궤도 교차가 동치임을 증명한다. 홀수 m을 선택하면 바로 일반 디지털 강 추측의 이 범위에 대한 결론이다. `Audit.throughTen`은 자릿수 합을 재귀식만으로 지정하고 궤도를 별도로 정의한다.
+
 ## 0으로 들어가는 나머지의 합류류
 
 `Classification/Basin.lean`의 `oddClass`는 b−1 = 2ᵃm, m 홀수일 때 허용된 시작점 중
@@ -49,11 +53,7 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 `Chain.lean`의 `Gate.fromChains`는 서로 다른 걸음 수를 허용하여 각 블록의 첫 통과를 실제 궤도로 옮긴다.
 [영문 증명](../../phase_cycles/LeanBlocks.md)에 정확한 입력 범위와 증명 경로가 있다.
 
-다음 표는 아직 조건부인 환원이다.
-
-| 정리 | 아직 증명해야 할 가정 |
-|---|---|
-| `sevenFromBlocks` | 끝 계수 1에서 법 3의 비영 순환에 대한 `Blocks` |
+`sevenFromBlocks`가 요구하는 법 3의 비영 순환에 대한 `Blocks`는 `Seven.blocks Seven.Rows.transfers`로 증명했다.
 
 `Blocks`는 무한히 큰 척도에서의 국소 경로를 요구한다. 손증명의 유한 부등식과 실제 비교 경로가 모두 필요하다.
 `decimalOfExact`는 전체 판정을 가정할 때 최대공약수 조건을 얻는 마지막 단계다.
@@ -368,17 +368,21 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 
 ### 7진법 계수 3에서의 지연
 
-[영문 증명](../../phase_cycles/LeanSevenWindow.md)과 [Seven.Grid.window](Classification/Seven/Grid/Route.lean)를 참조한다. h≥89에서 초기 높이가 4P/343+P/7^19 이하면 입력 시각 2P/7+P/7^5까지 통과할 수 없다. 이 정리는 임의의 시각에서 시작하는 상계 경로에도 적용한다. 7진법 전체 판정은 아직 네 블록의 연결이 필요하다.
+[영문 증명](../../phase_cycles/LeanSevenWindow.md)과 [Seven.Grid.window](Classification/Seven/Grid/Route.lean)를 참조한다. h≥89에서 초기 높이가 4P/343+P/7^19 이하면 입력 시각 2P/7+P/7^5까지 통과할 수 없다. 이 정리는 임의의 시각에서 시작하는 상계 경로에도 적용한다. 네 블록의 연결은 아래의 전체 판정에서 처리한다.
 
 ### 7진법 마지막 올림과 세 블록 환원
 
 [영문 증명](../../phase_cycles/LeanSevenTerminal.md)에서 h=7^l−300l을 택한다. `Seven.Terminal.meet`와 `placement`는 마지막 블록의 두 출구를 한 걸음 차이로 합친다. [조건부 환원](Classification/Seven/Terminal/Reduction.lean)의 `Seven.Transfers`는 앞선 세 블록의 범위 전달을 뜻한다. `Seven.Early.trigger`와 `Seven.Late.force`는 각각 계수 3의 큰 초기 입력과 계수 2의 늦은 진입에 대한 통과를 보장한다.
 
+### 7진법 전체 판정
+
+[영문 증명](../../phase_cycles/LeanSevenComplete.md)과 [최종 정리](Classification/Seven/Complete.lean)를 참조한다. `Seven.Rows.transfers`는 모든 충분히 큰 척도에서 블록 4, 3, 2의 출구가 다음 입력 범위를 만족함을 보장한다. `septenaryCycles`, `septenaryIff`, `septenaryCount`에는 추가 합류 가정이 없다. `Audit.septenary`에서도 법 3의 배수 여부에 따른 판정을 확인한다.
+
 ## 빌드와 검사
 
 이 폴더에서 PowerShell `./check.ps1`을 실행한다.
 Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 1462건을 확인하고 `axioms.txt`를 갱신한다.
+`lake env lean Audit.lean`의 결과로 공리 보고 1500건을 확인하고 `axioms.txt`를 갱신한다.
 허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
 `lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
 이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,

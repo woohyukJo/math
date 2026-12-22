@@ -17,9 +17,9 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 1462) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 1500) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
-                         "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.decimal", "Audit.senary", "Audit.existsDigits", "Classification.oddClass",
+                         "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.decimal", "Audit.senary", "Audit.septenary", "Audit.throughTen", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
                          "Classification.SameCycle.align",
                          "Classification.equalResidue_iff",
@@ -1467,7 +1467,43 @@ try {
                          "Classification.Seven.cycles",
                          "Classification.Seven.criterion",
                          "Classification.Seven.Terminal.splitExit",
-                         "Classification.Seven.Terminal.labelOfAligned")) {
+                         "Classification.Seven.Terminal.labelOfAligned",
+                         "Classification.Seven.Rows.again",
+                         "Classification.Seven.Rows.fromSmall",
+                         "Classification.Seven.Rows.build",
+                         "Classification.Seven.Rows.bigFour",
+                         "Classification.Seven.Rows.smallReset",
+                         "Classification.Seven.Rows.blockFour",
+                         "Classification.Seven.Rows.blockThree",
+                         "Classification.Seven.Rows.cross",
+                         "Classification.Seven.Rows.scales",
+                         "Classification.Seven.Rows.Code.tag",
+                         "Classification.Seven.Rows.Flow.plain",
+                         "Classification.Seven.Rows.Flow.valid",
+                         "Classification.Seven.Rows.Flow.reset",
+                         "Classification.Seven.Rows.late",
+                         "Classification.Seven.Rows.endTwo",
+                         "Classification.Seven.Rows.endUpper",
+                         "Classification.Seven.Rows.four",
+                         "Classification.Seven.Rows.three",
+                         "Classification.Seven.Rows.two",
+                         "Classification.Seven.Rows.transfers",
+                         "Classification.Seven.Rows.follow",
+                         "Classification.Seven.Rows.forced",
+                         "Classification.Seven.Rows.fresh",
+                         "Classification.Seven.Rows.gap",
+                         "Classification.Seven.Rows.largeEntry",
+                         "Classification.Seven.Rows.afterReset",
+                         "Classification.Seven.Rows.quiet",
+                         "Classification.Seven.Rows.retain",
+                         "Classification.Seven.Rows.segment",
+                         "Classification.Seven.Rows.noEarly",
+                         "Classification.Seven.Rows.split",
+                         "Classification.septenaryCycles",
+                         "Classification.septenaryIff",
+                         "Classification.septenaryCount",
+                         "Classification.alignedThroughTen",
+                         "Classification.throughTen")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }

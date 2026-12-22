@@ -71,6 +71,8 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanSevenTerminal](LeanSevenTerminal.md) constructs the last carry and proves the early and late passage bounds. [Independent checks](verify_seven_transfers.py) include the endpoint arithmetic.
 
+[LeanSevenComplete](LeanSevenComplete.md) proves all three transfers and the base-seven criterion. [ThroughTen](../classification/lean/Classification/ThroughTen.lean) combines the exact results for bases 2 through 10.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
@@ -86,7 +88,7 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 | Base | Result for every fixed $e$ | What remains |
 |---|---|---|
 | 6 | $R_6(e)=2$ | [Lean proof](LeanSixComplete.md) for every fixed drift. The shifted residues are both zero or both nonzero modulo five exactly when the paths meet. |
-| 7 | $R_7(e)=2$ in the [proof candidate](SevenMeeting.md) | [The first passage](LeanSevenExit.md) is formalized. The four-block argument remains open in Lean. The [hand bound](SevenHand.md) is $2\le R_7(e)\le3$. |
+| 7 | $R_7(e)=2$ | [Complete Lean proof](LeanSevenComplete.md) including the three transfers and terminal carry. |
 | 8 | $R_8(e)=3$ for every fixed drift, [proved in Lean](LeanCubic.md). | [Original argument](EightMeeting.md) and [formal statements](../classification/lean/Classification/OctalComplete.lean) |
 | 10 | $R_{10}(e)=3$ | [All three cycles](LeanDecimalComplete.md) and the count are formalized. |
 

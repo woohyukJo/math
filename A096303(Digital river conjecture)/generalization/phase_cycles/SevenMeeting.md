@@ -2,11 +2,11 @@
 
 Let $s=s_7$ and $T_e(x)=x+s(x)+e$ on $x\ge0$, $x+e>0$, for a fixed integer $e\ge0$. A meeting permits different numbers of steps.
 
-**Theorem (proof candidate).** Two starts $x,y$ meet if and only if
+**Theorem.** Two starts $x,y$ meet if and only if
 $$
  3\mid x+e\quad\Longleftrightarrow\quad 3\mid y+e .
 $$
-In particular $R_7(e)=2$. The argument contains one computational crossing inequality in [SevenWindow](SevenWindow.md), with a [reproducible integer check](verify_seven_window.py). The [coefficient-one first passage](LeanSevenExit.md) and [coefficient-three delay](LeanSevenWindow.md) have been formalized. The full meeting theorem remains open in Lean.
+In particular $R_7(e)=2$. The argument contains one computational crossing inequality in [SevenWindow](SevenWindow.md), with a [reproducible integer check](verify_seven_window.py). The [coefficient-one first passage](LeanSevenExit.md) and [coefficient-three delay](LeanSevenWindow.md) have been formalized. The [complete Lean proof](LeanSevenComplete.md) uses a linear correction to the exponent and a different finite comparison.
 
 The necessary condition follows from $T_e(x)+e\equiv 2(x+e)\bmod 6$. Both labels occur. The [zero-label result](../zero_cycle/AlignedZero.md) handles the multiples of three. We prove sufficiency on the remaining label.
 
