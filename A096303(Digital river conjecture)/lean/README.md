@@ -2,6 +2,8 @@
 
 Lean 4.19.0, core only (no Mathlib).
 
+Paper: *Coalescence of binary digital rivers*, [doi:10.5281/zenodo.25450294](https://doi.org/10.5281/zenodo.25450294).
+
 ```
 ./check.sh        # lake build + axiom report + sorry check
 ```
