@@ -10,6 +10,8 @@ $x\le 4P/343+o(P)$. For all sufficiently large $h$ the state cannot reach $P$ by
 
 The proof includes one computational inequality. Its [integer verifier](verify_seven_window.py) uses 97 height intervals and 49 clock residues. All subsequent comparisons of digit masses are included in the verifier as well.
 
+The [finite-scale Lean proof](LeanSevenWindow.md) replaces the limit argument with 66 exact interval comparisons. It applies for $h\ge89$ and $x\le4P/343+P/7^{19}$.
+
 ## 1. The cost of crossing a cell
 
 We adapt the cell argument of [SixWindows](SixWindows.md). Write

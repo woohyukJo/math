@@ -17,7 +17,7 @@ try {
         }
         if (!$audited.Add($Matches[1])) { throw "Duplicate audit entry for $($Matches[1])" }
     }
-    if ($audited.Count -ne 1371) { throw "Incomplete audit ($($audited.Count) entries)" }
+    if ($audited.Count -ne 1389) { throw "Incomplete audit ($($audited.Count) entries)" }
     foreach ($name in @("Classification.classification", "Classification.statement", "Classification.ordinary",
                          "Classification.base2", "Classification.base4", "Audit.classification", "Audit.quaternary", "Audit.zeroCycle", "Audit.octal", "Audit.decimalUnits", "Audit.decimal", "Audit.senary", "Audit.existsDigits", "Classification.oddClass",
                          "Classification.Meet.cycle",
@@ -1376,7 +1376,25 @@ try {
                          "Classification.Seven.Cell.keep",
                          "Classification.Seven.Cell.each",
                          "Classification.Seven.Cell.range",
-                         "Classification.Seven.Cell.quickCorrect")) {
+                         "Classification.Seven.Cell.quickCorrect",
+                         "Classification.Seven.Grid.extraWeight",
+                         "Classification.Seven.Grid.priced",
+                         "Classification.Seven.Grid.clockCap",
+                         "Classification.Seven.Grid.strict",
+                         "Classification.Seven.Grid.exclude",
+                         "Classification.Seven.Grid.timeLimit",
+                         "Classification.Seven.Grid.move",
+                         "Classification.Seven.Grid.follow",
+                         "Classification.Seven.Grid.initial",
+                         "Classification.Seven.Grid.valid",
+                         "Classification.Seven.Grid.limit",
+                         "Classification.Seven.Grid.window",
+                         "Classification.Seven.Grid.inspectSound",
+                         "Classification.Seven.Grid.checked",
+                         "Classification.Seven.Grid.spaceDigits",
+                         "Classification.Seven.Grid.below",
+                         "Classification.Seven.Grid.heavy",
+                         "Classification.Seven.Grid.wait")) {
         if (!$audited.Contains($name)) {
             throw "Missing axiom report for $name"
         }

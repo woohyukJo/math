@@ -67,6 +67,8 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 [LeanSevenExit](LeanSevenExit.md) proves the exact first crossings at coefficient one. The [cell calculation](verify_seven_cells.py) and [local checks](verify_seven_exit.py) can be rerun independently.
 
+[LeanSevenWindow](LeanSevenWindow.md) excludes early passage for small coefficient-three inputs. The [independent check](verify_seven_grid.py) uses integer sums for all 66 comparisons.
+
 ## Arbitrary bases, without local test hypotheses
 
 [LocalMeeting](LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
