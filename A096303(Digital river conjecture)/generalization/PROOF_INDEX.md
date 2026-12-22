@@ -287,6 +287,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 
 ## Base ten
 
+The manuscript [BaseTen](base10/papers/BaseTen.pdf) ([TeX](base10/papers/BaseTen.tex)) writes out the complete proof along the route of the Lean formalization. All of its finite inputs are recomputed by [verify.py](base10/papers/verify.py).
+
 ### Hand proof for all three cycles
 
 | Note | Subject | Checks and code |

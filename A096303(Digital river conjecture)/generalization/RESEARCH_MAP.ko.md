@@ -174,7 +174,7 @@ $$
 | 6 | $(0),(1,2,4,3)$ | [2개](all_bases/lean/Classification/Six/Complete.lean) |
 | 7 | $(0),(1,2)$ | [2개](all_bases/lean/Classification/Seven/Complete.lean) |
 | 8 | $(0),(1,2,4),(3,6,5)$ | [3개](all_bases/lean/Classification/OctalComplete.lean) |
-| 10 | $(0),(3,6),(1,2,4,8,7,5)$ | [3개](all_bases/lean/Classification/Decimal/Complete.lean) |
+| 10 | $(0),(3,6),(1,2,4,8,7,5)$ | [3개](all_bases/lean/Classification/Decimal/Complete.lean) · [원고](base10/papers/BaseTen.tex) |
 
 ### 공통 출발점과 4진법
 

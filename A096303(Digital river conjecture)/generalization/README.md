@@ -34,7 +34,7 @@ For example, in decimal the labels are $(0)$, $(3,6)$ and $(1,2,4,8,7,5)$ modulo
 | 6 | 2 | Divisibility of $x+e$ by 5 | [Base six](base06/notes/LeanSixComplete.md) |
 | 7 | 2 | Divisibility of $x+e$ by 3 | [Base seven](base07/notes/LeanSevenComplete.md) |
 | 8 | 3 | $(0)$, $(1,2,4)$, $(3,6,5)$ modulo 7 | [Base eight](base08/notes/LeanCubic.md) |
-| 10 | 3 | $\gcd(x+e,9)$ | [Decimal](base10/notes/LeanDecimalComplete.md) |
+| 10 | 3 | $\gcd(x+e,9)$ | [Base ten](base10/papers/BaseTen.tex) · [Lean guide](base10/notes/LeanDecimalComplete.md) |
 
 ## Folders
 
