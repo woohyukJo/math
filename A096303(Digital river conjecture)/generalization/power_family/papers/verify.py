@@ -1,4 +1,4 @@
-"""Optional regression tests for GDRC_03. No result is a proof input."""
+"""Optional regression tests for DigitalRiversOneAboveAPowerOfTwo. No result is a proof input."""
 from itertools import product
 
 if not __debug__:

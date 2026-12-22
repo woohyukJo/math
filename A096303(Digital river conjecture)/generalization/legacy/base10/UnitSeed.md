@@ -26,7 +26,7 @@ In a descending comparison of coefficient zero, a block of length 100 with prefi
 $$
  R_0(100)\le480 .
 $$
-For the larger floor, first bound $R_{-1}(10000)$. At the pivot 10000 the excess for coefficient $-1$ has coefficient zero, with entry at most 36 since $F(9999)=10035$. Thus $R_{-1}(10000)\le10480<10^5$. The raise of [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex), Section 2, with depth 8 gives $R_0(10000)\le10000+144\cdot10^8<10^{11}$. Here we use $13.5\cdot5-9\cdot8\le-1$ in that proof.
+For the larger floor, first bound $R_{-1}(10000)$. At the pivot 10000 the excess for coefficient $-1$ has coefficient zero, with entry at most 36 since $F(9999)=10035$. Thus $R_{-1}(10000)\le10480<10^5$. The raise of [Note 02](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex), Section 2, with depth 8 gives $R_0(10000)\le10000+144\cdot10^8<10^{11}$. Here we use $13.5\cdot5-9\cdot8\le-1$ in that proof.
 
 ## 2. The two intervals at a single-digit pivot
 

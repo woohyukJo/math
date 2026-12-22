@@ -1,6 +1,6 @@
 # Four nonzero residues on two clocks in base six
 
-Use base six, $s=s_6$, $F(x)=x+s(x)$ and $T_e(x)=F(x)+e$ with $e\ge0$. Write $A=\{1,4\}$ and $B=\{2,3\}$ modulo 5. The two sets form one doubling cycle together. The estimates used here are [the two exit lemmas](SixExit.md), [the forward bounds](SixForward.md) and the fixed-coefficient reverse asymptotic of [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex).
+Use base six, $s=s_6$, $F(x)=x+s(x)$ and $T_e(x)=F(x)+e$ with $e\ge0$. Write $A=\{1,4\}$ and $B=\{2,3\}$ modulo 5. The two sets form one doubling cycle together. The estimates used here are [the two exit lemmas](SixExit.md), [the forward bounds](SixForward.md) and the fixed-coefficient reverse asymptotic of [Note 02](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex).
 
 **Reduction theorem.** Let $h$ run through all sufficiently large integers, $P=6^h$, $K=5h$, $U=6^{\lfloor h/2\rfloor}$, $W=6^{\lfloor h/5\rfloor}$. For each fixed $e$ there are unbounded initial ranges of permitted $T_e$-starts on which all the starts with $x+e\not\equiv0\bmod5$ pass through a common signed interval at the same assigned clock. At that clock their coordinates satisfy
 $$

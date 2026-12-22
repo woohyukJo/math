@@ -144,7 +144,7 @@ Fix the radix first and then take $h$ sufficiently large. Consider the actual ma
 $$
  y'=F(y)-H-L+s(q)=F(y)+\ell-L-s(P-1-j).
 $$
-In the finitely many blocks under consideration $s(\ell)=\ell$. Every new entry from the negative side is at most $H+2L+1$. All nonnegative portions therefore have $y\le H+o(h)$ by the unrestricted reverse estimate $R_C(Y)=Y+o(Y)$ at fixed $b,C$, proved in [Note 02](../../papers/GDRC_02/GDRC_02.tex). Apply it successively over the blocks. The number of blocks depends only on $b$. A putative first skip before the specified row would violate this bound. The step at $q=(2L+1)P$ itself has $s(q)=2L+1$ and cannot cause a skip either.
+In the finitely many blocks under consideration $s(\ell)=\ell$. Every new entry from the negative side is at most $H+2L+1$. All nonnegative portions therefore have $y\le H+o(h)$ by the unrestricted reverse estimate $R_C(Y)=Y+o(Y)$ at fixed $b,C$, proved in [Note 02](../../papers/BeyondTernaryRivers/BeyondTernaryRivers.tex). Apply it successively over the blocks. The number of blocks depends only on $b$. A putative first skip before the specified row would violate this bound. The step at $q=(2L+1)P$ itself has $s(q)=2L+1$ and cannot cause a skip either.
 
 For $y<0$ the chart $v=-1-y$ has clock $i=q-1$. At such a step, tentative advance gives
 $$

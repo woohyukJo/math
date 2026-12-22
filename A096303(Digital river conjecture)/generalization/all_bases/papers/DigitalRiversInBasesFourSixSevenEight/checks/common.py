@@ -1,4 +1,4 @@
-"""Generic finite checks of Sections 2-6 of GDRC_04.tex, for any base b.
+"""Generic finite checks of Sections 2-6 of DigitalRiversInBasesFourSixSevenEight.tex, for any base b.
 
 Every function either enumerates all states of a finite system or propagates
 a rigorous bound. Standard library only. Run with assertions enabled.

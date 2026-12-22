@@ -2,7 +2,7 @@
 
 [영문 원고](papers/BaseFour.tex) · [PDF](papers/BaseFour.pdf) · [유한 검사](papers/verify.py) · [독립 검산](papers/crosscheck.py)
 
-같은 원고는 6·7·8진법과 함께 [일반화 원고 04](../all_bases/papers/GDRC_04/GDRC_04.tex)의 8절에도 들어 있다.
+같은 원고는 6·7·8진법과 함께 [일반화 원고 04](../all_bases/papers/DigitalRiversInBasesFourSixSevenEight/DigitalRiversInBasesFourSixSevenEight.tex)의 8절에도 들어 있다.
 
 ## 결론과 검증 범위
 
@@ -25,7 +25,7 @@ $T_\lambda(n)=F(n)+\lambda$를 다룬다. 이때는 $x+\lambda$와 $y+\lambda$�
 ## 왜 한 번 더 진행하는가
 
 $F(n)\equiv2n\pmod3$이므로 나머지가 1과 2인 두 출발점은 같은 횟수만큼
-진행해서는 만날 수 없다. [일반화 연구 02](../all_bases/papers/GDRC_02/GDRC_02.tex) §7–9에서 첫 세 대표를 얻고,
+진행해서는 만날 수 없다. [일반화 연구 02](../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex) §7–9에서 첫 세 대표를 얻고,
 새 원고 §8의 접두부를 택하면 두 대표가 나머지 1과 2인 상태로 다음 구간에 들어간다.
 
 그곳에서 행의 너비를 $B=2\cdot4^k$로 두면 $s_4(2i)$가 시계의 자릿수 합이 된다.
@@ -55,4 +55,4 @@ python papers/crosscheck.py
 
 시각 16384의 허용 입력은 시각 10354에 모두 735가 된다. 두 파일이 담당하는 범위는
 [원고](papers/BaseFour.tex)에서 명시한 수치 부등식과 기초 사례다.
-앞 구간의 비교 정리는 [연구 02](../all_bases/papers/GDRC_02/GDRC_02.tex)의 4진법 결과를 사용한다.
+앞 구간의 비교 정리는 [연구 02](../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex)의 4진법 결과를 사용한다.

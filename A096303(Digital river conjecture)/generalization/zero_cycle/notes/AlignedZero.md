@@ -1,6 +1,6 @@
 # The zero cycle in every radix
 
-This is a working proof with explicit small-radix checks. It uses the notation and local digit lemmas in [Note 03](../../power_family/papers/GDRC_03.tex). The restriction to a power of two in that note can be removed for one specific class of starts. The current scope of the Lean check is recorded separately in [the handoff](../lean/HANDOFF.md).
+This is a working proof with explicit small-radix checks. It uses the notation and local digit lemmas in [Note 03](../../power_family/papers/DigitalRiversOneAboveAPowerOfTwo.tex). The restriction to a power of two in that note can be removed for one specific class of starts. The current scope of the Lean check is recorded separately in [the handoff](../lean/HANDOFF.md).
 
 ## 1. Statement
 

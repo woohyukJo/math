@@ -32,7 +32,7 @@ $$
 $$
 We prove $S_0(5k_i-1)$ for $i\ge1$, and $S_1(5k_i)$ for $i\ge3$.
 
-For our large parameters $K\ge1294$, use the initial reduction of [Note 03](../../power_family/papers/GDRC_03.tex), Section 6. This part requires no phase hypothesis. In the first $6^{\lfloor K/20\rfloor}$ steps every state enters $[-K/2,K)$, which is invariant during these steps. Indeed the positive-branch costs are at least $K/4-5$ and both costs at most $K/2$. Until entry the digit sums of the state magnitudes are at most $K/5+5$, giving a drop of at least $K/40$ from above and a gain of at least $K/4$ from below. These steps suffice since $1+40W(K)/K<6^{\lfloor K/20\rfloor}$. The lower bound $-K/2$ persists thereafter. In the later portions used below, a negative input becomes nonnegative in one step, so the preceding local cost bounds the size of any negative state there.
+For our large parameters $K\ge1294$, use the initial reduction of [Note 03](../../power_family/papers/DigitalRiversOneAboveAPowerOfTwo.tex), Section 6. This part requires no phase hypothesis. In the first $6^{\lfloor K/20\rfloor}$ steps every state enters $[-K/2,K)$, which is invariant during these steps. Indeed the positive-branch costs are at least $K/4-5$ and both costs at most $K/2$. Until entry the digit sums of the state magnitudes are at most $K/5+5$, giving a drop of at least $K/40$ from above and a gain of at least $K/4$ from below. These steps suffice since $1+40W(K)/K<6^{\lfloor K/20\rfloor}$. The lower bound $-K/2$ persists thereafter. In the later portions used below, a negative input becomes nonnegative in one step, so the preceding local cost bounds the size of any negative state there.
 
 ## 2. A short starting calculation
 
@@ -121,7 +121,7 @@ Start at $R_0(36)\le179<6^3$. With a previous exponent $\ell$ use
 $$
  n=\left\lceil 3\ell/2+(c+1)/5\right\rceil .
 $$
-The coefficient increase proved in [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex), Section 2, uses only $5n\ge15\ell/2+c+1$ in its initial decrease. Thus it permits this joint rounding. From floor 36 the bound $36+(10n+c)6^n$ gives
+The coefficient increase proved in [Note 02](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex), Section 2, uses only $5n\ge15\ell/2+c+1$ in its initial decrease. Thus it permits this joint rounding. From floor 36 the bound $36+(10n+c)6^n$ gives
 $$
 \begin{array}{c|rrrrrrr}
  c&1&2&3&4&5&6&7\\\hline

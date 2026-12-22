@@ -23,7 +23,7 @@ $$
  R_a(H)=H+O_{b,q,a}\left(\frac{H}{(\log H)^\eta}\right),\qquad
  \eta=\frac{\log b}{2D\log4}>0. \tag{2}
 $$
-The bounds are effective. This strengthens the approximation needed for the ordinary clock in [Note 02](../../papers/GDRC_02/GDRC_02.tex).
+The bounds are effective. This strengthens the approximation needed for the ordinary clock in [Note 02](../../papers/BeyondTernaryRivers/BeyondTernaryRivers.tex).
 
 **Proof.** We record the estimates to specify what is finite in the subsequent test. For $0\le i<L_n$,
 $$

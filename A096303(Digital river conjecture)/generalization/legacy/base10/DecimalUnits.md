@@ -39,7 +39,7 @@ $$
 $$
 Its new negative chart value is at most $K+2$. Fresh negative entries from the positive side have the same bound, and positive returns have $y\le K+6$.
 
-Call a magnitude small if it is bounded by a fixed polynomial in $h$. On nonnegative portions starting at most at $K+o(h)$, write the update as $F(y)-c-s(P-1-q)$. The reverse estimate of [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex) bounds the peak by $K+o(h)$ including restarts. Thus these portions cannot skip rows. For negative portions we use [UnitForward](../../base10/notes/UnitForward.md), including its late-entry estimate. With small entries its peak and sufficient late clock are polynomial in $h$ in the stated cases.
+Call a magnitude small if it is bounded by a fixed polynomial in $h$. On nonnegative portions starting at most at $K+o(h)$, write the update as $F(y)-c-s(P-1-q)$. The reverse estimate of [Note 02](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex) bounds the peak by $K+o(h)$ including restarts. Thus these portions cannot skip rows. For negative portions we use [UnitForward](../../base10/notes/UnitForward.md), including its late-entry estimate. With small entries its peak and sufficient late clock are polynomial in $h$ in the stated cases.
 
 ## 2. The interval of coefficient $-6$
 

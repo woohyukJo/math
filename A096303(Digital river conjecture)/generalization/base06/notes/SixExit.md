@@ -22,7 +22,7 @@ When the original start is at $i=0$, the first coefficient-two update gives $v_1
 
 ## 1. Reverse bounds
 
-Use $G(X)=\max_{0\le x\le X}F(x)$. It suffices to try $X$ and each nonnegative $6^a\lfloor X/6^a\rfloor-1$, by the highest differing digit. As in [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex), $R_c(H)$ denotes an unrestricted peak on any descending word using the floor $H$ and update $X'=\max(H,G(X)+c-s(j))$.
+Use $G(X)=\max_{0\le x\le X}F(x)$. It suffices to try $X$ and each nonnegative $6^a\lfloor X/6^a\rfloor-1$, by the highest differing digit. As in [Note 02](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex), $R_c(H)$ denotes an unrestricted peak on any descending word using the floor $H$ and update $X'=\max(H,G(X)+c-s(j))$.
 
 From 63 at clocks $35,\ldots,0$ and floor 36 the consecutive six-step endpoints are
 $$

@@ -23,7 +23,7 @@ equivalence with intersection of doubling orbits modulo b−1.
 ## Organization
 
 All file references below are relative to `PowerFamily/`. The mathematical
-source is `../../GDRC_03.tex`. The record `Radix` stores α, b, D and proofs of
+source is `../../DigitalRiversOneAboveAPowerOfTwo.tex`. The record `Radix` stores α, b, D and proofs of
 D = 2^α, b = D+1 and α ≥ 4. `Core`, `Digits`, and `Phase` prove digit splitting,
 complementation, subadditivity, phase monotonicity and phase alignment.
 

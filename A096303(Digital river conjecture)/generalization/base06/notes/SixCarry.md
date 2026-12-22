@@ -4,7 +4,7 @@ Use $s=s_6$, $F(x)=x+s(x)$ and $T_e=F+e$ for a fixed nonnegative integer $e$. Le
 $$
  P=6^h,\qquad K=5h,\qquad D=P-K-2.
 $$
-This note uses the same physical rows as [SixReduction](SixReduction.md). The method of moving the carry comes from the base-four argument in [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex), Section 9.
+This note uses the same physical rows as [SixReduction](SixReduction.md). The method of moving the carry comes from the base-four argument in [Note 02](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex), Section 9.
 
 **Theorem.** For each $a=1,\ldots,5$ there are two distinct offsets $u_a,v_a$, depending on $h,a$ alone, with
 $$

@@ -1,4 +1,4 @@
-"""Run every finite check of GDRC_04.tex.  Python 3.10+, standard library.
+"""Run every finite check of DigitalRiversInBasesFourSixSevenEight.tex.  Python 3.10+, standard library.
 
     python checks/verify.py            # all checks, three at a time
     python checks/verify.py --jobs 2   # fewer parallel jobs

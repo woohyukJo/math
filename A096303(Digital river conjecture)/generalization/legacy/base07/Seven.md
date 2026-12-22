@@ -2,7 +2,7 @@
 
 > **Historical note.** The shorter [three-class bound](../../base07/notes/SevenHand.md) and the [two-class theorem](../../base07/notes/SevenMeeting.md) followed this reduction to adjacent representatives.
 
-This working argument extends the upper-bound construction of [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex) to base 7. It uses a second reduction at a fixed pivot, as in [the zero-cycle argument](../../zero_cycle/notes/AlignedZero.md), but does not require alignment. The numerical premises are checked by [verify_seven.py](verify_seven.py). They concern fixed early comparisons. There is no upper bound on the starting numbers.
+This working argument extends the upper-bound construction of [Note 02](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex) to base 7. It uses a second reduction at a fixed pivot, as in [the zero-cycle argument](../../zero_cycle/notes/AlignedZero.md), but does not require alignment. The numerical premises are checked by [verify_seven.py](verify_seven.py). They concern fixed early comparisons. There is no upper bound on the starting numbers.
 
 **Claim.** For any fixed integer $e\ge0$, the map $T_e(x)=x+s_7(x)+e$ has at least two and at most three classes on the permitted starts $x+e>0$. All $3\mid x+e$ lie in one class. To prove there are exactly two it suffices to identify two prescribed adjacent representatives at arbitrarily large scales, as described below.
 

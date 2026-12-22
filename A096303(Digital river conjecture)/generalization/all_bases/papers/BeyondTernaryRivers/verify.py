@@ -1,4 +1,4 @@
-"""Finite inputs to GDRC_02.tex. Python 3.10+, no external packages."""
+"""Finite inputs to BeyondTernaryRivers.tex. Python 3.10+, no external packages."""
 if not __debug__:
     raise SystemExit("Run with assertions enabled")
 

@@ -24,7 +24,7 @@ More precisely, at each sufficiently large $h$ one may bound the number of class
 
 Throughout, “small” means bounded in absolute value by a fixed polynomial in $h$. Only finitely many estimates are composed, independently of the number of updates. In particular a small bound is $o(Q)$. Use the following ingredients.
 
-1. The [uniform reverse estimate](../../all_bases/papers/GDRC_02/GDRC_02.tex), Section 2, gives $R_c(X)=X+o(X)$ for fixed $c$.
+1. The [uniform reverse estimate](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex), Section 2, gives $R_c(X)=X+o(X)$ for fixed $c$.
 2. The [decimal forward bounds](DecimalForward.md) give polynomial peaks for small entries with coefficient at most $-1$ for either phase, or coefficient 0 in phase 3. The same holds for **late** entries with coefficient 1 in phase 3. Here an entry is late if its clock is at least $10^L$ in that result for the relevant entry ceiling. For entries at most $K+20$ this threshold is polynomial in $h$.
 3. The exit theorems at [coefficient zero](DecimalExit.md) and [coefficient one](DecimalDiagonal.md), and the [lag bound](DecimalLag.md), are used in the indicated phases below.
 

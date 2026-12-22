@@ -15,7 +15,7 @@ Take $k=k_j$ with $j\ge2$. We claim
 $$
  R_8(9k+20)\le9k+k/2 . \tag{1}
 $$
-Here $R$ is the unrestricted reverse comparison of [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex), Section 2. From floor 10020 use the pivot 10000 to obtain $R_{-1}(10020)\le10000+R_0(100)\le10480$ by UnitSeed. For a previous exponent $\ell$, raise to coefficient $c$ with
+Here $R$ is the unrestricted reverse comparison of [Note 02](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex), Section 2. From floor 10020 use the pivot 10000 to obtain $R_{-1}(10020)\le10000+R_0(100)\le10480$ by UnitSeed. For a previous exponent $\ell$, raise to coefficient $c$ with
 $$
  n=\lceil3\ell/2+(c+1)/9\rceil .
 $$

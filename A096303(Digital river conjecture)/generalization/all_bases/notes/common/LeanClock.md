@@ -29,7 +29,7 @@ $$
  X\le f(j)\le V,\qquad
  F(y)+c\le f(j)+s(j)\quad(0\le y\le f(j+1)).
 $$
-This is the unaligned version of [Rev](../../../zero_cycle/lean/ZeroCycle/Short/Reverse.lean). The following is a quantitative form of the reverse estimate in [Note 02](../../papers/GDRC_02/GDRC_02.tex).
+This is the unaligned version of [Rev](../../../zero_cycle/lean/ZeroCycle/Short/Reverse.lean). The following is a quantitative form of the reverse estimate in [Note 02](../../papers/BeyondTernaryRivers/BeyondTernaryRivers.tex).
 
 **Proposition.** Fix $C,q\ge0$. For all sufficiently large $X$ the comparison admits a bound $X+E$ with $b^q E\le X$.
 

@@ -287,7 +287,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 
 ## Bases four, six, seven and eight
 
-Note 04, [GDRC_04](all_bases/papers/GDRC_04/GDRC_04.pdf) ([TeX](all_bases/papers/GDRC_04/GDRC_04.tex)), writes out the proofs for these four bases in one manuscript. The common tools (tracks, reverse comparisons, calm words, an aligned lower bound with return data, cell prices and signed rows) are stated once for a general base; the base sections follow the Lean routes. Its Section 8 is the base-four manuscript. [checks/verify.py](all_bases/papers/GDRC_04/checks/verify.py) runs the generic checks and every note script it cites.
+Note 04, [DigitalRiversInBasesFourSixSevenEight](all_bases/papers/DigitalRiversInBasesFourSixSevenEight/DigitalRiversInBasesFourSixSevenEight.pdf) ([TeX](all_bases/papers/DigitalRiversInBasesFourSixSevenEight/DigitalRiversInBasesFourSixSevenEight.tex)), writes out the proofs for these four bases in one manuscript. The common tools (tracks, reverse comparisons, calm words, an aligned lower bound with return data, cell prices and signed rows) are stated once for a general base; the base sections follow the Lean routes. Its Section 8 is the base-four manuscript. [checks/verify.py](all_bases/papers/DigitalRiversInBasesFourSixSevenEight/checks/verify.py) runs the generic checks and every note script it cites.
 
 ## Base ten
 

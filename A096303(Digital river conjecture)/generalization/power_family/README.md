@@ -1,6 +1,6 @@
 # 한 합류류를 갖는 진법
 
-[영문 원고](papers/GDRC_03.tex) · [PDF](papers/GDRC_03.pdf) · [선택적 수치 점검](papers/verify.py)
+[영문 원고](papers/DigitalRiversOneAboveAPowerOfTwo.tex) · [PDF](papers/DigitalRiversOneAboveAPowerOfTwo.pdf) · [선택적 수치 점검](papers/verify.py)
 
 [Lean 주정리](lean/PowerFamily.lean) · [독립 명세](lean/Audit.lean) · [공리 보고서](lean/axioms.txt) · [형식화 설명](lean/HANDOFF.md)
 
@@ -55,4 +55,4 @@ PowerShell에서 `lean` 하위 폴더로 이동해 `./check.ps1`을 실행하면
 `papers/`에서 `python verify.py`를 실행하면 표준 라이브러리만으로
 17·33·65·129진법의 구간 하한과 첫 합류를 수치로 재점검한다.
 17·33진법은 네 자리 순방향·역방향 비교도 직접 확인한다. 이 검사는 증명에 쓰이는 가정이 아니다.
-PDF는 같은 폴더에서 `tectonic GDRC_03.tex`로 다시 만들 수 있다.
+PDF는 같은 폴더에서 `tectonic DigitalRiversOneAboveAPowerOfTwo.tex`로 다시 만들 수 있다.

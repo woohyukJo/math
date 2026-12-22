@@ -30,7 +30,7 @@ $$
 
 ### Bounds before the comparison
 
-In the first $6^{\lfloor K/20\rfloor}$ steps the states enter $[-K/2,K+C]$. Indeed the positive-branch cost is at least $K/4-5$, both costs are at most $K/2$, and digit sums at magnitudes up to $W(K)$ are at most $K/5+5$. Thus from above there is a loss at least $K/40$ per step, and from below a gain at least $K/4$, for large $k$. Neither entrance jumps over the interval. During these first steps it is invariant and the lower bound persists. All subsequent nonnegative portions of $z$ have coefficient $C+5$ on the reverse clock $t-1$, as long as $z<N$. Entries from $0\le y<T$ are at most $5k+C+5$ since $s(y)\le5k+4$ there. Negative inputs to (1) give $z'\le C$, and the initial reduction fits this ceiling. By the reverse estimate in [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex), Section 2,
+In the first $6^{\lfloor K/20\rfloor}$ steps the states enter $[-K/2,K+C]$. Indeed the positive-branch cost is at least $K/4-5$, both costs are at most $K/2$, and digit sums at magnitudes up to $W(K)$ are at most $K/5+5$. Thus from above there is a loss at least $K/40$ per step, and from below a gain at least $K/4$, for large $k$. Neither entrance jumps over the interval. During these first steps it is invariant and the lower bound persists. All subsequent nonnegative portions of $z$ have coefficient $C+5$ on the reverse clock $t-1$, as long as $z<N$. Entries from $0\le y<T$ are at most $5k+C+5$ since $s(y)\le5k+4$ there. Negative inputs to (1) give $z'\le C$, and the initial reduction fits this ceiling. By the reverse estimate in [Note 02](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex), Section 2,
 $$
  z\le R_{C+5}(5k+C+5)=5k+o(k)<N ,
 $$

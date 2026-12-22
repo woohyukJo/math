@@ -1,4 +1,4 @@
-"""Different implementation of the finite inputs of GDRC_02. Python 3.10+."""
+"""Different implementation of the finite inputs of BeyondTernaryRivers. Python 3.10+."""
 if not __debug__:
     raise SystemExit("Assertions must be enabled")
 

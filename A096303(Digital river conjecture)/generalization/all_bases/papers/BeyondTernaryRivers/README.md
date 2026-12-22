@@ -1,6 +1,6 @@
 # 일반 진법 연구 02 ─ 비교 과정과 위상 분리
 
-[영문 논문](GDRC_02.pdf) · [TeX](GDRC_02.tex) · [유한 검사](verify.py) · [재검산](crosscheck.py)
+[영문 논문](BeyondTernaryRivers.pdf) · [TeX](BeyondTernaryRivers.tex) · [유한 검사](verify.py) · [재검산](crosscheck.py)
 
 ## 결론의 범위
 
@@ -72,7 +72,7 @@ Python 3.10 이상, 표준 라이브러리만 사용한다. 최적화 옵션 없
 ```powershell
 python verify.py
 python crosscheck.py
-tectonic GDRC_02.tex
+tectonic BeyondTernaryRivers.tex
 ```
 
 첫 검사는 도달 가능한 상태를 앞으로 전파한다. 재검산에서는 순방향 복귀를 역상으로 확인하고,

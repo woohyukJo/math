@@ -21,7 +21,7 @@ Lean 파일의 경로는 아래에서 `Quinary/` 하위를 기준으로 한다.
 
 ## 논증과 원고의 차이
 
-원고 `../../all_bases/papers/GDRC_02/GDRC_02.tex`의 5진법 합류 결론을 형식화했다.
+원고 `../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex`의 5진법 합류 결론을 형식화했다.
 모든 진법에 대한 점근식과 4진법 부분은 이 프로젝트의 범위 밖이다.
 주정리를 무효로 하는 원고 오류는 확인하지 못했다. 수치와 보조정리를 그대로 쓰지 않은 부분은 다음과 같다.
 

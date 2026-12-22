@@ -26,7 +26,7 @@ PowerShell에서 이 폴더의 `lean`으로 이동해 `./check.ps1`을 실행하
 
 ## 이전 증명과 달라진 부분
 
-[일반화 연구 02](../all_bases/papers/GDRC_02/GDRC_02.tex)의 대각선 점화식
+[일반화 연구 02](../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex)의 대각선 점화식
 $v_{i+1}=v_i+s(v_i)+1-s(i)$에서 $v_i\ge i$만으로는 상단 이탈을 강제할 수 없다.
 예를 들어 시각 7에서 값 9로 출발하면 다음 값은 4, 그 다음은 1이고 이후 음수가 된다.
 대신

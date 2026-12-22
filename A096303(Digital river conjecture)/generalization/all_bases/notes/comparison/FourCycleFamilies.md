@@ -246,7 +246,7 @@ With the row convention of Section 4 of [OrderTwoCoefficients.md](OrderTwoCoeffi
 $$
  y'=F(y)+\ell-1-H-s(P-1-t).
 $$
-All nonnegative portions remain at most $Dh+o(h)$ by the unrestricted reverse estimate of [Note 02](../../papers/GDRC_02/GDRC_02.tex), applied to the finitely many blocks for this fixed $b$. The entry at a sign change is at most $Dh+2H+1$. Thus no row is skipped.
+All nonnegative portions remain at most $Dh+o(h)$ by the unrestricted reverse estimate of [Note 02](../../papers/BeyondTernaryRivers/BeyondTernaryRivers.tex), applied to the finitely many blocks for this fixed $b$. The entry at a sign change is at most $Dh+2H+1$. Thus no row is skipped.
 
 For $y<0$, the variable $w=-1-y$ on clock $q-1=\ell P+j$ satisfies
 $$

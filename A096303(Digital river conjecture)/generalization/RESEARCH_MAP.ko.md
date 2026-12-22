@@ -170,15 +170,15 @@ $$
 | 진법 | 법 $m$에서의 순환 | 합류류 수와 근거 |
 |---|---|---|
 | 2, 3, 5, 9 | $(0)$ | [1개](all_bases/lean/Classification.lean) |
-| 4 | $(0),(1,2)$ | [2개](base04/papers/BaseFour.tex) · [원고 04](all_bases/papers/GDRC_04/GDRC_04.tex) |
-| 6 | $(0),(1,2,4,3)$ | [2개](all_bases/lean/Classification/Six/Complete.lean) · [원고 04](all_bases/papers/GDRC_04/GDRC_04.tex) |
-| 7 | $(0),(1,2)$ | [2개](all_bases/lean/Classification/Seven/Complete.lean) · [원고 04](all_bases/papers/GDRC_04/GDRC_04.tex) |
-| 8 | $(0),(1,2,4),(3,6,5)$ | [3개](all_bases/lean/Classification/OctalComplete.lean) · [원고 04](all_bases/papers/GDRC_04/GDRC_04.tex) |
+| 4 | $(0),(1,2)$ | [2개](base04/papers/BaseFour.tex) · [원고 04](all_bases/papers/DigitalRiversInBasesFourSixSevenEight/DigitalRiversInBasesFourSixSevenEight.tex) |
+| 6 | $(0),(1,2,4,3)$ | [2개](all_bases/lean/Classification/Six/Complete.lean) · [원고 04](all_bases/papers/DigitalRiversInBasesFourSixSevenEight/DigitalRiversInBasesFourSixSevenEight.tex) |
+| 7 | $(0),(1,2)$ | [2개](all_bases/lean/Classification/Seven/Complete.lean) · [원고 04](all_bases/papers/DigitalRiversInBasesFourSixSevenEight/DigitalRiversInBasesFourSixSevenEight.tex) |
+| 8 | $(0),(1,2,4),(3,6,5)$ | [3개](all_bases/lean/Classification/OctalComplete.lean) · [원고 04](all_bases/papers/DigitalRiversInBasesFourSixSevenEight/DigitalRiversInBasesFourSixSevenEight.tex) |
 | 10 | $(0),(3,6),(1,2,4,8,7,5)$ | [3개](all_bases/lean/Classification/Decimal/Complete.lean) · [원고](base10/papers/BaseTen.tex) |
 
 ### 공통 출발점과 4진법
 
-[첫 원고](all_bases/papers/GDRC_01/GDRC_01.tex)에서 이동량과 접두부를 이용하는 방법을 정리했다. [두 번째 원고](all_bases/papers/GDRC_02/GDRC_02.tex)는 역방향 비교와 초기 4·5진법 논증을 담는다. [3진법](base03/README.md), [5진법](base05/lean/HANDOFF.md), [9진법](base09/README.md)의 개별 논증은 결국 [거듭제곱 계열](power_family/papers/GDRC_03.tex)과 함께 $m=1$인 경우의 통합 증명으로 이어졌다. [4진법](base04/README.md)에서는 비영 순환의 두 위상을 합쳐 $3\mid x+e$ 여부로 판정을 마쳤다.
+[첫 원고](all_bases/papers/DigitalRiversInArbitraryBases/DigitalRiversInArbitraryBases.tex)에서 이동량과 접두부를 이용하는 방법을 정리했다. [두 번째 원고](all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex)는 역방향 비교와 초기 4·5진법 논증을 담는다. [3진법](base03/README.md), [5진법](base05/lean/HANDOFF.md), [9진법](base09/README.md)의 개별 논증은 결국 [거듭제곱 계열](power_family/papers/DigitalRiversOneAboveAPowerOfTwo.tex)과 함께 $m=1$인 경우의 통합 증명으로 이어졌다. [4진법](base04/README.md)에서는 비영 순환의 두 위상을 합쳐 $3\mid x+e$ 여부로 판정을 마쳤다.
 
 이후 진법들의 공통 도구는 [블록 간 전달](all_bases/notes/common/LeanBlocks.md)과 [행 시계](all_bases/notes/common/LeanClock.md)다. 큰 구간을 일정한 폭의 행으로 나누고 현재 위치와 행 경계의 차이를 추적한다. 한 걸음에 행이 하나씩 진행되다가 같은 행을 반복하거나 건너뛰면, 같은 경계까지 필요한 실제 걸음 수가 달라진다. 아래에서는 각 진법에서 $P=b^h$, $Q=P/b$로 둔다.
 

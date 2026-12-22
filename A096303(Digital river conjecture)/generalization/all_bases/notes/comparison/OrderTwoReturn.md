@@ -88,7 +88,7 @@ $$
  A_0(b^r)\le b^{6r}\quad(r\ge2),\qquad
  A_0(D(p+1))\le3b^p\quad(p\ge2). \tag{3}
 $$
-For clarity, the coefficient argument in Section 3 of [Note 03](../../../power_family/papers/GDRC_03.tex) works with the two residues above. Translating a block of clock length $b^n$ changes the effective coefficient by minus the digit sum of its prefix and gives exactly the required local residue set. In particular if $A_0(H)\le b^\ell$, $\ell\ge3$, then
+For clarity, the coefficient argument in Section 3 of [Note 03](../../../power_family/papers/DigitalRiversOneAboveAPowerOfTwo.tex) works with the two residues above. Translating a block of clock length $b^n$ changes the effective coefficient by minus the digit sum of its prefix and gives exactly the required local residue set. In particular if $A_0(H)\le b^\ell$, $\ell\ge3$, then
 $$
  A_1(H)\le b^{2n_0},\qquad n_0=\lceil3\ell/2\rceil+1 .
 $$

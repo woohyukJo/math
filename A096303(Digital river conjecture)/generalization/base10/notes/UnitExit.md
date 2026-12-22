@@ -12,7 +12,7 @@ We call $w_i\ge i$ a checkpoint. The normalized gap $g=w_i-i+1$ doubles modulo 9
 
 ## 1. Reverse bounds
 
-Use $G(X)=\max_{0\le x\le X} F(x)$ and the reverse peak $R_c(H)$ of [Note 02](../../all_bases/papers/GDRC_02/GDRC_02.tex), Section 2, with update $X'=\max(H,G(X)+c-s(j))$ on descending clocks. At floor 100 start from 148, with $j=99,\ldots,0$. These are the endpoints after each group of ten updates.
+Use $G(X)=\max_{0\le x\le X} F(x)$ and the reverse peak $R_c(H)$ of [Note 02](../../all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex), Section 2, with update $X'=\max(H,G(X)+c-s(j))$ on descending clocks. At floor 100 start from 148, with $j=99,\ldots,0$. These are the endpoints after each group of ten updates.
 
 | $c$ | Ends | Peak among outputs |
 |---:|---|---:|
