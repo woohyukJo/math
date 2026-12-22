@@ -90,6 +90,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [TwoLocalDrifts](all_bases/rivers/TwoLocalDrifts.md) | Steering within two consecutive blocks and distinguishing prefix partitions | [verify_two_drifts](all_bases/rivers/verify_two_drifts.py) |
 | [SparseControl](all_bases/rivers/SparseControl.md) | Phase alignment with changes only at sparse rows and a polynomial list of witness locations | [verify_sparse_control](all_bases/rivers/verify_sparse_control.py) |
 | [SingleTarget](all_bases/rivers/SingleTarget.md) | One pair per surviving candidate, the obstruction at equal times and the gcd of meeting lags | [verify_single_target](all_bases/rivers/verify_single_target.py) |
+| [LinearWindows](all_bases/rivers/LinearWindows.md) | Coalescence on intervals of linear width at selected rows, and a limit on the width to the left | [verify_linear_windows](all_bases/rivers/verify_linear_windows.py) |
 
 ### Choosing the drift
 
