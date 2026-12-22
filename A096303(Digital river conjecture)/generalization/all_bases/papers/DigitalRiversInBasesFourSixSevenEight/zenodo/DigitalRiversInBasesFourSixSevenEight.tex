@@ -1,0 +1,2309 @@
+% English manuscript in one file. Compile with Tectonic, or twice with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\setlength{\emergencystretch}{3em}
+\definecolor{ink}{HTML}{173957}
+\definecolor{teal}{HTML}{00695E}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,
+pdftitle={Digital rivers in bases four, six, seven and eight}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL DIGITAL RIVERS}
+\fancyhead[R]{\small\sffamily\color{teal}GDRC \quad / \quad Note 04}
+\fancyfoot[L]{\small\color{ink}Bases four, six, seven and eight \enspace / \enspace Companion Lean proof}
+\fancyfoot[R]{\small\bfseries\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .12em minus .06em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.05}
+\raggedbottom
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\chk}[1]{\texttt{#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}GENERAL DIGITAL RIVERS\quad / \quad NOTE 04\hfill 22 DECEMBER 2026}\par
+{\color{teal}\hrule height 1pt}
+\vspace{5mm}
+{\LARGE\bfseries\color{ink}Digital rivers in bases four, six, seven and eight\par}
+{\large\color{teal}The meeting classes are the doubling cycles modulo the odd part of $b-1$\par}
+\vspace{2mm}
+{\normalsize Woohyuk Cho\enspace\textperiodcentered\enspace Yonsei University\enspace\textperiodcentered\enspace
+\href{https://orcid.org/0009-0006-4112-4458}{ORCID 0009-0006-4112-4458}\enspace\textperiodcentered\enspace
+\href{mailto:woosng753@gmail.com}{woosng753@gmail.com}\par}
+\hypersetup{pdfauthor={Woohyuk Cho}}
+\vspace{3mm}
+\lead{Abstract}
+Fix a base $b$ and an integer $e\ge0$, and repeatedly add to a nonnegative integer
+the sum of its base-$b$ digits and $e$. Write $b-1=2^\alpha m$ with $m$ odd.
+The residue of $x+e$ modulo $m$ doubles at every step. Its doubling cycle
+is therefore an invariant of the orbit. We prove that for $b=4,6,7,8$ two orbits
+intersect exactly when these cycles agree. Bases four, six and seven have two
+rivers and base eight has three. The class of the zero
+residue is quoted from an earlier note. The other classes require
+a construction in which the two orbits take different numbers of steps.
+The constructions use rows of length $b^h$ in which one step advances
+almost exactly one row, lower bounds that force a repetition of a row,
+upper bounds that exclude it, and a final carry or signed recurrence that
+merges the remaining trajectories. Every finite computation used in the proof is
+stated in the text and recomputed by an accompanying program. The theorems have
+also been formalized in Lean~4.
+
+\section{The theorem}\label{intro}
+\subsection{Statement}
+Let $b\ge2$. Write $s(x)=s_b(x)$ for the sum of the base-$b$ digits of $x\in\N=\{0,1,2,\dots\}$, and put
+\[
+ D=b-1,\qquad F(x)=x+s(x),\qquad T_e(x)=F(x)+e\qquad(e\in\N).
+\]
+A start $x\in\N$ is \emph{permitted} if $x+e>0$. Two permitted starts \emph{meet} if their forward orbits under $T_e$
+intersect. The numbers of steps need not agree. Meeting is an equivalence relation, since orbits that share
+a point agree from there on. Its classes are the \emph{rivers} of $T_e$.
+
+Write $D=2^\alpha m$ with $m$ odd. Since $s(x)\equiv x\pmod D$,
+\begin{equation}\label{double}
+ T_e(x)+e\equiv2(x+e)\pmod D .
+\end{equation}
+We call $x+e$ modulo $D$ the \emph{shifted residue} of $x$. Doubling permutes the residues modulo $m$.
+The \emph{label} of $x$ is the cycle of $x+e$ modulo $m$ under doubling. By \eqref{double} the label is
+constant along an orbit.
+
+\begin{thm}\label{main}
+Let $b\in\{4,6,7,8\}$ and $e\in\N$. Two permitted starts meet if and only if they have the same label.
+Explicitly, the rivers of $T_e$ are the following sets of permitted starts.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$b$&$m$&Number of rivers&Rivers, described by $x+e$\\
+\midrule
+4&3&2&$3\mid x+e$; \quad $3\nmid x+e$\\
+6&5&2&$5\mid x+e$; \quad $5\nmid x+e$\\
+7&3&2&$3\mid x+e$; \quad $3\nmid x+e$\\
+8&7&3&$7\mid x+e$; \quad $x+e\equiv1,2,4$; \quad $x+e\equiv3,5,6\pmod7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $e=0$ the rivers of the positive integers are those of $1$ and $m$, and in base eight also that of $3$.
+\end{thm}
+
+The bases two, three, five and nine are the bases $2^\alpha+1$. There $m=1$, all permitted starts meet,
+and the proof is uniform (Note~03 of this series). Base ten is treated in a separate manuscript.
+Together with these results, Theorem~\ref{main} completes the classification for all bases $b\le10$.
+
+\lead{Necessity}
+By \eqref{double} the label is an invariant of the orbit, so starts with different labels do not meet.
+Each label occurs among the permitted starts, which gives the lower bound on the number of rivers.
+
+\lead{The zero label}
+For the label $\{0\}$ we use the following theorem.
+\begin{thm}[Zero label]\label{zero}
+In every base $b\ge6$ all permitted starts with $m\mid x+e$ meet. In base four all permitted starts with $3\mid x+e$ meet.
+\end{thm}
+The first statement is proved in the note \emph{Aligned zero cycle} of the repository~\cite{zero}, with its own
+Lean formalization. For base four it is part of Lemma~\ref{q-ordinaryinput} below, which is quoted from Note~02~\cite{note02}.
+It remains to prove the following theorem.
+
+\begin{thm}[Nonzero labels]\label{nonzero}
+Let $b\in\{4,6,7,8\}$ and $e\in\N$. All permitted starts with the same nonzero label meet.
+\end{thm}
+
+\subsection{Why the number of steps matters}
+Take two starts with the same label but different shifted residues modulo $D$. After equal numbers of steps their
+residues still differ by \eqref{double}. So the two orbits can only meet after different numbers of steps.
+The proof must create such a delay. We describe the common mechanism.
+
+Let $P=b^h$ and consider an interval of length $P^2$ on which the map is $T_d$ for a local drift
+$d=P-Dh-a$ with a small coefficient $a$. A position is written as $(i+1)P-1-w$ with a \emph{row} $i$ and a
+\emph{height} $w$. Complementing the digits of the row shows that one step advances the row by one and
+changes the height by $s(w)+a-s(i)$, a recurrence driven by the digit sum of the increasing row number.
+Occasionally the height reaches $P$. Then the next point still lies in the same row, and the orbit
+takes one extra step. Lower bounds on the height recurrence force such a repetition; upper bounds exclude it.
+The phase of the height recurrence is the shifted residue. A repetition changes it, an ordinary step does not.
+
+The four bases use this mechanism in different ways.
+\begin{itemize}\itemsep0pt
+\item In base four we use rows of length $2\cdot4^k$, whose digit sums form a clock that advances by two.
+One phase forces one repetition and the other phase stays bounded. A signed recurrence then joins the two
+trajectories (Section~\ref{base4}).
+\item In bases seven and eight we place four consecutive blocks with coefficients $a+3,a+2,a+1,a$.
+Each block restricts the interval of possible offsets at its exit. The last block ends in a carry that
+merges all possible arrivals (Sections~\ref{base7} and~\ref{base8}). Base eight has two nonzero labels and uses
+two different placements.
+\item In base six the two phase classes $\{1,4\}$ and $\{2,3\}$ are sorted by two blocks, then followed
+through four further blocks, and finally merged by a signed recurrence (Section~\ref{base6}).
+\end{itemize}
+Sections~\ref{tools}--\ref{rows} contain the tools used in all four bases.
+
+\subsection{Background}
+Digital rivers appear in a 1999 olympiad problem~\cite{bio} and in the OEIS entries A010062 and
+A096303~\cite{broukhis,a096303}; see also~\cite{junction}. Meeting in general bases was discussed in~\cite{mo}. The binary case is settled in~\cite{binary}, and Note~03~\cite{note03} treats every
+base $2^\alpha+1$, where all permitted starts meet. Theorem~\ref{main} gives the classes in the remaining bases
+below nine. The Lean proof~\cite{lean} of all these statements is in the repository~\cite{repo}.
+
+\subsection{Conventions}
+``Finite check'' refers to a computation run by the program \texttt{checks/verify.py} of the companion archive.
+Section~\ref{checks} lists all of them. A check either enumerates all states of a finite system or propagates
+an upper or lower bound through a finite word. None of them samples starting values.
+``For large $h$'' means for all $h$ beyond a constant that depends on $b$ only, unless stated otherwise.
+Logarithms are to the base $b$ of the section.
+
+Note~02 and Note~03 are the manuscripts \emph{Beyond ternary rivers}~\cite{note02} and
+\emph{Digital rivers one above a power of two}~\cite{note03} of this series. The binary case is~\cite{binary}.
+
+\section{Digits, tracks and reverse comparisons}\label{tools}
+In Sections~\ref{tools}--\ref{rows} the base $b\ge4$ is arbitrary, $D=b-1$, $s=s_b$ and $F(x)=x+s(x)$.
+
+\subsection{Digit identities}
+For $x,y\in\N$,
+\begin{equation}\label{carry}
+ s(x+y)=s(x)+s(y)-D\kappa,\qquad \kappa\ \text{the number of carries}.
+\end{equation}
+If $b^n\mid B$, $B>0$ and $0\le r<b^n$, then
+\begin{equation}\label{digits}
+ s(B+r)=s(B)+s(r),\qquad s(B-1-r)=s(B-1)-s(r).
+\end{equation}
+If moreover $b^{n+1}\nmid B$, then $s(B-1)=s(B)-1+Dn$. We then say that $B$ has \emph{order} $n$.
+For $0\le r<b^n$ we also have $s(b^n-1-r)=Dn-s(r)$; we call this \emph{complementation}.
+
+\subsection{Tracks}
+A \emph{track} of coefficient $c\in\Z$ on the clocks $i,i+1,\dots,j$ is a sequence of nonnegative integers $x_t$ with
+\begin{equation}\label{track}
+ x_{t+1}=F(x_t)+c-s(t)-D\mu_t,\qquad \mu_t\in\N\qquad(i\le t<j).
+\end{equation}
+It is \emph{exact} if all $\mu_t$ vanish. We call $x_t$ the height at clock $t$ and $x_i$ the entry height.
+By \eqref{carry} the \emph{phase}
+\begin{equation}\label{phase}
+ q_t\equiv t+1-c-x_t\pmod D\qquad\text{satisfies}\qquad q_{t+1}\equiv2q_t\pmod D .
+\end{equation}
+A track ends when its next value would be negative. A family of tracks is described by a coefficient and a set
+of allowed phases closed under doubling; we speak of a track \emph{with phases in} $\Phi$. Entries
+may occur at any clock unless stated otherwise.
+
+\lead{Translation}
+Let $X,T\in\N$ and suppose $s(T+u)=s(T)+s(u)$ for the clocks $t=T+u$ in question. While $z=x_t-X\ge0$,
+formula \eqref{carry} shows that $z$ is a track on the clock $u$ of coefficient
+\begin{equation}\label{translate}
+ c+s(X)-s(T).
+\end{equation}
+It is exact if $x$ is exact and $s(X+z)=s(X)+s(z)$ along the way. Its phase, computed by \eqref{phase}
+with the new clock and coefficient, equals the phase of $x$, because $X\equiv s(X)$ and $T\equiv s(T)\pmod D$. We call $z$ the \emph{excess}
+over $X$. If $z$ becomes nonnegative after a height $x_t<X$, its \emph{fresh} entry satisfies
+\begin{equation}\label{fresh}
+ z\le s(x_t)+c-s(t)-1 .
+\end{equation}
+When $X$ is a power of $b$ or has few nonzero digits, this is at most $D\log x+c$.
+
+\subsection{Reverse comparisons}
+For $c\in\Z$ and $X\in\N$ let $\R_c(X)$ be the least upper bound of all values in the sequences of nonnegative
+integers with
+\[
+ x_{j}\le F(x_{j+1})+c-s(j)\qquad(j=J-1,J-2,\dots),
+\]
+where $J$ is arbitrary, the last index is at least $0$, and the sequence may be started or restarted at any index
+with a value at most $X$. It is increasing in $c$ and in $X$. Reverse comparisons describe the distance
+below a level that is approached from below, read on a decreasing clock.
+
+\begin{lem}[Pivot]\label{pivot}
+If $K\ge0$, $X\le K+L$ and $F(x)+c\le K+L$ for all $x<K$, then $\R_c(X)\le K+\R_{c+s(K)}(L)$.
+\end{lem}
+\begin{proof}
+While $x\ge K$, the excess $x-K$ satisfies the inequality with coefficient $c+s(K)$ by \eqref{carry}. Every value
+reached from below $K$, and every restart, is at most $K+L$.
+\end{proof}
+
+\begin{lem}[Raising the coefficient]\label{raise}
+Let $c\ge1$ and $\R_{c-1}(X)\le b^u$, where $1\le u<j\le v$ and
+\[
+ 3Du+2c+2\le2Dj,\qquad Dv+c+2<b^{v-j}.
+\]
+Then $\R_c(X)\le b^v$. In particular this holds with $j=2u$ and $v=4u$ if $Du\ge2c+2$ and $4Du+c+2<b^{2u}$.
+\end{lem}
+\begin{proof}
+Put $S(t)=\sum_{n<t}s(n)$. Then
+\begin{equation}\label{mean}
+ 2S(t)\le Dut\qquad(0\le t\le b^u).
+\end{equation}
+Indeed write $t=qb^{u-1}+r$ with $0\le q\le D$ and $0\le r<b^{u-1}$, or $t=b^u$. The case $t=b^u$ is an equality.
+Otherwise induction on $u$ gives $2S(t)\le D(u-1)t+b^{u-1}q(q-1)+2qr$, which is at most $Dut$ because
+$b^{u-1}q(b-q)\ge(2q-D)r$ for $0\le q\le D$.
+
+Divide the indices into words $[ab^j,(a+1)b^j)$, read downwards, and suppose that at the top of a word with
+$a\ge1$ the value is at most $b^u$. After $n$ steps the index is $ab^j+b^j-1-n$, of digit sum at least $1+Dj-s(n)$.
+While the value has not dropped to $X$ or below, it stays at most $b^u$, so its digit sum is
+at most $Du$, and after $t\le b^u$ steps it is at most
+\[
+ b^u+(Du+c-1-Dj)t+S(t)\le b^u-t
+\]
+by \eqref{mean} and the first condition. Thus within $b^u$ steps it drops to $X$ or below, or the sequence ends.
+From then on the coefficient $c-s(a)\le c-1$ applies within the word, so the value at the bottom of the word is
+at most $b^u$ again. In the last word, $a=0$, the value increases by at most $Dv+c$ per step as long as it is
+below $b^v$. So it is at most $b^u+(Dv+c)b^j<b^v$. For the last statement take $j=2u$.
+\end{proof}
+
+\begin{lem}[Polynomial and sharp bounds]\label{poly}
+Let $a_0\ge1$, $X_0=b^{a_0}$ and suppose that $\R_1(X_0)\le b^{a_0+1}$ and that $2b^4(Da)^4\le b^a$ whenever
+$Da>X_0$. Then the following hold.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] $\R_1(Dp)\le2(bDp)^4$ whenever $Dp>X_0$.
+\item[\textup{(b)}] For every $c\ge1$ there is $\nu_c$ with $\R_c(Dp)\le p^{\nu_c}$ for all large $p$.
+\item[\textup{(c)}] For all $c,q\in\N$ we have $\R_c(X)\le X+X/b^q$ for all large $X$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) Let $Dp>X_0$ and $b^{a-1}\le Dp<b^a$, so $a>a_0$ and $a\le p$. We have $F(x)+1\le b^a+Da$ for $x<b^a$, so
+Lemma~\ref{pivot} gives $\R_1(Dp)\le b^a+\R_2(Da)$. We claim $\R_1(Da)\le b^a$. If $Da\le X_0$ this follows
+from $\R_1(X_0)\le b^{a_0+1}\le b^a$. Otherwise $a<p$, and by induction $\R_1(Da)\le2(bDa)^4\le b^a$.
+Lemma~\ref{raise} with $u=a$ now gives $\R_2(Da)\le b^{4a}$, and $b^a+b^{4a}\le2b^{4a}\le2(bDp)^4$.
+
+(b) Apply Lemma~\ref{raise} $c-1$ times to (a), with $u$ growing by a factor four each time.
+
+(c) Let $b^n\le X<b^{n+1}$, $r=q+2$, $t=n+1-r$, and let $K$ be $X$ rounded down to a multiple of $b^t$.
+Then $s(K)\le Dr$ and Lemma~\ref{pivot} applies with $L=b^t$ for large $n$, since $s(x)+c\le D(t+r)+c\le b^t$.
+So $\R_c(X)\le X+\R_{c'}(b^t)$ with $c'=c+Dr$. The pivot $b^t$ gives
+$\R_{c'}(b^t)\le b^t+\R_{c'+1}(Dt+|c'|)\le2b^t$ by (b). Finally $b^q\cdot2b^t=2b^{n-1}\le X$.
+\end{proof}
+
+The hypotheses of Lemma~\ref{poly} are finite. For the bases used below they are as follows. The check \chk{reverse}
+starts at the stated bound and reads one decreasing word of length $b^5$, replacing $v$ by
+$\max(X_0,\max_{y\le v}F(y)+1-s(j))$; the value never exceeds the bound. Since higher words have a positive prefix,
+the word may be repeated.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$b$&6&7&8\\
+\midrule
+$X_0$&216&343&512\\
+$\R_1(X_0)\le$&1124&1629&1178\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second hypothesis note that $Da>X_0$ forces $a\ge44$, $58$ and $74$ respectively, and
+$2b^4(Da)^4\le b^a$ holds for all $a\ge14$ in each case (the difference of the logarithms increases with $a$).
+
+\lead{Sharp bounds in practice}
+We shall often use Lemma~\ref{poly}(c) in the following form. Let $c$ be fixed. A reverse comparison of coefficient $c$
+whose restarts are at most $X=O(h)$ stays at most $X+X/b^q$ for large $h$; in particular it stays at most $\tfrac{10}{9}X$.
+
+\section{Upper bounds on words}\label{upper}
+Fix a set $\Phi$ of phases closed under doubling and a coefficient $c_0$. A track is \emph{calm} if its phases lie in
+$\Phi$ and its coefficient is at most $c_0$. Excesses of calm tracks over translations that do not increase the
+coefficient are calm, by \eqref{translate} and the remark after it. A calm family is described by \emph{word data}
+$(E_0,V_0,n_0)$ if every calm track entering at any clock with height at most $E_0$, with further entries at most $E_0$,
+has all heights at most $V_0$ on the clocks up to $b^{n_0}$ and height at most $E_0$ at clock $b^{n_0}$ if present.
+
+Word data are established by a finite check of the following kind. For the largest coefficient $c_0$ and each initial phase,
+propagate a bound $v$ through the $b^{n_0}$ clocks of the word. At clock $t$ replace $v$ by
+\begin{equation}\label{envelope}
+ \max\{F(y):0\le y\le\max(v,E_0),\ y\text{ in the residue class prescribed by the phase}\}+c_0-s(t).
+\end{equation}
+The phase at clock $t$ prescribes $y\equiv t+1-c_0-q_t\pmod D$. The maximum of all values is a valid $V_0$, and the
+final value is a valid end bound. A coefficient $c_0-D\kappa-\rho$ with $0\le\rho<D$ is reduced to $c_0$ by
+subtracting $\rho$ from the height, which changes the bounds by less than $D$. We record the margin in each case.
+
+\begin{lem}[Words]\label{words}
+Let a calm family have word data $(E_0,V_0,n_0)$ with $D\ge c_0+3$, and suppose
+\begin{equation}\label{wordcond}
+ D\cdot19+c_0\le E_0,\qquad V_0\le b^{7},\qquad b^p+(D(p+4)+c_0)b^{n_0}<b^{p+4}\quad(3\le p\le15).
+\end{equation}
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] For every $n\ge n_0$ the same bounds hold at clock $b^n$.
+\item[\textup{(b)}] Let $p\ge3$ and $n\ge2p+10$. Calm tracks with all entries at most $b^p$ have all heights at most
+$2b^{p+4}$ on the clocks up to $b^n$, and height at most $b^p$ at clock $b^n$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) Every later word of length $b^{n_0}$ has a positive clock prefix, which lowers the coefficient. Concatenate.
+
+(b) It suffices to treat $n=2p+10$. Put $K=b^{p+4}$. If $p\le15$ put $n'=n_0$, $E'=E_0$, $V'=V_0$.
+If $p\ge16$ put $p'=\fl{(p-7)/3}$, $n'=2p'+10$, $E'=b^{p'}$ and $V'=2b^{p'+4}$. Below $K$ a step adds at most
+$D(p+4)+c_0$, and this is also a bound for fresh entries over $K$ by \eqref{fresh}. In both cases
+\begin{equation}\label{wordcond2}
+ D(p+4)+c_0\le E',\qquad b^p+(D(p+4)+c_0)b^{n'}<K,\qquad V'\le K .
+\end{equation}
+For $p\le15$ this is \eqref{wordcond}. For $p\ge16$ it holds since $p'\ge(p-9)/3$, $n'\le(2p+16)/3$ and $b\ge4$; the check
+\chk{words} verifies it for $16\le p\le200$ and beyond that it is immediate. So a track cannot exceed $K$ during the
+first word of length $b^{n'}$. On every later such word the clock prefix has digit sum at least one, which compensates
+$s(K)=1$. Hence the excess over $K$ is calm, with entries at most $E'$, and by the word data or by induction on $p$
+it is at most $V'\le K$. So all heights are at most $2K$.
+
+In the last $b^{p+5}$ clocks before $b^n$ the clock digit sum is at least $D(p+5)$, while a height below $3K$ has digit sum at
+most $D(p+4)+2$. So every height in this range decreases by at least $D-2-c_0\ge1$ per step. A height above $b^p$ at the
+beginning of this range drops below $b^p$ before its end, since $2K<b^{p+5}$, and the heights entering in this range stay
+at most $b^p$. This proves the end bound.
+\end{proof}
+
+\begin{cor}[Words, translated]\label{wordsT}
+Let $X\in\N$ and consider a track on words $[aB,(a+1)B)$, $B=b^N$, such that on each of them the coefficient
+$c+s(X)-s(a)$ and the phases make the excess over $X$ calm. If $N\ge2p+10$ and every entry of the excess is at most
+$b^p$, the excess is at most $2b^{p+4}$, and at most $b^p$ at the end of each word. With entries at most $E_0$ and
+$N\ge n_0$ the bounds are $V_0$ and $E_0$.
+\end{cor}
+
+We also use the following simple consequences. A height below $b^{n}$ increases by at most $Dn+c$ per step.
+In the last $b^{k}$ clocks before a multiple of $b^{n}$ with $n>k$ the clock digit sum is at least $D(n-k)$; this is the
+\emph{complementation} argument used to force a decrease near the end of a word.
+
+\section{Lower bounds on tracks}\label{lower}
+Lower bounds come from a moving boundary. A track that is ahead of its clock is compared with a boundary
+between the clock and the height. If it falls below the boundary, the deficit is controlled by a reverse
+comparison and disappears shortly after the clock reaches the boundary.
+
+\subsection{Boundaries and deficits}
+Put $A=b^2$.
+\begin{lem}\label{choose}
+Let $i<C\le x$ with $A\mid C$. There is $B$ of some order $m\ge2$ with $i<B\le x$, $B-i\le b^m$ and $s(x)\ge s(B)$.
+\end{lem}
+\begin{proof}
+The numbers $\fl{i/A}<\fl{x/A}$ differ. Let $m\ge2$ be the highest position where the digits of $i$ and $x$ differ,
+$\beta<\gamma$ these digits and $g$ the common part above. Take $B=b^m(bg+\beta+1)$. Then $s(x)\ge s(g)+\gamma\ge s(B)$.
+\end{proof}
+
+Consider an exact track of coefficient $c$ and a boundary $B$ of order $m$. For a height $x<B$ write $r=B-1-x$ for its
+\emph{deficit}. Let $0\le j,u<b^m$ and $0\le r<b^m$. By \eqref{digits},
+\begin{align}
+ r'&=F(r)-c-s(j)&&\text{for an input at clock }B-1-j,\label{before}\\
+ r'&=F(r)-Dm+1-c+s(u)&&\text{for an input at clock }B+u.\label{after}
+\end{align}
+If a step at clock $B-1-j$ from a height $x\ge B$ with $s(x)\ge s(B)$ falls below $B$, then
+\begin{equation}\label{fall}
+ r'\le Dm-2-c-s(j).
+\end{equation}
+
+\lead{Return data}
+Before the boundary, the deficits form a reverse comparison of coefficient $-c$ on the clock $j$ whose restarts are at most
+$Dm-2-c$. For an order $m\ge2$ we say that $(V_m,n_m)$ are \emph{return data} for the coefficient $c$ if
+$V_m<b^m$, if $V_m$ bounds this reverse comparison, and if every $r\le V_m$ becomes negative within $n_m$ steps of
+\eqref{after}, $u=0,1,\dots$. Return data bound every deficit that arises before the clock reaches $B$, and show that the
+boundary is regained by clock $B+n_m$.
+
+For small orders the check \chk{lower} computes $V_m$ as in Section~\ref{tools}: it reads a decreasing word of length
+$b^{\min(m,5)}$, which may be repeated because higher words have a positive prefix. For large orders we use a pivot.
+
+\begin{lem}[Large orders]\label{largeorder}
+Let $c\ge1$, $m\ge2$ and let $k$ be the number of digits of $Dm$. Then $b^k+\R_{1-c}(Dk)$ bounds the deficits before the boundary.
+\end{lem}
+\begin{proof}
+The restarts are below $K=b^k$, and $F(x)-c\le K+Dk$ for $x<K$. Lemma~\ref{pivot} with $L=Dk$ applies, and the coefficient
+above $K$ is $-c+s(K)=1-c$.
+\end{proof}
+
+Since $\R_{1-c}\le\R_0\le\R_1$, Lemma~\ref{poly}(a) gives $\R_{1-c}(Dk)\le2(bDk)^4$ once $Dk>X_0$. The deficits at clock $B$
+are then at most $V=b^k+2(bDk)^4$, and each step \eqref{after} lowers them by at least $Dm-1-D(k+4)\ge b^{k-1}-1-D(k+4)$
+while $u<b^2$. Therefore $n=b+3$ steps suffice as soon as
+\begin{equation}\label{largeineq}
+ b^k+2(bDk)^4<(b+3)\bigl(b^{k-1}-1-D(k+4)\bigr).
+\end{equation}
+The difference of the two sides grows by at least the factor $b$ when $k$ increases, so \eqref{largeineq} holds for all
+$k>80$ once it holds for $k=81$. The check \chk{lower} verifies it, and for $k\le80$ it computes $\R_{1-c}(Dk)$ and the recovery
+time directly, at the least order $m\ge12$ with $k$ digits; larger orders recover faster. For $2\le m<12$ it computes the
+return data exactly.
+
+\lead{Local data}
+Let $\Phi$ be a set of pairs $(\bar t,q)$ of a residue $\bar t$ modulo $A$ and a phase $q$ modulo $D$, closed under
+$(\bar t,q)\mapsto(\bar t+1,2q)$. A track has \emph{phases in} $\Phi$ if $(i\bmod A,q_i)\in\Phi$ at every clock $i$.
+A \emph{local state} is a pair $(t,z)$ of integers with $0\le t<A$, $z<A$ and $(t,\,t+1-c-z)\in\Phi$; it stands for the clock $C+t$
+and the height $C+z$, where $C$ is a multiple of $A$, and then $t+1-c-z$ is the phase of the track. The \emph{local rule of order} $m$ is
+\begin{equation}\label{local}
+ z'=\begin{cases}F(z)+c-s(t),&z\ge0,\\ z+Dm-1-s(-1-z)+c-s(t),&z<0,\end{cases}\qquad t'=t+1 .
+\end{equation}
+For $m=0$ the second line is not allowed. If $C$ is a multiple of $b^m$, the digit identities \eqref{digits} show that \eqref{local}
+is the step of the track as long as $-b^m<z<A$; for $z<0$ it is \eqref{after} with $r=-1-z$. A local state is \emph{good at order} $m$ if
+from it the local rule reaches a value at least $A$ by local clock $A$ and every value exceeds $-b^m$; at order $0$ no negative value
+may occur. The \emph{local data} for $c$ and $\Phi$, given return data and an integer $m_0\ge2$, are the following three statements.
+\begin{enumerate}\itemsep0pt
+\item[(L0)] A given set $\Sigma_0$ of local states with $t,z\ge0$ is good at order $0$.
+\item[(L1)] For $2\le m<m_0$ the states $(0,z)$ with $-1-V_m\le z<A$ are good at order $m$.
+\item[(L2)] The states $(t,z)$ with $t\le n^*$ and $0\le z<A$, where $n^*\ge n_m$ for all $m\ge m_0$, are good at order $m_0$, and
+every negative value in these runs is followed by a value at least $A$.
+\end{enumerate}
+Since the second line of \eqref{local} increases with $m$ and the runs of different orders agree up to the first negative value, (L2)
+implies that the same states are good at every order $m\ge m_0$.
+
+\begin{thm}[Aligned ascent]\label{ascent}
+Assume return data for all $m\ge2$ and local data with a set $\Sigma_0$. Let $E$ be a positive multiple of $A$. An exact track with phases
+in $\Phi$ which is at a clock $i\le E$ either
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] in a local state $(t,z)\in\Sigma_0$ with respect to a multiple $C$ of $A$, or
+\item[\textup{(b)}] with $i<C'\le x_i$ for some multiple $C'$ of $A$,
+\end{enumerate}
+reaches a height at least $E$ by clock $E$, and all its heights are nonnegative until then.
+\end{thm}
+\begin{proof}
+\lead{Return to a boundary}
+In case (b) choose $B$ by Lemma~\ref{choose}. If the next height is at least $B$, then either the clock has reached $B$ or we may choose
+again. If it falls below $B$, its deficit obeys \eqref{fall} and then \eqref{before}, so it stays at most $V_m$. If it becomes negative
+before clock $B$, the height is again above $B$ at a clock before $B$ and we choose again. Otherwise the clock reaches $B$ in the local
+state $(0,z)$ with $z\ge-1-V_m$ with respect to $B$. Each choice strictly increases the clock, and all boundaries considered satisfy
+$B+A\le E$ while $x<E$.
+
+\lead{One block of $A$ clocks}
+Let $C=B$ be such a boundary of order $m$, or $C$ as in (a). If $z\ge A$ at some local clock $t<A$, case (b) applies with $C'=C+A$. Otherwise
+the track follows \eqref{local} of order $m$, or of order $0$ in case (a). For $m<m_0$ use (L1). For $m\ge m_0$, by the return data the
+values are nonnegative from some local clock $t\le n_m\le n^*$ on, and from there (L2) applies. In all cases the height reaches $C+A$ by
+clock $C+A\le E$, without negative heights. If clock and height then both equal $C+A$, this is the state $(0,0)$ with respect to the
+boundary $C+A$, of order at least $2$; otherwise case (b) applies. Repeating, the clock increases strictly until the height reaches $E$.
+\end{proof}
+
+The check \chk{lower} establishes return data and local data with $m_0=12$ for each application below. It reports the number of local
+runs and the number of negative values met in them.
+
+\subsection{Recovery between a clock and a height boundary}
+The following variant has separate boundaries for the clock and the height.
+\begin{lem}[Recovery]\label{recover}
+Let $C,B$ be positive multiples of $b^m$, $m\ge2$, and let $\kappa,\lambda$ be integers with
+\[
+ s(B-1)+c\ge\max\bigl(s(C-1)+\kappa,\ s(C)+Dm+\lambda\bigr).
+\]
+Suppose that $V<b^m$ bounds the reverse comparison of coefficient $-\kappa$ with restarts at most $Dm$, that $s(r)\le S$
+for $0\le r\le V$, and that $V+nS+\sum_{u<n}s(u)<n(Dm+\lambda)$. Let an exact track of coefficient $c$ be at a height
+$x\ge B$ at a clock $C-1-j$ with $0\le j<b^m$ and $s(C-1)\le s(x)+c+Dm$. Then it has a height at least $B$ again at a
+clock at most $C+n$, after at least one step, and it is nonnegative meanwhile.
+\end{lem}
+\begin{proof}
+A first fall gives $r'\le s(C-1)-s(x)-c-1-s(j)\le Dm-1$. Before clock $C$ the deficits satisfy
+$r'=F(r)-(s(B-1)+c-s(C-1))-s(j)\le F(r)-\kappa-s(j)$, so they stay at most $V$. At clock $C+u$ they satisfy
+$r'\le F(r)-Dm-\lambda+s(u)$. After at most $n$ such steps the deficit is at most $V+nS+\sum_{u<n}s(u)-n(Dm+\lambda)<0$.
+\end{proof}
+
+\section{Prices of cells}\label{cells}
+Upper bounds over a long stretch of clocks, for coefficients above the calm range, come from a weighted count.
+Each step of a track pays a price that depends only on its clock. Crossing a spatial cell costs at least a
+fixed amount, weighted by the digits of the cell index. Comparing the two totals shows that a track cannot rise
+too fast through a range of heights in which most cells are \emph{good}.
+
+\subsection{Weights and good cells}
+Fix $0<r<1$ and put $w(n)=r^{s(n)}$ and $\Lambda=\sum_{d=0}^{D}r^d$, so that $\sum_{n<b^k}w(n)=\Lambda^k$.
+Heights are grouped into cells $[WA,W(A+1))$ of width $W=b^4$. Clocks are grouped into words of length $b^{k_m}$,
+$k_m\in\{2,3\}$. For an allowance $H\ge0$ the cell $A$ is \emph{good} if
+\begin{equation}\label{goodcell}
+ F(v)\le WA+s(A)+H\qquad\text{for all }v<WA .
+\end{equation}
+
+\begin{lem}[Good weight]\label{goodweight}
+Put $N_l=\#\{0\le y<b^l:\ Wy+s(y)\le D(l+4)-H-2\}$ and $\eta=\sum_{l\ge1}N_l\Lambda^{-l}$.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] The good cells $A<b^k$ have total weight at least $(1-\eta)\Lambda^k$.
+\item[\textup{(b)}] Let $k\ge40$ and $p<b^5$. The good cells $A=pb^k+y$ with $b^{k-12}\le y<b^k$ have total weight at least
+$(1-\eta-\Lambda^{-12})\,w(p)\Lambda^k$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Let $v<WA$ and let $l$ be the highest position where $\fl{v/W}$ and $A$ differ. Put $y=A\bmod b^l$. Then
+$\fl{v/W}<A-y$, so $v<W(A-y)$, and $s(v)\le s(A)-s(y)-1+Dl+4D$. Hence \eqref{goodcell} fails for $v$ only if
+$Wy+s(y)\le D(l+4)-H-2$. For each $l$ this restricts $A\bmod b^l$ to $N_l$ residues, each of weight at most one,
+so the cells with such a residue have total weight at most $N_l\Lambda^{k-l}$. This proves (a).
+In (b), a level $l\ge k$ cannot fail, because $y\ge b^{k-12}$ makes $Wy$ larger than $D(l+4)$ for $l<k+5$.
+The discarded suffixes $y<b^{k-12}$ have weight $w(p)\Lambda^{k-12}$.
+\end{proof}
+
+\subsection{The toll}
+Fix also a reference coefficient $c^\ast$, a \emph{half-price} $h_0$, a \emph{fee} $f$ and a \emph{skip constant}
+$\sigma$. A step of a track at clock $t$ pays $h_0r^{c^\ast-c}w(t)$ to the cell of its input and the same amount
+to the cell of its output. In the cell $A$ this amount equals $h_0r^{c^\ast-v}w(A)$, where $v=c+s(A)-s(t)$ is the
+local coefficient seen by the height $x-WA$.
+
+\lead{Cell certificate}
+A \emph{cell certificate} for the coefficient $c$ is the statement that every passage of a good cell, from an entry from
+below to the first height at least $W(A+1)$ with all intermediate heights in the cell, pays at least $f\,w(A)$
+in half-prices $\fl{h_0r^{c^\ast-v}}w(A)$ counted at the entry step, the exit step and twice at each intermediate step.
+Within one clock word of length $b^{k_m}$ the local coefficient is $v=b_0-s(t')$ with $t'$ the clock modulo $b^{k_m}$ and
+$b_0=c+s(A)-s(J)$ constant, $J$ the clock prefix. A certificate is a finite computation over all values of $b_0$, all
+phases and all local heights, grouped into bins at word boundaries; each base gives its own.
+
+\lead{Skipped cells}
+A single step may jump over several good cells. If a step at clock $t$ goes from below $WA'_1$ to at least $W(A'_n+1)$, the
+$k$-th skipped good cell $A$ from the top satisfies $s(A)-s(t)\ge Wk-H-c$ by \eqref{goodcell}. We require
+\begin{equation}\label{skip}
+ f\,r^{-H-c^\ast}\sum_{k\ge1}r^{Wk}\le\sigma .
+\end{equation}
+Then the fees of all skipped good cells of one step total at most $\sigma r^{c^\ast-c}w(t)$.
+
+\begin{prop}[Toll]\label{toll}
+Assume a cell certificate and \eqref{skip}. If a track of coefficient $c$ has $x_i<WA_0$ and $x_j\ge WA_1$, then
+\begin{equation}\label{tolleq}
+ f\sum_{\substack{A_0\le A<A_1\\ A\ \text{good}}}w(A)\ \le\ (2h_0+\sigma)\,r^{c^\ast-c}\sum_{t=i}^{j-1}w(t).
+\end{equation}
+\end{prop}
+\begin{proof}
+For each good cell $A$ with $A_0\le A<A_1$ consider the first height at least $W(A+1)$ and the last height below $WA$ before it.
+If they are not consecutive, the track passes the cell in the sense of the certificate and pays at least $fw(A)$ there. Distinct
+cells use disjoint half-prices, since a step pays one half to the cell of its input and one to the cell of its output.
+If they are consecutive the cell is skipped and \eqref{skip} applies.
+\end{proof}
+
+\subsection{Routes}\label{routesec}
+Let $c$ be fixed, let $k$ be large, and let $\pi=b^{k+4}=Wb^k$ and $\tau=b^{k+3}$ be the units of height and clock.
+Put $M(q)=\sum_{0\le n<q}w(n)$. For integers $X\le b^5$, $T\le b^6$ and an allowance $\epsilon$ consider the assertion
+$\mathcal B(X,T)$: every track of the family under consideration, entering at any clock with a height at most $X_0\pi+\epsilon$,
+has height at most $X\pi+\epsilon$ at all clocks $t\le T\tau$.
+
+\begin{lem}[Steps]\label{steps}
+Assume Proposition~\ref{toll} for the coefficient $c$, let $1-\eta-\Lambda^{-12}\ge g$, and let the calm family with the same phases
+and coefficient $c_0$ have word data. Suppose $\mathcal B(X,T)$, $X<Y$, $T\le Z$, and
+\begin{equation}\label{rate}
+ (2h_0+\sigma)\,r^{c^\ast-c}\bigl(\Lambda^{3}(M(Z)-M(T))+\Lambda^{-9}\bigr)\ <\ f\,g\,\bigl(M(Y)-M(X)\bigr).
+\end{equation}
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] The tracks stay below $Y\pi$ up to clock $Z\tau+b^{k-9}$.
+\item[\textup{(b)}] If moreover $U>Z$ and
+\begin{equation}\label{waitcond}
+ s(Z)\ge s(Y)+c-c_0-1,\qquad s(q)\ge s(Y)+c-c_0\quad(Z<q<U),
+\end{equation}
+and $\epsilon\ge2b^{p+4}$ with $p=\fl{(k-21)/2}$, then $\mathcal B(Y,U)$ holds. If $U\le Z$, $\mathcal B(Y,U)$ follows from (a).
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) At clock $T\tau$, or at a later entry, the height is at most $X\pi+\epsilon<W(Xb^k+b^{k-12})$ for large $k$. To reach $Y\pi$ the track
+crosses the good cells $A=pb^k+y$ with $X\le p<Y$ and $y\ge b^{k-12}$, whose weight is at least $g\Lambda^k(M(Y)-M(X))$ by
+Lemma~\ref{goodweight}. The clocks from $T\tau$ to $Z\tau+b^{k-9}$ have weight at most $\Lambda^{k+3}(M(Z)-M(T))+\Lambda^{k-9}$.
+Proposition~\ref{toll} contradicts \eqref{rate} after division by $\Lambda^k$.
+
+(b) After clock $Z\tau+b^{k-9}$ divide the clock into words of length $b^{k-9}$. Before $(Z+1)\tau$ their prefixes are
+$Zb^{12}+j$ with $j\ge1$, of digit sum at least $s(Z)+1$; later ones, up to $U\tau$, have digit sum at least $s(q)$ for the
+clock unit $q$ containing them. By \eqref{waitcond} the excess over $Y\pi$ has coefficient at most $c_0$ on each word, so it is calm.
+Its fresh entries are $O(k)$, and at clock $Z\tau+b^{k-9}$ it is absent by (a). Corollary~\ref{wordsT} with $N=k-9\ge2p+10$ bounds
+it by $2b^{p+4}\le\epsilon$.
+\end{proof}
+
+A \emph{route} is a finite list of such steps from $(X_0,0)$. Some routes also use a \emph{slide}, which applies a known bound
+of the coefficient $c-1$ to translated words. Slides are described where they are used. All routes are checked with
+exact integer arithmetic by the grid scripts of the respective bases.
+
+\section{Rows, blocks and placement}\label{rows}
+\subsection{Signed rows}
+Let $P=b^h$, $H=Dh$, $B=P^2$, and consider the map $T_d$ with local drift $d=P-H-a$ on a block $[0,B)$, where the
+\emph{coefficient} $a$ is a bounded integer. Write a position as
+\begin{equation}\label{row}
+ Z=(i+1)P-1-w,\qquad 0\le i<P,\quad -P\le w<P .
+\end{equation}
+We call $i$ the \emph{row} and $w$ the (signed) \emph{height}. Initially $i=0$ and $w=P-1-u$ for a start $0\le u\le P+H$. Put
+\begin{equation}\label{signed}
+ W=\begin{cases}
+ F(w)+a-s(i),&w\ge0,\\
+ w+H+a-s(-1-w)-s(i+1),&w<0.
+ \end{cases}
+\end{equation}
+In both cases $T_d(Z)=(i+2)P-1-W$: in the first case the suffix of $Z$ is $P-1-w$, of digit sum $H-s(w)$, and in the second
+the suffix is $-1-w$ and the prefix is $i+1$. If $W<P$ we \emph{advance} to $(i+1,W)$. If $W\ge P$ we \emph{repeat} the row and
+continue with $(i,W-P)$, which describes the same point. Since $P\equiv1$ and $H\equiv0\pmod D$,
+\begin{equation}\label{rowphase}
+ Z+d\equiv i+1-a-w\pmod D .
+\end{equation}
+So the phase of the height, as a track of coefficient $a$ on the clock $i$, is the shifted residue of $Z$. It doubles at every
+step, including repetitions. While the height is nonnegative and no row repeats, it is an exact track of coefficient $a$.
+
+\begin{lem}\label{rowfacts}
+Let $h$ be large and $|a|\le2D$, and suppose $-1-w\le H+3D$ initially.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] Negative heights satisfy $y=-1-w\le(1+1/b)H$. A height that becomes nonnegative from a negative one,
+or follows a repetition, is less than $H+a$. Repetitions occur only from $w\ge0$, and never twice in a row.
+\item[\textup{(b)}] If $w<0$ on a row $i<P-2$ and $8(s(i+1)+s(i+2)+2)\le H$, then the height is nonnegative on row $i+1$,
+or it is at least $H/4$ on row $i+2$.
+\item[\textup{(c)}] The first position beyond the block is $B+v$, where $v=-1-w$ if $w<0$ on row $P-1$, and otherwise
+$v=P-1-W$ with $W$ the output of row $P-1$. In particular $0\le v\le P+H$.
+\item[\textup{(d)}] Suppose that $w\ge J$ on some row, where $2H\le J\le P$ and $s(P-J)\le D$, and that no row repeats from then on
+up to a row $i\le P$. Then $w_i\ge J-2H$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For $w<0$ and $i\le P-2$, \eqref{signed} reads $y'=F(y)-a-s(P-2-i)$, a reverse comparison on the clock $P-2-i$; a nonnegative
+height gives $y'\le s(i)-a-1\le H$. Lemma~\ref{poly}(c) gives the first part of (a), and the rest is immediate from \eqref{signed}
+since $H+a<P-H$. In (b) the digit sums of $y$ and $y'$ are $O(\log h)$, so the first step gives $w'\ge-H/8-O(\log h)$, and if this
+is negative the next one adds at least $H-H/4$. For (c) insert $i=P-1$ into \eqref{row}. In (d) put $z=J-1-w$. Since
+$P-1-w=(P-J)+z$ we have $s(w)\ge H-s(P-J)-s(z)$, and with $s(i)=H-s(P-1-i)$,
+\[
+ z'\le F(z)+s(P-J)-a-s(P-1-i).
+\]
+This is a reverse comparison of bounded coefficient with first values below $H$, and Lemma~\ref{poly}(c) gives $z<2H$.
+\end{proof}
+
+\begin{lem}[Late repetitions]\label{late}
+Let the phases of a block belong to a calm family with coefficient $c_0$ and word data, and let $a=c_0+1+\beta$ with $\beta\ge1$.
+Put $Q=P/b$. If a row $i\ge\beta Q+P/b^8$ repeats, then no later row repeats, and the exit offset satisfies
+$v\le(1+1/b)H$ or $P\le v+b^{\fl{h/2}}$.
+\end{lem}
+\begin{proof}
+Divide the rows into words of length $b^{h-8}$. From the repeated row on, every prefix $\alpha<b^8$ satisfies
+$\alpha\ge\beta b^7+1$, so $s(\alpha)\ge\beta+1$. Thus every nonnegative portion is calm on these words, with entries at most $H+a$.
+Corollary~\ref{wordsT} with $p=\fl{h/2}-9$ keeps it below $2b^{p+4}<b^{\fl{h/2}}$. So no row repeats, and Lemma~\ref{rowfacts}(c)
+gives the bound on $v$.
+\end{proof}
+
+\subsection{Placement of consecutive blocks}
+We now place blocks with prescribed coefficients inside the orbit of an arbitrary start. Let $e$ be the external drift.
+Let $\ell$ be large and suppose $P=b^h$ and $d$ are integers determined by $\ell$ with $e<d<P/2$ and $d\equiv2-a_0\pmod D$.
+Let $a_0$ be an integer with $|a_0|\le D$.
+
+\begin{lem}[Placement]\label{placement}
+There are $\tau\ge1$ and $M$ such that, with $d_j=P-H-a_0-j$,
+\[
+ e+s(M-j)=d_j\quad(0\le j\le4),\qquad e+s(M+1)=d .
+\]
+Every permitted start below a prescribed bound, for $\ell$ large, enters the block $[(M-3)B,(M-2)B)$ at an offset at most $P+H$.
+\end{lem}
+\begin{proof}
+Choose $\tau$ with $d+D\tau+H+a_0=P+1$. It is an integer since $P\equiv1$ and $H\equiv0\pmod D$, and it is positive since $d<P/2$. Let $N$ have $d-e$ digits $1$ and put $M=Nb^\tau-1$. Then $s(M)=d-e-1+D\tau$,
+which gives the first identity for $j=0$, and lowering the last digit gives $j\le4$. Also $s(M+1)=s(N)=d-e$.
+A number below $MB$ has at most $d-e+\tau+2h$ digits, so a step is shorter than $B$; hence every orbit from below $(M-4)B$ enters
+the block of prefix $M-4$. There the local drift is $d_4$ and a suffix has digit sum at most $2H$, so the next block is entered
+at an offset at most $d_4+2H\le P+H$.
+\end{proof}
+
+The lifting identity $T_e(qB+t)=qB+T_{e+s(q)}(t)$ for $0\le t<B$ shows that on the block of prefix $M-j$ the map is $T_{d_j}$
+on the offsets, and on the block of prefix $M+1$ it is $T_d$. The shifted residue is preserved when we pass from one block to
+the next, since $B\equiv1\pmod D$ and the drift changes by the change of $s$ of the prefix. In the four blocks of prefix
+$M-3,\dots,M$ the coefficients are $a_0+3,a_0+2,a_0+1,a_0$.
+
+\section{Base four}\label{base4}
+In this section $b=4$, $s=s_4$, and we write $\lambda$ for the external drift $e$; the letter $e$ is used for a flag in $\{0,1\}$.
+We use base-four logarithms. The section follows the manuscript \texttt{base04/papers/BaseFour.tex} of this series with
+minor changes. Its finite checks are the tests of the program \texttt{checks/b4\_verify.py}, named in the text, and they
+are recomputed independently by \texttt{checks/b4\_crosscheck.py}.
+
+The two cycles of doubling modulo 3 are $\{0\}$ and $\{1,2\}$. A difference of nonzero residues never disappears if the
+iteration counts are equal. This is why an upper bound of three classes does not immediately give the theorem.
+
+\lead{Input from the ordinary clock}
+We use the base-four reduction in Sections 4--9 of the companion note
+\texttt{BeyondTernaryRivers.tex}~\cite{note02}, called Note 02 below. We give the exact
+form needed in Section~\ref{q-ordinary}. In particular, the proof does
+not assume that the last two classes of that construction meet.
+
+\lead{New clock}
+Set
+\[
+ \rho(i)=s(2i),\qquad L_n=4^n/2\quad(n\ge1),\qquad
+ G(x)=\max_{0\le a\le x} F(a).
+\]
+The clock comes from $s(q\cdot2\cdot4^k)=\rho(q)$.
+For $0\le i<L_n$ and $a\in\N$ the identities
+\begin{equation}\label{q-rho}
+ \rho(aL_n+i)=s(a)+\rho(i),\qquad
+ \rho(L_n-1-i)=3n-1-\rho(i)
+\end{equation}
+follow by separating the high digits and using $s(2i+1)=s(2i)+1$.
+Our local forward map is
+\begin{equation}\label{q-clock}
+ w_{i+1}=F(w_i)+c-\rho(i).
+\end{equation}
+At $c=1$ it has the solution $w_i=2i+1$. The phase
+\begin{equation}\label{q-phi}
+ \phi_i=(-1)^i(w_i-2i-1)\pmod3
+\end{equation}
+is constant along this recurrence. We prove that phase 2 is bounded
+after small entries. Phase 1, when at or above $2i+1$, forces an exit
+at the upper end of an appropriate interval. A deliberate repetition
+of a physical row changes phase 1 to phase 2.
+
+\subsection{Decreasing clocks}
+We give the bounds for the new clock explicitly. For $c\in\mathbb Z$
+let $R_c(H)$ bound the peak over all runs
+\[
+ x'\le F(x)+c-\rho(i),\qquad i=L_n-1,L_n-2,\ldots,0,
+\]
+over all $n\ge1$, with arbitrary entries or restarts at any time in
+$[0,H]$. Only nonnegative values are retained. We take the least
+such bound, including the initial values. The use of $G$ is valid
+for upper bounds even though $F$ is not monotone.
+
+\begin{lem}\label{q-reverse}
+The following rows give $R_c(768)\le U$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$c$ & $n$ & $B$ & $U$\\
+\midrule
+0 & 5 & 1052 & 1121\\
+1 & 5 & 1121 & 1538\\
+2 & 8 & 4648 & 6199\\
+3 & 9 & 22796 & 101478\\
+\bottomrule
+\end{tabular}
+\end{center}
+Also $R_6(768)\le4^{71}$ and
+\begin{equation}\label{q-huge}
+ R_6(X)\le4^{X/32}\qquad(X>4^{100}).
+\end{equation}
+\end{lem}
+\begin{proof}
+For each row the test \texttt{reverse} starts at $B$ and takes the
+decreasing word of length $L_n$, replacing every output by
+$\max(768,G(x)+c-\rho(i))$. It does so once at coefficient $c$
+and once at coefficient $c-1$. Both peaks are at most $U$ and the
+latter word ends at most at $B$. Every nonfinal block of length $L_n$
+has at least one extra unit of cost by \eqref{q-rho}. A shorter word
+is a suffix of this word.
+
+Here is a general coefficient bound. Suppose $H\le4^\ell$,
+$R_{c-1}(H)\le4^\ell$, $\ell\ge1$, $c\le7$. Put
+\[
+ n_0=\ce{3\ell/2}+4,\qquad h=n_0+\ce{\log(6n_0+8)} .
+\]
+Then $R_c(H)\le4^h$. Indeed for depths at most $n_0$ the first
+crossing is ruled out by $h\le2n_0$ and
+$H+(6n_0+7)L_{n_0}<4^h$. For $n\ge n_0$ any initial height
+at most $4^\ell$ at the beginning of the word of depth $n$
+must reach $[0,H]$ or terminate within $4^\ell$ steps.
+Before this return the cumulative increase in a prefix of length
+$u\le4^\ell$ is at most
+\[
+ (3\ell+c+1-3n)u+\sum_{j<u}\rho(j)
+ \le (9\ell/2+c+2-3n)u\le -3u .
+\]
+This also prevents a first violation of the height bound.
+For the middle inequality use
+$\rho(j)=s(\fl{j/2})+2(j\bmod2)$.
+Each digit of $\fl{j/2}$ has average at most $3/2$ on a prefix
+from zero, by splitting into complete periods and a partial period.
+The last summand averages at most 1.
+
+At depth $n+1$ the first three subwords of depth $n$ have coefficient
+at most $c-1$. After the initial decrease, the bound at $c-1$ applies
+to the rest of each such subword. Thus each passes at most $4^\ell$
+to its successor. In the final subword use the initial decrease and
+then the depth induction hypothesis at $c$. This proves the bound,
+including truncated runs.
+
+Starting with exponent 9 at coefficient 3, the next three exponents
+are $22,41,71$. For $Y\ge768$ and $p=\ce{\log Y}$ start at
+coefficient $-3p$, which never exceeds the floor $Y$.
+Beginning with exponent $\max(8,p)$, each increase of the coefficient
+multiplies the exponent by at most 4. Thus $R_7(Y)\le4^{Y^8}$ since
+$\max(8,p)4^{3p+7}\le Y^8$ for $p\ge5$ and $Y>4^{p-1}$.
+
+We will repeatedly use a translation by a positive pivot $P$.
+Above $P$ the excess has coefficient at most $c+s(P)$ by
+subadditivity, with injections at most $G(P-1)+c-P$ from below.
+Taking $P=4^p$, $p=\ce{\log X}$, gives
+\[
+ R_6(X)\le4X+R_7(\max(768,3p+6))
+ \le4X+4^{\max(768,3p+6)^8}\le4^{X/32}.
+\]
+For the last inequality use $\max(768,3p+6)^8+2<4^{p-1}/32$
+for $p\ge101$, first at 101 and then by the relative growth rates.
+\end{proof}
+
+The following consequence will be used in the signed construction.
+For $a=250$ and subsequently $a=4^r$ along the sequence beginning
+at 250, put $P=4^a$. At $a=250$ use
+$R_3(3a+6)\le101478$. At every subsequent scale,
+\begin{equation}\label{q-special}
+ R_3(3a+6)\le 3a+R_6(3r+6)\le 3a+a/2 .
+\end{equation}
+Use the pivot $3a$, of digit sum 3, with
+$G(3a-1)=3a+3r+1$. At $r=250$ use the exponent 71,
+and subsequently \eqref{q-huge}.
+
+\subsection{Bounded trajectories of phase 2}
+We allow nonnegative runs of \eqref{q-clock} to begin or restart at
+any time below a stated ceiling. A run ending upon a negative output
+imposes no later constraints. We allow all $c\le0$. At $c=1$ we
+require phase 2, including every restart, unless explicitly stated
+otherwise.
+
+\begin{lem}\label{q-forward}
+The following bounds hold.
+\begin{enumerate}
+\item With floor 40 and $c\le0$ the peak is at most 69 and the
+output at clock $L_n$ is at most 40 for $n\ge4$.
+\item With floor 96 the peak is at most 324 and the output at
+$L_n$ is at most 96 for $n\ge6$.
+\item With floor $4^p$, $p\ge4$, the peak is at most $4^{3p}$
+and the output at $L_n$ is at most $4^p$ for $n\ge6p+2$.
+\end{enumerate}
+All endpoint assertions concern runs present at that endpoint.
+\end{lem}
+\begin{proof}
+The check \texttt{forward} treats the first two assertions at depths
+4 and 6. It reintroduces all permitted inputs up to the floor at each
+step and propagates the reached states above it. At $c=1$ the entry
+condition is $w_i\equiv2i+2(i\bmod2)\bmod3$.
+For $c<-\max_{x\le H}s(x)$ nothing exceeds the floor $H$.
+For longer runs each subsequent block adds a positive cost by
+\eqref{q-rho}, so concatenation proves both assertions.
+
+For the third assertion it suffices to bound the peak.
+In the last $4^{3p}$ steps before $L_n$,
+$\rho(i)\ge3n-1-(9p+1)\ge9p+4$.
+Every state up to the peak has digit sum at most $9p$,
+so return follows, including late restarts.
+
+For the peak put $a=3p-1$ and take the pivot $P=4^a$.
+We use a depth $J$ with $4^p+(3a+1)L_J<P$, so the pivot cannot be
+reached before $L_J$. For $i\ge L_J$ write $2i=d4^j+2u$ with
+$j\ge J$, $1\le d\le3$, $0\le u<L_j$. While $0\le z=w-P<P$,
+\[
+ z'=F(z)+c+1-s(d)-\rho(u).
+\]
+Crossings from below inject at most $3a+1$. The new coefficient is
+at most 1. Equality requires $c=1$, $d=1$, and the phase of $z$
+at $u$ is still 2 because $P\equiv4^j\bmod3$ and $L_j$ is even.
+
+For $4\le p\le10$ take $J=6$. Injections are at most 96, so the
+second assertion bounds the excess by 324 and returns it to 96
+at each block end, if present. For $p\ge11$ take
+\[
+ q=\ce{\log(3a+2)},\qquad J=a-q .
+\]
+Then $4\le q<p$ and $J\ge6q+2$. For $11\le p\le28$ use $q=4$.
+For $p\ge29$ use $7(1+\log(9p))\le3p-3$.
+The initial inequality holds since $(3a+1)L_J<P/2$.
+Strong induction gives peak $4^{3q}$ for the excess and return to
+$4^q$ after each block. In both cases the excess is below $P$,
+so the digit identities were valid throughout, and the required
+peak bound follows.
+\end{proof}
+
+\lead{Late entry without a phase restriction}
+For \eqref{q-clock} at $c=1$, entry at any $i\ge L_J$ into the floor of
+one of the preceding bounds gives the corresponding peak, provided
+$J$ is a return depth. Indeed the translated coefficient on
+$2i=d4^j+2u$ is $1-s(d)\le0$. The first partial block and subsequent
+full blocks give the claim. A short extension with floor 24 will
+also be useful. For $64\le i<128$ the check \texttt{forward} gives
+a peak at most 69 and return to 40 at 128, permitting continuation
+with the first assertion of Lemma~\ref{q-forward}.
+
+\subsection{Upper exit of phase 1}
+It is helpful to use the odd clock $t=2i+1$, writing $w(t)$ for $w_i$.
+At $c=1$ equation \eqref{q-clock} becomes
+\begin{equation}\label{q-odd}
+ w(t+2)=F(w(t))+2-s(t).
+\end{equation}
+A checkpoint means $w(t)\ge t$.
+
+\begin{lem}\label{q-return}
+Let $E=d4^n$, $d\in\{1,2,3\}$ and $n\ge1$. From any phase-1
+checkpoint with $t\le w(t)<E$, the rule \eqref{q-odd} exits $[0,E)$
+through its upper end by odd clock $E-1$.
+\end{lem}
+\begin{proof}
+Phase 1 excludes $w(t)=t$. At a strict checkpoint let $k$ be the
+highest differing digit position and put $L=4^k$. Write
+\[
+ \begin{gathered}
+ t=C-u,\quad w(t)=C+z,\quad C=C_0+d'L,\quad 4L\mid C_0,\\
+ 1\le d'\le3,\qquad 1\le u\le L,\qquad 0\le z<(4-d')L .
+ \end{gathered}
+\]
+Here $C+L\le E$. A step that retains the checkpoint is nonnegative.
+At $k=0$ the step always does so. For $k>0$, $u$ is odd.
+At a first loss of the checkpoint write $r=C-w$.
+By digit complementation the first new value is
+\begin{equation}\label{q-cliff}
+ r'=3k-3-F(z)-s(u-1).
+\end{equation}
+Loss means $r'>u-2$, so $u,z\le3k$. In particular the entry is local.
+For $1\le k\le7$ the check \texttt{small\_carries} takes all local
+possibilities, subtracting $C_0$ from both coordinates. It uses the
+phase in \eqref{q-phi}. All 162 losses recover before $C+L$,
+without leaving the common high prefix during the comparison.
+
+\lead{Before the boundary}
+Let $k\ge8$. Until recovery, at subsequent clocks $t=C-u<C$
+the rule is
+\begin{equation}\label{q-displace}
+ r'=F(r-1)-1-\rho((u-1)/2).
+\end{equation}
+We claim that $r\le6k$ in this part and that if lag persists at
+$C+1$, at most two more steps are needed to give $r\le0$ or recovery.
+At clocks $C+j$, $j=1,3$, while $r>0$ the update is
+\begin{equation}\label{q-after}
+ r'=F(r-1)-3k+s(j).
+\end{equation}
+
+For $8\le k<16384$ group the integers in consecutive intervals
+$[l,h]$ with $h=\min(16383,l+\fl{l/8})$. Start $R=0$ and read
+$j=\fl{(3h-1)/2},\ldots,0$. Use
+\[
+ R'=\max\{3h-3,G(\max(R-1,0))-1\}-\rho(j).
+\]
+This permits \eqref{q-cliff} at any input and otherwise dominates
+\eqref{q-displace}. The test \texttt{carry\_groups} checks all 61
+intervals. Every peak is at most $6l$ and for the final $R>0$,
+\[
+ B_1=G(R-1)-3l+1,\qquad G(\max(B_1-1,0))-3l+3\le0 .
+\]
+These are exactly the two estimates needed in \eqref{q-after}.
+
+For $k\ge16384$ put $q=\fl{\log(3k/2)}$,
+$P=4^q\ce{3k/4^q}$. We have $3k\le P\le9k/2$ and $s(P)\le4$.
+The variable $r-1$ has coefficient $-2$ in \eqref{q-displace}.
+Its starting value after loss is at most $3k$. Translation at $P$
+therefore gives
+\[
+ r\le P+1+R_2(3(q+2))\le 5k .
+\]
+Indeed $G(P-1)\le P-1+3(q+2)$. If $Y=3(q+2)\le768$
+use $6199+1<k/2$. Otherwise $q\ge255$. For $Y\le4^{100}$
+use a power-of-four pivot at $4^{\ce{\log Y}}$, giving
+$R_2(Y)\le4Y+R_3(768)\le4Y+101478$.
+For larger $Y$ use \eqref{q-huge}. Either bound plus 1 is less than
+$k/2$ since $2\cdot4^q\le3k$.
+Now $s(r-1)\le3\ce{\log(5k)}<k/4$. Two steps of \eqref{q-after}
+give the claim, as $s(j)\le3$. These estimates keep the local
+calculation within distance $6k<L$ on the left of the boundary.
+
+\lead{Small displacements on the right}
+At $t=C+j$ with $j=1,3,5$ suppose $r\le0$ but lag persists.
+Write $x=-r$. Phase 1 and $0\le x<j$ leave precisely
+\[
+ (j,x)=(3,2),(5,0),(5,3).
+\]
+On the right of $C$, use \eqref{q-odd} on the pair $(j,x)$.
+The first and third pairs reach $(19,21)$, and the second reaches
+$(9,-2)$ by the check \texttt{local\_repairs}.
+From the last pair \eqref{q-after} with $j=9$ gives
+$r'=5-3k\le-11$, so the next state is a checkpoint.
+All the local steps are valid as $k\ge8$, and any overshoot at a
+recovery from the left is at most $3k$. Thus a lost checkpoint always
+has a strictly later checkpoint before the end of the local block.
+The last possible odd clock $E-1$ cannot be a checkpoint still
+strictly below $E$ in phase 1. This proves the exit assertion.
+\end{proof}
+
+\subsection{A bound at the end of a lagging interval}
+\begin{lem}\label{q-cap}
+Let $N=4^n$, $n\ge6$, $P=qN$, where $q>0$ has only nonzero digits.
+Consider a nonnegative run of \eqref{q-odd} with
+$w(t)<t$ at all inputs $t=P+1,P+3,\ldots,P+N-1$.
+Then
+\[
+ w(P+N+1)\le P+5N/8.
+\]
+\end{lem}
+\begin{proof}
+We have $G(P-1)=P-2+s(q)+3n$. The final block achieves the
+displayed value at its endpoint. For an earlier prefix $q-d$,
+$d\ge2$, deleting the bottom $\ce{\log(d+1)}$ digits leaves
+the upper prefix unchanged or decreased by one. The latter
+cannot increase its digit sum since the digits of $q$ are nonzero.
+The possible gain $3\ce{\log(d+1)}+1$ is covered by $(d-1)N$.
+
+At depth 6 put $x_i=w(P+2i+1)-P$. While nonnegative this follows
+\eqref{q-clock} with $c=1$, and $x_i<2i+1$. A crossing from below
+injects at most $3n-1-\rho(i)$. The initial $x_0$ is at most zero.
+The test \texttt{cap} allows entries up to 21 subject to the same
+strict lag and gives endpoint at most 8, handling final injections
+as well.
+
+For induction let $C=P+N/2$. On the quarter-block ending at $C$,
+with prefix $4q+1$, we get $w(C+1)\le C-3N/32$.
+Before the first crossing of $C$ the increase is at most $3n+1$
+when the input is at least $P$. From below $P$ the output
+is at most $P+3n$. Thus the first crossing has local index
+\[
+ i\ge\frac{3N}{32(3n+1)},\qquad t=C+2i+1 .
+\]
+Every crossing excess is at most $3n$ by the same last-block
+maximum at $C$ with prefix $4q+2$. Each run above $C$ again uses
+\eqref{q-clock} at coefficient 1 in this local index.
+
+For $n=7$ the delay exceeds 64. Use the short extension with floor 24,
+then the late-entry bound with floor 40. For $8\le n\le13$ use
+floor 40 directly, since the delay exceeds $L_4$. For $14\le n\le31$
+use floor 96 and depth 6. For $n\ge32$ put $p=\ce{\log(3n+1)}$.
+We have $n\ge7p+4$, directly for $32\le n\le85$ with $p=4$,
+and for larger $n$ by $n\ge7(1+\log(3n+1))+4$.
+The delay is therefore at least $L_{6p+2}$.
+In each case the peak of the excess is less than $N/8$,
+as required.
+\end{proof}
+
+\subsection{Synchronizing a single signed phase}
+For $K\in\N$ put
+\[
+ U(K)=4^{\fl{K/6}},\qquad W(K)=4^{\fl{2K/27}}.
+\]
+Read $t=U(K),\ldots,1$ and write $y'$ for the next state, at $t-1$.
+Our second signed recurrence is
+\begin{equation}\label{q-signed}
+ y'=
+ \begin{cases}
+ F(y)-\rho(t-1) & y\ge0,\\
+ y+K-s(-1-y)-\rho(t-1+e) & y<0 ,
+ \end{cases}
+ \qquad e\in\{0,1\}.
+\end{equation}
+For $K+1-2e\equiv0\bmod3$ the phase
+\begin{equation}\label{q-chi}
+ \chi_t(y)=(-1)^t(1-2t+y)\pmod3
+\end{equation}
+is preserved on both branches, by substituting $s(x)\equiv x$.
+Let $\mathcal Q_e(K)$ mean that the states $|y|\le W(K)$ with
+$\chi_{U(K)}(y)=2$ all have the same output at time zero.
+
+\begin{prop}\label{q-signedprop}
+Define $a_0=250$, $a_{r+1}=4^{a_r}$.
+Then $\mathcal Q_0(3a_r-1)$ and $\mathcal Q_1(3a_{r+1}-2)$
+hold for every $r\ge0$.
+\end{prop}
+
+\lead{Initial reduction}
+All parameters here are at least 749 and congruent to 4 or 5
+modulo 6. Both costs are at most $K/2$ for the entire word.
+Indeed $s(2t)\le3p$ for $0\le t\le4^p$, $p=\fl{K/6}\ge1$.
+For the first $4^{\fl{K/12}}$ steps, the cost on the positive side
+is at least $K/4-3$ by complementation.
+While entering $[-K/2,K)$ from $[-W(K),W(K)]$ the state digit sum is
+at most $2K/9$. Thus a positive input at least $K$ decreases by
+at least $K/64$, and a negative input increases by at least $K/4$.
+There is time to enter since
+$1+64W(K)/K<4^{\fl{K/12}}$. Neither sign can jump over the interval,
+which is invariant during this part. The lower bound $-K/2$ remains
+valid thereafter since negative inputs above it increase.
+
+\lead{Base}
+At $K=749$, $e=0$ the upper bound after initial reduction is
+$R_0(768)\le1121$. Every negative input gives an output below $K$.
+In the check \texttt{seed} the 498 integers $y\in[-374,1121]$ with
+$\chi_{16384}(y)=2$ all give $735$ at $t=10354$.
+This proves the first assertion at $r=0$.
+
+\subsubsection{The two parameters above a smaller one}
+Assume $\mathcal Q_0(3a-1)$, where $a=a_r$. Put
+\[
+ P=4^a,\quad M=3P,\quad
+ (K,e)=(M-1,0)\ \text{or}\ (M-2,1),\quad \delta=M-K.
+\]
+Write $z=y-M$ and $v=M-1-y=-1-z$.
+
+\lead{Bounds outside the central interval}
+When $0\le z<P$ the update of $z$ is $F(z)+3-\rho(t-1)$.
+A crossing from $0\le y<M$ injects at most $3a+1$ by $G(M-1)$,
+and from $y<0$ the output is below $M$. After the initial reduction
+we may therefore bound $z$ by $R_3(3a+6)$. Both bounds in
+\eqref{q-special} and the base bound $101478$ are below $P$.
+For $1\le t\le9P/2$ we have $y\ge-3a-6$.
+In fact in the preceding update a negative state at least $-K/2$
+becomes positive, while an input on the other branch can only
+fall by the clock cost. All costs here and one step earlier are
+at most $3a+6$.
+
+\lead{Preparation on $9P/2\ge t>4P$}
+Write $t=9P/2-i$, $0\le i<P/2$. We have
+$\rho(t-1)=3a+1-\rho(i)$. For $0\le y<P$ the variable
+$x=P-1-y$ obeys
+\[
+ x'=F(x)+1-\rho(i),\qquad (-1)^i(x-2i-1)\equiv1\pmod3 .
+\]
+The phase follows from \eqref{q-chi} since $9P/2$ is even.
+A fresh entry from $y\ge P$ has $x'\le3a+1$.
+A negative input resets $y$ above $P$.
+
+We claim that at $t=4P$,
+\begin{equation}\label{q-prepared}
+ y\ge P/32 .
+\end{equation}
+The last cost is 2 and the required phase gives $y\equiv0\bmod3$,
+so $y\ge0$. If $y<P$ at the endpoint, consider the final
+uninterrupted run in $[0,P)$, in coordinate $x$.
+It cannot have a checkpoint by Lemma~\ref{q-return} at $E=P$.
+If present throughout its last quarter in the odd clock,
+Lemma~\ref{q-cap} at prefix 3 and length $P/4$ gives
+$x\le P-3P/32$. Otherwise the final entry has $x\le3a+1$
+and is late. With
+\[
+ p=\ce{\log(9a)},\qquad H=4^p,\qquad J=L_{6p+2}
+\]
+its peak is at most $H^3$ by Lemma~\ref{q-forward} and late entry.
+Either bound gives \eqref{q-prepared}. We use
+\begin{equation}\label{q-sizes}
+ H^3<P/64,\qquad (J+12)(3a+6)<P/32,\qquad
+ 1+H^9\le W(3a-1).
+\end{equation}
+At $a=250$ use $p=6$ and $\fl{2(3a-1)/27}=55$.
+For larger scales, $a\ge4^{250}$ and $H<36a$ give these inequalities.
+Here $t$ in the cap lemma is the odd clock $2i+1$, while $t$ in
+\eqref{q-prepared} denotes the decreasing signed clock.
+
+For $a=250$ we need a sharper positive bound at this same clock.
+On this preparation interval the excess $z$ has coefficient 1
+in a decreasing word of length $P/2$, because the clock prefix 8
+has digit sum 2. During the first $4^8$ steps
+$\rho(t-1)\ge3a+1-24$ and $s(z)\le27$ while $0\le z\le101478$.
+Thus within these steps the excess drops below 768 or leaves the
+nonnegative side. From any subsequent injection the bound $R_1(768)$
+applies. Consequently
+\begin{equation}\label{q-shortz}
+ z\le1538\qquad(a=250,\ t=4P).
+\end{equation}
+
+\subsubsection{One active word with an odd clock}
+Read $t=4P-i$, $0\le i<M/2$. The leading digits of $2t-2$ in
+units of $P$ are successively $7,6,5$, with digit sums $4,3,2$.
+Since $2i$ is even, throughout this word
+$\rho(t-1)=3a+3-\rho(i)$. For $0\le v<M$ we have
+$s(M-1-v)=3a+2-s(v)$. The three updates are therefore
+\begin{align}
+ 0\le v<M &: \quad v'=F(v)+1-\rho(i),\label{q-interior}\\
+ z\ge0 &: \quad z'=F(z)-3a+\rho(i),\label{q-over}\\
+ y<0 &: \quad v'=\delta+F(-1-y)+\rho(t-1+e).\label{q-reset}
+\end{align}
+Also $(-1)^i(v-2i-1)\equiv1\bmod3$ by \eqref{q-chi}.
+Both a reset and any nonnegative entry of $v$ from \eqref{q-over}
+are at most $9a$.
+
+From an interior start \eqref{q-prepared} gives $v\le M-P/32-1$.
+Phase 1 gives $v\ge2$, so Lemma~\ref{q-return} at $E=M$ forces
+an upper exit. It cannot occur before $J$ by \eqref{q-sizes}, since
+the increase is at most $3a+3$.
+
+If $z\ge0$ at the start, the first nonnegative entry of $v$ is
+by $i=3$. At $a=250$ use \eqref{q-shortz} and note that each of
+the first three updates decreases a surviving $z$ by at least
+$750-18-2$. At larger $a$ use \eqref{q-special} and
+$s(z)\le3\ce{\log(4a)}$ to get entry within two steps.
+The entering $v$ is at most $3a$. If below the diagonal at this
+entry, it gives one of the same small pairs $(3,2),(5,0),(5,3)$
+in odd clock and value, or a subdiagonal pair at clock 7.
+At clock 7 these are $(7,0),(7,3),(7,6)$.
+For clarity, the small continuations are
+\[
+\begin{array}{c|c}
+\text{entry} & \text{checkpoint or negative exit}\\ \hline
+(3,2),(5,3),(7,6) & (19,21)\\
+(5,0),(7,0) & (9,-2)\\
+(7,3) & (21,-2).
+\end{array}
+\]
+A negative exit $v=-2$ means $z=1$, so \eqref{q-over} at the next
+step immediately produces a checkpoint between $3a-15$ and $3a$.
+In all cases a checkpoint is available by $i=11$. Again the upper
+exit is late by \eqref{q-sizes}.
+
+An upper exit gives $y<0$. If it is not the final update of this word,
+\eqref{q-reset} gives a late small entry. The late-entry estimate,
+allowing further entries from \eqref{q-over}, bounds any subsequent
+nonnegative $v$ in the interior by $H^3$. Thus at $t=5P/2$ either
+$y<0$ or $v\le H^3$.
+
+\subsubsection{The smaller signed clock}
+For the rest of the descent, the negative exception $y<0$ at
+$t=5P/2$ first gives \eqref{q-reset}. Otherwise use $-P\le z<P$.
+Since $y=M+z$ is now positive, the exact updates are
+\[
+ z'=\begin{cases}
+ F(z)+3-\rho(t-1) & z\ge0,\\
+ z+3a+2-s(-1-z)-\rho(t-1) & z<0.
+ \end{cases}
+\]
+Put $t=(q+1)P/2-i$ with $q=4,3,2,1,0$ and $0\le i<P/2$.
+While $z<0$, $v=-1-z$ follows
+\[
+ v'=F(v)+s(q)-3-\rho(i).
+\]
+All five coefficients are nonpositive. Each new nonnegative
+entry is at most $9a$. Use Lemma~\ref{q-forward} with floor $H^3$
+and peak $H^9$, returning at the end of each block since
+$a\ge18p+2$. Together with the positive bounds these estimates
+justify the coordinates by first crossing.
+
+At $t=3P/2+u$, $U(3a-1)\ge u\ge1$, the cost is
+$3+\rho(u-1)$ because $U(3a-1)<P/2$. This is exactly
+\eqref{q-signed} on $z$ at parameter $3a-1$ with $e=0$.
+The phase is unchanged as $3P/2$ is even and $3P$ is a multiple
+of three. At the beginning of the copy $|z|\le W(3a-1)$
+by \eqref{q-sizes}, \eqref{q-special} and the base bound $101478$.
+The induction hypothesis identifies all these trajectories.
+The subsequent deterministic updates preserve agreement,
+proving both assertions of Proposition~\ref{q-signedprop}.\hfill$\square$
+
+\subsection{One more step for one of the two phases}
+Take $h=4^a$ with $a=a_r$ as in Proposition~\ref{q-signedprop}, at
+an arbitrarily large scale. Put
+\[
+ k=h-1,\qquad B=2\cdot4^k,\qquad d=B-3k-2,\qquad K=3k+1=3h-2 .
+\]
+In particular $d\equiv0\bmod3$. The following is the key local result.
+
+\begin{prop}\label{q-local}
+All $T_d$-starts in $[0,7h/2]$ that are nonzero modulo 3 visit a
+common point below $2B^2$. Starts congruent to 1 take $B+1$ steps
+to this point, and starts congruent to 2 take $B$.
+\end{prop}
+\begin{proof}
+Represent the current position by $qB+y$. For $0\le y<B$
+the high digit of $y$ at position $k$ is 0 or 1, so it can be
+added without carry to the even units digit of $2q$. Hence
+\[
+ s(qB+y)=\rho(q)+s(y),\qquad s(B-1-y)=3k+1-s(y).
+\]
+A step from $qB+y$ to $(q+1)B+y'$ is given by
+\begin{align}
+ 0\le y<B &: \quad y'=F(y)+\rho(q)-3k-2,\label{q-physpos}\\
+ -B\le y<0 &: \quad y'=y+\rho(q-1)-1-s(-1-y)\qquad(q\ge1).\label{q-physneg}
+\end{align}
+For $0\le q<B$ put $t=B-q$. We have
+$\rho(q)+\rho(t-1)=3k+2$ by \eqref{q-rho}, since $B=L_{k+1}$.
+Likewise $\rho(q-1)+\rho(t)=3k+2$ for $q\ge1$.
+Thus these are precisely \eqref{q-signed} with $K=3k+1,e=1$
+whenever the row advances by one.
+
+On the negative side set $w=-1-y$ and $i=q-1$.
+Then $w'=F(w)+1-\rho(i)$. At a position $X=qB+y$ the phase is
+\begin{equation}\label{q-physicalphase}
+ \phi_i=(-1)^q X=\chi_{B-q}(y)\pmod3 .
+\end{equation}
+Indeed $w-2i-1=-y-2q\equiv-X$, $B$ is even and
+$1-2B\equiv0\bmod3$. The same formula for the rightmost two
+terms holds on either sign. Before any repeated row,
+$(-1)^q X$ is the initial residue since $d\equiv0$.
+
+\lead{Entry}
+From $X=x\in[0,7h/2]$, the first output $y_1$ is at most
+$k/2+O(\log k)$. If nonnegative, it gives
+$y_2=F(y_1)-3k<0$. The first negative coordinate therefore has
+$0\le w\le3k+1$ at $i=0$ or 1. In the second case
+$w=3k-1-F(y_1)>3$ for large $k$. In the first case,
+if the phase is 1, then $w\equiv2\bmod3$, so $w\ge2$.
+Thus the first negative entry of phase 1 is a checkpoint.
+
+\lead{Phase 1}
+Lemma~\ref{q-return} with $E=B$ forces an upper exit by $i=B/2-1$.
+If $w'\ge B$ use the identity
+\[
+ (q+1)B-1-w'=qB-1-(w'-B).
+\]
+The row $q$ is repeated, with new negative-coordinate magnitude
+$0\le w'-B\le3k+1$. The number of actual steps is now one more
+than the row number. The residue of $X$ doubled in this update but
+the row did not change. By \eqref{q-physicalphase} the new phase is 2.
+
+\lead{Phase 2}
+This case covers the other starts from their first negative entry,
+as well as the starts that have just repeated a row. From now on
+no further row can be repeated or skipped. In fact, every entry
+of $w$ from \eqref{q-physpos} is at most $3k+1$. For
+$p=\ce{\log(4h)}$ and $H=4^p$, Lemma~\ref{q-forward} at phase 2
+bounds $w$ by $H^3$. A return to $y\ge0$ gives at most $3k+2$.
+Then \eqref{q-physpos} in decreasing clock form bounds the positive
+coordinate by $R_0(3k+2)$. The pivot $3h$ gives
+\[
+ R_0(3k+2)\le3h+R_3(3a+6)<4h
+\]
+by Lemma~\ref{q-reverse} and \eqref{q-special}. These polynomial bounds
+are below both $B-1$ and $W(K)-1$ for large $h$, which validates
+the formulas.
+
+At row $B-U(K)$ the repetition, if any, is already past since
+$U(K)<B/2$. Every state is in the input range of $\mathcal Q_1(K)$
+and has phase 2. Proposition~\ref{q-signedprop} gives the common value
+at row $B$. Its physical position is below $B^2+B<2B^2$.
+The step counts are as stated.
+\end{proof}
+
+\lead{A small example of the timing}
+Take $k=4$, $h=5$, $B=512$ and $d=498$. Direct iteration gives
+\[
+ T_{498}^{513}(1)=T_{498}^{512}(2)=262151=B^2+7.
+\]
+In fact the same point works for all $1\le x\le17$ not divisible
+by 3, with 513 steps for residue 1 and 512 for residue 2.
+This illustrates only the local timing. The exponent $h=5$ is
+outside the scale sequence in the proof. The assertion is checked
+separately in \texttt{example} and is not used in the argument.
+
+\subsection{Putting the two constructions together}\label{q-ordinary}
+Set $A=4^h=2B$, $c=A-3h-1$, $d_0=c-1$.
+The ordinary rows have width $A$, the new rows width $B$.
+We use the following version of the ordinary-clock reduction.
+
+\begin{lem}[Input from Note 02]\label{q-ordinaryinput}
+Let $\lambda\ge0$ be fixed and let $P>0$ have digit sum
+$d_0-\lambda$ and at most $2d_0$ digits. Set
+$N=16PA^2$, $X=N+5A^2$. At all sufficiently large scales from
+Proposition~\ref{q-signedprop}, every permitted $T_\lambda$-start
+at most $N$ meets at least one of $X,X+1,X+2$. The shifted
+residues of these three representatives are respectively $1,2,0$.
+\end{lem}
+\begin{proof}
+Here are the hypotheses needed to apply the earlier reduction.
+The first crossing of $N=P4^{2h+2}$ has overshoot at most
+$3(2d_0+2h+2)+\lambda<3A^2$. Inside the suffix of width
+$16A^2$ the map is $T_{d_0}$ on the local coordinate.
+Sections 7--8 of Note 02 send every start in $[0,3A^2]$
+to the band around $5A^2$ and then, in $A$ additional updates,
+to at most three positions below $7A^2$. This last bound on the
+number of outputs holds on the entire band, including the three
+artificial offsets $0,1,2$. Those three outputs must be distinct
+since equal-time differences double modulo 3. They exhaust the
+outputs, proving the first assertion after translation by $N$.
+Finally $X+\lambda\equiv d_0+5\equiv1\bmod3$.
+This is the proof of the single-pair corollary of Note 02 with
+a variable prefix and a fixed external drift.
+\end{proof}
+
+\begin{lem}\label{q-ordinaryrun}
+Suppose an interval of width $A^2$ has effective drift $c+\epsilon$,
+where $1\le\epsilon\le5$. Starting at a local offset $0\le x\le7h/2$,
+after exactly $A$ updates the position is $A^2+y$ with
+$0\le y\le7h/2$. All the earlier inputs lie in this interval.
+\end{lem}
+\begin{proof}
+Use coordinates $qA+y$ with $0\le q<A$. A step to the next row gives
+\[
+ y'=\begin{cases}
+ F(y)+\epsilon-1-s(A-1-q) & y\ge0,\\
+ y+s(q-1)+\epsilon-1-s(-1-y)&y<0 .
+ \end{cases}
+\]
+The second formula is used only from $q\ge1$.
+A negative entry has $w=-1-y\le3h$. On the negative side
+$w'=F(w)-s(q-1)-(\epsilon-1)$.
+The ordinary forward lemma of Note 02, Section 4.2, gives peak $H^3$
+with $H=4^{\ce{\log(4h)}}$. A return to $y\ge0$ gives $y\le3h+4$.
+
+The first output if nonnegative is at most $3h+4$, since
+$s(x)\le3(a+1)$ on $[0,7h/2]$. Compare the excess above $3h$
+with the ordinary reverse bound of Note 02, Section 2. Its coefficient
+is $\epsilon+2\le7$ because $s(3h)=3$. Entries from below are
+at most $3a+5$ since $G(3h-1)=3h+3a+1$. For every fixed coefficient
+the ordinary reverse bound at floor $3a+6$ is $3a+o(a)<h/2$.
+This proves the upper bound and justifies the coordinates on all rows.
+
+In the last $H^4$ rows, $s(q-1)\ge3h-3\ce{\log(H^4+2)}$.
+The negative variable $w$ therefore decreases by at least $h$
+per step for large $h$. A surviving run from the beginning of this
+part must end. Each new negative entry there has magnitude at most
+$1+3\ce{\log(H^4+2)}$ by the first formula, so it ends on the next
+step. A nonnegative input cannot give a negative last output since
+$\epsilon\ge1$. This proves the endpoint assertion. The bounds
+$-A<y<A$ ensure all inputs belong to the indicated interval.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{zero} and~\ref{nonzero} for $b=4$]
+Choose a sufficiently large scale for $\lambda$, so $d>\lambda$.
+Let $U$ be the base-four repunit with $d-\lambda$ digits 1. Set
+\begin{equation}\label{q-choice}
+ \tau=\frac{c-d+3}{3}=\frac{B+1}{3},\qquad
+ R=U4^\tau,\qquad V=R-3,\qquad P=(V-1)/4.
+\end{equation}
+The exponent is an integer since $B\equiv2\bmod3$. Now
+\[
+ s(V)=d-\lambda-1+(3\tau-2)=c-\lambda,\qquad
+ s(P)=s(V-1)=c-1-\lambda .
+\]
+Here $V$ has units digit 1, so $4P=V-1$ and appending the zero
+digit preserves the digit sum. The length of $P$ is at most
+$d-\lambda+\tau\le2d_0$, so Lemma~\ref{q-ordinaryinput} applies.
+Its two nonzero representatives are $X=(16P+5)A^2=(4V+1)A^2$ and $X+1$.
+
+Advance them through the eleven consecutive intervals with prefixes
+$4V+1,\ldots,4R-1$, each of width $A^2$.
+Since $s(V+j)=s(V)+j$ for $j=0,1,2$, their effective drifts
+are $c+\epsilon$ with successive values
+\[
+ \epsilon=1,2,3,\quad 1,2,3,4,\quad 2,3,4,5 .
+\]
+By Lemma~\ref{q-ordinaryrun} they arrive after $11A$ updates at
+$4RA^2+x_1$ and $4RA^2+x_2$, where both offsets belong to
+$[0,7h/2]$. As $11A$ is even and $s(4R)+\lambda=d\equiv0\bmod3$,
+we have $x_1\equiv1$ and $x_2\equiv2\bmod3$.
+
+In this next interval the local map is exactly $T_d$.
+Proposition~\ref{q-local} makes the two paths meet within it since
+$2B^2<A^2$. More precisely,
+\begin{equation}\label{q-adj}
+ T_\lambda^{11A+B+1}(X)=T_\lambda^{11A+B}(X+1).
+\end{equation}
+Consequently every permitted start up to $N$ meets the representative
+of its predicted class. Since the cutoffs $N$ are unbounded, this
+proves sufficiency for any two fixed starts. The modular obstruction
+already proved is necessary, and both classes have positive representatives.
+\end{proof}
+
+\section{Base seven}\label{base7}
+In this section $b=7$, $D=6$ and $s=s_7$. The odd part of $D$ is $3$, and the nonzero label is the cycle $\{1,2\}$ modulo $3$.
+After one step the shifted residue $x+e$ is even, so the nonzero label consists of the orbits whose shifted residues are
+$2$ or $4$ modulo $6$. For a track of coefficient $c$ on the clock $t$ this is the phase condition
+\begin{equation}\label{s7phase}
+ t+1-c-x\equiv 2\ \text{or}\ 4\pmod 6,
+\end{equation}
+by \eqref{rowphase}, and it is preserved by every translation of Section~\ref{tools}. All tracks in this section satisfy
+\eqref{s7phase}. The checks are the note scripts \chk{verify\_seven\_*.py} in \chk{base07/notes} and the functions of
+\chk{checks/common.py}; the driver \chk{checks/verify.py} runs all of them.
+
+\subsection{Lower bounds}
+\begin{prop}\label{s7low}
+Let $c\in\{1,2\}$, $49\mid E$, and consider an exact track with \eqref{s7phase} at a clock $i\le E$ with $x_i+c\ge i+1$.
+Then it reaches a height at least $E$ by clock $E$ and is nonnegative until then.
+\end{prop}
+\begin{proof}
+Apply Theorem~\ref{ascent} with $A=49$, all pairs $(\bar t,q)$ with $q\in\{2,4\}$, and $\Sigma_0=\{(t,z):z+c\ge t+1\}$.
+If $x_i\ge C+49$ for the multiple $C$ of $49$ below $i$, case (b) applies; otherwise case (a). The check \chk{lower} computes the
+return data. For $c=1$ the ceilings are $13,27,65,85$ at $m=2,3,4,5$, then $85$ up to $m=10$ and $113$ at $m=11$; for $m\ge12$
+Lemma~\ref{largeorder} and \eqref{largeineq} give recovery within nine steps. The local data hold with $972$ runs for $c=1$ and
+$892$ runs for $c=2$.
+\end{proof}
+The check \chk{verify\_seven\_exit.returns} recomputes the same local runs with the ceilings of the Lean proof.
+
+\subsection{Speed seven}
+\begin{prop}\label{s7speed}
+Let $T$ be a positive multiple of $49$.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] At coefficient $4$, an exact track which is nonnegative at a clock $i\le2$ reaches $7T$ by clock $T+2$.
+\item[\textup{(b)}] At coefficient $7$ or $8$, an exact track which is nonnegative at a clock $i\le10$ reaches $7T$ by clock $T$;
+for $T=49$ we require $i\le2$.
+\end{enumerate}
+No negative height occurs before the hit.
+\end{prop}
+\begin{proof}
+We prove (a); (b) is the same with larger coefficients. Targets are $7C$ with $49\mid C$ and $m=\nu_7(C)\ge2$. For a deficit
+$r=7C-1-x$ with $0\le r<7^{m+1}$, \eqref{digits} gives
+\begin{equation}\label{s7target}
+\begin{aligned}
+ r'&=F(r)-10-s(u-1)&&(i=C-u,\ 1\le u\le7^m),\\
+ r'&=F(r)-6m-9+s(j)&&(i=C+j,\ j=0,1).
+\end{aligned}
+\end{equation}
+Start the first ordinary block with $x\ge7(C-49)$ at $i\le C-47$. On the clocks $C-49+t$ the least possible excess over
+$7(C-49)$ is obtained by propagating the minimum over the admissible residues, and it reaches $7C$ by local clock $51$:
+this is the local deadline $51$ of the check \chk{verify\_seven\_transfers.test\_speed}. Prefixes add without carry below the target.
+
+If the height has reached $7C$ and falls below it before clock $C+2$, compare $x$ with $7i$ at the falling input. Let
+$l+1$ be the highest position where they differ, and let $C'$ be the next multiple of $7^l$ after $i$. Then $x=7C'+z$ with
+$s(x)=s(C')+s(z)$ and the fall gives $0\le7C'-1-x'\le6l-6-F(z)-s(C'-i-1)$. Take $7C'$ as the new target. The first rule of
+\eqref{s7target} is a reverse comparison of coefficient $-10$, and the reverse peak $V_l$ of the check \chk{verify\_seven\_exit}
+(with floor $6l$) satisfies $V_l<2\cdot6l+11-2S_l$ with $S_l=\max_{r\le V_l}s(r)$; for large $l$ this follows from
+Lemma~\ref{poly}(c). Hence the two steps of the second rule recover the target by clock $C'+2$. When the height is at least
+the current target at its clock plus two, advance the target clock by $49$. The clock increases at every step, and a target
+chosen at a fall is below $7T$ because we stop at $7T$.
+\end{proof}
+
+\subsection{First passage at coefficient one}
+\begin{prop}\label{s7pass}
+Let $h\ge8$, $P=7^h$, and consider an exact track of coefficient one with \eqref{s7phase} which starts at a clock $i$ with
+$i\le x_i<7^{h-4}$. Write $x_t-t\equiv(-1)^tp\pmod6$ with $p\in\{2,4\}$. Its first height at least $P$ is
+\[
+ P+4\ \text{at clock}\ P-228\quad(p=2),\qquad P+8\ \text{at clock}\ P-186\quad(p=4),
+\]
+and all earlier heights lie in $[0,P)$.
+\end{prop}
+\begin{proof}
+\lead{No early passage}
+Use Section~\ref{cells} with $r=7/8$, cells of width $W=2401$, clock words of length $49$, allowance $H=48$, half-prices
+$h_0r^{c^\ast-v}$ replaced by $\fl{5000(7/8)^{50-k}}$ where $k=35+c+s(A)-s(J)+s(48-u)$, and fee $f=1215000$. The cell
+certificate is a finite computation over all $2401$ local heights, $104$ rates and $134$ bins of width $18$; the check
+\chk{verify\_seven\_cells} reconstructs it and obtains $1215106\ge f$. Proposition~\ref{toll}, with the skip charge included,
+shows that a track entering below $7^{r-3}$ cannot reach $7^r$ by clock $50\cdot7^{r-3}$ for $r\ge7$: in the form
+\[
+ 1215000\cdot8^2\,(0.994\,\mathcal D^4S^n-\mathcal D^7S^{n-3})>10004\cdot7^2\Bigl(\sum_{t<350}w_4(t)\Bigr)S^n,
+\]
+with $\mathcal D=8^6$, $S=\sum_{j\le6}7^j8^{6-j}$ and $r=4+n$, it is checked by \chk{verify\_seven\_cells}.
+After clock $50\cdot7^{r-3}$ every three-digit prefix of a word of length $7^{r-3}$ has digit sum at least $2$, so the excess
+over $7^r$ has coefficient at most $-1$ there. The envelope \eqref{envelope} at coefficient zero bounds it, and the height stays
+below $2\cdot7^r-687$; it ends at most $7^r+6r$ at clock $7^r$ by complementation.
+
+\lead{The approach}
+Apply this on the six words of length $7^r$ from $P-7^{r+1}$ to $P-7^r$ for $r=h-1,\dots,7$, translating each word to its origin;
+the preceding endpoint is the next entry. Then use words of length $343$ up to $I=P-686$. The envelope with floor $54$ has peak at
+most $401$ and end at most $333$ (\chk{verify\_seven\_exit.scan}). Hence all earlier heights are below $P$ and $x_I\le I-10$.
+
+\lead{The end}
+Proposition~\ref{s7low} reaches $I$ by clock $I$. A reverse ceiling of $27$ after the last attainment gives $x_I\ge I-28$, and by
+\eqref{s7phase} the deficit $I-x_I$ is one of $10,14,16,20,22,26,28$. Translate by $P-7^4$; the remaining steps are an explicit
+computation (\chk{verify\_seven\_exit.terminal}), with the two outputs stated.
+\end{proof}
+
+\subsection{Delay at coefficient three}
+\begin{prop}\label{s7delay}
+Let $h\ge89$ and $P=7^h$. A nonnegative track with $x_{t+1}\le F(x_t)+3-s(t)$, satisfying \eqref{s7phase} for $c=3$, and with
+$x_i\le4P/343+P/7^{19}$ at its first clock $i$, has $x_j<P$ for all $j\le2P/7+P/7^5+1$.
+The same holds at coefficient two for $j\le2P/7+P/7^5$.
+\end{prop}
+\begin{proof}
+Lemma~\ref{steps} with $k=h-9$, height unit $7^{k+4}$, clock unit $7^{k+3}$ and allowance $\epsilon=7^{k-10}$. The cell certificate is
+the one of Proposition~\ref{s7pass} at coefficient three, and \eqref{rate} takes the form
+\[
+ 10004\bigl(W(T,Z)S^{12}+\mathcal D^{18}\bigr)<1215\cdot994\,S^9\mathcal D^3\,W(X,Y),\qquad W(a,b)=\sum_{a\le v<b}7^{s(v)}8^{36-s(v)}.
+\]
+The waiting condition \eqref{waitcond} reads $s(Z)\ge s(Y)+2$ and $s(t)\ge s(Y)+3$ for $Z<t<U$, since the calm family here has
+$c_0=0$ (word data $E_0=120$, word $7^4$, peak $400$, end $102$; \chk{verify\_seven\_exit.scan} and Lemma~\ref{words}). The route has
+66 steps from $(196,0)$ to $(16230,33622)$; it is checked by \chk{verify\_seven\_grid}, whose smallest ratio is $1.00009$.
+Since $196/7^5=4/343$, $33622=2\cdot7^5+8$ and $16230<7^5$, this is the assertion. At coefficient two, move every clock forward by one:
+$s(t+1)\le s(t)+1$ gives the coefficient-three inequality and the phase pair is preserved.
+\end{proof}
+
+\begin{prop}\label{s7early}
+At coefficient three, an exact track which starts at clock $0$ with $x_0+7h+2\ge P/49$ reaches $P$ by clock $2P/7$, without negative
+heights.
+\end{prop}
+\begin{proof}
+Put $Q=P/7$ and $R=P/49=7^m$. First, a nonnegative input at a clock at most $2$ reaches $P$ by $3Q$: for $h=4$ this is an explicit
+scalar computation (output $2401$ or $2405$ at clock $473$; \chk{verify\_seven\_transfers.test\_speed}), and the step from $Q$ to $P$
+uses the induction claim to attain $Q$ by $3R$, the transfer from $(3R,7R)$ to $(Q,11R)$ by Proposition~\ref{s7low} applied to the
+excess at coefficient one, then Proposition~\ref{s7speed}(a) on the excess over $8R$ (coefficient $4$) to reach $14R$, the claim for $Q$
+on the excess over $14R$ to reach $21R$ by $11R$, the transfer to $24R$ by $14R$, and finally Proposition~\ref{s7speed}(a) above $3Q$.
+At each transfer $(I,J)$ a fall below $J$ is a reverse comparison of coefficient $-7$ or $-9$ before $I$ and of rule
+$r'=F(r)-6m-5-c'+s(j)$ after it; the reverse bounds of Lemma~\ref{poly} make the deficit disappear within two steps.
+
+Now start at least at $R-7h-2$. The deficit below $R$ disappears within two steps, the excess over $R$ has coefficient $4$ and reaches $Q$
+by clock $R$, the claim gives $2Q$ by $4R$, the transfer gives $17R$ by $Q$, and Proposition~\ref{s7speed}(a) above $2Q$ gives the remaining
+$5Q$ by local clock $5Q/7+2<Q$.
+\end{proof}
+
+\subsection{A signed return at coefficient two}
+For $n\ge2$ and $e\in\{0,1\}$ consider the signed rule
+\begin{equation}\label{s7signed}
+ v'=\begin{cases}F(v)+2-s(i),&v\ge0,\\ v+6n+1+e-s(-1-v)-s(i+e),&v<0,\end{cases}
+\end{equation}
+with the phase condition \eqref{s7phase} for $c=2$ on nonnegative values. It describes a track of coefficient two in a row of width
+$7^n$, measured from a row origin; for $e=0$ it is the translate of an interior copy.
+
+\begin{prop}\label{s7force}
+Let $m\ge0$ and $e\le1$. From a nonnegative value at a clock $i\le7^m$, the rule \eqref{s7signed} with $n=m+2$ reaches a value at least
+$7^{m+2}$ by clock $7^{m+2}$, and all values until then exceed $-7^{m+2}$.
+\end{prop}
+\begin{proof}
+Induction on $m$. For $m\le2$ the statement is a finite check together with Proposition~\ref{s7low}. Let $m\ge3$.
+Before clock $7^m$ the negative values satisfy a reverse comparison with ceiling $6m-3$ for $m\le6$ and the ceiling of the check
+\chk{lower} for $m>6$; at clock $7^m$ the local rule reaches, by local clock $23$, a checkpoint or a negative value, which returns to a
+checkpoint in one step (\chk{verify\_seven\_transfers.test\_lag}). Since $2+s(0)=1+s(7^m)$, the excess over $7^m$ is then a checkpoint of
+coefficient one, and Proposition~\ref{s7low} on the clock beyond $7^m$ attains $6\cdot7^m$. Holding $6\cdot7^m$ until $7^{m+1}$ is a
+reverse comparison with ten steps of recovery; above $6\cdot7^m$ the coefficient is $7$ and Proposition~\ref{s7speed}(b) reaches $7^{m+1}$
+by a clock $7^{m+1}+t$ with $t\le7^{m-1}$. The excess over $7^{m+1}$ is again a nonnegative input of \eqref{s7signed} with $e=0$ and
+$n=m+1$ at clock $t\le7^{m-1}$, so the induction hypothesis gives a value at least $7^{m+1}$ by clock $7^{m+1}$ in local terms. Translating
+back, the height reaches $2\cdot7^{m+1}$; then Proposition~\ref{s7low} finishes at $7^{m+2}$.
+\end{proof}
+
+\subsection{Strict lag}
+\begin{prop}\label{s7lag}
+Let $n\ge4$. An exact track of coefficient one with \eqref{s7phase}, entries at most $6n+24$, and $x_t<t$ at every input up to clock
+$7^n$ has $x_{7^n}\le7^n/2$, if present.
+\end{prop}
+\begin{proof}
+For $4\le n\le20$ this is a finite check (\chk{verify\_seven\_transfers.test\_lag}). For $n\ge21$ put $Q'=7^{n-1}$ and $M=7^{n-2}$. In
+the last $M$ clocks before $Q'$ subtract $6M$ from clock and height; the excess starts absent by the lag, crossings give at most
+$6(n-2)$, and induction gives $x_{Q'}\le Q'-M/2$. On $jQ'\le t<(j+1)Q'$, $1\le j\le6$, the excess above $Q'$ has coefficient $2-j$ and
+entries at most $6(n-1)$; the gap $M/2$ delays its first crossing beyond $7^{L}$ with $L\le13+2\log_7 n$, and Corollary~\ref{wordsT}
+bounds it by $2\cdot7^{d}$ with $d\le2+\log_7 n$. Hence $x_{7Q'}\le Q'+2\cdot7^d\le7^n/2$.
+\end{proof}
+
+\subsection{The four blocks}
+Put $h=7^\ell-300\ell$, $H=6h$, $P=7^h$, $Q=P/7$, $R=P/49$, $L=P/343$ and
+\[
+ J=[P-7^{h-5},P+7h].
+\]
+Lemma~\ref{placement} with $a_0=1$ and the drift $d$ of Section~\ref{s7term} below gives four consecutive blocks with coefficients
+$4,3,2,1$. Every permitted start enters block $4$ at an offset at most $P+6h$. Within a block we use the signed rows of
+Section~\ref{rows} with $a$ equal to the coefficient. By Lemma~\ref{rowfacts} the first height $v_i$ at each row satisfies
+$-1-7h\le v_i<P$, and the first exit offset is at most $7h$ or equals $P-1-v_P$.
+
+\begin{lem}\label{s7quiet}
+In a block of coefficient $a$, if a row repeats at an index at least $(a-1)Q+P/7^6$, then no later row repeats and the positive part
+of $v_P$ is less than $7^{h-5}$. If a level $J'$ with $2H\le J'\le P$ and $s(P-J')\le6$ is reached and no row repeats afterwards up to
+row $i$, then $v_i\ge J'-7h-1$.
+\end{lem}
+\begin{proof}
+The first part is Lemma~\ref{late} with $\beta=a-1$ and the calm family of coefficient $0$. For the second, the deficit $z$ in the
+proof of Lemma~\ref{rowfacts}(d) is a reverse comparison of bounded coefficient with restarts at most $H+O(1)$, so
+Lemma~\ref{poly}(c) bounds it by $7h$ for large $h$.
+\end{proof}
+
+\begin{lem}[Split]\label{s7split}
+In block $4$, at the first arrival at row $Q$, either $v_Q\ge R-7h-1$ or $v_Q\le4L+7^{h-19}$.
+\end{lem}
+\begin{proof}
+Only the rows $6R\le i\le Q$ matter. If $R$ is attained there with no later repetition before $Q$, use Lemma~\ref{s7quiet}. Otherwise take
+the last uninterrupted segment above $3L$ which ends at $Q$. Subtract $6R$ from the row and $3L$ from the height: the coefficient becomes
+$4+3-6=1$ and the segment stays below $4L$. A checkpoint before the target clock would force a hit of $4L$ by Proposition~\ref{s7low}, so the
+inputs strictly lag; the segment starts with height at most $6h+6$. At local clock $L$ Proposition~\ref{s7lag} gives at most $L/2$; a later
+entry has this bound at its own clock. On the remaining local clocks the excess above $L$ has nonpositive coefficient and is delayed by the gap
+$L/2$, so Corollary~\ref{wordsT} ends it below $7^{h-19}$.
+\end{proof}
+
+\begin{prop}[Transfers]\label{s7feed}
+The incoming offsets of the four blocks lie in the following sets.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+block & incoming offsets\\
+\midrule
+4 & $[0,P+6h]$\\
+3 & $[0,3Q+7h]\cup J$\\
+2 & $[0,Q+48h]\cup J$\\
+1 & $[0,7h]\cup J$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{prop}
+\begin{proof}
+\lead{Block 4}
+At row $Q$ use Lemma~\ref{s7split}. A large value forces a repetition before $3Q$ by Proposition~\ref{s7early}, applied after removing $Q$ from
+the clock (on the rows $[Q,2Q)$ the clock prefix has digit sum one, so the coefficient is $4-1=3$). From that reset, or from the small value at $Q$, Proposition~\ref{s7delay} excludes
+any repetition up to $3Q+P/7^5$. A later repetition is late in the sense of Lemma~\ref{s7quiet} and the exit offset is in $J$ or at most $7h$.
+With no repetition at all, the fresh clock at $3Q$ (local coefficient one, and Proposition~\ref{s7low}) attains $4Q$ by clock $P$, and retention
+gives an offset at most $3Q+7h$.
+
+\lead{Block 3}
+For an offset in $[0,3Q+7h]$ the deficit below $4Q$ disappears within two steps and above $4Q$ the local coefficient is $7$, so
+Proposition~\ref{s7speed}(b) forces a repetition before $Q$. For an offset in $J$ the initial height is $o(P)$. In both cases
+Proposition~\ref{s7delay} excludes a repetition in $[Q,2Q+P/7^6]$. With no later repetition, the fresh clock at $Q$ attains $6Q$ and the offset is
+at most $Q+7h$; with a later one, Lemma~\ref{s7quiet} applies.
+
+\lead{Block 2}
+An offset in $[0,Q+48h]$ forces a repetition before $P/49$ by Proposition~\ref{s7speed}(b) at coefficient $8$. From the reset,
+Proposition~\ref{s7force} forces another repetition. An offset in $J$ forces at least one repetition, again by Proposition~\ref{s7force}.
+Shifting the clock by one and applying Proposition~\ref{s7delay} at coefficient two shows that the relevant repetition is at least
+$2Q>Q+P/7^6$, so Lemma~\ref{s7quiet} gives an offset in $J$ or at most $7h$.
+\end{proof}
+
+\subsection{The terminal carry}\label{s7term}
+\begin{prop}\label{s7carry}
+Let $\ell\ge10000$ and let $e\le\ell$. In block $1$, all orbits entering at offsets in $[0,7h]\cup J$ with the nonzero label reach one common point.
+\end{prop}
+\begin{proof}
+For such an input the first step gives a coefficient-one checkpoint by local clock two, and Proposition~\ref{s7pass} gives two possible
+first outputs, at clocks $P-228$ and $P-186$ with heights $P+4$ and $P+8$. One step later, measured from the row origin, the heights are $H-22$
+and $H-24$. With $t+1$ steps left the update is $Y'=Y+s(Y)-1-s(t)$. For $Y=H+z$ in the relevant range
+$s(Y)=6\ell+5-s(1800\ell-1-z)$, and the last digit sum is at most $\ell/10$. Let $u_2$ be obtained from $H-22$ by $227$ updates and $u_4$
+from $H-24$ by $185$ updates. Every gain lies between $29\ell/5$ and $6\ell+4$, $u_2\equiv1$ and $u_4\equiv3\pmod6$, so
+\[
+ d'=u_2-F(u_4)\quad\text{satisfies}\quad150\ell\le d'\le400\ell,\qquad d'\equiv1\pmod6 .
+\]
+Choose $d=d'$ in Lemma~\ref{placement}. The first positions beyond block $1$ are $B+u_2$ and $B+u_4$, and the drift there is $d'$, so
+$T(B+u_4)=B+u_4+s(u_4)+d'=B+u_2$. The check \chk{verify\_seven\_transfers.terminal} reproduces the two offsets and $d'$ for $\ell=10000$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nonzero} for $b=7$]
+Given two starts with the nonzero label, take $\ell$ so large that both are below the bound of Lemma~\ref{placement}. Both enter block $4$ at
+admissible offsets, Proposition~\ref{s7feed} carries them to block $1$, and Proposition~\ref{s7carry} gives a common point.
+\end{proof}
+
+\section{Base six}\label{base6}
+In this section $b=6$, $D=5$ and $s=s_6$. The shifted residue doubles modulo $5$, with cycles $\{0\}$ and $\{1,2,4,3\}$, so the nonzero
+label is the whole nonzero cycle. Unlike base seven, a single reduction to one phase does not suffice, because the four nonzero phases
+form one cycle of length four. We therefore follow two distinguished orbits and synchronize them at the end by a signed recurrence.
+
+\lead{Normalized phases}
+For a track of coefficient $c$ we write its phase as $q_i=-2^ip$, that is
+\begin{equation}\label{s6phase}
+ x_i-i+c-1\equiv2^ip\pmod5,
+\end{equation}
+and call $p$ its \emph{normalized phase}; it does not change along the track. Put $A_5=\{1,4\}$ and $B_5=\{2,3\}$. Doubling interchanges
+these two sets, and a repetition of a row in the sense of Section~\ref{rows} doubles $p$. The checks are the note scripts
+\chk{verify\_six\_*.py} in \chk{base06/notes} and the functions of \chk{checks/common.py}.
+
+\subsection{Lower and upper bounds on words}
+\begin{prop}\label{s6low}
+Let $36\mid E$, $i\le E$ and $x_i+c\ge i+1$ for an exact track with \eqref{s6phase}, where $p\in A_5$ and $c\in\{1,2\}$, or $p\in B_5$
+and $c\in\{2,3\}$. Then the track reaches $E$ by clock $E$ without negative heights.
+\end{prop}
+\begin{proof}
+Theorem~\ref{ascent} with $A=36$, the pairs $(\bar t,q)$ with $-q2^{-\bar t}\bmod5$ in the given set (well defined since $2^{36}\equiv1$),
+and $\Sigma_0=\{z+c\ge t+1\}$. The check \chk{lower} gives the return data and the local data with $766$, $693$, $682$ and $680$ runs in the
+four cases; the recovery time at large orders is at most eight.
+\end{proof}
+
+\begin{lem}[Words]\label{s6words}
+The calm families of base six are the tracks with $p\in A_5$ and coefficient at most $0$, and those with $p\in B_5$ and coefficient at
+most $1$. Over a word of $1296$ clocks the envelope with floor $110$, respectively $60$, has peak at most $260$ and end at most $93$,
+respectively peak at most $272$ and end at most $49$ (\chk{words}, and \chk{verify\_six\_forward}). From a floor $6^r$, $r\ge2$, the height
+stays below $2\cdot6^{a(r)}$ and returns to $6^r$ at every $6^n$ with $n\ge2a(r)+1$, where $a(r)=6$ for $2\le r\le4$, $a(r)=\max(7,r+1)$ for
+$5\le r\le11$ and $a(r)=r+6$ for $r\ge12$.
+\end{lem}
+\begin{proof}
+Put the pivot at $6^{a(r)}$. Before reaching it each step gains at most $5a(r)+1$. For $r\le11$ use the initial word of length $1296$; for
+$r\ge12$ use an initial word of length $6^{2a(t)+1}$ with $t=4$ for $r<40$ and $t=\fl{r/4}$ otherwise. In both cases the floor plus the gain
+over this word stays below the pivot. On each later word the nonzero clock prefix pays for the pivot digit, so the bound for the smaller floor
+applies to the excess, with Lemma~\ref{pivot} at carries; this is an induction on $r$ that starts with the finite envelopes. In the last
+$2\cdot6^{a(r)}$ clocks before $6^n$ the clock digit sums exceed the possible digit sums of the heights by complementation, so the height
+decreases strictly to the floor.
+\end{proof}
+For the family $A_5$ this also follows from Lemma~\ref{words} with $E_0=110$; for $B_5$ the floor $60$ is below $19D+1$ and Lemma~\ref{words}
+does not apply as stated. We therefore use Lemma~\ref{s6words} in place of Corollary~\ref{wordsT} in base six: in Lemma~\ref{steps} the bound
+$2b^{p+4}$ becomes $2\cdot6^{p+6}$, which is still below the allowance $\epsilon=6^{k-10}$.
+
+\begin{lem}[Lag]\label{s6lag}
+For $n\ge4$ a strictly lagging track of coefficient one with $p\in A_5$ and entries at most $5n+20$ ends at most at $6^n/3$ at clock $6^n$.
+\end{lem}
+\begin{proof}
+For $n\le18$ use the third envelope of \chk{verify\_six\_forward} (floor $110$, with lag: peak $260$, end $100$) and remove nonzero clock
+prefixes. For larger $n$ put $M=6^{n-2}$; in the last sixth before $6M$ remove $5M$ from clock and height, so induction gives at most
+$5M+M/3$ at $6M$. The gap delays the crossing of $6M$ until the clock prefixes pay for the excess, and Lemma~\ref{s6words} gives a final
+height below $12M$.
+\end{proof}
+
+\begin{prop}[Speed six]\label{s6speed}
+For $4\le c\le7$ and $p\ne0$, a nonnegative entry at clock $0$, $1$ or $2$ reaches $6T$ by clock $T+2$ without negative heights, for every
+positive multiple $T$ of $36$.
+\end{prop}
+\begin{proof}
+As in Proposition~\ref{s7speed}. From a height at least $6C$ at clock $C+i$, $i\le2$, the local computation reaches $6C+216$ by $C+38$; the
+latest local hits at $c=4,5,6,7$ are $38,33,28,25$ (\chk{verify\_six\_fast}). After a fall, the highest differing digit of the clock and of
+$\fl{x/6}$ selects an aligned clock $C'$ of order $m\ge2$; the deficit is injected at most $5m-6$ and continues by $r'\le F(r)-9-s(C'-1-i)$.
+The reverse ceilings $V$ and digit bounds $S$ with $V+2S<10m+15$ are $(20,7)$ for $m\le5$, $(54,10)$ up to $12$, $(120,12)$ up to $25$,
+$(244,15)$ up to $50$ and $(489,16)$ up to $99$; for larger orders round $5m$ up to a pivot of digit sum at most four and use
+Lemma~\ref{poly}(c). These give a return within two steps.
+\end{proof}
+
+\subsection{First passage and three windows}
+\begin{prop}[First passage]\label{s6pass}
+Let $h\ge22$, $P=6^h$, $Q=P/6$, and consider a track of coefficient $4$ with $p\in B_5$, starting at a clock at most two with height at most
+$5h+3$. Its first height at least $P$ is $P$ at clock $Q-13$ if $p=2$, and $P+6$ at clock $Q-5$ if $p=3$.
+\end{prop}
+\begin{proof}
+\lead{Cells}
+Use Section~\ref{cells} with $r=4/5$, cells of width $1296$, clock words of length $36$, allowance $40$, and the indices
+$b=35+c+s(A)-s(J)$, $k=b+s(35-u)$. The certificate groups the heights into $162$ bins of width eight at word boundaries and uses the
+residue-class envelope inside words; its fee is $407000$ (\chk{verify\_six\_cells}). With $\mathcal D=5^5$ and
+$S=\sum_{v\le5}4^v5^{5-v}$, Proposition~\ref{toll} gives: from height below $6^{k+1}$, $k\ge4$, a track of coefficient $4$ and label
+$B_5$ stays below $6^{k+4}$ through clock $19\cdot6^{k+1}$. In particular, from height at most $5r+13$ it stays below $6^{r+1}$ through
+clock $19\cdot6^{r-2}$, for $r\ge19$.
+
+\lead{Approach}
+For $L=6^r$ this excludes $6L$ through $19L/36$; afterwards every two-digit prefix has sum at least four and the excess over $6L$ is calm by
+Lemma~\ref{s6words}, with peak below $7L$ and end at most $6L+5r+8$. Use the five blocks of length $L$ from $Q-6L$ to $Q-L$ for
+$r=h-2,\dots,19$, subtracting $6C$ from the height at each origin $C$; complementing $C$ below $Q$ bounds a fresh crossing by $5r+13$. From
+$Q-6^{19}$ to $I=Q-432$ use words of length $216$ with fresh entries at most $110$: peak $1346$, end $1325$ (\chk{verify\_six\_fast}).
+
+\lead{End}
+Proposition~\ref{s6speed} gives $6I$ by $I+2$; the upper bound excludes it before $I-216$ and gives at most $6I+29$; a fall creates a deficit
+at most nine. So the height at $I+2$ lies in $[6I,6I+60]$, with $12$ eligible values for each $p$. The remaining $24$ paths are explicit:
+the first group reaches $2592$ at local clock $419$, the second $2598$ at $427$.
+\end{proof}
+
+\begin{prop}[Windows]\label{s6windows}
+Let $P=6^h$ and consider a nonnegative track with $x_{t+1}\le F(x_t)+c-s(t)$ and \eqref{s6phase}.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(I)}] If $c\in\{2,3\}$, $p\in B_5$, $h\ge10$ and the entry is below $6^{h-6}$, then outputs through clock
+$6^{h-1}+2\cdot6^{h-6}$ are below $P$.
+\item[\textup{(II)}] If $c=3$, $p=1$, the track is exact, $h\ge10$ and the entry is below $6^{h-6}$, then outputs through clock $P/6+P/6^6$
+are below $P$.
+\item[\textup{(III)}] If $c=3$, $p\in B_5$, $h\ge88$ and the entry is at most $6^{h-18}$, then no input clock $j$ with $9j\le2P+9$ produces
+a height at least $P$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(I) is Proposition~\ref{toll} with the certificate of Proposition~\ref{s6pass} at coefficients $2$ and $3$.
+(II) uses the same cells, but for phase one the $1296$ local heights are propagated exactly through each word of $36$ clocks, which gives the
+fee $405300$ (\chk{verify\_six\_one}, uncapped value $405391$). Put $n=h-10$. The good weight of the cells from $6^n$ to $6^{6+n}$ is at least
+$(994\mathcal D^4S^6/1000-\mathcal D^{10})S^n$, the clock weight at most $(\mathcal DS^5+\mathcal D^6)S^{4+n}$, and
+$1000\cdot10004\cdot4(\mathcal DS^5+\mathcal D^6)S^4<405300\cdot5(994\mathcal D^4S^6-1000\mathcal D^{10})$.
+(III) is Lemma~\ref{steps} with $k=h-8$, $\epsilon=6^{k-10}$, the test
+$10004\cdot4(W(T,Z)S^{12}+\mathcal D^{17})<407\cdot994\cdot5\,S^9\mathcal D^3W(X,Y)$ and the waiting condition $s(Z)\ge s(Y)+1$,
+$s(v)\ge s(Y)+2$ for $Z<v<U$ (the excess then has coefficient at most one, which is calm for $B_5$). The route has eight steps
+\begin{gather*}
+ (0,0)\to(156,162)\to(186,216)\to(216,252)\to(432,648)\\
+ \to(468,864)\to(504,1080)\to(540,1296)\to(1262,1729)
+\end{gather*}
+with cuts $157,192,222,475,690,906,1122,1729$ (\chk{verify\_six\_grid}). At the end $C(1729)=2P/9+6^{k+3}$ and $B(1262)+\epsilon<P$.
+\end{proof}
+
+\begin{prop}[Three lower bounds]\label{s6half}
+Let $T=6^k$, $k\ge3$, and consider exact tracks with $p=1$. Each of the following targets is reached by clock $T$, without negative heights.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+claim&$c$&entry clock&height at entry&target\\
+\midrule
+A&3&12&$\ge0$&$3T/2$\\
+B&3&$\le12$&$\ge T/2$&$5T/2$\\
+C&2&$\le12$&$\ge2T/3$&$2T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For A with $k\ge4$ the target $T$ is reached by $5T/12+2$.
+\end{prop}
+\begin{proof}
+At $T=216$ these are finite computations with deadlines $129$, $105$ and $94$, in the check \chk{verify\_six\_half}.
+At coefficient six an entry by clock $12$ reaches $432$ by clock $74$, and Proposition~\ref{s6speed} continues. For the induction put $U=T/36$ and pass from one word to the next
+through intermediate levels $X=qU$ at clocks $I=dU$, as in Proposition~\ref{s7early}. The conditions
+\[
+ s(I-1)+2\le s(X)+c+5m,\quad s(I-1)+1\le s(X-1)+c,\quad s(I)+5m+2\le s(X-1)+c
+\]
+make the deficit below $X$ a reverse comparison before $I$ and give re-entry by $I+6$ after it; for $m\le7$ the recovery is checked
+directly and for $m\ge8$ the digit budget suffices. Each translated piece is an instance of the claims at the smaller scale, by the
+lifting identity, and the check \chk{verify\_six\_half} lists the levels and verifies the three conditions.
+\end{proof}
+
+\subsection{Sorting}
+Let $h=m+1$, $P=6^h$, $Q=P/6$ and $K=5h$.
+\begin{prop}[Sorting]\label{s6sort}
+For large $m$, every permitted start with nonzero label below a prescribed bound visits a point $N6^{\ell}+u$ with $0\le u\le6(m+1)$ and
+$u+d\bmod5\in A_5$, where $d=6^m-5m-4$, $\ell=6^m+1+2(m+1)$ and $N$ is a common prefix.
+\end{prop}
+\begin{proof}
+\lead{Separation}
+Under the local drift $P-K+2$ and from an offset at most $P+K+3$, every visit to $P^2+v$ with $v\bmod5\in\{0,2\}$ has $v\le6h$ or $v\ge Q$.
+Indeed at $iP+u$ with $u<3Q$, either a reverse ceiling controls the remainder or $3Q-1-u$ is a track of coefficient one below $3Q$; a
+checkpoint before clock $Q$ would force an exit through $3Q$ by Proposition~\ref{s6low}, and otherwise Lemma~\ref{s6lag} and
+Lemma~\ref{s6words} keep the distance below $2Q$ at $P$.
+
+\lead{Placement}
+Take $N$ with $d-e$ digits one, $W=N6^{Q-1}-1$ and $V=6W+3$. At width $P^2$ the prefixes $6V-2,6V-1,6V$ have local drifts $P-K-2+3$,
+$P-K-2+4$ and $P-K-2$, and the prefixes $6V+j$, $0\le j<18$, have $P-K-2+s(j)$. Lemma~\ref{placement} and the first crossing put all relevant
+starts inside the separated range.
+
+\lead{Rows}
+On the prefixes $6V$ and $6V+1$ the coefficients are $c=2,1$, and we use the signed rows of Section~\ref{rows}; a repetition interchanges
+$A_5$ and $B_5$. At coefficient two every entry forces a first repetition. If it gives $A_5$, a further repetition is late (Lemma~\ref{late})
+and leaves a small $B_5$ state. If it gives $B_5$, the separation applies: from the large side the repetition is late, and from the small side
+it happens by input one and Proposition~\ref{s6low} forces another repetition into $A_5$. The coefficient-one row keeps a small $B_5$ state and
+forces a repetition from $A_5$. On the rows $6V+j$, $2\le j<18$, the coefficient is $2-s(j)\le1$, Lemma~\ref{s6words} excludes repetitions, and
+on the last row the cost forces $w+i+1\le P$, with equality excluded by the phase. Thus the next offset is $-1-w\in[0,6h]$. The last boundary
+is $(6V+18)P^2=N6^\ell$.
+\end{proof}
+
+\subsection{Two orbits}
+From now on let $h=6^l+11$ with $l\ge3$ large, $P=6^h$, $Q=P/6$, $d=P-5h-4$, and $X(i,w)=(i+1)P-1-w$ for a row $i$ and a signed height $w$ in
+the block after the sorting point, on which the drift is $d$.
+
+\begin{prop}[Launch]\label{s6launch}
+Every offset of Proposition~\ref{s6sort} reaches $X(Q,9)$ or $X(2Q+1,11)$.
+\end{prop}
+\begin{proof}
+The first step gives a track of coefficient four at clock zero or one with height at most $5h+3$; shifted residue $1$ gives $p=3$ and $4$ gives
+$p=2$. Proposition~\ref{s6pass} gives the first crossing; with $5h=5\cdot6^l+55$ the next points are $X(Q,9)$ and $X(Q,7)$. From $X(Q,7)$ the
+displacement from the line $6t$ at the row $Q+t$ has period twelve, with values $7,6,4,5,7,6,-1,5,7,6,4,5$; grouping three periods the higher
+digits of clock and height cancel. The next hit at $2Q$ has height $P+7$, and two steps after the reset the orbit is at $X(2Q+1,11)$
+(\chk{verify\_six\_fast}).
+\end{proof}
+
+\begin{prop}[Second passage]\label{s6second}
+From $X(Q,9)$ the orbit reaches $X(I,v)$ with $2Q+P/6^7<I\le7Q/2+1$, $0\le v\le5h+3$ and $p=2$, at its first repetition after $X(Q,9)$.
+\end{prop}
+\begin{proof}
+In the comparison from $9$ the height is $71$ at clock $12$. Claim A of Proposition~\ref{s6half} with $T=P$ bounds the local clock of the hit by
+$5P/12+1$, and Proposition~\ref{s6windows}(II) gives a local clock larger than $Q+P/6^7$. Every earlier input is below $P$, so $v\le5h+3$. The clock
+shift by $Q$ adds one to the digit sums, which turns coefficient three into four, and the repetition doubles $p$.
+\end{proof}
+
+\begin{prop}[Four rows]\label{s6rows}
+Follow both orbits through the rows $r=0,1,2,3$ of coefficients $c=4-r$. At the row indices $P,2P,3P,4P$ the normalized phases are
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+from&$P$&$2P$&$3P$&$4P$\\
+\midrule
+$X(Q,9)$&2&4&3&3\\
+$X(2Q+1,11)$&3&2&4&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+and at $4P$ both heights lie in $[-6h-1,6h]$.
+\end{prop}
+\begin{proof}
+Lemma~\ref{rowfacts} keeps the negative heights below $6h$ (here $h\ge96$ is needed for the reverse bound).
+
+\lead{Row $0$}
+On the branch from $9$, after the repetition of Proposition~\ref{s6second} all remaining seven-digit prefixes have digit sum at least three, so
+Lemma~\ref{s6words} prevents a further repetition and the positive part ends at most $6h$. On the branch from $11$, removing $2Q$ from the clock
+gives coefficient two; a level attainment and Lemma~\ref{s6words} give $4Q-6h-1\le w\le4Q+2\cdot6^{h-8}+4$.
+
+\lead{Row $1$}
+On the first branch Proposition~\ref{s6windows}(III) delays the repetition beyond local clock $2P/9$, and coefficient one after removing $2Q$ gives
+the bound $4Q+2\cdot6^{h-8}+4$ at the end. On the second branch the path regains $4Q$ by local clock two; above it the coefficient is seven and
+Proposition~\ref{s6speed} forces a repetition by input clock $Q/3+1$. A further repetition is forced by claims B and C of
+Proposition~\ref{s6half} through the levels $2Q/3$ and $2Q$. Proposition~\ref{s6windows}(II), applied to the exact path from the most recent small
+nonnegative entry, delays it beyond $Q+P/6^7$. The phase becomes $2$ and the remaining prefixes keep the height small.
+
+\lead{Rows $2$ and $3$}
+Both orbits repeat in the coefficient-two row. On the first branch the initial gap to $P$ gives a sufficient delay, since every gain is at most
+$5h+O(1)$; on the second, the finite speed bound puts the repetition in the last sixth. In the coefficient-one row only phase $4$ repeats again.
+Both branches end with $p=3$. The direct computation \chk{verify\_six\_rows} reproduces these phases at $h=5,6,7$.
+\end{proof}
+
+\subsection{Synchronization}
+During the last row put $t=P-1-i$ and $y=-1-w$. Complementing the clock gives the descending signed recurrence
+\begin{equation}\label{s6signed}
+ y_{t-1}=\begin{cases}y_t+s(y_t)-s(t-1),&y_t\ge0,\\ y_t+K-s(-1-y_t)-s(t-1+\epsilon),&y_t<0,\end{cases}
+\end{equation}
+with $K=5h$ and $\epsilon=1$. In general we allow $\epsilon\in\{0,1\}$ and $K+1\equiv\epsilon\pmod5$. It preserves $2^t(y_t-t+2)\bmod5$.
+Put $U(K)=6^{\fl{K/10}}$ and $W(K)=6^{\fl{K/25}}$, and let $S(K,\epsilon)$ assert that all inputs at clock $U(K)$ with $|y|\le W(K)$ and
+$2^{U}(y-U+2)\equiv1\pmod5$ have the same value at clock zero.
+
+\begin{prop}\label{s6sync}
+$S(5\cdot6^k+55,1)$ holds for arbitrarily large $k$.
+\end{prop}
+\begin{proof}
+\lead{Contraction}
+For $K\ge1294$, outside $[-K/2,K)$ the absolute value decreases strictly, so after $W(K)$ steps the state is in $[-K/2,K)$; from then on
+the lower bound $-K/2$ persists and one step gives $y\ge-s(t)$.
+
+\lead{Seed}
+For $K=1294$, $\epsilon=0$: above $1296$ the excess has coefficient one and stays at most $593$ by a reverse ceiling. At clock $1296$ the
+inputs lie in $[-647,1889]$, and the phase leaves the $507$ multiples of five from $-645$ to $1885$. All of them reach $1301$ at clock $214$
+and $1349$ at clock zero (\chk{verify\_six\_signed}). This is $S(1294,0)$.
+
+\lead{Descent}
+Suppose $S(5k-1,0)$ with $k\ge259$, and put $N=6^k$, $T=dN$ with $d\in\{1,5\}$. The descent uses $(K,\epsilon)=(N-2,0)$ for $d=1$ and
+$(5N-1,0)$ or $(5N+55,1)$ for $d=5$. In each block starting at $aN$ put $v=T-1-y$; for $(d,a)=(1,2),(5,11),(5,6)$, while $0\le v<T$,
+$v'=v+s(v)+1-s(i)$ with $i=aN-t$. The last uninterrupted interior segment lags strictly, since a checkpoint would force an exit by
+Proposition~\ref{s6low}, and its fresh entries are at most $15k$. For $d=1$ the fixed-gap estimate bounds the final interior value by $7275$;
+for $d=5$ the first block ends at $6N$ with $y=-1$ or $y+1\ge3\cdot6^{k-2}$, the second acquires a checkpoint within two steps, and the exit
+cannot occur before $6^{\fl{k/4}}$, so the last segment starts late and Lemma~\ref{s6words} applies. In both cases
+\[
+ y_N=-1\quad\text{or}\quad T\le y_N+6^{\fl{k/10}}+1,
+\]
+and the upper bounds $6^{11}$, respectively $5k+\fl{k/2}$, on $y-T$ follow from the reverse bounds. On the remaining block the interior
+coefficient is $1-d$, and the tail bound gives $y_t\ge T-W(5k-1)$. On $t=d6^{k-1}+u$, $1\le u\le U(5k-1)$, the translate $z=y-T$ follows
+\eqref{s6signed} at $(5k-1,0)$ with the same phase; by hypothesis the outputs agree at $u=0$, and determinism carries the agreement to clock
+zero. Since $1294=5\cdot259-1$, the case $d=1$ gives $S(5k-1,0)$ at $k=(6^{259}-1)/5$, and the case $d=5$ propagates it and gives
+$S(5\cdot6^k+55,1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nonzero} for $b=6$]
+Take $h=6^l+11$ large, so that $5h=5\cdot6^l+55$. By Propositions~\ref{s6sort}, \ref{s6launch}, \ref{s6second} and \ref{s6rows} two given starts
+with the nonzero label reach the last row in phase three with heights in $[-6h-1,6h]$, and the last-row bound places both inputs of
+\eqref{s6signed} at clock $U$ within $W$ and in the phase of $S$. Proposition~\ref{s6sync} gives equal values at clock zero, which is a common
+physical point.
+\end{proof}
+
+\section{Base eight}\label{base8}
+In this section $b=8$, $D=7$ and $s=s_8$. Doubling modulo $7$ has the cycles $\{0\}$, $\{1,2,4\}$ and $\{3,6,5\}$, so there are two nonzero
+labels and three classes. Each nonzero label needs its own construction. We follow the four-block placement of Section~\ref{rows} with $a_0=a$,
+where $a=1$ for the label $\{3,6,5\}$ and $a=2$ for the label $\{1,2,4\}$; the coefficients of the four blocks are $a+3,a+2,a+1,a$. Put
+\[
+ P=8^h,\quad H=7h,\quad Q=P/8,\quad R=P/64,\quad L=P/512 .
+\]
+By \eqref{rowphase} the phase of every row track equals the shifted residue of the physical point, so the phases of all tracks in the
+construction for $a$ lie in the label $\Phi_a$, with $\Phi_1=\{3,5,6\}$ and $\Phi_2=\{1,2,4\}$. This set is closed under doubling, which is why
+the aligned unit $A=64$ needs no clock condition, although $2^{64}\not\equiv1\pmod7$. We number the blocks backwards: the \emph{last} block has
+coefficient $a$, the \emph{gate} block $a+1$, the \emph{second} block $a+2$ and the \emph{first} block $a+3$.
+The checks are the note scripts in \chk{base08/notes} and the functions of \chk{checks/common.py}.
+
+\subsection{Lower and upper bounds}
+\begin{prop}\label{s8low}
+Let $64\mid E$, $i\le E$ and $x_i+c\ge i+1$ for an exact track with phases in $\Phi$, where $\Phi=\{3,5,6\}$ and $c\in\{1,2,3\}$, or
+$\Phi=\{1,2,4\}$ and $c\in\{2,3,4\}$. Then the track reaches $E$ by clock $E$ without negative heights.
+\end{prop}
+\begin{proof}
+Theorem~\ref{ascent} with $A=64$ and $\Sigma_0=\{z+c\ge t+1\}$. The check \chk{lower} gives the return data, with recovery within ten steps at
+large orders, and local data with $1858,1768,1764$ runs for $\{3,5,6\}$ and $1704,1683,1693$ runs for $\{1,2,4\}$.
+\end{proof}
+
+\begin{prop}[Coefficient four and speed eight]\label{s8speed}
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] At coefficient four, with $d=4$ for the phases $\{1,2,4\}$ and $d=2$ for $\{3,5,6\}$, a nonnegative track starting at a clock at
+most $d$ reaches every $8E$ with $64\mid E$ by clock $E+d$.
+\item[\textup{(b)}] At a coefficient $c\ge8$, a nonnegative track starting at a clock at most $9$ reaches $8T$ by clock $T$ for every $T=8^k$,
+$k\ge2$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+As in Proposition~\ref{s7speed}. In (a), from at least $8C$ by clock $C+d$ the local test reaches the next target by $C+64+d$; after a fall the
+highest differing digit of the clock and of $\fl{x/8}$ selects a boundary of order $m\ge2$, the deficit has reverse coefficient $-11$, and a
+barrier at $-7$ suffices. Six ranges of reverse ceilings cover the orders $2$ to $73$, and Lemma~\ref{largeorder} the larger ones; two recovery
+steps return the track by the chosen clock plus two (\chk{verify\_eight\_fourth}). In (b) the catch line is reached by clock $90$, or $10$ from a
+clock at most one, and the recovery condition reads $V+9S<9K$, with $V=18$, $S=9$ at $m=2$ (\chk{verify\_eight\_gate}).
+\end{proof}
+
+\begin{lem}[Words]\label{s8words}
+The calm family for $a$ consists of the tracks with phases in $\Phi_a$ and coefficient at most $a-1$. Its word data are $E_0=140$ and words of
+length $4096$: the residue-class envelope \eqref{envelope} has peak at most $1105$ and end at most $118$ (\chk{words}).
+\end{lem}
+Lemma~\ref{words} applies, since $19\cdot7+a-1\le140$, and gives the floor bounds $2\cdot8^{p+4}$ at clocks $8^n$ with $n\ge2p+10$.
+
+\begin{lem}[Late repeats]\label{s8late}
+In the block of coefficient $a+d$, $d=1,2,3$, let $L_d=dQ+8^{h-8}$. A repetition at an index $i$ with $L_d\le i<P$ forces the offset $v$ in the
+next block to satisfy $8v\le9H$ or $P\le v+8^{\fl{h/2}}$, and no further row repeats.
+\end{lem}
+\begin{proof}
+Lemma~\ref{late} with $\beta=d$ and words of length $8^{h-8}$: every clock prefix in use has digit sum at least $d+1$, so the excess has coefficient
+at most $a-1$. With $p=\fl{(h-18)/2}$ the floor bound is $2\cdot8^{p+4}\le8^{\fl{h/2}}-H-6$; the first nonnegative value after the reset, or after
+a negative portion, is at most $H+5$. If the last row has a negative height, the sharp reverse bound gives $8(-1-w)\le9H$.
+\end{proof}
+
+\subsection{The last block}
+\begin{prop}[Marks]\label{s8marks}
+Put $B_0=4096$ and $I=P-2B_0$. In the last block, a path with the label of $a$ which visits $IP+8192+r$ with $0\le r\le105$ reaches one of the
+positions $(P-t)P-1-w$ with
+\[
+ (t,w)\in\{(39,5),(44,7),(47,3)\}\ (a=1),\qquad (t,w)\in\{(378,5),(405,12),(416,2)\}\ (a=2).
+\]
+\end{prop}
+\begin{proof}
+At the row $I$ the comparison value is $I-1-r$. Encode it at local time $i$ as $P-3B_0+x$, so $x=4095-r$ initially. For $0\le i<2B_0$ and
+$0\le x<3B_0$, complementation gives $s(I+i)=H-29+s(i)$ and $s(P-3B_0+x)=H-30+s(x)$ for $x<B_0$, $H-29+s(x-B_0)$ for $x\ge B_0$. Thus the
+local rule is independent of $h$, and an output with $x=3B_0+w$ at time $i$ is the position $(P-t)P-1-w$ with $t=2B_0-i$. The $106$ deficits in the
+phase of $a$ are run through, keeping the sets of values at times $64$, $512$ and $4096$:
+\begin{center}
+\small
+\begin{tabular}{clll}
+\toprule
+$a$&$i=64$&$i=512$&$i=4096$\\
+\midrule
+1&4143, 4147, 4148, 4211, 4213, 4217&4581, 4582, 4584&8144, 8161, 8166\\
+2&4150, 4151, 4213, 4218, 4277,&4596, 4598, 4599, 4690&8166, 8175, 8183\\
+ &4281, 4346, 4386&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+and the remaining three paths give the stated hits (\chk{verify\_octal\_window}).
+\end{proof}
+
+\begin{prop}[Entering the last block]\label{s8enter}
+Let $h$ be large and suppose the offset $u\le P+H$ entering the last block satisfies $8u\le9H$ or $P\le u+8^{\fl{h/2}}$. Then the path visits
+$IP+8192+r$ for some $0\le r\le105$.
+\end{prop}
+\begin{proof}
+The first steps give a track of coefficient $a$ with an input $0\le x\le M$ at clock $0$, $1$ or $2$, and $x\ge10$ at clock $2$.
+Proposition~\ref{s8low} gives a height at least $I$ by clock $I$. For the upper bound, a track entering below $8^{k-7}$ stays below $8^k$ through
+clock $4097\cdot8^{k-5}$, for $k\ge10$: this is Proposition~\ref{toll} with $r=22/25$, potential $T=10000$, $\mathcal D=25^7$ and the masses
+$M_1=11387$, $M_2=12940$ of the two seed tables (\chk{verify\_octal\_cost\_seed}), in the form $T(1+r/L^4+2r^a/L^6)<r^aM_a$. Afterwards
+every prefix pays, and Lemma~\ref{s8words} gives the peak $2V-8193$ and the end $V+7k$ with $V=8^k$. Using the words from $P-8V$ to $P-V$ and
+then words of length $4096$ one obtains: all heights before $I$ are below $P$, a height at least $I$ occurs only at a clock $j$ with
+$j+4096\ge I$, and $x_I<I$. A reverse ceiling then gives $x_I\in[I-106,I-1]$, which is the asserted visit.
+\end{proof}
+
+\subsection{The gate block}
+\begin{prop}\label{s8gate}
+In the gate block, of coefficient $a+1$, every admissible input causes a repetition, and the arrival offset in the last block satisfies the
+condition of Proposition~\ref{s8enter}, provided the arrival offset $u$ in the gate block satisfies $8u\le9H$ or $P\le u+8^{h-8}$, or lies in
+the set produced by the second block below.
+\end{prop}
+\begin{proof}
+\lead{First repetition}
+A negative initial distance has a nonnegative successor at clock $1$ or $2$, of size at most $H+5$, and Proposition~\ref{s8low} at coefficient
+$a+1$ reaches $P$ by clock $P$. So a repetition occurs. If it occurs at an index at least $L_1$, Lemma~\ref{s8late} finishes.
+
+\lead{Early repetitions}
+Otherwise four estimates locate it and the following one.
+(i) \emph{Burst}: from $x\ge7Q-7H-1$ the track reaches $7Q$ by clock $9$, after which the coefficient is $a+8\ge8$ and
+Proposition~\ref{s8speed}(b) reaches $P$ by $P/64$.
+(ii) \emph{Relaunch}: with $P'=8^{m+2}$, $U=P'/8$, $R'=8^m$, from a height at least $P'$ at a clock at most $R'$ the shifted heights
+$X'+s(i+d)=X+s(X)+a+d$ reach $2P'$ by $P'$. For $m=2$ this is an explicit check of $12$ cases by clock $545$ followed by
+Proposition~\ref{s8low} up to $4096$ (\chk{verify\_octal\_restart}); for $m\ge3$ a local check of $64$ clocks, with dip
+$7(m+2)+a-2-r-s(r)-s(t)$, reaches $7R'$ by $U$, the level $7R'$ is held until $U$, above it the coefficient is $a+7\ge8$, and
+Proposition~\ref{s8speed}(b) gives $R'$ more by $R'/8$; induction at $U$ gives $2U$ by $2U$.
+(iii) \emph{Delay}: at coefficient $a+1$, a track entering at most $8^{h/2}$ below $P$ does not hit $P$ through clock $Q+8^{h-8}$. This is
+Proposition~\ref{toll} with $r=5/6$, fee $10^6$, half-price $5000$, skip charge $20$ ($10020$ in all), good cells
+$z+s(z)\le4096A+s(A)+56$, bins of width $65$ ($a=1$) or $33$ ($a=2$), and the inequality
+$990000\Lambda^{h-4}>10^6\Lambda^{h-8}+10020(\Lambda^{h-1}+r\Lambda^{h-8})$ (\chk{verify\_octal\_gate\_cell}).
+(iv) \emph{Quiet}: a repetition at an index in $[R,Q+1]$ of the second block excludes repetitions there in $[Q+2,2Q+8^{h-8})$; see
+Proposition~\ref{s8second}.
+Combining (i)--(iv) with Lemma~\ref{s8late}, as in Proposition~\ref{s7feed}, the arrival offset in the last block satisfies the condition of
+Proposition~\ref{s8enter}.
+\end{proof}
+
+\subsection{The second block}
+\begin{prop}\label{s8second}
+In the second block, of coefficient $a+2$, a repetition at an input index between $R$ and $Q+1$ excludes all repetitions with
+$Q+2\le i<2Q+8^{h-8}$. If no repetition occurs in that interval, the offset entering the gate block is at most $Q+14(h-1)$ or satisfies
+$P\le u+8^{h-8}$.
+\end{prop}
+\begin{proof}
+The input advancing past a repeated row is the small reset, and the last nonnegative portion since it starts at height at most $7h+5$. Up to clock
+$Q$ remove the prefix $R$: the coefficient becomes $a+1$, and Lemma~\ref{steps} gives at most $7R+8^{h-19}$ at $Q$. Then remove $Q$; the
+coefficient is again $a+1$ and Lemma~\ref{steps} excludes a hit through local time $Q+8^{h-5}$. Both routes use the cells of
+Proposition~\ref{s8gate}(iii) in the form
+\[
+ 10020\bigl((\mathcal F(Z)-\mathcal F(T))S^{12}+\mathcal D^{17}\bigr)<989000\,S^9\mathcal D^3\bigl(\mathcal F(Y)-\mathcal F(X)\bigr),
+\]
+with $\mathcal D=6^7$, $S=\sum_j5^j6^{7-j}$, $\mathcal F(t)=\sum_{j<t}\mathcal D^5(5/6)^{s(j)}$, $k=h-8$, height unit $8^{k+4}$, clock unit $8^{k+3}$,
+$\epsilon=8^{k-9}$ and the waiting condition $s(Z)\ge s(Y)+1$, $s(t)\ge s(Y)+2$, under which the excess has coefficient $a-1$. The two routes have
+$22$ steps from $(0,0)$ to $(4096,32768)$ and $12$ steps from $(448,0)$ to $(4082,4097)$ (\chk{verify\_octal\_grid}). If no repetition occurs in
+the window, retention of $7Q$ (Lemma~\ref{rowfacts}(d), with $V\le14(h-1)$) gives the stated offset, and a later repetition is late.
+\end{proof}
+
+\subsection{The label \texorpdfstring{$\{3,6,5\}$}{{3,6,5}}}
+Here $a=1$ and the first two blocks have coefficients $4$ and $3$.
+\begin{prop}[Split]\label{s8split}
+In the first block every height at row $Q$ satisfies $w\le5L+8^{h-17}$ or $w\ge R-14h$.
+\end{prop}
+\begin{proof}
+As Lemma~\ref{s7split}. The lag estimate needed is: at coefficient one with phases $\{3,5,6\}$, avoiding early hits, $T=8^n$, $n\ge5$, and a start at
+most $7n$ (or $7n+26$ for $n\ge21$), the endpoint satisfies $2x_T\le T$. For the base the backward computation from $512$ has $219$ rows with minimum
+above $140$, the forward maximum is $138$ and the coefficient-zero tail returns to at most $140$ (\chk{verify\_third\_base}, \chk{verify\_eight\_lag}); the induction step is
+$n=m+2$ as in Proposition~\ref{s7lag}.
+\end{proof}
+
+\begin{prop}[Early jump]\label{s8jump}
+At coefficient three with phases $\{3,5,6\}$, every start at clock zero with height at least $R-14h$ reaches $P$ by $2Q$, for $h\ge64$.
+\end{prop}
+\begin{proof}
+A track from a clock at most $3$ at any nonnegative height reaches $P$ by $3Q$ for $h\ge5$: the base $h=5$ consists of three scalar computations to
+clock $7171$ (\chk{verify\_eight\_early}). In the induction the first copy reaches $8R$ by $3R$, and boundary transfers recover a target within three
+steps. In units of $R$ the steps are: from $(3,8)$ coefficient one gives $13$ by $8$, retaining $12$; from $(8,9)$ coefficient four gives $16$ by $9$;
+from $(9,16)$ the smaller coefficient-three statement gives $24$ by $12$; from $(12,24)$ coefficient one gives $28$ by $16$, retaining $27$; from
+$(16,24)$ coefficient four gives $64$ by $24$. For the larger initial height, the approach gives $8R$ by $R$, the smaller statement $16R$ by $4R$,
+coefficient one $20R$ by $8R$ (retaining $19R$), and coefficient four $64R$ by $16R$.
+\end{proof}
+
+\begin{prop}[Cubic delay]\label{s8cubic}
+At coefficient three with phases $\{3,5,6\}$, a track entering at most $5L+8^{h-17}$ below $P$ does not hit $P$ through clock $2Q+8^{h-8}$.
+\end{prop}
+\begin{proof}
+Lemma~\ref{steps} with cells of width $4096$, $r=7/8$, fee $1490000$, half-price $5000$ and the skip factor $10004$; the certificate uses $32$ bins of
+width $128$, coefficients in $[-27,66]$, and $v\ge46$ pays at the entry; the margin is $1490000\cdot994/(10004\cdot1000\,\Lambda^3)>1.018$. The route
+has $38$ price steps and $12$ translations from $(40,0)$ with allowance $8^{k-9}$ to $(3986,8193)$ (\chk{verify\_cubic}).
+\end{proof}
+
+\begin{cor}\label{s8a1}
+For $a=1$ the arrival offsets in the gate block satisfy the hypothesis of Proposition~\ref{s8gate}.
+\end{cor}
+\begin{proof}
+In the first block a large value at $Q$ forces a repetition before $3Q$ by Proposition~\ref{s8jump} (removing the clock prefix $Q$ changes the
+coefficient from four to three). After such a reset, or from a small value at $Q$ by Proposition~\ref{s8split}, Proposition~\ref{s8cubic} excludes
+repetitions in $[3Q,3Q+8^{h-8})$. A later repetition is late (Lemma~\ref{s8late}); otherwise Proposition~\ref{s8low} at coefficient one after removing
+$3Q$ attains $5Q$, and retention gives an offset at most $3Q+14h$ in the second block. There an early repetition is forced, or the start is small,
+and Proposition~\ref{s8cubic} again excludes the window of Proposition~\ref{s8second}.
+\end{proof}
+
+\subsection{The label \texorpdfstring{$\{1,2,4\}$}{{1,2,4}}}
+Here $a=2$ and the first two blocks have coefficients $5$ and $4$.
+\begin{prop}[Quartic delay]\label{s8quartic}
+At coefficient four with phases $\{1,2,4\}$, a track entering at height at most $6Q+R+8^{h-17}$ cannot hit $P$ through clock $R$. At coefficient three,
+from at most $4L+8^{h-17}$ below $6Q+R$, it cannot hit through $6Q$.
+\end{prop}
+\begin{proof}
+Lemma~\ref{steps} with $\rho=13/14$, fee $2180000$, the skip factor $10004$, a schedule of $275$ entries with spacing $15$, $k=h-6$ and the cells
+$[49\cdot8^k+8^{k-12},64\cdot8^k)$; the decisive inequality is $0.997\cdot2180000(\rho^6+\rho^7-\rho^6/\Lambda)>10004\Lambda^3$, with ratio $1.003476$
+(\chk{verify\_octal\_quartic}). The second statement uses the small delay, the delayed peak and a grid of $15$ steps over five intervals.
+\end{proof}
+
+\begin{prop}[First block]\label{s8first}
+In the first block, of coefficient five, every arrival offset $u$ in the second block satisfies $8u\le63h$ or $2Q\le u+R+8^{h-17}$.
+\end{prop}
+\begin{proof}
+At row $2Q$ either $w\le4L+8^{h-17}$, or a repetition occurs on $[2Q,P)$ (second part of Proposition~\ref{s8quartic}).
+\emph{Large values.} If $w_{2Q}\ge6L-35(h-2)$, removing $2Q$ leaves coefficient three, and an induction from scale $D=8^m$ (from a value near $6D$,
+attain $16D$ by $3D$, where nearness means $B\le x+1+V$ with $V<D$, $s(z)\le S$ on $[0,V]$ and $V+9S<63m$; base $m=3$ from $x\ge2883$) reaches $P$ by
+local clock $3Q$ (\chk{verify\_eight\_fifth}).
+\emph{The gap.} A value strictly between $4L+8^{h-17}$ and $6L-35(h-2)$ is impossible. It would force a repetition in $[I',I'+8^{h-8})$ with
+$I'=Q+2R$: otherwise Proposition~\ref{s8low} at coefficient two reaches $6R$ by $2Q$ and retention keeps $5R$, while a later repetition leaves weight
+four in every clock prefix and $w_{2Q}\le4L$. One eighth earlier this gives $4Q<w_Q<6Q-35h$. On the last portion remove $R$: the coefficient is four,
+the lag estimate (at coefficient four, $x_T\le7T$ for $T=8^m$, $m\ge3$, from a start at most $7m+19$; \chk{verify\_lag\_base},
+\chk{verify\_lag\_routes}) gives at most $7R$ at $R$, and a grid of $18$ steps over six words at coefficient three keeps the height below $28R<4Q$, a
+contradiction.
+In the remaining cases the repetition is late in the sense of Lemma~\ref{s8late}, or the small value at $2Q$ gives the bound $8u\le63h$ through the
+end of the block.
+\end{proof}
+
+\begin{cor}\label{s8a2}
+For $a=2$ the arrival offsets in the gate block satisfy the hypothesis of Proposition~\ref{s8gate}.
+\end{cor}
+\begin{proof}
+If $8u\le63h$, the first step repeats at clock $0$ or $1$; take its reset. Otherwise take the nonnegative comparison by clock $2$. In both cases
+Proposition~\ref{s8speed}(a) forces a high output by $Q+2$, and the first part of Proposition~\ref{s8quartic} places the responsible input between $R$
+and $Q+1$. Proposition~\ref{s8second} concludes.
+\end{proof}
+
+\subsection{The terminal carry}
+\begin{prop}\label{s8carry}
+For each $a$ the three positions of Proposition~\ref{s8marks} lead to one common point after the carry.
+\end{prop}
+\begin{proof}
+From $(P-t)P-1-w$ the next step goes to row $P-t+1$ with offset $y=H-a-1-w-s(w)-s(t)$, and with $m+1$ rows remaining $y$ is replaced by $z$ with
+$z+a+s(m)=y+s(y)$; the last of these steps crosses into the next block. The low digit fields are $125,123,128$ for $a=1$ and $257,251,267$ for $a=2$.
+Choose the prefix with Lemma~\ref{placement} so that the drift after the carry realizes the prescribed digit structure; then the three orbits reach
+the common offset $3W+622$ ($a=1$), respectively $21W+10298$ ($a=2$), after $8,3,1$, respectively $26,7,0$, further steps. The six computations
+are bounded field computations, checked by \chk{verify\_eight\_terminal}, and the digit identity holds for every accepted pair of fields.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nonzero} for $b=8$]
+Fix a nonzero label and its $a$. For large $h$ every given start enters the first block at an offset at most $P+H$. Corollaries~\ref{s8a1} and
+\ref{s8a2} and Proposition~\ref{s8gate} bring it to the last block with an offset as in Proposition~\ref{s8enter}; Propositions~\ref{s8marks} and
+\ref{s8carry} give the common point.
+\end{proof}
+
+\section{Finite checks and the Lean proof}\label{checks}
+\lead{Running the checks}
+All finite statements of this note are verified by
+\begin{center}
+\texttt{python checks/verify.py}
+\end{center}
+run with assertions enabled from the folder of this manuscript in the repository~\cite{repo}, or from
+\texttt{A096303/generalization/all\_bases/papers/DigitalRiversInBasesFourSixSevenEight} in the companion archive
+\texttt{DigitalRivers-Companion.zip}, which keeps the same layout. It needs Python~3.10 or later and no packages. The generic
+checks of Sections~\ref{tools}--\ref{cells} are in \chk{checks/common.py} and are evaluated for every base and phase set used.
+The base-specific certificates are the scripts that accompany the notes of each base; the driver runs them in place, three at
+a time and at low priority, because several of them read the Lean data next to them. On an ordinary laptop the whole run takes
+about twenty seconds.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.3\textwidth}p{0.6\textwidth}}
+\toprule
+check&content\\
+\midrule
+\chk{reverse}&$\R_1(X_0)$ for $b=6,7,8$ (Section~\ref{tools}) and the threshold of Lemma~\ref{poly}\\
+\chk{words}&the envelopes of the calm families and the conditions of Lemma~\ref{words} for $16\le p\le200$\\
+\chk{lower}&return data, Lemma~\ref{largeorder} with \eqref{largeineq}, and the local data (L0)--(L2) for every application of
+Theorem~\ref{ascent}\\
+\chk{b4\_verify}, \chk{b4\_crosscheck}&the finite inputs of Section~\ref{base4}, computed twice independently\\
+\chk{verify\_six\_*}&cells, phase-one prices, grid, half-claims, launch, rows and seed of Section~\ref{base6}\\
+\chk{verify\_seven\_*}&cells, first passage, grid, transfers and terminal carry of Section~\ref{base7}\\
+\chk{verify\_eight\_*}, \chk{verify\_octal\_*}&the certificates of Section~\ref{base8}, including the lag routes and the terminal fields\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The companion Lean proof}
+\begin{sloppypar}
+Every statement of Sections~\ref{base4}--\ref{base8} is part of the Lean~4 proof~\cite{lean} in \texttt{generalization/all\_bases/lean}
+of the repository and of the companion archive, which uses the core library only. The file \texttt{README.md} of the archive explains
+how to build it and how to repeat the audit of axioms.
+Its final theorem, \texttt{Classification.throughTen},
+states the criterion of Theorem~\ref{main} for every base $2\le b\le10$, every drift and
+every factorization $b-1=2^\alpha m$; the modules \texttt{Classification.Six}, \texttt{Classification.Seven} and the octal modules
+\texttt{Classification.Octal*} contain the base-specific parts, and \texttt{Audit} restates the results with an independent digit sum and iteration. The Lean proof follows the
+same routes. Its finite tables are evaluated by the kernel, and the scripts above recompute them independently. The arguments for large orders
+(Lemma~\ref{largeorder}) and the local data in the form (L1)--(L2) are organized differently in Lean, which uses the ceilings listed in the
+notes of each base; both organizations prove the same lower bounds.
+\end{sloppypar}
+
+\lead{Scope}
+The finite checks are part of the proofs; the Lean proof is an independent confirmation. Pilot computations in the note folders that are not
+listed above play no role.
+
+\begin{thebibliography}{99}
+\bibitem{junction}
+M.~A. Alekseyev and N.~J.~A. Sloane, \emph{On Kaprekar's junction numbers},
+\href{https://arxiv.org/abs/2112.14365v2}{arXiv:2112.14365v2} (2022).
+
+\bibitem{bio}
+British Informatics Olympiad, \emph{Digital rivers}, Round One, Question~1 (1999).
+\url{https://www.olympiad.org.uk/papers/1999/bio/bio99ex.pdf}.
+
+\bibitem{broukhis}
+L.~Broukhis, \emph{Sequence A010062}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A010062}.
+
+\bibitem{a096303}
+\emph{Sequence A096303}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A096303}.
+
+\bibitem{mo}
+butter-imbiber, \emph{Convergence of rivers of numbers}, MathOverflow, question 385747 (2021).
+\url{https://mathoverflow.net/q/385747}.
+
+\bibitem{binary}
+W.~Cho, \emph{Coalescence of binary digital rivers}, version~1, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25450294}{doi:10.5281/zenodo.25450294}.
+
+\bibitem{note02}
+W.~Cho, \emph{Beyond ternary rivers: uniform bounds, exact forward comparisons and the phase obstruction},
+manuscript, file \nolinkurl{generalization/all_bases/papers/BeyondTernaryRivers/BeyondTernaryRivers.tex}
+of the repository~\cite{repo}.
+
+\bibitem{note03}
+W.~Cho, \emph{Digital rivers one above a power of two}, preprint (2026); file
+\nolinkurl{generalization/power_family/papers/DigitalRiversOneAboveAPowerOfTwo.tex} of the repository~\cite{repo}.
+
+\bibitem{zero}
+W.~Cho, \emph{Aligned zero cycle}, research note, file \nolinkurl{generalization/zero_cycle/notes/AlignedZero.md}
+of the repository~\cite{repo}, with the Lean project \nolinkurl{generalization/zero_cycle/lean}.
+
+\bibitem{repo}
+W.~Cho, \emph{math}, GitHub repository, revision \texttt{7be21ba}. Paths are relative to its folder
+for A096303 (Digital river conjecture).
+\href{https://github.com/woohyukJo/math/tree/7be21bab46d28418ab0d526df5b6eb7d6670b43f}{github.com/woohyukJo/math/tree/7be21ba}.
+
+\bibitem{lean}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in
+\emph{Automated Deduction---CADE 28}, Lecture Notes in Comput. Sci., vol.~12699, Springer, 2021, pp.~625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\end{thebibliography}
+
+\end{document}

@@ -63,8 +63,8 @@ For the label $\{0\}$ we use the following theorem.
 \begin{thm}[Zero label]\label{zero}
 In every base $b\ge6$ all permitted starts with $m\mid x+e$ meet. In base four all permitted starts with $3\mid x+e$ meet.
 \end{thm}
-The first statement is proved in the companion note \texttt{zero\_cycle/notes/AlignedZero.md}, with its own
-Lean formalization. For base four it is part of Lemma~\ref{q-ordinaryinput} below, which is quoted from Note~02.
+The first statement is proved in the note \emph{Aligned zero cycle} of the repository~\cite{zero}, with its own
+Lean formalization. For base four it is part of Lemma~\ref{q-ordinaryinput} below, which is quoted from Note~02~\cite{note02}.
 It remains to prove the following theorem.
 
 \begin{thm}[Nonzero labels]\label{nonzero}
@@ -98,12 +98,18 @@ through four further blocks, and finally merged by a signed recurrence (Section~
 \end{itemize}
 Sections~\ref{tools}--\ref{rows} contain the tools used in all four bases.
 
+\subsection{Background}
+Digital rivers appear in a 1999 olympiad problem~\cite{bio} and in the OEIS entries A010062 and
+A096303~\cite{broukhis,a096303}; see also~\cite{junction}. Meeting in general bases was discussed in~\cite{mo}. The binary case is settled in~\cite{binary}, and Note~03~\cite{note03} treats every
+base $2^\alpha+1$, where all permitted starts meet. Theorem~\ref{main} gives the classes in the remaining bases
+below nine. The Lean proof~\cite{lean} of all these statements is in the repository~\cite{repo}.
+
 \subsection{Conventions}
-``Finite check'' refers to a computation in the program \texttt{verify.py} in the folder of this paper.
+``Finite check'' refers to a computation run by the program \texttt{checks/verify.py} of the companion archive.
 Section~\ref{checks} lists all of them. A check either enumerates all states of a finite system or propagates
 an upper or lower bound through a finite word. None of them samples starting values.
 ``For large $h$'' means for all $h$ beyond a constant that depends on $b$ only, unless stated otherwise.
 Logarithms are to the base $b$ of the section.
 
-Note~02 and Note~03 are the manuscripts \emph{Beyond ternary rivers} (\texttt{all\_bases/papers}) and
-\emph{Digital rivers one above a power of two} (\texttt{power\_family/papers}) of this series.
+Note~02 and Note~03 are the manuscripts \emph{Beyond ternary rivers}~\cite{note02} and
+\emph{Digital rivers one above a power of two}~\cite{note03} of this series. The binary case is~\cite{binary}.

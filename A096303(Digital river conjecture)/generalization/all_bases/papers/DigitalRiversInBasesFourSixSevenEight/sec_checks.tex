@@ -4,10 +4,13 @@ All finite statements of this note are verified by
 \begin{center}
 \texttt{python checks/verify.py}
 \end{center}
-run from the folder of the manuscript, with assertions enabled. It needs Python~3.10 or later and no packages. The generic checks of
-Sections~\ref{tools}--\ref{cells} are in \chk{checks/common.py} and are evaluated for every base and phase set used. The base-specific
-certificates are the scripts that accompany the notes of each base; the driver runs them in place, three at a time and at low priority, because
-several of them read the Lean data next to them. On an ordinary laptop the whole run takes about twenty seconds.
+run with assertions enabled from the folder of this manuscript in the repository~\cite{repo}, or from
+\texttt{A096303/generalization/all\_bases/papers/DigitalRiversInBasesFourSixSevenEight} in the companion archive
+\texttt{DigitalRivers-Companion.zip}, which keeps the same layout. It needs Python~3.10 or later and no packages. The generic
+checks of Sections~\ref{tools}--\ref{cells} are in \chk{checks/common.py} and are evaluated for every base and phase set used.
+The base-specific certificates are the scripts that accompany the notes of each base; the driver runs them in place, three at
+a time and at low priority, because several of them read the Lean data next to them. On an ordinary laptop the whole run takes
+about twenty seconds.
 
 \begin{center}
 \small
@@ -29,7 +32,9 @@ Theorem~\ref{ascent}\\
 
 \lead{The companion Lean proof}
 \begin{sloppypar}
-Every statement of Sections~\ref{base4}--\ref{base8} is part of the Lean~4 proof in \texttt{all\_bases/lean}, which uses the core library only.
+Every statement of Sections~\ref{base4}--\ref{base8} is part of the Lean~4 proof~\cite{lean} in \texttt{generalization/all\_bases/lean}
+of the repository and of the companion archive, which uses the core library only. The file \texttt{README.md} of the archive explains
+how to build it and how to repeat the audit of axioms.
 Its final theorem, \texttt{Classification.throughTen},
 states the criterion of Theorem~\ref{main} for every base $2\le b\le10$, every drift and
 every factorization $b-1=2^\alpha m$; the modules \texttt{Classification.Six}, \texttt{Classification.Seven} and the octal modules

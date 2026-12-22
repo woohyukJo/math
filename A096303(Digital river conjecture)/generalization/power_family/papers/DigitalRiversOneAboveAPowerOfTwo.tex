@@ -34,6 +34,11 @@ pdftitle={Digital rivers one above a power of two}]{hyperref}
 \vspace{5mm}
 {\LARGE\bfseries\color{ink}Digital rivers one above a power of two\par}
 {\large\color{teal}Aligned comparisons and a finite number of changes of scale\par}
+\vspace{2mm}
+{\normalsize Woohyuk Cho\enspace\textperiodcentered\enspace Yonsei University\enspace\textperiodcentered\enspace
+\href{https://orcid.org/0009-0006-4112-4458}{ORCID 0009-0006-4112-4458}\enspace\textperiodcentered\enspace
+\href{mailto:woosng753@gmail.com}{woosng753@gmail.com}\par}
+\hypersetup{pdfauthor={Woohyuk Cho}}
 \vspace{3mm}
 \lead{Abstract}
 We prove coalescence in every radix
@@ -65,6 +70,12 @@ If $e>0$ we may include zero. For $e=0$ the condition on the radix
 is also necessary for universal coalescence among arbitrary radices.
 Indeed $F^i(x)\equiv2^i x\bmod (b-1)$, and any odd divisor of $b-1$
 greater than one separates 1 from its multiples.
+
+\lead{Background}
+Digital rivers appear in a 1999 olympiad problem~\cite{bio} and in the OEIS entries A010062 and
+A096303~\cite{broukhis,a096303}; see also~\cite{junction}. Meeting in general bases was discussed in~\cite{mo}.
+The binary case, $\alpha=0$, is settled in~\cite{binary}, and the radices $3$ and $9$ are treated in the companion
+manuscripts~\cite{ternary,nonary}. The Lean proof~\cite{lean} of all these statements is in the repository~\cite{repo}.
 
 \lead{Three difficulties}
 A monotone comparison that forgets the phase can grow without bound.
@@ -1128,10 +1139,10 @@ $T_e(x)+e\equiv2(x+e)\bmod p$. A positive start with
 $x+e\equiv0\bmod p$ cannot meet one with $y+e\equiv1\bmod p$.
 
 For sufficiency Theorem~\ref{main} leaves $2,3,5,9$.
-The binary argument is the fixed-drift proposition in the original
-\texttt{A096303\_candidate.tex}, Section 6. The remaining cases use
-the companion proofs \texttt{RiverAudit.driftCover},
-\texttt{QuinaryAudit.driftCover} and \texttt{Nonary.driftPair}.
+The binary argument is the fixed-drift result of~\cite{binary}. The radices
+$3$ and $9$ are treated in~\cite{ternary,nonary}. All four cases are also proved in Lean, by
+\texttt{Classification.base2}, \texttt{RiverAudit.driftCover}, \texttt{QuinaryAudit.driftCover} and
+\texttt{Nonary.driftPair}, for the radices $2,3,5,9$ in this order; radix $5$ has only this formal proof.
 Each cover result is applied with a cutoff containing both starts.
 These four inputs enter only in this corollary.
 \end{proof}
@@ -1204,8 +1215,8 @@ $x_{n+1}=x_n+s(x_n)+e$ and any function $s$ satisfying
 $s(0)=0$ and $s(bq+r)=s(q)+r$ for $r<b$. The existence and
 uniqueness of this digit sum are proved in \texttt{Audit.lean}.
 \texttt{FamilyAudit.gdrc} gives the zero-drift equivalence with
-the doubling criterion. Run \texttt{./check.ps1} in \texttt{lean/}
-to build the modules and check the 25 axiom reports.
+the doubling criterion. The file \texttt{README.md} of the companion archive \texttt{DigitalRivers-Companion.zip}
+explains how to build the modules and check the 25 axiom reports.
 
 The following declarations locate the main steps of the proof.
 All names in the table are relative to \texttt{PowerFamily.Radix}.
@@ -1234,7 +1245,7 @@ phase restrictions, the fixed pivot of Section 5, both intermediate
 descents, and the embedding into physical orbits.
 The file \texttt{verify.py} only provides optional regression tests.
 
-The separate project \texttt{all\_bases/lean/} combines this
+The separate project \texttt{generalization/all\_bases/lean} of the archive combines this
 argument with all four small-radix results. Its theorem
 \texttt{Classification.classification} proves Corollary~\ref{oneclass}
 for every fixed drift. It includes a binary drift argument that
@@ -1244,4 +1255,46 @@ interface \texttt{Audit.classification} recovers the equivalence
 from the append-a-digit law. All 21 axiom reports in that project
 use only the same three axioms or a subset of them.
 Proposition~\ref{rate} remains a separate mathematical deduction.
+
+\begin{thebibliography}{99}
+\bibitem{junction}
+M.~A. Alekseyev and N.~J.~A. Sloane, \emph{On Kaprekar's junction numbers},
+\href{https://arxiv.org/abs/2112.14365v2}{arXiv:2112.14365v2} (2022).
+
+\bibitem{bio}
+British Informatics Olympiad, \emph{Digital rivers}, Round One, Question~1 (1999).
+\url{https://www.olympiad.org.uk/papers/1999/bio/bio99ex.pdf}.
+
+\bibitem{broukhis}
+L.~Broukhis, \emph{Sequence A010062}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A010062}.
+
+\bibitem{a096303}
+\emph{Sequence A096303}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A096303}.
+
+\bibitem{mo}
+butter-imbiber, \emph{Convergence of rivers of numbers}, MathOverflow, question 385747 (2021).
+\url{https://mathoverflow.net/q/385747}.
+
+\bibitem{binary}
+W.~Cho, \emph{Coalescence of binary digital rivers}, version~1, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25450294}{doi:10.5281/zenodo.25450294}.
+
+\bibitem{ternary}
+W.~Cho, \emph{Coalescence of ternary digital rivers}, companion manuscript (2026), file
+\nolinkurl{generalization/base03/papers/Ternary.tex} of the repository~\cite{repo}.
+
+\bibitem{nonary}
+W.~Cho, \emph{Coalescence of digital rivers in base nine}, companion manuscript (2026), file
+\nolinkurl{generalization/base09/papers/BaseNine.tex} of the repository~\cite{repo}.
+
+\bibitem{repo}
+W.~Cho, \emph{math}, GitHub repository, revision \texttt{7be21ba}. Paths are relative to its folder
+for A096303 (Digital river conjecture).
+\href{https://github.com/woohyukJo/math/tree/7be21bab46d28418ab0d526df5b6eb7d6670b43f}{github.com/woohyukJo/math/tree/7be21ba}.
+
+\bibitem{lean}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in
+\emph{Automated Deduction---CADE 28}, Lecture Notes in Comput. Sci., vol.~12699, Springer, 2021, pp.~625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\end{thebibliography}
 \end{document}
