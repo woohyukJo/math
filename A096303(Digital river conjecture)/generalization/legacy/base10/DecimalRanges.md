@@ -1,5 +1,7 @@
 # Two possible ranges after the long decimal comparison
 
+> **Historical note.** The two-range bound stands independently of $B(k)$. [DecimalThree](../../notes/base10/DecimalThree.md) avoids the split into two ranges.
+
 The dichotomy is part of the route through [DecimalDescent](DecimalDescent.md). The later proof in [DecimalThree](../../notes/base10/DecimalThree.md) uses a different signed word and avoids this dichotomy.
 
 This note concerns the next step after [the single-phase reduction](../../notes/base10/DecimalReduction.md). It proves a dichotomy that takes the place of a uniform small-entry estimate in one of the internal comparisons. Throughout $P=10^k$, $T=9P$, $k$ is sufficiently large, and a small quantity means a fixed polynomial in $k$.

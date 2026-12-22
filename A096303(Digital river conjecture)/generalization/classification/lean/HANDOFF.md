@@ -1,22 +1,58 @@
-# 디지털 강의 보편 합류 분류
+# 일반 디지털 강 Lean 정리와 검사
 
-## 결론
+[결과 개요](../../README.md) · [연구 지도](../../RESEARCH_MAP.ko.md) · [영문 증명 색인](../../notes/README.md)
 
-`Classification.classification b hb d`는 **각각의 고정된 자연수 d**에 대하여 다음 동치를 증명한다.
+## 빌드와 검사
 
-- b ≥ 2이고 T(x) = x + s_b(x) + d일 때, x+d > 0 및 y+d > 0인 임의의 x와 y에 대해
-  독립적인 자연수 i, j가 존재하여 Tⁱ(x) = Tʲ(y)이다.
-- 어떤 자연수 a에 대해 b = 2ᵃ + 1이다.
+`generalization/classification/lean/`에서 실행한다. 처음부터 전체를 빌드할 때 16개 병렬 작업으로 32GB 메모리가 소진된 적이 있다. 아래 예시는 현재 PowerShell 세션에서 Lean 스레드 수를 3으로 제한한다.
 
-`Classification.statement`가 이 명제의 전체 양화를 담는다.
-`ordinary`는 d = 0인 양의 시작점의 경우이고, `allDrifts`는 모든 d에 대한 조건을 한꺼번에 묶은 경우다.
-`base4`는 4진법에 한해 개별 출발점의 판정까지 제공한다.
-두 값 x+d와 y+d의 3의 배수 여부가 같을 때에만 합류한다.
-다른 진법에서 보편 합류가 실패할 때 모든 개별 쌍을 분류하는 문제는 별개의 문제다.
+```powershell
+$env:LEAN_NUM_THREADS = "3"
+./check.ps1
+```
+
+Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
+`lake env lean Audit.lean`의 결과로 공리 보고 1500건을 확인하고 `axioms.txt`를 갱신한다.
+허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
+`lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
+이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
+`../../오진법/lean`, `../../구진법/lean`, `../../power_family/lean`, `../../zero_cycle/lean`이다.
+소스의 사본이나 별도의 외부 패키지가 필요하지 않다. 각 프로젝트의 빌드 캐시는 Lake가 관리한다.
 
 ## 2진법부터 10진법까지의 전체 판정
 
-[ThroughTen.lean](Classification/ThroughTen.lean)의 `throughTen`은 2≤b≤10, b−1=2ᵃm에서 모든 고정 이동량과 모든 허용된 입력 쌍에 대해 합류와 법 m의 두 배 궤도 교차가 동치임을 증명한다. 홀수 m을 선택하면 바로 일반 디지털 강 추측의 이 범위에 대한 결론이다. `Audit.throughTen`은 자릿수 합을 재귀식만으로 지정하고 궤도를 별도로 정의한다.
+[Statement.lean](Classification/Statement.lean)은 자릿수 합, 반복, 합류를 정의한다. 독립적인 자릿수 재귀식과 반복으로 재진술한 [Audit.lean](Audit.lean)과 [공리 보고서](axioms.txt)를 함께 참조한다.
+
+| 범위 | 주요 정리 | 구현 |
+|---|---|---|
+| 전 진법에서 모든 강이 합류하는 조건 | `Classification.classification`, `ordinary`, `allDrifts` | [Classification](Classification.lean) |
+| 0번 강의 합류류 | `oddClass`, `zeroBasin`, `zeroClass` | [Basin](Classification/Basin.lean) |
+| 2~10진법 전체 | `throughTen`, `Audit.throughTen` | [ThroughTen](Classification/ThroughTen.lean) |
+| 4진법 | `base4`, `Audit.quaternary` | [Odd](Classification/Odd.lean) |
+| 6진법 | `senaryCycles`, `senaryIff`, `senaryCount` | [Six.Complete](Classification/Six/Complete.lean) |
+| 7진법 | `septenaryCycles`, `septenaryIff`, `septenaryCount` | [Seven.Complete](Classification/Seven/Complete.lean) |
+| 8진법 | `octalIff`, `octalCount` | [OctalComplete](Classification/OctalComplete.lean) |
+| 10진법 | `decimalIff`, `decimalCount`, `decimalRepresentative` | [Decimal.Complete](Classification/Decimal/Complete.lean) |
+
+## 증명 경로
+
+- `Classification/Statement.lean`은 Init만 가져온다. 자연수 나눗셈을 이용한 자릿수 합,
+  직전 항으로부터의 반복, 허용 조건과 합류를 독립적으로 정의한다.
+  `Audit.lean`은 자릿수 합을 한 자리 덧붙이기로 명세하고 첫 스텝부터 진행하는 별도 반복으로
+  같은 정리를 표현한다. `Audit.existsDigits`와 `Audit.unique`가 명세의 존재성과 유일성을 보인다.
+- `Classification/Core.lean`에서 m=b−1, X=m(d+1)−d를 택한다.
+  Tⁿ(x)+d ≡ 2ⁿ(x+d) (mod m)이므로 X와 X+1이 합류하면 m은 2의 어떤 거듭제곱을 나눈다.
+  `divisor`는 이를 지수에 대한 귀납으로 처리한다.
+- `Classification/Odd.lean`은 3진법과 5진법의 기존 국소 증명에 임의의 d를 적용한다.
+  국소 이동량이 c>d이면 1을 c−d개 이어 붙인 접두 숫자를 쓰고, 첫 진입 오차에 d를 포함한다.
+  9진법과 17 이상인 계열은 원 프로젝트의 임의 이동량 정리를 쓴다. 4진법은 별도의 정확한 판정을 가져온다.
+- `Classification/Rows.lean`은 이진법의 `rows_dom`, `phys_rows`와 부호 귀납을 결합한다.
+  마지막 A행의 공통 출력과, 그 직전까지 모든 입력이 같은 접두 블록 안에 있다는 사실을 동시에 얻는다.
+- `Classification/Binary.lean`에서 이진법의 처음 두 구간 정리 `two_intervals`와 위 결과를 잇는다.
+  충분히 큰 q를 골라 상위 d비트를 모두 1로 고정한다. 이 접두 숫자를 떼면 각 입력에서
+  F의 갱신은 정확히 T_d의 갱신이다. 마지막 공통 출력이 블록 경계에 이르거나 넘어도
+  `peel`은 이전 입력들에만 경계 조건을 요구하므로 결론이 유지된다.
+- `Classification.lean`은 a = 0, 1, 2, 3과 a ≥ 4를 합쳐 충분조건을 완성한다.
 
 ## 0으로 들어가는 나머지의 합류류
 
@@ -40,13 +76,10 @@ m이 x+d를 나누는 모든 x가 정확히 하나의 합류류를 이룸을 증
 `Reduction.lean`의 `octalLower`, `decimalLower`는 각 이동량에서 서로 만나지 않는 양의 시작점 세 개가 존재함을 증명한다.
 `decimalNecessary`는 10진법에서 합류하면 두 이동값과 9의 최대공약수가 같음을 보인다.
 
-6진법은 [최종 정리](Classification/Six/Complete.lean)의 `senaryCycles`, `senaryIff`, `senaryCount`로 법 5의 두 순환과 정확히 두 합류류의 존재를 증명했다. `Audit.senary`는 자릿수 합과 궤도를 별도로 정의해 같은 판정을 얻는다.
-
-8진법은 [최종 정리](Classification/OctalComplete.lean)의 `octalIff`와 `octalCount`로 세 순환 모두에 대해 합류 판정과 합류류의 개수를 증명했다.
-
-10진법도 [최종 정리](Classification/Decimal/Complete.lean)의 `decimalIff`와 `decimalCount`로 전체 판정과 정확히 세 합류류의 존재를 증명했다. `Audit.decimal`은 별도 궤도 명세에 같은 결론을 적용한다.
-
 ### 네 블록을 이용하는 충분조건
+
+아래는 모듈별 증명 과정이다. 각 단계의 남은 조건은 그 중간 정리에 필요한 가정을 뜻한다. 6·7·8·10진법의 최종 판정은 위 표의 정리에서 모두 증명되었다.
+
 
 `Gate.lean`은 경계 직전의 한 블록을 이용한 오차 추정과 나머지의 이동을 처리한다.
 `Carry.lean`은 필요한 자릿수 합을 1을 이어 붙인 접두부로 실현한다.
@@ -377,34 +410,3 @@ foreach ($name in @('Start0','Start1','Start2','Start3','Start4','Start5','Start
 ### 7진법 전체 판정
 
 [영문 증명](../../notes/base07/LeanSevenComplete.md)과 [최종 정리](Classification/Seven/Complete.lean)를 참조한다. `Seven.Rows.transfers`는 모든 충분히 큰 척도에서 블록 4, 3, 2의 출구가 다음 입력 범위를 만족함을 보장한다. `septenaryCycles`, `septenaryIff`, `septenaryCount`에는 추가 합류 가정이 없다. `Audit.septenary`에서도 법 3의 배수 여부에 따른 판정을 확인한다.
-
-## 빌드와 검사
-
-이 폴더에서 PowerShell `./check.ps1`을 실행한다.
-Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
-`lake env lean Audit.lean`의 결과로 공리 보고 1500건을 확인하고 `axioms.txt`를 갱신한다.
-허용 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 공리를 쓰지 않은 정리도 포함하며, 정리 이름별로 한 번씩 검사한다.
-`lakefile.toml`은 저장소 내부의 원 프로젝트 일곱 개를 상대경로로 참조한다.
-이진법은 `../../../lean`, 나머지는 `../../삼진법/lean`, `../../사진법/lean`,
-`../../오진법/lean`, `../../구진법/lean`, `../../power_family/lean`, `../../zero_cycle/lean`이다.
-소스의 사본이나 별도의 외부 패키지가 필요하지 않다. 각 프로젝트의 빌드 캐시는 Lake가 관리한다.
-
-## 증명 경로
-
-- `Classification/Statement.lean`은 Init만 가져온다. 자연수 나눗셈을 이용한 자릿수 합,
-  직전 항으로부터의 반복, 허용 조건과 합류를 독립적으로 정의한다.
-  `Audit.lean`은 자릿수 합을 한 자리 덧붙이기로 명세하고 첫 스텝부터 진행하는 별도 반복으로
-  같은 정리를 표현한다. `Audit.existsDigits`와 `Audit.unique`가 명세의 존재성과 유일성을 보인다.
-- `Classification/Core.lean`에서 m=b−1, X=m(d+1)−d를 택한다.
-  Tⁿ(x)+d ≡ 2ⁿ(x+d) (mod m)이므로 X와 X+1이 합류하면 m은 2의 어떤 거듭제곱을 나눈다.
-  `divisor`는 이를 지수에 대한 귀납으로 처리한다.
-- `Classification/Odd.lean`은 3진법과 5진법의 기존 국소 증명에 임의의 d를 적용한다.
-  국소 이동량이 c>d이면 1을 c−d개 이어 붙인 접두 숫자를 쓰고, 첫 진입 오차에 d를 포함한다.
-  9진법과 17 이상인 계열은 원 프로젝트의 임의 이동량 정리를 쓴다. 4진법은 별도의 정확한 판정을 가져온다.
-- `Classification/Rows.lean`은 이진법의 `rows_dom`, `phys_rows`와 부호 귀납을 결합한다.
-  마지막 A행의 공통 출력과, 그 직전까지 모든 입력이 같은 접두 블록 안에 있다는 사실을 동시에 얻는다.
-- `Classification/Binary.lean`에서 이진법의 처음 두 구간 정리 `two_intervals`와 위 결과를 잇는다.
-  충분히 큰 q를 골라 상위 d비트를 모두 1로 고정한다. 이 접두 숫자를 떼면 각 입력에서
-  F의 갱신은 정확히 T_d의 갱신이다. 마지막 공통 출력이 블록 경계에 이르거나 넘어도
-  `peel`은 이전 입력들에만 경계 조건을 요구하므로 결론이 유지된다.
-- `Classification.lean`은 a = 0, 1, 2, 3과 a ≥ 4를 합쳐 충분조건을 완성한다.

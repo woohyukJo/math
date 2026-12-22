@@ -1,5 +1,7 @@
 # An accelerated decimal comparison
 
+> **Historical note.** This speed-ten estimate sharpens [DecimalRanges](DecimalRanges.md). [DecimalThree](../../notes/base10/DecimalThree.md) gives the current proof for residues 3 and 6.
+
 For $F(x)=x+s(x)$ consider
 $$
  w_{i+1}=F(w_i)+9-s(i),\qquad

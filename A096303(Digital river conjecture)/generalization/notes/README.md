@@ -1,199 +1,315 @@
-# Digital rivers with more than one doubling cycle
+# Proof and research index
 
-Write $s_b$ for the base-$b$ digit sum, $T_e(x)=x+s_b(x)+e$, $e\ge0$, and restrict starts to $x\ge0$, $x+e>0$. Let $R_b(e)$ count meeting classes, with independent iteration counts allowed. Write $b-1=2^\alpha m$, $m$ odd. The **label** of a start is the orbit of $x+e$ under doubling modulo $m$. One label may have several phases, the individual residues of its cycle.
+[Overview](../README.md) · [한국어 연구 지도](../RESEARCH_MAP.ko.md) · [Lean guide](../classification/lean/HANDOFF.md) · [Earlier arguments](../legacy/README.md)
 
-The goal is one meeting class per label. The obstruction follows from $T_e(x)+e\equiv2(x+e)\pmod{b-1}$. The [zero label](../zero_cycle/AlignedZero.md) is settled in every base. This directory studies the other labels.
+## Reading paths
 
-## Lean proof of the octal classification
-
-The [meeting criterion](base08/LeanCubic.md) and [final Lean statements](../classification/lean/Classification/OctalComplete.lean) cover all permitted starts and every fixed drift. The [project guide](../classification/lean/HANDOFF.md) gives the build and audit commands.
-
-| Part of the proof | Reading order |
-|---|---|
-| Reduction and terminal mergers | [Four blocks](all_bases/common/LeanBlocks.md) · [Signed clock](all_bases/common/LeanClock.md) · [Terminal positions](base08/LeanOctal.md) · [Final 8192 rows](base08/LeanWindow.md) |
-| Reaching the last rows | [Local ascent](base08/LeanAscent.md) · [Waiting at carries](base08/LeanWait.md) · [Upper comparison](base08/LeanUpper.md) · [Integer delay potentials](base08/LeanDelay.md) |
-| Three preceding blocks | [Late repeats](base08/LeanGate.md) · [Speed eight](base08/LeanSpeed.md) · [Restart](base08/LeanRestart.md) · [Cell prices](base08/LeanCell.md) · [Forbidden interval](base08/LeanQuiet.md) |
-| Shared estimates and the two labels | [Grid bounds](base08/LeanGrid.md) · [Repeat timing](base08/LeanFourth.md) · [Sufficient conditions](base08/LeanSides.md) |
-| Physical cycle $(1,2,4)$ | [Coefficient four](base08/LeanQuartic.md) · [Large input](base08/LeanHigh.md) · [Forced repeat](base08/LeanTiming.md) · [Lag and conclusion](base08/LeanLag.md) |
-| Physical cycle $(3,6,5)$ | [Split at the first eighth](base08/LeanSplit.md) · [Coefficient three and conclusion](base08/LeanCubic.md) |
-
-The intermediate notes describe the hypotheses at each stage of the reduction. The final theorems discharge them.
-
-## Decimal formalization
-
-[LeanDecimalTerminal](base10/LeanDecimalTerminal.md) proves a common visit for all unit starts in selected intervals of length 370, for every fixed drift. Three borrows give a direct merger of the six terminal signatures.
-
-[LeanDecimalAscent](base10/LeanDecimalAscent.md) proves the aligned lower bound and the deficit estimate at the start of the last 10000 clocks.
-
-[LeanDecimalBands](base10/LeanDecimalBands.md) proves a common visit for all decimal units on selected intervals of arbitrary length. This stage treats the last transfer.
-
-[LeanDecimalGate](base10/LeanDecimalGate.md) proves both final transfers and gives selected intervals of width at least nine tenths of the digit length of their right endpoints. All unit starts in such an interval share a common visit.
-
-[LeanDecimalFour](base10/LeanDecimalFour.md) proves the final three transfers and raises the width bound to 3.6 times the digit length. This reduction uses the coefficient-five repeat exclusion and the separate meeting theorem for residues 3 and 6.
-
-[LeanDecimalFive](base10/LeanDecimalFive.md) proves the coefficient-five delay with three finite grids. A single state of height at most 1.061Q between clocks Q inclusive and 3Q exclusive suffices for the unit argument.
-
-[LeanDecimalUnits](base10/LeanDecimalUnits.md) proves the global meeting criterion for every shifted unit. The formal decimal classification now requires only the meeting theorem for residues 3 and 6.
-
-[LeanDecimalPairExit](base10/LeanDecimalPairExit.md) proves both aligned lower comparisons needed for residues 3 and 6. The comparison targets may be arbitrary positive multiples of 100.
-
-[LeanDecimalPairUpper](base10/LeanDecimalPairUpper.md) proves upper bounds, the lag estimate and a forbidden interval in the first sorting block of the decimal two-cycle.
-
-[LeanDecimalPairSort](base10/LeanDecimalPairSort.md) aligns both phases at the same descending clock. This reduces the decimal criterion to cofinal signed synchronization.
-
-[LeanDecimalFirstSeed](base10/LeanDecimalFirstSeed.md) proves signed synchronization at parameter 9998 and the reverse bounds for the larger scales.
-
-[LeanDecimalComplete](base10/LeanDecimalComplete.md) completes the signed induction and the decimal classification. For every fixed drift, the meeting classes are exactly the three gcd values with nine.
-
-## Base six formalization
-
-[LeanSixExit](base06/LeanSixExit.md) proves a common aligned exit theorem for four comparison modes. It gives a lower bound on the height attained by each target clock.
-
-[LeanSixReduction](base06/LeanSixReduction.md) gives the upper bounds and a common carry reducing all nonzero starts in a bounded range to offsets of shifted residue 1 or 4.
-
-[LeanSixLaunch](base06/LeanSixLaunch.md) proves a speed-six bound and the exact first passage. The remaining condition is the meeting of the two trajectories.
-
-[LeanSixCells](base06/LeanSixCells.md) gives the clock budget for the first passage and finite-horizon upper bounds at coefficients one and two. The [integer reconstruction](base06/verify_six_cells.py) reproduces all three packed tables.
-
-[LeanSixOne](base06/LeanSixOne.md) establishes the second exclusion for exact phase-one paths. The [reconstruction](base06/verify_six_one.py) checks the schedule using forward clock digits.
-
-[LeanSixGrid](base06/LeanSixGrid.md) combines the three exclusions and proves the third one by eight weighted comparisons and digit bounds. Use the [grid verifier](base06/verify_six_grid.py) to reproduce the inequalities.
-
-[LeanSixHalf](base06/LeanSixHalf.md) proves three lower bounds and locates the second reset from 9. The [independent checks](base06/verify_six_half.py) cover base cases, recovery, lagging states and level transitions.
-
-[LeanSixRows](base06/LeanSixRows.md) follows the two orbits into the last row. [Phase-one synchronization](base06/LeanSixComplete.md) completes the proof. [Small examples](base06/verify_six_rows.py) illustrate the clock convention.
-
-[LeanSixComplete](base06/LeanSixComplete.md) proves the base-six theorem. It gives the signed induction, [independent integer checks](base06/verify_six_signed.py) and a guide to the Lean modules.
-
-[LeanSevenExit](base07/LeanSevenExit.md) proves the exact first crossings at coefficient one. The [cell calculation](base07/verify_seven_cells.py) and [local checks](base07/verify_seven_exit.py) can be rerun independently.
-
-[LeanSevenWindow](base07/LeanSevenWindow.md) excludes early passage for small coefficient-three inputs. The [independent check](base07/verify_seven_grid.py) uses integer sums for all 66 comparisons.
-
-[LeanSevenTerminal](base07/LeanSevenTerminal.md) constructs the last carry and proves the early and late passage bounds. [Independent checks](base07/verify_seven_transfers.py) include the endpoint arithmetic.
-
-[LeanSevenComplete](base07/LeanSevenComplete.md) proves all three transfers and the base-seven criterion. [ThroughTen](../classification/lean/Classification/ThroughTen.lean) combines the exact results for bases 2 through 10.
-
-## Arbitrary bases, without local test hypotheses
-
-[ReturnWindows](all_bases/rivers/ReturnWindows.md) strengthens the sufficient density threshold to $4/(b-1)$ by counting changes along a closed list in one phase. [CutColors](all_bases/rivers/CutColors.md) shows that almost every trimmed one-step interval represents every earlier class under the stated location bound. It gives a sufficient test at the single moving drift $d=h$. See the [return](all_bases/rivers/verify_return_windows.py) and [cut](all_bases/rivers/verify_cut_colors.py) examples.
-
-[ExitCertificate](all_bases/rivers/ExitCertificate.md) transfers a finite exit computation to an explicit finite range of starts for every smaller drift. The [bottom-up computation](all_bases/rivers/verify_exit_ranks.py) and [independent recursion](all_bases/rivers/exit_oracle.py) agree on the common finite test across bases 2 through 64 at $d=256$. [ExitTimeScale](all_bases/rivers/ExitTimeScale.md) and [FastScale](all_bases/rivers/FastScale.md) give lower bounds on the time required to merge a full set of entries and necessary arithmetic conditions at the fastest scale. [Integer checks](all_bases/rivers/verify_exit_estimates.py) cover prefix bounds, clock differences and conditional digit grids. No asymptotic success of the test is claimed.
-
-[NeighborThreshold](all_bases/rivers/NeighborThreshold.md) bounds the density of permanently separated neighbors from below in terms of the number of excess classes. [UniformWindows](all_bases/rivers/UniformWindows.md) proves the local coalescence estimate on every interval, uniformly in the drift, and saves a further factor in the class count. [Integer checks](all_bases/rivers/verify_uniform_windows.py) illustrate its two switches.
-
-[FrequentIntervals](all_bases/rivers/FrequentIntervals.md) gives two estimates for simultaneous meetings after perturbations at one fixed drift. Its constructive input is [SimultaneousIntervals](all_bases/rivers/SimultaneousIntervals.md), which selects one drift for several sets at arbitrary locations under a digit-length bound. [ClusterSwitches](all_bases/rivers/ClusterSwitches.md) supplies its adjustable digit sums. The finite examples cover [one pattern](all_bases/rivers/verify_unit_switches.py), [several patterns](all_bases/rivers/verify_cluster_switches.py), [grouped folds](all_bases/rivers/verify_group_folds.py) and [perturbed trajectories](all_bases/rivers/verify_simultaneous.py).
-
-[TowerPartitions](all_bases/rivers/TowerPartitions.md) keeps the same input partitions through a tower of increasing domains and derives a permutation rule for adding digits. [Small models](all_bases/rivers/verify_tower.py) check changes of domain and prefix identities.
-
-[DigitSteering](all_bases/rivers/DigitSteering.md) prescribes finitely many low residues by varying one drift. For every pair of equal phases in a common transversal it gives a logarithmic lower bound on the gap of their first images, regardless of input size. [ShiftedWindows](all_bases/rivers/ShiftedWindows.md) gives a quantitative estimate with a growing time horizon and a size hypothesis. See the [steering examples](all_bases/rivers/verify_steering.py) and [digit switches](all_bases/rivers/verify_shifted_windows.py).
-
-[CommonTransversals](all_bases/rivers/CommonTransversals.md) extracts a whole rectangle of exit maps with common rank. Each output set must meet each compatible input partition exactly once per part. [Finite checks](all_bases/rivers/verify_transversals.py) test the map identities.
-
-[SparseClocks](all_bases/rivers/SparseClocks.md) strengthens the earlier class count. For $H_X=1+\log(2+e+\log_b^*X)$ it gives $R_b(e;X)\ll_b H_X^{57(b-1)}\log(2+H_X)$. [ExplicitCeilings](all_bases/rivers/ExplicitCeilings.md) supplies the constants. [CommonPair](all_bases/rivers/CommonPair.md) shows that a counterexample would supply the same two separated inputs for an entire progression of drifts at each large scale, up to an explicit finite time.
-
-[FastMeetings](all_bases/rivers/FastMeetings.md) counts short meetings with a fixed positive time difference. [PrescribedLag](all_bases/rivers/PrescribedLag.md) constructs intervals on opposite sides of a carry with a prescribed difference in the numbers of steps. [Integer checks](all_bases/rivers/verify_sparse_clocks.py) cover the clock identities and the single-carry arithmetic. These are hand arguments and do not prove coalescence for all prescribed pairs.
-
-[LocalMeeting](all_bases/rivers/LocalMeeting.md) proves equal-time coalescence for almost every translate $x,x+h$ of any fixed positive gap divisible by $m$. Its ingredients are [LowDigits](all_bases/rivers/LowDigits.md), which establishes finite-window independence in the limit, and [CarryProcess](all_bases/rivers/CarryProcess.md), which bounds the probability that two positions have not yet come together. [SparseBoundary](all_bases/rivers/SparseBoundary.md) applies the estimate with varying drifts to obtain $o(\log_b^*X)$ classes represented by starts up to $X$. Neither assertion excludes an exceptional pair of starts.
-
-[RandomDrift](all_bases/rivers/RandomDrift.md) reverses the quantifiers. For a specified pair with $m\mid y-x$, almost every positive integer drift gives equal-time coalescence. Its estimate allows a growing finite list of prescribed pairs and restriction to a residue class of the drift. The proof uses [TriangularDigits](all_bases/rivers/TriangularDigits.md) to handle the dependence between consecutive iterates.
-
-[MultipleSums](all_bases/rivers/MultipleSums.md) constructs digit strings that separately adjust the sums of successive multiples, except where multiplication by the radix forces equality. [ChosenDrift](all_bases/rivers/ChosenDrift.md) uses these strings to merge each residue on a prescribed interval of width comparable to $\log_b\log_b J$ by a single drift $J\le d<2J$ and $O_b(1+\log\log\log J)$ steps, under the stated first-image bound.
-
-[PowerDrift](all_bases/rivers/PowerDrift.md) raises the interval to $[0,J^{1/16384}]$ with a common time at most $2J^{1/4096}$ in every base. The construction uses [WindowChange](all_bases/rivers/WindowChange.md) to prescribe the contribution of a block of digits over a whole interval of multipliers. The drift may be prescribed modulo $b-1$. It is selected separately at each scale.
-
-## Meeting results
-
-| Base | Result for every fixed $e$ | What remains |
+| Scope | Start here | Destination |
 |---|---|---|
-| 6 | $R_6(e)=2$ | [Lean proof](base06/LeanSixComplete.md) for every fixed drift. The shifted residues are both zero or both nonzero modulo five exactly when the paths meet. |
-| 7 | $R_7(e)=2$ | [Complete Lean proof](base07/LeanSevenComplete.md) including the three transfers and terminal carry. |
-| 8 | $R_8(e)=3$ for every fixed drift, [proved in Lean](base08/LeanCubic.md). | [Original argument](base08/EightMeeting.md) and [formal statements](../classification/lean/Classification/OctalComplete.lean) |
-| 10 | $R_{10}(e)=3$ | [All three cycles](base10/LeanDecimalComplete.md) and the count are formalized. |
+| [Shared methods](#shared-methods) | [Four-block reduction](all_bases/common/LeanBlocks.md) | [Signed rows](all_bases/common/LeanClock.md) |
+| [Rivers in arbitrary bases](#rivers-in-arbitrary-bases) | [First exits](all_bases/rivers/ExitCertificate.md) · [Fixed-drift density](all_bases/rivers/NeighborThreshold.md) | [Rank density](all_bases/rivers/RankDensity.md) · [Return windows](all_bases/rivers/ReturnWindows.md) |
+| [Comparison recurrences](#comparison-recurrences) | [Growth](all_bases/comparison/LinearComparison.md) | [Critical speed](all_bases/comparison/CriticalSpeed.md) |
+| [Base six](#base-six) | [Hand proof](base06/SixMeeting.md) | [Lean proof guide](base06/LeanSixComplete.md) |
+| [Base seven](#base-seven) | [Hand proof](base07/SevenMeeting.md) | [Lean proof guide](base07/LeanSevenComplete.md) |
+| [Base eight](#base-eight) | [Hand proof](base08/EightMeeting.md) | [Lean proof guide](base08/LeanCubic.md) |
+| [Base ten](#base-ten) | [Hand proof](base10/DecimalMeeting.md) | [Lean proof guide](base10/LeanDecimalComplete.md) |
 
-The three-class upper bounds for bases six and seven and the earlier five-class upper bound in decimal have hand proofs for review. The exact counts above include computational steps. Their finite comparisons specify the recurrence, initial bounds, allowed residues and intermediate results. The table records the formal status of each case. The earlier [base-seven argument](../legacy/base07/Seven.md) has separate numerical checks in [verify_seven.py](../legacy/base07/verify_seven.py) and [crosscheck_seven.py](../legacy/base07/crosscheck_seven.py). The older [uniform note](../papers/uniform/GDRC_02.tex), especially its unrestricted reverse estimate, is used throughout.
+The shared methods include conditional reductions used by several bases. The individual Lean notes describe stages of a proof. For the final statements, see [ThroughTen](../classification/lean/Classification/ThroughTen.lean) and the [independent specification](../classification/lean/Audit.lean). For earlier manuscripts and their verification scripts, see [Papers](../papers/README.md).
 
-## Routes avoiding the signed starting calculations
+Run a linked Python check from its own folder with assertions enabled. For the longer octal terminal check use `python -B verify_eight_terminal.py --direct`. The Python examples test finite instances. Each note specifies what the calculation establishes.
 
-[DirectEnding](all_bases/common/DirectEnding.md) needs only the original physical scale. It combines Sections 1–5 of MovableClock with PowerDrift and applies at every sufficiently large exponent. The input estimates for all four applications in bases six, seven and ten are listed there.
+## Shared methods
 
-[TwoDescents](all_bases/common/TwoDescents.md) gives a second proof of the bounds in bases six and ten. It uses [TerminalOffsets](all_bases/common/TerminalOffsets.md) to localize both leading digits, [MovableClock](all_bases/common/MovableClock.md) to place an adjustable carry, and [RandomDrift](all_bases/rivers/RandomDrift.md) for the choice at that carry. [StrideThree](base10/StrideThree.md) supplies the additional exit for the decimal units. The argument still uses the early comparison estimates. It avoids the signed starting calculations and their intermediate gap calculations.
+### Block and phase reductions
 
-The constructive variant in [ChosenDrift, Section 5](all_bases/rivers/ChosenDrift.md) uses one localization and no probability argument. It also works for [SevenHand](base07/SevenHand.md).
+| Note | Subject | Checks and code |
+|---|---|---|
+| [LeanBlocks](all_bases/common/LeanBlocks.md) | From four local passages to one meeting class | — |
+| [LeanClock](all_bases/common/LeanClock.md) | Signed rows and the reverse estimate | — |
+| [PhaseSymmetry](all_bases/common/PhaseSymmetry.md) | Which phases can a sequence of row repetitions distinguish? | — |
+| [TerminalOffsets](all_bases/common/TerminalOffsets.md) | Localizing all terminal offsets without a signed starting calculation | — |
+| [MovableClock](all_bases/common/MovableClock.md) | A movable carry in place of a signed starting case | — |
+| [TwoDescents](all_bases/common/TwoDescents.md) | Two descents and one choice of drift in bases six and ten | — |
+| [DirectEnding](all_bases/common/DirectEnding.md) | Ending the comparison at the first large carry | — |
 
-## Base seven
+### Sufficient hypotheses and finite tests
 
-Start with [SevenMeeting](base07/SevenMeeting.md) for the four-block proof. A split at clock $P/7$ lets [SevenEarly](base07/SevenEarly.md) force an early passage on one side and [SevenWindow](base07/SevenWindow.md) delay passage on the other. The finite inequality uses 97 bins and a 49-step clock. Run `python verify_seven_window.py` in this directory to reproduce the [integer check](base07/verify_seven_window.py). The construction below from SevenDelay to SevenLaunch is independent of the four-block proof.
+| Note | Subject | Checks and code |
+|---|---|---|
+| [FiniteExit](all_bases/common/FiniteExit.md) | Crossing all higher powers from one finite clock interval | — |
+| [FiniteBounds](all_bases/common/FiniteBounds.md) | Finite bounds for the increasing clock | — |
+| [FiniteSigned](all_bases/common/FiniteSigned.md) | Descending to a finite set of signed outputs | — |
+| [FiniteReduction](all_bases/common/FiniteReduction.md) | From finite local tests to a uniform bound on meeting classes | — |
+| [FinitePairs](all_bases/common/FinitePairs.md) | Pairing phases by changing the row width | — |
+| [FiniteAlternation](all_bases/common/FiniteAlternation.md) | Alternating phases on one ordinary clock | — |
 
-[SevenHand](base07/SevenHand.md) gives the three-class bound. [SevenDelay](base07/SevenDelay.md) constructs two phases that make opposite decisions at the diagonal at every level of an explicit sequence. The construction gives [linear separation](base07/SevenSeparation.md) for actual rivers in every fixed drift. Two starts a distance 2 apart can be at least $(6/7-o(1))R$ apart at time $R$, although each of the $R$ changes in their signed difference is $O(\log R)$. [SevenFirstMeeting](base07/SevenFirstMeeting.md) places a carry at the end of the interval. The two starts first meet at times $R,R+1$ in either prescribed order, and all nonzero-label starts on a surrounding interval of length 41 visit the same point. [SevenLaunch](base07/SevenLaunch.md) makes just one path repeat a row at coefficient 1 from starting offsets of order the square of the number of digits of the drift. A global reduction to these starts remains open.
+## Rivers in arbitrary bases
 
-[SevenCost](base07/SevenCost.md) uses alternating weights to bound passage times at coefficient 2. [SevenSpeed](base07/SevenSpeed.md) strengthens the digit constraint on these times and proves a unit upper speed with logarithmic error, one coefficient above the threshold.
+### First exits and persistent classes
 
-[SevenExit](base07/SevenExit.md) locates the first passage through $P=7^h$ at $P-228$ and $P-186$ on the two phases of coefficient 1. [SevenTerminal](base07/SevenTerminal.md) uses the 42 extra steps to merge the nonzero label on intervals of growing length, with an explicit next drift. It needs incoming offsets near a row boundary in the indicated ranges.
+| Note | Subject | Checks and code |
+|---|---|---|
+| [ExitCertificate](all_bases/rivers/ExitCertificate.md) | A finite exit certificate and its range | [exit_oracle](all_bases/rivers/exit_oracle.py) · [verify_exit_ranks](all_bases/rivers/verify_exit_ranks.py) |
+| [CommonPair](all_bases/rivers/CommonPair.md) | A common pair for many drifts if the conjecture fails | — |
+| [CommonTransversals](all_bases/rivers/CommonTransversals.md) | Common transversals at different drifts | [verify_transversals](all_bases/rivers/verify_transversals.py) |
+| [TowerPartitions](all_bases/rivers/TowerPartitions.md) | One partition across a tower of exit scales | [verify_tower](all_bases/rivers/verify_tower.py) |
+| [NaturalRanks](all_bases/rivers/NaturalRanks.md) | How a finite exit rank propagates to smaller drifts | [verify_natural_ranks](all_bases/rivers/verify_natural_ranks.py) |
+| [RisingEdges](all_bases/rivers/RisingEdges.md) | A witness with an increasing first step | [verify_rising_edges](all_bases/rivers/verify_rising_edges.py) |
+| [RankDensity](all_bases/rivers/RankDensity.md) | Most exit sets persist under changes of drift | — |
+| [CutColors](all_bases/rivers/CutColors.md) | A one-step interval representing every earlier class | [verify_cut_colors](all_bases/rivers/verify_cut_colors.py) |
 
-[SevenCheckpoints](base07/SevenCheckpoints.md) gives two lower estimates. [SevenLate](base07/SevenLate.md) allows an entry by $P/49$ at coefficient 2. Thus the [preceding block](base07/SevenPenultimate.md) feeds the terminal carry from an interval starting at zero of length $P/7+48h$, or from just below or above $P$.
+### Counting and local coalescence
 
-## Base eight
+| Note | Subject | Checks and code |
+|---|---|---|
+| [SparseBoundary](all_bases/rivers/SparseBoundary.md) | A sublinear bound in the iterated logarithm for every base | — |
+| [ExplicitCeilings](all_bases/rivers/ExplicitCeilings.md) | Explicit comparison constants for sparse clocks | — |
+| [SparseClocks](all_bases/rivers/SparseClocks.md) | A polylogarithmic bound in the iterated logarithm | [verify_sparse_clocks](all_bases/rivers/verify_sparse_clocks.py) |
+| [LowDigits](all_bases/rivers/LowDigits.md) | Low digits along a digital river | — |
+| [CarryProcess](all_bases/rivers/CarryProcess.md) | Coalescence for a random carry process | — |
+| [LocalMeeting](all_bases/rivers/LocalMeeting.md) | Equal-time coalescence for almost every translate in every base | — |
+| [UniformWindows](all_bases/rivers/UniformWindows.md) | Uniform local coalescence in every interval | [verify_uniform_windows](all_bases/rivers/verify_uniform_windows.py) |
+| [NeighborThreshold](all_bases/rivers/NeighborThreshold.md) | A density threshold for nonmeeting neighbors | — |
+| [ReturnWindows](all_bases/rivers/ReturnWindows.md) | Counting changes between successive returns to a phase | [verify_return_windows](all_bases/rivers/verify_return_windows.py) |
 
-[EightMeeting](base08/EightMeeting.md) states the three-class result, assembles both nonzero cycles and lists the eight finite checks.
+### Choosing the drift
 
-[EightCycle](base08/EightCycle.md) gives the global argument on the physical cycle $(3,6,5)$. The comparison uses the opposite residues $(1,2,4)$. [EightEarly](base08/EightEarly.md) and [EightWindow](base08/EightWindow.md) give the two passage bounds. Their [lower tests](base08/verify_eight_early.py) and [cost test](base08/verify_eight_window.py) are computational. [EightFourth](base08/EightFourth.md) covers a fraction $49/64$ of a row for the other physical cycle using its [additional tests](base08/verify_eight_fourth.py). [EightFifth](base08/EightFifth.md) gives two sufficient ranges at clock $2Q$ in the previous block, with [lower checks](base08/verify_eight_fifth.py). [EightTiming](base08/EightTiming.md) shows that any path in the intervening range must repeat at two tightly constrained indices. [EightLag](base08/EightLag.md) excludes the required path with a finite lag induction and [twelve grid inequalities](base08/verify_eight_lag.py).
+| Note | Subject | Checks and code |
+|---|---|---|
+| [TriangularDigits](all_bases/rivers/TriangularDigits.md) | Uniform low digits in a triangular system | — |
+| [RandomDrift](all_bases/rivers/RandomDrift.md) | A common drift for specified starts | — |
+| [MultipleSums](all_bases/rivers/MultipleSums.md) | Prescribing digit sums of successive multiples | — |
+| [ChosenDrift](all_bases/rivers/ChosenDrift.md) | A constructive choice of drift for a whole interval | — |
+| [WindowChange](all_bases/rivers/WindowChange.md) | A controlled change in digit sum on a time interval | — |
+| [PowerDrift](all_bases/rivers/PowerDrift.md) | One drift for a power-sized interval in every base | — |
+| [ShiftedWindows](all_bases/rivers/ShiftedWindows.md) | Local coalescence in shifted drift windows | [verify_shifted_windows](all_bases/rivers/verify_shifted_windows.py) |
+| [DigitSteering](all_bases/rivers/DigitSteering.md) | Steering a finite sequence of low digits with one drift | [verify_steering](all_bases/rivers/verify_steering.py) |
+| [ClusterSwitches](all_bases/rivers/ClusterSwitches.md) | A digit switch at several starting positions | [verify_cluster_switches](all_bases/rivers/verify_cluster_switches.py) · [verify_unit_switches](all_bases/rivers/verify_unit_switches.py) |
+| [SimultaneousIntervals](all_bases/rivers/SimultaneousIntervals.md) | One drift for several intervals at arbitrary locations | [verify_group_folds](all_bases/rivers/verify_group_folds.py) · [verify_simultaneous](all_bases/rivers/verify_simultaneous.py) |
+| [FrequentIntervals](all_bases/rivers/FrequentIntervals.md) | Frequent translated intervals at a fixed drift | — |
 
-[EightTerminal](base08/EightTerminal.md) uses a change of digit sum inside the suffix and one change of drift at the next boundary. Each of the two nonzero cycles has its own placement. Run `python verify_eight_terminal.py --direct` to check the six paths and the finite comparison at the end of the block with the [verifier](base08/verify_eight_terminal.py). [EightExit](base08/EightExit.md) extends this to a growing interval of offsets from the start of each prescribed block by proving exact first passages for both coefficients. Its [finite checks](base08/verify_eight_exit.py) use integer and rational arithmetic. The [preceding block](base08/EightGate.md) extends the input interval to $P/8+49h$ using the [entry and delay checks](base08/verify_eight_gate.py).
+### Meeting times and lags
 
-## Decimal proof guide
+| Note | Subject | Checks and code |
+|---|---|---|
+| [PrescribedLag](all_bases/rivers/PrescribedLag.md) | Prescribing a time difference at one carry in every base | — |
+| [FastMeetings](all_bases/rivers/FastMeetings.md) | A sharp exponent for meetings with a prescribed positive lag | — |
+| [ExitTimeScale](all_bases/rivers/ExitTimeScale.md) | The time needed to collapse a full set of entries | [verify_exit_estimates](all_bases/rivers/verify_exit_estimates.py) |
+| [FastScale](all_bases/rivers/FastScale.md) | A necessary arithmetic condition for fast meetings | — |
 
-[DecimalMeeting](base10/DecimalMeeting.md) gives the full three-class argument. It uses the four successive comparison coefficients 5, 4, 3 and 2. [DecimalEarly](base10/DecimalEarly.md) and [DecimalSpeed](base10/DecimalSpeed.md) separate the two possible passage times on either side of the gap at the first tenth of the clock. See the [lower comparisons](base10/verify_decimal_early.py) and the [two grids](base10/verify_decimal_speed.py).
+## Comparison recurrences
 
-[DecimalTerminal](base10/DecimalTerminal.md) uses two changes of digit sum to align six unit phases at one carry, with a [finite word check](base10/verify_decimal_terminal.py). This construction uses different starting positions from the three pairs below. [DecimalPassage](base10/DecimalPassage.md) proves all six first passage values and accepts small offsets at the beginning of the block, with [integer checks](base10/verify_decimal_passage.py). [DecimalGate](base10/DecimalGate.md) extends the left interval to $P/10+81h$ using [two lower tests](base10/verify_decimal_gate.py). [DecimalWindow](base10/DecimalWindow.md) gives an upper bound for the two next coefficients, with [digit checks](base10/verify_decimal_window.py). The earlier three-pair route below can be read separately.
+### Growth and return
 
-* The residues $0$, $\{3,6\}$ and $\{1,2,4,5,7,8\}$ modulo 9 form three disjoint labels. The first is covered by the zero-label theorem. [DecimalThree](base10/DecimalThree.md) gives one class on the second label. Thus for $3\mid x+e$ and $3\mid y+e$, the two starts meet precisely when they agree on divisibility of the shifted starts by 9.
-* [DecimalUnits](../legacy/base10/DecimalUnits.md) reduces the third label to six representatives on each of an unbounded sequence of initial ranges. [DecimalPairs](../legacy/base10/DecimalPairs.md) pairs $X+1$ with $X+2$, $X+4$ with $X+8$, and $X+7$ with $X+5$, where $9\mid X+e$. The member on the left takes one extra step. This leaves $X+1,X+4,X+7$. A meeting between distinct remaining residues needs a time difference of 2 or 4 modulo 6.
+| Note | Subject | Checks and code |
+|---|---|---|
+| [GrowthGap](all_bases/comparison/GrowthGap.md) | A gap between linear and exponential comparison growth | — |
+| [WiderIntervals](all_bases/comparison/WiderIntervals.md) | Shorter return lengths and wider intervals of exponents | — |
+| [OrderedDigits](all_bases/comparison/OrderedDigits.md) | Ordered digit sums and shorter return times | — |
+| [DigitReversal](all_bases/comparison/DigitReversal.md) | Reversing digit order with sublinear overhead | — |
+| [BalancedPrefixes](all_bases/comparison/BalancedPrefixes.md) | Reversing digit order with control at intermediate prefixes | — |
+| [NearLinear](all_bases/comparison/NearLinear.md) | Near-linear return and a stronger growth dichotomy | — |
+| [SquareRootReturn](all_bases/comparison/SquareRootReturn.md) | A square-root scale for the extra digits in a return | — |
+| [ClockRates](all_bases/comparison/ClockRates.md) | Growth of a surviving comparison at powers of the base | — |
+| [RowSpeed](all_bases/comparison/RowSpeed.md) | A speed bound in every base and a count of row repetitions | — |
+| [LinearComparison](all_bases/comparison/LinearComparison.md) | A linear bound for digit-sum comparisons | — |
+| [AnyStride](all_bases/comparison/AnyStride.md) | Reverse estimates at every positive integer stride | — |
+| [BoundedRepetitions](all_bases/comparison/BoundedRepetitions.md) | A bounded number of repeated rows in every base | — |
+| [AllTimeLag](all_bases/comparison/AllTimeLag.md) | Finite clocks, sparse entries and the largest lag over all time | — |
 
-The comparison clock has the form $v'=v+s_b(v)+c-s_b(i)$. Its even-clock version replaces $s_b(i)$ by $s_b(2i)$. A **checkpoint** is an input high enough for the applicable exit lemma. The complementary coordinate converts an exit into a change of sign or the repetition of a physical row. The signed recurrence then identifies inputs with a fixed phase. This last operation alone cannot identify distinct phases at equal times.
+### Limits and passage times
 
-| Argument | Exit and upper bounds | Starting cases and induction | Physical application |
-|---|---|---|---|
-| $3,6$ | [Short carries](all_bases/comparison/Returns.md), [exit](base10/DecimalExit.md), [other starting clocks](base10/DecimalDiagonal.md), [forward bounds](base10/DecimalForward.md), [lag](base10/DecimalLag.md), [fixed gap](base10/DecimalGap.md) | [Seeds](base10/DecimalSeed.md), [two coefficient-zero words](base10/DecimalThree.md) | [Reduction](base10/DecimalReduction.md), [final clock](base10/DecimalThree.md) |
-| Units, ordinary clock | [Exit](base10/UnitExit.md), [forward bounds](base10/UnitForward.md), [fixed gap](../legacy/base10/UnitGap.md) | [Seeds](../legacy/base10/UnitSeed.md), [signed induction](../legacy/base10/UnitSigned.md) | [Six representatives](../legacy/base10/DecimalUnits.md) |
-| Units, even clock | [Exit](base10/StrideExit.md), [forward bounds](base10/StrideForward.md), [fixed gap](../legacy/base10/StrideGap.md) | [Seeds](../legacy/base10/StrideSeed.md), [signed induction](../legacy/base10/StrideSigned.md) | [Three pairs](../legacy/base10/DecimalPairs.md) |
+| Note | Subject | Checks and code |
+|---|---|---|
+| [LimitPaths](all_bases/comparison/LimitPaths.md) | Slopes and intercepts of limiting comparisons | — |
+| [CriticalSpeed](all_bases/comparison/CriticalSpeed.md) | Last passage times and a critical coefficient | — |
+| [DepartureTimes](all_bases/comparison/DepartureTimes.md) | Sparse departure times for an actual digital river | — |
+| [CrossingCost](all_bases/comparison/CrossingCost.md) | Computing critical speeds by a weighted crossing cost | — |
+| [LogarithmicError](all_bases/comparison/LogarithmicError.md) | From a limiting speed to a logarithmic error at finite times | — |
+| [DigitDelay](all_bases/comparison/DigitDelay.md) | A delay forced by the digits of the last passage time | — |
 
-For $3,6$ the successful proof keeps the constant $+1$ in the final signed interval. The earlier [two ranges](../legacy/base10/DecimalRanges.md), [acceleration](../legacy/base10/DecimalAcceleration.md) and [conditional induction](../legacy/base10/DecimalDescent.md) concern a separate uncharged route. Its proposed estimate $B(k)$ is not assumed in the meeting proof.
+### Cycles and thresholds
+
+| Note | Subject | Checks and code |
+|---|---|---|
+| [Returns](all_bases/comparison/Returns.md) | Single-digit crossings in nonzero doubling cycles | — |
+| [CycleThreshold](all_bases/comparison/CycleThreshold.md) | A digit-sum threshold for an arbitrary doubling cycle | — |
+| [CriticalWindow](all_bases/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
+| [ThresholdBand](all_bases/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
+| [ThresholdReturn](all_bases/comparison/ThresholdReturn.md) | A return after the first high digit | — |
+| [OrderTwoThreshold](all_bases/comparison/OrderTwoThreshold.md) | The exact two-digit transition for the cycle of length two | — |
+| [OrderTwoReturn](all_bases/comparison/OrderTwoReturn.md) | Return for an entire family of nonzero cycles | — |
+| [OrderTwoCoefficients](all_bases/comparison/OrderTwoCoefficients.md) | How far the two-residue comparison persists when the coefficient changes | — |
+| [OrderThreeThreshold](all_bases/comparison/OrderThreeThreshold.md) | A period-three phase separation in infinitely many radices | — |
+| [FourCycleFamilies](all_bases/comparison/FourCycleFamilies.md) | Return through every power for four nonzero doubling cycles | — |
+| [ShortCycles](all_bases/comparison/ShortCycles.md) | Return through every power for all periods up to six | — |
+| [TypicalCycles](all_bases/comparison/TypicalCycles.md) | A density-one theorem for the comparison on nonzero phases | — |
+| [TypicalBound](all_bases/comparison/TypicalBound.md) | The bounded side for almost all phases | — |
+| [SparseCycles](all_bases/comparison/SparseCycles.md) | Two cycles with the same period and denominator can require different arguments | — |
 
 ## Base six
 
-Start with [SixMeeting](base06/SixMeeting.md) for the two-class argument. The counts differ by two when the two paths enter the same signed word. [SixTwoThirds](base06/SixTwoThirds.md) and [SixDoubleExit](base06/SixDoubleExit.md) supply the remaining lower bounds. [SixWindows](base06/SixWindows.md) excludes three early passages by a weighted cost argument. [DigitDelay](all_bases/comparison/DigitDelay.md) uses the order of the last passage times to deduce all three exclusions from one finite inequality on 1296 heights. It can be reproduced by running `python verify_six_windows.py` from this directory with the [integer verifier](base06/verify_six_windows.py).
+### Hand proof and signed recurrence
 
-The [exit](base06/SixExit.md), [forward](base06/SixForward.md) and [fixed gap](base06/SixGap.md) estimates feed the [physical reduction](base06/SixReduction.md) and [signed induction](base06/SixSigned.md). For the remaining pair, [SixCarry](base06/SixCarry.md) varies the next drift while keeping both offsets fixed. [SixTail](base06/SixTail.md) strips a common digit string. [SixIntervals](base06/SixIntervals.md) gives whole intervals of exponents with identical outputs and allows digits $2,3,4,5$. All claims about arbitrary depth there fix the depth before taking a sufficiently large scale. [SixFast](base06/SixFast.md) bounds the time of the first row repetition at coefficient 4. This upper time bound does not prescribe the difference of the final repetition counts.
+| Note | Subject | Checks and code |
+|---|---|---|
+| [SixMeeting](base06/SixMeeting.md) | The two nonzero representatives meet in base six | — |
+| [SixReduction](base06/SixReduction.md) | Four nonzero residues on two clocks in base six | — |
+| [SixForward](base06/SixForward.md) | The two kinds of forward comparison in base six | — |
+| [SixExit](base06/SixExit.md) | Base six: two upper exits from one comparison | — |
+| [SixFirstExit](base06/SixFirstExit.md) | Exact first exit at coefficient four in base six | — |
+| [SixDoubleExit](base06/SixDoubleExit.md) | Coefficient three in the other two comparison phases | — |
+| [SixShiftExit](base06/SixShiftExit.md) | A second coefficient-two exit in base six | — |
+| [SixTwoThirds](base06/SixTwoThirds.md) | Crossing from two thirds of a block in base six | — |
+| [SixWindows](base06/SixWindows.md) | Three exclusions from a single base-six calculation | [verify_six_windows](base06/verify_six_windows.py) |
+| [SixFast](base06/SixFast.md) | A speed-six lower estimate in base six | — |
+| [SixCarry](base06/SixCarry.md) | A movable carry for the two remaining rivers in base six | — |
+| [SixIntervals](base06/SixIntervals.md) | Intervals of exponents with identical signed outputs in base six | — |
+| [SixLaunch](base06/SixLaunch.md) | Prescribing the two next trajectories in base six | — |
+| [SixHalf](base06/SixHalf.md) | A coefficient-three lower bound from two simultaneous inductions | — |
+| [SixLevels](base06/SixLevels.md) | Retaining levels between the base-six comparisons | — |
+| [SixTail](base06/SixTail.md) | Iterating the last signed descent in base six | — |
+| [SixGap](base06/SixGap.md) | A fixed upper bound for a long lag in base six | — |
+| [SixSigned](base06/SixSigned.md) | At most two nonzero classes in base six | — |
 
-[SixFirstExit](base06/SixFirstExit.md) determines the exact first crossing on the two relevant phases. [SixLaunch](base06/SixLaunch.md) chooses the next exponent to put the two trajectories at comparison values 7 and 9. The former follows an exact periodic displacement at speed six to its next repeat. [SixHalf](base06/SixHalf.md) bounds the time of the next repeat from 9 by a simultaneous induction using [SixLevels](base06/SixLevels.md) and [SixShiftExit](base06/SixShiftExit.md).
+### Base six in Lean
 
-## What can be certified in a fixed base?
+| Note | Subject | Checks and code |
+|---|---|---|
+| [LeanSixExit](base06/LeanSixExit.md) | A common aligned exit theorem in base six | [verify_six_aligned](base06/verify_six_aligned.py) |
+| [LeanSixReduction](base06/LeanSixReduction.md) | Reducing the nonzero base-six cycle to two residues | [verify_six_forward](base06/verify_six_forward.py) |
+| [LeanSixLaunch](base06/LeanSixLaunch.md) | The first base-six crossing and the launch of two trajectories | [verify_six_fast](base06/verify_six_fast.py) |
+| [LeanSixCells](base06/LeanSixCells.md) | Finite clock budgets for two base-six phases | [verify_six_cells](base06/verify_six_cells.py) |
+| [LeanSixOne](base06/LeanSixOne.md) | The coefficient-three window for phase one | [verify_six_one](base06/verify_six_one.py) |
+| [LeanSixGrid](base06/LeanSixGrid.md) | The third base-six window in eight steps | [verify_six_grid](base06/verify_six_grid.py) |
+| [LeanSixHalf](base06/LeanSixHalf.md) | Second passage on the base-six branch from 9 | [verify_six_half](base06/verify_six_half.py) |
+| [LeanSixRows](base06/LeanSixRows.md) | From the two base-six branches to one signed recurrence | [verify_six_rows](base06/verify_six_rows.py) |
+| [LeanSixComplete](base06/LeanSixComplete.md) | The base-six digital rivers | [verify_six_signed](base06/verify_six_signed.py) |
 
-[FiniteExit](all_bases/common/FiniteExit.md) propagates an exit test on one clock interval to every larger multiple. [FiniteBounds](all_bases/common/FiniteBounds.md) gives a small-floor test for bounded growth and two finite lag checks. [FiniteSigned](all_bases/common/FiniteSigned.md) then bounds the number of signed outputs at a tower of scales by a single finite output count. [FiniteReduction](all_bases/common/FiniteReduction.md) turns those hypotheses into a uniform bound on meeting classes on one label, for every fixed drift.
+## Base seven
 
-[FiniteAlternation](all_bases/common/FiniteAlternation.md) treats alternating phase sets on one clock. [FinitePairs](all_bases/common/FinitePairs.md) uses a second step dividing the radix to join selected pairs. These are sufficient conditions. No general existence theorem for successful test data is known here. [PhaseSymmetry](all_bases/common/PhaseSymmetry.md) explains why simply repeating the phase selection used in decimal cannot join the last three representatives.
+### Hand proof and independent routes
 
-## Bounds on growth and return
+| Note | Subject | Checks and code |
+|---|---|---|
+| [SevenMeeting](base07/SevenMeeting.md) | A four-block meeting argument in base seven | — |
+| [SevenHand](base07/SevenHand.md) | A hand proof of the three-class bound in base seven | — |
+| [SevenEarly](base07/SevenEarly.md) | Early passage from the larger inputs in base seven | — |
+| [SevenWindow](base07/SevenWindow.md) | A delayed passage at coefficient three in base seven | [verify_seven_window](base07/verify_seven_window.py) |
+| [SevenTerminal](base07/SevenTerminal.md) | A single large carry joins both phases on a growing interval in base seven | — |
+| [SevenCheckpoints](base07/SevenCheckpoints.md) | Two lower estimates for the clock in base seven | — |
+| [SevenExit](base07/SevenExit.md) | Exact first passage at coefficient one in base seven | — |
+| [SevenLate](base07/SevenLate.md) | Entry by one forty-ninth of the clock at coefficient two | — |
+| [SevenPenultimate](base07/SevenPenultimate.md) | Feeding the terminal carry from the preceding block in base seven | — |
+| [SevenDelay](base07/SevenDelay.md) | A delayed comparison in base seven | — |
+| [SevenCost](base07/SevenCost.md) | Alternating crossing weights in base seven | — |
+| [SevenSpeed](base07/SevenSpeed.md) | A unit speed bound one coefficient above the threshold in base seven | — |
+| [SevenSeparation](base07/SevenSeparation.md) | Linear separation from a gap of two in base seven | — |
+| [SevenFirstMeeting](base07/SevenFirstMeeting.md) | A prescribed first meeting of two phases in base seven | — |
+| [SevenLaunch](base07/SevenLaunch.md) | A delayed row repetition from small positive offsets in base seven | — |
 
-[LinearComparison](all_bases/comparison/LinearComparison.md) proves a uniform $O(H+n)$ peak for each fixed coefficient using digit weights. [BoundedRepetitions](all_bases/comparison/BoundedRepetitions.md) bounds the number of repeated rows in a physical block by a constant. These sharpen the earlier iterated-logarithm estimates in [RowSpeed](all_bases/comparison/RowSpeed.md). For exact increasing comparisons, [LimitPaths](all_bases/comparison/LimitPaths.md) shows that at every point of positive finite derivative, a limiting graph has tangent slope $b^j$ and intercept in $\mathbb Z[1/b]$.
+### Base seven in Lean
 
-[CriticalSpeed](all_bases/comparison/CriticalSpeed.md) identifies an attained fastest power of $b$ at the first coefficient admitting growth on the scale of the clock. It also proves that the last passage through a level with finitely many digits occurs at a time with finitely many digits. [DepartureTimes](all_bases/comparison/DepartureTimes.md) applies this to actual rivers, with an explicit digit sum budget for each limiting row departure.
+| Note | Subject | Checks and code |
+|---|---|---|
+| [LeanSevenExit](base07/LeanSevenExit.md) | First passage in the base-seven comparison | [verify_seven_cells](base07/verify_seven_cells.py) · [verify_seven_exit](base07/verify_seven_exit.py) |
+| [LeanSevenWindow](base07/LeanSevenWindow.md) | Delayed passage at coefficient three in base seven | [verify_seven_grid](base07/verify_seven_grid.py) |
+| [LeanSevenTerminal](base07/LeanSevenTerminal.md) | The terminal carry in base seven | [verify_seven_transfers](base07/verify_seven_transfers.py) |
+| [LeanSevenComplete](base07/LeanSevenComplete.md) | The two base-seven rivers | — |
 
-[CrossingCost](all_bases/comparison/CrossingCost.md) identifies critical speed 1 in six phase and stride cases in bases six, seven and ten. [LogarithmicError](all_bases/comparison/LogarithmicError.md) gives a finite-time error $O(1+H+\log(2+t))$ at every critical fastest speed, and a speed-six application in base six at coefficient 4.
+## Base eight
 
-[AllTimeLag](all_bases/comparison/AllTimeLag.md) proves a finite-time version for the actual river, valid on intervals of arbitrary length. For $P=b^h$, $B=qP$ and $d=B-(b-1)h+O(1)$, the first time $\tau$ with $T_d^\tau(x)-\tau B\ge B$ satisfies $\log_b(q\tau/P)=h^{1/2+o(1)}$ for $x=O(h)$. It also bounds the maximal lag over all time.
+### Hand proof for the two nonzero cycles
 
-[AnyStride](all_bases/comparison/AnyStride.md) gives a reverse estimate with error $O(H b^{-\gamma\sqrt{\log_b H}})$ for $0<\gamma<\sqrt{2/(b-1)}$, a quadratic upper bound on the logarithm of the peak as the coefficient grows, and a large-coefficient crossing lemma. These estimates allow any fixed positive integer stride.
+| Note | Subject | Checks and code |
+|---|---|---|
+| [EightMeeting](base08/EightMeeting.md) | Meeting classes in base eight | — |
+| [EightTerminal](base08/EightTerminal.md) | Joining three phases at a single carry in base eight | [verify_eight_terminal](base08/verify_eight_terminal.py) |
+| [EightExit](base08/EightExit.md) | First passage and growing intervals in base eight | [verify_eight_exit](base08/verify_eight_exit.py) |
+| [EightGate](base08/EightGate.md) | One more block for both octal cycles | [verify_eight_gate](base08/verify_eight_gate.py) |
+| [EightCycle](base08/EightCycle.md) | The octal cycle 3, 6, 5 | — |
+| [EightEarly](base08/EightEarly.md) | Early passage on the octal comparison cycle 1, 2, 4 | [verify_eight_early](base08/verify_eight_early.py) |
+| [EightWindow](base08/EightWindow.md) | The octal delay window for coefficients two and three | [verify_eight_window](base08/verify_eight_window.py) |
+| [EightFourth](base08/EightFourth.md) | The coefficient-four block for the physical octal label 1, 2, 4 | [verify_eight_fourth](base08/verify_eight_fourth.py) |
+| [EightFifth](base08/EightFifth.md) | Two sufficient ranges at clock 2Q in the fifth octal block | [verify_eight_fifth](base08/verify_eight_fifth.py) |
+| [EightTiming](base08/EightTiming.md) | Two necessary repetition times in the remaining octal band | — |
+| [EightLag](base08/EightLag.md) | A finite lag bound for the octal speed-eight comparison | [verify_eight_lag](base08/verify_eight_lag.py) |
 
-[BalancedPrefixes](all_bases/comparison/BalancedPrefixes.md) reverses the order of all $p$-digit words with an extra $O_b(\sqrt p)$ digits and digit sum. Controlling the lengths also at intermediate prefixes costs $O_b(\sqrt{p\log(2+p)})$. [SquareRootReturn](all_bases/comparison/SquareRootReturn.md) uses this tree to improve the exponent overhead for the forward return and to give $a^2/\log(2+a)\ll\log_b R_a(1)\ll a^2$ as $a\to\infty$ for every fixed positive integer stride.
+### Passage and delay in Lean
 
-[GrowthGap](all_bases/comparison/GrowthGap.md) proves a gap between linear and exponential peak growth and gives a fixed-floor compactness argument. [WiderIntervals](all_bases/comparison/WiderIntervals.md) improves the elementary return bound. A stronger route uses [OrderedDigits](all_bases/comparison/OrderedDigits.md), [DigitReversal](all_bases/comparison/DigitReversal.md) and [NearLinear](all_bases/comparison/NearLinear.md), in that order. It gives a sufficient return length $M^{1+o(1)}$ from a ceiling $M$ with the specified restart floors. In the signed reductions the permitted downward change of the parameter then includes $P^\beta$ for every fixed $\beta<1$. [ClockRates](all_bases/comparison/ClockRates.md) treats the growth of a surviving comparison at powers of the base.
+| Note | Subject | Checks and code |
+|---|---|---|
+| [LeanOctal](base08/LeanOctal.md) | Lean proof of the two octal terminal mergers | — |
+| [LeanWindow](base08/LeanWindow.md) | The final 8192 rows in base eight | [verify_octal_window](base08/verify_octal_window.py) |
+| [LeanAscent](base08/LeanAscent.md) | Aligned exits in base eight with a 64-step local test | — |
+| [LeanWait](base08/LeanWait.md) | The nine-step wait and retention in base eight | [verify_octal_upper_pilot](base08/verify_octal_upper_pilot.py) |
+| [LeanUpper](base08/LeanUpper.md) | Upper bounds from a single delay inequality | — |
+| [LeanDelay](base08/LeanDelay.md) | An integer potential for the octal delay | [verify_octal_cost_seed](base08/verify_octal_cost_seed.py) |
+| [LeanGate](base08/LeanGate.md) | Late repeats and the octal penultimate block | — |
+| [LeanSpeed](base08/LeanSpeed.md) | The speed-eight comparison and the first early repeat | — |
+| [LeanRestart](base08/LeanRestart.md) | A restart from the first sixty-fourth of an octal word | [verify_octal_restart](base08/verify_octal_restart.py) |
+| [LeanCell](base08/LeanCell.md) | The octal gate delay by a finite cell calculation | [verify_octal_gate_cell](base08/verify_octal_gate_cell.py) |
+| [LeanQuiet](base08/LeanQuiet.md) | A common interval of forbidden repeats in the second octal block | — |
+| [LeanGrid](base08/LeanGrid.md) | Finite time bounds for the second octal block | [verify_octal_grid](base08/verify_octal_grid.py) |
+| [LeanFourth](base08/LeanFourth.md) | A sufficient repeat before the middle window | — |
+| [LeanSides](base08/LeanSides.md) | Two local conditions on each octal label | — |
 
-## Comparisons for arbitrary radices
+### Completing the two cycles in Lean
 
-These results describe auxiliary recurrences. An exit through every power is only one ingredient of a proof about the original rivers.
+| Note | Subject | Checks and code |
+|---|---|---|
+| [LeanQuartic](base08/LeanQuartic.md) | The coefficient-four delay and the small input at coefficient five | [verify_octal_quartic](base08/verify_octal_quartic.py) |
+| [LeanHigh](base08/LeanHigh.md) | The large fifth-block input in base eight | — |
+| [LeanTiming](base08/LeanTiming.md) | From the gap at twice the first eighth to a single lag estimate | — |
+| [LeanLag](base08/LeanLag.md) | The octal cycle (1,2,4) is a single meeting class | [verify_lag_base](base08/verify_lag_base.py) · [verify_lag_routes](base08/verify_lag_routes.py) |
+| [LeanSplit](base08/LeanSplit.md) | The octal split at the first eighth | [verify_third_base](base08/verify_third_base.py) |
+| [LeanCubic](base08/LeanCubic.md) | Meeting classes in base eight | [verify_cubic](base08/verify_cubic.py) |
 
-* [OrderTwoReturn](all_bases/comparison/OrderTwoReturn.md) treats the cycle of order two for all admissible bases. [OrderTwoCoefficients](all_bases/comparison/OrderTwoCoefficients.md) allows a wider range of coefficients in sufficiently large bases.
-* [CycleThreshold](all_bases/comparison/CycleThreshold.md) derives a scalar recurrence and a threshold on two digits. See [CriticalWindow](all_bases/comparison/CriticalWindow.md), [OrderTwoThreshold](all_bases/comparison/OrderTwoThreshold.md), [OrderThreeThreshold](all_bases/comparison/OrderThreeThreshold.md), [ThresholdReturn](all_bases/comparison/ThresholdReturn.md) and [ThresholdBand](all_bases/comparison/ThresholdBand.md) for the boundary and bounded regimes.
-* [FourCycleFamilies](all_bases/comparison/FourCycleFamilies.md) and [ShortCycles](all_bases/comparison/ShortCycles.md) prove return through arbitrary powers for every period from 2 through 6 at sufficiently large radix in an explicit coefficient range.
-* [TypicalCycles](all_bases/comparison/TypicalCycles.md) and [TypicalBound](all_bases/comparison/TypicalBound.md) give complementary estimates outside an exceptional set of $O(m^{1-\kappa})$ recurrent residues, for some absolute $\kappa>0$ as $m\to\infty$. [SparseCycles](all_bases/comparison/SparseCycles.md) exhibits opposite behavior at the same period and denominator. Density here counts residues, without giving equal weight to cycles.
+## Base ten
+
+### Hand proof for all three cycles
+
+| Note | Subject | Checks and code |
+|---|---|---|
+| [DecimalMeeting](base10/DecimalMeeting.md) | The three decimal digital rivers | — |
+| [DecimalThree](base10/DecimalThree.md) | One decimal river for the residues 3 and 6 | — |
+| [DecimalReduction](base10/DecimalReduction.md) | Putting the decimal residues 3 and 6 on the same clock | — |
+| [DecimalDiagonal](base10/DecimalDiagonal.md) | Decimal return with coefficient one | — |
+| [DecimalForward](base10/DecimalForward.md) | A forward bound for the decimal phase of 3 | — |
+| [DecimalExit](base10/DecimalExit.md) | A decimal exit theorem in the cycle of 3 and 6 | — |
+| [DecimalLag](base10/DecimalLag.md) | How much lag is forced at a power of ten? | — |
+| [DecimalGap](base10/DecimalGap.md) | A larger fixed pivot on the decimal lagging clock | — |
+| [DecimalSeed](base10/DecimalSeed.md) | Two starting scales for the decimal cycle of 3 and 6 | — |
+| [DecimalTerminal](base10/DecimalTerminal.md) | Aligning all six decimal unit phases at a carry | [verify_decimal_terminal](base10/verify_decimal_terminal.py) |
+| [DecimalPassage](base10/DecimalPassage.md) | Exact first passage for the decimal unit cycle | [verify_decimal_passage](base10/verify_decimal_passage.py) |
+| [DecimalEarly](base10/DecimalEarly.md) | Early passage at coefficient five in decimal | [verify_decimal_early](base10/verify_decimal_early.py) |
+| [DecimalSpeed](base10/DecimalSpeed.md) | A unit upper speed and a delay at coefficient five in decimal | [verify_decimal_speed](base10/verify_decimal_speed.py) |
+| [DecimalWindow](base10/DecimalWindow.md) | Two upper speeds for the decimal unit comparison | [verify_decimal_window](base10/verify_decimal_window.py) |
+| [DecimalGate](base10/DecimalGate.md) | Feeding the six decimal first passages | [verify_decimal_gate](base10/verify_decimal_gate.py) |
+
+### Unit and stride estimates
+
+| Note | Subject | Checks and code |
+|---|---|---|
+| [UnitForward](base10/UnitForward.md) | Increasing decimal clocks for the six units modulo 9 | — |
+| [UnitExit](base10/UnitExit.md) | Decimal units at coefficient two | — |
+| [StrideForward](base10/StrideForward.md) | Bounds for the even decimal clock | — |
+| [StrideExit](base10/StrideExit.md) | A decimal clock advancing by two | — |
+| [StrideThree](base10/StrideThree.md) | The preceding decimal interval on the even clock | — |
+
+### Base ten in Lean
+
+| Note | Subject | Checks and code |
+|---|---|---|
+| [LeanDecimalTerminal](base10/LeanDecimalTerminal.md) | A direct terminal merger for all six decimal units | [verify_decimal_borrows](base10/verify_decimal_borrows.py) |
+| [LeanDecimalAscent](base10/LeanDecimalAscent.md) | An aligned lower bound for decimal unit paths | [verify_decimal_ascent](base10/verify_decimal_ascent.py) |
+| [LeanDecimalBands](base10/LeanDecimalBands.md) | Arbitrarily long intervals of decimal unit starts with a common visit | [verify_decimal_cells](base10/verify_decimal_cells.py) |
+| [LeanDecimalGate](base10/LeanDecimalGate.md) | A decimal interval bound from the last two blocks | [verify_decimal_restart](base10/verify_decimal_restart.py) |
+| [LeanDecimalFour](base10/LeanDecimalFour.md) | Three decimal transfers and an eleven-step comparison | [verify_decimal_four](base10/verify_decimal_four.py) |
+| [LeanDecimalFive](base10/LeanDecimalFive.md) | A finite-scale delay for decimal coefficient five | [verify_decimal_words](base10/verify_decimal_words.py) |
+| [LeanDecimalUnits](base10/LeanDecimalUnits.md) | Global meeting of the six decimal unit residues | [verify_decimal_units](base10/verify_decimal_units.py) |
+| [LeanDecimalPairExit](base10/LeanDecimalPairExit.md) | One aligned exit theorem for decimal phases 3 and 6 | [verify_decimal_pair_exit](base10/verify_decimal_pair_exit.py) |
+| [LeanDecimalPairUpper](base10/LeanDecimalPairUpper.md) | A forbidden interval in the first decimal sorting block | [verify_decimal_pair_upper](base10/verify_decimal_pair_upper.py) |
+| [LeanDecimalPairSort](base10/LeanDecimalPairSort.md) | Aligning the decimal residues 3 and 6 in physical coordinates | — |
+| [LeanDecimalFirstSeed](base10/LeanDecimalFirstSeed.md) | The first signed decimal seed and two reverse estimates | [verify_decimal_first_seed](base10/verify_decimal_first_seed.py) |
+| [LeanDecimalComplete](base10/LeanDecimalComplete.md) | The decimal digital river theorem | [verify_decimal_fixed_gap](base10/verify_decimal_fixed_gap.py) |

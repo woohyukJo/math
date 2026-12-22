@@ -1,5 +1,7 @@
 # The fixed gap for the even clock
 
+> **Historical note.** This even-clock lag estimate supports [StrideSeed](StrideSeed.md). The current construction uses the ordinary clock in [DecimalPassage](../../notes/base10/DecimalPassage.md).
+
 Use $s=s_{10}$, $F(x)=x+s(x)$ and the even input clock $t=2i$. This is the one intermediate estimate needed in [StrideSeed](StrideSeed.md).
 
 **Lemma.** Set $P=10^5$. In the comparison

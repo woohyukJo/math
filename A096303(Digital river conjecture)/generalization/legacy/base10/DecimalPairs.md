@@ -1,5 +1,7 @@
 # Three pairs in the decimal unit cycle
 
+> **Historical note.** These three pairings give an explicit one-step difference. [DecimalMeeting](../../notes/base10/DecimalMeeting.md) joins all six unit phases.
+
 Let $s=s_{10}$, $F(x)=x+s(x)$ and $T_e=F+e$ with $e$ a fixed nonnegative integer. A permitted start is a nonnegative integer with $x+e>0$. As before write $x\sim_e y$ for intersection of forward orbits with independent iteration counts. Let $R_{10}(e)$ denote the total number of meeting classes.
 
 **Theorem.** We have

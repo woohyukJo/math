@@ -1,5 +1,7 @@
 # Three signed phases on the even clock
 
+> **Historical note.** These even-clock starting cases support [DecimalPairs](DecimalPairs.md). [DecimalTerminal](../../notes/base10/DecimalTerminal.md) gives the current ordinary-clock construction.
+
 Use $s=s_{10}$, $F(x)=x+s(x)$, $\rho(i)=s(2i)$, $A=\{1,4,7\}$, $B=\{2,5,8\}$ modulo 9. In a signed word the positive integer $t$ counts **steps remaining**. The even clock of [StrideExit](../../notes/base10/StrideExit.md) is twice a step count. Put
 $$
  U(K)=10^{\lfloor K/18\rfloor}/2,\qquad W(K)=10^{\lfloor K/45\rfloor}.

@@ -22,7 +22,7 @@ Add to a number the sum of its digits, and repeat. In base two, starting from 4 
 
 Whether the second criterion holds in every base is open.
 
-[Project guide](<A096303(Digital river conjecture)/README.md>) · [Results for general bases](<A096303(Digital river conjecture)/generalization/README.md>) · [한국어 연구 지도](<A096303(Digital river conjecture)/generalization/RESEARCH_MAP.ko.md>)
+[Project guide](<A096303(Digital river conjecture)/README.md>) · [Results for general bases](<A096303(Digital river conjecture)/generalization/README.md>) · [Proof index](<A096303(Digital river conjecture)/generalization/notes/README.md>) · [한국어 연구 지도](<A096303(Digital river conjecture)/generalization/RESEARCH_MAP.ko.md>)
 
 ## Checking the proofs
 

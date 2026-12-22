@@ -1,5 +1,7 @@
 # One signed output per unit phase in decimal
 
+> **Historical note.** This induction synchronizes each unit phase separately. [DecimalTerminal](../../notes/base10/DecimalTerminal.md) joins all six phases at a common carry.
+
 Use $V_\epsilon(K)$ and the signed rule (1) of [UnitSeed](UnitSeed.md), with the constant $-1$. The invariant phase is $\chi=2^t(y-t+1)\bmod9$. Put
 $$
  k_2=(10^{1111}-1)/9,\qquad k_{j+1}=10^{k_j}\quad(j\ge2).

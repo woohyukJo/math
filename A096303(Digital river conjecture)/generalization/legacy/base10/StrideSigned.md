@@ -1,5 +1,7 @@
 # Lifting the three signed phases on the even clock
 
+> **Historical note.** This induction lifts the even-clock pairings. [DecimalTerminal](../../notes/base10/DecimalTerminal.md) brings the six unit phases together on the ordinary clock.
+
 Use $S_\epsilon(K)$, $\rho(i)=s_{10}(2i)$ and the phase $\chi=2^t(y-2t+2)\in B$ of [StrideSeed](StrideSeed.md). Put
 $$
  k_2=(10^{1111}-1)/9,\qquad k_{j+1}=10^{k_j}\quad(j\ge2).

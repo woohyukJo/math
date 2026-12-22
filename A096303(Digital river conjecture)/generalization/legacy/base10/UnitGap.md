@@ -1,5 +1,7 @@
 # The intermediate lag estimate for decimal units
 
+> **Historical note.** This fixed gap supports [UnitSeed](UnitSeed.md). See [DecimalPassage](../../notes/base10/DecimalPassage.md) for the estimates used in the current unit proof.
+
 Take $s=s_{10}$, $F(x)=x+s(x)$. Use the unit phases and comparison notation of [UnitForward](../../notes/base10/UnitForward.md).
 
 **Lemma.** For $P=10^5$, allow nonnegative runs with

@@ -1,5 +1,7 @@
 # Signed starting cases for the decimal units
 
+> **Historical note.** These starting cases support [DecimalUnits](DecimalUnits.md). The current proof uses the six first passages in [DecimalPassage](../../notes/base10/DecimalPassage.md).
+
 Write $s=s_{10}$, $F(x)=x+s(x)$ and $\mathcal U=\{1,2,4,5,7,8\}$ modulo 9. Use $U(K)=10^{\lfloor K/18\rfloor}$ and $W(K)=10^{\lfloor K/45\rfloor}$. For $K+1-\epsilon\equiv0\bmod9$, $\epsilon=0,1$, read
 $$
  y'=\begin{cases}

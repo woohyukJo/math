@@ -1,5 +1,7 @@
 # Six representatives for the remaining decimal cycle
 
+> **Historical note.** The six representatives gave an upper bound of eight classes. [DecimalMeeting](../../notes/base10/DecimalMeeting.md) proves there are three.
+
 **Continuation.** [DecimalPairs](DecimalPairs.md) uses this reduction to prove three explicit pairings. Its improved upper bound is $R_{10}(e)\le5$.
 
 Let $s=s_{10}$ and $T_e(x)=x+s(x)+e$ with a fixed integer $e\ge0$ and nonnegative starts satisfying $x+e>0$. A meeting allows different iteration counts. Put $\mathcal U=\{1,2,4,5,7,8\}$ modulo 9.
