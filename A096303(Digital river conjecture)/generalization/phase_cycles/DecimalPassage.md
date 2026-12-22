@@ -85,8 +85,20 @@ At the entry deficit $z$, the local phase is $-z$ modulo 9, equal to the origina
 
 ## 4. Physical consequence
 
-Use the prefix $M$, drift $D$ and exponent $h$ of [DecimalTerminal](DecimalTerminal.md). All unit-label arrivals at offsets in
+Use the prefix $M$, drift $D$ and exponent $h$ of [DecimalTerminal](DecimalTerminal.md). Put $H=9h$, so that $D=s(M)+e=P-H-2$. Inside the block with prefix $M$, the actual position is $MP^2+Z$ and the local update is $Z'=Z+s(Z)+D$.
+
+**Signed rows.** Write $Z=qP+y$ with $0\le q<P$ for $0\le y<P$, or $1\le q\le P$ for $-P\le y<0$. Assign the next position tentatively to row $q+1$. Since $s(P-1-w)=H-s(w)$ for $0\le w<P$, its signed offset is
+$$
+ y'=Z'-(q+1)P=
+ \begin{cases}
+ F(y)+s(q)-H-2,&y\ge0,\\
+ y+s(q-1)-s(-1-y)-2,&y<0.
+ \end{cases}
+$$
+On the negative branch put $i=q-1$ and $v=-1-y$. Then $Z=(i+1)P-1-v$ and the tentative value $v'=-1-y'$ satisfies $v'=F(v)+2-s(i)$. The identity $v-i+1\equiv-(Z+D)\pmod9$ shows why the phase $p=2^{-i}(v-i+1)\bmod9$ is a unit for a unit arrival. If $v'\ge P$, the equality $(i+2)P-1-v'=(i+1)P-1-(v'-P)$ records the crossing as a repeated comparison row.
+
+All unit-label arrivals at offsets in
 $$
  [0,H+o(H)]\quad\text{or}\quad[P-h^b,P+H+o(H)],\qquad b>0\text{ fixed},
 $$
-at the beginning of the block with prefix $M$ visit the common point of that note. Indeed in the signed row convention of [DecimalPairs](DecimalPairs.md), a left input $y$ enters the comparison at height $H+1-F(y)$ on clock zero or, if negative there, with height $H+o(H)$ on clock 1. A right input $P+y$ with $y<0$ starts at height $-1-y$ on clock zero. For $y\ge0$ the tentative signed offset on row two is $F(y)-H-1$. If this is negative its complement at clock 1 cannot be zero because the displacement $v-i+1$ is a unit. Otherwise a large checkpoint occurs at clock 2. The first passage theorem and the terminal calculation finish the proof. This still requires control of incoming positions from the preceding blocks.
+at the beginning of the block with prefix $M$ visit the common point of that note. Indeed a left input $y$ enters the comparison at height $H+1-F(y)$ on clock zero or, if negative there, with height $H+o(H)$ on clock 1. A right input $P+y$ with $y<0$ starts at height $-1-y$ on clock zero. For $y\ge0$ the tentative signed offset on row two is $F(y)-H-1$. If this is negative its complement at clock 1 cannot be zero because the displacement $v-i+1$ is a unit. Otherwise a large checkpoint occurs at clock 2. The first passage theorem and the terminal calculation finish the proof. This still requires control of incoming positions from the preceding blocks.
