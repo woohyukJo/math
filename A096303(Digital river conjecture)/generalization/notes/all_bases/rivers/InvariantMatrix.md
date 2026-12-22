@@ -58,3 +58,5 @@ The same lower bound proves a finite obstruction. It suffices that a coloring on
 For permanent colors, the conjecture at this base and drift is equivalent to the assertion that the indicator of **each** meeting class has bounded matrix rank along some unbounded sequence of heights, possibly depending on the class. Indeed for two distinct classes on one label choose the indicator of the first. In the other direction, if the conjecture holds, every indicator depends only on the label. No such rank bound for general class indicators has been established.
 
 The [integer examples](verify_invariant_matrix.py) use small finite boundaries, a drift proportional to the block width and the exact size conditions of RisingEdges. They compare the ranks of the restricted table and its differences modulo $1\,000\,000\,007$. The examples test the row and column argument. They do not test the asymptotic rate or claim permanent separation.
+
+For the full set of columns, [TwoLocalDrifts](TwoLocalDrifts.md) strengthens the rank lower bound for a binary class indicator to $\Omega_b(\log h)$ by distinguishing partitions on many short blocks.

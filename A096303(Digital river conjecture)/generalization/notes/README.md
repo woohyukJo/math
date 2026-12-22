@@ -87,6 +87,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [NeighborThreshold](all_bases/rivers/NeighborThreshold.md) | A density threshold for nonmeeting neighbors | — |
 | [ReturnWindows](all_bases/rivers/ReturnWindows.md) | Counting changes between successive returns to a phase | [verify_return_windows](all_bases/rivers/verify_return_windows.py) |
 | [InvariantMatrix](all_bases/rivers/InvariantMatrix.md) | The matrix rank required of an invariant separating two classes within one label | [verify_invariant_matrix](all_bases/rivers/verify_invariant_matrix.py) |
+| [TwoLocalDrifts](all_bases/rivers/TwoLocalDrifts.md) | Steering within two consecutive blocks and distinguishing prefix partitions | [verify_two_drifts](all_bases/rivers/verify_two_drifts.py) |
+| [SparseControl](all_bases/rivers/SparseControl.md) | Phase alignment with changes only at sparse rows and a polynomial list of witness locations | [verify_sparse_control](all_bases/rivers/verify_sparse_control.py) |
 
 ### Choosing the drift
 
