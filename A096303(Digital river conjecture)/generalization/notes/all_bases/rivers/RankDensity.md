@@ -115,3 +115,5 @@ This is a finite test for each $d$, not a proof of the condition on the successf
 The first image gap in (5) is always $m$ or $2m$. In Section 1 the starts of the common transversal are fixed across a progression of drifts. In (5) the neighboring pair can depend on the drift. The fixed-pair conclusion of [DigitSteering](DigitSteering.md) therefore does not directly apply to this selection.
 
 [AffineWindows](AffineWindows.md) handles moving locations near rational affine functions and their early iterates. [DigitSpace, Section 5](DigitSpace.md) gives a sufficient condition using a bounded number of additions, subtractions and digit sums on each of a sublinear number of drift intervals. The least witness has not been shown to admit such descriptions.
+
+[RealLines](RealLines.md) treats all bounded real slopes for fixed tolerances. [FiniteSelectors, Section 7](FiniteSelectors.md) gives a separate condition using a finite automaton reading the digits of the drift and candidate position. [InvariantMatrix](InvariantMatrix.md) studies classifiers at one fixed drift. Whether the actual exit tables have the required complexity bounds remains open.

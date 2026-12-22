@@ -67,6 +67,11 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [AffineMixing](all_bases/rivers/AffineMixing.md) | Low residues when the start and drift move together | [verify_affine_mixing](all_bases/rivers/verify_affine_mixing.py) |
 | [DigitRules](all_bases/rivers/DigitRules.md) | Quantitative bounds for digit-sum formulas under a noncancellation condition | — |
 | [DigitSpace](all_bases/rivers/DigitSpace.md) | Removing cancellation for fixed formulas and counting local descriptions | [verify_digit_space](all_bases/rivers/verify_digit_space.py) |
+| [CarryAction](all_bases/rivers/CarryAction.md) | Translating orbit digits and identifying invariant probability laws | [verify_carry_action](all_bases/rivers/verify_carry_action.py) |
+| [RealLines](all_bases/rivers/RealLines.md) | Uniformity over bounded real slopes and curves with small slope variation | — |
+| [WitnessIncrements](all_bases/rivers/WitnessIncrements.md) | Information about a witness position contained in its increments | — |
+| [FiniteSelectors](all_bases/rivers/FiniteSelectors.md) | Why a bounded-state digit selector misses almost all persistent witnesses | — |
+| [BlockVariation](all_bases/rivers/BlockVariation.md) | The two substitutions used in the finite automaton argument | [verify_block_rectangle](all_bases/rivers/verify_block_rectangle.py) |
 
 ### Counting and local coalescence
 
@@ -81,6 +86,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [UniformWindows](all_bases/rivers/UniformWindows.md) | Uniform local coalescence in every interval | [verify_uniform_windows](all_bases/rivers/verify_uniform_windows.py) |
 | [NeighborThreshold](all_bases/rivers/NeighborThreshold.md) | A density threshold for nonmeeting neighbors | — |
 | [ReturnWindows](all_bases/rivers/ReturnWindows.md) | Counting changes between successive returns to a phase | [verify_return_windows](all_bases/rivers/verify_return_windows.py) |
+| [InvariantMatrix](all_bases/rivers/InvariantMatrix.md) | The matrix rank required of an invariant separating two classes within one label | [verify_invariant_matrix](all_bases/rivers/verify_invariant_matrix.py) |
 
 ### Choosing the drift
 
