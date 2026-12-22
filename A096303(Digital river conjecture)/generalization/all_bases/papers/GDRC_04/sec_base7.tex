@@ -1,0 +1,257 @@
+\section{Base seven}\label{base7}
+In this section $b=7$, $D=6$ and $s=s_7$. The odd part of $D$ is $3$, and the nonzero label is the cycle $\{1,2\}$ modulo $3$.
+After one step the shifted residue $x+e$ is even, so the nonzero label consists of the orbits whose shifted residues are
+$2$ or $4$ modulo $6$. For a track of coefficient $c$ on the clock $t$ this is the phase condition
+\begin{equation}\label{s7phase}
+ t+1-c-x\equiv 2\ \text{or}\ 4\pmod 6,
+\end{equation}
+by \eqref{rowphase}, and it is preserved by every translation of Section~\ref{tools}. All tracks in this section satisfy
+\eqref{s7phase}. The checks are the note scripts \chk{verify\_seven\_*.py} in \chk{base07/notes} and the functions of
+\chk{checks/common.py}; the driver \chk{checks/verify.py} runs all of them.
+
+\subsection{Lower bounds}
+\begin{prop}\label{s7low}
+Let $c\in\{1,2\}$, $49\mid E$, and consider an exact track with \eqref{s7phase} at a clock $i\le E$ with $x_i+c\ge i+1$.
+Then it reaches a height at least $E$ by clock $E$ and is nonnegative until then.
+\end{prop}
+\begin{proof}
+Apply Theorem~\ref{ascent} with $A=49$, all pairs $(\bar t,q)$ with $q\in\{2,4\}$, and $\Sigma_0=\{(t,z):z+c\ge t+1\}$.
+If $x_i\ge C+49$ for the multiple $C$ of $49$ below $i$, case (b) applies; otherwise case (a). The check \chk{lower} computes the
+return data. For $c=1$ the ceilings are $13,27,65,85$ at $m=2,3,4,5$, then $85$ up to $m=10$ and $113$ at $m=11$; for $m\ge12$
+Lemma~\ref{largeorder} and \eqref{largeineq} give recovery within nine steps. The local data hold with $972$ runs for $c=1$ and
+$892$ runs for $c=2$.
+\end{proof}
+The check \chk{verify\_seven\_exit.returns} recomputes the same local runs with the ceilings of the Lean proof.
+
+\subsection{Speed seven}
+\begin{prop}\label{s7speed}
+Let $T$ be a positive multiple of $49$.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] At coefficient $4$, an exact track which is nonnegative at a clock $i\le2$ reaches $7T$ by clock $T+2$.
+\item[\textup{(b)}] At coefficient $7$ or $8$, an exact track which is nonnegative at a clock $i\le10$ reaches $7T$ by clock $T$;
+for $T=49$ we require $i\le2$.
+\end{enumerate}
+No negative height occurs before the hit.
+\end{prop}
+\begin{proof}
+We prove (a); (b) is the same with larger coefficients. Targets are $7C$ with $49\mid C$ and $m=\nu_7(C)\ge2$. For a deficit
+$r=7C-1-x$ with $0\le r<7^{m+1}$, \eqref{digits} gives
+\begin{equation}\label{s7target}
+\begin{aligned}
+ r'&=F(r)-10-s(u-1)&&(i=C-u,\ 1\le u\le7^m),\\
+ r'&=F(r)-6m-9+s(j)&&(i=C+j,\ j=0,1).
+\end{aligned}
+\end{equation}
+Start the first ordinary block with $x\ge7(C-49)$ at $i\le C-47$. On the clocks $C-49+t$ the least possible excess over
+$7(C-49)$ is obtained by propagating the minimum over the admissible residues, and it reaches $7C$ by local clock $51$:
+this is the local deadline $51$ of the check \chk{verify\_seven\_transfers.test\_speed}. Prefixes add without carry below the target.
+
+If the height has reached $7C$ and falls below it before clock $C+2$, compare $x$ with $7i$ at the falling input. Let
+$l+1$ be the highest position where they differ, and let $C'$ be the next multiple of $7^l$ after $i$. Then $x=7C'+z$ with
+$s(x)=s(C')+s(z)$ and the fall gives $0\le7C'-1-x'\le6l-6-F(z)-s(C'-i-1)$. Take $7C'$ as the new target. The first rule of
+\eqref{s7target} is a reverse comparison of coefficient $-10$, and the reverse peak $V_l$ of the check \chk{verify\_seven\_exit}
+(with floor $6l$) satisfies $V_l<2\cdot6l+11-2S_l$ with $S_l=\max_{r\le V_l}s(r)$; for large $l$ this follows from
+Lemma~\ref{poly}(c). Hence the two steps of the second rule recover the target by clock $C'+2$. When the height is at least
+the current target at its clock plus two, advance the target clock by $49$. The clock increases at every step, and a target
+chosen at a fall is below $7T$ because we stop at $7T$.
+\end{proof}
+
+\subsection{First passage at coefficient one}
+\begin{prop}\label{s7pass}
+Let $h\ge8$, $P=7^h$, and consider an exact track of coefficient one with \eqref{s7phase} which starts at a clock $i$ with
+$i\le x_i<7^{h-4}$. Write $x_t-t\equiv(-1)^tp\pmod6$ with $p\in\{2,4\}$. Its first height at least $P$ is
+\[
+ P+4\ \text{at clock}\ P-228\quad(p=2),\qquad P+8\ \text{at clock}\ P-186\quad(p=4),
+\]
+and all earlier heights lie in $[0,P)$.
+\end{prop}
+\begin{proof}
+\lead{No early passage}
+Use Section~\ref{cells} with $r=7/8$, cells of width $W=2401$, clock words of length $49$, allowance $H=48$, half-prices
+$h_0r^{c^\ast-v}$ replaced by $\fl{5000(7/8)^{50-k}}$ where $k=35+c+s(A)-s(J)+s(48-u)$, and fee $f=1215000$. The cell
+certificate is a finite computation over all $2401$ local heights, $104$ rates and $134$ bins of width $18$; the check
+\chk{verify\_seven\_cells} reconstructs it and obtains $1215106\ge f$. Proposition~\ref{toll}, with the skip charge included,
+shows that a track entering below $7^{r-3}$ cannot reach $7^r$ by clock $50\cdot7^{r-3}$ for $r\ge7$: in the form
+\[
+ 1215000\cdot8^2\,(0.994\,\mathcal D^4S^n-\mathcal D^7S^{n-3})>10004\cdot7^2\Bigl(\sum_{t<350}w_4(t)\Bigr)S^n,
+\]
+with $\mathcal D=8^6$, $S=\sum_{j\le6}7^j8^{6-j}$ and $r=4+n$, it is checked by \chk{verify\_seven\_cells}.
+After clock $50\cdot7^{r-3}$ every three-digit prefix of a word of length $7^{r-3}$ has digit sum at least $2$, so the excess
+over $7^r$ has coefficient at most $-1$ there. The envelope \eqref{envelope} at coefficient zero bounds it, and the height stays
+below $2\cdot7^r-687$; it ends at most $7^r+6r$ at clock $7^r$ by complementation.
+
+\lead{The approach}
+Apply this on the six words of length $7^r$ from $P-7^{r+1}$ to $P-7^r$ for $r=h-1,\dots,7$, translating each word to its origin;
+the preceding endpoint is the next entry. Then use words of length $343$ up to $I=P-686$. The envelope with floor $54$ has peak at
+most $401$ and end at most $333$ (\chk{verify\_seven\_exit.scan}). Hence all earlier heights are below $P$ and $x_I\le I-10$.
+
+\lead{The end}
+Proposition~\ref{s7low} reaches $I$ by clock $I$. A reverse ceiling of $27$ after the last attainment gives $x_I\ge I-28$, and by
+\eqref{s7phase} the deficit $I-x_I$ is one of $10,14,16,20,22,26,28$. Translate by $P-7^4$; the remaining steps are an explicit
+computation (\chk{verify\_seven\_exit.terminal}), with the two outputs stated.
+\end{proof}
+
+\subsection{Delay at coefficient three}
+\begin{prop}\label{s7delay}
+Let $h\ge89$ and $P=7^h$. A nonnegative track with $x_{t+1}\le F(x_t)+3-s(t)$, satisfying \eqref{s7phase} for $c=3$, and with
+$x_i\le4P/343+P/7^{19}$ at its first clock $i$, has $x_j<P$ for all $j\le2P/7+P/7^5+1$.
+The same holds at coefficient two for $j\le2P/7+P/7^5$.
+\end{prop}
+\begin{proof}
+Lemma~\ref{steps} with $k=h-9$, height unit $7^{k+4}$, clock unit $7^{k+3}$ and allowance $\epsilon=7^{k-10}$. The cell certificate is
+the one of Proposition~\ref{s7pass} at coefficient three, and \eqref{rate} takes the form
+\[
+ 10004\bigl(W(T,Z)S^{12}+\mathcal D^{18}\bigr)<1215\cdot994\,S^9\mathcal D^3\,W(X,Y),\qquad W(a,b)=\sum_{a\le v<b}7^{s(v)}8^{36-s(v)}.
+\]
+The waiting condition \eqref{waitcond} reads $s(Z)\ge s(Y)+2$ and $s(t)\ge s(Y)+3$ for $Z<t<U$, since the calm family here has
+$c_0=0$ (word data $E_0=120$, word $7^4$, peak $400$, end $102$; \chk{verify\_seven\_exit.scan} and Lemma~\ref{words}). The route has
+66 steps from $(196,0)$ to $(16230,33622)$; it is checked by \chk{verify\_seven\_grid}, whose smallest ratio is $1.00009$.
+Since $196/7^5=4/343$, $33622=2\cdot7^5+8$ and $16230<7^5$, this is the assertion. At coefficient two, move every clock forward by one:
+$s(t+1)\le s(t)+1$ gives the coefficient-three inequality and the phase pair is preserved.
+\end{proof}
+
+\begin{prop}\label{s7early}
+At coefficient three, an exact track which starts at clock $0$ with $x_0+7h+2\ge P/49$ reaches $P$ by clock $2P/7$, without negative
+heights.
+\end{prop}
+\begin{proof}
+Put $Q=P/7$ and $R=P/49=7^m$. First, a nonnegative input at a clock at most $2$ reaches $P$ by $3Q$: for $h=4$ this is an explicit
+scalar computation (output $2401$ or $2405$ at clock $473$; \chk{verify\_seven\_transfers.test\_speed}), and the step from $Q$ to $P$
+uses the induction claim to attain $Q$ by $3R$, the transfer from $(3R,7R)$ to $(Q,11R)$ by Proposition~\ref{s7low} applied to the
+excess at coefficient one, then Proposition~\ref{s7speed}(a) on the excess over $8R$ (coefficient $4$) to reach $14R$, the claim for $Q$
+on the excess over $14R$ to reach $21R$ by $11R$, the transfer to $24R$ by $14R$, and finally Proposition~\ref{s7speed}(a) above $3Q$.
+At each transfer $(I,J)$ a fall below $J$ is a reverse comparison of coefficient $-7$ or $-9$ before $I$ and of rule
+$r'=F(r)-6m-5-c'+s(j)$ after it; the reverse bounds of Lemma~\ref{poly} make the deficit disappear within two steps.
+
+Now start at least at $R-7h-2$. The deficit below $R$ disappears within two steps, the excess over $R$ has coefficient $4$ and reaches $Q$
+by clock $R$, the claim gives $2Q$ by $4R$, the transfer gives $17R$ by $Q$, and Proposition~\ref{s7speed}(a) above $2Q$ gives the remaining
+$5Q$ by local clock $5Q/7+2<Q$.
+\end{proof}
+
+\subsection{A signed return at coefficient two}
+For $n\ge2$ and $e\in\{0,1\}$ consider the signed rule
+\begin{equation}\label{s7signed}
+ v'=\begin{cases}F(v)+2-s(i),&v\ge0,\\ v+6n+1+e-s(-1-v)-s(i+e),&v<0,\end{cases}
+\end{equation}
+with the phase condition \eqref{s7phase} for $c=2$ on nonnegative values. It describes a track of coefficient two in a row of width
+$7^n$, measured from a row origin; for $e=0$ it is the translate of an interior copy.
+
+\begin{prop}\label{s7force}
+Let $m\ge0$ and $e\le1$. From a nonnegative value at a clock $i\le7^m$, the rule \eqref{s7signed} with $n=m+2$ reaches a value at least
+$7^{m+2}$ by clock $7^{m+2}$, and all values until then exceed $-7^{m+2}$.
+\end{prop}
+\begin{proof}
+Induction on $m$. For $m\le2$ the statement is a finite check together with Proposition~\ref{s7low}. Let $m\ge3$.
+Before clock $7^m$ the negative values satisfy a reverse comparison with ceiling $6m-3$ for $m\le6$ and the ceiling of the check
+\chk{lower} for $m>6$; at clock $7^m$ the local rule reaches, by local clock $23$, a checkpoint or a negative value, which returns to a
+checkpoint in one step (\chk{verify\_seven\_transfers.test\_lag}). Since $2+s(0)=1+s(7^m)$, the excess over $7^m$ is then a checkpoint of
+coefficient one, and Proposition~\ref{s7low} on the clock beyond $7^m$ attains $6\cdot7^m$. Holding $6\cdot7^m$ until $7^{m+1}$ is a
+reverse comparison with ten steps of recovery; above $6\cdot7^m$ the coefficient is $7$ and Proposition~\ref{s7speed}(b) reaches $7^{m+1}$
+by a clock $7^{m+1}+t$ with $t\le7^{m-1}$. The excess over $7^{m+1}$ is again a nonnegative input of \eqref{s7signed} with $e=0$ and
+$n=m+1$ at clock $t\le7^{m-1}$, so the induction hypothesis gives a value at least $7^{m+1}$ by clock $7^{m+1}$ in local terms. Translating
+back, the height reaches $2\cdot7^{m+1}$; then Proposition~\ref{s7low} finishes at $7^{m+2}$.
+\end{proof}
+
+\subsection{Strict lag}
+\begin{prop}\label{s7lag}
+Let $n\ge4$. An exact track of coefficient one with \eqref{s7phase}, entries at most $6n+24$, and $x_t<t$ at every input up to clock
+$7^n$ has $x_{7^n}\le7^n/2$, if present.
+\end{prop}
+\begin{proof}
+For $4\le n\le20$ this is a finite check (\chk{verify\_seven\_transfers.test\_lag}). For $n\ge21$ put $Q'=7^{n-1}$ and $M=7^{n-2}$. In
+the last $M$ clocks before $Q'$ subtract $6M$ from clock and height; the excess starts absent by the lag, crossings give at most
+$6(n-2)$, and induction gives $x_{Q'}\le Q'-M/2$. On $jQ'\le t<(j+1)Q'$, $1\le j\le6$, the excess above $Q'$ has coefficient $2-j$ and
+entries at most $6(n-1)$; the gap $M/2$ delays its first crossing beyond $7^{L}$ with $L\le13+2\log_7 n$, and Corollary~\ref{wordsT}
+bounds it by $2\cdot7^{d}$ with $d\le2+\log_7 n$. Hence $x_{7Q'}\le Q'+2\cdot7^d\le7^n/2$.
+\end{proof}
+
+\subsection{The four blocks}
+Put $h=7^\ell-300\ell$, $H=6h$, $P=7^h$, $Q=P/7$, $R=P/49$, $L=P/343$ and
+\[
+ J=[P-7^{h-5},P+7h].
+\]
+Lemma~\ref{placement} with $a_0=1$ and the drift $d$ of Section~\ref{s7term} below gives four consecutive blocks with coefficients
+$4,3,2,1$. Every permitted start enters block $4$ at an offset at most $P+6h$. Within a block we use the signed rows of
+Section~\ref{rows} with $a$ equal to the coefficient. By Lemma~\ref{rowfacts} the first height $v_i$ at each row satisfies
+$-1-7h\le v_i<P$, and the first exit offset is at most $7h$ or equals $P-1-v_P$.
+
+\begin{lem}\label{s7quiet}
+In a block of coefficient $a$, if a row repeats at an index at least $(a-1)Q+P/7^6$, then no later row repeats and the positive part
+of $v_P$ is less than $7^{h-5}$. If a level $J'$ with $2H\le J'\le P$ and $s(P-J')\le6$ is reached and no row repeats afterwards up to
+row $i$, then $v_i\ge J'-7h-1$.
+\end{lem}
+\begin{proof}
+The first part is Lemma~\ref{late} with $\beta=a-1$ and the calm family of coefficient $0$. For the second, the deficit $z$ in the
+proof of Lemma~\ref{rowfacts}(d) is a reverse comparison of bounded coefficient with restarts at most $H+O(1)$, so
+Lemma~\ref{poly}(c) bounds it by $7h$ for large $h$.
+\end{proof}
+
+\begin{lem}[Split]\label{s7split}
+In block $4$, at the first arrival at row $Q$, either $v_Q\ge R-7h-1$ or $v_Q\le4L+7^{h-19}$.
+\end{lem}
+\begin{proof}
+Only the rows $6R\le i\le Q$ matter. If $R$ is attained there with no later repetition before $Q$, use Lemma~\ref{s7quiet}. Otherwise take
+the last uninterrupted segment above $3L$ which ends at $Q$. Subtract $6R$ from the row and $3L$ from the height: the coefficient becomes
+$4+3-6=1$ and the segment stays below $4L$. A checkpoint before the target clock would force a hit of $4L$ by Proposition~\ref{s7low}, so the
+inputs strictly lag; the segment starts with height at most $6h+6$. At local clock $L$ Proposition~\ref{s7lag} gives at most $L/2$; a later
+entry has this bound at its own clock. On the remaining local clocks the excess above $L$ has nonpositive coefficient and is delayed by the gap
+$L/2$, so Corollary~\ref{wordsT} ends it below $7^{h-19}$.
+\end{proof}
+
+\begin{prop}[Transfers]\label{s7feed}
+The incoming offsets of the four blocks lie in the following sets.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+block & incoming offsets\\
+\midrule
+4 & $[0,P+6h]$\\
+3 & $[0,3Q+7h]\cup J$\\
+2 & $[0,Q+48h]\cup J$\\
+1 & $[0,7h]\cup J$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{prop}
+\begin{proof}
+\lead{Block 4}
+At row $Q$ use Lemma~\ref{s7split}. A large value forces a repetition before $3Q$ by Proposition~\ref{s7early}, applied after removing $Q$ from
+the clock (on the rows $[Q,2Q)$ the clock prefix has digit sum one, so the coefficient is $4-1=3$). From that reset, or from the small value at $Q$, Proposition~\ref{s7delay} excludes
+any repetition up to $3Q+P/7^5$. A later repetition is late in the sense of Lemma~\ref{s7quiet} and the exit offset is in $J$ or at most $7h$.
+With no repetition at all, the fresh clock at $3Q$ (local coefficient one, and Proposition~\ref{s7low}) attains $4Q$ by clock $P$, and retention
+gives an offset at most $3Q+7h$.
+
+\lead{Block 3}
+For an offset in $[0,3Q+7h]$ the deficit below $4Q$ disappears within two steps and above $4Q$ the local coefficient is $7$, so
+Proposition~\ref{s7speed}(b) forces a repetition before $Q$. For an offset in $J$ the initial height is $o(P)$. In both cases
+Proposition~\ref{s7delay} excludes a repetition in $[Q,2Q+P/7^6]$. With no later repetition, the fresh clock at $Q$ attains $6Q$ and the offset is
+at most $Q+7h$; with a later one, Lemma~\ref{s7quiet} applies.
+
+\lead{Block 2}
+An offset in $[0,Q+48h]$ forces a repetition before $P/49$ by Proposition~\ref{s7speed}(b) at coefficient $8$. From the reset,
+Proposition~\ref{s7force} forces another repetition. An offset in $J$ forces at least one repetition, again by Proposition~\ref{s7force}.
+Shifting the clock by one and applying Proposition~\ref{s7delay} at coefficient two shows that the relevant repetition is at least
+$2Q>Q+P/7^6$, so Lemma~\ref{s7quiet} gives an offset in $J$ or at most $7h$.
+\end{proof}
+
+\subsection{The terminal carry}\label{s7term}
+\begin{prop}\label{s7carry}
+Let $\ell\ge10000$ and let $e\le\ell$. In block $1$, all orbits entering at offsets in $[0,7h]\cup J$ with the nonzero label reach one common point.
+\end{prop}
+\begin{proof}
+For such an input the first step gives a coefficient-one checkpoint by local clock two, and Proposition~\ref{s7pass} gives two possible
+first outputs, at clocks $P-228$ and $P-186$ with heights $P+4$ and $P+8$. One step later, measured from the row origin, the heights are $H-22$
+and $H-24$. With $t+1$ steps left the update is $Y'=Y+s(Y)-1-s(t)$. For $Y=H+z$ in the relevant range
+$s(Y)=6\ell+5-s(1800\ell-1-z)$, and the last digit sum is at most $\ell/10$. Let $u_2$ be obtained from $H-22$ by $227$ updates and $u_4$
+from $H-24$ by $185$ updates. Every gain lies between $29\ell/5$ and $6\ell+4$, $u_2\equiv1$ and $u_4\equiv3\pmod6$, so
+\[
+ d'=u_2-F(u_4)\quad\text{satisfies}\quad150\ell\le d'\le400\ell,\qquad d'\equiv1\pmod6 .
+\]
+Choose $d=d'$ in Lemma~\ref{placement}. The first positions beyond block $1$ are $B+u_2$ and $B+u_4$, and the drift there is $d'$, so
+$T(B+u_4)=B+u_4+s(u_4)+d'=B+u_2$. The check \chk{verify\_seven\_transfers.terminal} reproduces the two offsets and $d'$ for $\ell=10000$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nonzero} for $b=7$]
+Given two starts with the nonzero label, take $\ell$ so large that both are below the bound of Lemma~\ref{placement}. Both enter block $4$ at
+admissible offsets, Proposition~\ref{s7feed} carries them to block $1$, and Proposition~\ref{s7carry} gives a common point.
+\end{proof}

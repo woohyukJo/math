@@ -285,6 +285,10 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [LeanSplit](base08/notes/LeanSplit.md) | The octal split at the first eighth | [verify_third_base](base08/notes/verify_third_base.py) |
 | [LeanCubic](base08/notes/LeanCubic.md) | Meeting classes in base eight | [verify_cubic](base08/notes/verify_cubic.py) |
 
+## Bases four, six, seven and eight
+
+Note 04, [GDRC_04](all_bases/papers/GDRC_04/GDRC_04.pdf) ([TeX](all_bases/papers/GDRC_04/GDRC_04.tex)), writes out the proofs for these four bases in one manuscript. The common tools (tracks, reverse comparisons, calm words, an aligned lower bound with return data, cell prices and signed rows) are stated once for a general base; the base sections follow the Lean routes. Its Section 8 is the base-four manuscript. [checks/verify.py](all_bases/papers/GDRC_04/checks/verify.py) runs the generic checks and every note script it cites.
+
 ## Base ten
 
 The manuscript [BaseTen](base10/papers/BaseTen.pdf) ([TeX](base10/papers/BaseTen.tex)) writes out the complete proof along the route of the Lean formalization. All of its finite inputs are recomputed by [verify.py](base10/papers/verify.py).

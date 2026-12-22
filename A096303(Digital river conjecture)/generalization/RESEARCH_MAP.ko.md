@@ -170,10 +170,10 @@ $$
 | 진법 | 법 $m$에서의 순환 | 합류류 수와 근거 |
 |---|---|---|
 | 2, 3, 5, 9 | $(0)$ | [1개](all_bases/lean/Classification.lean) |
-| 4 | $(0),(1,2)$ | [2개](base04/papers/BaseFour.tex) |
-| 6 | $(0),(1,2,4,3)$ | [2개](all_bases/lean/Classification/Six/Complete.lean) |
-| 7 | $(0),(1,2)$ | [2개](all_bases/lean/Classification/Seven/Complete.lean) |
-| 8 | $(0),(1,2,4),(3,6,5)$ | [3개](all_bases/lean/Classification/OctalComplete.lean) |
+| 4 | $(0),(1,2)$ | [2개](base04/papers/BaseFour.tex) · [원고 04](all_bases/papers/GDRC_04/GDRC_04.tex) |
+| 6 | $(0),(1,2,4,3)$ | [2개](all_bases/lean/Classification/Six/Complete.lean) · [원고 04](all_bases/papers/GDRC_04/GDRC_04.tex) |
+| 7 | $(0),(1,2)$ | [2개](all_bases/lean/Classification/Seven/Complete.lean) · [원고 04](all_bases/papers/GDRC_04/GDRC_04.tex) |
+| 8 | $(0),(1,2,4),(3,6,5)$ | [3개](all_bases/lean/Classification/OctalComplete.lean) · [원고 04](all_bases/papers/GDRC_04/GDRC_04.tex) |
 | 10 | $(0),(3,6),(1,2,4,8,7,5)$ | [3개](all_bases/lean/Classification/Decimal/Complete.lean) · [원고](base10/papers/BaseTen.tex) |
 
 ### 공통 출발점과 4진법

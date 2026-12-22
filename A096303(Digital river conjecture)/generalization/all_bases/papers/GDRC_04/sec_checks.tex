@@ -1,0 +1,44 @@
+\section{Finite checks and the Lean proof}\label{checks}
+\lead{Running the checks}
+All finite statements of this note are verified by
+\begin{center}
+\texttt{python checks/verify.py}
+\end{center}
+run from the folder of the manuscript, with assertions enabled. It needs Python~3.10 or later and no packages. The generic checks of
+Sections~\ref{tools}--\ref{cells} are in \chk{checks/common.py} and are evaluated for every base and phase set used. The base-specific
+certificates are the scripts that accompany the notes of each base; the driver runs them in place, three at a time and at low priority, because
+several of them read the Lean data next to them. On an ordinary laptop the whole run takes about twenty seconds.
+
+\begin{center}
+\small
+\begin{tabular}{p{0.3\textwidth}p{0.6\textwidth}}
+\toprule
+check&content\\
+\midrule
+\chk{reverse}&$\R_1(X_0)$ for $b=6,7,8$ (Section~\ref{tools}) and the threshold of Lemma~\ref{poly}\\
+\chk{words}&the envelopes of the calm families and the conditions of Lemma~\ref{words} for $16\le p\le200$\\
+\chk{lower}&return data, Lemma~\ref{largeorder} with \eqref{largeineq}, and the local data (L0)--(L2) for every application of
+Theorem~\ref{ascent}\\
+\chk{b4\_verify}, \chk{b4\_crosscheck}&the finite inputs of Section~\ref{base4}, computed twice independently\\
+\chk{verify\_six\_*}&cells, phase-one prices, grid, half-claims, launch, rows and seed of Section~\ref{base6}\\
+\chk{verify\_seven\_*}&cells, first passage, grid, transfers and terminal carry of Section~\ref{base7}\\
+\chk{verify\_eight\_*}, \chk{verify\_octal\_*}&the certificates of Section~\ref{base8}, including the lag routes and the terminal fields\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The companion Lean proof}
+\begin{sloppypar}
+Every statement of Sections~\ref{base4}--\ref{base8} is part of the Lean~4 proof in \texttt{all\_bases/lean}, which uses the core library only.
+Its final theorem, \texttt{Classification.throughTen},
+states the criterion of Theorem~\ref{main} for every base $2\le b\le10$, every drift and
+every factorization $b-1=2^\alpha m$; the modules \texttt{Classification.Six}, \texttt{Classification.Seven} and the octal modules
+\texttt{Classification.Octal*} contain the base-specific parts, and \texttt{Audit} restates the results with an independent digit sum and iteration. The Lean proof follows the
+same routes. Its finite tables are evaluated by the kernel, and the scripts above recompute them independently. The arguments for large orders
+(Lemma~\ref{largeorder}) and the local data in the form (L1)--(L2) are organized differently in Lean, which uses the ceilings listed in the
+notes of each base; both organizations prove the same lower bounds.
+\end{sloppypar}
+
+\lead{Scope}
+The finite checks are part of the proofs; the Lean proof is an independent confirmation. Pilot computations in the note folders that are not
+listed above play no role.

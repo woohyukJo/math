@@ -1,0 +1,103 @@
+\section{Prices of cells}\label{cells}
+Upper bounds over a long stretch of clocks, for coefficients above the calm range, come from a weighted count.
+Each step of a track pays a price that depends only on its clock. Crossing a spatial cell costs at least a
+fixed amount, weighted by the digits of the cell index. Comparing the two totals shows that a track cannot rise
+too fast through a range of heights in which most cells are \emph{good}.
+
+\subsection{Weights and good cells}
+Fix $0<r<1$ and put $w(n)=r^{s(n)}$ and $\Lambda=\sum_{d=0}^{D}r^d$, so that $\sum_{n<b^k}w(n)=\Lambda^k$.
+Heights are grouped into cells $[WA,W(A+1))$ of width $W=b^4$. Clocks are grouped into words of length $b^{k_m}$,
+$k_m\in\{2,3\}$. For an allowance $H\ge0$ the cell $A$ is \emph{good} if
+\begin{equation}\label{goodcell}
+ F(v)\le WA+s(A)+H\qquad\text{for all }v<WA .
+\end{equation}
+
+\begin{lem}[Good weight]\label{goodweight}
+Put $N_l=\#\{0\le y<b^l:\ Wy+s(y)\le D(l+4)-H-2\}$ and $\eta=\sum_{l\ge1}N_l\Lambda^{-l}$.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] The good cells $A<b^k$ have total weight at least $(1-\eta)\Lambda^k$.
+\item[\textup{(b)}] Let $k\ge40$ and $p<b^5$. The good cells $A=pb^k+y$ with $b^{k-12}\le y<b^k$ have total weight at least
+$(1-\eta-\Lambda^{-12})\,w(p)\Lambda^k$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+Let $v<WA$ and let $l$ be the highest position where $\fl{v/W}$ and $A$ differ. Put $y=A\bmod b^l$. Then
+$\fl{v/W}<A-y$, so $v<W(A-y)$, and $s(v)\le s(A)-s(y)-1+Dl+4D$. Hence \eqref{goodcell} fails for $v$ only if
+$Wy+s(y)\le D(l+4)-H-2$. For each $l$ this restricts $A\bmod b^l$ to $N_l$ residues, each of weight at most one,
+so the cells with such a residue have total weight at most $N_l\Lambda^{k-l}$. This proves (a).
+In (b), a level $l\ge k$ cannot fail, because $y\ge b^{k-12}$ makes $Wy$ larger than $D(l+4)$ for $l<k+5$.
+The discarded suffixes $y<b^{k-12}$ have weight $w(p)\Lambda^{k-12}$.
+\end{proof}
+
+\subsection{The toll}
+Fix also a reference coefficient $c^\ast$, a \emph{half-price} $h_0$, a \emph{fee} $f$ and a \emph{skip constant}
+$\sigma$. A step of a track at clock $t$ pays $h_0r^{c^\ast-c}w(t)$ to the cell of its input and the same amount
+to the cell of its output. In the cell $A$ this amount equals $h_0r^{c^\ast-v}w(A)$, where $v=c+s(A)-s(t)$ is the
+local coefficient seen by the height $x-WA$.
+
+\lead{Cell certificate}
+A \emph{cell certificate} for the coefficient $c$ is the statement that every passage of a good cell, from an entry from
+below to the first height at least $W(A+1)$ with all intermediate heights in the cell, pays at least $f\,w(A)$
+in half-prices $\fl{h_0r^{c^\ast-v}}w(A)$ counted at the entry step, the exit step and twice at each intermediate step.
+Within one clock word of length $b^{k_m}$ the local coefficient is $v=b_0-s(t')$ with $t'$ the clock modulo $b^{k_m}$ and
+$b_0=c+s(A)-s(J)$ constant, $J$ the clock prefix. A certificate is a finite computation over all values of $b_0$, all
+phases and all local heights, grouped into bins at word boundaries; each base gives its own.
+
+\lead{Skipped cells}
+A single step may jump over several good cells. If a step at clock $t$ goes from below $WA'_1$ to at least $W(A'_n+1)$, the
+$k$-th skipped good cell $A$ from the top satisfies $s(A)-s(t)\ge Wk-H-c$ by \eqref{goodcell}. We require
+\begin{equation}\label{skip}
+ f\,r^{-H-c^\ast}\sum_{k\ge1}r^{Wk}\le\sigma .
+\end{equation}
+Then the fees of all skipped good cells of one step total at most $\sigma r^{c^\ast-c}w(t)$.
+
+\begin{prop}[Toll]\label{toll}
+Assume a cell certificate and \eqref{skip}. If a track of coefficient $c$ has $x_i<WA_0$ and $x_j\ge WA_1$, then
+\begin{equation}\label{tolleq}
+ f\sum_{\substack{A_0\le A<A_1\\ A\ \text{good}}}w(A)\ \le\ (2h_0+\sigma)\,r^{c^\ast-c}\sum_{t=i}^{j-1}w(t).
+\end{equation}
+\end{prop}
+\begin{proof}
+For each good cell $A$ with $A_0\le A<A_1$ consider the first height at least $W(A+1)$ and the last height below $WA$ before it.
+If they are not consecutive, the track passes the cell in the sense of the certificate and pays at least $fw(A)$ there. Distinct
+cells use disjoint half-prices, since a step pays one half to the cell of its input and one to the cell of its output.
+If they are consecutive the cell is skipped and \eqref{skip} applies.
+\end{proof}
+
+\subsection{Routes}\label{routesec}
+Let $c$ be fixed, let $k$ be large, and let $\pi=b^{k+4}=Wb^k$ and $\tau=b^{k+3}$ be the units of height and clock.
+Put $M(q)=\sum_{0\le n<q}w(n)$. For integers $X\le b^5$, $T\le b^6$ and an allowance $\epsilon$ consider the assertion
+$\mathcal B(X,T)$: every track of the family under consideration, entering at any clock with a height at most $X_0\pi+\epsilon$,
+has height at most $X\pi+\epsilon$ at all clocks $t\le T\tau$.
+
+\begin{lem}[Steps]\label{steps}
+Assume Proposition~\ref{toll} for the coefficient $c$, let $1-\eta-\Lambda^{-12}\ge g$, and let the calm family with the same phases
+and coefficient $c_0$ have word data. Suppose $\mathcal B(X,T)$, $X<Y$, $T\le Z$, and
+\begin{equation}\label{rate}
+ (2h_0+\sigma)\,r^{c^\ast-c}\bigl(\Lambda^{3}(M(Z)-M(T))+\Lambda^{-9}\bigr)\ <\ f\,g\,\bigl(M(Y)-M(X)\bigr).
+\end{equation}
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] The tracks stay below $Y\pi$ up to clock $Z\tau+b^{k-9}$.
+\item[\textup{(b)}] If moreover $U>Z$ and
+\begin{equation}\label{waitcond}
+ s(Z)\ge s(Y)+c-c_0-1,\qquad s(q)\ge s(Y)+c-c_0\quad(Z<q<U),
+\end{equation}
+and $\epsilon\ge2b^{p+4}$ with $p=\fl{(k-21)/2}$, then $\mathcal B(Y,U)$ holds. If $U\le Z$, $\mathcal B(Y,U)$ follows from (a).
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) At clock $T\tau$, or at a later entry, the height is at most $X\pi+\epsilon<W(Xb^k+b^{k-12})$ for large $k$. To reach $Y\pi$ the track
+crosses the good cells $A=pb^k+y$ with $X\le p<Y$ and $y\ge b^{k-12}$, whose weight is at least $g\Lambda^k(M(Y)-M(X))$ by
+Lemma~\ref{goodweight}. The clocks from $T\tau$ to $Z\tau+b^{k-9}$ have weight at most $\Lambda^{k+3}(M(Z)-M(T))+\Lambda^{k-9}$.
+Proposition~\ref{toll} contradicts \eqref{rate} after division by $\Lambda^k$.
+
+(b) After clock $Z\tau+b^{k-9}$ divide the clock into words of length $b^{k-9}$. Before $(Z+1)\tau$ their prefixes are
+$Zb^{12}+j$ with $j\ge1$, of digit sum at least $s(Z)+1$; later ones, up to $U\tau$, have digit sum at least $s(q)$ for the
+clock unit $q$ containing them. By \eqref{waitcond} the excess over $Y\pi$ has coefficient at most $c_0$ on each word, so it is calm.
+Its fresh entries are $O(k)$, and at clock $Z\tau+b^{k-9}$ it is absent by (a). Corollary~\ref{wordsT} with $N=k-9\ge2p+10$ bounds
+it by $2b^{p+4}\le\epsilon$.
+\end{proof}
+
+A \emph{route} is a finite list of such steps from $(X_0,0)$. Some routes also use a \emph{slide}, which applies a known bound
+of the coefficient $c-1$ to translated words. Slides are described where they are used. All routes are checked with
+exact integer arithmetic by the grid scripts of the respective bases.

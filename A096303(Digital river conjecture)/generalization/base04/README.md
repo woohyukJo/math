@@ -2,6 +2,8 @@
 
 [영문 원고](papers/BaseFour.tex) · [PDF](papers/BaseFour.pdf) · [유한 검사](papers/verify.py) · [독립 검산](papers/crosscheck.py)
 
+같은 원고는 6·7·8진법과 함께 [일반화 원고 04](../all_bases/papers/GDRC_04/GDRC_04.tex)의 8절에도 들어 있다.
+
 ## 결론과 검증 범위
 
 4진 자릿수 합을 $s_4$로 쓰고 $F(n)=n+s_4(n)$라 하자.

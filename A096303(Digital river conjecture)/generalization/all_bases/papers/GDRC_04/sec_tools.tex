@@ -1,0 +1,133 @@
+\section{Digits, tracks and reverse comparisons}\label{tools}
+In Sections~\ref{tools}--\ref{rows} the base $b\ge4$ is arbitrary, $D=b-1$, $s=s_b$ and $F(x)=x+s(x)$.
+
+\subsection{Digit identities}
+For $x,y\in\N$,
+\begin{equation}\label{carry}
+ s(x+y)=s(x)+s(y)-D\kappa,\qquad \kappa\ \text{the number of carries}.
+\end{equation}
+If $b^n\mid B$, $B>0$ and $0\le r<b^n$, then
+\begin{equation}\label{digits}
+ s(B+r)=s(B)+s(r),\qquad s(B-1-r)=s(B-1)-s(r).
+\end{equation}
+If moreover $b^{n+1}\nmid B$, then $s(B-1)=s(B)-1+Dn$. We then say that $B$ has \emph{order} $n$.
+For $0\le r<b^n$ we also have $s(b^n-1-r)=Dn-s(r)$; we call this \emph{complementation}.
+
+\subsection{Tracks}
+A \emph{track} of coefficient $c\in\Z$ on the clocks $i,i+1,\dots,j$ is a sequence of nonnegative integers $x_t$ with
+\begin{equation}\label{track}
+ x_{t+1}=F(x_t)+c-s(t)-D\mu_t,\qquad \mu_t\in\N\qquad(i\le t<j).
+\end{equation}
+It is \emph{exact} if all $\mu_t$ vanish. We call $x_t$ the height at clock $t$ and $x_i$ the entry height.
+By \eqref{carry} the \emph{phase}
+\begin{equation}\label{phase}
+ q_t\equiv t+1-c-x_t\pmod D\qquad\text{satisfies}\qquad q_{t+1}\equiv2q_t\pmod D .
+\end{equation}
+A track ends when its next value would be negative. A family of tracks is described by a coefficient and a set
+of allowed phases closed under doubling; we speak of a track \emph{with phases in} $\Phi$. Entries
+may occur at any clock unless stated otherwise.
+
+\lead{Translation}
+Let $X,T\in\N$ and suppose $s(T+u)=s(T)+s(u)$ for the clocks $t=T+u$ in question. While $z=x_t-X\ge0$,
+formula \eqref{carry} shows that $z$ is a track on the clock $u$ of coefficient
+\begin{equation}\label{translate}
+ c+s(X)-s(T).
+\end{equation}
+It is exact if $x$ is exact and $s(X+z)=s(X)+s(z)$ along the way. Its phase, computed by \eqref{phase}
+with the new clock and coefficient, equals the phase of $x$, because $X\equiv s(X)$ and $T\equiv s(T)\pmod D$. We call $z$ the \emph{excess}
+over $X$. If $z$ becomes nonnegative after a height $x_t<X$, its \emph{fresh} entry satisfies
+\begin{equation}\label{fresh}
+ z\le s(x_t)+c-s(t)-1 .
+\end{equation}
+When $X$ is a power of $b$ or has few nonzero digits, this is at most $D\log x+c$.
+
+\subsection{Reverse comparisons}
+For $c\in\Z$ and $X\in\N$ let $\R_c(X)$ be the least upper bound of all values in the sequences of nonnegative
+integers with
+\[
+ x_{j}\le F(x_{j+1})+c-s(j)\qquad(j=J-1,J-2,\dots),
+\]
+where $J$ is arbitrary, the last index is at least $0$, and the sequence may be started or restarted at any index
+with a value at most $X$. It is increasing in $c$ and in $X$. Reverse comparisons describe the distance
+below a level that is approached from below, read on a decreasing clock.
+
+\begin{lem}[Pivot]\label{pivot}
+If $K\ge0$, $X\le K+L$ and $F(x)+c\le K+L$ for all $x<K$, then $\R_c(X)\le K+\R_{c+s(K)}(L)$.
+\end{lem}
+\begin{proof}
+While $x\ge K$, the excess $x-K$ satisfies the inequality with coefficient $c+s(K)$ by \eqref{carry}. Every value
+reached from below $K$, and every restart, is at most $K+L$.
+\end{proof}
+
+\begin{lem}[Raising the coefficient]\label{raise}
+Let $c\ge1$ and $\R_{c-1}(X)\le b^u$, where $1\le u<j\le v$ and
+\[
+ 3Du+2c+2\le2Dj,\qquad Dv+c+2<b^{v-j}.
+\]
+Then $\R_c(X)\le b^v$. In particular this holds with $j=2u$ and $v=4u$ if $Du\ge2c+2$ and $4Du+c+2<b^{2u}$.
+\end{lem}
+\begin{proof}
+Put $S(t)=\sum_{n<t}s(n)$. Then
+\begin{equation}\label{mean}
+ 2S(t)\le Dut\qquad(0\le t\le b^u).
+\end{equation}
+Indeed write $t=qb^{u-1}+r$ with $0\le q\le D$ and $0\le r<b^{u-1}$, or $t=b^u$. The case $t=b^u$ is an equality.
+Otherwise induction on $u$ gives $2S(t)\le D(u-1)t+b^{u-1}q(q-1)+2qr$, which is at most $Dut$ because
+$b^{u-1}q(b-q)\ge(2q-D)r$ for $0\le q\le D$.
+
+Divide the indices into words $[ab^j,(a+1)b^j)$, read downwards, and suppose that at the top of a word with
+$a\ge1$ the value is at most $b^u$. After $n$ steps the index is $ab^j+b^j-1-n$, of digit sum at least $1+Dj-s(n)$.
+While the value has not dropped to $X$ or below, it stays at most $b^u$, so its digit sum is
+at most $Du$, and after $t\le b^u$ steps it is at most
+\[
+ b^u+(Du+c-1-Dj)t+S(t)\le b^u-t
+\]
+by \eqref{mean} and the first condition. Thus within $b^u$ steps it drops to $X$ or below, or the sequence ends.
+From then on the coefficient $c-s(a)\le c-1$ applies within the word, so the value at the bottom of the word is
+at most $b^u$ again. In the last word, $a=0$, the value increases by at most $Dv+c$ per step as long as it is
+below $b^v$. So it is at most $b^u+(Dv+c)b^j<b^v$. For the last statement take $j=2u$.
+\end{proof}
+
+\begin{lem}[Polynomial and sharp bounds]\label{poly}
+Let $a_0\ge1$, $X_0=b^{a_0}$ and suppose that $\R_1(X_0)\le b^{a_0+1}$ and that $2b^4(Da)^4\le b^a$ whenever
+$Da>X_0$. Then the following hold.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] $\R_1(Dp)\le2(bDp)^4$ whenever $Dp>X_0$.
+\item[\textup{(b)}] For every $c\ge1$ there is $\nu_c$ with $\R_c(Dp)\le p^{\nu_c}$ for all large $p$.
+\item[\textup{(c)}] For all $c,q\in\N$ we have $\R_c(X)\le X+X/b^q$ for all large $X$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) Let $Dp>X_0$ and $b^{a-1}\le Dp<b^a$, so $a>a_0$ and $a\le p$. We have $F(x)+1\le b^a+Da$ for $x<b^a$, so
+Lemma~\ref{pivot} gives $\R_1(Dp)\le b^a+\R_2(Da)$. We claim $\R_1(Da)\le b^a$. If $Da\le X_0$ this follows
+from $\R_1(X_0)\le b^{a_0+1}\le b^a$. Otherwise $a<p$, and by induction $\R_1(Da)\le2(bDa)^4\le b^a$.
+Lemma~\ref{raise} with $u=a$ now gives $\R_2(Da)\le b^{4a}$, and $b^a+b^{4a}\le2b^{4a}\le2(bDp)^4$.
+
+(b) Apply Lemma~\ref{raise} $c-1$ times to (a), with $u$ growing by a factor four each time.
+
+(c) Let $b^n\le X<b^{n+1}$, $r=q+2$, $t=n+1-r$, and let $K$ be $X$ rounded down to a multiple of $b^t$.
+Then $s(K)\le Dr$ and Lemma~\ref{pivot} applies with $L=b^t$ for large $n$, since $s(x)+c\le D(t+r)+c\le b^t$.
+So $\R_c(X)\le X+\R_{c'}(b^t)$ with $c'=c+Dr$. The pivot $b^t$ gives
+$\R_{c'}(b^t)\le b^t+\R_{c'+1}(Dt+|c'|)\le2b^t$ by (b). Finally $b^q\cdot2b^t=2b^{n-1}\le X$.
+\end{proof}
+
+The hypotheses of Lemma~\ref{poly} are finite. For the bases used below they are as follows. The check \chk{reverse}
+starts at the stated bound and reads one decreasing word of length $b^5$, replacing $v$ by
+$\max(X_0,\max_{y\le v}F(y)+1-s(j))$; the value never exceeds the bound. Since higher words have a positive prefix,
+the word may be repeated.
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+$b$&6&7&8\\
+\midrule
+$X_0$&216&343&512\\
+$\R_1(X_0)\le$&1124&1629&1178\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the second hypothesis note that $Da>X_0$ forces $a\ge44$, $58$ and $74$ respectively, and
+$2b^4(Da)^4\le b^a$ holds for all $a\ge14$ in each case (the difference of the logarithms increases with $a$).
+
+\lead{Sharp bounds in practice}
+We shall often use Lemma~\ref{poly}(c) in the following form. Let $c$ be fixed. A reverse comparison of coefficient $c$
+whose restarts are at most $X=O(h)$ stays at most $X+X/b^q$ for large $h$; in particular it stays at most $\tfrac{10}{9}X$.

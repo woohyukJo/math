@@ -1,0 +1,84 @@
+\section{Rows, blocks and placement}\label{rows}
+\subsection{Signed rows}
+Let $P=b^h$, $H=Dh$, $B=P^2$, and consider the map $T_d$ with local drift $d=P-H-a$ on a block $[0,B)$, where the
+\emph{coefficient} $a$ is a bounded integer. Write a position as
+\begin{equation}\label{row}
+ Z=(i+1)P-1-w,\qquad 0\le i<P,\quad -P\le w<P .
+\end{equation}
+We call $i$ the \emph{row} and $w$ the (signed) \emph{height}. Initially $i=0$ and $w=P-1-u$ for a start $0\le u\le P+H$. Put
+\begin{equation}\label{signed}
+ W=\begin{cases}
+ F(w)+a-s(i),&w\ge0,\\
+ w+H+a-s(-1-w)-s(i+1),&w<0.
+ \end{cases}
+\end{equation}
+In both cases $T_d(Z)=(i+2)P-1-W$: in the first case the suffix of $Z$ is $P-1-w$, of digit sum $H-s(w)$, and in the second
+the suffix is $-1-w$ and the prefix is $i+1$. If $W<P$ we \emph{advance} to $(i+1,W)$. If $W\ge P$ we \emph{repeat} the row and
+continue with $(i,W-P)$, which describes the same point. Since $P\equiv1$ and $H\equiv0\pmod D$,
+\begin{equation}\label{rowphase}
+ Z+d\equiv i+1-a-w\pmod D .
+\end{equation}
+So the phase of the height, as a track of coefficient $a$ on the clock $i$, is the shifted residue of $Z$. It doubles at every
+step, including repetitions. While the height is nonnegative and no row repeats, it is an exact track of coefficient $a$.
+
+\begin{lem}\label{rowfacts}
+Let $h$ be large and $|a|\le2D$, and suppose $-1-w\le H+3D$ initially.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] Negative heights satisfy $y=-1-w\le(1+1/b)H$. A height that becomes nonnegative from a negative one,
+or follows a repetition, is less than $H+a$. Repetitions occur only from $w\ge0$, and never twice in a row.
+\item[\textup{(b)}] If $w<0$ on a row $i<P-2$ and $8(s(i+1)+s(i+2)+2)\le H$, then the height is nonnegative on row $i+1$,
+or it is at least $H/4$ on row $i+2$.
+\item[\textup{(c)}] The first position beyond the block is $B+v$, where $v=-1-w$ if $w<0$ on row $P-1$, and otherwise
+$v=P-1-W$ with $W$ the output of row $P-1$. In particular $0\le v\le P+H$.
+\item[\textup{(d)}] Suppose that $w\ge J$ on some row, where $2H\le J\le P$ and $s(P-J)\le D$, and that no row repeats from then on
+up to a row $i\le P$. Then $w_i\ge J-2H$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For $w<0$ and $i\le P-2$, \eqref{signed} reads $y'=F(y)-a-s(P-2-i)$, a reverse comparison on the clock $P-2-i$; a nonnegative
+height gives $y'\le s(i)-a-1\le H$. Lemma~\ref{poly}(c) gives the first part of (a), and the rest is immediate from \eqref{signed}
+since $H+a<P-H$. In (b) the digit sums of $y$ and $y'$ are $O(\log h)$, so the first step gives $w'\ge-H/8-O(\log h)$, and if this
+is negative the next one adds at least $H-H/4$. For (c) insert $i=P-1$ into \eqref{row}. In (d) put $z=J-1-w$. Since
+$P-1-w=(P-J)+z$ we have $s(w)\ge H-s(P-J)-s(z)$, and with $s(i)=H-s(P-1-i)$,
+\[
+ z'\le F(z)+s(P-J)-a-s(P-1-i).
+\]
+This is a reverse comparison of bounded coefficient with first values below $H$, and Lemma~\ref{poly}(c) gives $z<2H$.
+\end{proof}
+
+\begin{lem}[Late repetitions]\label{late}
+Let the phases of a block belong to a calm family with coefficient $c_0$ and word data, and let $a=c_0+1+\beta$ with $\beta\ge1$.
+Put $Q=P/b$. If a row $i\ge\beta Q+P/b^8$ repeats, then no later row repeats, and the exit offset satisfies
+$v\le(1+1/b)H$ or $P\le v+b^{\fl{h/2}}$.
+\end{lem}
+\begin{proof}
+Divide the rows into words of length $b^{h-8}$. From the repeated row on, every prefix $\alpha<b^8$ satisfies
+$\alpha\ge\beta b^7+1$, so $s(\alpha)\ge\beta+1$. Thus every nonnegative portion is calm on these words, with entries at most $H+a$.
+Corollary~\ref{wordsT} with $p=\fl{h/2}-9$ keeps it below $2b^{p+4}<b^{\fl{h/2}}$. So no row repeats, and Lemma~\ref{rowfacts}(c)
+gives the bound on $v$.
+\end{proof}
+
+\subsection{Placement of consecutive blocks}
+We now place blocks with prescribed coefficients inside the orbit of an arbitrary start. Let $e$ be the external drift.
+Let $\ell$ be large and suppose $P=b^h$ and $d$ are integers determined by $\ell$ with $e<d<P/2$ and $d\equiv2-a_0\pmod D$.
+Let $a_0$ be an integer with $|a_0|\le D$.
+
+\begin{lem}[Placement]\label{placement}
+There are $\tau\ge1$ and $M$ such that, with $d_j=P-H-a_0-j$,
+\[
+ e+s(M-j)=d_j\quad(0\le j\le4),\qquad e+s(M+1)=d .
+\]
+Every permitted start below a prescribed bound, for $\ell$ large, enters the block $[(M-3)B,(M-2)B)$ at an offset at most $P+H$.
+\end{lem}
+\begin{proof}
+Choose $\tau$ with $d+D\tau+H+a_0=P+1$. It is an integer since $P\equiv1$ and $H\equiv0\pmod D$, and it is positive since $d<P/2$. Let $N$ have $d-e$ digits $1$ and put $M=Nb^\tau-1$. Then $s(M)=d-e-1+D\tau$,
+which gives the first identity for $j=0$, and lowering the last digit gives $j\le4$. Also $s(M+1)=s(N)=d-e$.
+A number below $MB$ has at most $d-e+\tau+2h$ digits, so a step is shorter than $B$; hence every orbit from below $(M-4)B$ enters
+the block of prefix $M-4$. There the local drift is $d_4$ and a suffix has digit sum at most $2H$, so the next block is entered
+at an offset at most $d_4+2H\le P+H$.
+\end{proof}
+
+The lifting identity $T_e(qB+t)=qB+T_{e+s(q)}(t)$ for $0\le t<B$ shows that on the block of prefix $M-j$ the map is $T_{d_j}$
+on the offsets, and on the block of prefix $M+1$ it is $T_d$. The shifted residue is preserved when we pass from one block to
+the next, since $B\equiv1\pmod D$ and the drift changes by the change of $s$ of the prefix. In the four blocks of prefix
+$M-3,\dots,M$ the coefficients are $a_0+3,a_0+2,a_0+1,a_0$.

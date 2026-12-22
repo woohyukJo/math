@@ -1,0 +1,121 @@
+\section{Lower bounds on tracks}\label{lower}
+Lower bounds come from a moving boundary. A track that is ahead of its clock is compared with a boundary
+between the clock and the height. If it falls below the boundary, the deficit is controlled by a reverse
+comparison and disappears shortly after the clock reaches the boundary.
+
+\subsection{Boundaries and deficits}
+Put $A=b^2$.
+\begin{lem}\label{choose}
+Let $i<C\le x$ with $A\mid C$. There is $B$ of some order $m\ge2$ with $i<B\le x$, $B-i\le b^m$ and $s(x)\ge s(B)$.
+\end{lem}
+\begin{proof}
+The numbers $\fl{i/A}<\fl{x/A}$ differ. Let $m\ge2$ be the highest position where the digits of $i$ and $x$ differ,
+$\beta<\gamma$ these digits and $g$ the common part above. Take $B=b^m(bg+\beta+1)$. Then $s(x)\ge s(g)+\gamma\ge s(B)$.
+\end{proof}
+
+Consider an exact track of coefficient $c$ and a boundary $B$ of order $m$. For a height $x<B$ write $r=B-1-x$ for its
+\emph{deficit}. Let $0\le j,u<b^m$ and $0\le r<b^m$. By \eqref{digits},
+\begin{align}
+ r'&=F(r)-c-s(j)&&\text{for an input at clock }B-1-j,\label{before}\\
+ r'&=F(r)-Dm+1-c+s(u)&&\text{for an input at clock }B+u.\label{after}
+\end{align}
+If a step at clock $B-1-j$ from a height $x\ge B$ with $s(x)\ge s(B)$ falls below $B$, then
+\begin{equation}\label{fall}
+ r'\le Dm-2-c-s(j).
+\end{equation}
+
+\lead{Return data}
+Before the boundary, the deficits form a reverse comparison of coefficient $-c$ on the clock $j$ whose restarts are at most
+$Dm-2-c$. For an order $m\ge2$ we say that $(V_m,n_m)$ are \emph{return data} for the coefficient $c$ if
+$V_m<b^m$, if $V_m$ bounds this reverse comparison, and if every $r\le V_m$ becomes negative within $n_m$ steps of
+\eqref{after}, $u=0,1,\dots$. Return data bound every deficit that arises before the clock reaches $B$, and show that the
+boundary is regained by clock $B+n_m$.
+
+For small orders the check \chk{lower} computes $V_m$ as in Section~\ref{tools}: it reads a decreasing word of length
+$b^{\min(m,5)}$, which may be repeated because higher words have a positive prefix. For large orders we use a pivot.
+
+\begin{lem}[Large orders]\label{largeorder}
+Let $c\ge1$, $m\ge2$ and let $k$ be the number of digits of $Dm$. Then $b^k+\R_{1-c}(Dk)$ bounds the deficits before the boundary.
+\end{lem}
+\begin{proof}
+The restarts are below $K=b^k$, and $F(x)-c\le K+Dk$ for $x<K$. Lemma~\ref{pivot} with $L=Dk$ applies, and the coefficient
+above $K$ is $-c+s(K)=1-c$.
+\end{proof}
+
+Since $\R_{1-c}\le\R_0\le\R_1$, Lemma~\ref{poly}(a) gives $\R_{1-c}(Dk)\le2(bDk)^4$ once $Dk>X_0$. The deficits at clock $B$
+are then at most $V=b^k+2(bDk)^4$, and each step \eqref{after} lowers them by at least $Dm-1-D(k+4)\ge b^{k-1}-1-D(k+4)$
+while $u<b^2$. Therefore $n=b+3$ steps suffice as soon as
+\begin{equation}\label{largeineq}
+ b^k+2(bDk)^4<(b+3)\bigl(b^{k-1}-1-D(k+4)\bigr).
+\end{equation}
+The difference of the two sides grows by at least the factor $b$ when $k$ increases, so \eqref{largeineq} holds for all
+$k>80$ once it holds for $k=81$. The check \chk{lower} verifies it, and for $k\le80$ it computes $\R_{1-c}(Dk)$ and the recovery
+time directly, at the least order $m\ge12$ with $k$ digits; larger orders recover faster. For $2\le m<12$ it computes the
+return data exactly.
+
+\lead{Local data}
+Let $\Phi$ be a set of pairs $(\bar t,q)$ of a residue $\bar t$ modulo $A$ and a phase $q$ modulo $D$, closed under
+$(\bar t,q)\mapsto(\bar t+1,2q)$. A track has \emph{phases in} $\Phi$ if $(i\bmod A,q_i)\in\Phi$ at every clock $i$.
+A \emph{local state} is a pair $(t,z)$ of integers with $0\le t<A$, $z<A$ and $(t,\,t+1-c-z)\in\Phi$; it stands for the clock $C+t$
+and the height $C+z$, where $C$ is a multiple of $A$, and then $t+1-c-z$ is the phase of the track. The \emph{local rule of order} $m$ is
+\begin{equation}\label{local}
+ z'=\begin{cases}F(z)+c-s(t),&z\ge0,\\ z+Dm-1-s(-1-z)+c-s(t),&z<0,\end{cases}\qquad t'=t+1 .
+\end{equation}
+For $m=0$ the second line is not allowed. If $C$ is a multiple of $b^m$, the digit identities \eqref{digits} show that \eqref{local}
+is the step of the track as long as $-b^m<z<A$; for $z<0$ it is \eqref{after} with $r=-1-z$. A local state is \emph{good at order} $m$ if
+from it the local rule reaches a value at least $A$ by local clock $A$ and every value exceeds $-b^m$; at order $0$ no negative value
+may occur. The \emph{local data} for $c$ and $\Phi$, given return data and an integer $m_0\ge2$, are the following three statements.
+\begin{enumerate}\itemsep0pt
+\item[(L0)] A given set $\Sigma_0$ of local states with $t,z\ge0$ is good at order $0$.
+\item[(L1)] For $2\le m<m_0$ the states $(0,z)$ with $-1-V_m\le z<A$ are good at order $m$.
+\item[(L2)] The states $(t,z)$ with $t\le n^*$ and $0\le z<A$, where $n^*\ge n_m$ for all $m\ge m_0$, are good at order $m_0$, and
+every negative value in these runs is followed by a value at least $A$.
+\end{enumerate}
+Since the second line of \eqref{local} increases with $m$ and the runs of different orders agree up to the first negative value, (L2)
+implies that the same states are good at every order $m\ge m_0$.
+
+\begin{thm}[Aligned ascent]\label{ascent}
+Assume return data for all $m\ge2$ and local data with a set $\Sigma_0$. Let $E$ be a positive multiple of $A$. An exact track with phases
+in $\Phi$ which is at a clock $i\le E$ either
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] in a local state $(t,z)\in\Sigma_0$ with respect to a multiple $C$ of $A$, or
+\item[\textup{(b)}] with $i<C'\le x_i$ for some multiple $C'$ of $A$,
+\end{enumerate}
+reaches a height at least $E$ by clock $E$, and all its heights are nonnegative until then.
+\end{thm}
+\begin{proof}
+\lead{Return to a boundary}
+In case (b) choose $B$ by Lemma~\ref{choose}. If the next height is at least $B$, then either the clock has reached $B$ or we may choose
+again. If it falls below $B$, its deficit obeys \eqref{fall} and then \eqref{before}, so it stays at most $V_m$. If it becomes negative
+before clock $B$, the height is again above $B$ at a clock before $B$ and we choose again. Otherwise the clock reaches $B$ in the local
+state $(0,z)$ with $z\ge-1-V_m$ with respect to $B$. Each choice strictly increases the clock, and all boundaries considered satisfy
+$B+A\le E$ while $x<E$.
+
+\lead{One block of $A$ clocks}
+Let $C=B$ be such a boundary of order $m$, or $C$ as in (a). If $z\ge A$ at some local clock $t<A$, case (b) applies with $C'=C+A$. Otherwise
+the track follows \eqref{local} of order $m$, or of order $0$ in case (a). For $m<m_0$ use (L1). For $m\ge m_0$, by the return data the
+values are nonnegative from some local clock $t\le n_m\le n^*$ on, and from there (L2) applies. In all cases the height reaches $C+A$ by
+clock $C+A\le E$, without negative heights. If clock and height then both equal $C+A$, this is the state $(0,0)$ with respect to the
+boundary $C+A$, of order at least $2$; otherwise case (b) applies. Repeating, the clock increases strictly until the height reaches $E$.
+\end{proof}
+
+The check \chk{lower} establishes return data and local data with $m_0=12$ for each application below. It reports the number of local
+runs and the number of negative values met in them.
+
+\subsection{Recovery between a clock and a height boundary}
+The following variant has separate boundaries for the clock and the height.
+\begin{lem}[Recovery]\label{recover}
+Let $C,B$ be positive multiples of $b^m$, $m\ge2$, and let $\kappa,\lambda$ be integers with
+\[
+ s(B-1)+c\ge\max\bigl(s(C-1)+\kappa,\ s(C)+Dm+\lambda\bigr).
+\]
+Suppose that $V<b^m$ bounds the reverse comparison of coefficient $-\kappa$ with restarts at most $Dm$, that $s(r)\le S$
+for $0\le r\le V$, and that $V+nS+\sum_{u<n}s(u)<n(Dm+\lambda)$. Let an exact track of coefficient $c$ be at a height
+$x\ge B$ at a clock $C-1-j$ with $0\le j<b^m$ and $s(C-1)\le s(x)+c+Dm$. Then it has a height at least $B$ again at a
+clock at most $C+n$, after at least one step, and it is nonnegative meanwhile.
+\end{lem}
+\begin{proof}
+A first fall gives $r'\le s(C-1)-s(x)-c-1-s(j)\le Dm-1$. Before clock $C$ the deficits satisfy
+$r'=F(r)-(s(B-1)+c-s(C-1))-s(j)\le F(r)-\kappa-s(j)$, so they stay at most $V$. At clock $C+u$ they satisfy
+$r'\le F(r)-Dm-\lambda+s(u)$. After at most $n$ such steps the deficit is at most $V+nS+\sum_{u<n}s(u)-n(Dm+\lambda)<0$.
+\end{proof}

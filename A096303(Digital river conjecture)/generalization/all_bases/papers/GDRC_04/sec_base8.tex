@@ -1,0 +1,247 @@
+\section{Base eight}\label{base8}
+In this section $b=8$, $D=7$ and $s=s_8$. Doubling modulo $7$ has the cycles $\{0\}$, $\{1,2,4\}$ and $\{3,6,5\}$, so there are two nonzero
+labels and three classes. Each nonzero label needs its own construction. We follow the four-block placement of Section~\ref{rows} with $a_0=a$,
+where $a=1$ for the label $\{3,6,5\}$ and $a=2$ for the label $\{1,2,4\}$; the coefficients of the four blocks are $a+3,a+2,a+1,a$. Put
+\[
+ P=8^h,\quad H=7h,\quad Q=P/8,\quad R=P/64,\quad L=P/512 .
+\]
+By \eqref{rowphase} the phase of every row track equals the shifted residue of the physical point, so the phases of all tracks in the
+construction for $a$ lie in the label $\Phi_a$, with $\Phi_1=\{3,5,6\}$ and $\Phi_2=\{1,2,4\}$. This set is closed under doubling, which is why
+the aligned unit $A=64$ needs no clock condition, although $2^{64}\not\equiv1\pmod7$. We number the blocks backwards: the \emph{last} block has
+coefficient $a$, the \emph{gate} block $a+1$, the \emph{second} block $a+2$ and the \emph{first} block $a+3$.
+The checks are the note scripts in \chk{base08/notes} and the functions of \chk{checks/common.py}.
+
+\subsection{Lower and upper bounds}
+\begin{prop}\label{s8low}
+Let $64\mid E$, $i\le E$ and $x_i+c\ge i+1$ for an exact track with phases in $\Phi$, where $\Phi=\{3,5,6\}$ and $c\in\{1,2,3\}$, or
+$\Phi=\{1,2,4\}$ and $c\in\{2,3,4\}$. Then the track reaches $E$ by clock $E$ without negative heights.
+\end{prop}
+\begin{proof}
+Theorem~\ref{ascent} with $A=64$ and $\Sigma_0=\{z+c\ge t+1\}$. The check \chk{lower} gives the return data, with recovery within ten steps at
+large orders, and local data with $1858,1768,1764$ runs for $\{3,5,6\}$ and $1704,1683,1693$ runs for $\{1,2,4\}$.
+\end{proof}
+
+\begin{prop}[Coefficient four and speed eight]\label{s8speed}
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] At coefficient four, with $d=4$ for the phases $\{1,2,4\}$ and $d=2$ for $\{3,5,6\}$, a nonnegative track starting at a clock at
+most $d$ reaches every $8E$ with $64\mid E$ by clock $E+d$.
+\item[\textup{(b)}] At a coefficient $c\ge8$, a nonnegative track starting at a clock at most $9$ reaches $8T$ by clock $T$ for every $T=8^k$,
+$k\ge2$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+As in Proposition~\ref{s7speed}. In (a), from at least $8C$ by clock $C+d$ the local test reaches the next target by $C+64+d$; after a fall the
+highest differing digit of the clock and of $\fl{x/8}$ selects a boundary of order $m\ge2$, the deficit has reverse coefficient $-11$, and a
+barrier at $-7$ suffices. Six ranges of reverse ceilings cover the orders $2$ to $73$, and Lemma~\ref{largeorder} the larger ones; two recovery
+steps return the track by the chosen clock plus two (\chk{verify\_eight\_fourth}). In (b) the catch line is reached by clock $90$, or $10$ from a
+clock at most one, and the recovery condition reads $V+9S<9K$, with $V=18$, $S=9$ at $m=2$ (\chk{verify\_eight\_gate}).
+\end{proof}
+
+\begin{lem}[Words]\label{s8words}
+The calm family for $a$ consists of the tracks with phases in $\Phi_a$ and coefficient at most $a-1$. Its word data are $E_0=140$ and words of
+length $4096$: the residue-class envelope \eqref{envelope} has peak at most $1105$ and end at most $118$ (\chk{words}).
+\end{lem}
+Lemma~\ref{words} applies, since $19\cdot7+a-1\le140$, and gives the floor bounds $2\cdot8^{p+4}$ at clocks $8^n$ with $n\ge2p+10$.
+
+\begin{lem}[Late repeats]\label{s8late}
+In the block of coefficient $a+d$, $d=1,2,3$, let $L_d=dQ+8^{h-8}$. A repetition at an index $i$ with $L_d\le i<P$ forces the offset $v$ in the
+next block to satisfy $8v\le9H$ or $P\le v+8^{\fl{h/2}}$, and no further row repeats.
+\end{lem}
+\begin{proof}
+Lemma~\ref{late} with $\beta=d$ and words of length $8^{h-8}$: every clock prefix in use has digit sum at least $d+1$, so the excess has coefficient
+at most $a-1$. With $p=\fl{(h-18)/2}$ the floor bound is $2\cdot8^{p+4}\le8^{\fl{h/2}}-H-6$; the first nonnegative value after the reset, or after
+a negative portion, is at most $H+5$. If the last row has a negative height, the sharp reverse bound gives $8(-1-w)\le9H$.
+\end{proof}
+
+\subsection{The last block}
+\begin{prop}[Marks]\label{s8marks}
+Put $B_0=4096$ and $I=P-2B_0$. In the last block, a path with the label of $a$ which visits $IP+8192+r$ with $0\le r\le105$ reaches one of the
+positions $(P-t)P-1-w$ with
+\[
+ (t,w)\in\{(39,5),(44,7),(47,3)\}\ (a=1),\qquad (t,w)\in\{(378,5),(405,12),(416,2)\}\ (a=2).
+\]
+\end{prop}
+\begin{proof}
+At the row $I$ the comparison value is $I-1-r$. Encode it at local time $i$ as $P-3B_0+x$, so $x=4095-r$ initially. For $0\le i<2B_0$ and
+$0\le x<3B_0$, complementation gives $s(I+i)=H-29+s(i)$ and $s(P-3B_0+x)=H-30+s(x)$ for $x<B_0$, $H-29+s(x-B_0)$ for $x\ge B_0$. Thus the
+local rule is independent of $h$, and an output with $x=3B_0+w$ at time $i$ is the position $(P-t)P-1-w$ with $t=2B_0-i$. The $106$ deficits in the
+phase of $a$ are run through, keeping the sets of values at times $64$, $512$ and $4096$:
+\begin{center}
+\small
+\begin{tabular}{clll}
+\toprule
+$a$&$i=64$&$i=512$&$i=4096$\\
+\midrule
+1&4143, 4147, 4148, 4211, 4213, 4217&4581, 4582, 4584&8144, 8161, 8166\\
+2&4150, 4151, 4213, 4218, 4277,&4596, 4598, 4599, 4690&8166, 8175, 8183\\
+ &4281, 4346, 4386&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+and the remaining three paths give the stated hits (\chk{verify\_octal\_window}).
+\end{proof}
+
+\begin{prop}[Entering the last block]\label{s8enter}
+Let $h$ be large and suppose the offset $u\le P+H$ entering the last block satisfies $8u\le9H$ or $P\le u+8^{\fl{h/2}}$. Then the path visits
+$IP+8192+r$ for some $0\le r\le105$.
+\end{prop}
+\begin{proof}
+The first steps give a track of coefficient $a$ with an input $0\le x\le M$ at clock $0$, $1$ or $2$, and $x\ge10$ at clock $2$.
+Proposition~\ref{s8low} gives a height at least $I$ by clock $I$. For the upper bound, a track entering below $8^{k-7}$ stays below $8^k$ through
+clock $4097\cdot8^{k-5}$, for $k\ge10$: this is Proposition~\ref{toll} with $r=22/25$, potential $T=10000$, $\mathcal D=25^7$ and the masses
+$M_1=11387$, $M_2=12940$ of the two seed tables (\chk{verify\_octal\_cost\_seed}), in the form $T(1+r/L^4+2r^a/L^6)<r^aM_a$. Afterwards
+every prefix pays, and Lemma~\ref{s8words} gives the peak $2V-8193$ and the end $V+7k$ with $V=8^k$. Using the words from $P-8V$ to $P-V$ and
+then words of length $4096$ one obtains: all heights before $I$ are below $P$, a height at least $I$ occurs only at a clock $j$ with
+$j+4096\ge I$, and $x_I<I$. A reverse ceiling then gives $x_I\in[I-106,I-1]$, which is the asserted visit.
+\end{proof}
+
+\subsection{The gate block}
+\begin{prop}\label{s8gate}
+In the gate block, of coefficient $a+1$, every admissible input causes a repetition, and the arrival offset in the last block satisfies the
+condition of Proposition~\ref{s8enter}, provided the arrival offset $u$ in the gate block satisfies $8u\le9H$ or $P\le u+8^{h-8}$, or lies in
+the set produced by the second block below.
+\end{prop}
+\begin{proof}
+\lead{First repetition}
+A negative initial distance has a nonnegative successor at clock $1$ or $2$, of size at most $H+5$, and Proposition~\ref{s8low} at coefficient
+$a+1$ reaches $P$ by clock $P$. So a repetition occurs. If it occurs at an index at least $L_1$, Lemma~\ref{s8late} finishes.
+
+\lead{Early repetitions}
+Otherwise four estimates locate it and the following one.
+(i) \emph{Burst}: from $x\ge7Q-7H-1$ the track reaches $7Q$ by clock $9$, after which the coefficient is $a+8\ge8$ and
+Proposition~\ref{s8speed}(b) reaches $P$ by $P/64$.
+(ii) \emph{Relaunch}: with $P'=8^{m+2}$, $U=P'/8$, $R'=8^m$, from a height at least $P'$ at a clock at most $R'$ the shifted heights
+$X'+s(i+d)=X+s(X)+a+d$ reach $2P'$ by $P'$. For $m=2$ this is an explicit check of $12$ cases by clock $545$ followed by
+Proposition~\ref{s8low} up to $4096$ (\chk{verify\_octal\_restart}); for $m\ge3$ a local check of $64$ clocks, with dip
+$7(m+2)+a-2-r-s(r)-s(t)$, reaches $7R'$ by $U$, the level $7R'$ is held until $U$, above it the coefficient is $a+7\ge8$, and
+Proposition~\ref{s8speed}(b) gives $R'$ more by $R'/8$; induction at $U$ gives $2U$ by $2U$.
+(iii) \emph{Delay}: at coefficient $a+1$, a track entering at most $8^{h/2}$ below $P$ does not hit $P$ through clock $Q+8^{h-8}$. This is
+Proposition~\ref{toll} with $r=5/6$, fee $10^6$, half-price $5000$, skip charge $20$ ($10020$ in all), good cells
+$z+s(z)\le4096A+s(A)+56$, bins of width $65$ ($a=1$) or $33$ ($a=2$), and the inequality
+$990000\Lambda^{h-4}>10^6\Lambda^{h-8}+10020(\Lambda^{h-1}+r\Lambda^{h-8})$ (\chk{verify\_octal\_gate\_cell}).
+(iv) \emph{Quiet}: a repetition at an index in $[R,Q+1]$ of the second block excludes repetitions there in $[Q+2,2Q+8^{h-8})$; see
+Proposition~\ref{s8second}.
+Combining (i)--(iv) with Lemma~\ref{s8late}, as in Proposition~\ref{s7feed}, the arrival offset in the last block satisfies the condition of
+Proposition~\ref{s8enter}.
+\end{proof}
+
+\subsection{The second block}
+\begin{prop}\label{s8second}
+In the second block, of coefficient $a+2$, a repetition at an input index between $R$ and $Q+1$ excludes all repetitions with
+$Q+2\le i<2Q+8^{h-8}$. If no repetition occurs in that interval, the offset entering the gate block is at most $Q+14(h-1)$ or satisfies
+$P\le u+8^{h-8}$.
+\end{prop}
+\begin{proof}
+The input advancing past a repeated row is the small reset, and the last nonnegative portion since it starts at height at most $7h+5$. Up to clock
+$Q$ remove the prefix $R$: the coefficient becomes $a+1$, and Lemma~\ref{steps} gives at most $7R+8^{h-19}$ at $Q$. Then remove $Q$; the
+coefficient is again $a+1$ and Lemma~\ref{steps} excludes a hit through local time $Q+8^{h-5}$. Both routes use the cells of
+Proposition~\ref{s8gate}(iii) in the form
+\[
+ 10020\bigl((\mathcal F(Z)-\mathcal F(T))S^{12}+\mathcal D^{17}\bigr)<989000\,S^9\mathcal D^3\bigl(\mathcal F(Y)-\mathcal F(X)\bigr),
+\]
+with $\mathcal D=6^7$, $S=\sum_j5^j6^{7-j}$, $\mathcal F(t)=\sum_{j<t}\mathcal D^5(5/6)^{s(j)}$, $k=h-8$, height unit $8^{k+4}$, clock unit $8^{k+3}$,
+$\epsilon=8^{k-9}$ and the waiting condition $s(Z)\ge s(Y)+1$, $s(t)\ge s(Y)+2$, under which the excess has coefficient $a-1$. The two routes have
+$22$ steps from $(0,0)$ to $(4096,32768)$ and $12$ steps from $(448,0)$ to $(4082,4097)$ (\chk{verify\_octal\_grid}). If no repetition occurs in
+the window, retention of $7Q$ (Lemma~\ref{rowfacts}(d), with $V\le14(h-1)$) gives the stated offset, and a later repetition is late.
+\end{proof}
+
+\subsection{The label \texorpdfstring{$\{3,6,5\}$}{{3,6,5}}}
+Here $a=1$ and the first two blocks have coefficients $4$ and $3$.
+\begin{prop}[Split]\label{s8split}
+In the first block every height at row $Q$ satisfies $w\le5L+8^{h-17}$ or $w\ge R-14h$.
+\end{prop}
+\begin{proof}
+As Lemma~\ref{s7split}. The lag estimate needed is: at coefficient one with phases $\{3,5,6\}$, avoiding early hits, $T=8^n$, $n\ge5$, and a start at
+most $7n$ (or $7n+26$ for $n\ge21$), the endpoint satisfies $2x_T\le T$. For the base the backward computation from $512$ has $219$ rows with minimum
+above $140$, the forward maximum is $138$ and the coefficient-zero tail returns to at most $140$ (\chk{verify\_third\_base}, \chk{verify\_eight\_lag}); the induction step is
+$n=m+2$ as in Proposition~\ref{s7lag}.
+\end{proof}
+
+\begin{prop}[Early jump]\label{s8jump}
+At coefficient three with phases $\{3,5,6\}$, every start at clock zero with height at least $R-14h$ reaches $P$ by $2Q$, for $h\ge64$.
+\end{prop}
+\begin{proof}
+A track from a clock at most $3$ at any nonnegative height reaches $P$ by $3Q$ for $h\ge5$: the base $h=5$ consists of three scalar computations to
+clock $7171$ (\chk{verify\_eight\_early}). In the induction the first copy reaches $8R$ by $3R$, and boundary transfers recover a target within three
+steps. In units of $R$ the steps are: from $(3,8)$ coefficient one gives $13$ by $8$, retaining $12$; from $(8,9)$ coefficient four gives $16$ by $9$;
+from $(9,16)$ the smaller coefficient-three statement gives $24$ by $12$; from $(12,24)$ coefficient one gives $28$ by $16$, retaining $27$; from
+$(16,24)$ coefficient four gives $64$ by $24$. For the larger initial height, the approach gives $8R$ by $R$, the smaller statement $16R$ by $4R$,
+coefficient one $20R$ by $8R$ (retaining $19R$), and coefficient four $64R$ by $16R$.
+\end{proof}
+
+\begin{prop}[Cubic delay]\label{s8cubic}
+At coefficient three with phases $\{3,5,6\}$, a track entering at most $5L+8^{h-17}$ below $P$ does not hit $P$ through clock $2Q+8^{h-8}$.
+\end{prop}
+\begin{proof}
+Lemma~\ref{steps} with cells of width $4096$, $r=7/8$, fee $1490000$, half-price $5000$ and the skip factor $10004$; the certificate uses $32$ bins of
+width $128$, coefficients in $[-27,66]$, and $v\ge46$ pays at the entry; the margin is $1490000\cdot994/(10004\cdot1000\,\Lambda^3)>1.018$. The route
+has $38$ price steps and $12$ translations from $(40,0)$ with allowance $8^{k-9}$ to $(3986,8193)$ (\chk{verify\_cubic}).
+\end{proof}
+
+\begin{cor}\label{s8a1}
+For $a=1$ the arrival offsets in the gate block satisfy the hypothesis of Proposition~\ref{s8gate}.
+\end{cor}
+\begin{proof}
+In the first block a large value at $Q$ forces a repetition before $3Q$ by Proposition~\ref{s8jump} (removing the clock prefix $Q$ changes the
+coefficient from four to three). After such a reset, or from a small value at $Q$ by Proposition~\ref{s8split}, Proposition~\ref{s8cubic} excludes
+repetitions in $[3Q,3Q+8^{h-8})$. A later repetition is late (Lemma~\ref{s8late}); otherwise Proposition~\ref{s8low} at coefficient one after removing
+$3Q$ attains $5Q$, and retention gives an offset at most $3Q+14h$ in the second block. There an early repetition is forced, or the start is small,
+and Proposition~\ref{s8cubic} again excludes the window of Proposition~\ref{s8second}.
+\end{proof}
+
+\subsection{The label \texorpdfstring{$\{1,2,4\}$}{{1,2,4}}}
+Here $a=2$ and the first two blocks have coefficients $5$ and $4$.
+\begin{prop}[Quartic delay]\label{s8quartic}
+At coefficient four with phases $\{1,2,4\}$, a track entering at height at most $6Q+R+8^{h-17}$ cannot hit $P$ through clock $R$. At coefficient three,
+from at most $4L+8^{h-17}$ below $6Q+R$, it cannot hit through $6Q$.
+\end{prop}
+\begin{proof}
+Lemma~\ref{steps} with $\rho=13/14$, fee $2180000$, the skip factor $10004$, a schedule of $275$ entries with spacing $15$, $k=h-6$ and the cells
+$[49\cdot8^k+8^{k-12},64\cdot8^k)$; the decisive inequality is $0.997\cdot2180000(\rho^6+\rho^7-\rho^6/\Lambda)>10004\Lambda^3$, with ratio $1.003476$
+(\chk{verify\_octal\_quartic}). The second statement uses the small delay, the delayed peak and a grid of $15$ steps over five intervals.
+\end{proof}
+
+\begin{prop}[First block]\label{s8first}
+In the first block, of coefficient five, every arrival offset $u$ in the second block satisfies $8u\le63h$ or $2Q\le u+R+8^{h-17}$.
+\end{prop}
+\begin{proof}
+At row $2Q$ either $w\le4L+8^{h-17}$, or a repetition occurs on $[2Q,P)$ (second part of Proposition~\ref{s8quartic}).
+\emph{Large values.} If $w_{2Q}\ge6L-35(h-2)$, removing $2Q$ leaves coefficient three, and an induction from scale $D=8^m$ (from a value near $6D$,
+attain $16D$ by $3D$, where nearness means $B\le x+1+V$ with $V<D$, $s(z)\le S$ on $[0,V]$ and $V+9S<63m$; base $m=3$ from $x\ge2883$) reaches $P$ by
+local clock $3Q$ (\chk{verify\_eight\_fifth}).
+\emph{The gap.} A value strictly between $4L+8^{h-17}$ and $6L-35(h-2)$ is impossible. It would force a repetition in $[I',I'+8^{h-8})$ with
+$I'=Q+2R$: otherwise Proposition~\ref{s8low} at coefficient two reaches $6R$ by $2Q$ and retention keeps $5R$, while a later repetition leaves weight
+four in every clock prefix and $w_{2Q}\le4L$. One eighth earlier this gives $4Q<w_Q<6Q-35h$. On the last portion remove $R$: the coefficient is four,
+the lag estimate (at coefficient four, $x_T\le7T$ for $T=8^m$, $m\ge3$, from a start at most $7m+19$; \chk{verify\_lag\_base},
+\chk{verify\_lag\_routes}) gives at most $7R$ at $R$, and a grid of $18$ steps over six words at coefficient three keeps the height below $28R<4Q$, a
+contradiction.
+In the remaining cases the repetition is late in the sense of Lemma~\ref{s8late}, or the small value at $2Q$ gives the bound $8u\le63h$ through the
+end of the block.
+\end{proof}
+
+\begin{cor}\label{s8a2}
+For $a=2$ the arrival offsets in the gate block satisfy the hypothesis of Proposition~\ref{s8gate}.
+\end{cor}
+\begin{proof}
+If $8u\le63h$, the first step repeats at clock $0$ or $1$; take its reset. Otherwise take the nonnegative comparison by clock $2$. In both cases
+Proposition~\ref{s8speed}(a) forces a high output by $Q+2$, and the first part of Proposition~\ref{s8quartic} places the responsible input between $R$
+and $Q+1$. Proposition~\ref{s8second} concludes.
+\end{proof}
+
+\subsection{The terminal carry}
+\begin{prop}\label{s8carry}
+For each $a$ the three positions of Proposition~\ref{s8marks} lead to one common point after the carry.
+\end{prop}
+\begin{proof}
+From $(P-t)P-1-w$ the next step goes to row $P-t+1$ with offset $y=H-a-1-w-s(w)-s(t)$, and with $m+1$ rows remaining $y$ is replaced by $z$ with
+$z+a+s(m)=y+s(y)$; the last of these steps crosses into the next block. The low digit fields are $125,123,128$ for $a=1$ and $257,251,267$ for $a=2$.
+Choose the prefix with Lemma~\ref{placement} so that the drift after the carry realizes the prescribed digit structure; then the three orbits reach
+the common offset $3W+622$ ($a=1$), respectively $21W+10298$ ($a=2$), after $8,3,1$, respectively $26,7,0$, further steps. The six computations
+are bounded field computations, checked by \chk{verify\_eight\_terminal}, and the digit identity holds for every accepted pair of fields.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nonzero} for $b=8$]
+Fix a nonzero label and its $a$. For large $h$ every given start enters the first block at an offset at most $P+H$. Corollaries~\ref{s8a1} and
+\ref{s8a2} and Proposition~\ref{s8gate} bring it to the last block with an offset as in Proposition~\ref{s8enter}; Propositions~\ref{s8marks} and
+\ref{s8carry} give the common point.
+\end{proof}

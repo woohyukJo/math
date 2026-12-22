@@ -30,10 +30,10 @@ For example, in decimal the labels are $(0)$, $(3,6)$ and $(1,2,4,8,7,5)$ modulo
 | Base | Number of classes | How to distinguish them | Proof guide |
 |---|---:|---|---|
 | 2, 3, 5, 9 | 1 | $m=1$ | [Combined argument](all_bases/lean/HANDOFF.md) |
-| 4 | 2 | Divisibility of $x+e$ by 3 | [Base four](base04/papers/BaseFour.tex) |
-| 6 | 2 | Divisibility of $x+e$ by 5 | [Base six](base06/notes/LeanSixComplete.md) |
-| 7 | 2 | Divisibility of $x+e$ by 3 | [Base seven](base07/notes/LeanSevenComplete.md) |
-| 8 | 3 | $(0)$, $(1,2,4)$, $(3,6,5)$ modulo 7 | [Base eight](base08/notes/LeanCubic.md) |
+| 4 | 2 | Divisibility of $x+e$ by 3 | [Base four](base04/papers/BaseFour.tex) · [Note 04](all_bases/papers/GDRC_04/GDRC_04.pdf) |
+| 6 | 2 | Divisibility of $x+e$ by 5 | [Note 04](all_bases/papers/GDRC_04/GDRC_04.pdf) · [Lean guide](base06/notes/LeanSixComplete.md) |
+| 7 | 2 | Divisibility of $x+e$ by 3 | [Note 04](all_bases/papers/GDRC_04/GDRC_04.pdf) · [Lean guide](base07/notes/LeanSevenComplete.md) |
+| 8 | 3 | $(0)$, $(1,2,4)$, $(3,6,5)$ modulo 7 | [Note 04](all_bases/papers/GDRC_04/GDRC_04.pdf) · [Lean guide](base08/notes/LeanSides.md) |
 | 10 | 3 | $\gcd(x+e,9)$ | [Base ten](base10/papers/BaseTen.tex) · [Lean guide](base10/notes/LeanDecimalComplete.md) |
 
 ## Folders

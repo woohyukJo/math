@@ -1,0 +1,279 @@
+\section{Base six}\label{base6}
+In this section $b=6$, $D=5$ and $s=s_6$. The shifted residue doubles modulo $5$, with cycles $\{0\}$ and $\{1,2,4,3\}$, so the nonzero
+label is the whole nonzero cycle. Unlike base seven, a single reduction to one phase does not suffice, because the four nonzero phases
+form one cycle of length four. We therefore follow two distinguished orbits and synchronize them at the end by a signed recurrence.
+
+\lead{Normalized phases}
+For a track of coefficient $c$ we write its phase as $q_i=-2^ip$, that is
+\begin{equation}\label{s6phase}
+ x_i-i+c-1\equiv2^ip\pmod5,
+\end{equation}
+and call $p$ its \emph{normalized phase}; it does not change along the track. Put $A_5=\{1,4\}$ and $B_5=\{2,3\}$. Doubling interchanges
+these two sets, and a repetition of a row in the sense of Section~\ref{rows} doubles $p$. The checks are the note scripts
+\chk{verify\_six\_*.py} in \chk{base06/notes} and the functions of \chk{checks/common.py}.
+
+\subsection{Lower and upper bounds on words}
+\begin{prop}\label{s6low}
+Let $36\mid E$, $i\le E$ and $x_i+c\ge i+1$ for an exact track with \eqref{s6phase}, where $p\in A_5$ and $c\in\{1,2\}$, or $p\in B_5$
+and $c\in\{2,3\}$. Then the track reaches $E$ by clock $E$ without negative heights.
+\end{prop}
+\begin{proof}
+Theorem~\ref{ascent} with $A=36$, the pairs $(\bar t,q)$ with $-q2^{-\bar t}\bmod5$ in the given set (well defined since $2^{36}\equiv1$),
+and $\Sigma_0=\{z+c\ge t+1\}$. The check \chk{lower} gives the return data and the local data with $766$, $693$, $682$ and $680$ runs in the
+four cases; the recovery time at large orders is at most eight.
+\end{proof}
+
+\begin{lem}[Words]\label{s6words}
+The calm families of base six are the tracks with $p\in A_5$ and coefficient at most $0$, and those with $p\in B_5$ and coefficient at
+most $1$. Over a word of $1296$ clocks the envelope with floor $110$, respectively $60$, has peak at most $260$ and end at most $93$,
+respectively peak at most $272$ and end at most $49$ (\chk{words}, and \chk{verify\_six\_forward}). From a floor $6^r$, $r\ge2$, the height
+stays below $2\cdot6^{a(r)}$ and returns to $6^r$ at every $6^n$ with $n\ge2a(r)+1$, where $a(r)=6$ for $2\le r\le4$, $a(r)=\max(7,r+1)$ for
+$5\le r\le11$ and $a(r)=r+6$ for $r\ge12$.
+\end{lem}
+\begin{proof}
+Put the pivot at $6^{a(r)}$. Before reaching it each step gains at most $5a(r)+1$. For $r\le11$ use the initial word of length $1296$; for
+$r\ge12$ use an initial word of length $6^{2a(t)+1}$ with $t=4$ for $r<40$ and $t=\fl{r/4}$ otherwise. In both cases the floor plus the gain
+over this word stays below the pivot. On each later word the nonzero clock prefix pays for the pivot digit, so the bound for the smaller floor
+applies to the excess, with Lemma~\ref{pivot} at carries; this is an induction on $r$ that starts with the finite envelopes. In the last
+$2\cdot6^{a(r)}$ clocks before $6^n$ the clock digit sums exceed the possible digit sums of the heights by complementation, so the height
+decreases strictly to the floor.
+\end{proof}
+For the family $A_5$ this also follows from Lemma~\ref{words} with $E_0=110$; for $B_5$ the floor $60$ is below $19D+1$ and Lemma~\ref{words}
+does not apply as stated. We therefore use Lemma~\ref{s6words} in place of Corollary~\ref{wordsT} in base six: in Lemma~\ref{steps} the bound
+$2b^{p+4}$ becomes $2\cdot6^{p+6}$, which is still below the allowance $\epsilon=6^{k-10}$.
+
+\begin{lem}[Lag]\label{s6lag}
+For $n\ge4$ a strictly lagging track of coefficient one with $p\in A_5$ and entries at most $5n+20$ ends at most at $6^n/3$ at clock $6^n$.
+\end{lem}
+\begin{proof}
+For $n\le18$ use the third envelope of \chk{verify\_six\_forward} (floor $110$, with lag: peak $260$, end $100$) and remove nonzero clock
+prefixes. For larger $n$ put $M=6^{n-2}$; in the last sixth before $6M$ remove $5M$ from clock and height, so induction gives at most
+$5M+M/3$ at $6M$. The gap delays the crossing of $6M$ until the clock prefixes pay for the excess, and Lemma~\ref{s6words} gives a final
+height below $12M$.
+\end{proof}
+
+\begin{prop}[Speed six]\label{s6speed}
+For $4\le c\le7$ and $p\ne0$, a nonnegative entry at clock $0$, $1$ or $2$ reaches $6T$ by clock $T+2$ without negative heights, for every
+positive multiple $T$ of $36$.
+\end{prop}
+\begin{proof}
+As in Proposition~\ref{s7speed}. From a height at least $6C$ at clock $C+i$, $i\le2$, the local computation reaches $6C+216$ by $C+38$; the
+latest local hits at $c=4,5,6,7$ are $38,33,28,25$ (\chk{verify\_six\_fast}). After a fall, the highest differing digit of the clock and of
+$\fl{x/6}$ selects an aligned clock $C'$ of order $m\ge2$; the deficit is injected at most $5m-6$ and continues by $r'\le F(r)-9-s(C'-1-i)$.
+The reverse ceilings $V$ and digit bounds $S$ with $V+2S<10m+15$ are $(20,7)$ for $m\le5$, $(54,10)$ up to $12$, $(120,12)$ up to $25$,
+$(244,15)$ up to $50$ and $(489,16)$ up to $99$; for larger orders round $5m$ up to a pivot of digit sum at most four and use
+Lemma~\ref{poly}(c). These give a return within two steps.
+\end{proof}
+
+\subsection{First passage and three windows}
+\begin{prop}[First passage]\label{s6pass}
+Let $h\ge22$, $P=6^h$, $Q=P/6$, and consider a track of coefficient $4$ with $p\in B_5$, starting at a clock at most two with height at most
+$5h+3$. Its first height at least $P$ is $P$ at clock $Q-13$ if $p=2$, and $P+6$ at clock $Q-5$ if $p=3$.
+\end{prop}
+\begin{proof}
+\lead{Cells}
+Use Section~\ref{cells} with $r=4/5$, cells of width $1296$, clock words of length $36$, allowance $40$, and the indices
+$b=35+c+s(A)-s(J)$, $k=b+s(35-u)$. The certificate groups the heights into $162$ bins of width eight at word boundaries and uses the
+residue-class envelope inside words; its fee is $407000$ (\chk{verify\_six\_cells}). With $\mathcal D=5^5$ and
+$S=\sum_{v\le5}4^v5^{5-v}$, Proposition~\ref{toll} gives: from height below $6^{k+1}$, $k\ge4$, a track of coefficient $4$ and label
+$B_5$ stays below $6^{k+4}$ through clock $19\cdot6^{k+1}$. In particular, from height at most $5r+13$ it stays below $6^{r+1}$ through
+clock $19\cdot6^{r-2}$, for $r\ge19$.
+
+\lead{Approach}
+For $L=6^r$ this excludes $6L$ through $19L/36$; afterwards every two-digit prefix has sum at least four and the excess over $6L$ is calm by
+Lemma~\ref{s6words}, with peak below $7L$ and end at most $6L+5r+8$. Use the five blocks of length $L$ from $Q-6L$ to $Q-L$ for
+$r=h-2,\dots,19$, subtracting $6C$ from the height at each origin $C$; complementing $C$ below $Q$ bounds a fresh crossing by $5r+13$. From
+$Q-6^{19}$ to $I=Q-432$ use words of length $216$ with fresh entries at most $110$: peak $1346$, end $1325$ (\chk{verify\_six\_fast}).
+
+\lead{End}
+Proposition~\ref{s6speed} gives $6I$ by $I+2$; the upper bound excludes it before $I-216$ and gives at most $6I+29$; a fall creates a deficit
+at most nine. So the height at $I+2$ lies in $[6I,6I+60]$, with $12$ eligible values for each $p$. The remaining $24$ paths are explicit:
+the first group reaches $2592$ at local clock $419$, the second $2598$ at $427$.
+\end{proof}
+
+\begin{prop}[Windows]\label{s6windows}
+Let $P=6^h$ and consider a nonnegative track with $x_{t+1}\le F(x_t)+c-s(t)$ and \eqref{s6phase}.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(I)}] If $c\in\{2,3\}$, $p\in B_5$, $h\ge10$ and the entry is below $6^{h-6}$, then outputs through clock
+$6^{h-1}+2\cdot6^{h-6}$ are below $P$.
+\item[\textup{(II)}] If $c=3$, $p=1$, the track is exact, $h\ge10$ and the entry is below $6^{h-6}$, then outputs through clock $P/6+P/6^6$
+are below $P$.
+\item[\textup{(III)}] If $c=3$, $p\in B_5$, $h\ge88$ and the entry is at most $6^{h-18}$, then no input clock $j$ with $9j\le2P+9$ produces
+a height at least $P$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+(I) is Proposition~\ref{toll} with the certificate of Proposition~\ref{s6pass} at coefficients $2$ and $3$.
+(II) uses the same cells, but for phase one the $1296$ local heights are propagated exactly through each word of $36$ clocks, which gives the
+fee $405300$ (\chk{verify\_six\_one}, uncapped value $405391$). Put $n=h-10$. The good weight of the cells from $6^n$ to $6^{6+n}$ is at least
+$(994\mathcal D^4S^6/1000-\mathcal D^{10})S^n$, the clock weight at most $(\mathcal DS^5+\mathcal D^6)S^{4+n}$, and
+$1000\cdot10004\cdot4(\mathcal DS^5+\mathcal D^6)S^4<405300\cdot5(994\mathcal D^4S^6-1000\mathcal D^{10})$.
+(III) is Lemma~\ref{steps} with $k=h-8$, $\epsilon=6^{k-10}$, the test
+$10004\cdot4(W(T,Z)S^{12}+\mathcal D^{17})<407\cdot994\cdot5\,S^9\mathcal D^3W(X,Y)$ and the waiting condition $s(Z)\ge s(Y)+1$,
+$s(v)\ge s(Y)+2$ for $Z<v<U$ (the excess then has coefficient at most one, which is calm for $B_5$). The route has eight steps
+\begin{gather*}
+ (0,0)\to(156,162)\to(186,216)\to(216,252)\to(432,648)\\
+ \to(468,864)\to(504,1080)\to(540,1296)\to(1262,1729)
+\end{gather*}
+with cuts $157,192,222,475,690,906,1122,1729$ (\chk{verify\_six\_grid}). At the end $C(1729)=2P/9+6^{k+3}$ and $B(1262)+\epsilon<P$.
+\end{proof}
+
+\begin{prop}[Three lower bounds]\label{s6half}
+Let $T=6^k$, $k\ge3$, and consider exact tracks with $p=1$. Each of the following targets is reached by clock $T$, without negative heights.
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+claim&$c$&entry clock&height at entry&target\\
+\midrule
+A&3&12&$\ge0$&$3T/2$\\
+B&3&$\le12$&$\ge T/2$&$5T/2$\\
+C&2&$\le12$&$\ge2T/3$&$2T$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For A with $k\ge4$ the target $T$ is reached by $5T/12+2$.
+\end{prop}
+\begin{proof}
+At $T=216$ these are finite computations with deadlines $129$, $105$ and $94$, in the check \chk{verify\_six\_half}.
+At coefficient six an entry by clock $12$ reaches $432$ by clock $74$, and Proposition~\ref{s6speed} continues. For the induction put $U=T/36$ and pass from one word to the next
+through intermediate levels $X=qU$ at clocks $I=dU$, as in Proposition~\ref{s7early}. The conditions
+\[
+ s(I-1)+2\le s(X)+c+5m,\quad s(I-1)+1\le s(X-1)+c,\quad s(I)+5m+2\le s(X-1)+c
+\]
+make the deficit below $X$ a reverse comparison before $I$ and give re-entry by $I+6$ after it; for $m\le7$ the recovery is checked
+directly and for $m\ge8$ the digit budget suffices. Each translated piece is an instance of the claims at the smaller scale, by the
+lifting identity, and the check \chk{verify\_six\_half} lists the levels and verifies the three conditions.
+\end{proof}
+
+\subsection{Sorting}
+Let $h=m+1$, $P=6^h$, $Q=P/6$ and $K=5h$.
+\begin{prop}[Sorting]\label{s6sort}
+For large $m$, every permitted start with nonzero label below a prescribed bound visits a point $N6^{\ell}+u$ with $0\le u\le6(m+1)$ and
+$u+d\bmod5\in A_5$, where $d=6^m-5m-4$, $\ell=6^m+1+2(m+1)$ and $N$ is a common prefix.
+\end{prop}
+\begin{proof}
+\lead{Separation}
+Under the local drift $P-K+2$ and from an offset at most $P+K+3$, every visit to $P^2+v$ with $v\bmod5\in\{0,2\}$ has $v\le6h$ or $v\ge Q$.
+Indeed at $iP+u$ with $u<3Q$, either a reverse ceiling controls the remainder or $3Q-1-u$ is a track of coefficient one below $3Q$; a
+checkpoint before clock $Q$ would force an exit through $3Q$ by Proposition~\ref{s6low}, and otherwise Lemma~\ref{s6lag} and
+Lemma~\ref{s6words} keep the distance below $2Q$ at $P$.
+
+\lead{Placement}
+Take $N$ with $d-e$ digits one, $W=N6^{Q-1}-1$ and $V=6W+3$. At width $P^2$ the prefixes $6V-2,6V-1,6V$ have local drifts $P-K-2+3$,
+$P-K-2+4$ and $P-K-2$, and the prefixes $6V+j$, $0\le j<18$, have $P-K-2+s(j)$. Lemma~\ref{placement} and the first crossing put all relevant
+starts inside the separated range.
+
+\lead{Rows}
+On the prefixes $6V$ and $6V+1$ the coefficients are $c=2,1$, and we use the signed rows of Section~\ref{rows}; a repetition interchanges
+$A_5$ and $B_5$. At coefficient two every entry forces a first repetition. If it gives $A_5$, a further repetition is late (Lemma~\ref{late})
+and leaves a small $B_5$ state. If it gives $B_5$, the separation applies: from the large side the repetition is late, and from the small side
+it happens by input one and Proposition~\ref{s6low} forces another repetition into $A_5$. The coefficient-one row keeps a small $B_5$ state and
+forces a repetition from $A_5$. On the rows $6V+j$, $2\le j<18$, the coefficient is $2-s(j)\le1$, Lemma~\ref{s6words} excludes repetitions, and
+on the last row the cost forces $w+i+1\le P$, with equality excluded by the phase. Thus the next offset is $-1-w\in[0,6h]$. The last boundary
+is $(6V+18)P^2=N6^\ell$.
+\end{proof}
+
+\subsection{Two orbits}
+From now on let $h=6^l+11$ with $l\ge3$ large, $P=6^h$, $Q=P/6$, $d=P-5h-4$, and $X(i,w)=(i+1)P-1-w$ for a row $i$ and a signed height $w$ in
+the block after the sorting point, on which the drift is $d$.
+
+\begin{prop}[Launch]\label{s6launch}
+Every offset of Proposition~\ref{s6sort} reaches $X(Q,9)$ or $X(2Q+1,11)$.
+\end{prop}
+\begin{proof}
+The first step gives a track of coefficient four at clock zero or one with height at most $5h+3$; shifted residue $1$ gives $p=3$ and $4$ gives
+$p=2$. Proposition~\ref{s6pass} gives the first crossing; with $5h=5\cdot6^l+55$ the next points are $X(Q,9)$ and $X(Q,7)$. From $X(Q,7)$ the
+displacement from the line $6t$ at the row $Q+t$ has period twelve, with values $7,6,4,5,7,6,-1,5,7,6,4,5$; grouping three periods the higher
+digits of clock and height cancel. The next hit at $2Q$ has height $P+7$, and two steps after the reset the orbit is at $X(2Q+1,11)$
+(\chk{verify\_six\_fast}).
+\end{proof}
+
+\begin{prop}[Second passage]\label{s6second}
+From $X(Q,9)$ the orbit reaches $X(I,v)$ with $2Q+P/6^7<I\le7Q/2+1$, $0\le v\le5h+3$ and $p=2$, at its first repetition after $X(Q,9)$.
+\end{prop}
+\begin{proof}
+In the comparison from $9$ the height is $71$ at clock $12$. Claim A of Proposition~\ref{s6half} with $T=P$ bounds the local clock of the hit by
+$5P/12+1$, and Proposition~\ref{s6windows}(II) gives a local clock larger than $Q+P/6^7$. Every earlier input is below $P$, so $v\le5h+3$. The clock
+shift by $Q$ adds one to the digit sums, which turns coefficient three into four, and the repetition doubles $p$.
+\end{proof}
+
+\begin{prop}[Four rows]\label{s6rows}
+Follow both orbits through the rows $r=0,1,2,3$ of coefficients $c=4-r$. At the row indices $P,2P,3P,4P$ the normalized phases are
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+from&$P$&$2P$&$3P$&$4P$\\
+\midrule
+$X(Q,9)$&2&4&3&3\\
+$X(2Q+1,11)$&3&2&4&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+and at $4P$ both heights lie in $[-6h-1,6h]$.
+\end{prop}
+\begin{proof}
+Lemma~\ref{rowfacts} keeps the negative heights below $6h$ (here $h\ge96$ is needed for the reverse bound).
+
+\lead{Row $0$}
+On the branch from $9$, after the repetition of Proposition~\ref{s6second} all remaining seven-digit prefixes have digit sum at least three, so
+Lemma~\ref{s6words} prevents a further repetition and the positive part ends at most $6h$. On the branch from $11$, removing $2Q$ from the clock
+gives coefficient two; a level attainment and Lemma~\ref{s6words} give $4Q-6h-1\le w\le4Q+2\cdot6^{h-8}+4$.
+
+\lead{Row $1$}
+On the first branch Proposition~\ref{s6windows}(III) delays the repetition beyond local clock $2P/9$, and coefficient one after removing $2Q$ gives
+the bound $4Q+2\cdot6^{h-8}+4$ at the end. On the second branch the path regains $4Q$ by local clock two; above it the coefficient is seven and
+Proposition~\ref{s6speed} forces a repetition by input clock $Q/3+1$. A further repetition is forced by claims B and C of
+Proposition~\ref{s6half} through the levels $2Q/3$ and $2Q$. Proposition~\ref{s6windows}(II), applied to the exact path from the most recent small
+nonnegative entry, delays it beyond $Q+P/6^7$. The phase becomes $2$ and the remaining prefixes keep the height small.
+
+\lead{Rows $2$ and $3$}
+Both orbits repeat in the coefficient-two row. On the first branch the initial gap to $P$ gives a sufficient delay, since every gain is at most
+$5h+O(1)$; on the second, the finite speed bound puts the repetition in the last sixth. In the coefficient-one row only phase $4$ repeats again.
+Both branches end with $p=3$. The direct computation \chk{verify\_six\_rows} reproduces these phases at $h=5,6,7$.
+\end{proof}
+
+\subsection{Synchronization}
+During the last row put $t=P-1-i$ and $y=-1-w$. Complementing the clock gives the descending signed recurrence
+\begin{equation}\label{s6signed}
+ y_{t-1}=\begin{cases}y_t+s(y_t)-s(t-1),&y_t\ge0,\\ y_t+K-s(-1-y_t)-s(t-1+\epsilon),&y_t<0,\end{cases}
+\end{equation}
+with $K=5h$ and $\epsilon=1$. In general we allow $\epsilon\in\{0,1\}$ and $K+1\equiv\epsilon\pmod5$. It preserves $2^t(y_t-t+2)\bmod5$.
+Put $U(K)=6^{\fl{K/10}}$ and $W(K)=6^{\fl{K/25}}$, and let $S(K,\epsilon)$ assert that all inputs at clock $U(K)$ with $|y|\le W(K)$ and
+$2^{U}(y-U+2)\equiv1\pmod5$ have the same value at clock zero.
+
+\begin{prop}\label{s6sync}
+$S(5\cdot6^k+55,1)$ holds for arbitrarily large $k$.
+\end{prop}
+\begin{proof}
+\lead{Contraction}
+For $K\ge1294$, outside $[-K/2,K)$ the absolute value decreases strictly, so after $W(K)$ steps the state is in $[-K/2,K)$; from then on
+the lower bound $-K/2$ persists and one step gives $y\ge-s(t)$.
+
+\lead{Seed}
+For $K=1294$, $\epsilon=0$: above $1296$ the excess has coefficient one and stays at most $593$ by a reverse ceiling. At clock $1296$ the
+inputs lie in $[-647,1889]$, and the phase leaves the $507$ multiples of five from $-645$ to $1885$. All of them reach $1301$ at clock $214$
+and $1349$ at clock zero (\chk{verify\_six\_signed}). This is $S(1294,0)$.
+
+\lead{Descent}
+Suppose $S(5k-1,0)$ with $k\ge259$, and put $N=6^k$, $T=dN$ with $d\in\{1,5\}$. The descent uses $(K,\epsilon)=(N-2,0)$ for $d=1$ and
+$(5N-1,0)$ or $(5N+55,1)$ for $d=5$. In each block starting at $aN$ put $v=T-1-y$; for $(d,a)=(1,2),(5,11),(5,6)$, while $0\le v<T$,
+$v'=v+s(v)+1-s(i)$ with $i=aN-t$. The last uninterrupted interior segment lags strictly, since a checkpoint would force an exit by
+Proposition~\ref{s6low}, and its fresh entries are at most $15k$. For $d=1$ the fixed-gap estimate bounds the final interior value by $7275$;
+for $d=5$ the first block ends at $6N$ with $y=-1$ or $y+1\ge3\cdot6^{k-2}$, the second acquires a checkpoint within two steps, and the exit
+cannot occur before $6^{\fl{k/4}}$, so the last segment starts late and Lemma~\ref{s6words} applies. In both cases
+\[
+ y_N=-1\quad\text{or}\quad T\le y_N+6^{\fl{k/10}}+1,
+\]
+and the upper bounds $6^{11}$, respectively $5k+\fl{k/2}$, on $y-T$ follow from the reverse bounds. On the remaining block the interior
+coefficient is $1-d$, and the tail bound gives $y_t\ge T-W(5k-1)$. On $t=d6^{k-1}+u$, $1\le u\le U(5k-1)$, the translate $z=y-T$ follows
+\eqref{s6signed} at $(5k-1,0)$ with the same phase; by hypothesis the outputs agree at $u=0$, and determinism carries the agreement to clock
+zero. Since $1294=5\cdot259-1$, the case $d=1$ gives $S(5k-1,0)$ at $k=(6^{259}-1)/5$, and the case $d=5$ propagates it and gives
+$S(5\cdot6^k+55,1)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nonzero} for $b=6$]
+Take $h=6^l+11$ large, so that $5h=5\cdot6^l+55$. By Propositions~\ref{s6sort}, \ref{s6launch}, \ref{s6second} and \ref{s6rows} two given starts
+with the nonzero label reach the last row in phase three with heights in $[-6h-1,6h]$, and the last-row bound places both inputs of
+\eqref{s6signed} at clock $U$ within $W$ and in the phase of $S$. Proposition~\ref{s6sync} gives equal values at clock zero, which is a common
+physical point.
+\end{proof}

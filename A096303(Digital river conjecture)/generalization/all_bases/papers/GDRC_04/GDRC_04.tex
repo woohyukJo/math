@@ -1,0 +1,53 @@
+% English manuscript. Compile with Tectonic, or twice with pdfLaTeX.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\setlength{\emergencystretch}{3em}
+\definecolor{ink}{HTML}{173957}
+\definecolor{teal}{HTML}{00695E}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,
+pdftitle={Digital rivers in bases four, six, seven and eight}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL DIGITAL RIVERS}
+\fancyhead[R]{\small\sffamily\color{teal}GDRC \quad / \quad Note 04}
+\fancyfoot[L]{\small\color{ink}Bases four, six, seven and eight \enspace / \enspace Companion Lean proof}
+\fancyfoot[R]{\small\bfseries\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .12em minus .06em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.05}
+\raggedbottom
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\chk}[1]{\texttt{#1}}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}GENERAL DIGITAL RIVERS\quad / \quad NOTE 04\hfill 22 DECEMBER 2026}\par
+{\color{teal}\hrule height 1pt}
+\vspace{5mm}
+{\LARGE\bfseries\color{ink}Digital rivers in bases four, six, seven and eight\par}
+{\large\color{teal}The meeting classes are the doubling cycles modulo the odd part of $b-1$\par}
+\vspace{3mm}
+\input{sec_intro}
+\input{sec_tools}
+\input{sec_upper}
+\input{sec_lower}
+\input{sec_cells}
+\input{sec_rows}
+\input{sec_base4}
+\input{sec_base7}
+\input{sec_base6}
+\input{sec_base8}
+\input{sec_checks}
+\end{document}

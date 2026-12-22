@@ -1,0 +1,109 @@
+\lead{Abstract}
+Fix a base $b$ and an integer $e\ge0$, and repeatedly add to a nonnegative integer
+the sum of its base-$b$ digits and $e$. Write $b-1=2^\alpha m$ with $m$ odd.
+The residue of $x+e$ modulo $m$ doubles at every step. Its doubling cycle
+is therefore an invariant of the orbit. We prove that for $b=4,6,7,8$ two orbits
+intersect exactly when these cycles agree. Bases four, six and seven have two
+rivers and base eight has three. The class of the zero
+residue is quoted from an earlier note. The other classes require
+a construction in which the two orbits take different numbers of steps.
+The constructions use rows of length $b^h$ in which one step advances
+almost exactly one row, lower bounds that force a repetition of a row,
+upper bounds that exclude it, and a final carry or signed recurrence that
+merges the remaining trajectories. Every finite computation used in the proof is
+stated in the text and recomputed by an accompanying program. The theorems have
+also been formalized in Lean~4.
+
+\section{The theorem}\label{intro}
+\subsection{Statement}
+Let $b\ge2$. Write $s(x)=s_b(x)$ for the sum of the base-$b$ digits of $x\in\N=\{0,1,2,\dots\}$, and put
+\[
+ D=b-1,\qquad F(x)=x+s(x),\qquad T_e(x)=F(x)+e\qquad(e\in\N).
+\]
+A start $x\in\N$ is \emph{permitted} if $x+e>0$. Two permitted starts \emph{meet} if their forward orbits under $T_e$
+intersect. The numbers of steps need not agree. Meeting is an equivalence relation, since orbits that share
+a point agree from there on. Its classes are the \emph{rivers} of $T_e$.
+
+Write $D=2^\alpha m$ with $m$ odd. Since $s(x)\equiv x\pmod D$,
+\begin{equation}\label{double}
+ T_e(x)+e\equiv2(x+e)\pmod D .
+\end{equation}
+We call $x+e$ modulo $D$ the \emph{shifted residue} of $x$. Doubling permutes the residues modulo $m$.
+The \emph{label} of $x$ is the cycle of $x+e$ modulo $m$ under doubling. By \eqref{double} the label is
+constant along an orbit.
+
+\begin{thm}\label{main}
+Let $b\in\{4,6,7,8\}$ and $e\in\N$. Two permitted starts meet if and only if they have the same label.
+Explicitly, the rivers of $T_e$ are the following sets of permitted starts.
+\begin{center}
+\begin{tabular}{cccl}
+\toprule
+$b$&$m$&Number of rivers&Rivers, described by $x+e$\\
+\midrule
+4&3&2&$3\mid x+e$; \quad $3\nmid x+e$\\
+6&5&2&$5\mid x+e$; \quad $5\nmid x+e$\\
+7&3&2&$3\mid x+e$; \quad $3\nmid x+e$\\
+8&7&3&$7\mid x+e$; \quad $x+e\equiv1,2,4$; \quad $x+e\equiv3,5,6\pmod7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $e=0$ the rivers of the positive integers are those of $1$ and $m$, and in base eight also that of $3$.
+\end{thm}
+
+The bases two, three, five and nine are the bases $2^\alpha+1$. There $m=1$, all permitted starts meet,
+and the proof is uniform (Note~03 of this series). Base ten is treated in a separate manuscript.
+Together with these results, Theorem~\ref{main} completes the classification for all bases $b\le10$.
+
+\lead{Necessity}
+By \eqref{double} the label is an invariant of the orbit, so starts with different labels do not meet.
+Each label occurs among the permitted starts, which gives the lower bound on the number of rivers.
+
+\lead{The zero label}
+For the label $\{0\}$ we use the following theorem.
+\begin{thm}[Zero label]\label{zero}
+In every base $b\ge6$ all permitted starts with $m\mid x+e$ meet. In base four all permitted starts with $3\mid x+e$ meet.
+\end{thm}
+The first statement is proved in the companion note \texttt{zero\_cycle/notes/AlignedZero.md}, with its own
+Lean formalization. For base four it is part of Lemma~\ref{q-ordinaryinput} below, which is quoted from Note~02.
+It remains to prove the following theorem.
+
+\begin{thm}[Nonzero labels]\label{nonzero}
+Let $b\in\{4,6,7,8\}$ and $e\in\N$. All permitted starts with the same nonzero label meet.
+\end{thm}
+
+\subsection{Why the number of steps matters}
+Take two starts with the same label but different shifted residues modulo $D$. After equal numbers of steps their
+residues still differ by \eqref{double}. So the two orbits can only meet after different numbers of steps.
+The proof must create such a delay. We describe the common mechanism.
+
+Let $P=b^h$ and consider an interval of length $P^2$ on which the map is $T_d$ for a local drift
+$d=P-Dh-a$ with a small coefficient $a$. A position is written as $(i+1)P-1-w$ with a \emph{row} $i$ and a
+\emph{height} $w$. Complementing the digits of the row shows that one step advances the row by one and
+changes the height by $s(w)+a-s(i)$, a recurrence driven by the digit sum of the increasing row number.
+Occasionally the height reaches $P$. Then the next point still lies in the same row, and the orbit
+takes one extra step. Lower bounds on the height recurrence force such a repetition; upper bounds exclude it.
+The phase of the height recurrence is the shifted residue. A repetition changes it, an ordinary step does not.
+
+The four bases use this mechanism in different ways.
+\begin{itemize}\itemsep0pt
+\item In base four we use rows of length $2\cdot4^k$, whose digit sums form a clock that advances by two.
+One phase forces one repetition and the other phase stays bounded. A signed recurrence then joins the two
+trajectories (Section~\ref{base4}).
+\item In bases seven and eight we place four consecutive blocks with coefficients $a+3,a+2,a+1,a$.
+Each block restricts the interval of possible offsets at its exit. The last block ends in a carry that
+merges all possible arrivals (Sections~\ref{base7} and~\ref{base8}). Base eight has two nonzero labels and uses
+two different placements.
+\item In base six the two phase classes $\{1,4\}$ and $\{2,3\}$ are sorted by two blocks, then followed
+through four further blocks, and finally merged by a signed recurrence (Section~\ref{base6}).
+\end{itemize}
+Sections~\ref{tools}--\ref{rows} contain the tools used in all four bases.
+
+\subsection{Conventions}
+``Finite check'' refers to a computation in the program \texttt{verify.py} in the folder of this paper.
+Section~\ref{checks} lists all of them. A check either enumerates all states of a finite system or propagates
+an upper or lower bound through a finite word. None of them samples starting values.
+``For large $h$'' means for all $h$ beyond a constant that depends on $b$ only, unless stated otherwise.
+Logarithms are to the base $b$ of the section.
+
+Note~02 and Note~03 are the manuscripts \texttt{all\_bases/papers/GDRC\_02/GDRC\_02.tex} and
+\texttt{power\_family/papers/GDRC\_03.tex} of this series.

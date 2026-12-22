@@ -1,0 +1,58 @@
+\section{Upper bounds on words}\label{upper}
+Fix a set $\Phi$ of phases closed under doubling and a coefficient $c_0$. A track is \emph{calm} if its phases lie in
+$\Phi$ and its coefficient is at most $c_0$. Excesses of calm tracks over translations that do not increase the
+coefficient are calm, by \eqref{translate} and the remark after it. A calm family is described by \emph{word data}
+$(E_0,V_0,n_0)$ if every calm track entering at any clock with height at most $E_0$, with further entries at most $E_0$,
+has all heights at most $V_0$ on the clocks up to $b^{n_0}$ and height at most $E_0$ at clock $b^{n_0}$ if present.
+
+Word data are established by a finite check of the following kind. For the largest coefficient $c_0$ and each initial phase,
+propagate a bound $v$ through the $b^{n_0}$ clocks of the word. At clock $t$ replace $v$ by
+\begin{equation}\label{envelope}
+ \max\{F(y):0\le y\le\max(v,E_0),\ y\text{ in the residue class prescribed by the phase}\}+c_0-s(t).
+\end{equation}
+The phase at clock $t$ prescribes $y\equiv t+1-c_0-q_t\pmod D$. The maximum of all values is a valid $V_0$, and the
+final value is a valid end bound. A coefficient $c_0-D\kappa-\rho$ with $0\le\rho<D$ is reduced to $c_0$ by
+subtracting $\rho$ from the height, which changes the bounds by less than $D$. We record the margin in each case.
+
+\begin{lem}[Words]\label{words}
+Let a calm family have word data $(E_0,V_0,n_0)$ with $D\ge c_0+3$, and suppose
+\begin{equation}\label{wordcond}
+ D\cdot19+c_0\le E_0,\qquad V_0\le b^{7},\qquad b^p+(D(p+4)+c_0)b^{n_0}<b^{p+4}\quad(3\le p\le15).
+\end{equation}
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] For every $n\ge n_0$ the same bounds hold at clock $b^n$.
+\item[\textup{(b)}] Let $p\ge3$ and $n\ge2p+10$. Calm tracks with all entries at most $b^p$ have all heights at most
+$2b^{p+4}$ on the clocks up to $b^n$, and height at most $b^p$ at clock $b^n$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) Every later word of length $b^{n_0}$ has a positive clock prefix, which lowers the coefficient. Concatenate.
+
+(b) It suffices to treat $n=2p+10$. Put $K=b^{p+4}$. If $p\le15$ put $n'=n_0$, $E'=E_0$, $V'=V_0$.
+If $p\ge16$ put $p'=\fl{(p-7)/3}$, $n'=2p'+10$, $E'=b^{p'}$ and $V'=2b^{p'+4}$. Below $K$ a step adds at most
+$D(p+4)+c_0$, and this is also a bound for fresh entries over $K$ by \eqref{fresh}. In both cases
+\begin{equation}\label{wordcond2}
+ D(p+4)+c_0\le E',\qquad b^p+(D(p+4)+c_0)b^{n'}<K,\qquad V'\le K .
+\end{equation}
+For $p\le15$ this is \eqref{wordcond}. For $p\ge16$ it holds since $p'\ge(p-9)/3$, $n'\le(2p+16)/3$ and $b\ge4$; the check
+\chk{words} verifies it for $16\le p\le200$ and beyond that it is immediate. So a track cannot exceed $K$ during the
+first word of length $b^{n'}$. On every later such word the clock prefix has digit sum at least one, which compensates
+$s(K)=1$. Hence the excess over $K$ is calm, with entries at most $E'$, and by the word data or by induction on $p$
+it is at most $V'\le K$. So all heights are at most $2K$.
+
+In the last $b^{p+5}$ clocks before $b^n$ the clock digit sum is at least $D(p+5)$, while a height below $3K$ has digit sum at
+most $D(p+4)+2$. So every height in this range decreases by at least $D-2-c_0\ge1$ per step. A height above $b^p$ at the
+beginning of this range drops below $b^p$ before its end, since $2K<b^{p+5}$, and the heights entering in this range stay
+at most $b^p$. This proves the end bound.
+\end{proof}
+
+\begin{cor}[Words, translated]\label{wordsT}
+Let $X\in\N$ and consider a track on words $[aB,(a+1)B)$, $B=b^N$, such that on each of them the coefficient
+$c+s(X)-s(a)$ and the phases make the excess over $X$ calm. If $N\ge2p+10$ and every entry of the excess is at most
+$b^p$, the excess is at most $2b^{p+4}$, and at most $b^p$ at the end of each word. With entries at most $E_0$ and
+$N\ge n_0$ the bounds are $V_0$ and $E_0$.
+\end{cor}
+
+We also use the following simple consequences. A height below $b^{n}$ increases by at most $Dn+c$ per step.
+In the last $b^{k}$ clocks before a multiple of $b^{n}$ with $n>k$ the clock digit sum is at least $D(n-k)$; this is the
+\emph{complementation} argument used to force a decrease near the end of a word.
