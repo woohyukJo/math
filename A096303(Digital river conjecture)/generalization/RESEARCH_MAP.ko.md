@@ -78,7 +78,9 @@ $R_b(e)$는 합류류의 개수다. 아래의 ‘대표’는 증명에서 고�
 
 [통합 정리](classification/lean/Classification/ThroughTen.lean)와 [독립 명세](classification/lean/Audit.lean)에서 모든 $2\le b\le10$과 모든 $e\ge0$에 대한 합류 판정을 증명했다. 임의 진법에서는 법 $b-1$의 같은 비영 나머지로 시작하는 두 경로의 합류만 보이면 충분하다. [기존 환원](classification/lean/Classification/Cycles.lean)에 의해 이 명제는 일반 추측과 동치다.
 
-**현재의 핵심 환원은 [여러 이동량에 공통인 한 쌍](phase_cycles/CommonPair.md)이다.** $p=57(b-1)$, $P=b^h$, $L=\lfloor P/h^{p+4}\rfloor$로 둔다. 일반 추측이 어떤 고정 이동량에서 실패한다면 모든 충분히 큰 $h$마다 다음 조건을 만족하는 쌍이 생긴다.
+**현재 가장 강한 필요조건은 [출구 함수들의 공통 구조](phase_cycles/CommonTransversals.md)다.** 큰 블록의 출구 함수는 작은 블록의 출구 함수 $b$개를 차례로 합성한 것이다. 이때 가능한 출구 개수를 세면, 반례가 있을 경우 여러 이동량과 블록 크기에서 이 개수가 일정한 직사각형 범위를 얻는다. 입력이 어느 출구로 가는지에 따른 분할은 이동량에만 의존하며, 출구 집합은 이동량과 블록의 지수를 합친 매개변수 $J=d+(b-1)k$에만 의존한다. $J\equiv d-1\pmod{b-1}$이면 각 출구 집합은 각 입력 그룹에서 정확히 한 점씩 가져야 한다. [유한 검산](phase_cycles/verify_transversals.py)과 일반 증명을 구분한다.
+
+**[여러 이동량에 공통인 한 쌍](phase_cycles/CommonPair.md)** 역시 중요한 필요조건이다. $p=57(b-1)$, $P=b^h$, $L=\lfloor P/h^{p+4}\rfloor$로 둔다. 일반 추측이 어떤 고정 이동량에서 실패한다면 모든 충분히 큰 $h$마다 다음 조건을 만족하는 쌍이 생긴다.
 
 - 두 시작점은 $[0,P+P/h^2]$ 안에 있다.
 - $[P-P/h^2,P]$ 안에 공차 $b-1$, 길이 $\lfloor L/3\rfloor$ 이상인 이동량 수열이 있다.

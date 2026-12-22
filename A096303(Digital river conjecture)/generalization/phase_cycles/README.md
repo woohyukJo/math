@@ -75,6 +75,8 @@ The intermediate notes describe the hypotheses at each stage of the reduction. T
 
 ## Arbitrary bases, without local test hypotheses
 
+[CommonTransversals](CommonTransversals.md) extracts a whole rectangle of exit maps with common rank. Each output set must meet each compatible input partition exactly once per part. [Finite checks](verify_transversals.py) test the map identities.
+
 [SparseClocks](SparseClocks.md) strengthens the earlier class count. For $H_X=1+\log(2+e+\log_b^*X)$ it gives $R_b(e;X)\ll_b H_X^{57(b-1)}\log(2+H_X)$. [ExplicitCeilings](ExplicitCeilings.md) supplies the constants. [CommonPair](CommonPair.md) shows that a counterexample would supply the same two separated inputs for an entire progression of drifts at each large scale, up to an explicit finite time.
 
 [FastMeetings](FastMeetings.md) counts short meetings with a fixed positive time difference. [PrescribedLag](PrescribedLag.md) constructs intervals on opposite sides of a carry with a prescribed difference in the numbers of steps. [Integer checks](verify_sparse_clocks.py) cover the clock identities and the single-carry arithmetic. These are hand arguments and do not prove coalescence for all prescribed pairs.

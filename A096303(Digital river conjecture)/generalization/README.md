@@ -10,7 +10,7 @@ Two starts meet if some forward iterates agree. The iteration counts may differ.
 
 ## Results for arbitrary bases
 
-For fixed $g>0$ with $m\mid g$, almost all translates $x,x+g$ meet at equal times. The [density proof](phase_cycles/LocalMeeting.md) concerns starting positions. The [new counting bound](phase_cycles/SparseClocks.md) controls all permitted starts up to $X$. With $H_X=1+\log(2+e+\log_b^*X)$ it gives $R_b(e;X)\ll_b H_X^{57(b-1)}\log(2+H_X)$. The [common-pair reduction](phase_cycles/CommonPair.md) uses this compression to constrain a possible counterexample simultaneously at many drifts.
+For fixed $g>0$ with $m\mid g$, almost all translates $x,x+g$ meet at equal times. The [density proof](phase_cycles/LocalMeeting.md) concerns starting positions. The [new counting bound](phase_cycles/SparseClocks.md) controls all permitted starts up to $X$. With $H_X=1+\log(2+e+\log_b^*X)$ it gives $R_b(e;X)\ll_b H_X^{57(b-1)}\log(2+H_X)$. The [common-pair reduction](phase_cycles/CommonPair.md) uses this compression to constrain a possible counterexample simultaneously at many drifts. The [rectangle of exit maps](phase_cycles/CommonTransversals.md) further couples their input partitions and output sets.
 
 The [prescribed-lag construction](phase_cycles/PrescribedLag.md) controls both sides of one carry, and the [short-meeting estimate](phase_cycles/FastMeetings.md) gives a sharp exponent for the number of translates meeting with a prescribed positive lag. These hand proofs still leave the uniform meeting criterion open.
 
