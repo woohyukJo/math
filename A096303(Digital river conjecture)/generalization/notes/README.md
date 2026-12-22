@@ -89,6 +89,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [InvariantMatrix](all_bases/rivers/InvariantMatrix.md) | The matrix rank required of an invariant separating two classes within one label | [verify_invariant_matrix](all_bases/rivers/verify_invariant_matrix.py) |
 | [TwoLocalDrifts](all_bases/rivers/TwoLocalDrifts.md) | Steering within two consecutive blocks and distinguishing prefix partitions | [verify_two_drifts](all_bases/rivers/verify_two_drifts.py) |
 | [SparseControl](all_bases/rivers/SparseControl.md) | Phase alignment with changes only at sparse rows and a polynomial list of witness locations | [verify_sparse_control](all_bases/rivers/verify_sparse_control.py) |
+| [SingleTarget](all_bases/rivers/SingleTarget.md) | One pair per surviving candidate, the obstruction at equal times and the gcd of meeting lags | [verify_single_target](all_bases/rivers/verify_single_target.py) |
 
 ### Choosing the drift
 
