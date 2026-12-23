@@ -26,7 +26,7 @@
 | MSC 2020 | 11A63 (primary), 11B37, 68V20 |
 | Manuscript date | 22 December 2026 |
 | Keywords | Digit sum, digital rivers, digitaddition, orbit intersection, base ten, OEIS A096303, Lean 4 |
-| Related material | Continues [doi:10.5281/zenodo.25450294](https://doi.org/10.5281/zenodo.25450294) (binary case); companion preprints *Digital rivers one above a power of two* and *Digital rivers in bases four, six, seven and eight*; [A096303](https://oeis.org/A096303), [A010062](https://oeis.org/A010062); [source revision](https://github.com/woohyukJo/math/commit/7be21bab46d28418ab0d526df5b6eb7d6670b43f) |
+| Related material | Continues [doi:10.5281/zenodo.25450294](https://doi.org/10.5281/zenodo.25450294) (binary case); companion preprints [doi:10.5281/zenodo.25529970](https://doi.org/10.5281/zenodo.25529970) (radices 2^α+1) and [doi:10.5281/zenodo.25530759](https://doi.org/10.5281/zenodo.25530759) (bases 4, 6, 7, 8); [A096303](https://oeis.org/A096303), [A010062](https://oeis.org/A010062); [source revision](https://github.com/woohyukJo/math/commit/7be21bab46d28418ab0d526df5b6eb7d6670b43f) |
 
 ## Description
 
@@ -48,7 +48,7 @@ The record is prepared locally. No DOI has been assigned. Use the actual publica
 
 Specify both licenses in the record. See [LICENSE.md](LICENSE.md).
 
-`DigitalRivers-Companion.zip` is the same archive as in the records of the two companion preprints. Once those are published, their DOIs may be added to the related identifiers.
+`DigitalRivers-Companion.zip` is the same archive as in the records of the two companion preprints.
 
 See Zenodo's [generative AI policy](https://support.zenodo.org/help/en-gb/13-policies/227-what-is-your-usage-policy-for-generative-ai-for-depositors), [upload guidance](https://help.zenodo.org/docs/deposit/create-new-upload/) and [licenses and rights](https://help.zenodo.org/docs/deposit/describe-records/licenses/).
 
