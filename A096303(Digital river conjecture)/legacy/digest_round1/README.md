@@ -1,6 +1,6 @@
 # A096303 Digest
 
-[A096303_candidate.tex](../A096303_candidate.tex) (정리 1 및 명제 8)에 대한 독립 점검과 시각화 정리노트 작업공간입니다.
+[A096303_candidate.tex](../../original(astra)/A096303_candidate.tex) (정리 1 및 명제 8)에 대한 독립 점검과 시각화 정리노트 작업공간입니다.
 
 | 항목 | 파일 | 분량 / 상태 |
 |---|---|---|

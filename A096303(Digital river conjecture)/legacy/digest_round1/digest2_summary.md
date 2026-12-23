@@ -1,7 +1,7 @@
 # A096303 증명 직관 요약 (Digest 2)
 
 > **대상**: 정리 1 (모든 양의 궤도 합류) · 명제 8 (고정 드리프트 $b$에서의 정량적 상계)  
-> **기반**: [A096303_candidate.tex](../A096303_candidate.tex) · [verify.py](../verify.py) · [A096303_review_20261219.md](../A096303_review_20261219.md)
+> **기반**: [A096303_candidate.tex](../../original(astra)/A096303_candidate.tex) · [verify.py](../../original(astra)/verify.py) · [b5b808d0-A096303_review_20261219.md](../../handoff/A096303/b5b808d0-A096303_review_20261219.md)
 
 이하 $s(x)$는 $x$의 이진 자릿수 합, $F(x)=x+s(x)$, $G(x)=\max_{0\le u\le x}F(u)$, $T_c(x)=F(x)+c$, 로그는 모두 밑 2다.
 
@@ -136,4 +136,4 @@ $$0 \le J_X - X < 2^{L+1} \le 4X \cdot 2^{-p} = 2^{b+6} X A 2^{-A} = O_b\!\left(
 
 - **사소한 서술 보정(결론 무해)**: 원고 보조정리 2에서 $p(7/4)^{p+2} \le H/4$를 보일 때 "$2^{p-1}$ 대비 비율이 $0.077$ 미만"이라 적었으나, 보장되는 하한은 $H/4 > 2^{p-3} = 2^{p-1}/4$이다. 실제로 $2^{p-1}$ 대비 `0.076173 < 0.25`, 즉 $2^{p-3}$ 대비 `0.304692 < 1`이고 이후 감소하므로 부등식은 성립한다. ([digest3_proof.md](digest3_proof.md)에는 $2^{p-3}$ 기준으로 바로잡아 적었다.)
 - **보조정리 4의 최소 여유**: $a \le 56$을 유지할 때 일률적 정수 여유의 최솟값은 13이다($a=57, v_a=69$는 $v_{994}=-3$). 원고의 16은 충분하다.
-- **형식화 현황**: [drlake/DRCand.lean](../drlake/DRCand.lean)은 현재 2단계(`descent_step` 대수 항등식 완료)까지 진행 중이며, 완결되면 `digest 1`로 압축·가독화 버전을 작성할 예정이다.
+- **형식화 현황**: [lean/DRCand.lean](../../lean/DRCand.lean) (구 `drlake/DRCand.lean`, 이후 round 3로 완결됨) — 이 문서는 2단계(`descent_step` 대수 항등식 완료) 시점의 요약본이다.

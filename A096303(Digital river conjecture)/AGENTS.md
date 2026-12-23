@@ -16,7 +16,7 @@ Lean 4로 형식화한 것. 아래 경로와 명령은 모두 이 폴더 기준�
   `improvement_attempts/round3/`(유한 표 없이 논리로 닫은 3차 개선안)
 - `handoff/A096303/`: 인계 묶음 zip 을 푼 내용 (zip 자체는 git 이력에만 남김).
   후보 PDF, 검토 기록 `b5b808d0-A096303_review_20261219.md`, 시험 코드 `cand/`, 초기 `drlake/` (지금의 `lean/` 이전 이름)
-- `digest/`: 새 작업공간 (round 3 기준 정리노트용으로 비워둠)
+- `digest/`: round 3(`A096303_research.tex`) 기준 2진법 증명 동반 해설서 (`A096303_guide.md`, `A096303_guide.pdf`, `build_guide_pdf.py`; `_build/`는 `.gitignore` 처리)
 - `legacy/digest_round1/`: 이전(round 1, `K₀ = 1024`·`native_decide` 포함) digest 보관본 (`digest1/` Lean 완결판, 요약·증명·논문 PDF/TeX/MD, 생성 스크립트; 빌드 캐시 `_build/`·`.lake/` 제거됨)
 
 ## 명령 (lean/ 에서)
