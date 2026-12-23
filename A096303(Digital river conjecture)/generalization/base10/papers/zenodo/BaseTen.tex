@@ -1,0 +1,1550 @@
+% English manuscript. Compile twice with pdfLaTeX, or once with Tectonic.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,headheight=16pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{173957}
+\definecolor{teal}{HTML}{00695E}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,
+pdftitle={Exactly three digital rivers in base ten}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL DIGITAL RIVERS}
+\fancyhead[R]{\small\sffamily\color{teal}GDRC \quad / \quad Base ten}
+\fancyfoot[L]{\small\color{ink}Base ten \enspace / \enspace Companion Lean proof}
+\fancyfoot[R]{\small\bfseries\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.38em plus .12em minus .06em}
+\setlength{\emergencystretch}{2em}
+\linespread{1.05}
+\raggedbottom
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\eps}{\varepsilon}
+\numberwithin{equation}{section}
+\begin{document}
+\thispagestyle{empty}
+{\small\sffamily\bfseries\color{teal}GENERAL DIGITAL RIVERS\quad / \quad BASE TEN\hfill 22 DECEMBER 2026}\par
+{\color{teal}\hrule height 1pt}
+\vspace{5mm}
+{\LARGE\bfseries\color{ink}Exactly three digital rivers in base ten\par}
+{\large\color{teal}The meeting class of $x$ is determined by $\gcd(x,9)$\par}
+\vspace{2mm}
+{\normalsize Woohyuk Cho\enspace\textperiodcentered\enspace Yonsei University\enspace\textperiodcentered\enspace
+\href{https://orcid.org/0009-0006-4112-4458}{ORCID 0009-0006-4112-4458}\enspace\textperiodcentered\enspace
+\href{mailto:woosng753@gmail.com}{woosng753@gmail.com}\par}
+\hypersetup{pdfauthor={Woohyuk Cho}}
+\vspace{3mm}
+\lead{Abstract}
+Repeatedly add to a positive integer the sum of its decimal digits.
+We prove that two such orbits intersect if and only if their starting
+points have the same greatest common divisor with 9. Hence there are
+exactly three classes, those of 1, 3 and 9. The same criterion holds,
+with $x+e$ in place of $x$, for the map $x\mapsto x+s(x)+e$ with any
+fixed integer $e\ge0$. The residues prime to 3 are treated by following
+an orbit through four long blocks. An inequality for weighted sums over
+digits delays its passage through certain rows. The residues 3 and 6 are
+treated by a signed recurrence and an induction over a tower of powers
+of ten. The class of the multiples of 9 is quoted from an earlier note.
+The proof uses a number of finite computations. Each is stated explicitly
+and recomputed by an accompanying program. The theorem has also been
+formalized in Lean 4.
+
+\section{The theorem}
+Let $s(x)$ be the sum of the decimal digits of $x\in\N=\{0,1,2,\dots\}$ and
+\[
+ F(x)=x+s(x),\qquad T_e(x)=F(x)+e\qquad(e\in\N).
+\]
+A start $x\in\N$ is \emph{permitted} if $x+e>0$. Two permitted starts
+\emph{meet} if their forward orbits intersect. The numbers of steps need
+not agree. Meeting is an equivalence relation, since orbits that share a
+point agree from there on.
+
+\begin{thm}\label{main}
+Let $e\in\N$. For permitted $x,y$,
+\[
+ \exists i,j\in\N:\ T_e^i(x)=T_e^j(y)
+ \quad\Longleftrightarrow\quad \gcd(x+e,9)=\gcd(y+e,9).
+\]
+There are exactly three classes for every $e$. For $e=0$ every positive
+integer $x$ meets $\gcd(x,9)$, so 1, 3 and 9 represent the classes.
+\end{thm}
+
+\lead{Necessity}
+From $s(x)\equiv x\pmod 9$ we get
+\begin{equation}\label{double}
+ T_e(x)+e\equiv2(x+e)\pmod9 .
+\end{equation}
+We call $x+e$ modulo 9 the \emph{shifted residue}. Doubling modulo 9 has
+the three cycles $\{0\}$, $\{3,6\}$ and $\{1,2,4,8,7,5\}$, with gcd 9, 3
+and 1. So starts with different gcd do not meet. Each gcd occurs, which
+gives at least three classes.
+
+\lead{Sufficiency}
+For the zero cycle we use the following theorem, valid in every radix.
+\begin{thm}[Zero cycle]\label{zero}
+All permitted starts with $9\mid x+e$ belong to one class.
+\end{thm}
+The proof is in the companion note~\cite{zero}
+and has its own Lean formalization. We do not repeat it. The rest of
+this paper proves the other two cases.
+\begin{thm}[Units]\label{units}
+All permitted starts with $3\nmid x+e$ belong to one class.
+\end{thm}
+\begin{thm}[Residues 3 and 6]\label{pairs}
+All permitted starts with $x+e\equiv3$ or $6\pmod9$ belong to one class.
+\end{thm}
+Theorems \ref{zero}, \ref{units} and \ref{pairs} imply Theorem \ref{main}.
+
+\lead{Background}
+Digital rivers appear in a 1999 olympiad problem~\cite{bio} and in the OEIS entries A010062 and
+A096303~\cite{broukhis,a096303}; see also~\cite{junction}. Meeting in general bases was discussed in~\cite{mo}.
+The binary case is settled in~\cite{binary}. All permitted starts meet in every base $2^\alpha+1$~\cite{power},
+and the bases four, six, seven and eight are classified in~\cite{four}. With the present paper this gives the
+classes in every base up to ten. The Lean proof~\cite{lean} of these statements is in the repository~\cite{repo}.
+
+\lead{Why the number of steps matters}
+By \eqref{double} two orbits with different residues in one cycle can only
+meet after different numbers of steps. The argument must therefore create
+a delay. We cut the integers into rows of length $P=10^h$ and choose a
+range where one step moves almost exactly one row. The position within
+the row then obeys a slow recurrence driven by the row number.
+Occasionally an orbit has two consecutive points assigned to the same row.
+These repetitions change the residue on a given row, and most of the work
+consists in showing when they do and do not occur.
+
+\lead{Conventions}
+``Finite check'' refers to a computation in the program \texttt{verify.py}.
+Section \ref{checks} lists all of them. ``For large $h$'' means for all $h$
+beyond a constant which does not depend on the starts or on the drift.
+We write $\ell(n)$ for the number of digits of $n\ge1$.
+
+\section{Tracks and digit sums}
+\subsection{Digit identities}
+Subadditivity is used in the precise form
+\begin{equation}\label{carry}
+ s(a+b)=s(a)+s(b)-9\kappa,\qquad \kappa=\text{number of carries}\ \ge0 .
+\end{equation}
+If $10^m\mid B$, $B>0$ and $0\le r<10^m$, then
+\begin{equation}\label{digits}
+ s(B+r)=s(B)+s(r),\qquad s(B-1-r)=s(B-1)-s(r).
+\end{equation}
+If moreover $10^{m+1}\nmid B$, then $s(B-1)=s(B)-1+9m$. We say that such
+$B$ has \emph{order} $m$.
+
+\subsection{Tracks}
+A \emph{track} of coefficient $c\in\Z$ on the clocks $i,i+1,\dots,j$ is a
+sequence of \textbf{nonnegative} integers with
+\begin{equation}\label{track}
+ x_{t+1}=F(x_t)+c-s(t)-9\mu_t,\qquad \mu_t\in\N\quad(i\le t<j).
+\end{equation}
+It is \emph{exact} if all $\mu_t$ vanish. We call $x_t$ the height and
+$x_i$ the entry height. By \eqref{carry} the \emph{phase}
+\begin{equation}\label{phase}
+ q_t\equiv t+1-c-x_t\pmod9\qquad\text{satisfies}\qquad q_{t+1}\equiv2q_t .
+\end{equation}
+A \emph{unit track} has $3\nmid q_t$. If $q_t\in\{3,6\}$ then
+\begin{equation}\label{pairphase}
+ x_t-t+c-1\equiv p\,(-1)^t\pmod9
+\end{equation}
+for a constant $p\in\{3,6\}$, and we speak of a \emph{track of type $p$}.
+
+\lead{Translation}
+Suppose $s(T+u)=s(T)+s(u)$ for the clocks $t=T+u$ in question, and let
+$X\in\N$. While $z=x-X\ge0$, formula \eqref{carry} shows that $z$ is a track
+on the clock $u$ of coefficient
+\begin{equation}\label{translate}
+ c+s(X)-s(T),
+\end{equation}
+with the same phase. It is exact if $x$ is exact and $s(X+z)=s(X)+s(z)$.
+If $T$ is even the type is also unchanged. We call $z$ the \emph{excess}
+over $X$. An excess that becomes nonnegative after a height $x_t<X$ has
+the \emph{fresh} entry height
+\begin{equation}\label{fresh}
+ z\le s(x_t)+c-s(t)-1 .
+\end{equation}
+
+\subsection{Decreasing clocks}
+For $c\in\Z$ and $X\ge0$ let $\R_c(X)$ be the least upper bound of all
+heights in sequences of nonnegative integers with
+\[
+ x_{j}\le F(x_{j+1})+c-s(j),\qquad j=J-1,J-2,\dots,
+\]
+where $J$ is arbitrary, the last index is at least 0 and the first height
+is at most $X$. It is increasing in $c$ and in $X$. An upper estimate
+continues to hold if the sequence is interrupted and restarted at heights
+at most $X$. If $K\ge0$, $X\le K+L$ and $F(x)+c\le K+L$ for all $x<K$, then
+\begin{equation}\label{pivot}
+ \R_c(X)\le K+\R_{c+s(K)}(L),
+\end{equation}
+because the excess over the \emph{pivot} $K$ has coefficient $c+s(K)$.
+
+\begin{lem}\label{table}
+The following bounds hold.
+\begin{center}
+\begin{tabular}{ccccccc}
+\toprule
+$(c,X)$&$(0,1000)$&$(-1,1000)$&$(-1,100)$&$(-2,100)$&$(1,108)$&$(1,10100)$\\
+\midrule
+$\R_c(X)\le$&1839&1287&224&148&1177&13526\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{lem}
+\begin{proof}
+Let $V$ be the asserted bound. Start with $v=V$ and for $j=10^4-1,\dots,0$ replace
+$v$ by $\max\bigl(X,\max_{0\le y\le v}F(y)+c-s(j)\bigr)$. The finite check
+\texttt{reverse} shows that $v\le V$ throughout. For arbitrary clocks write
+$j=10^4a+j'$ and use $s(j)\ge s(j')$ on each word of length $10^4$.
+(For the three middle columns words of length 1000 suffice.)
+\end{proof}
+
+\begin{lem}\label{raise}
+Let $c\ge1$ and $\R_{c-1}(X)\le10^u$, where $1\le u<j\le v$ and
+\[
+ 27u+2c+2\le18j,\qquad 9v+c+2<10^{v-j}.
+\]
+Then $\R_c(X)\le10^v$. In particular this holds with $v=4u$ if $9u\ge2c+2$.
+\end{lem}
+\begin{proof}
+First, $S(t)=\sum_{n<t}s(n)$ satisfies
+\begin{equation}\label{mean}
+ 2S(t)\le 9ut\qquad(0\le t\le10^u).
+\end{equation}
+Indeed write $t=q10^{u-1}+r$ with $0\le r<10^{u-1}$. The case $q=10$, $r=0$ is an
+equality. Otherwise induction gives
+$2S(t)\le9(u-1)t+10^{u-1}q(q-1)+2qr$. This is at most $9ut$ because
+$10^{u-1}q(10-q)\ge(2q-9)r$ for $0\le q\le9$.
+
+Divide the clock into words of length $10^j$ and let $a$ be the prefix. Suppose the
+height at the top of a word with $a\ge1$ is at most $10^u$. While it has
+not dropped to $X$ or below, its value after $t\le10^u$ steps is at most
+\[
+ 10^u+(9u+c)t-9jt+S(t)\le10^u-t,
+\]
+by \eqref{mean} and the first condition. Thus it reaches $X$ or ends within
+$10^u$ steps. From its last height at most $X$ in this word the coefficient
+$c-s(a)\le c-1$ applies, which gives the bound $10^u$ up to the end of
+the word. In the last word, $a=0$, the height increases by at most $9v+c$ per step
+as long as it is below $10^v$. So it is at most $10^u+(9v+c)10^j<10^v$.
+For the last statement take $j=2u$.
+\end{proof}
+
+\begin{lem}\label{poly}
+\textup{(a)} $\R_1(9p)\le1177$ for $p\le12$, $\R_1(9p)\le13526$ for
+$p\le1122$, and $\R_1(9p)\le2(90p)^4$ for $p\ge1123$. In particular
+$\R_1(9p)\le2\cdot10^{p-1}$ for $p\ge4$.\par
+\textup{(b)} For every $c$ there is $\nu_c$ with $\R_c(9p)\le p^{\nu_c}$ for all large $p$.
+Explicitly, if $p\ge1123$, $c\ge1$, $9u\ge2c+2$ and $2(90p)^4\le10^u$, then
+$\R_c(9p)\le10^{4^{c-1}u}$.\par
+\textup{(c)} For every $c$ we have $\R_c(X)\le1.1X$ if $X$ is large.
+\end{lem}
+\begin{proof}
+(a) The first two bounds are in Lemma \ref{table}. Let $p\ge1123$ and
+$10^{a-1}\le9p<10^a$, so $5\le a<p$. By \eqref{pivot} at $K=10^a$,
+$\R_1(9p)\le10^a+\R_2(9a)$. Induction gives $\R_1(9a)\le2\cdot10^{a-1}\le10^a$,
+and Lemma \ref{raise} gives $\R_2(9a)\le10^{4a}$. Use $10^a\le90p$.
+The last claim follows by comparing the three ranges.
+
+(b) Apply Lemma \ref{raise} $c-1$ times.
+
+(c) Let $10^m\le X<10^{m+1}$, $t=m-2$, and let $K$ be $X$ rounded
+down to a multiple of $10^t$. Then $s(K)\le27$ and \eqref{pivot} applies
+with $L=10^t$ for large $m$, so $\R_c(X)\le X+\R_{c'}(10^t)$ with $c'=c+27$. The
+pivot $10^t$ gives $\R_{c'}(10^t)\le10^t+\R_{c'+1}(9t+|c'|)\le2\cdot10^t\le X/50$
+by (b).
+\end{proof}
+
+\section{Upper bounds on tracks}\label{upper}
+\begin{lem}\label{calm}
+Call a track \emph{calm} if it is a unit track with $c\le1$, of type 3 with
+$c\le0$, or of type 6 with $c\le-1$. A calm track has the following bounds at the
+clocks up to $10^n$.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] If $n\ge4$ and its entry height is at most 240, all heights are at
+most 1330 and the height at clock $10^n$ is at most 240.
+\item[\textup{(b)}] If $p\ge3$, $n\ge2p+10$ and its entry height is at most $10^p$, all heights
+are at most $2\cdot10^{p+4}$ and the height at clock $10^n$ is at most $10^p$.
+\end{enumerate}
+The entry clock is arbitrary.
+\end{lem}
+\begin{proof}
+(a) For $c$ equal to the maximal value of the class and $n=4$ we propagate the greatest
+possible height through all 10\,000 clocks, admitting a new entry of
+height 240 at each. At clock $t$ a bound $v$ is replaced by the maximum of
+$F(y)+c-s(t)$ over $y\le v$ in the residue class prescribed by the phase.
+The finite check \texttt{upper} gives a peak at most 1322 and an end value at
+most 232 for each of the six unit phases and both types. If the coefficient is
+lower by $9a+\rho$, $0\le\rho\le8$, then $z=x-\rho$ is, while nonnegative, a
+track with the maximal coefficient and the same phase or type. This adds at most
+8 to the bounds. For $n>4$ apply the result to consecutive words of length $10^4$.
+By \eqref{translate} the prefix only lowers the coefficient.
+
+(b) We use induction on $p$. It suffices to treat $n=2p+10$. Let $K=10^{p+4}$.
+Set $n_0=4$, $E_0=240$, $V_0=1330$ if $p\le15$. If $p\ge16$ put
+$p_0=\fl{(p-7)/3}$, $n_0=2p_0+10$, $E_0=10^{p_0}$, $V_0=2\cdot10^{p_0+4}$. Then
+\[
+ 9(p+4)+1\le E_0,\qquad 10^p+(9(p+4)+1)10^{n_0}<K,\qquad V_0\le K .
+\]
+While the height is below $K$ it increases by at most $9(p+4)+1$ per step. So a
+track cannot exceed $K$ before clock $10^{n_0}$. On every later word of length
+$10^{n_0}$ the prefix has digit sum at least one. This compensates for $s(K)=1$, so
+the excess over $K$ is again calm. Its fresh entries are at most
+$E_0$ by \eqref{fresh}. By (a) or by induction it is at most $V_0$, hence $x\le2K$.
+In the last $10^{p+5}$ clocks before $10^{2p+10}$ the clock digit sum is at least
+$9(p+5)$, while $s(x)\le9(p+4)+2$. The height then decreases by at least 6
+per step. A height above $10^p$ present at the beginning of this range therefore
+drops to $10^p$ before its end, and no height increases there. This proves the end bound.
+\end{proof}
+
+\begin{cor}[Words]\label{words}
+Let $X\in\N$ and consider a track of coefficient $c$ on words
+$[a10^N,(a+1)10^N)$ such that on each of them the coefficient
+$c+s(X)-s(a)$ satisfies the condition for a calm track. Let $p\ge3$, $N\ge2p+10$. If every entry
+of the excess over $X$ is at most $10^p$, the excess is at most $2\cdot10^{p+4}$, and
+at most $10^p$ at the end of each word. With entries at most 240 and
+$N\ge4$ the bounds are 1330 and 240.
+\end{cor}
+
+We call a track \emph{critical} if its coefficient is one more than the
+maximum for a calm track. Thus $c=2$ for units, $c=1$ for type 3 and $c=0$ for type 6.
+
+\begin{lem}[Gap]\label{gap}
+Let $a\ge22$, $A=10^a$. A critical track that enters at a clock $t\ge A$
+with height at most $37A/40$ stays at or below $11A/10$ up to clock $10A$.
+\end{lem}
+\begin{proof}
+Put $p=\fl{(a-12)/3}$, $N=2p+10$. Below $A$ a step adds at most $9a+2\le10^p$,
+and $p+N\le a-2$. So the height increases by at most $A/100$ during the first $10^N$ clocks after
+$A$ and cannot reach $A$. All later words of length $10^N$ before $10A$ have a prefix
+of digit sum at least 2. Hence the excess over $A$ satisfies the hypothesis of
+Corollary \ref{words}, with entries at most $10^p$. It is at most
+$2\cdot10^{p+4}\le A/10$.
+\end{proof}
+
+\begin{lem}[Lag]\label{lag}
+Let $n\ge4$ and consider a critical track with entry height at most $9n+40$ that is present
+at clock $10^n$. Suppose one of the following holds at all of its clocks $t<10^n$.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] It is a unit track and $x_t\le t-2$.
+\item[\textup{(b)}] It has type 3 and $x_t<t$ whenever $t\equiv2\pmod{10}$.
+\end{enumerate}
+Then $x_{10^n}\le10^n/4$.
+\end{lem}
+\begin{proof}
+For $n\le22$ the entry height is at most 240. The propagation used in Lemma
+\ref{calm}(a), with the additional restriction (a) or (b) on every input, returns at most
+240 at clock $10^4$ (check \texttt{upper}). Later words of length $10^4$ have a nonzero
+prefix, so the track is calm on them, and $x_{10^n}\le240$.
+
+Let $n\ge23$, $M=10^{n-2}$. On $[9M,10M)$ subtract $9M$ from the clock and from
+the height. The excess $z$ is a track of the same coefficient and phase or type.
+Its fresh entries are at most $9(n-2)+40$. In case (a) no excess is
+present at local clock zero. In case (b) none is present at local clock 2: it would have
+$z<2$, but \eqref{pairphase} gives $z\equiv5$. So every excess present later comes from a fresh
+entry, and it satisfies the restriction in local coordinates. By induction
+$x_{10M}\le9M+M/4$ if the track is present there. Now Lemma \ref{gap} with $A=10M$
+gives $x_{10^n}\le11M\le10^n/4$. This also covers entries after clock $10M$.
+\end{proof}
+
+\section{Lower bounds on tracks}\label{lower}
+\subsection{Boundaries}
+\begin{lem}\label{choose}
+Let $i<D\le x$ with $100\mid D$. There is $B$ of some order $m\ge2$ with
+$i<B\le x$, $B-i\le10^m$, and $s(x)\ge s(B)$.
+\end{lem}
+\begin{proof}
+The numbers $\fl{i/100}<\fl{x/100}$ differ. Let $m$ be the highest decimal position where $i$ and
+$x$ differ, $a<b$ the digits there and $g$ the common part above. Take
+$B=10^m(10g+a+1)$.
+\end{proof}
+
+Consider an exact track of coefficient $c$ and a boundary $B$ of order $m$. Write
+$r=B-1-x$ for its deficit when $x<B$. Let $0\le j<10^m$ and
+$0\le u<10^m$. If $0\le r<10^m$, then \eqref{digits} gives
+\begin{align}
+ r'&=F(r)-c-s(j) &&\text{for an input at clock }B-1-j,\label{before}\\
+ r'&=F(r)-9m+1-c+s(u) &&\text{for an input at clock }B+u.\label{after}
+\end{align}
+If a step from $x\ge B$ with $s(x)\ge s(B)$ at clock $B-1-j$ falls below $B$, then
+\begin{equation}\label{fall}
+ r'\le9m-2-c-s(j).
+\end{equation}
+
+We use these formulas as follows. Suppose a track is at clock $t$ and there is a multiple $D$ of 100
+with $t<D\le x_t$. Choose $B$ by Lemma \ref{choose}. If
+$x_{t+1}\ge B$, then either $t+1=B$ or we can choose again. If $x_{t+1}<B$, follow
+the deficit from $B$ until it is negative. If this happens before clock $B$, choose again. We
+conclude that some boundary $B$ is \emph{held} at a clock $B+u\ge B$, meaning
+$x_{B+u}\ge B$, where $u$ is at most the number of steps in which a deficit
+at clock $B$ disappears. All heights are nonnegative meanwhile.
+
+\subsection{Units at coefficients two and three}
+\begin{thm}\label{climb}
+Let $c\in\{2,3\}$, $100\mid E$ and let an exact unit recursion start at a clock $i\le E$
+from $x\ge0$. Assume one of the following.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] $i\le1$.
+\item[\textup{(b)}] $i=2$, and $c=3$ or $x\ge10$.
+\item[\textup{(c)}] $c=2$ and $x\ge i$.
+\item[\textup{(d)}] $i\le D\le x$ for some multiple $D$ of 100.
+\end{enumerate}
+Then all heights stay nonnegative until a height at least $E$ occurs, and this happens
+no later than clock $E$.
+\end{thm}
+\begin{proof}
+\lead{Return to a boundary}
+The coefficient of \eqref{before} is at most $-2$. We bound a deficit at clock $B$ and the number
+of steps after which it is negative by \eqref{after}.
+
+For $m=2$ and $m=3$ the decreasing words of length $10^m$ with the entries
+\eqref{fall} give deficits at most 21 and 58. They disappear in 3 and 4 steps
+(check \texttt{ascent}). For $m\ge4$ we use $\R_{-2}(9m)\le V$ with
+\begin{center}
+\begin{tabular}{ccccc}
+\toprule
+$m$&4--11&12--22&23--111&$\ge112$, $10^{p-1}\le9m<10^p$\\
+\midrule
+$V$&148&324&1287&$10^p+2(90p)^4$\\
+$p$&2&3&3&$p$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first and third entries are in Lemma \ref{table}. The second follows from
+the pivot 100 and $\R_{-1}(100)\le224$. The last follows from the pivot $10^p$ and
+Lemma \ref{poly}, if we replace 13526 by $2(90p)^4$ where necessary. More precisely the excess over
+$10^p$ is at most 224, 1287 or $2(90p)^4$ for $p\le11$, $p\le111$ or $p\ge112$. In
+all cases $V<\min(2\cdot10^p,10^m)$, $9p+10\le9m$, and
+\[
+ V+46<11(9m-9p).
+\]
+A deficit $r\le V$ has $s(r)\le9p+1$. By \eqref{after} it decreases while present, and after
+eleven steps it would be at most $V+\sum_{u\le10}s(u)-11(9m-9p)<0$, since the
+sum is 46. So $B$ is held at $B+u$ with $u\le11$, and $u\le3,4$ for $m=2,3$.
+
+\lead{One hundred clocks}
+Let $C=0$, or let $C$ be a boundary of order $m$ held at clock $C+t$, with $t$ bounded as
+above. For $C=0$ let $t\le2$, with the restriction in (b) at $t=2$. Put
+$x=C+z$. If $z\ge100$, assumption (d) holds with $D=C+100$. Otherwise the local rule until the first
+$z\ge100$ is
+\begin{equation}\label{local}
+ z'=\begin{cases}F(z)+c-s(t),&z\ge0,\\ z+9m-1-s(-1-z)+c-s(t),&z<0.\end{cases}
+\end{equation}
+The check \texttt{ascent} runs all unit starts $0\le z<100$. For $C=0$ no negative $z$
+occurs. In general every negative $z$ is followed by $z'\ge0$. The value 100 is always reached at a local
+clock at most 100. The rule depends on $m$ only after a negative $z$. At $m=14$ the next $z'$ is at
+least 100, and it is larger for larger $m$. So the check for $m\le14$ suffices.
+For (c) the same check with all $0\le t\le z<100$ shows that no negative $z$ occurs.
+Thus the prefix $C$ cancels, and it need not be held.
+
+\lead{Conclusion}
+After one hundred clocks the height is at least $C+100$ and the clock at most $C+100$. If they
+are equal to a boundary, it is held. Otherwise choose a boundary by Lemma
+\ref{choose} and return to it. Every boundary $B\le x<E$ satisfies
+$B+100\le E$, so there is time for the return and the next hundred. The clock increases
+at every stage. This proves the theorem.
+\end{proof}
+
+\subsection{Types 3 and 6}
+\begin{thm}\label{exit}
+Let $c\in\{0,1\}$, $100\mid E$, $i\le E$, and let an exact recursion of type $p$ start at clock
+$i$ from $x\ge0$ with $x+c\ge i+1$. Assume one of the following.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] $c=0$, $p=6$ and $i\bmod10\in\{0,1,2\}$.
+\item[\textup{(b)}] $c=1$ and $p=3$.
+\item[\textup{(c)}] $c=1$, $p=6$, and $i\le2$ or $i\ge8$.
+\end{enumerate}
+Then all heights stay nonnegative until a height at least $E$ occurs, no later than clock $E$.
+\end{thm}
+\begin{proof}
+We proceed as before with the following bounds.
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$m$&2&3&4--13&14--111&$\ge112$\\
+\midrule
+Deficit at most&36&90&180&1839&$108m$\\
+Steps after clock $B$&5&10&10&19&21\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m\le13$ we use the phase. If $j=100q+t$ and $q\equiv a\pmod9$, $0\le a\le8$, a deficit $r$ before the
+input at clock $B-1-j$ satisfies
+\[
+ r\equiv t+a+c-1-p(-1)^{t+1}\pmod9,
+\]
+and $s(j)\ge a+s(t)$. For each of the three choices of $(c,p)$, each $a$ and each of the
+first three columns, one decreasing hundred starting at the
+bound keeps all deficits at or below it (check \texttt{pairs}). For $14\le m\le111$ use $\R_0(1000)\le1839$. For
+$m\ge112$ let $10^{p-1}\le9m<10^p$. The pivot $10^p$ and Lemma \ref{poly} give
+$\R_0(9m)\le12\cdot10^{p-1}\le108m$. The numbers of steps in the first four columns come from \eqref{after} with $c=0$
+at the smallest order in each column. In the last column $s(r)\le3m-11$, so a deficit decreases by at least $6m$
+per step for $u\le20$, and 21 steps suffice.
+
+The local rule is \eqref{local}. The check \texttt{pairs} covers all admissible starts in the first hundred, where no
+negative $z$ occurs, and all held boundaries at local clocks $t\le10$ for $m\le13$ and
+$t\le21$ for $m\ge14$. Again the value 100 is reached by local clock 100, every negative $z$ is
+repaired on the next step, and $m=14$ covers all larger orders. An initial clock $i\ge100$ in case (c) may have a last digit
+pair between 3 and 7. Then its hundred has a positive prefix and is covered by the held case. The conclusion follows as in Theorem \ref{climb}.
+\end{proof}
+
+\section{Faster ascents}\label{fast}
+\subsection{Recovery in two steps}
+\begin{lem}\label{recover}
+For every $m\ge2$ there are $V<10^m$ and $S$ with $\R_{-12}(9m)\le V$, $s(r)\le S$ for $r\le V$, and
+$V+2S+1<2(9m+10)$.
+\end{lem}
+\begin{proof}
+For $m\le149$ take the following values.
+\begin{center}
+\begin{tabular}{cccccccc}
+\toprule
+$m$&2--3&4--6&7--12&13--23&24--45&46--79&80--149\\
+\midrule
+$V$&32&62&108&214&408&714&1344\\
+$S$&11&14&18&19&21&24&27\\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $F(r)-12\le V$ for all $r\le V$, the bound holds even without the clock cost (check
+\texttt{fast}). For $m\ge150$ let $10^p\le9m<10^{p+1}$. Round $9m$ up to one of $\frac32,2,3,4,6,9,10$
+times $10^p$. This gives $K\le\frac32\cdot9m$ with $s(K)\le9$. By \eqref{pivot} we may take
+$V=K+W$, where $W=\R_{-2}(9(p+1))$ is at most 224 for $p\le10$, 1287 for $p\le110$ and
+$2(90(p+1))^4$ otherwise. Here $S=9(p+1)+1$, and $2W+4S+2<9m$ gives the last inequality.
+\end{proof}
+
+Let $C,B$ be positive multiples of $10^m$, and consider an exact recursion of coefficient $c$ with
+\begin{equation}\label{two}
+ s(B-1)+c\ge\max\bigl(s(C-1)+12,\ s(C)+9m+10\bigr).
+\end{equation}
+Suppose a height $x\ge B$ at a clock $C-1-j$ is followed by a height below $B$, that
+$s(C-1-j')=s(C-1)-s(j')$ for $0\le j'\le j$, and that
+$s(C-1)\le s(x)+c+9m$. Then a height at least $B$ occurs again no later than clock $C+2$. In fact the first deficit from $B$ is
+less than $9m$. By \eqref{digits} later ones satisfy
+$r'\le F(r)-12-s(j)$ before clock $C$, so they are at most $V$. At
+clocks $C$ and $C+1$ they satisfy $r'\le F(r)-9m-10+s(u)$ with $u=0,1$. The last condition of
+Lemma \ref{recover} makes the deficit negative after at most two of these steps.
+
+\subsection{Coefficients six and ten}
+\begin{lem}\label{six}
+An exact unit recursion of coefficient 6 that starts at a clock $i\le2$ from any $x\ge0$ reaches $10T$ by clock $T+2$, for
+every multiple $T>0$ of 100. It stays nonnegative.
+\end{lem}
+\begin{proof}
+Let $100\mid C$ and suppose $x\ge10C$ at a clock $i\le C+2$. We show that the same
+holds for a multiple of 100 greater than $C$, or for $C$ itself at a later clock.
+
+If $C\le i$ and $x<10C+1000$, put $x=10C+z$, $i=C+t$, $t\le2$.
+Propagate a lower bound for $z$ from 0. At each local clock round it up to the residue prescribed by the phase, take the minimum
+of $F$ over all larger values in this residue class, and add $6-s(t)$. The check \texttt{fast} shows that $z\ge1000$ occurs by $t=102$. At $t=100,101$ we use
+$s(C+t)\le s(C)+s(t)$, which can only increase $z$, by a multiple of 9.
+
+In the other cases there is a multiple $D$ of 100 with $i<D\le x/10$. Choose $B$ by Lemma
+\ref{choose} applied to $i$ and $\fl{x/10}$. If the next height is at least
+$10B$, the clock has advanced and we continue. Otherwise use \eqref{two}
+with the clock boundary $B$ and the height boundary $10B$. As $s(10B-1)=s(B-1)+9$ and
+$s(B-1)=s(B)-1+9m$, both inequalities in \eqref{two} hold, and $s(x)\ge s(B)$. So $10B$ is attained
+by clock $B+2$. The iteration ends when $C\ge T$.
+\end{proof}
+
+\begin{lem}\label{ten}
+An exact recursion of coefficient $c\ge10$ that starts at a clock $i\le11$ from any $x\ge0$ reaches
+$10T$ by clock $T$, for every multiple $T>0$ of 1000. This also holds for $T=100$ if $i\le4$.
+There is no condition on the phase.
+\end{lem}
+\begin{proof}
+We first consider a state with $x\ge10i$. If $\fl{i/100}=\fl{x/1000}$, then the next state satisfies $x'\ge10(i+1)$, by
+the check \texttt{fast} of all $0\le i<100$, $10i\le x<1000$. Otherwise let $B$ be the boundary of
+Lemma \ref{choose} for $i$ and $\fl{x/10}$. If $B\ge T$ we are done. A fall below $10B$ leads
+to deficits with
+\[
+ r'\le F(r)-19-s(j)\ \text{ before clock }B,\qquad
+ r'\le F(r)-9m-18+s(u)\ \text{ at }B+u .
+\]
+The bounds in the proof of Theorem \ref{climb} apply, so $10B$ is attained again by clock
+$B+t$ with $t\le3$ for $m=2$, $t\le4$ for $m=3$ and $t\le11$ otherwise.
+
+It remains to regain $x\ge10i$ from $x\ge10B$ at clock $B+t$. In coordinates relative to $B$ and $10B$ this is
+the original recursion. A lower bound started at zero reaches ten times the clock by local clock 42 if $t\le4$ and by
+132 if $t\le11$ (check \texttt{fast}). There is room for this without a carry: $B+100\le T$ always, and if $m\ge3$ then $B$ is a multiple of 1000 and
+$B+1000\le T$. The same calculation with $B=0$ starts the argument.
+\end{proof}
+
+\subsection{Coefficient five}
+\begin{prop}\label{early}
+Consider an exact unit recursion of coefficient 5.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] If it starts at a clock $i\le2$ from any $x\ge0$, it reaches $10^d$ by clock $3\cdot10^{d-1}$ for
+every $d\ge4$.
+\item[\textup{(b)}] Let $m$ be large and $R=10^m$. If it starts at clock 0 from $x\ge R-10(m+2)$, it
+reaches $90R$ by clock $20R$.
+\end{enumerate}
+The heights stay nonnegative until then.
+\end{prop}
+\begin{proof}
+For $d=4$ advance to clock 2 and propagate a lower bound as in Lemma \ref{six}. In the order of the phases
+$q=1,2,4,5,7,8$ at clock 2, the value $10^4$ is reached at clocks at most $1315,1334,1313,1347,1352,1267$
+(check \texttt{fast}).
+
+Let $R=10^m$, $m\ge3$. We write $(C,B)$ for the statement that height $BR$ has been attained by clock $CR$.
+Two tools link such statements.
+
+\lead{Restart after $(C,B)$}
+For $(C,B)=(3,10),(11,20),(14,30),(1,10),(4,20)$ suppose $BR$ is attained at a clock in $[C'R,CR]$, where $C'$ is the largest multiple
+of 10 below $C$. The conditions for \eqref{two} hold at coefficient 5 for the
+boundaries $CR$, $BR$, as one sees from the digit sums of $C-1$, $C$ and $B-1$. Hence there is a clock $CR+t$, $t\le2$, with
+$x\ge BR$. Subtracting $CR$ and $BR$ gives a recursion of coefficient $5+s(B)-s(C)$, which is
+3 for $(3,10)$, $(14,30)$, $(4,20)$, and 5 for $(11,20)$, $(1,10)$. It is exact as long as the leading digits do not carry.
+
+\lead{Retention}
+Let $(C,B)=(10,17),(20,36),(10,26)$ and suppose $BR$ is attained at a clock in
+$[(C-7)R,CR]$. Since $s(C-1)=s(B-1)+2$, the deficits from $BR$ satisfy
+$r'\le F(r)-3-s(j)$, with first values at most $9m+4$. So they are at most
+$\R_{-2}(9(m+1))<R$ and $x_{CR}\ge(B-1)R$.
+
+\lead{Proof of (a)}
+Assume the claim for $d-1=m+1$. It gives $(3,10)$. After the restart, Theorem \ref{climb} at coefficient 3 with
+$E=7R$ gives $(10,17)$, and retention gives $x\ge16R$ at clock $10R$. Subtract $11R$ from this height. The
+coefficient on the clock from $10R$ is $5+2-1=6$, so Lemma \ref{six} with
+$10T=9R$ gives $(11,20)$. Restart and apply the claim for $d-1$ to obtain $(14,30)$. Restart and apply Theorem \ref{climb}
+at coefficient 3 with $E=6R$ to obtain $(20,36)$. Retention gives $35R$ at clock $20R$. Over $30R$ the coefficient is
+$5+3-2=6$, and Lemma \ref{six} with $10T=70R$ gives $100R$ by clock $27R+2$. This proves (a) for $d=m+2$.
+
+\lead{Proof of (b)}
+Below $R$ the deficit is at most $10(m+2)$, and one step reduces it by at least $8m$ for large $m$.
+So $x\ge R$ occurs by clock 2. The excess over $R$ has coefficient 6, and Lemma \ref{six} with $10T=9R$ gives
+$(1,10)$. Restart and apply (a) with $d=m+1$ to obtain $(4,20)$. Restart and apply Theorem \ref{climb} with $E=6R$ to obtain
+$(10,26)$. Retention gives $25R$ at clock $10R$, and over $20R$ the coefficient is $5+2-1=6$. Lemma \ref{six}
+with $10T=80R$ gives $100R$ by clock $18R+2$.
+\end{proof}
+
+\section{A toll on ascending tracks}\label{toll}
+\subsection{Good cells}
+Put $r=\frac78$, $w(n)=r^{s(n)}$ and
+\[
+ \Lambda=\sum_{d=0}^9r^d=5.895\dots,\qquad\text{so that}\qquad \sum_{n<10^k}w(n)=\Lambda^k .
+\]
+Divide the heights into cells $[10^4A,10^4(A+1))$. The cell $A$ is \emph{good} if
+\begin{equation}\label{good}
+ F(v)\le10^4A+s(A)+72\qquad\text{for all }v<10^4A .
+\end{equation}
+
+\begin{lem}\label{goodweight}
+The good cells $A<10^k$ have total weight at least $\frac{999}{1000}\Lambda^k$. If $k\ge40$ and $p<10^4$, the good cells
+$p10^k+x$ with $10^{k-12}\le x<10^k$ have total weight at least $\frac{998}{1000}w(p)\Lambda^k$.
+\end{lem}
+\begin{proof}
+Let $v<10^4A$ and let $l$ be the highest position where $\fl{v/10^4}$ and $A$ differ. Write $x=A\bmod10^l$. Then
+$v<10^4(A-x)$ and $s(v)\le s(A)-s(x)-1+9l+36$. So \eqref{good} can only fail for $v$ if
+\[
+ 10^4x+s(x)<9l-38 .
+\]
+For $l\le4$ this is impossible. For $l\ge5$ there are at most
+$1+l/1000$ such residues $x$ modulo $10^l$. The total weight of the bad cells is at most
+$\Lambda^k\sum_{l\ge5}(1+l/1000)\Lambda^{-l}<\Lambda^k/1000$. For the second assertion the
+levels $l\ge k$ cannot fail since $x\ge10^{k-12}$ and $l<k+4$. The weight with $x<10^{k-12}$ is
+$\Lambda^{k-12}w(p)$, and $\frac1{1000}+\Lambda^{-12}<\frac2{1000}$.
+\end{proof}
+
+\begin{prop}[Toll]\label{price}
+Let $c\le5$ and consider a unit track of coefficient $c$ with $x_i<10^4A_0$ and $x_j\ge10^4A_1$. Then
+\begin{equation}\label{tolleq}
+ 2\,108\,000\sum_{\substack{A_0\le A<A_1\\A\text{ good}}}w(A)\ \le\ 10\,004\,r^{5-c}\sum_{t=i}^{j-1}w(t).
+\end{equation}
+\end{prop}
+\begin{proof}
+Every step at clock $t$ pays $5000\,r^{5-c}w(t)$ for the cell containing its input and the same amount for the
+cell containing its output. Let $A$ be a good cell with $A_0\le A<A_1$. Consider the first height at least $10^4(A+1)$, and the
+last height below $10^4A$ before it. If they are not consecutive, the track enters $A$, stays in it and
+leaves it upwards. We show that it pays at least $2\,108\,000\,w(A)$ for $A$ in this time.
+
+Write $x=10^4A+z$, $t=100J+t'$ and $b=c+s(A)-s(J)$. The local coefficient is $v=b-s(t')$, and one payment
+equals $5000\,r^{5-v}w(A)$. We round this down to $\fl{5000r^{5-v}}w(A)$. The entry height is at most $72+v$ by \eqref{good}.
+For $v\ge51$ a single payment is sufficient. For $b\ge69$ this is the case
+at every clock of the hundred, and for $b\le-36$ the height cannot increase. For $-35\le b\le68$ the check
+\texttt{cells} considers all six phases. It divides $[0,10^4)$ into bins of
+width 24 and computes for each bin a lower bound for the payment needed to reach it or a higher bin, over any number of
+hundreds with arbitrary values of $b$. A step replaces $z$ by the maximum of
+$F(y)+v$ over $y\le z$ in the residue class of the phase. Entries at every clock and exits after any number of clocks are included. No exit is
+possible with a payment below $2\,108\,000$.
+
+If the two heights are consecutive, the cell is skipped by one step. Let $A_1'<\dots<A_n'$ be the good cells skipped by the step at
+clock $t$. By \eqref{good} for $A=A'_{n+1-k}$ we get $s(A)-s(t)\ge10^4k-72-c$. Thus the sum of
+$2\,108\,000\,w(A)$ over these cells is at most
+\[
+ 2\,108\,000\,r^{5-c}w(t)\sum_{k\ge1}r^{10^4k-77}<4\,r^{5-c}w(t).
+\]
+Adding all payments proves \eqref{tolleq}.
+\end{proof}
+
+\subsection{Coefficient two}
+\begin{cor}\label{slow}
+Let $k\ge8$. A unit track of coefficient 2 with entry height at most $10^{k-3}$ stays below
+$10^k$ up to clock $101\cdot10^{k-3}$. Up to clock $10^k$ it stays below $2\cdot10^k$, and
+\[
+ x_{10^k}\le10^k+\delta_k,\qquad \delta_8=240,\quad\delta_k=10^{k-4}\ (k\ge9).
+\]
+\end{cor}
+\begin{proof}
+Suppose $10^k$ is reached by clock $101\cdot10^{k-3}$. Apply \eqref{tolleq} with $A_0=10^{k-6}$ and $A_1=10^{k-4}$. The good cells
+have weight at least $(\frac{999}{1000}-\Lambda^{-2})\Lambda^{k-4}$, and the clocks have weight at most
+$(\Lambda^2+r)\Lambda^{k-3}$. This contradicts the inequality
+\[
+ 2\,108\,000\bigl(\tfrac{999}{1000}-\Lambda^{-2}\bigr)>10\,004\,r^3\Lambda^3(1+r\Lambda^{-2})
+\]
+(check \texttt{weights}). Every later word of length $10^{k-3}$ has a prefix between 101 and 999, of digit sum at least 2. So
+the excess over $10^k$ is calm there. Its fresh entries are at most $9k$. Apply Corollary
+\ref{words} with the bounds 1330 and 240 for $k\le26$, and with $p=\fl{(k-13)/2}$ for $k\ge27$.
+\end{proof}
+
+\subsection{Coefficients three, four and five}
+Let $k$ be large, $h=k+8$, $P=10^h$. We measure heights in units $\pi=10^{k+4}=P/10^4$ and clocks in units
+$\tau=10^{k+3}=P/10^5$. Let
+\[
+ E(k,c)=10^{k-4c-1},\qquad M(q)=\sum_{0\le n<q}w(n).
+\]
+For integers $X\le10^4$, $T\le10^5$ let $\mathcal B_c^k(X,T)$ be the assertion that every unit track of
+coefficient $c$, entering at any clock with height at most $X_0\pi+E(k,c)$, has
+\[
+ x_t\le X\pi+E(k,c)\qquad\text{at all clocks }t\le T\tau .
+\]
+Here $X_0=0$ for $c=3,4$ and $X_0=61$ for $c=5$. Trivially $\mathcal B^k_c(X_0,0)$ holds.
+
+\begin{lem}\label{steps}
+Suppose $\mathcal B_c^k(X,T)$ holds, $X_0\le X<Y\le10^4$ and $k$ is large.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] Let $T\le Z<10^5$ and
+\begin{equation}\label{rate}
+ M(Z)-M(T)+\Lambda^{-12}<\frac{2108\cdot998}{10004}\,\frac{r^{c-5}}{\Lambda^3}\bigl(M(Y)-M(X)\bigr).
+\end{equation}
+Then these tracks stay below $Y\pi$ up to clock $Z\tau+10^{k-9}$. If $U>Z$ and
+\begin{equation}\label{waitcond}
+ s(Z)+2\ge s(Y)+c,\qquad s(q)+1\ge s(Y)+c\quad(Z<q<U),
+\end{equation}
+then $\mathcal B^k_c(Y,U)$ holds. For $U\le Z$ it holds without \eqref{waitcond}.
+\item[\textup{(b)}] Let $c\ge4$, $V=\fl{T/10}$, $U=10(V+Y-X)\le10^5$, and $s(V+j)=s(X+j)+1$ for $0\le j<Y-X$. If
+$\mathcal B^{k-4}_{c-1}(10^4,10^5)$ holds, then $\mathcal B_c^k(Y,U)$ holds.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+(a) At clock $T\tau$, or at a later entry, the height is at most $X\pi+E(k,c)<10^4(X10^k+10^{k-12})$. To reach $Y\pi$ the track must
+pass the good cells of Lemma \ref{goodweight} for $X\le p<Y$, except those below the
+trimming at $X$. These have weight at least $\frac{998}{1000}\Lambda^k(M(Y)-M(X))$. The clocks up to $Z\tau+10^{k-9}$ have weight at most
+\[
+ \Lambda^{k+3}(M(Z)-M(T))+\Lambda^{k-9}.
+\]
+So \eqref{tolleq} contradicts \eqref{rate}. After clock $Z\tau+10^{k-9}$ consider words of length
+$10^{k-9}$. Their prefixes have digit sum at least $s(Z)+1$ before clock $(Z+1)\tau$, and at least $s(q)$ for $q\tau\le t<(q+1)\tau$. By
+\eqref{waitcond} the excess over $Y\pi$ is calm, with fresh entries at most $9h+c$. Corollary \ref{words} with
+$p=\fl{(k-19)/2}$ bounds it by $2\cdot10^{p+4}\le E(k,c)$ for large $k$.
+
+(b) For $0\le j<Y-X$ subtract $(X+j)\pi$ from the height on the word of clocks
+$[(V+j)10\tau,(V+j+1)10\tau)$. The coefficient becomes $c-1$. The length $10\tau=\pi=10^{k+4}$ of the
+word corresponds to the scale $k-4$, and $E(k-4,c-1)=E(k,c)$. So the assumption applies on each word to every excess
+with entry at most $E(k,c)$, and gives a height at most $(X+j+1)\pi+E(k,c)$ on it. This is the required entry condition for the next word.
+Fresh entries are at most $9h+c$.
+\end{proof}
+
+\begin{prop}\label{routes}
+For large $h$ put $A=10^{\fl{h/2}}$. Unit tracks entering at any clock have the following bounds.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] At coefficient 3 and entry height at most $A$, they stay below $P$ through clock $0.201P$.
+\item[\textup{(b)}] At coefficient 4 and entry height at most $A$, they stay below $P$ through clock $0.201P$.
+\item[\textup{(c)}] At coefficient 5 and entry height at most $0.0061P$, they stay below $0.9P$ through clock $0.20001P$.
+\end{enumerate}
+\end{prop}
+\begin{proof}
+The tables in Appendix \ref{appendix} list pairs $(Y,U)$ starting after $(X_0,0)$, with $Z$ or with the letter t
+for a step (b) of Lemma \ref{steps}. All hypotheses are verified with exact rational
+arithmetic by the check \texttt{routes}. The routes at coefficients 3 and 4 end at $(10^4,10^5)$. They are used in this order for the steps (b)
+of the next route. The third step at coefficient 3 has $Z=20179$ and $Y=10^4$, which gives (a). The step $(4010,20120)$ at coefficient 4
+gives (b). The route at coefficient 5 ends at $(6404,20001)$, which gives (c). Finally $A\le E(h-8,4)$ for large $h$.
+\end{proof}
+
+\section{Rows of a block}\label{rows}
+\subsection{Signed heights}
+Let $P=10^h$, $H=9h$, and consider the local map $T_{P-H-c}$ on a block $[0,P^2)$, where $c\in\Z$ is
+bounded. Write a position as
+\begin{equation}\label{row}
+ Z=(i+1)P-1-w,\qquad 0\le i<P,\quad -P\le w<P .
+\end{equation}
+Initially $i=0$, $w=P-1-u$ for a start $0\le u<2P$. Put
+\begin{equation}\label{signed}
+ W=\begin{cases}
+ F(w)+c-s(i),&w\ge0,\\
+ w+H+c-s(-1-w)-s(i+1),&w<0 .
+ \end{cases}
+\end{equation}
+Splitting $Z$ into its row number and suffix gives $T_{P-H-c}(Z)=(i+2)P-1-W$ in both cases. If $W<P$ we \emph{advance} to $(i+1,W)$. If $W\ge P$ we
+\emph{repeat} row $i$ with the height $W-P$. The phase $i+1-c-w$ modulo 9 is the shifted residue of $Z$.
+So it doubles at every step, including repetitions. As long as the height is nonnegative and no row repeats, it is an exact track of coefficient $c$.
+
+\begin{lem}\label{rowfacts}
+Let $h$ be large, and let $y=-1-w\le H+10$ hold initially if $w<0$.
+\begin{enumerate}\itemsep0pt
+\item[\textup{(a)}] Negative heights satisfy $y=-1-w\le10h$. A height that becomes nonnegative from below is less than $H+c$, and so is a
+height after a repetition. Repetitions occur only from $w\ge0$, and never twice in a row.
+\item[\textup{(b)}] If $w<0$ on a row $i<P-2$ and $s(i+1)+s(i+2)\le50$, the height is nonnegative on row $i+1$, or
+it is at least $7h$ on row $i+2$.
+\item[\textup{(c)}] The first position beyond the block is $P^2+v$ with $v=y\le10h$ if $w<0$ on row $P-1$. Otherwise
+$v=P-1-w_P$, where $w_P\ge c-H$ is the output of row $P-1$.
+\item[\textup{(d)}] Suppose $w\ge J$ on some row, where $81h\le J\le P$ and $s(P-J)\le17$, and no row repeats from then on to a row $i\le P$. Then
+$w_i\ge J-10h$.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For $w<0$ and $i\le P-2$ formula \eqref{signed} reads $y'=F(y)-c-s(P-2-i)$, while a nonnegative height gives $y'\le s(i)-c-1$. Lemma
+\ref{poly}(c) gives the first part of (a). The rest of (a) is immediate from \eqref{signed}. In (b) the digit
+sums of $y$ and its successor are $O(\log h)$. So the first step gives $w'\ge-h-O(\log h)$, and if this is negative the next one adds at least
+$9h-O(\log h)$. For (c) insert $i=P-1$ or $P$ into \eqref{row}. In (d) let $z=J-1-w\ge0$. As
+$P-1-w=(P-J)+z$, we have $s(w)\ge H-s(P-J)-s(z)$. With $s(i)=H-s(P-1-i)$ we get
+\[
+ z'\le F(z)+s(P-J)-c-s(P-1-i),
+\]
+with first values at most $H-c-1$. Again Lemma \ref{poly}(c) applies.
+\end{proof}
+
+\subsection{A restart at coefficient three}
+\begin{prop}\label{restart}
+Let $c=3$ and $h$ be large. If $w\ge0$ on a row $i\le P/100$ and the phase is a unit, then some row
+in $[i,P)$ repeats.
+\end{prop}
+\begin{proof}
+Put $m=h-2$, $R=10^m$, $T=100R=P$ and $X=T+w$. The signed rule before a repetition is the case $\eta=1$ of
+\begin{equation}\label{eta}
+ X'=X+s(X)+2+\eps-s(i+\eps),\qquad \eps=\begin{cases}\eta,&X<T,\\0,&X\ge T.\end{cases}
+\end{equation}
+Consider the following claim for $m\ge2$ and $\eta\in\{0,1\}$. From $X\ge T$ on a
+clock $i\le R$ with $3\nmid i-1-X$, the recursion \eqref{eta} reaches $2T$ by clock $T$. For $\eta=1$ this proves the
+proposition. We use induction on $m$.
+
+\lead{Up to clock $R$}
+Let $y=T-1-X$ when $X<T$. Since $s(i+\eps)\le s(i)+\eps$ we have $y'\le F(y)-20-s(j)$ at clock $i=R-1-j$, with first
+values at most $9m-4-s(j)$. At clock $R+u$ we have $y'\le F(y)-9m-19+s(u)$. The bounds from the proof of Theorem
+\ref{climb} show that $w=X-T\ge0$ at some clock $R+t$ with $t\le11$, and $t\le1$ if $m=2$.
+
+\lead{The case $m=2$}
+Here $w$ has coefficient 3 and the clock is 100 or 101. Propagate the least possible height
+from zero as in Lemma \ref{six}. The check \texttt{restart} shows that for each of the 12 initial clocks and phases it
+reaches the next multiple of 100 beyond its clock by clock 339, without a negative height. Theorem \ref{climb}(d) finishes the proof with $E=10^4$.
+
+\lead{The case $m\ge3$, first part}
+At clock $R+t$ the clock prefix $R$ lowers the coefficient of $w\ge0$ from 3 to 2. The check \texttt{restart} follows
+all unit heights $0\le w<100$ with $t\le11$. A negative $w$ is followed by
+\[
+ w'=w+9(m+2)+1+\eta-s(-1-w)-s(t+\eta)\ge0 .
+\]
+The height 100 is reached by local clock 100. For $m\ge13$ it is reached
+immediately after a negative $w$. By Theorem \ref{climb}(d) at coefficient 2 with $E=9R$ the height reaches $9R$ by clock $10R$.
+
+\lead{Second part}
+Let $y=9R-1-w$ be a deficit from $9R$. Until clock $10R$ it satisfies
+$y'=F(y)-2-s(j)$ with first values at most $9m-4-s(j)$. At clock $10R+u$ it satisfies $y'=F(y)-9m-10+s(u)$. For $m\ge4$ the
+proof of Theorem \ref{climb} gives $w\ge9R$ at a clock $10R+t$ with $t\le11$. For $m=3$ the bound 58 on $y$ remains valid for
+repeated words of length 1000, and $s(y)\le14$ for $y\le58$. So we may take $t\le4$. The excess over $9R$ has
+coefficient $3+9-1=11$ on the clock from $10R$. Lemma \ref{ten} with target clock $R/10$ gives $w\ge10R$ by clock $10R+R/10$.
+
+\lead{Third part}
+On the clock from $10R$ the height $w\ge10R=10^{(m-1)+2}$ has coefficient 2. This is \eqref{eta} with $\eta=0$ at $m-1$. The
+clock is at most $10^{m-1}$. By induction $w$ reaches $20R$ by clock $20R$. Theorem \ref{climb}(d) at coefficient 3 now gives
+$w\ge T$ by clock $T$, that is $X\ge2T$.
+\end{proof}
+
+\section{The unit cycle}\label{unitcycle}
+\subsection{Placement}
+Let $\ell\ge5$ be an integer with $18\cdot10^\ell-45>e$, and put
+\[
+ W=9\cdot10^\ell,\qquad d=2W-45,\qquad C=10^{10^\ell-1}-1 .
+\]
+Define $n,b,a,h$ successively by
+\begin{equation}\label{tower}
+ 9n=C\,10^{\ell+5}+378,\quad 9b=4\cdot10^n+68,\quad 9a=2\cdot10^b+160,\quad 9h=10^a+206 .
+\end{equation}
+The right-hand sides are divisible by 9. We use $P=10^h$, $H=9h$, $B=P^2$. As $9\mid d$, there is an integer $\tau$ with
+$d+9\tau+H+2=P+1$, and $\tau>0$. Let $N$ be the number consisting of $d-e$ digits 1 and
+\[
+ M=N10^\tau-1 .
+\]
+Then $e+s(M+1)=d$ and $e+s(M-j)=P-H-2-j$ for $0\le j\le4$. So on the
+blocks $[qB,(q+1)B)$ with $q=M-3,M-2,M-1,M$ the map $T_e$ is the local map of Section \ref{rows} with coefficients
+\[
+ c=5,4,3,2 .
+\]
+All these quantities tend to infinity with $\ell$. Consider a permitted unit start below $(M-4)B$. Numbers below $MB$
+have at most $d-e+\tau+2h$ digits, so a step is shorter than $B$ and the orbit enters the block of prefix $M-4$. The
+local drift there is $P-H-6$ and the digit sum of a suffix is at most $2H$. Hence the orbit enters the block $M-3$ at an offset
+\begin{equation}\label{firstentry}
+ 0\le u\le P+H .
+\end{equation}
+In the next two subsections we determine what happens in the last block. Then we follow the orbit through the first three.
+
+\subsection{The last block}
+Here $c=2$. We assume that the entry offset satisfies
+\begin{equation}\label{input2}
+ u\le10h\qquad\text{or}\qquad P\le u+10^{\fl{h/2}} .
+\end{equation}
+\begin{lem}\label{window}
+Let $I=P-10^4$. The orbit has height $w_I$ with $I-225\le w_I\le I$ on row $I$.
+\end{lem}
+\begin{proof}
+\lead{Start}
+If $u\le10h$, the first output is $W=P+9h+1-u-s(u)$. If it is less than $P$, the next output is at least $P$, since the
+new deficit $P-1-w$ is $u+s(u)-9h-2\le2h$. So row 0 or row 1 repeats and leaves a nonnegative height below $H+2$. In the second case of
+\eqref{input2} the height is nonnegative on row 0 or row 1, or at least 10 on row 2, by Lemma \ref{rowfacts}(b). Hence there is a nonnegative height
+at most $10^{h-4}$ on a row $i\le2$ to which Theorem \ref{climb} applies.
+
+\lead{Upper bound}
+We show that the resulting track stays below $P$ and is at most $I$ at clock $I$. For $k=h-1,h-2,\dots,8$ in turn and
+$a=0,\dots,8$ take the word of length $10^k$ that starts at
+\[
+ O=P-10^{k+1}+a10^k,
+\]
+and subtract $O$ from the clock and from the height. The coefficient is still 2. The entry height is at most $10^{k-3}$ for the first word and by
+Corollary \ref{slow} for each following one. Fresh entries over $O$ are at most $9(k+1)+1$ by \eqref{fresh}, because the
+clock has $h-k-1$ leading nines. Corollary \ref{slow} also gives heights below $O+2\cdot10^k\le P$. At clock $P-10^8$ we
+have $x\le P-10^8+240$. Continue with 9999 words of length $10^4$ up to clock $I$. The check \texttt{upper} propagates the entry height 240 through one such word at
+coefficient 2. The peak is at most 19\,999 and the end value at most $10^4$. So $x_I\le I$, and all heights remain below $P$.
+
+\lead{Lower bound}
+By Theorem \ref{climb} with $E=I$ the height $I$ is attained by clock $I$. Let $z=I-1-x\ge0$ be a later deficit.
+From $P-1-x=10^4+z$ we get $s(x)\ge9h-1-s(z)$. Hence $z'\le F(z)-1-s(P-1-t)$ at clock $t$. An input in $[I,P)$ has
+digit sum at least $9h-36$, so first deficits are at most 33. Now $\R_{-1}(100)\le224$ gives the claim.
+\end{proof}
+
+\begin{prop}\label{terminal}
+Every unit orbit that enters the last block at an offset \eqref{input2} visits the point
+\[
+ (M+1)B+A_\ell+1559W+8893,\qquad A_\ell=10^a+2\cdot10^b+4\cdot10^n+C10^{\ell+5}.
+\]
+\end{prop}
+\begin{proof}
+\lead{The last $10^4$ rows}
+On row $I+j$ write the height as $I+v$. By \eqref{digits} we have
+\[
+ v'=v+2-s(j)+\begin{cases}s(v),&v\ge0,\\35-s(-1-v),&v<0,\end{cases}
+\]
+until $v\ge10^4$, which means a repetition of the row. The unit condition at $j=0$ is $3\nmid v+1$. The check \texttt{terminal}
+runs all 246 such integers $-325\le v\le44$, which include those allowed by Lemma \ref{window}. Each path repeats a row. If $P-1-t$ is
+the row and $w$ the height after the repetition, then $(t,w)$ is one of
+\begin{equation}\label{marks}
+ (672,0),\ (742,3),\ (744,10),\ (746,16),\ (747,3),\ (762,6).
+\end{equation}
+
+\lead{Coordinates after a mark}
+The step from the mark leads to $(P-m)P+y$ with
+\[
+ m=t-1,\qquad y=9h-3-w-s(w)-s(t).
+\]
+From then on a step with $m\ge1$ and $0\le y<P$ replaces $(m,y)$ by
+$(m-1,\ F(y)-2-s(m-1))$. At $m=0$ the orbit is at offset $y$ of the block of prefix $M+1$, where the local drift is $d$. Set
+\[
+ X_1=10^a,\quad X_2=X_1+2\cdot10^b,\quad X_3=X_2+4\cdot10^n,\quad A_\ell=X_3+C10^{\ell+5}.
+\]
+They have digit sums $1$, $3$, $7$ and $W-2$. By \eqref{tower}, $y=X_1+z$ initially with $z=203-w-s(w)-s(t)$. While $z\ge0$ at the
+reference $X_\nu$ we have
+\[
+ z'=F(z)+s(X_\nu)-2-s(m-1).
+\]
+If $z<0$, the next point is described at the following reference $X_{\nu+1}$ (or $A_\ell$ for $\nu=3$). By complementing the digits
+below $X_\nu$ and using \eqref{tower} we get
+\[
+ z'=z+K_\nu+s(X_\nu)-3-s(-1-z)-s(m-1),\qquad K_\nu=160,68,378 .
+\]
+At the reference $A_\ell$ write $y=A_\ell+iW+z$, starting with $i=0$. For $0\le i\le2000$ and $0\le z<10^5$ the digits of the three terms
+do not overlap, so
+\[
+ s(y)=W-2+s(9i)+s(z).
+\]
+A step with $m\ge1$ replaces $(i,z)$ by $(i+1,\ F(z)+s(9i)-4-s(m-1))$. In the block of prefix $M+1$ a step
+replaces it by $(i+3,\ F(z)+s(9i)-47)$, since $d=2W-45$.
+
+\lead{The common point}
+For each mark the next table lists $(m,z)$ immediately before each change of reference. The last two columns contain the number $u$ of full rows
+that remain after the third change and the number $k$ of steps to be taken in the last block.
+\begin{center}
+\begin{tabular}{cccccc}
+\toprule
+$(t,w)$&$X_1$&$X_2$&$X_3$&$u$&$k$\\
+\midrule
+$(672,0)$&$(641,-4)$&$(588,-16)$&$(582,-8)$&581&326\\
+$(742,3)$&$(692,-7)$&$(675,-1)$&$(663,-8)$&662&299\\
+$(744,10)$&$(694,-5)$&$(679,-3)$&$(669,-5)$&668&297\\
+$(746,16)$&$(713,-1)$&$(686,-17)$&$(678,-14)$&677&294\\
+$(747,3)$&$(697,-13)$&$(679,-15)$&$(675,-2)$&674&295\\
+$(762,6)$&$(738,-5)$&$(689,-6)$&$(684,-2)$&683&292\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row $u+3k=1559$. The check \texttt{terminal} carries out all steps, verifies $0\le z<10^5$ after the third change, and finds $z=8893$ at $i=1559$ in all six cases.
+\end{proof}
+The choice of three references has a simple reason. Before the end of the block the coordinate $i$ grows by one per step, afterwards by three. So the six values of $u$ must agree modulo 3.
+
+\subsection{Late repetitions}
+In the remaining blocks we write $A=10^{\fl{h/2}}$, $Q=P/10$, $R=P/100$, $L=P/1000$.
+\begin{lem}\label{late}
+Let $c=2+\beta$ with $1\le\beta\le3$. If a unit orbit in the block of coefficient $c$ repeats a row $i\ge\beta Q+P/10^8$, its exit
+offset satisfies $v\le10h$ or $P\le v+A$.
+\end{lem}
+\begin{proof}
+Divide the rows into words of length $10^{h-8}$. From this repetition on every prefix $a<10^8$ satisfies $a\ge\beta10^7+1$ and thus $s(a)\ge\beta+1$. So
+every nonnegative portion is calm on these words. Its entry heights are at most $H+5$. Corollary \ref{words} with
+$p=\fl{h/2}-9$ keeps it below $A$. So no further row repeats, and Lemma \ref{rowfacts}(c) gives the claim.
+\end{proof}
+
+\subsection{Coefficient three}
+\begin{prop}\label{three}
+Let $c=3$ and let the entry offset of a unit orbit satisfy $u\le Q+10h$ or $P\le u+A$. Then its exit offset satisfies
+$v\le10h$ or $P\le v+A$.
+\end{prop}
+\begin{proof}
+Let $u\le Q+10h$. The initial height is at least $9Q-1-10h$. A deficit from $9Q$ decreases by at least $8h$ per step on
+rows 0 and 1, so the height reaches $9Q$ by clock 2. The excess over $9Q$ has coefficient 12. By Lemma \ref{ten} it
+reaches $Q$ by clock $R$. So a row $i<R$ repeats, with a height at most $H+2$ afterwards. By Proposition
+\ref{restart} another repetition follows.
+
+Let $P\le u+A$. Then the initial height is at most $A$. There is a nonnegative height on row 0 or 1, or on row 2, to which Theorem \ref{climb}
+applies with $E=P$. So a repetition occurs.
+
+In both cases consider the last mentioned repetition. The nonnegative portion that leads to it enters at a height at most $A$. By
+Proposition \ref{routes}(a) its row exceeds $Q+P/10^8$. Apply Lemma \ref{late}.
+\end{proof}
+
+\subsection{Coefficient four}
+\begin{prop}\label{four}
+Let $c=4$ and let the entry offset of a unit orbit satisfy $u\le3Q+10h$ or $P\le u+A$. Then its exit offset satisfies
+$v\le Q+10h$ or $P\le v+A$.
+\end{prop}
+\begin{proof}
+In the first case the initial height exceeds $6Q$, and the excess over $6Q$ is less than $4Q$. It has
+coefficient 10, since $s(6Q+x)=6+s(x)$ for $x<4Q$. Lemma \ref{ten} gives the excess $4Q$ by clock $4R$, so a row before $Q$ repeats. All later nonnegative
+portions enter at heights at most $H+4$. In the second case all nonnegative portions up to the first repetition enter at heights at most $A$. By Proposition \ref{routes}(b) there is in both cases no
+repetition on a row in $[Q,2Q+P/10^8)$.
+
+If a later row repeats, apply Lemma \ref{late}. Otherwise consider the clock from $Q$, where the coefficient is 3. By Lemma \ref{rowfacts}(b)
+there is a nonnegative height by local clock 2. Theorem \ref{climb} with $E=9Q$ gives a
+height at least $9Q$ by clock $P$. Lemma \ref{rowfacts}(d) with $J=9Q$ gives $w_P\ge9Q-10h$. Hence $v\le Q+10h$.
+\end{proof}
+
+\subsection{Coefficient five}
+\begin{prop}\label{five}
+Let $c=5$ and $0\le u\le P+H$. The exit offset of a unit orbit satisfies $v\le3Q+10h$ or $P\le v+A$.
+\end{prop}
+\begin{proof}
+\lead{A low height}
+We show that on some row in $[Q,3Q)$ the signed height is at most $Q+0.0061P$. Let $w_Q$ be the first height
+on row $Q$. We claim that
+\begin{equation}\label{split}
+ w_Q\le Q+6.1L\qquad\text{or}\qquad w_Q\ge Q+R-10h .
+\end{equation}
+Consider the orbit after its last repetition before this visit of row $Q$, or from the beginning if there is none. If a
+height at least $Q+R$ occurs, the second alternative follows from
+Lemma \ref{rowfacts}(d), since $P-Q-R=89R$ has digit sum 17. Assume that it does not occur. On the rows $9R+t$, $0\le t<R$, consider the excess
+$x=w-(Q+5L)$, for which $0\le x<5L$. Then
+\[
+ s(9R+t)=9+s(t),\qquad s(Q+5L+x)=6+s(x).
+\]
+So $x$ is an exact unit track of coefficient 2 on the clock $t$. If $x_t\ge t$ held for some $t<L$, Theorem
+\ref{climb}(c) would give $x\ge5L$ by clock $5L$, contrary to our assumption. The value $x_t=t-1$ is excluded by the unit phase. So $x_t\le t-2$ for
+all $t<L$ where the excess is present. In particular it is absent at $t=0$ and all its entries are fresh, at most
+$9(h-3)+40$. Lemma \ref{lag}(a) gives $x_L\le L/4$ if it is present at $t=L$. Lemma
+\ref{gap} gives $x_R\le1.1L$, also for later entries. This proves \eqref{split}.
+
+In the first case of \eqref{split} we are done, since $6.1L=0.0061P$. In the second case consider the excess over $Q$ on the clock from $Q$. It has coefficient 5 and starts at
+$R-10h$ or higher. By Proposition \ref{early}(b), with $m=h-2$, it reaches $9Q$ by local clock $2Q$. So a row in $[Q,3Q)$ repeats, and its
+new height is at most $H+4$.
+
+\lead{Exclusion of repetitions}
+Suppose a row in $[3Q,3Q+P/10^8)$ repeats. Consider the excess over $Q$ since the last time it became nonnegative, or since the low height if this is later. On the
+clock from $Q$ it is a unit track of coefficient 5, and its entry height is at most $0.0061P$. For the repetition it has to
+reach $9Q$ by clock $2Q+P/10^8$. This contradicts Proposition \ref{routes}(c).
+
+\lead{Conclusion}
+If a later row repeats, apply Lemma \ref{late}. Otherwise use the clock from $3Q$, where the coefficient is 2. There is a
+nonnegative height on local clock 0 or 1, or a height at least 10 on local clock 2. Theorem \ref{climb} with $E=7Q$ and Lemma
+\ref{rowfacts}(d) with $J=7Q$ give $w_P\ge7Q-10h$, that is $v\le3Q+10h$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{units}]
+Let $x,y$ be permitted unit starts. For large $\ell$ both lie below $(M-4)B$. By \eqref{firstentry} and Propositions \ref{five}, \ref{four} and \ref{three}
+both orbits enter the block $M$ at an offset satisfying \eqref{input2}. The entry offsets are at most $P+H$ by Lemma \ref{rowfacts}(c). By Proposition \ref{terminal} both visit the same point.
+\end{proof}
+
+\section{Alignment of the residues 3 and 6}\label{align}
+From now on $h$ is a large integer without further restriction, and
+\[
+ A=10^h,\qquad H=9h,\qquad d=A-H-2 .
+\]
+We consider the map $T_d$ on $[0,100A^2)$. On the block $[jA^2,(j+1)A^2)$ the local drift is $d+s(j)$. For $j=9,10,11,12$ this is a block as in Section
+\ref{rows}, with $A$ in place of $P$, and
+\[
+ c=-7,\ 1,\ 0,\ -1 .
+\]
+For $K\ge1$ put
+\[
+ U(K)=10^{\fl{K/18}},\qquad \Omega(K)=10^{\fl{K/45}} .
+\]
+\begin{prop}\label{alignment}
+For all large $h$ the orbit under $T_d$ of every $x\le9A^2$ with $x+d\equiv3$ or $6\pmod9$ visits a position
+\begin{equation}\label{alignedpos}
+ 13A^2-tA+y,\qquad t=U(H),\quad |y|\le\Omega(H),\quad (-1)^t(y-t+3)\equiv3\pmod9 .
+\end{equation}
+\end{prop}
+In the coordinates \eqref{row} the type is
+\begin{equation}\label{type}
+ p\equiv(-1)^i(w-i+c-1)\pmod9 .
+\end{equation}
+An advance preserves $p$, a repetition exchanges 3 and 6. At the end of a block with $w<0$ on row $A-1$ the next prefix has a digit
+sum larger by one (for the last three blocks). This increase replaces the term $s(i+1)=s(A)=1$ in \eqref{signed}. So the output $(A,w)$
+of a block with coefficient $c$ is precisely the start $(0,w)$ of the next one with coefficient $c-1$, and $p$ is unchanged.
+At the start of each block $-1-w\le H+10$, so Lemma \ref{rowfacts} applies.
+
+\subsection{The first block}
+\begin{lem}\label{first}
+The orbit visits $10A^2+v$ with $0\le v\le A+H+6$ and $v\bmod9\in\{3,6\}$. If $v\equiv3\pmod9$, then $v\le10h$ or
+$v\ge A/10$.
+\end{lem}
+\begin{proof}
+A step from below $9A^2$ is at most $d+8+2H=A+H+6$, so the block $j=9$ is entered at an offset at most $A+H+6$. Its coefficient is $-7$. By
+Lemma \ref{rowfacts}(c) the exit offset is at most $A+H+6$. The next drift is divisible by 9, which gives the residues.
+
+Let $v\equiv3$ and $Q=A/10$. If $w<0$ on the last row, $v\le10h$. Otherwise $v=A-1-w_A$, and we may assume $w_A\ge7Q$.
+Consider the excess $x=w-7Q$ on its last uninterrupted portion. As long as $x<3Q$ it is an exact track of coefficient 0. At $i=A$ formula \eqref{type} gives
+$p=6$. The portion does not start on row 0. Otherwise $x_0\equiv7\pmod9$, so $x_0\ge1$, and Theorem \ref{exit}(a) gives $x\ge3Q$ by clock $3Q$, a repetition.
+So it starts later with a fresh height at most $9h\le9(h-1)+40$. For the same reason $x_i\le i$ on each row $i<Q$ with $i\equiv1\pmod{10}$.
+
+Use the clock $j=i+1$. As $s(j)=s(j-1)+1-9\kappa$, the heights form a track of coefficient 1 and type 3 on this clock. It satisfies $x<j$ for $j\equiv2\pmod{10}$, $j<Q$. If
+present there, $x_{Q-1}\le Q/4$ by Lemma \ref{lag}(b) with $n=h-1$. The next step adds at most $9h$. By
+Lemma \ref{gap}, on the original clock with type 6 and coefficient 0, we get $x_A\le1.1Q$. This also holds for portions starting after row $Q-1$. Hence
+$v\ge A-1-8.1Q\ge Q$.
+\end{proof}
+
+\subsection{Two sorting blocks}
+Put $b=\fl{h/10}$, $G=10^b$ and $J=10^{2b+10}$. We say that a height is small if $w\le G$. For large $h$
+\[
+ H+10\le G,\qquad 2\cdot10^{b+4}<\Omega(H),\qquad (H+10)(J+3)+G<A/10 .
+\]
+Nonnegative parts of heights increase by at most $H+1$ per step.
+
+\begin{lem}\label{stay}
+Suppose the type is 3 and the height is small on row $i$, and either $c\le0$ or $c=1$ and $i\ge J$. Then no further row of the block repeats, all
+heights are at most $2\cdot10^{b+4}$, and the last height $w_A$ is small.
+\end{lem}
+\begin{proof}
+Apply Corollary \ref{words} with words of length $J$ to the nonnegative portions. If $c=1$ all prefixes are nonzero. All entries are at most $H+1\le G$ by Lemma \ref{rowfacts}(a).
+\end{proof}
+
+\lead{Coefficient one}
+We show that at the end of the block $j=10$ the type is 6, or it is 3 and the height is small.
+
+First, a repetition that leaves type 6 is harmless. Either there is no further one and the type stays 6, or the
+next one occurs after more than $J$ steps, since the height has to grow from less than $H+1$ to $A$. After it the
+type is 3 and Lemma \ref{stay} applies.
+
+Let $v\equiv6$. Then $w=A-1-v$ and $p=3$ on row 0. By Lemma \ref{rowfacts}(b) there is a nonnegative height on some row $i\le2$. By \eqref{type}
+$w\equiv i+3(-1)^i$, which is 3, 7 or 5 modulo 9 for $i=0,1,2$. So $w\ge i$, and Theorem \ref{exit}(b) forces a repetition. It leaves type 6.
+
+Let $v\equiv3$. Then $p=6$, and on the first nonnegative row $i\le2$ we have $w\equiv6,4,8$ modulo 9. Theorem \ref{exit}(c) forces a repetition, which leaves
+type 3 and a small height. If $v\ge A/10$, this repetition occurs after more than $J$ steps, and Lemma \ref{stay} applies. If $v\le10h$, it
+occurs on row 0 or row 1, by the calculation in the proof of Lemma \ref{window} with $c=1$. The new height on this row satisfies
+$w\equiv i+3(-1)^i$, so $w\ge i$. Theorem \ref{exit}(b) forces another repetition, and it leaves type 6.
+
+\lead{Coefficient zero}
+We show that at the end of the block $j=11$ the type is 3 and the height is small. If this is the case at its beginning, apply Lemma
+\ref{stay}. Otherwise the type is 6. On row 0 or 1 a nonnegative height satisfies $w\equiv7$ or 5. If the first nonnegative height
+is on row 2, it is at least $7h$. So $w\ge i+1$ on some row $i\le2$, and Theorem \ref{exit}(a) forces a repetition. It leaves type 3 and a small
+height. Apply Lemma \ref{stay} again.
+
+\lead{Coefficient minus one}
+In the block $j=12$ the type is 3 and the initial height is small. By Lemma \ref{stay} no row repeats and all heights are at most
+$2\cdot10^{b+4}$. Put
+\[
+ t=A-1-i,\qquad y=-1-w .
+\]
+The position is $13A^2-tA+y$. Formula \eqref{type} becomes $(-1)^t(y-t+3)\equiv3$. We also have $-\Omega(H)\le y\le10h\le\Omega(H)$. This holds in particular for
+$t=U(H)$ and proves Proposition \ref{alignment}. From \eqref{signed} and $s(i)=H-s(t)$, $s(i+1)=H-s(t-1)$ we find that the step from $t$ to $t-1$ is
+\begin{equation}\label{lastrule}
+ y'=\begin{cases}
+ F(y)+1-s(t-1),&y\ge0,\\
+ y+H+1-s(-1-y)-s(t),&y<0.
+ \end{cases}\hfill\square
+\end{equation}
+
+\subsection{Reduction to a signed recurrence}
+For $K\in\N$ and $\eps\in\{0,1\}$ with $9\mid K+1-\eps$ consider for $t\ge1$ the maps
+\begin{equation}\label{signedrule}
+ L_t(y)=\begin{cases}
+ F(y)+1-s(t-1),&y\ge0,\\
+ y+K+1-s(-1-y)-s(t-1+\eps),&y<0,
+ \end{cases}
+\end{equation}
+and the condition
+\begin{equation}\label{signphase}
+ (-1)^t(y-t+3)\equiv3\pmod9 .
+\end{equation}
+If $y$ satisfies \eqref{signphase} at $t$, so does $L_t(y)$ at $t-1$. Let $\D_\eps(K)$ be the assertion that
+$L_1L_2\cdots L_{U(K)}$ takes a single value on all $|y|\le\Omega(K)$ satisfying \eqref{signphase} at $t=U(K)$.
+
+\begin{prop}\label{reduction}
+If $\D_1(9h)$ holds for arbitrarily large $h$, then Theorem \ref{pairs} is true.
+\end{prop}
+\begin{proof}
+Let $x,x'$ be permitted starts for $T_e$ with shifted residues in $\{3,6\}$. Choose a large $h$ with $\D_1(9h)$, $d>e$ and
+$x,x'<N$, where the decimal expansion of $N$ consists of $d-e$ digits 1 followed by $2h+2$ zeros. Below $N$ a step is at most $e+9(d-e+2h+2)\le9A^2$. So the orbits
+visit $N+u$, $N+u'$ with $u,u'\le9A^2$. On $[N,N+100A^2)$ the map $T_e$ acts as $T_d$ on the offsets, and the shifted residues
+$u+d$, $u'+d$ are 3 or 6. By Proposition \ref{alignment} and \eqref{lastrule} both orbits visit $N+13A^2+z$, where $z$ is the common value in $\D_1(9h)$.
+\end{proof}
+
+\section{Synchronization of the signed recurrence}\label{sync}
+\begin{thm}\label{syncthm}
+Let $k_2=(10^{1111}-1)/9$ and $k_{j+1}=10^{k_j}$. Then $\D_0(9k_2-1)$ holds, and $\D_0(9k_{j}-1)$ and
+$\D_1(9k_{j})$ hold for all $j\ge3$.
+\end{thm}
+With Proposition \ref{reduction} this proves Theorem \ref{pairs}, and hence Theorem \ref{main}.
+
+\subsection{Contraction}
+\begin{lem}\label{contract}
+Let $K\ge9998$ and start as in $\D_\eps(K)$. At all clocks $t\le U(K)-10^{\fl{K/36}}$ we have
+\[
+ -K/2\le y\le\R_1(K).
+\]
+\end{lem}
+\begin{proof}
+During the first $10^{\fl{K/36}}$ steps $s(t-1)\ge9(\fl{K/18}-\fl{K/36})$, by \eqref{digits}. As long as $|y|\le\Omega(K)$ the digit sum of $y$ or
+$-1-y$ is at most $9\fl{K/45}$. Since
+\[
+ \frac K{18}-\frac K{36}-\frac K{45}-1=\frac K{180}-1>1,
+\]
+a nonnegative $y$ decreases. A negative $y$ increases by at least $K-K/5-K/2>0$. From $y\ge0$ we reach values at least
+$1-s(t-1)\ge-K/2$, and from $y<0$ values at most $K$. As $10^{\fl{K/36}}>\Omega(K)>K$, the values lie in $[-K/2,K]$ after these steps. The lower bound
+remains true for the same reasons, since $s(-1-y)<K/2$ on this interval. Nonnegative portions then start at most at $K$, and the upper bound follows from the definition of $\R_1$.
+\end{proof}
+
+\subsection{The first seed}
+\begin{prop}\label{seed}
+$\D_0(9998)$ holds.
+\end{prop}
+\begin{proof}
+By Lemmas \ref{contract} and \ref{table} we have $-4999\le y\le13526$ at clock $t=10950$. Condition \eqref{signphase} is $y\equiv6\pmod9$. This leaves the 2059 values
+$-4998,-4989,\dots,13524$. Applying $L_t$ to all of them (check \texttt{seed}) leaves the following sets.
+\begin{center}
+\begin{tabular}{crrr}
+\toprule
+$t$&Number of values&Least&Greatest\\
+\midrule
+10950&2059&$-4998$&13524\\
+10900&199&64&13528\\
+10000&11&1135&14500\\
+8500&3&4000&10003\\
+6850&2&9991&10009\\
+6849&1&9993&9993\\
+\bottomrule
+\end{tabular}
+\end{center}
+From clock 6849 on all values agree.
+\end{proof}
+
+\subsection{The induction step}
+Let $P=10^k$. We consider the following cases.
+\begin{center}
+\begin{tabular}{clcl}
+\toprule
+Case&$k$&$\Theta$&$(K,\eps)$\\
+\midrule
+I&$1111$&$P$&$(P-2,0)$\\
+II&$k_2$, or $10^a$ with $a\ge10^{100}$&$9P$&$(9P-1,0)$ and $(9P,1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{prop}\label{step}
+In each case $\D_0(9k-1)$ implies $\D_\eps(K)$.
+\end{prop}
+Theorem \ref{syncthm} follows. As $9\cdot1111-1=9998$, case I and Proposition \ref{seed} give $\D_0(10^{1111}-2)=\D_0(9k_2-1)$. Case II with
+$k=k_j$ gives $\D_0(9k_{j+1}-1)$ and $\D_1(9k_{j+1})$.
+
+The proof of Proposition \ref{step} takes the rest of this section. Put
+\[
+ \beta=\fl{k/40},\qquad G=10^\beta,\qquad J=10^{2\beta+10}.
+\]
+Note that $\beta\ge27$ and $40k\le G$, and that
+$s(\Theta)=1$ or 9, $s(\Theta-1)=s(\Theta)-1+9k$. Both $P$ and $\Theta$ are even.
+
+\lead{Bounds at the clocks $t\le19P$}
+We claim
+\begin{equation}\label{box}
+ -(9k+9)\le y\le\begin{cases}\Theta+G&\text{in case I},\\ \Theta+9.5k&\text{in case II}.\end{cases}
+\end{equation}
+By Lemma \ref{contract} a negative portion lasts at most two steps. Within the clocks considered, it starts from $y\ge0$ with
+$y'\ge1-s(t-1)\ge-(9k+9)$. For the upper bound note that the excess over $\Theta$ has reverse coefficient $1+s(\Theta)$ and entries at most $9k+8$. It remains to show
+\begin{equation}\label{excess}
+ \R_2(9k+8)\le G\ \text{ in case I},\qquad \R_{10}(9k+8)\le9.5k\ \text{ in case II}.
+\end{equation}
+Since $\R_1(10100)\le13526\le10^5$, ten applications of Lemma \ref{raise} give $\R_c(10100)\le10^v$ with the following $j$ and $v$ (check \texttt{reverse}).
+\begin{center}
+\begin{tabular}{ccccccccccc}
+\toprule
+$c$&2&3&4&5&6&7&8&9&10&11\\
+\midrule
+$j$&8&17&31&52&84&133&207&318&485&735\\
+$v$&11&20&34&55&88&137&211&322&489&740\\
+\bottomrule
+\end{tabular}
+\end{center}
+In case I we have $9k+8\le10100$ and $G=10^{27}$. For $k=k_2$ use the pivot $9k+1=10^{1111}$ of digit sum 1. Then
+$\R_{10}(9k+8)\le9k+1+\R_{11}(10100)\le9.5k$. For $k=10^a$ use the pivot $9k$ of digit sum 9. The entries of the excess are at
+most $9(a+2)$, and Lemma \ref{poly}(b) with $c=19$ gives $\R_{19}(9(a+2))\le10^{4^{18}u}\le k/2$, where $u=\ce{\log_{10}(2(90(a+2))^4)}$ and $a\ge10^{100}$.
+
+\lead{The distance below $\Theta$}
+We read the clock as $t=B-i$, $0\le i\le\Theta$, with $B=2P$ in case I and $B=19P$ or $B=10P$ in case II. In each case
+\[
+ s(B-1-i)=s(\Theta)+9k-s(i)\qquad(0\le i<\Theta).
+\]
+For $0\le y<\Theta$ let $v=\Theta-1-y$. Then $s(y)=s(\Theta)-1+9k-s(v)$, and the first line of \eqref{signedrule} becomes
+\begin{equation}\label{vrule}
+ v'=F(v)-s(i).
+\end{equation}
+So $v$ is an exact track of coefficient 0 on the increasing clock $i$. By \eqref{signphase} it has type 6. It ends by falling below 0 if $y\ge\Theta$, or by
+reaching $\Theta$ if $y<0$. By \eqref{box} a negative $y$ is followed by a value $y'\ge0$ with
+$\Theta-1-y'\le30k$. A fall of $y$ from above $\Theta$ gives $v\le9k+9$. So all entries of $v$ at clocks $i>0$ are at most $30k$.
+
+At the end of the range, $t=B-\Theta$ is $P$ or $10P$ and $s(t)=1$. By \eqref{signedrule} then $y\ge0$, whatever the sign of the previous value. In
+particular $v$ does not reach $\Theta$ at $i=\Theta$.
+
+\begin{lem}\label{laglast}
+Suppose $v$ is present at $i=\Theta$, and consider the uninterrupted portion that ends there. It does not start at $i=0$. It satisfies
+$v_i\le i$ for $i\equiv1\pmod{10}$. On the clock $j=i+1$ it is a track of coefficient 1 and type 3 with $v<j$ for $j\equiv2\pmod{10}$. Moreover $v_\Theta\le v_{\Theta-1}$ if the
+portion is present at $\Theta-1$.
+\end{lem}
+\begin{proof}
+At $i=0$ we have $v\equiv7\pmod9$. If $v_i\ge i+1$ for $i=0$ or for $i\equiv1\pmod{10}$, Theorem \ref{exit}(a) with $E=\Theta$ makes $v$ reach
+$\Theta$ by clock $\Theta$, a contradiction. The change of clock is the same as in the proof of Lemma \ref{first}. The last
+statement follows from $s(\Theta-1)\ge s(v)$ for $v<\Theta$.
+\end{proof}
+
+\begin{lem}\label{close}
+At clock $t=P$ we have $y\ge\Theta$, or $0\le\Theta-1-y\le G$.
+\end{lem}
+In the next two subsections we prove Lemma \ref{close} in the two cases. First we use it to complete the induction.
+
+\lead{Copying the smaller recurrence}
+For $0\le t\le P$ write $t=P-i$. Here $s(P-1-i)=9k-s(i)$. So $v=\Theta-1-y\ge0$ satisfies $v'=F(v)-s(\Theta)-s(i)$. The
+coefficient is $-1$ or $-9$ and the type is 6, so these tracks are calm. The initial value and all fresh entries are at most
+$G$. By Lemma \ref{calm}(b), $v\le2\cdot10^{\beta+4}$. Together with \eqref{box}
+\[
+ |y-\Theta|\le\Omega(9k-1)<P/100\qquad(0\le t\le P),
+\]
+because $\fl{(9k-1)/45}\ge\beta+5$. Let $C=P/10$ in case I and $C=9P/100$ in case II, so that $s(C)=s(\Theta)$ and $U(9k-1)<P/100$.
+For $t=C+u$, $0<u\le U(9k-1)$, put $z=y-\Theta$. As $s(t-1)=s(C)+s(u-1)$ and $s(\Theta-1-r)=s(\Theta)-1+9k-s(r)$, the rule
+$y'=F(y)+1-s(t-1)$ gives
+\[
+ z'=\begin{cases}
+ F(z)+1-s(u-1),&z\ge0,\\
+ z+9k-s(-1-z)-s(u-1),&z<0.
+ \end{cases}
+\]
+This is \eqref{signedrule} with parameters $(9k-1,0)$. Also \eqref{signphase} is preserved, since $C$ is even and $\Theta\equiv C\pmod9$. By
+$\D_0(9k-1)$ all values agree at $t=C$, and therefore at $t=0$. This proves $\D_\eps(K)$ once Lemma \ref{close} is established.
+
+\subsection{Lemma \ref{close} in case I}
+Here $30k\le40000$ and $G=10^{27}$. By Lemma \ref{laglast} it suffices to prove the following lemma for $m=1111$, on the clock $j$.
+\begin{lem}\label{fixedgap}
+Let $m\ge6$ and consider a track of coefficient 1 and type 3 with $x<j$ at the clocks $j\equiv2\pmod{10}$, $j<10^m$. If its entry height is at most
+$40000$, then $x\le10^6-6500$ at clock $10^m$.
+\end{lem}
+\begin{proof}
+Let $m=6$. On the last $10^5$ clocks subtract $9\cdot10^5$ from both coordinates. As in the proof of Lemma \ref{lag}(b), an excess present at the end comes from a
+fresh entry after local clock 2, and Lemma \ref{lag}(b) with $n=5$ gives $x\le925000$.
+
+Assume the claim for $m$ and put $N=10^m$. We follow the track from clock $N$, or from a later entry, to clock $10N$. During the first 120 clocks after $N$ it
+increases by at most 54 per step as long as it is below $10^6$, so it stays below $10^6$. Afterwards the excess over $10^6$ has coefficient 2 on the original
+clock and fresh entries at most 54. On $[N,N+10^4)$ the prefix lowers the coefficient to 1. The propagation of Lemma \ref{calm}(a) with entries 54 at
+local clocks at least 120 has peak 1122 and end value 22 (check \texttt{gap}). Later words of length $10^4$ before $10N$ have prefixes of
+digit sum at least 2, and the excess is calm on them. So $x\le10^6+1330$.
+
+At clock $10N-1-u$, $u<1000$, the clock digit sum is at least $63-s(u)$. Starting from the bound $1\,001\,330$ at $u=999$, propagate the maximum
+of $F(x)+1-63+s(u)$ in the residue class of the phase. The check \texttt{gap} gives $992\,911\le10^6-6500$ after the last step. Entries at most 40000 in this range are irrelevant. This proves the claim for $m+1$.
+\end{proof}
+
+\subsection{Lemma \ref{close} in case II}
+\lead{First range, $B=19P$}
+Let $v$ be present at $i=\Theta=9P$. On the clock $j$ of Lemma \ref{laglast} consider the last $P/10$ clocks before $9P$ and subtract $89P/10$ from both coordinates.
+The coefficient and the type do not change. As before, the lag condition and the phase exclude an excess at local clock 2, and fresh entries are at most $9(k-1)+40$. Lemma
+\ref{lag}(b) with $n=k-1$ gives an excess at most $P/40$. Hence, at $t=10P$,
+\begin{equation}\label{mid}
+ y\ge\Theta\qquad\text{or}\qquad v\le8.925P .
+\end{equation}
+
+\lead{Second range, $B=10P$}
+We claim that $v_i\ge i+1$ for some $i\le2$, with $v_i\le8.95P$. If $v$ is present at $i=0$ then $v\equiv7$. If its first value is at $i=1$, then $v\equiv5$. So the
+claim holds in these cases. Otherwise $z=y-\Theta\ge0$ at $i=0$ and at $i=1$. By \eqref{box} $z\le9.5k$ at $i=0$. The rule for $z$ is
+\[
+ z'=F(z)+1-9k+s(i),
+\]
+so each of the first two steps lowers $z$ by at least $8k-2$. Thus $z\le1.5k+2$ at $i=1$, and at $i=2$ we get $v=-1-z'\ge6k$.
+
+By Theorem \ref{exit}(a) this portion of $v$ reaches $\Theta=9P$ by $i=\Theta$. It cannot do so at $i=\Theta$, as noted before Lemma \ref{laglast}. Since it has to
+increase by at least $P/20$, and by at most $9k+9$ per step, it does not reach $\Theta$ before $i=J$. All later entries of $v$ are at
+most $30k\le G$ and occur at clocks $i\ge J$. On words of length $J$ with nonzero prefix a track of type 6 and coefficient 0 is
+calm. Corollary \ref{words} gives $v\le G$ at $i=\Theta$ if it is present there. This proves Lemma \ref{close}, Theorem \ref{syncthm} and Theorem \ref{pairs}.\hfill$\square$
+
+\section{Finite checks and formal verification}\label{checks}
+\lead{The program}
+The program \texttt{verify.py} recomputes all finite statements above. It is distributed with this paper,
+and the repository~\cite{repo} keeps it in the folder \nolinkurl{generalization/base10/papers}.
+It needs only the Python standard library and uses integers and exact fractions. Run \texttt{python -B verify.py} with assertions enabled. A single test can be selected by its name.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test&Statement&Method\\
+\midrule
+\texttt{reverse}&Lemmas \ref{table}, \ref{raise}, table after \eqref{excess}&Maximum of $F$\\
+\texttt{ascent}&Theorem \ref{climb}&All states in one hundred\\
+\texttt{fast}&Lemmas \ref{recover}, \ref{six}, \ref{ten}, Proposition \ref{early}&Minimum of $F$\\
+\texttt{cells}&Proposition \ref{price}&Least payment for 417 bins\\
+\texttt{weights}&Lemma \ref{goodweight}, Corollary \ref{slow}&Exact fractions\\
+\texttt{routes}&Proposition \ref{routes}&Exact fractions, all digit tests\\
+\texttt{restart}&Proposition \ref{restart}&12 lower bounds, all states\\
+\texttt{upper}&Lemmas \ref{calm}, \ref{lag}, \ref{window}&Maximum of $F$ per residue\\
+\texttt{terminal}&Proposition \ref{terminal}&246 paths, six continuations\\
+\texttt{pairs}&Theorem \ref{exit}&All states, deficit ceilings\\
+\texttt{gap}&Lemma \ref{fixedgap}&Maximum of $F$ per residue\\
+\texttt{seed}&Proposition \ref{seed}&2059 paths\\
+\bottomrule
+\end{tabular}
+\end{center}
+None of the tests samples starting values. Each one either enumerates all states or propagates a rigorous bound. The program does not test
+the assertions for large $h$ or $k$, which are proved in the text.
+
+\lead{Lean}
+The Lean project \nolinkurl{generalization/all_bases/lean} of the repository~\cite{repo} (Lean 4.19.0, without Mathlib) contains a formal proof of Theorem \ref{main}, including the zero cycle.
+It is also contained in the archive \texttt{DigitalRivers-Companion.zip}, whose file \texttt{README.md} describes the build and the audit of the axioms. The
+declarations in the file \texttt{Classification/\allowbreak Decimal/\allowbreak Complete.lean} are
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+\texttt{decimalIff}&The criterion of Theorem \ref{main} for all $e$\\
+\texttt{decimalCount}&Exactly three classes for every $e$\\
+\texttt{decimalRepresentative}&Every $x>0$ meets $\gcd(x,9)$ for $e=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The theorem \texttt{Audit.decimal} restates the criterion for a digit sum given by its recursion and for a separately defined iteration.
+The formal proof follows the same strategy, but it is not a transcription of this text. Some constants differ. For example,
+it uses a separate route of eleven steps at coefficient 4, and it treats several ranges of $m$ in a different way. The finite computations in the formal proof are evaluated
+by the Lean kernel and do not depend on \texttt{verify.py}.
+
+
+{\raggedright
+\begin{thebibliography}{99}
+\bibitem{junction}
+M.~A. Alekseyev and N.~J.~A. Sloane, \emph{On Kaprekar's junction numbers},
+\href{https://arxiv.org/abs/2112.14365v2}{arXiv:2112.14365v2} (2022).
+
+\bibitem{bio}
+British Informatics Olympiad, \emph{Digital rivers}, Round One, Question~1 (1999).
+\url{https://www.olympiad.org.uk/papers/1999/bio/bio99ex.pdf}.
+
+\bibitem{broukhis}
+L.~Broukhis, \emph{Sequence A010062}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A010062}.
+
+\bibitem{a096303}
+\emph{Sequence A096303}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A096303}.
+
+\bibitem{mo}
+butter-imbiber, \emph{Convergence of rivers of numbers}, MathOverflow, question 385747 (2021).
+\url{https://mathoverflow.net/q/385747}.
+
+\bibitem{binary}
+W.~Cho, \emph{Coalescence of binary digital rivers}, version~1, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25450294}{doi:10.5281/zenodo.25450294}.
+
+\bibitem{power}
+W.~Cho, \emph{Digital rivers one above a power of two}, preprint (2026); file
+\nolinkurl{generalization/power_family/papers/DigitalRiversOneAboveAPowerOfTwo.tex} of the repository~\cite{repo}.
+
+\bibitem{four}
+W.~Cho, \emph{Digital rivers in bases four, six, seven and eight}, preprint (2026); file
+\nolinkurl{generalization/all_bases/papers/DigitalRiversInBasesFourSixSevenEight/DigitalRiversInBasesFourSixSevenEight.tex}
+of the repository~\cite{repo}.
+
+\bibitem{zero}
+W.~Cho, \emph{Aligned zero cycle}, research note, file \nolinkurl{generalization/zero_cycle/notes/AlignedZero.md}
+of the repository~\cite{repo}, with the Lean project \nolinkurl{generalization/zero_cycle/lean}.
+
+\bibitem{repo}
+W.~Cho, \emph{math}, GitHub repository, revision \texttt{7be21ba}. Paths are relative to its folder
+for A096303 (Digital river conjecture).
+\href{https://github.com/woohyukJo/math/tree/7be21bab46d28418ab0d526df5b6eb7d6670b43f}{github.com/woohyukJo/math/tree/7be21ba}.
+
+\bibitem{lean}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in
+\emph{Automated Deduction---CADE 28}, Lecture Notes in Comput. Sci., vol.~12699, Springer, 2021, pp.~625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\end{thebibliography}
+}
+
+\appendix
+\section{The three routes}\label{appendix}
+Each entry lists $Y$, $U$ and $Z$ as in Lemma \ref{steps}. The letter t in the place of $Z$ marks a step (b). The entries are to be read down the columns.
+
+\begin{center}
+{\small\lead{Coefficient 3, start $(0,0)$}}\par\smallskip
+\footnotesize
+\begin{tabular}{rrr@{\hspace{1.6em}}rrr@{\hspace{1.6em}}rrr}
+\toprule
+$Y$&$U$&$Z$ & $Y$&$U$&$Z$ & $Y$&$U$&$Z$\\
+\midrule
+1000&2000&1237 & 2000&10000&3431 & 10000&100000&20179\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+{\small\lead{Coefficient 4, start $(0,0)$}}\par\smallskip
+\footnotesize
+\begin{tabular}{rrr@{\hspace{1.6em}}rrr@{\hspace{1.6em}}rrr@{\hspace{1.6em}}rrr}
+\toprule
+$Y$&$U$&$Z$ & $Y$&$U$&$Z$ & $Y$&$U$&$Z$ & $Y$&$U$&$Z$\\
+\midrule
+20&30&22 & 1500&8000&7143 & 2190&11100&11093 & 4120&20330&20322\\
+27&100&t & 1600&9000&8143 & 2220&11130&11123 & 4127&20400&t\\
+100&200&161 & 1700&10000&9143 & 2240&11160&11152 & 4200&20500&20461\\
+180&1000&t & 2001&10120&10116 & 2244&11200&t & 4250&21000&t\\
+400&1220&1212 & 2009&10200&t & 2300&11300&11230 & 5000&22000&21433\\
+408&1300&t & 2015&10210&10207 & 2500&11600&11526 & 5900&23000&22932\\
+700&1700&1626 & 2020&10220&10213 & 2540&12000&t & 6200&23300&23235\\
+730&2000&t & 2028&10300&t & 3000&13000&12237 & 6400&23600&23526\\
+1000&3000&2122 & 2063&10340&10336 & 3700&20000&t & 6440&24000&t\\
+1100&4000&3143 & 2070&10350&10344 & 4010&20120&20113 & 7000&25000&24300\\
+1200&5000&4143 & 2090&10380&10372 & 4030&20150&20142 & 9000&28000&27267\\
+1300&6000&5143 & 2092&10400&t & 4035&20200&t & 9200&30000&t\\
+1400&7000&6143 & 2100&11000&10402 & 4100&20300&20239 & 10000&100000&30219\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+{\small\lead{Coefficient 5, start $(61,0)$}}\par\smallskip
+\footnotesize
+\begin{tabular}{rrr@{\hspace{1.6em}}rrr@{\hspace{1.6em}}rrr}
+\toprule
+$Y$&$U$&$Z$ & $Y$&$U$&$Z$ & $Y$&$U$&$Z$\\
+\midrule
+100&20&13 & 602&1080&1074 & 2200&10400&10350\\
+108&100&t & 604&1100&t & 2260&11000&t\\
+200&200&175 & 1000&2000&1303 & 3000&12000&11423\\
+290&300&293 & 1800&10000&t & 5100&14200&14130\\
+320&330&323 & 2000&10100&10050 & 5180&15000&t\\
+327&400&t & 2090&10200&10193 & 6000&16000&15685\\
+400&500&450 & 2120&10230&10223 & 6400&20000&t\\
+450&1000&t & 2127&10300&t & 6404&20001&20001\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}

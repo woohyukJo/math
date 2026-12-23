@@ -36,6 +36,11 @@ pdftitle={Exactly three digital rivers in base ten}]{hyperref}
 \vspace{5mm}
 {\LARGE\bfseries\color{ink}Exactly three digital rivers in base ten\par}
 {\large\color{teal}The meeting class of $x$ is determined by $\gcd(x,9)$\par}
+\vspace{2mm}
+{\normalsize Woohyuk Cho\enspace\textperiodcentered\enspace Yonsei University\enspace\textperiodcentered\enspace
+\href{https://orcid.org/0009-0006-4112-4458}{ORCID 0009-0006-4112-4458}\enspace\textperiodcentered\enspace
+\href{mailto:woosng753@gmail.com}{woosng753@gmail.com}\par}
+\hypersetup{pdfauthor={Woohyuk Cho}}
 \vspace{3mm}
 \lead{Abstract}
 Repeatedly add to a positive integer the sum of its decimal digits.
@@ -87,7 +92,7 @@ For the zero cycle we use the following theorem, valid in every radix.
 \begin{thm}[Zero cycle]\label{zero}
 All permitted starts with $9\mid x+e$ belong to one class.
 \end{thm}
-The proof is in the companion note \texttt{zero\_cycle/notes/AlignedZero.md}
+The proof is in the companion note~\cite{zero}
 and has its own Lean formalization. We do not repeat it. The rest of
 this paper proves the other two cases.
 \begin{thm}[Units]\label{units}
@@ -97,6 +102,13 @@ All permitted starts with $3\nmid x+e$ belong to one class.
 All permitted starts with $x+e\equiv3$ or $6\pmod9$ belong to one class.
 \end{thm}
 Theorems \ref{zero}, \ref{units} and \ref{pairs} imply Theorem \ref{main}.
+
+\lead{Background}
+Digital rivers appear in a 1999 olympiad problem~\cite{bio} and in the OEIS entries A010062 and
+A096303~\cite{broukhis,a096303}; see also~\cite{junction}. Meeting in general bases was discussed in~\cite{mo}.
+The binary case is settled in~\cite{binary}. All permitted starts meet in every base $2^\alpha+1$~\cite{power},
+and the bases four, six, seven and eight are classified in~\cite{four}. With the present paper this gives the
+classes in every base up to ten. The Lean proof~\cite{lean} of these statements is in the repository~\cite{repo}.
 
 \lead{Why the number of steps matters}
 By \eqref{double} two orbits with different residues in one cycle can only
@@ -1383,8 +1395,9 @@ calm. Corollary \ref{words} gives $v\le G$ at $i=\Theta$ if it is present there.
 
 \section{Finite checks and formal verification}\label{checks}
 \lead{The program}
-The program \texttt{verify.py} in the folder of this paper recomputes all finite statements above. It needs only the Python standard library and uses integers and exact
-fractions. Run \texttt{python -B verify.py} with assertions enabled. A single test can be selected by its name.
+The program \texttt{verify.py} recomputes all finite statements above. It is distributed with this paper,
+and the repository~\cite{repo} keeps it in the folder \nolinkurl{generalization/base10/papers}.
+It needs only the Python standard library and uses integers and exact fractions. Run \texttt{python -B verify.py} with assertions enabled. A single test can be selected by its name.
 \begin{center}
 \small
 \begin{tabular}{@{}lll@{}}
@@ -1410,7 +1423,8 @@ None of the tests samples starting values. Each one either enumerates all states
 the assertions for large $h$ or $k$, which are proved in the text.
 
 \lead{Lean}
-The companion project \texttt{all\_bases/lean} (Lean 4.19.0, without Mathlib) contains a formal proof of Theorem \ref{main}, including the zero cycle. The
+The Lean project \nolinkurl{generalization/all_bases/lean} of the repository~\cite{repo} (Lean 4.19.0, without Mathlib) contains a formal proof of Theorem \ref{main}, including the zero cycle.
+It is also contained in the archive \texttt{DigitalRivers-Companion.zip}, whose file \texttt{README.md} describes the build and the audit of the axioms. The
 declarations in the file \texttt{Classification/\allowbreak Decimal/\allowbreak Complete.lean} are
 \begin{center}
 \small
@@ -1426,6 +1440,56 @@ The theorem \texttt{Audit.decimal} restates the criterion for a digit sum given 
 The formal proof follows the same strategy, but it is not a transcription of this text. Some constants differ. For example,
 it uses a separate route of eleven steps at coefficient 4, and it treats several ranges of $m$ in a different way. The finite computations in the formal proof are evaluated
 by the Lean kernel and do not depend on \texttt{verify.py}.
+
+
+{\raggedright
+\begin{thebibliography}{99}
+\bibitem{junction}
+M.~A. Alekseyev and N.~J.~A. Sloane, \emph{On Kaprekar's junction numbers},
+\href{https://arxiv.org/abs/2112.14365v2}{arXiv:2112.14365v2} (2022).
+
+\bibitem{bio}
+British Informatics Olympiad, \emph{Digital rivers}, Round One, Question~1 (1999).
+\url{https://www.olympiad.org.uk/papers/1999/bio/bio99ex.pdf}.
+
+\bibitem{broukhis}
+L.~Broukhis, \emph{Sequence A010062}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A010062}.
+
+\bibitem{a096303}
+\emph{Sequence A096303}, The On-Line Encyclopedia of Integer Sequences. \url{https://oeis.org/A096303}.
+
+\bibitem{mo}
+butter-imbiber, \emph{Convergence of rivers of numbers}, MathOverflow, question 385747 (2021).
+\url{https://mathoverflow.net/q/385747}.
+
+\bibitem{binary}
+W.~Cho, \emph{Coalescence of binary digital rivers}, version~1, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25450294}{doi:10.5281/zenodo.25450294}.
+
+\bibitem{power}
+W.~Cho, \emph{Digital rivers one above a power of two}, preprint (2026); file
+\nolinkurl{generalization/power_family/papers/DigitalRiversOneAboveAPowerOfTwo.tex} of the repository~\cite{repo}.
+
+\bibitem{four}
+W.~Cho, \emph{Digital rivers in bases four, six, seven and eight}, preprint (2026); file
+\nolinkurl{generalization/all_bases/papers/DigitalRiversInBasesFourSixSevenEight/DigitalRiversInBasesFourSixSevenEight.tex}
+of the repository~\cite{repo}.
+
+\bibitem{zero}
+W.~Cho, \emph{Aligned zero cycle}, research note, file \nolinkurl{generalization/zero_cycle/notes/AlignedZero.md}
+of the repository~\cite{repo}, with the Lean project \nolinkurl{generalization/zero_cycle/lean}.
+
+\bibitem{repo}
+W.~Cho, \emph{math}, GitHub repository, revision \texttt{7be21ba}. Paths are relative to its folder
+for A096303 (Digital river conjecture).
+\href{https://github.com/woohyukJo/math/tree/7be21bab46d28418ab0d526df5b6eb7d6670b43f}{github.com/woohyukJo/math/tree/7be21ba}.
+
+\bibitem{lean}
+L.~de Moura and S.~Ullrich, \emph{The Lean 4 theorem prover and programming language}, in
+\emph{Automated Deduction---CADE 28}, Lecture Notes in Comput. Sci., vol.~12699, Springer, 2021, pp.~625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}{doi:10.1007/978-3-030-79876-5\_37}.
+\end{thebibliography}
+}
 
 \appendix
 \section{The three routes}\label{appendix}
