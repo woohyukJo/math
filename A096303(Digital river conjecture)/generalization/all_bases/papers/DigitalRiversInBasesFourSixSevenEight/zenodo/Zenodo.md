@@ -1,5 +1,7 @@
 # Digital rivers in bases four, six, seven and eight
 
+Published on Zenodo as [doi:10.5281/zenodo.25530759](https://doi.org/10.5281/zenodo.25530759).
+
 ## Files for the record
 
 | File | Purpose |

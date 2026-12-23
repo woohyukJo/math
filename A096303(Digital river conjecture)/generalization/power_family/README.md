@@ -1,6 +1,6 @@
 # 한 합류류를 갖는 진법
 
-[영문 원고](papers/DigitalRiversOneAboveAPowerOfTwo.tex) · [PDF](papers/DigitalRiversOneAboveAPowerOfTwo.pdf) · [선택적 수치 점검](papers/verify.py)
+[영문 원고](papers/DigitalRiversOneAboveAPowerOfTwo.tex) · [PDF](papers/DigitalRiversOneAboveAPowerOfTwo.pdf) · [선택적 수치 점검](papers/verify.py) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25529970)
 
 [Lean 주정리](lean/PowerFamily.lean) · [독립 명세](lean/Audit.lean) · [공리 보고서](lean/axioms.txt) · [형식화 설명](lean/HANDOFF.md)
 

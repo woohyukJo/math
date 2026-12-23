@@ -1,5 +1,7 @@
 # Digital rivers one above a power of two
 
+Published on Zenodo as [doi:10.5281/zenodo.25529970](https://doi.org/10.5281/zenodo.25529970).
+
 ## Files for the record
 
 | File | Purpose |

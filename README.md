@@ -22,6 +22,9 @@ Add to a number the sum of its digits, and repeat. In base two, starting from 4 
 
 Whether the second criterion holds in every base is open.
 
+- Preprint on bases $2^a+1$: Woohyuk Cho, *Digital rivers one above a power of two*, version 1, Zenodo, 2026. [doi:10.5281/zenodo.25529970](https://doi.org/10.5281/zenodo.25529970)
+- Preprint on bases 4, 6, 7 and 8: Woohyuk Cho, *Digital rivers in bases four, six, seven and eight*, version 1, Zenodo, 2026. [doi:10.5281/zenodo.25530759](https://doi.org/10.5281/zenodo.25530759)
+
 [Project guide](<A096303(Digital river conjecture)/README.md>) · [Results for general bases](<A096303(Digital river conjecture)/generalization/README.md>) · [Proof index](<A096303(Digital river conjecture)/generalization/PROOF_INDEX.md>) · [한국어 연구 지도](<A096303(Digital river conjecture)/generalization/RESEARCH_MAP.ko.md>)
 
 ## Checking the proofs
@@ -42,6 +45,6 @@ The general build is memory intensive. With 16 parallel jobs it exhausted 32 GB 
 © 2026 Woohyuk Cho. Unless a file or folder states otherwise:
 
 - Code, including Lean, Python, C, scripts and build configuration, is under the [MIT License](LICENSE).
-- Papers, notes and other documentation, including LaTeX sources and PDFs, are under [CC BY 4.0](LICENSE-CC-BY-4.0). To credit the base-two paper, use the citation above.
+- Papers, notes and other documentation, including LaTeX sources and PDFs, are under [CC BY 4.0](LICENSE-CC-BY-4.0). To credit a paper, use its citation above.
 
 Referenced works and external tools keep their own terms.

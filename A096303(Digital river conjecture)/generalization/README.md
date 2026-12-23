@@ -2,6 +2,8 @@
 
 **The meeting criterion is proved in Lean for bases 2 through 10, for every nonnegative drift and every permitted pair of starts.** The criterion for arbitrary bases remains open.
 
+Preprints on Zenodo: [bases $2^\alpha+1$](https://doi.org/10.5281/zenodo.25529970) · [bases 4, 6, 7 and 8](https://doi.org/10.5281/zenodo.25530759) · [base two](https://doi.org/10.5281/zenodo.25450294)
+
 [한국어 연구 지도](RESEARCH_MAP.ko.md) · [Proof and research index](PROOF_INDEX.md) · [Papers](all_bases/papers/README.md) · [Lean build and checks](all_bases/lean/HANDOFF.md)
 
 ## The question
@@ -20,7 +22,7 @@ Factor $b-1=2^\alpha m$ with $m$ odd. Call $x+e\bmod m$ the **phase** of $x$ and
 
 | Scope | Conclusion | Source |
 |---|---|---|
-| All bases | All permitted starts meet exactly when $b=2^\alpha+1$. | [Classification](all_bases/lean/Classification.lean) · [Uniform proof](power_family/papers/DigitalRiversOneAboveAPowerOfTwo.tex) |
+| All bases | All permitted starts meet exactly when $b=2^\alpha+1$. | [Classification](all_bases/lean/Classification.lean) · [Uniform proof](power_family/papers/DigitalRiversOneAboveAPowerOfTwo.tex) · [DOI](https://doi.org/10.5281/zenodo.25529970) |
 | All bases | The zero label is a single meeting class, consisting exactly of the starts with $m\mid x+e$. | [Zero basin](all_bases/lean/Classification/Basin.lean) · [Proof](zero_cycle/notes/AlignedZero.md) |
 | All bases | For sufficiency it is enough to handle pairs with the same nonzero shifted residue modulo $b-1$. | [Alignment and reduction](all_bases/lean/Classification/Cycles.lean) |
 | $2\le b\le10$ | The full equivalence holds. | [ThroughTen](all_bases/lean/Classification/ThroughTen.lean) · [Independent specification](all_bases/lean/Audit.lean) |
