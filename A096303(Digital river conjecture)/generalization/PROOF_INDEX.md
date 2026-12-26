@@ -102,6 +102,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [ChosenDrift](all_bases/notes/rivers/ChosenDrift.md) | A constructive choice of drift for a whole interval | — |
 | [WindowChange](all_bases/notes/rivers/WindowChange.md) | A controlled change in digit sum on a time interval | — |
 | [PowerDrift](all_bases/notes/rivers/PowerDrift.md) | One drift for a power-sized interval in every base | — |
+| [SingleDrift](all_bases/notes/rivers/SingleDrift.md) | One drift for intervals of near-linear size and several starting clocks | [verify_single_drift](all_bases/notes/rivers/verify_single_drift.py) |
 | [ShiftedWindows](all_bases/notes/rivers/ShiftedWindows.md) | Local coalescence in shifted drift windows | [verify_shifted_windows](all_bases/notes/rivers/verify_shifted_windows.py) |
 | [DigitSteering](all_bases/notes/rivers/DigitSteering.md) | Steering a finite sequence of low digits with one drift | [verify_steering](all_bases/notes/rivers/verify_steering.py) |
 | [ClusterSwitches](all_bases/notes/rivers/ClusterSwitches.md) | A digit switch at several starting positions | [verify_cluster_switches](all_bases/notes/rivers/verify_cluster_switches.py) · [verify_unit_switches](all_bases/notes/rivers/verify_unit_switches.py) |
@@ -134,6 +135,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [RowSpeed](all_bases/notes/comparison/RowSpeed.md) | A speed bound in every base and a count of row repetitions | — |
 | [LinearComparison](all_bases/notes/comparison/LinearComparison.md) | A linear bound for digit-sum comparisons | — |
 | [AnyStride](all_bases/notes/comparison/AnyStride.md) | Reverse estimates at every positive integer stride | — |
+| [GrowingStride](all_bases/notes/comparison/GrowingStride.md) | Repeated increasing clocks and reverse bounds with explicit stride dependence | [verify_single_drift](all_bases/notes/rivers/verify_single_drift.py) |
 | [BoundedRepetitions](all_bases/notes/comparison/BoundedRepetitions.md) | A bounded number of repeated rows in every base | — |
 | [AllTimeLag](all_bases/notes/comparison/AllTimeLag.md) | Finite clocks, sparse entries and the largest lag over all time | — |
 
