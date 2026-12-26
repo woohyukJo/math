@@ -526,6 +526,8 @@ $$
 
 [반원 경계 아래의 마지막 위상을 이용한 개수 상계](all_bases/notes/rivers/PhaseEdgeCount.md)는 정규화한 음의 위상 중 $1/2$보다 작은 최댓값을 $\lambda$로 놓고, 앞서 쓰던 $U-1/2$를 그보다 작거나 같은 $U+\lambda-1$로 줄인다. $U+\lambda=1$인 고정 순환에서는 충분히 큰 진법에서 해당 라벨의 합류류가 적어도 하나이고 많아도 $\ell$개라는 정수 상계를 얻는다. 예를 들어 음의 위상이 $2^i/(2^\ell-1)$의 순환이면 $4\le\ell\le7$일 때 적용된다. 표가 모든 입력을 덮는다는 가정을 쓰지 않는다. [검산](all_bases/notes/comparison/verify_two_states.py)은 위상 간격 조건과 공간 평행이동을 확인한다.
 
+[모든 유계 길이 순환의 출구 수](all_bases/notes/rivers/FrontCount.md)는 위의 $U+\lambda=1$ 조건을 없앤다. **순환 길이의 상한을 먼저 고정하면 충분히 큰 모든 진법에서 해당 라벨의 합류류 수는 $\ell$ 이하이다.** $0<\gamma<1$을 고정하고 $e\le k^\gamma$로 제한하면 충분히 큰 $k$에서 전체 첫 출구 수에도 같은 정수 상계가 성립한다. 상계와 하계에서 모두 $\Xi$를 사용해 예외가 생기는 구간의 상대적 폭을 임의로 작게 만든다. [검산](all_bases/notes/comparison/verify_rotation_step.py)은 양쪽 여유와 평행이동을 확인한다. 진법의 명시적인 하한은 주지 않으며 $\ell$개를 한 개로 줄이는 문제는 남는다.
+
 [출구의 자릿수 제약](all_bases/notes/rivers/ExitDigits.md)은 $0<\gamma<1$을 고정하면 $a\le k^\gamma$에서 자연 출구 수 $R(a,k)$가 유계임을 보인다. 이 영역에서 실제로 서로 다른 출구들은 여러 자릿수 위치에서 위 구간 검사를 동시에 피해야 한다. 두 점을 자유롭게 고르면 모든 검사를 피하는 쌍은 $O(X^{2-\delta})$개뿐이다. 실제 출구가 그 드문 쌍으로만 이루어질 가능성은 남는다. [정수 검산](all_bases/notes/rivers/verify_linear_rows.py)은 행 번호, 반복 뒤의 시계 보정과 출구 집합의 포함 관계를 확인한다.
 
 [0 라벨의 첫 출구](all_bases/notes/rivers/ZeroExit.md)는 이미 알려진 최종 합류에 위치 상계를 더한다. 충분히 큰 진법 $b$에서 모든 충분히 큰 정수 $k$와 $0\le e\le k-10b\lceil\log_b k\rceil$에 대해, $b^{k-1}$ 미만의 0 라벨 시작점들은 $b^k$ 미만에서 합류한다. $e$를 고정하면 $X$ 이하의 시작점들은 충분히 큰 $X$마다 $b^2 X$ 미만에서 만난다. [검산](all_bases/notes/rivers/verify_finite_speed_b.py)은 비교식의 자리올림, 부호와 마지막 위치를 다룬다. 시작 지수의 수치값은 정하지 않았다.
@@ -561,6 +563,10 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 ### 모든 높이에 공통인 비교식의 임계값
 
 [평균 진행량을 반복하는 논증](all_bases/notes/comparison/RotationIteration.md)은 분포 $\mu$마다 한 수 $\Lambda(\mu)$를 정한다. $j$단계에서 진행 속도가 0인 구간의 양 끝을 $p_j,q_j$라 하면 $[q_j-1,p_j]$는 서로 포개지며 길이가 줄어든다. [지수 가중치를 이용한 추정](all_bases/notes/comparison/GeometricThreshold.md)에 따르면 길이는 한 단계마다 절반 이하가 되고 균일 분포에서는 4분의 1 이하가 된다. 공통점이 $\Lambda$이다. 앞의 두 자리 임계값과 세 자리 임계값은 각각 $p_1,p_2$로, 둘 다 $\Lambda$의 상한이다. 따라서 균일 분포의 $0.031400$을 전 높이 임계값의 하한으로 쓸 수 없다.
+
+[회전 속도 함수의 극한](all_bases/notes/comparison/RotationStep.md)은 부호 구간과 다른 정보를 준다. 모든 두 배 변환 불변분포 $\mu$에 대해 $f_j(s)$는 $s<-\Xi(\mu)$에서 1, $s>-\Xi(\mu)$에서 0으로 수렴한다. 속도 1의 경계 $-\Xi$와 위에서 다룬 부호 구간의 경계 $\Lambda$를 구별해야 한다. [유한 단계에서의 판정](all_bases/notes/comparison/UnitFront.md)은 $\Xi$의 연속성과 한 주기 안에서 엄격하게 한 단위를 전진하는 비교 경로의 존재를 보인다.
+
+[속도 $b$의 임계값](all_bases/notes/comparison/SpeedFront.md)은 이 경계를 정수 점화식으로 옮긴다. 정규화한 계수 $a/b$가 $\Xi$보다 고정된 양만큼 높으면 충분히 큰 초기 높이에서 한 자리 배수인 목표에 마감보다 늦어도 한 걸음 뒤에 도달한다. 그만큼 낮으면 고정된 배수의 시간으로는 목표의 고정된 비율도 전진하지 못한다. [유리수·정수 검산](all_bases/notes/comparison/verify_rotation_step.py)은 가중 좌표의 경계 통과, 한 주기의 부등식과 큰 자리올림 뒤의 복구식을 다룬다.
 
 [정수 점화식으로의 전달](all_bases/notes/comparison/DigitScales.md)과 [전 높이 비교 정리](all_bases/notes/comparison/AllDepthThreshold.md)는 다음 순서로 양화한다. 먼저 $\epsilon>0$을 고정한다. 충분히 큰 모든 $b$와 그 안의 모든 두 배 순환에 대해, $|\delta|\le2b$에서 $\delta/b\le\Lambda(\mu_b)-\epsilon$이면 명시된 시작 조건 아래 모든 $d b^n$에 그 시각까지 도달한다. $1\le d<b$이고 $n$에는 상한이 없다. 반대쪽 $\delta/b\ge\Lambda(\mu_b)+\epsilon$에서는 작은 입력으로부터의 높이가 유계이고, 큰 입력에도 다항식 상계가 있다. 높은 올림에서 직전의 후퇴량을 먼저 제어하므로, 고정된 자릿수에서 얻은 극한을 무한히 반복한다고 가정하지 않는다.
 
