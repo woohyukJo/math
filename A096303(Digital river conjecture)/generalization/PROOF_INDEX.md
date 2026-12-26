@@ -169,6 +169,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [CertifiedSpeed](all_bases/notes/comparison/CertifiedSpeed.md) | Finite tests determining the fastest critical upper speed | — |
 | [RowSpeed](all_bases/notes/comparison/RowSpeed.md) | A speed bound in every base and a count of row repetitions | — |
 | [LinearComparison](all_bases/notes/comparison/LinearComparison.md) | A linear bound for digit-sum comparisons | — |
+| [SpatialCompression](all_bases/notes/comparison/SpatialCompression.md) | Polynomially many records in the digit length for every fixed coefficient on an increasing clock | [verify_spatial_compression](all_bases/notes/comparison/verify_spatial_compression.py) |
+| [EntryExponent](all_bases/notes/comparison/EntryExponent.md) | Counting only active prefixes in the class bound | [verify_spatial_compression](all_bases/notes/comparison/verify_spatial_compression.py) |
 | [AnyStride](all_bases/notes/comparison/AnyStride.md) | Reverse estimates at every positive integer stride | — |
 | [GrowingStride](all_bases/notes/comparison/GrowingStride.md) | Repeated increasing clocks and reverse bounds with explicit stride dependence | [verify_single_drift](all_bases/notes/rivers/verify_single_drift.py) |
 | [FastStride](all_bases/notes/comparison/FastStride.md) | Recovery above the stride with a logarithmic margin | — |

@@ -270,6 +270,10 @@ $$
 
 [진법에 비해 작은 지수](all_bases/notes/rivers/SublinearExponent.md)는 위의 상계를 큰 진법에서 개선한다. 모든 $\epsilon>0$에 대해 충분히 큰 모든 $b$에서 $R_b(e;X)\ll_{b,\epsilon} H_X^{\epsilon b}$이다. 물리적 라벨별로 부호를 바꾼 비교 순환을 쓰고, 통과 비용과 유계 비용을 가깝게 고르면 기록해야 할 시각 수가 줄어든다. 여기서 작아지는 것은 **지수와 진법의 비율**이다. 고정된 진법에서 $X$를 무한히 늘릴 때의 유한성은 나오지 않는다.
 
+[공간 접두부를 쓰는 압축](all_bases/notes/comparison/SpatialCompression.md)은 임의의 고정 계수에서 초기 높이가 $O(b^n)$이고 시작 시각이 유계이면, 시계 $b^n$까지 남은 서로 다른 위치 수가 $n$의 다항식 이하임을 보인다. 시작 높이의 자릿수 합이 충분히 커지는 첫 접두부에서 구간을 자르면 그 접두부의 비용만큼 오른쪽 경계를 통과하기 쉬워진다.
+
+[실제 합류류 수에 대한 적용](all_bases/notes/comparison/EntryExponent.md)에서는 $a_0$를 해당 순환의 상계 임계값, $a$를 거의 모든 진입점의 통과가 보장되는 계수로 두면 $H_X$의 지수가 $a-a_0$이고 여기에 $\log H_X$의 다항식이 곱해진다. 이 단계에서는 $a_0$에서 정확한 식의 통과를 가정하지 않는다. 따라서 **모든 $b\ge3$에서는 $57D-1$, $b\ge11$에서는 $4D-1$**로 지수를 낮춘다. 충분히 큰 진법에서는 5절의 $\eta_b$를 써서 지수 $2b\eta_b+1$을 얻는다. [정수 예제](all_bases/notes/comparison/verify_spatial_compression.py)는 작은 범위의 접두부 계산을 확인하며, 계수가 충분히 크지 않아 해당 경로를 쓸 수 없는 입력은 따로 센다.
+
 [시각차 지정](all_bases/notes/rivers/PrescribedLag.md)은 고정된 양의 간격 $g$와 걸음 수 차이 $r$에 대해 $T_e^i(x)=T_e^{i+r}(x+g)$인 시작점이 존재할 조건을 $\gcd(2^r-1,m)\mid g$로 판정한다. 조건이 맞으면 [빠른 합류의 개수](all_bases/notes/rivers/FastMeetings.md)는 $i=1$일 때도 $X^{\beta+o(1)}$이다. $1\le i\le N$과 $N\log\log X=o(\log X)$에서도 지수는 같고 $\sum_{j=0}^D b^{-\beta(1+rj/D)}=1$이다. 시작 위치를 선택하는 결과이므로 미리 정한 두 궤도에 곧바로 적용할 수는 없다.
 
 반대로 [소요 시간 하한](all_bases/notes/rivers/ExitTimeScale.md)은 길이 $\ell$인 한 순환에서 $d$ 미만의 모든 해당 시작점이 공통점에 이르려면 적어도 $(2\ell/D-o(1))d/\log_b d$걸음이 필요함을 보인다. [빠른 합류의 필요조건](all_bases/notes/rivers/FastScale.md)에 따르면 이 시간 규모에서 가능하려면 $d$의 유계 배수에 최댓값 숫자가 길게 연속되어야 한다.
