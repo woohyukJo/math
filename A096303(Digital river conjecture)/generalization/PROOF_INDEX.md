@@ -136,6 +136,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [LinearComparison](all_bases/notes/comparison/LinearComparison.md) | A linear bound for digit-sum comparisons | — |
 | [AnyStride](all_bases/notes/comparison/AnyStride.md) | Reverse estimates at every positive integer stride | — |
 | [GrowingStride](all_bases/notes/comparison/GrowingStride.md) | Repeated increasing clocks and reverse bounds with explicit stride dependence | [verify_single_drift](all_bases/notes/rivers/verify_single_drift.py) |
+| [FastStride](all_bases/notes/comparison/FastStride.md) | Recovery above the stride with a logarithmic margin | — |
 | [BoundedRepetitions](all_bases/notes/comparison/BoundedRepetitions.md) | A bounded number of repeated rows in every base | — |
 | [AllTimeLag](all_bases/notes/comparison/AllTimeLag.md) | Finite clocks, sparse entries and the largest lag over all time | — |
 
@@ -144,6 +145,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | Note | Subject | Checks and code |
 |---|---|---|
 | [LimitPaths](all_bases/notes/comparison/LimitPaths.md) | Slopes and intercepts of limiting comparisons | — |
+| [GridTimes](all_bases/notes/comparison/GridTimes.md) | One-sided growth at terminating times and simultaneous affine approximations of actual rivers | — |
 | [CriticalSpeed](all_bases/notes/comparison/CriticalSpeed.md) | Last passage times and a critical coefficient | — |
 | [DepartureTimes](all_bases/notes/comparison/DepartureTimes.md) | Sparse departure times for an actual digital river | — |
 | [CrossingCost](all_bases/notes/comparison/CrossingCost.md) | Computing critical speeds by a weighted crossing cost | — |
