@@ -411,6 +411,8 @@ $$
 
 [정확한 경로의 생존으로 완화](all_bases/notes/comparison/ExactLiftSurvival.md)는 각 집합의 상계 임계값에서 위 통과 마감 시각을 없앤다. 정해진 초기 시각의 충분히 큰 입력은 영원히 음수가 되지 않고, 작은 입력은 처음 두 시각에서 출발해 계속 생존하거나 고정된 시각까지 일찍 탈락한다는 조건이면 같은 $l m_*/g$ 상한이 나온다. 이 조건의 일반 증명은 남아 있다. 한편 높이와 시각이 $H$ 이하인 출발점 중 $T=b^{5\lceil\log_b H\rceil}$까지 생존한 경로의 서로 다른 끝값 수가 $(\log H)^{2+o(1)}$ 이하라는 부분은 **무조건적**이다. [검산](all_bases/notes/comparison/verify_exact_lift_survival.py)은 블록 연결과 정규화한 위상 전이를 확인한다.
 
+[정확한 통과 계산](all_bases/notes/comparison/ExactLiftAlgorithm.md)에서는 같은 자릿수 구간의 계산을 다시 사용한다. 고정 진법에서 높이 $P=b^h$ 아래의 모든 시작점을 한꺼번에 검사하는 비용은 $P\,\mathrm{poly}(h)$다. 상계 임계값과 속도가 인증돼 있으면 다항식 크기의 초기 높이에서 최종 통과 표만 구하는 비용은 $\mathrm{poly}(h)$로 줄어든다. [명시적인 마감 시각 검사](all_bases/notes/comparison/ExactLiftDeadline.md)는 다음 구간에 진입할 때 약간 모자라도 회복을 허용한다. 여러 위상 집합의 임계값 차가 2 이상이면 전체 최솟값에 1을 더한 것만으로는 전순환의 통과를 보장할 수 없다. [계산 대조](all_bases/notes/comparison/verify_exact_lift_algorithm.py)와 [부호 및 회복 검산](all_bases/notes/comparison/verify_exact_lift_deadline.py)은 각각 유한한 예제와 비교했다.
+
 ### 서로 다른 위상을 마지막 자리올림에서 합치기
 
 [유한한 통과 목록의 합류](all_bases/notes/rivers/PhaseBridge.md)는 마지막 구간에서 **시각 $P$보다 한 걸음 이상 먼저** 경계를 통과한 경우를 다룬다. 앞선 걸음 수 $\tau$와 초과량 $w$가 정해진 유한 범위에 있을 때, 같은 라벨에서 가능한 모든 쌍을 한꺼번에 합치는 자리올림을 설계할 수 있다. 각 궤도의 실제 위치에 따라 추가로 진행하는 걸음 수가 달라진다. 진법과 순환 길이가 서로소인 경우에도 적용된다.

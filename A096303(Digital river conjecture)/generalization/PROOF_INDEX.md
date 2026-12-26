@@ -170,6 +170,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [ClockRates](all_bases/notes/comparison/ClockRates.md) | Growth of a surviving comparison at powers of the base | — |
 | [GrowthEquivalence](all_bases/notes/comparison/GrowthEquivalence.md) | Coincidence and computability of the upper growth thresholds, with a repeatable fastest path | [Verify translated pieces](all_bases/notes/comparison/verify_growth_equivalence.py) |
 | [ExactLiftSurvival](all_bases/notes/comparison/ExactLiftSurvival.md) | Counting exact survivors at the critical coefficient and replacing the early deadline by survival | [verify_exact_lift_survival](all_bases/notes/comparison/verify_exact_lift_survival.py) |
+| [ExactLiftAlgorithm](all_bases/notes/comparison/ExactLiftAlgorithm.md) | Reusing aligned intervals for exact exits and polynomial time in the height for the critical triples | [verify_exact_lift_algorithm](all_bases/notes/comparison/verify_exact_lift_algorithm.py) |
+| [ExactLiftDeadline](all_bases/notes/comparison/ExactLiftDeadline.md) | A finite sufficient condition with a delayed deadline and a necessary phase condition | [verify_exact_lift_deadline](all_bases/notes/comparison/verify_exact_lift_deadline.py) |
 | [CertifiedSpeed](all_bases/notes/comparison/CertifiedSpeed.md) | Finite tests determining the fastest critical upper speed | — |
 | [RowSpeed](all_bases/notes/comparison/RowSpeed.md) | A speed bound in every base and a count of row repetitions | — |
 | [LinearComparison](all_bases/notes/comparison/LinearComparison.md) | A linear bound for digit-sum comparisons | — |
