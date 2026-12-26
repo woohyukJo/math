@@ -13,6 +13,8 @@ $$
 $$
 The implied constant is absolute and there is no dependence on the external drift. In particular this applies with a vanishing error on any family with $U=1/2+o(1)$ and $g=b^{o(1)}$. The first condition holds, for example, for $\ell\ge b^{3/4}$ by [GroupSpeed](../comparison/GroupSpeed.md). We do not assume a one-unit bound on the original gaps $C-c_r$.
 
+The refinement in [WitnessTransport](../comparison/WitnessTransport.md) replaces $\log(g+2)$ by $\log(2\gcd(b,\ell))$ in the error term.
+
 Two estimates are needed. Lowering the last coefficient shortens the time available for an exceptional repetition. The initial depth in the **following** block then restricts the index at which many different terminal positions could have arisen in the preceding one.
 
 ## 1. A short time range

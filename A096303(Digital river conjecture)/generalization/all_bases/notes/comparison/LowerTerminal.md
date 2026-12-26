@@ -94,9 +94,9 @@ Finally in the later placement of RadixCount use $A_q=A-q+D-1$ and $0.78b\le A_q
 ## 5. A one-sided bound between neighboring orbits
 
 Index the minimal orbits cyclically so that doubling takes $\mathcal P_{r-1}$ onto $\mathcal P_r$. If $\mathcal P_r$ is active then
-$
+$$
                                c_{r-1}\le c_r+3 . \tag{6}
-$
+$$
 In particular, when all are active, the sum of absolute successive changes of the first coefficients is at most $6g$ on a cycle of $g$ orbits.
 
 There is nothing to prove if $c_r+3>C$. Otherwise take a normalized phase $p$ on the preceding orbit. At the finite mesh of TwoUnitTransfer apply [FiniteMesh, Section 3](FiniteMesh.md) to $2p$. Delay the short witness by **one clock** with positions unchanged. This is an upper comparison at $c_r+1$, because $s(i+1)\le s(i)+1$, and its normalized phase is $p$. It reaches the same target by its deadline since the original record has positive lead. The entry clock may now equal $VS/b$ in the notation there, which is included in the recovery estimate of TwoUnitTransfer.

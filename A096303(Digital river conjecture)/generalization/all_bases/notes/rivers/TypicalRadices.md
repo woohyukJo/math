@@ -1,6 +1,6 @@
 # An upper bound of $(1+o(1))m$ for almost every radix
 
-Use $b\ge2$, $b-1=2^\alpha m$ with $m$ odd, and write $N_b(e)$ for the total number of meeting classes of $T_e(x)=x+s_b(x)+e$ on $x\ge0$, $x+e>0$. Define
+Use $b\ge2$, $b-1=2^\alpha m$ with $m$ odd, and write $N_b(e)$ for the total number of meeting classes of $T_e(x)=x+s_b(x)+e$ on $x\ge0$, $x+e>0$. Define $D_0(b)=\gcd(b,\varphi(m))$ and
 $$
            G(b)=\prod_{p\mid b}p^{\nu_p(\varphi(m))},
 $$
@@ -10,7 +10,7 @@ where the product is over primes and $\varphi$ is Euler's totient. Put $L=\log b
 $$
  \boxed{\quad
  N_b(e)\le m\left(1+O\left(
-       (\log(2m))^{-1/2}+\frac{\log(2G(b))+\log L}{L}
+       (\log(2m))^{-1/2}+\frac{\log(2D_0(b))+\log L}{L}
                                 \right)\right) . \quad} \tag{1}
 $$
 In particular there is a set of positive integer bases of natural density one on which
@@ -61,9 +61,9 @@ Summing to $K$ gives $O(N^{-1/2})$ and proves (3).
 
 ## 2. Applying the label bounds
 
-The stable negative lifts modulo $D$, divided by $D$, simply permute the grid $j/m$ by negation. The length of any doubling cycle divides $\varphi(m)$ by Euler's theorem, and its $b$-supported part $g$ in NearPhaseCount is at most $G(b)$.
+The stable negative lifts modulo $D$, divided by $D$, simply permute the grid $j/m$ by negation. The length of any doubling cycle divides $\varphi(m)$ by Euler's theorem, so its greatest common divisor with $b$ is at most $D_0(b)$. Apply the sharper form (2) in [WitnessTransport](../comparison/WitnessTransport.md).
 
-To handle a possible small denominator $\omega$, use [RadixCount, Section 5](RadixCount.md). Among all nonzero grid points, at most $O(m^{2/3})$ belong to cycles with $H_\mu=\tfrac12\int\|t\|\,d\mu(t)<1/128$. Their combined class bound from LinearClasses is $O(m^{2/3}\log^4(2m))=O(m/\sqrt{\log(2m)})$. On all other cycles $1/\omega$ is bounded absolutely. For those cycles (1) of NearPhaseCount holds with an enlarged absolute implied constant even if its parameter $\delta$ exceeds the small cutoff, by using LinearClasses there.
+To handle a possible small denominator $\omega$, use [RadixCount, Section 5](RadixCount.md). Among all nonzero grid points, at most $O(m^{2/3})$ belong to cycles with $H_\mu=\tfrac12\int\|t\|\,d\mu(t)<1/128$. Their combined class bound from LinearClasses is $O(m^{2/3}\log^4(2m))=O(m/\sqrt{\log(2m)})$. On all other cycles $1/\omega$ is bounded absolutely. For those cycles (1) of NearPhaseCount in this sharper form holds with an enlarged absolute implied constant even if its parameter $\delta'$ exceeds the small cutoff, by using LinearClasses there.
 
 Summing over these cycles, the total contribution of $U-1/2$ weighted by cycle length is bounded by (3). The zero phase contributes one class. This proves (1), including bounded $m$ by enlarging the constant.
 
@@ -93,6 +93,6 @@ Here $e$ in this display denotes the base of natural logarithms. The second ineq
 
 For $p^k>Y$ sum over all $q=1+j p^k$, $j\ge1$, to bound the inner sum by $(1+\log X)/p^k$. The remaining double sum of $\log p/p^{k+1}$ is $O((1+\log Y)^2/Y)$. Indeed for $p\le Y$ the tail of $\sum p^{-k}$ is at most $2/Y$, and for $p>Y$ bound it by $2/p$ and sum over all integers. These estimates prove (4).
 
-In $[X/2,X]$, the proportion with $\log G(b)>\sqrt{\log b}$ tends to zero by (4). Those with $m<\sqrt b$ have $2^\alpha\gg\sqrt X$ dividing $b-1$ and are also of vanishing proportion. On the complement, (1) implies (2). Summing dyadic intervals proves the density assertion. $\square$
+Since $D_0(b)\le G(b)$, in $[X/2,X]$ the proportion with $\log D_0(b)>\sqrt{\log b}$ tends to zero by (4). Those with $m<\sqrt b$ have $2^\alpha\gg\sqrt X$ dividing $b-1$ and are also of vanishing proportion. On the complement, (1) implies (2). Summing dyadic intervals proves the density assertion. $\square$
 
 The [finite checks](../comparison/verify_lower_terminal.py) test the arithmetic of the supported order and the binary interval estimate. No density assertion is inferred by a finite survey.
