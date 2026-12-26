@@ -1,6 +1,6 @@
 # Testing several terminal coefficients on the same rank function
 
-Fix a sufficiently large radix and one nonzero label, with $D=b-1$, $m$ the odd part of $D$ and $\ell=gu$ as in [RecordRuns](RecordRuns.md). Write $C$ for the raised coefficient, $L=\log b$ and $R=\lfloor(L/\log L)^{1/3}\rfloor$. Assume the coefficient condition (1) and any of the period conditions (2) of [HeightDensity](HeightDensity.md).
+Fix a sufficiently large radix and one nonzero label, with $D=b-1$, $m$ the odd part of $D$ and $\ell=gu$ as in [RecordRuns](RecordRuns.md). Write $C$ for the raised coefficient, $L=\log b$, $R=\lfloor(L/\log L)^{1/3}\rfloor$ and $S=\lceil L^a\rceil$ for a fixed real $a\ge1$. Assume the coefficient condition (1) and any of the period conditions (2) of [HeightDensity](HeightDensity.md).
 
 ## 1. Many terminal tables
 
@@ -21,7 +21,7 @@ Use the common entrance widths in [RecordRuns, (5)](RecordRuns.md). An acceptabl
 
 If any table fails at height $h$, choose one witness. At every block $j=S+4,\ldots,S+R+3$ it and the next block have unacceptable entries, and each of them has exactly one repetition. The core facts of [HeightDensity, Sections 1–3](HeightDensity.md) hold on these same $R$ indices. In detail, use the translated clock from $jQ$ and the original gap $C-c_r$. No repetition by $jQ$ followed by one at or beyond $(j+1)Q$ would already give an acceptable exit, since $C-c_r\le1$. Thus $(jQ,(j+1)Q)$ is still the only possible interval. The upper timing estimate in the following block now uses $S+R+3$ in place of $R+3$. Take $\varepsilon=100(a+1)\log L/L$ in its proof so that $D_* e^{\lambda_0D_*/2}/100>S+R+3$ there, and enlarge $W$ by the factor $a+1$. Its coefficient is $C+j-1$, independently of the chosen terminal index. Consequently the estimates of (5) and (8) in HeightDensity are unchanged. They only use the differences between the indices.
 
-In particular all failed heights, taking the **union** over the terminal choices, are bounded by the same upper mean in (6) of HeightDensity and by the same period test. The partial functions there depend on the normalized coefficient $c_r+1$ and the rotation orbit, and the calculation charges only one witness per failed height. For shorter cycles the indicator estimate in [IntermediateCounts](../comparison/IntermediateCounts.md) at the fixed block $j=S+4$ replaces the one at block 3, as in RecordRuns, Section 4. No factor $R$ is needed for the different choices. This proves the theorem. $\square$
+In particular all failed heights, taking the **union** over the terminal choices, are bounded by the same upper mean in (6) of HeightDensity and by the same period test. The partial functions there depend on the normalized coefficient $c_r+1$ and the rotation orbit, and the calculation charges only one witness per failed height. For shorter cycles the indicator estimate in [IntermediateCounts](../comparison/IntermediateCounts.md) at the fixed block $j=S+4$ replaces the one at block 3, as in RecordRuns, Section 4. No factor $S+1$ is needed for the different choices. This proves the theorem. $\square$
 
 One can instead use any family of coefficients having these two properties, even when the proof of goodness is different or the good heights are selected separately for each coefficient. Only positive lower density for each one is needed below.
 
