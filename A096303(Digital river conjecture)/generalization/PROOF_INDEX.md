@@ -157,6 +157,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [PhaseBridgeSubdivisions](all_bases/notes/rivers/PhaseBridgeSubdivisions.md) | A unit bound on a growing interval of coefficients above the upper threshold | [verify_phase_bridge_several](all_bases/notes/rivers/verify_phase_bridge_several.py) |
 | [PhaseBridgeSeveral](all_bases/notes/rivers/PhaseBridgeSeveral.md) | Reducing cycles with different thresholds to early passages or bounded positive offsets | [verify_phase_bridge_several](all_bases/notes/rivers/verify_phase_bridge_several.py) |
 | [RecurringPassages](all_bases/notes/rivers/RecurringPassages.md) | One recurring terminal record per phase below the maximum under the exit hypotheses | [verify_recurring_passages](all_bases/notes/rivers/verify_recurring_passages.py) |
+| [BoundedRepresentatives](all_bases/notes/rivers/BoundedRepresentatives.md) | Bounded representatives on a doubly exponential interval under a two-interval exit bound | [verify_target_passage](all_bases/notes/rivers/verify_target_passage.py) |
+| [TargetPassage](all_bases/notes/rivers/TargetPassage.md) | Joining all early records to one specified offset above the cut | [verify_target_passage](all_bases/notes/rivers/verify_target_passage.py) |
 | [FastMeetings](all_bases/notes/rivers/FastMeetings.md) | A sharp exponent for meetings with a prescribed positive lag | — |
 | [ExitTimeScale](all_bases/notes/rivers/ExitTimeScale.md) | The time needed to collapse a full set of entries | [verify_exit_estimates](all_bases/notes/rivers/verify_exit_estimates.py) |
 | [FastScale](all_bases/notes/rivers/FastScale.md) | A necessary arithmetic condition for fast meetings | — |
