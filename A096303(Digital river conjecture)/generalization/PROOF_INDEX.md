@@ -39,7 +39,9 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [FiniteExit](all_bases/notes/common/FiniteExit.md) | Crossing all higher powers from one finite clock interval | — |
 | [FiniteBounds](all_bases/notes/common/FiniteBounds.md) | Finite bounds for the increasing clock | — |
 | [FiniteSigned](all_bases/notes/common/FiniteSigned.md) | Descending to a finite set of signed outputs | — |
+| [SignedChoice](all_bases/notes/common/SignedChoice.md) | Signed descent for many heights without a lag test | [verify_height_choices](all_bases/notes/common/verify_height_choices.py) |
 | [FiniteReduction](all_bases/notes/common/FiniteReduction.md) | From finite local tests to a uniform bound on meeting classes | — |
+| [HeightChoices](all_bases/notes/common/HeightChoices.md) | A finite class bound assuming exact exit at the computable upper threshold | [verify_height_choices](all_bases/notes/common/verify_height_choices.py) |
 | [FinitePairs](all_bases/notes/common/FinitePairs.md) | Pairing phases by changing the row width | — |
 | [FiniteAlternation](all_bases/notes/common/FiniteAlternation.md) | Alternating phases on one ordinary clock | — |
 
@@ -80,6 +82,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SparseBoundary](all_bases/notes/rivers/SparseBoundary.md) | A sublinear bound in the iterated logarithm for every base | — |
 | [ExplicitCeilings](all_bases/notes/rivers/ExplicitCeilings.md) | Explicit comparison constants for sparse clocks | — |
 | [SparseClocks](all_bases/notes/rivers/SparseClocks.md) | A polylogarithmic bound in the iterated logarithm | [verify_sparse_clocks](all_bases/notes/rivers/verify_sparse_clocks.py) |
+| [SmallTerminal](all_bases/notes/rivers/SmallTerminal.md) | A common finite list of small terminal values for arbitrary large resets | [verify_height_choices](all_bases/notes/common/verify_height_choices.py) |
+| [SecondaryCompression](all_bases/notes/rivers/SecondaryCompression.md) | A second compression on a smaller scale inside a signed row | [verify_secondary_compression](all_bases/notes/rivers/verify_secondary_compression.py) |
 | [SublinearExponent](all_bases/notes/rivers/SublinearExponent.md) | An exponent sublinear in the radix for the number of meeting classes up to a cutoff | [verify_sparse_threshold](all_bases/notes/rivers/verify_sparse_threshold.py) |
 | [RowRegions](all_bases/notes/rivers/RowRegions.md) | Groups of rows where a repetition is forced and a tail with at most one repetition | [verify_sparse_threshold](all_bases/notes/rivers/verify_sparse_threshold.py) |
 | [CriticalRows](all_bases/notes/rivers/CriticalRows.md) | At most two row repetitions on a long physical block tuned to the upper threshold | [verify_critical_rows](all_bases/notes/rivers/verify_critical_rows.py) |

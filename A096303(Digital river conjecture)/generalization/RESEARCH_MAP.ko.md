@@ -378,6 +378,14 @@ $$
 
 [통과 검산](all_bases/notes/comparison/verify_critical_passages.py)과 [실제 행 검산](all_bases/notes/rivers/verify_critical_rows.py)은 짧은 예제에서 좌표 변환과 걸음 수를 확인한다. 검산에는 임계값과 다른 계수, 작은 자릿수에서 반복이 두 번을 넘거나 행을 건너뛰는 예제도 포함한다.
 
+### 지연 검사를 따로 하지 않는 유한성 환원
+
+[작은 끝값의 목록](all_bases/notes/rivers/SmallTerminal.md)은 음수가 된 뒤 어디로 돌아오는지가 달라도, 충분히 높은 곳으로 돌아온다는 조건만으로 작은 끝값의 공통 후보를 제한한다. [행 내부의 추가 압축](all_bases/notes/rivers/SecondaryCompression.md)은 임계값 가정 없이 행 경계에서 $O(h)$ 안에 들어온 위치들을 두 구간에 걸쳐 $O((1+\log h)^p)$개까지 줄인다. 둘 다 이미 정해진 구간에 들어온 경로를 다룬다.
+
+[부호 좌표의 높이 선택](all_bases/notes/common/SignedChoice.md)과 [합류류 개수 환원](all_bases/notes/common/HeightChoices.md)은 한 비영 순환에서 다음 조건 하나로 **모든 고정 이동량에 공통인 유한 상한**을 얻는 손증명이다. 부호를 바꾼 순환의 단위 시계 상계식에서 첫 성장 계수 $a$를 구한 뒤, 그 $a$에서 [정확한 식의 통과 정리](all_bases/notes/common/FiniteExit.md)의 결론이 성립해야 한다. 기존의 별도 지연 검사는 쓰지 않는다.
+
+첫 단계는 짧은 시간에 다시 출발하는 후보들이 특정 시각에 몰리는 높이를 제외한다. 두 번째 단계는 가능한 진입 위치의 목록을 먼저 계산해 높이를 고른 뒤에야 실제 강의 연속 구간들을 한 번에 배치한다. 상한은 시작 높이 하나의 유한 출력 수와 순환의 길이의 합이다. [유한 검산](all_bases/notes/common/verify_height_choices.py)은 부호 공식, 높이별 나머지, 연속 구간의 접합을 확인한다. 정확한 통과 조건이 임의 진법에서 항상 성립하는지와 남은 대표들을 하나로 합치는 문제는 열려 있다.
+
 ### 순환의 길이와 무관한 세 자리 통과 임계값
 
 비교식 $x_{i+1}=x_i+s_b(x_i)+1-\delta-s_b(i)$에서 위상은 $(x_i-i-\delta)\bmod D$이다. 이 순환의 원소를 $D$로 나눈 분포를 $\mu_b$라 하면, [한 자리에서의 평균 진행량](all_bases/notes/comparison/UnitRotation.md)을 이용해 임계값 $\Theta(\mu_b)$를 정할 수 있다. 처음에는 $b$걸음씩, 다음에는 $b^2$걸음씩 묶는다. 간격이 $D$인 같은 나머지류에서는 $b^3$에 닿기 전까지 한 걸음으로 순서가 뒤집히지 않아 부등식 형태에도 적용할 수 있다.
