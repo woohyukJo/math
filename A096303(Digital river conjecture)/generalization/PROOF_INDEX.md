@@ -195,6 +195,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [RotationMargins](all_bases/notes/comparison/RotationMargins.md) | Signed speed bounds and a finite error estimate for sampling a doubling cycle | — |
 | [ScaleError](all_bases/notes/comparison/ScaleError.md) | Error propagation through a growing number of comparison scales | — |
 | [ShrinkingMargin](all_bases/notes/comparison/ShrinkingMargin.md) | A radix-dependent cost margin with class-count and meeting-window consequences | — |
+| [DescentTime](all_bases/notes/comparison/DescentTime.md) | How the time to descend one strip bounds the next threshold interval | [verify_rotation_contraction](all_bases/notes/comparison/verify_rotation_contraction.py) |
+| [FasterMargin](all_bases/notes/comparison/FasterMargin.md) | A smaller normalized error at all depths using fewer scales | — |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |
