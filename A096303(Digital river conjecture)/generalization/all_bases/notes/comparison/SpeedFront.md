@@ -70,7 +70,7 @@ For $k\ge8$ the digit sum up to $3Dk$ is at most $Dk/2$ as in SpeedB, so recover
 
 Take $E=d b^h$, $h\ge p$, as in the theorem. From $x_0\ge B$ this procedure advances through later pivots without a loss through the lower edge, until a hit or a position at least $E-wB$ at clock $E/b$. Each wait advances time or increases the pivot, and the restart from a nonnegative excess fits before the next deadline. In the latter case, writing the position as $E-v$ with $1\le v\le B$, we have
 $$
-               s(E-v)-s(E/b)=Dh-1-s(v-1).
+               s(E-v)-s(E/b)=Dh-1-s(v-1)+D\mathbf 1_{d=b}.
 $$
 This gives the hit on the next step for all sufficiently large $h$ at fixed base. Taking $p_0$ to be a common upper bound on the choices of $p$ proves the lower assertion.
 
