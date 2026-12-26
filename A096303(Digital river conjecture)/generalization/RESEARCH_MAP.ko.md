@@ -354,7 +354,7 @@ $$
 
 ### 모든 높이에 공통인 비교식의 임계값
 
-[평균 진행량을 반복하는 논증](all_bases/notes/comparison/RotationIteration.md)은 분포 $\mu$마다 한 수 $\Lambda(\mu)$를 정한다. $j$단계에서 진행 속도가 0인 구간의 양 끝을 $p_j,q_j$라 하면 $[q_j-1,p_j]$는 서로 포개지며 길이가 $2/(j+2)$ 이하로 줄어든다. 공통점이 $\Lambda$이다. 앞의 두 자리 임계값과 세 자리 임계값은 각각 $p_1,p_2$로, 둘 다 $\Lambda$의 상한이다. 따라서 균일 분포의 $0.031400$을 전 높이 임계값의 하한으로 쓸 수 없다.
+[평균 진행량을 반복하는 논증](all_bases/notes/comparison/RotationIteration.md)은 분포 $\mu$마다 한 수 $\Lambda(\mu)$를 정한다. $j$단계에서 진행 속도가 0인 구간의 양 끝을 $p_j,q_j$라 하면 $[q_j-1,p_j]$는 서로 포개지며 길이가 줄어든다. [지수 가중치를 이용한 추정](all_bases/notes/comparison/GeometricThreshold.md)에 따르면 길이는 한 단계마다 절반 이하가 되고 균일 분포에서는 4분의 1 이하가 된다. 공통점이 $\Lambda$이다. 앞의 두 자리 임계값과 세 자리 임계값은 각각 $p_1,p_2$로, 둘 다 $\Lambda$의 상한이다. 따라서 균일 분포의 $0.031400$을 전 높이 임계값의 하한으로 쓸 수 없다.
 
 [정수 점화식으로의 전달](all_bases/notes/comparison/DigitScales.md)과 [전 높이 비교 정리](all_bases/notes/comparison/AllDepthThreshold.md)는 다음 순서로 양화한다. 먼저 $\epsilon>0$을 고정한다. 충분히 큰 모든 $b$와 그 안의 모든 두 배 순환에 대해, $|\delta|\le2b$에서 $\delta/b\le\Lambda(\mu_b)-\epsilon$이면 명시된 시작 조건 아래 모든 $d b^n$에 그 시각까지 도달한다. $1\le d<b$이고 $n$에는 상한이 없다. 반대쪽 $\delta/b\ge\Lambda(\mu_b)+\epsilon$에서는 작은 입력으로부터의 높이가 유계이고, 큰 입력에도 다항식 상계가 있다. 높은 올림에서 직전의 후퇴량을 먼저 제어하므로, 고정된 자릿수에서 얻은 극한을 무한히 반복한다고 가정하지 않는다.
 

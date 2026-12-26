@@ -27,11 +27,11 @@ For $E<b$ also assume $x_{i_0}\ge i_0$. It reaches at least $E$ by clock $E$ wit
 
 This is an asymptotic decision outside a fixed margin in the **normalized** cost. No margin depending on $b$ is asserted. The conclusion is uniform in the height after choosing $b_0$ and does not deduce an unbounded comparison by interchanging two limits. It concerns the comparison, not the final identification of river classes.
 
-We use [DigitScales](DigitScales.md) for a fixed finite number of scales. For definiteness choose $h\ge6$ so $2/h<\epsilon/8$. Write
+We use [DigitScales](DigitScales.md) for a fixed finite number of scales. For definiteness choose $h\ge6$ so $2^{-(h-2)}<\epsilon/8$. Write
 $$
  B=b^h,\qquad M=b^{h-1}.
 $$
-Any argument by contradiction with unbounded bases may pass to a subsequence with $\mu_b\to\mu$ and $\delta/b\to a$. Hereafter $p_j,q_j,f_j$ refer to this limiting measure. By continuity and (3) of RotationIteration, on the lower side we have
+Any argument by contradiction with unbounded bases may pass to a subsequence with $\mu_b\to\mu$ and $\delta/b\to a$. Hereafter $p_j,q_j,f_j$ refer to this limiting measure. By continuity and the [geometric bound](GeometricThreshold.md), on the lower side we have
 $$
  a\le\Lambda(\mu)-\epsilon,\qquad
  a<p_j\quad(j\ge0),\qquad

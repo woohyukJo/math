@@ -108,7 +108,7 @@ $$
  \boxed{\quad q_j-1\le\Lambda(\mu)\le p_j,\qquad
                  1+p_j-q_j\le\frac{2}{j+2}.\quad} \tag{3}
 $$
-For $\mu=\delta_0$ the first interval is already a point and $\Lambda=0$.
+For $\mu=\delta_0$ the first interval is already a point and $\Lambda=0$. [GeometricThreshold](GeometricThreshold.md) improves the length bound in (3) to $2^{-j}$ for every invariant distribution, and $4^{-j}$ for uniform measure.
 
 The function $\Lambda$ is continuous for weak convergence of the measures. First, $f_0$ converges at continuity points of the limit by the periodic integrand. At higher iterations use the stability in Section 1. At each application the boundary $p'$ depends continuously on such convergence of the input functions. For fixed $A<p'$ use Fatou's inequality to retain $B(A)>1$ eventually. For $A>p'$ choose $A'<A$ with $B(A')<1$. At some continuity point between $A'$ and $A$ the limiting $f$ is below one. Monotonicity then bounds all integrands uniformly on $[A,A+1]$, so $B(A)<1$ persists. Thus every $p_j$ with $j\ge1$ is continuous. The uniform error in (3) gives continuity of their limit.
 

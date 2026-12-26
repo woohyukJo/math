@@ -187,6 +187,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [CubeThreshold](all_bases/notes/comparison/CubeThreshold.md) | Third-digit passage or bounded comparison, uniformly over all cycles at large radices | [verify_cube_threshold](all_bases/notes/comparison/verify_cube_threshold.py) |
 | [UniformRotation](all_bases/notes/comparison/UniformRotation.md) | Rational enclosure of the third-digit threshold for uniform phases | [verify_rotation_bound](all_bases/notes/comparison/verify_rotation_bound.py) |
 | [RotationIteration](all_bases/notes/comparison/RotationIteration.md) | Nested bounds for a continuous limiting threshold on cycle distributions | — |
+| [GeometricThreshold](all_bases/notes/comparison/GeometricThreshold.md) | A factor of at most one half per scale, or one quarter for uniform phases | — |
 | [DigitScales](all_bases/notes/comparison/DigitScales.md) | Transferring integer comparisons to successive fixed scales, including signed starts | [verify_digit_scales](all_bases/notes/comparison/verify_digit_scales.py) |
 | [AllDepthThreshold](all_bases/notes/comparison/AllDepthThreshold.md) | One asymptotic passage or boundedness criterion for all heights and all cycles | [verify_digit_scales](all_bases/notes/comparison/verify_digit_scales.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
