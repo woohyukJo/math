@@ -215,6 +215,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [CrossingCost](all_bases/notes/comparison/CrossingCost.md) | Computing critical speeds by a weighted crossing cost | — |
 | [UniformSpeedGap](all_bases/notes/comparison/UniformSpeedGap.md) | Excluding speed $b$ for all nonzero labels at coefficient at most one, with a bound on repeated rows | [Exact finite range](all_bases/notes/comparison/verify_speed_gap.py) |
 | [PhaseSpeed](all_bases/notes/comparison/PhaseSpeed.md) | A cycle-dependent weighted cost bounds the fastest critical speed by one in every sufficiently large radix | — |
+| [GroupSpeed](all_bases/notes/comparison/GroupSpeed.md) | A sharp leading speed-b threshold for cycles of length at least b to the power 3/4 | [verify_group_speed](all_bases/notes/comparison/verify_group_speed.py) |
 | [LogarithmicError](all_bases/notes/comparison/LogarithmicError.md) | From a limiting speed to a logarithmic error at finite times | — |
 | [DigitDelay](all_bases/notes/comparison/DigitDelay.md) | A delay forced by the digits of the last passage time | — |
 
