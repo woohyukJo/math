@@ -524,6 +524,8 @@ $$
 
 [두 구간을 잇는 합류](all_bases/notes/rivers/GapRows.md)는 위 $01$의 예외를 실제 궤도 안에서 없앤다. 첫 구간에서 행을 한 번 반복하면 위상 순서가 한 칸 더 돌아가므로 다음 구간의 같은 자리에서 직전 비트가 반드시 1이다. 따라서 인접한 두 계수가 모두 위상 간격 안에 있으면 두 구간의 끝에서 같은 보정 위상끼리 합쳐진다. 한 구간만 쓸 때도 특정 높이 나머지에서 두 걸음으로 합칠 수 있다. [정수 검산](all_bases/notes/comparison/verify_two_states.py)은 통과 시각과 초과량, 물리적 좌표와 후속 자리올림을 확인한다.
 
+[반원 경계 아래의 마지막 위상을 이용한 개수 상계](all_bases/notes/rivers/PhaseEdgeCount.md)는 정규화한 음의 위상 중 $1/2$보다 작은 최댓값을 $\lambda$로 놓고, 앞서 쓰던 $U-1/2$를 그보다 작거나 같은 $U+\lambda-1$로 줄인다. $U+\lambda=1$인 고정 순환에서는 충분히 큰 진법에서 해당 라벨의 합류류가 적어도 하나이고 많아도 $\ell$개라는 정수 상계를 얻는다. 예를 들어 음의 위상이 $2^i/(2^\ell-1)$의 순환이면 $4\le\ell\le7$일 때 적용된다. 표가 모든 입력을 덮는다는 가정을 쓰지 않는다. [검산](all_bases/notes/comparison/verify_two_states.py)은 위상 간격 조건과 공간 평행이동을 확인한다.
+
 [출구의 자릿수 제약](all_bases/notes/rivers/ExitDigits.md)은 $0<\gamma<1$을 고정하면 $a\le k^\gamma$에서 자연 출구 수 $R(a,k)$가 유계임을 보인다. 이 영역에서 실제로 서로 다른 출구들은 여러 자릿수 위치에서 위 구간 검사를 동시에 피해야 한다. 두 점을 자유롭게 고르면 모든 검사를 피하는 쌍은 $O(X^{2-\delta})$개뿐이다. 실제 출구가 그 드문 쌍으로만 이루어질 가능성은 남는다. [정수 검산](all_bases/notes/rivers/verify_linear_rows.py)은 행 번호, 반복 뒤의 시계 보정과 출구 집합의 포함 관계를 확인한다.
 
 [0 라벨의 첫 출구](all_bases/notes/rivers/ZeroExit.md)는 이미 알려진 최종 합류에 위치 상계를 더한다. 충분히 큰 진법 $b$에서 모든 충분히 큰 정수 $k$와 $0\le e\le k-10b\lceil\log_b k\rceil$에 대해, $b^{k-1}$ 미만의 0 라벨 시작점들은 $b^k$ 미만에서 합류한다. $e$를 고정하면 $X$ 이하의 시작점들은 충분히 큰 $X$마다 $b^2 X$ 미만에서 만난다. [검산](all_bases/notes/rivers/verify_finite_speed_b.py)은 비교식의 자리올림, 부호와 마지막 위치를 다룬다. 시작 지수의 수치값은 정하지 않았다.

@@ -2,6 +2,7 @@
 
 from collections import Counter
 from math import gcd
+from fractions import Fraction
 from random import Random
 
 
@@ -190,6 +191,41 @@ def second_cell(b, rng, counts):
         counts["consecutive dual tests"] += 1
 
 
+def angles(counts):
+    for den in range(3, 80, 2):
+        b = den+1
+        seen = set()
+        for num in range(1, den):
+            if num in seen:
+                continue
+            orbit = sorted(phases(b, num))
+            seen.update(orbit)
+            size = len(orbit)
+            low = max(d for d in orbit if 2*d < den)
+            j = orbit.index(low)
+            mu = Fraction(sum(orbit), size*den)
+            assert mu == Fraction(size-j-1, size)
+            peak = max(1-Fraction(d, den)+mu-Fraction(size-i-1, size)
+                       for i, d in enumerate(orbit))
+            criterion = all((d-low)*size >= (i-j)*den for i, d in enumerate(orbit))
+            assert (peak+Fraction(low, den) == 1) == criterion
+            counts["angular tests"] += 1
+            # Embed the same phases in a larger digit set to check the pivot.
+            D = den*500
+            base = D+1
+            j0 = low*500+30-3
+            assert 1 <= j0 < base
+            Q = base**3
+            for x in (0, 1, Q-1, (base-j0)*Q-1):
+                assert s(j0*Q+x, base)+3 == s(x, base)+low*500+30
+                counts["spatial shifts"] += 1
+    for size in range(2, 65):
+        den = 2**size-1
+        lo = 2**(size-2)
+        good = all(size*(2**i-lo) >= den*(i-size+2) for i in range(size))
+        assert good == (4 <= size <= 7)
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
@@ -203,4 +239,5 @@ if __name__ == "__main__":
             examples(base, rng, tally)
         if base >= 10 and base % 6 == 4:
             parallel(base, tally)
+    angles(tally)
     print(dict(tally))
