@@ -96,6 +96,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [HighCarryMeetings](all_bases/notes/rivers/HighCarryMeetings.md) | Simultaneous meetings across selected large carries and separated neighborhoods | [verify_active_carries](all_bases/notes/rivers/verify_active_carries.py) |
 | [DoubleFold](all_bases/notes/rivers/DoubleFold.md) | A four-step meeting at any sufficiently high carry in a shorter interval of drifts | [verify_double_fold](all_bases/notes/rivers/verify_double_fold.py) |
 | [CausalEdges](all_bases/notes/rivers/CausalEdges.md) | No causal prediction of a changing child even with unrestricted choices at falls | [verify_double_fold](all_bases/notes/rivers/verify_double_fold.py) |
+| [FutureEdges](all_bases/notes/rivers/FutureEdges.md) | A growing look ahead with unrestricted choices at all falling edges | [verify_future_edges](all_bases/notes/rivers/verify_future_edges.py) |
 | [CarryProcess](all_bases/notes/rivers/CarryProcess.md) | Coalescence for a random carry process | — |
 | [LocalMeeting](all_bases/notes/rivers/LocalMeeting.md) | Equal-time coalescence for almost every translate in every base | — |
 | [UniformWindows](all_bases/notes/rivers/UniformWindows.md) | Uniform local coalescence in every interval | [verify_uniform_windows](all_bases/notes/rivers/verify_uniform_windows.py) |

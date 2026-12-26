@@ -112,11 +112,11 @@ They have the same digit sum. Their doubles fit in the fields, and the latter ha
 
 ### A version for other inputs
 
-In the argument we used only $F(y)=B+c$, $F(x)=B+c+g$, the divisibility of $B$ by $b^l$, the bound $B=O_{b,C_*}(b^p)$ and the bounds on $c,g$. Thus the same conclusion holds if $0\le B\le C_*b^p$ is any multiple of $b^l$, $12p/25\le k\le p+O(1)$,
+In the argument we used only $F(y)=B+c$, $F(x)=B+c+g$, the divisibility of $B$ by $b^l$, the bound $B=O_{b,C_*}(b^p)$ and the bounds on $c,g$. Thus the same conclusion holds if $0\le B\le C_*b^p$ is any multiple of $b^l$, $19p/40\le k\le p+O(1)$,
 $$
  -O_b(\log k)\le c\le D(p-k)+O_b(\log k),\qquad
  g\in D\mathbb Z,\qquad g=Dk+O_b(\log k).
 $$
-Fix the implicit constants in advance. Use $\lfloor g/(2D)\rfloor$ as the initial height and require $|C|<b^l$ in the placement step, which follows as before with $C>0$ eventually. The $O_b(\log k)$ changes are absorbed by the existing margins. In particular one can allow a fixed neighborhood on either side of a high carry and any one pair across it with difference divisible by $D$. This is still an individual choice of drift.
+Fix the implicit constants in advance. The slightly smaller lower threshold works since $1-40/19+0.225>-0.90$ and $40/19-0.95+0.225<1.40$ in the choice of $\xi$. Use $\lfloor g/(2D)\rfloor$ as the initial height and require $|C|<b^l$ in the placement step, which follows as before with $C>0$ eventually. The $O_b(\log k)$ changes are absorbed by the existing margins. In particular one can allow a fixed neighborhood on either side of a high carry and any one pair across it with difference divisible by $D$. This is still an individual choice of drift.
 
 The [exact finite examples](verify_double_fold.py) build ordinary integers, compute all four iterates and check both high digit sums. They include both nonzero residuals in (5), small and large prefix weights and composite bases. They do not check the unbounded estimates.
