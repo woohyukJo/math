@@ -45,6 +45,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [FinitePairs](all_bases/notes/common/FinitePairs.md) | Pairing phases by changing the row width | — |
 | [FiniteAlternation](all_bases/notes/common/FiniteAlternation.md) | Alternating phases on one ordinary clock | — |
 | [PhaseChoices](all_bases/notes/common/PhaseChoices.md) | Sorting several critical coefficients by row repetitions without a separate lag test | [verify_phase_choices](all_bases/notes/common/verify_phase_choices.py) |
+| [RepeatedPassages](all_bases/notes/common/RepeatedPassages.md) | At most the phases preceding a maximal threshold under the exact early exit hypothesis, without a restriction on threshold order | [verify_repeated_passages](all_bases/notes/common/verify_repeated_passages.py) |
 
 ## Rivers in arbitrary bases
 
