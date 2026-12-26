@@ -173,6 +173,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [WideLinearRows](all_bases/notes/rivers/WideLinearRows.md) | Two repetitions enlarge the interval to at least 18 percent of a row, approaching a full row for long cycles | [verify_linear_rows](all_bases/notes/rivers/verify_linear_rows.py) |
 | [ExitDigits](all_bases/notes/rivers/ExitDigits.md) | Bounded ranks for $a\le k^\gamma$, and a power saving for pairs avoiding the tests at all selected digit positions | [verify_linear_rows](all_bases/notes/rivers/verify_linear_rows.py) |
 | [RadixCount](all_bases/notes/rivers/RadixCount.md) | Uniform class bound $O(m(\log b/\log\log b)^{2/3})$ by choosing the number of subcritical blocks | [verify_radix_counts](all_bases/notes/comparison/verify_radix_counts.py) |
+| [LinearClasses](all_bases/notes/rivers/LinearClasses.md) | Absolute linear bound in the number of phases, using separate physical and internal cutoffs | [verify_linear_classes](all_bases/notes/rivers/verify_linear_classes.py) |
 | [FastMeetings](all_bases/notes/rivers/FastMeetings.md) | A sharp exponent for meetings with a prescribed positive lag | — |
 | [ExitTimeScale](all_bases/notes/rivers/ExitTimeScale.md) | The time needed to collapse a full set of entries | [verify_exit_estimates](all_bases/notes/rivers/verify_exit_estimates.py) |
 | [FastScale](all_bases/notes/rivers/FastScale.md) | A necessary arithmetic condition for fast meetings | — |
