@@ -427,6 +427,8 @@ $$
 
 [마지막 높은 기록의 위상으로 세는 높이](all_bases/notes/rivers/HeightDensity.md)는 모든 간격 $C-c_r$이 1 이하일 때의 밀도 조건을 다룬다. $R=\lfloor(\log b/\log\log b)^{1/3}\rfloor$라 하자. 순환 길이 $\ell=gu$에서 $g$는 $b$의 소인수만 가진 최대 약수다. $\ell\le b/R$, $g\ge R$, 또는 $u>1$이고 $b$의 법 $u$에서의 곱셈 위수가 $u^{3/5}$ 이상인 경우 중 하나가 성립하면, 사용할 수 없는 높이의 상밀도는 $O(1/R)$ 이하이다. 이때도 위의 통과 시각 간격 조건은 별개로 남는다. [정수 검산](all_bases/notes/rivers/verify_height_density.py)은 위상의 일치 조건과 주기 집계를 확인한다.
 
+[여러 마지막 계수의 시차를 함께 쓰는 판정](all_bases/notes/rivers/TableIntervals.md)에서는 같은 가정에서 $C$부터 $C+\lceil(\log b)^a\rceil$까지의 통과표를 **공통의 높이 집합**에서 쓸 수 있다. 여기서 $a\ge1$은 임의로 고정한 상수다. 출구 개수가 감소하는 순서까지 반영하여, 각 단계에서 허용 시차를 가장 촘촘하게 제공하는 표를 고를 수 있다. 이 판정이 모든 실제 표에서 성공하는지는 아직 모른다. [유리수 검산](all_bases/notes/rivers/verify_table_intervals.py)은 합성 자료에서 직접 계산과 그래프 판정을 대조한다.
+
 [어떤 입력이 이 목록에 들어오는가](all_bases/notes/rivers/PhaseBridgeEntry.md)에서는 임계 계수 $A$의 통과 가정과 속도 및 마감 시각 조건 아래 최종 블록의 진입 오프셋이 $[0,2Dh]$ 또는 $[P-h^a,P+Dh+o(h)]$에 있으면 충분함을 보인다. 여기서 $a$는 임의의 고정 양의 정수다. 충분히 큰 진법에서는 통과 가정에서 속도와 마감 시각 조건도 따라온다. [정수 검산](all_bases/notes/rivers/verify_phase_bridge.py)은 이중 자리올림과 개별 시차의 계산을 확인한다.
 
 이 두 구간으로 들어가는 과정은 충분히 큰 진법에서 다음과 같이 해결된다. 단, **비영 순환 전체의 부호를 바꾼 뒤 상계 임계값 $A$에서 등식의 초기 통과 조건이 성립한다는 가정**이 필요하다.
