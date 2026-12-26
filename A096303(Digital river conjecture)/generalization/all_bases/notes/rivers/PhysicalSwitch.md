@@ -127,40 +127,6 @@ For a hypothetical nonmeeting pair at drift $e$ on one label take the **actual f
 
 All three conditions concern a fixed pair of actual orbits at $e$. The first two describe irregularity under **changing the location of a carry**, not a change of the external drift. The third records the precision lost in tuning an integer number of steps. This is a necessary condition, not a proof that any of the three events can be ruled out. In particular (1) for fixed offsets cannot simply be applied to the actual entrance functions.
 
-## 6. An unaligned placement for arbitrary prescribed gaps
-
-The precision restriction on different phases in Section 1 is not needed if we give up the requirement that the common translation be divisible by the full width $Q$. In this variant we can still make its digit sum plus $e$ lie in $I$. The local rule at a prescribed input now uses a borrow, so one cannot use the entrance calculation of Section 5 for this placement.
-
-Fix $0\le u<v\le A_0+W/8$ on the same label at drift $a$, with $v+a\equiv2^\rho(u+a)\bmod m$. Put $g=v-u$. This time choose $d$ by SingleDrift at the same size $J$ with
-$$
- d\equiv 2(a+v)\pmod D.
-$$
-Choose $k\equiv1-\rho\bmod l$ with $g+kd-X/2$ in the middle third of $[A_0,A_0+W]$. As in Section 3 there are $\gg_b W/d$ such positive $k$. Choose
-$$
- |w-(g+kd-X/2)|<X/16,\qquad w\equiv a+v-1\pmod D .
-$$
-If $g<4R$ also require $w$ divisible by the least power of $b$ strictly above $g$. This is possible since $D$ is prime to that power and the spacing is $O_b(R)=o(X)$.
-
-With $V$ as in Section 1 put
-$$
- \lambda=(F(w)+2-d)/D,\qquad Z=V b^\lambda,\qquad Y=Z-1-w-v .
-$$
-The exponent is integral and $\gg_b P$. Also
-$$
- s(Y)+e=F(w)+1-s(w+v)\in I,
-$$
-since the right side is $w+O_b(h)$ and congruent to $a\bmod D$. For $0\le z<b^\lambda$ we have the exact identity
-$$
- T_e(Z-1-z)=Z+d+D\lambda-2-F(z).
-$$
-The upper start $Y+v$ goes to $Z$ in one step. The lower one $Y+u$ goes to $Z-j$ with $j=F(w+g)-F(w)$. We have $j=g+O_b(h)>0$ for $g\ge4R$, and $j=F(g)>0$ in the small case by digit separation. Its next step lands at
-$$
- Z+d+D\lambda-1-j-s(j-1)=Z+w-g+O_b(h)\in Z+[kd-X,kd].
-$$
-These visits give exactly the same correction of the phases as in the split case of Section 2, now with one step from the upper start and two from the lower. Thus $Y+u,Y+v$ meet at drift $e$ with lag $1-k$.
-
-This gives prescribed translated pairs with a gap as large as the order of the digit length of the translation. By contrast [PrescribedLag](PrescribedLag.md) fixes the number of steps of lag and increases the scale to fit a given gap. Here we choose a large lag in the required residue class. Both constructions choose the placement. Neither allows us to assume that both points already lie on any two given earlier orbits.
-
 ## 6. Prescribing a translated pair when the cut need not be aligned
 
 If we give up divisibility of the common translation by $Q$, we can cover **any** positive gap in the range of Section 1, including tiny gaps between different phases. We retain the prescribed class of the translation plus $e$, and even an interval for its digit sum plus $e$. This variant does not identify a long first block acting by one fixed local drift.
