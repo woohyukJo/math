@@ -179,6 +179,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [GrowingStride](all_bases/notes/comparison/GrowingStride.md) | Repeated increasing clocks and reverse bounds with explicit stride dependence | [verify_single_drift](all_bases/notes/rivers/verify_single_drift.py) |
 | [FastStride](all_bases/notes/comparison/FastStride.md) | Recovery above the stride with a logarithmic margin | — |
 | [ShortMargins](all_bases/notes/comparison/ShortMargins.md) | Explicit upper and lower margins in bases at least eleven | [verify_brackets](all_bases/notes/rivers/verify_brackets.py) |
+| [SpeedB](all_bases/notes/comparison/SpeedB.md) | A speed-$b$ crossing by $S/b+1$, an exact deadline on the stable nonzero cycles and a uniform class exponent $b+9$ | [verify_speed_b](all_bases/notes/comparison/verify_speed_b.py) |
 | [BoundedRepetitions](all_bases/notes/comparison/BoundedRepetitions.md) | A bounded number of repeated rows in every base | — |
 | [AllTimeLag](all_bases/notes/comparison/AllTimeLag.md) | Finite clocks, sparse entries and the largest lag over all time | — |
 

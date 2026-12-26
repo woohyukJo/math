@@ -278,6 +278,10 @@ $$
 
 따라서 $(1+\log H_X)$의 고정 다항식 인자를 따로 두면 **임계 통과 가정 없이** $b\ge3$에서 지수 $57D-2$, $b\ge11$에서 $4D-2$, 충분히 큰 진법에서 $2b\eta_b$를 얻는다. 특히 $a_0+1$이 통과 조건을 만족하는 경우에는 그 다항식 인자만 남는다. [검산](all_bases/notes/rivers/verify_early_filter.py)은 제한된 접두부 수와 이동량을 바꾸는 실제 접합 공식을 확인한다.
 
+[속도 $b$의 통과](all_bases/notes/comparison/SpeedB.md)는 $b\ge3$에서 계수 $\lceil b/2\rceil+8$만으로 선두 한 자리인 큰 목표 $S$를 시각 $S/b+1$까지 넘긴다. 충분히 큰 진법의 안정된 비영 위상에서는 계수가 $b-\delta$이고 $-b/3\le\delta\le b/5+O(1)$이면 마감 시각을 정확히 $S/b$로 당길 수 있다. 마지막 몇 자리에서 두 배 순환의 이진 전개에 10이 나타날 때마다 높이의 정수 하한이 하나씩 올라간다. [검산](all_bases/notes/comparison/verify_speed_b.py)은 올림 전후의 식과 마지막 정수 증가를 확인한다.
+
+앞의 합류류 수 추정에 결합하면, 모든 $b\ge3$에 공통으로 $(1+\log H_X)$의 고정 다항식을 제외한 지수가 **$b+9$ 이하**다. 충분히 큰 진법에서는 앞서 구한 $2b\eta_b$ 상계도 함께 적용할 수 있다.
+
 [시각차 지정](all_bases/notes/rivers/PrescribedLag.md)은 고정된 양의 간격 $g$와 걸음 수 차이 $r$에 대해 $T_e^i(x)=T_e^{i+r}(x+g)$인 시작점이 존재할 조건을 $\gcd(2^r-1,m)\mid g$로 판정한다. 조건이 맞으면 [빠른 합류의 개수](all_bases/notes/rivers/FastMeetings.md)는 $i=1$일 때도 $X^{\beta+o(1)}$이다. $1\le i\le N$과 $N\log\log X=o(\log X)$에서도 지수는 같고 $\sum_{j=0}^D b^{-\beta(1+rj/D)}=1$이다. 시작 위치를 선택하는 결과이므로 미리 정한 두 궤도에 곧바로 적용할 수는 없다.
 
 반대로 [소요 시간 하한](all_bases/notes/rivers/ExitTimeScale.md)은 길이 $\ell$인 한 순환에서 $d$ 미만의 모든 해당 시작점이 공통점에 이르려면 적어도 $(2\ell/D-o(1))d/\log_b d$걸음이 필요함을 보인다. [빠른 합류의 필요조건](all_bases/notes/rivers/FastScale.md)에 따르면 이 시간 규모에서 가능하려면 $d$의 유계 배수에 최댓값 숫자가 길게 연속되어야 한다.
