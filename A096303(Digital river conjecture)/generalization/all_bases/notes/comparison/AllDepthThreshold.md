@@ -17,7 +17,7 @@ Use $\lambda_i\ge0$ for the lower comparison and $\lambda_i\le0$ for the upper o
 
 For every $\epsilon>0$ there exist integers $h\ge6$ and $b_0$ such that, for **every** $b\ge b_0$, every cycle and every integer $|\delta|\le2b$, the following hold.
 
-* If $\delta/b\le\Lambda_b-\epsilon$, take any target $E=d b^n$ with $n\ge0$, $1\le d\le D$. Start the lower comparison at $i_0=0,1$ or $2$ with
+* If $\delta/b\le\Lambda_b-\epsilon$, take any target $E=d b^n$ with $n\ge0$, $1\le d\le D$. Start the lower comparison at any $0\le i_0\le\lfloor\sqrt b\rfloor$ with
 $$
  0\le x_{i_0}<E,\qquad
  x_{i_0}=i_0+\delta+d_{i_0}+Dn_0,\qquad n_0\ge0 .
@@ -45,14 +45,14 @@ We first show that the lower comparison hits $B$ in $O_\epsilon(M)$ clocks witho
 
 For every $2\le j<h$ and every fixed $0<\eta<1/4$, the path reaches $(1-\eta)b^j$ in $O_{\epsilon,\eta}(b^{j-1})$ clocks unless it has already reached that level. At $j=h$ we use $B$ itself. In all cases, if the level has not yet been hit by the end of the first period of $b^{j-1}$ clocks, the path has gained at least a fixed positive fraction of $b^j$ at that time.
 
-Here is the proof by induction on $j$. On a period of $b^{j-1}$ clocks use coordinates in space units $b^j$. Before the indicated hit the single-strip transfer at this scale applies to the envelope. Indeed its chosen argument differs by $O_\epsilon(b)$ and the intermediate target leaves a fixed relative gap below the top. At $j=h$ the argument is truncated at the target. In a bounded number of periods the clock prefix adds only $O(1)$ to the cost, so the limiting cost stays $a$. On a nonnegative segment starting at the beginning of a period, [DigitScales, (6)](DigitScales.md) gives gain at least $c t$ in the limit at local time $t$, since $a<p_{j-1}$. The first start $i_0\le2$ also has limiting time zero. The only possible failure would be a negative exit in a vanishing initial fraction of the first period. A later period starts with a positive height in the limit unless the target was already hit.
+Here is the proof by induction on $j$. On a period of $b^{j-1}$ clocks use coordinates in space units $b^j$. Before the indicated hit the single-strip transfer at this scale applies to the envelope. Indeed its chosen argument differs by $O_\epsilon(b)$ and the intermediate target leaves a fixed relative gap below the top. At $j=h$ the argument is truncated at the target. In a bounded number of periods the clock prefix adds only $O(1)$ to the cost, so the limiting cost stays $a$. On a nonnegative segment starting at the beginning of a period, [DigitScales, (6)](DigitScales.md) gives gain at least $c t$ in the limit at local time $t$, since $a<p_{j-1}$. The first start $i_0\le\sqrt b$ also has limiting time zero. The only possible failure would be a negative exit in a vanishing initial fraction of the first period. A later period starts with a positive height in the limit unless the target was already hit.
 
 At $j=2$ use the count argument of [CubeThreshold, Section 6](CubeThreshold.md). To recall it, write $i=qb+t$, $A=\delta+q$ and $x=t+A+d_i+Dn$. While below $b^2$,
 $$
  n'=n+\lfloor2\alpha_i\rfloor-\left\lfloor(t+A-n+d_i)/b\right\rfloor,\qquad
  \alpha_i=d_i/D.
 $$
-The count increases by one at a seam in changing to the next starting coordinates. For the first units block compare from count zero with reference cost $\lceil a'b\rceil$ for $\max(0,a)<a'<p_1$ if $\mu\ne\delta_0$. For $\mu=\delta_0$ take $\max(-1,a)<a'<0$. In either case the reference is an upper cost. Its endpoint count is positive by a fixed fraction of $b$ by the one-period calculation there, and its minimum is at an endpoint. Omitting the first one or two inputs does not change that limit, since the scaled starting time and starting scalar tend to $0,a'$ respectively. Thus the count cannot go negative. At $t+A<0$ the actual update strictly increases the state, and at $t+A\ge0$ the count suffices. This excludes the early failure.
+The count increases by one at a seam in changing to the next starting coordinates. For the first units block compare from count zero with reference cost $\lceil a'b\rceil$ for $\max(0,a)<a'<p_1$ if $\mu\ne\delta_0$. For $\mu=\delta_0$ take $\max(-1,a)<a'<0$. In either case the reference is an upper cost. Its endpoint count is positive by a fixed fraction of $b$ by the one-period calculation there, and its minimum is at an endpoint. Omitting at most $\sqrt b$ initial inputs does not change that limit, since the scaled starting time and starting scalar tend to $0,a'$ respectively. Thus the count cannot go negative. At $t+A<0$ the actual update strictly increases the state, and at $t+A\ge0$ the count suffices. This excludes the early failure.
 
 For $j>2$ suppose a negative exit occurs at $i=o(b^{j-1})$ before the target. Put $V=b^{j-1}$ and choose a sufficiently small $0<\gamma<1/4$ with $a+2\gamma<p_{j-3}$. The induction at the preceding height forces prior attainment of $(1-\gamma/2)V$, including the case where the initial value already exceeds it. Before a negative exit there must be a subsequent downward passage across
 $$

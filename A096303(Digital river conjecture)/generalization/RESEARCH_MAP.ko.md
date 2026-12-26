@@ -254,6 +254,8 @@ $$
 
 여기서 $\log_b^*$는 반복 로그다. 고정된 $e$에서는 모든 $\epsilon>0$에 대해 $R_b(e;X)=o((\log_b^*X)^\epsilon)$이지만, 전체 합류류 수가 유한한지는 아직 모른다.
 
+[진법에 비해 작은 지수](all_bases/notes/rivers/SublinearExponent.md)는 위의 상계를 큰 진법에서 개선한다. 모든 $\epsilon>0$에 대해 충분히 큰 모든 $b$에서 $R_b(e;X)\ll_{b,\epsilon} H_X^{\epsilon b}$이다. 물리적 라벨별로 부호를 바꾼 비교 순환을 쓰고, 통과 비용과 유계 비용을 가깝게 고르면 기록해야 할 시각 수가 줄어든다. 여기서 작아지는 것은 **지수와 진법의 비율**이다. 고정된 진법에서 $X$를 무한히 늘릴 때의 유한성은 나오지 않는다.
+
 [시각차 지정](all_bases/notes/rivers/PrescribedLag.md)은 고정된 양의 간격 $g$와 걸음 수 차이 $r$에 대해 $T_e^i(x)=T_e^{i+r}(x+g)$인 시작점이 존재할 조건을 $\gcd(2^r-1,m)\mid g$로 판정한다. 조건이 맞으면 [빠른 합류의 개수](all_bases/notes/rivers/FastMeetings.md)는 $i=1$일 때도 $X^{\beta+o(1)}$이다. $1\le i\le N$과 $N\log\log X=o(\log X)$에서도 지수는 같고 $\sum_{j=0}^D b^{-\beta(1+rj/D)}=1$이다. 시작 위치를 선택하는 결과이므로 미리 정한 두 궤도에 곧바로 적용할 수는 없다.
 
 반대로 [소요 시간 하한](all_bases/notes/rivers/ExitTimeScale.md)은 길이 $\ell$인 한 순환에서 $d$ 미만의 모든 해당 시작점이 공통점에 이르려면 적어도 $(2\ell/D-o(1))d/\log_b d$걸음이 필요함을 보인다. [빠른 합류의 필요조건](all_bases/notes/rivers/FastScale.md)에 따르면 이 시간 규모에서 가능하려면 $d$의 유계 배수에 최댓값 숫자가 길게 연속되어야 한다.
@@ -353,5 +355,7 @@ $$
 [정수 점화식으로의 전달](all_bases/notes/comparison/DigitScales.md)과 [전 높이 비교 정리](all_bases/notes/comparison/AllDepthThreshold.md)는 다음 순서로 양화한다. 먼저 $\epsilon>0$을 고정한다. 충분히 큰 모든 $b$와 그 안의 모든 두 배 순환에 대해, $|\delta|\le2b$에서 $\delta/b\le\Lambda(\mu_b)-\epsilon$이면 명시된 시작 조건 아래 모든 $d b^n$에 그 시각까지 도달한다. $1\le d<b$이고 $n$에는 상한이 없다. 반대쪽 $\delta/b\ge\Lambda(\mu_b)+\epsilon$에서는 작은 입력으로부터의 높이가 유계이고, 큰 입력에도 다항식 상계가 있다. 높은 올림에서 직전의 후퇴량을 먼저 제어하므로, 고정된 자릿수에서 얻은 극한을 무한히 반복한다고 가정하지 않는다.
 
 이는 임의의 순환 길이에 대한 손증명 후보이다. [정수 검산](all_bases/notes/comparison/verify_digit_scales.py)은 좌표와 올림 항등식을 확인한다. 작은 진법의 구체적 수치나 임계값에 가까운 정수 비용은 이 정리로 결정되지 않는다. 더구나 같은 순환을 회전하여 얻은 위상들은 분포 $\mu_b$가 같다. 실제 두 강을 합치려면 아직 위상별 걸음 수의 차이를 알아야 한다.
+
+균일 분포에서는 [같은 유리수 구간 계산의 면적](all_bases/notes/comparison/UniformRotation.md#5-a-separate-bound-for-the-threshold-at-all-depths)으로 전 높이 임계값에도 $0.016300<\Lambda<0.031408$을 얻는다. [실제 행 반복 정리](all_bases/notes/rivers/RowRegions.md)는 $P=b^h$, $d=P-Dh-1+\delta$일 때 행을 $P$개씩 묶는다. 실제 위상의 부호를 바꾼 순환에서, $(\delta+q)/b$가 임계값보다 충분히 작으면 $q$번째 묶음에서 적어도 한 번은 행이 반복된다. 충분히 큰 쪽의 마지막 연속 구간 전체에서는 반복이 많아야 한 번이다. 어느 위상에서 정확히 몇 번 더 반복되는지는 정해지지 않는다. [정수 검산](all_bases/notes/rivers/verify_sparse_threshold.py)은 좌표와 작은 깊이의 복구를 확인한다.
 
 임의 진법에서 남은 핵심은 고정된 강의 **모든** 허용 시작점을 통제하는 일이다. [출구 검사](all_bases/notes/rivers/RankDensity.md)에서는 이동량에 따라 바뀌는 이웃쌍을, [밀도 경로](all_bases/notes/rivers/ReturnWindows.md)에서는 영원히 만나지 않는 예외 쌍의 수를 더 강하게 제한해야 한다.

@@ -78,4 +78,18 @@ The computed bounds on this expression, rounded outwards in billionths, are $314
 
 When the odd part $m$ of $b-1$ tends to infinity these two comparisons hold, simultaneously, on cycles covering all but $O(m^{1-\kappa})$ of the residues for some $\kappa>0$. They also hold on every cycle with reduced denominator $r$ and period at least $C\sqrt r$ for a sufficiently large absolute $C$. Indeed the proofs in [TypicalCycles, Section 3](TypicalCycles.md) allow an arbitrarily small fixed discrepancy cutoff, at the expense of the constants. Use both signs if required in an application. A full period has length at most $b$, but dividing a discrepancy estimate normalized by $b$ by a short period could lose uniformity. Instead repeat the period for $b$ clocks with all possible starting rotations and average their empirical measures. The average is the cycle measure exactly and has the same interval discrepancy bound. By continuity at $\lambda$ a sufficiently small cutoff preserves strict separation from both numerical endpoints. Then apply CubeThreshold with one fixed positive margin.
 
-The density assertion is about the comparison at the third digit. The growing conclusion for all powers at the more restrictive costs of TypicalCycles uses additional estimates.
+The density assertion is about the comparison at the third digit. The growing conclusion for all powers at the more restrictive costs of TypicalCycles uses additional estimates. Section 5 below gives a separate application to all depths.
+
+## 5. A separate bound for the threshold at all depths
+
+[RotationIteration](RotationIteration.md) places $\Lambda(\lambda)$ in $[q_2-1,p_2]$. Here $p_2=\Theta(\lambda)$ but the lower endpoint is **different**. Put $A=0.0314$ and $I_+=\int_A^{0.09} g(a)\,da$. Since $B_\lambda(p_2)=1$, the two integrals of $g$ of opposite sign on $[p_2,p_2+1]$ cancel. Thus the descent area $m'$ in (2) of RotationIteration is the positive area
+$$
+ m'=I_+-\tfrac25(p_2-A),\qquad
+ q_2-1=p_2-I_++\tfrac25(p_2-A).
+$$
+The zero interval between the two contributions contains $[0.09,0.95]$ by the endpoint certificates. Using the separate rational bounds for $I_+$ in the same script gives outward-rounded endpoints $16301939$ and $16312739$ in billionths for $q_2-1$. In particular
+$$
+ \boxed{0.016300<\Lambda(\lambda)<0.031408.} \tag{3}
+$$
+
+For sequences approaching uniform phases, [AllDepthThreshold](AllDepthThreshold.md) therefore gives passage through every power at normalized costs at most $0.016300$ under its starting hypotheses, and boundedness under its entry hypotheses at costs at least $0.031408$. The fixed-margin argument and the density qualifications of Section 4 apply to this pair of constants too. The lower endpoint $0.031400$ of (1) is not supplied as a lower bound in (3).

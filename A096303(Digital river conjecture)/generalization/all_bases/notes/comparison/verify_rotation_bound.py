@@ -136,7 +136,17 @@ def bounds(depth):
     assert excess(a) == excess(b) and excess(a + Q) == excess(b + Q)
     assert excess(a) == (F(2, 5),) * 2
     assert excess(a + Q) == (-F(1, 4),) * 2
-    return F(a, Q) + lo * F(20, 13), F(a, Q) + hi * F(20, 13)
+    p_low = F(a, Q) + lo * F(20, 13)
+    p_high = F(a, Q) + hi * F(20, 13)
+    assert F(a, Q) < p_low <= p_high < F(b, Q)
+    # The descent area is also the area of the positive lobe from
+    # the root up to the zero plateau. Subtracting yields q_2 - 1.
+    left_low = p_low - positive[1] + (p_low - F(a, Q)) * F(2, 5)
+    left_high = p_high - positive[0] + (p_high - F(a, Q)) * F(2, 5)
+    assert F(16300, 10**6) < left_low <= left_high < p_low
+    print("Left endpoint bounds in billionths",
+          left_low * 10**9 // 1, -((-left_high * 10**9) // 1), flush=True)
+    return p_low, p_high
 
 
 def show(depth):

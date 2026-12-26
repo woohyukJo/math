@@ -80,6 +80,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SparseBoundary](all_bases/notes/rivers/SparseBoundary.md) | A sublinear bound in the iterated logarithm for every base | — |
 | [ExplicitCeilings](all_bases/notes/rivers/ExplicitCeilings.md) | Explicit comparison constants for sparse clocks | — |
 | [SparseClocks](all_bases/notes/rivers/SparseClocks.md) | A polylogarithmic bound in the iterated logarithm | [verify_sparse_clocks](all_bases/notes/rivers/verify_sparse_clocks.py) |
+| [SublinearExponent](all_bases/notes/rivers/SublinearExponent.md) | An exponent sublinear in the radix for the number of meeting classes up to a cutoff | [verify_sparse_threshold](all_bases/notes/rivers/verify_sparse_threshold.py) |
+| [RowRegions](all_bases/notes/rivers/RowRegions.md) | Groups of rows where a repetition is forced and a tail with at most one repetition | [verify_sparse_threshold](all_bases/notes/rivers/verify_sparse_threshold.py) |
 | [LowDigits](all_bases/notes/rivers/LowDigits.md) | Low digits along a digital river | — |
 | [IndividualWords](all_bases/notes/rivers/IndividualWords.md) | Prescribed low-digit words on every orbit, with polynomial bounds in digit length | [verify_individual_words](all_bases/notes/rivers/verify_individual_words.py) |
 | [ModularWords](all_bases/notes/rivers/ModularWords.md) | Exact criterion for any finite modular word on one orbit and single visits at growing moduli | [verify_modular_words](all_bases/notes/rivers/verify_modular_words.py) |
