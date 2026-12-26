@@ -120,6 +120,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [WindowChange](all_bases/notes/rivers/WindowChange.md) | A controlled change in digit sum on a time interval | — |
 | [PowerDrift](all_bases/notes/rivers/PowerDrift.md) | One drift for a power-sized interval in every base | — |
 | [SingleDrift](all_bases/notes/rivers/SingleDrift.md) | One drift for intervals of near-linear size and several starting clocks | [verify_single_drift](all_bases/notes/rivers/verify_single_drift.py) |
+| [DelayedRemainder](all_bases/notes/rivers/DelayedRemainder.md) | A progression of drifts with wider intervals and common translated outputs in every row | [verify_delayed_remainder](all_bases/notes/rivers/verify_delayed_remainder.py) |
 | [CrossingWindows](all_bases/notes/rivers/CrossingWindows.md) | A single set of intervals reached by almost all comparable drifts, and a fixed-drift exit test | [verify_crossing_windows](all_bases/notes/rivers/verify_crossing_windows.py) |
 | [PhysicalSwitch](all_bases/notes/rivers/PhysicalSwitch.md) | Placing one actual carry for prescribed arrivals and a test for changing entrances | [verify_physical_switch](all_bases/notes/rivers/verify_physical_switch.py) |
 | [ShiftedWindows](all_bases/notes/rivers/ShiftedWindows.md) | Local coalescence in shifted drift windows | [verify_shifted_windows](all_bases/notes/rivers/verify_shifted_windows.py) |
