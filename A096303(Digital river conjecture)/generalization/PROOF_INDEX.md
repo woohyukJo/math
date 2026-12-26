@@ -85,10 +85,14 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [ModularWords](all_bases/notes/rivers/ModularWords.md) | Exact criterion for any finite modular word on one orbit and single visits at growing moduli | [verify_modular_words](all_bases/notes/rivers/verify_modular_words.py) |
 | [OrbitNeighborhoods](all_bases/notes/rivers/OrbitNeighborhoods.md) | Simultaneous perturbation bounds along prescribed orbits and necessary separation | [local check](all_bases/notes/rivers/verify_simultaneous.py) |
 | [CommonSpacing](all_bases/notes/rivers/CommonSpacing.md) | Simultaneous lower bounds on same-phase distances for distinct classes at one cut | [verify_common_spacing](all_bases/notes/rivers/verify_common_spacing.py) |
+| [RelativeSpacing](all_bases/notes/rivers/RelativeSpacing.md) | Simultaneous approaches and a power saving relative to the local step | [verify_spacing](all_bases/notes/rivers/verify_spacing.py) |
+| [LowSpacing](all_bases/notes/rivers/LowSpacing.md) | A common cut combining distance bounds at the iterated-logarithm scale | [verify_spacing](all_bases/notes/rivers/verify_spacing.py) |
 | [FeedbackWords](all_bases/notes/rivers/FeedbackWords.md) | Finite-state choices of the step and a stopping criterion | — |
 | [Brackets](all_bases/notes/rivers/Brackets.md) | Tracking an interval with like-colored ends under two drift choices | [verify_brackets](all_bases/notes/rivers/verify_brackets.py) |
 | [MinimalShift](all_bases/notes/rivers/MinimalShift.md) | Invariance at the smallest phase-preserving drift difference | [verify_individual_words](all_bases/notes/rivers/verify_individual_words.py) |
 | [EdgeChoices](all_bases/notes/rivers/EdgeChoices.md) | No bounded look ahead can locate all changes of a separating invariant | [verify_edge_choices](all_bases/notes/rivers/verify_edge_choices.py) |
+| [ActiveEdges](all_bases/notes/rivers/ActiveEdges.md) | Predicting the changing child of an active parent including falls | [verify_active_carries](all_bases/notes/rivers/verify_active_carries.py) |
+| [HighCarryMeetings](all_bases/notes/rivers/HighCarryMeetings.md) | Simultaneous meetings across selected large carries and separated neighborhoods | [verify_active_carries](all_bases/notes/rivers/verify_active_carries.py) |
 | [CarryProcess](all_bases/notes/rivers/CarryProcess.md) | Coalescence for a random carry process | — |
 | [LocalMeeting](all_bases/notes/rivers/LocalMeeting.md) | Equal-time coalescence for almost every translate in every base | — |
 | [UniformWindows](all_bases/notes/rivers/UniformWindows.md) | Uniform local coalescence in every interval | [verify_uniform_windows](all_bases/notes/rivers/verify_uniform_windows.py) |
