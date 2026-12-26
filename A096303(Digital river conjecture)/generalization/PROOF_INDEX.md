@@ -44,6 +44,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [HeightChoices](all_bases/notes/common/HeightChoices.md) | A finite class bound assuming exact exit at the computable upper threshold | [verify_height_choices](all_bases/notes/common/verify_height_choices.py) |
 | [FinitePairs](all_bases/notes/common/FinitePairs.md) | Pairing phases by changing the row width | — |
 | [FiniteAlternation](all_bases/notes/common/FiniteAlternation.md) | Alternating phases on one ordinary clock | — |
+| [PhaseChoices](all_bases/notes/common/PhaseChoices.md) | Sorting several critical coefficients by row repetitions without a separate lag test | [verify_phase_choices](all_bases/notes/common/verify_phase_choices.py) |
 
 ## Rivers in arbitrary bases
 
