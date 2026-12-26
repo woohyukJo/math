@@ -413,6 +413,8 @@ $$
 
 [정확한 통과 계산](all_bases/notes/comparison/ExactLiftAlgorithm.md)에서는 같은 자릿수 구간의 계산을 다시 사용한다. 고정 진법에서 높이 $P=b^h$ 아래의 모든 시작점을 한꺼번에 검사하는 비용은 $P\,\mathrm{poly}(h)$다. 상계 임계값과 속도가 인증돼 있으면 다항식 크기의 초기 높이에서 최종 통과 표만 구하는 비용은 $\mathrm{poly}(h)$로 줄어든다. [명시적인 마감 시각 검사](all_bases/notes/comparison/ExactLiftDeadline.md)는 다음 구간에 진입할 때 약간 모자라도 회복을 허용한다. 여러 위상 집합의 임계값 차가 2 이상이면 전체 최솟값에 1을 더한 것만으로는 전순환의 통과를 보장할 수 없다. [계산 대조](all_bases/notes/comparison/verify_exact_lift_algorithm.py)와 [부호 및 회복 검산](all_bases/notes/comparison/verify_exact_lift_deadline.py)은 각각 유한한 예제와 비교했다.
 
+[계수 한 단위의 효과](all_bases/notes/comparison/ExactLiftOneMore.md)를 보면, 계수 $A$의 상계 경로 $U$와 $A+1$의 정확한 경로 $x$가 같은 안정 위상일 때 $U-x\le b^2$가 처음으로 깨지려면 적어도 $b+4$자리의 올림이 필요하다. [여러 단위를 더하는 경우](all_bases/notes/comparison/ExactLiftMargins.md)에도 해당 나머지에서 허용할 수 있는 최대 차이와 첫 실패에 필요한 최소 자릿수를 계산한다. [한 단위 검산](all_bases/notes/comparison/verify_exact_lift_one_more.py)과 [여러 단위 검산](all_bases/notes/comparison/verify_exact_lift_margins.py)은 이 국소 계산을 확인한다. 무한히 많은 올림을 한꺼번에 처리하는 데에는 반복 상계의 크기나 위치에 대한 추가 조건이 있다.
+
 ### 서로 다른 위상을 마지막 자리올림에서 합치기
 
 [유한한 통과 목록의 합류](all_bases/notes/rivers/PhaseBridge.md)는 마지막 구간에서 **시각 $P$보다 한 걸음 이상 먼저** 경계를 통과한 경우를 다룬다. 앞선 걸음 수 $\tau$와 초과량 $w$가 정해진 유한 범위에 있을 때, 같은 라벨에서 가능한 모든 쌍을 한꺼번에 합치는 자리올림을 설계할 수 있다. 각 궤도의 실제 위치에 따라 추가로 진행하는 걸음 수가 달라진다. 진법과 순환 길이가 서로소인 경우에도 적용된다.

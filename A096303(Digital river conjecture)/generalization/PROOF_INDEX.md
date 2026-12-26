@@ -172,6 +172,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [ExactLiftSurvival](all_bases/notes/comparison/ExactLiftSurvival.md) | Counting exact survivors at the critical coefficient and replacing the early deadline by survival | [verify_exact_lift_survival](all_bases/notes/comparison/verify_exact_lift_survival.py) |
 | [ExactLiftAlgorithm](all_bases/notes/comparison/ExactLiftAlgorithm.md) | Reusing aligned intervals for exact exits and polynomial time in the height for the critical triples | [verify_exact_lift_algorithm](all_bases/notes/comparison/verify_exact_lift_algorithm.py) |
 | [ExactLiftDeadline](all_bases/notes/comparison/ExactLiftDeadline.md) | A finite sufficient condition with a delayed deadline and a necessary phase condition | [verify_exact_lift_deadline](all_bases/notes/comparison/verify_exact_lift_deadline.py) |
+| [ExactLiftOneMore](all_bases/notes/comparison/ExactLiftOneMore.md) | When adding one unit lets the exact comparison track an upper witness | [verify_exact_lift_one_more](all_bases/notes/comparison/verify_exact_lift_one_more.py) |
+| [ExactLiftMargins](all_bases/notes/comparison/ExactLiftMargins.md) | Sharp one-step margins on the allowed residue progression and conditional recovery | [verify_exact_lift_margins](all_bases/notes/comparison/verify_exact_lift_margins.py) |
 | [CertifiedSpeed](all_bases/notes/comparison/CertifiedSpeed.md) | Finite tests determining the fastest critical upper speed | — |
 | [RowSpeed](all_bases/notes/comparison/RowSpeed.md) | A speed bound in every base and a count of row repetitions | — |
 | [LinearComparison](all_bases/notes/comparison/LinearComparison.md) | A linear bound for digit-sum comparisons | — |
