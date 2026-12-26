@@ -470,6 +470,16 @@ $$
 
 [계수별 출구 수와 평균](all_bases/notes/comparison/LayerCounts.md)은 계수 차이가 1 이하라는 가정을 없애고 **충분히 큰 진법의 모든 라벨**에 상계를 준다. $v_r=C-c_r$, $N=J_*-\Delta-3$, $v_*=\max_r\min_{0\le i<N}v_{r+i}$로 두자. $H_X=1+\log(2+e+\log_b^* X)$일 때 시작점 $X$까지 한 라벨의 합류류 수는 $O_b(H_X^{\max(0,v_*-1)})$이다. 연속해서 예외가 되려면 해당하는 모든 블록을 통과해야 하므로, 그 안에서 계수 차이가 제일 작은 블록 하나를 골라 센다. $g\le N$이면 $v_*=C-\max_r c_r$이다. 모든 라벨을 더해도 $O_b(H_X^{\lfloor2b\eta_b\rfloor})$여서 이전의 추가 로그 인자가 사라진다. 이 지수는 일반적으로 0이라고 할 수 없다. [정수 검산](all_bases/notes/comparison/verify_layer_counts.py)은 연속 접두부 제거와 기록 손실의 합을 확인한다.
 
+### 초기 통과 조건 없이 남는 두 칸
+
+[높이에 대한 명시적 하한](all_bases/notes/comparison/FiniteMesh.md)에서는 속도 상계가 적용되는 높이를 진법에 대해 추적한다. $c_r$에서 조기 통과 기록이 하나라도 있으면 더 작은 자릿수에서 각 위상에 맞는 유한 비교 경로를 꺼낼 수 있다. [두 단위 높은 계수의 통과](all_bases/notes/comparison/TwoUnitTransfer.md)는 그 경로를 $c_r+2$에서 따라간다. 중간의 큰 자리올림에서는 이미 밟은 높이를 기준으로 다시 출발한다. [유한 경로 검산](all_bases/notes/comparison/verify_finite_mesh.py)과 [두 단위 검산](all_bases/notes/comparison/verify_two_unit_transfer.py)은 거대한 거듭제곱의 열거 없이 부호식과 추적 한계를 확인한다.
+
+[전체 합류류 수 상계](all_bases/notes/rivers/LogStarBound.md)는 충분히 큰 모든 진법에서 별도 통과 가정 없이
+$$
+                    R_b(e;X)\ll_b 1+\log(2+e+\log_b^* X)
+$$
+를 준다. 실제로 $C-c_r$이 얼마든지 첫 행 반복을 시각 $(j+C-c_r-2)Q$ 이전에 끝냈으면 두 단위 정리를 적용할 수 있다. 따라서 계수별 평균을 계산할 때는 두 칸만 남는다. 한 단위에서도 이 통과를 보인다면 같은 방법으로 시작점의 크기에 무관한 유한성이 따라온다. 그보다 강한 라벨별 합류는 별도 문제다.
+
 최소 회전 집합 수 $g$가 $N$ 이하이면 간격 0인 집합 하나로 충분하다. 간격 1인 집합이 하나라도 있으면 다른 간격이 더 커도 합류류가 유한하다. 이들 간격의 실제 크기에 대한 일반 상계는 아직 너무 크다. [정수 검산](all_bases/notes/rivers/verify_record_runs.py)은 블록 사이의 걸음 수와 순환 순서를 확인한다.
 
 첫 단계는 짧은 시간에 다시 출발하는 후보들이 특정 시각에 몰리는 높이를 제외한다. 두 번째 단계는 가능한 진입 위치의 목록을 먼저 계산해 높이를 고른 뒤에야 실제 강의 연속 구간들을 한 번에 배치한다. 상한은 시작 높이 하나의 유한 출력 수와 순환의 길이의 합이다. [유한 검산](all_bases/notes/common/verify_height_choices.py)은 부호 공식, 높이별 나머지, 연속 구간의 접합을 확인한다. 정확한 통과 조건이 임의 진법에서 항상 성립하는지와 남은 대표들을 하나로 합치는 문제는 열려 있다.
