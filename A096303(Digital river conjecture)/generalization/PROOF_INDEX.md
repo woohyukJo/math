@@ -176,6 +176,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [CriticalSpeed](all_bases/notes/comparison/CriticalSpeed.md) | Last passage times and a critical coefficient | — |
 | [DepartureTimes](all_bases/notes/comparison/DepartureTimes.md) | Sparse departure times for an actual digital river | — |
 | [CrossingCost](all_bases/notes/comparison/CrossingCost.md) | Computing critical speeds by a weighted crossing cost | — |
+| [UniformSpeedGap](all_bases/notes/comparison/UniformSpeedGap.md) | Excluding speed $b$ for all nonzero labels at coefficient at most one, with a bound on repeated rows | [Exact finite range](all_bases/notes/comparison/verify_speed_gap.py) |
 | [LogarithmicError](all_bases/notes/comparison/LogarithmicError.md) | From a limiting speed to a logarithmic error at finite times | — |
 | [DigitDelay](all_bases/notes/comparison/DigitDelay.md) | A delay forced by the digits of the last passage time | — |
 
