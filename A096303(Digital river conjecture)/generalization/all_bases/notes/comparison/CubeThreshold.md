@@ -30,7 +30,7 @@ $$
 $$
 where $\theta$ is its two-digit threshold of [CycleThreshold](CycleThreshold.md). Thus costs strictly between these two constants, in units of $b$, give passage through $b^2$ but no passage through $b^3$ for the canonical small input $x_0=\delta+d_0$ when $\delta\ge0$. The strict inequality is proved in UnitRotation. No uniform positive lower bound for its size is claimed.
 
-The first conclusion is a passage of **three** digit positions. Passage through all powers on that side is open in this generality. The theorem concerns a comparison recurrence. It does not by itself merge two digital rivers.
+The first conclusion is a passage of **three** digit positions. [AllDepthThreshold](AllDepthThreshold.md) gives passage through all powers with a margin below a possibly smaller limiting threshold. The theorem concerns a comparison recurrence. It does not by itself merge two digital rivers.
 
 ## 2. Order and the phase averages
 

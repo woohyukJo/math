@@ -346,4 +346,12 @@ $$
 
 위상 분포가 균일해지는 경우의 [수치 상하한](all_bases/notes/comparison/UniformRotation.md)은 $0.031400<\Theta<0.031408$이다. 이 범위는 [정수·유리수 구간 계산](all_bases/notes/comparison/verify_rotation_bound.py)에 의존한다. 임계값의 정의와 일반 정리는 이 계산에 의존하지 않는다. 여기서 판정 대상은 보조 점화식의 높이이며, 원래 두 강의 합류 여부는 아직 판정하지 못한다.
 
+### 모든 높이에 공통인 비교식의 임계값
+
+[평균 진행량을 반복하는 논증](all_bases/notes/comparison/RotationIteration.md)은 분포 $\mu$마다 한 수 $\Lambda(\mu)$를 정한다. $j$단계에서 진행 속도가 0인 구간의 양 끝을 $p_j,q_j$라 하면 $[q_j-1,p_j]$는 서로 포개지며 길이가 $2/(j+2)$ 이하로 줄어든다. 공통점이 $\Lambda$이다. 앞의 두 자리 임계값과 세 자리 임계값은 각각 $p_1,p_2$로, 둘 다 $\Lambda$의 상한이다. 따라서 균일 분포의 $0.031400$을 전 높이 임계값의 하한으로 쓸 수 없다.
+
+[정수 점화식으로의 전달](all_bases/notes/comparison/DigitScales.md)과 [전 높이 비교 정리](all_bases/notes/comparison/AllDepthThreshold.md)는 다음 순서로 양화한다. 먼저 $\epsilon>0$을 고정한다. 충분히 큰 모든 $b$와 그 안의 모든 두 배 순환에 대해, $|\delta|\le2b$에서 $\delta/b\le\Lambda(\mu_b)-\epsilon$이면 명시된 시작 조건 아래 모든 $d b^n$에 그 시각까지 도달한다. $1\le d<b$이고 $n$에는 상한이 없다. 반대쪽 $\delta/b\ge\Lambda(\mu_b)+\epsilon$에서는 작은 입력으로부터의 높이가 유계이고, 큰 입력에도 다항식 상계가 있다. 높은 올림에서 직전의 후퇴량을 먼저 제어하므로, 고정된 자릿수에서 얻은 극한을 무한히 반복한다고 가정하지 않는다.
+
+이는 임의의 순환 길이에 대한 손증명 후보이다. [정수 검산](all_bases/notes/comparison/verify_digit_scales.py)은 좌표와 올림 항등식을 확인한다. 작은 진법의 구체적 수치나 임계값에 가까운 정수 비용은 이 정리로 결정되지 않는다. 더구나 같은 순환을 회전하여 얻은 위상들은 분포 $\mu_b$가 같다. 실제 두 강을 합치려면 아직 위상별 걸음 수의 차이를 알아야 한다.
+
 임의 진법에서 남은 핵심은 고정된 강의 **모든** 허용 시작점을 통제하는 일이다. [출구 검사](all_bases/notes/rivers/RankDensity.md)에서는 이동량에 따라 바뀌는 이웃쌍을, [밀도 경로](all_bases/notes/rivers/ReturnWindows.md)에서는 영원히 만나지 않는 예외 쌍의 수를 더 강하게 제한해야 한다.
