@@ -113,6 +113,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [PowerDrift](all_bases/notes/rivers/PowerDrift.md) | One drift for a power-sized interval in every base | — |
 | [SingleDrift](all_bases/notes/rivers/SingleDrift.md) | One drift for intervals of near-linear size and several starting clocks | [verify_single_drift](all_bases/notes/rivers/verify_single_drift.py) |
 | [CrossingWindows](all_bases/notes/rivers/CrossingWindows.md) | A single set of intervals reached by almost all comparable drifts, and a fixed-drift exit test | [verify_crossing_windows](all_bases/notes/rivers/verify_crossing_windows.py) |
+| [PhysicalSwitch](all_bases/notes/rivers/PhysicalSwitch.md) | Placing one actual carry for prescribed arrivals and a test for changing entrances | [verify_physical_switch](all_bases/notes/rivers/verify_physical_switch.py) |
 | [ShiftedWindows](all_bases/notes/rivers/ShiftedWindows.md) | Local coalescence in shifted drift windows | [verify_shifted_windows](all_bases/notes/rivers/verify_shifted_windows.py) |
 | [DigitSteering](all_bases/notes/rivers/DigitSteering.md) | Steering a finite sequence of low digits with one drift | [verify_steering](all_bases/notes/rivers/verify_steering.py) |
 | [JointDigits](all_bases/notes/rivers/JointDigits.md) | One future word after observing the prefixes of several orbits | [verify_edge_choices](all_bases/notes/rivers/verify_edge_choices.py) |
