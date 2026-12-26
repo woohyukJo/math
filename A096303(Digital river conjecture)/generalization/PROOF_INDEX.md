@@ -83,6 +83,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [LowDigits](all_bases/notes/rivers/LowDigits.md) | Low digits along a digital river | — |
 | [IndividualWords](all_bases/notes/rivers/IndividualWords.md) | Prescribed low-digit words on every orbit, with polynomial bounds in digit length | [verify_individual_words](all_bases/notes/rivers/verify_individual_words.py) |
 | [ModularWords](all_bases/notes/rivers/ModularWords.md) | Exact criterion for any finite modular word on one orbit and single visits at growing moduli | [verify_modular_words](all_bases/notes/rivers/verify_modular_words.py) |
+| [OrbitNeighborhoods](all_bases/notes/rivers/OrbitNeighborhoods.md) | Simultaneous perturbation bounds along prescribed orbits and necessary separation | [local check](all_bases/notes/rivers/verify_simultaneous.py) |
 | [FeedbackWords](all_bases/notes/rivers/FeedbackWords.md) | Finite-state choices of the step and a stopping criterion | — |
 | [Brackets](all_bases/notes/rivers/Brackets.md) | Tracking an interval with like-colored ends under two drift choices | [verify_brackets](all_bases/notes/rivers/verify_brackets.py) |
 | [MinimalShift](all_bases/notes/rivers/MinimalShift.md) | Invariance at the smallest phase-preserving drift difference | [verify_individual_words](all_bases/notes/rivers/verify_individual_words.py) |
