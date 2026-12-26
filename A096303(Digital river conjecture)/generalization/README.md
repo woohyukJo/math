@@ -18,6 +18,10 @@ Two starts meet if $T_e^i(x)=T_e^j(y)$ for some nonnegative integers $i,j$. The 
 
 Factor $b-1=2^\alpha m$ with $m$ odd. Call $x+e\bmod m$ the **phase** of $x$ and its cycle under doubling the **label**. The conjecture says that two starts meet exactly when their labels agree. Necessity follows from $T_e(x)+e\equiv2(x+e)\pmod{b-1}$.
 
+## Hand argument for sufficiently large bases
+
+[Uniform finiteness](all_bases/notes/rivers/FiniteClasses.md) gives a candidate proof that for every sufficiently large $b$ there is a finite $K_b$ bounding the number of meeting classes for every drift $e\ge0$. The argument leaves open uniqueness within a nonzero label and gives no explicit base cutoff. See the [proof outline](all_bases/notes/common/LargeBaseReduction.md) for its relation to the full conjecture.
+
 ## What is proved in Lean
 
 | Scope | Conclusion | Source |
