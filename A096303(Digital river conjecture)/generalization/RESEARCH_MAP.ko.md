@@ -274,6 +274,10 @@ $$
 
 [실제 합류류 수에 대한 적용](all_bases/notes/comparison/EntryExponent.md)에서는 $a_0$를 해당 순환의 상계 임계값, $a$를 거의 모든 진입점의 통과가 보장되는 계수로 두면 $H_X$의 지수가 $a-a_0$이고 여기에 $\log H_X$의 다항식이 곱해진다. 이 단계에서는 $a_0$에서 정확한 식의 통과를 가정하지 않는다. 따라서 **모든 $b\ge3$에서는 $57D-1$, $b\ge11$에서는 $4D-1$**로 지수를 낮춘다. 충분히 큰 진법에서는 5절의 $\eta_b$를 써서 지수 $2b\eta_b+1$을 얻는다. [정수 예제](all_bases/notes/comparison/verify_spatial_compression.py)는 작은 범위의 접두부 계산을 확인하며, 계수가 충분히 크지 않아 해당 경로를 쓸 수 없는 입력은 따로 센다.
 
+[아주 이른 통과를 먼저 줄이는 방법](all_bases/notes/rivers/EarlyFilter.md)은 같은 크기의 이동량을 여러 번 선택한다. 경계에 가까운 입력이 많을 때에는 [여러 행의 합류 구간](all_bases/notes/rivers/DelayedRemainder.md)을 써서 후보 수를 엄밀히 줄인다. 나머지는 첫 통과가 늦으므로 시계의 자릿수 합 중 한 단위를 상위 몇 자리에 반드시 써야 한다. 그 결과 통과가 보장되는 계수 $a$와 상계 임계값 $a_0$에서 $H_X$의 지수는 $\max(0,a-a_0-1)$까지 내려간다. 계수 $a$에서 요구하는 시작 조건은 해당 노트 1절에 있다.
+
+따라서 $(1+\log H_X)$의 고정 다항식 인자를 따로 두면 **임계 통과 가정 없이** $b\ge3$에서 지수 $57D-2$, $b\ge11$에서 $4D-2$, 충분히 큰 진법에서 $2b\eta_b$를 얻는다. 특히 $a_0+1$이 통과 조건을 만족하는 경우에는 그 다항식 인자만 남는다. [검산](all_bases/notes/rivers/verify_early_filter.py)은 제한된 접두부 수와 이동량을 바꾸는 실제 접합 공식을 확인한다.
+
 [시각차 지정](all_bases/notes/rivers/PrescribedLag.md)은 고정된 양의 간격 $g$와 걸음 수 차이 $r$에 대해 $T_e^i(x)=T_e^{i+r}(x+g)$인 시작점이 존재할 조건을 $\gcd(2^r-1,m)\mid g$로 판정한다. 조건이 맞으면 [빠른 합류의 개수](all_bases/notes/rivers/FastMeetings.md)는 $i=1$일 때도 $X^{\beta+o(1)}$이다. $1\le i\le N$과 $N\log\log X=o(\log X)$에서도 지수는 같고 $\sum_{j=0}^D b^{-\beta(1+rj/D)}=1$이다. 시작 위치를 선택하는 결과이므로 미리 정한 두 궤도에 곧바로 적용할 수는 없다.
 
 반대로 [소요 시간 하한](all_bases/notes/rivers/ExitTimeScale.md)은 길이 $\ell$인 한 순환에서 $d$ 미만의 모든 해당 시작점이 공통점에 이르려면 적어도 $(2\ell/D-o(1))d/\log_b d$걸음이 필요함을 보인다. [빠른 합류의 필요조건](all_bases/notes/rivers/FastScale.md)에 따르면 이 시간 규모에서 가능하려면 $d$의 유계 배수에 최댓값 숫자가 길게 연속되어야 한다.

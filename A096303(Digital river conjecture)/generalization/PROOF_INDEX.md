@@ -84,6 +84,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SparseBoundary](all_bases/notes/rivers/SparseBoundary.md) | A sublinear bound in the iterated logarithm for every base | — |
 | [ExplicitCeilings](all_bases/notes/rivers/ExplicitCeilings.md) | Explicit comparison constants for sparse clocks | — |
 | [SparseClocks](all_bases/notes/rivers/SparseClocks.md) | A polylogarithmic bound in the iterated logarithm | [verify_sparse_clocks](all_bases/notes/rivers/verify_sparse_clocks.py) |
+| [EarlyFilter](all_bases/notes/rivers/EarlyFilter.md) | Removing the earliest possible crossings before counting active prefixes | [verify_early_filter](all_bases/notes/rivers/verify_early_filter.py) |
 | [SmallTerminal](all_bases/notes/rivers/SmallTerminal.md) | A common finite list of small terminal values for arbitrary large resets | [verify_height_choices](all_bases/notes/common/verify_height_choices.py) |
 | [SecondaryCompression](all_bases/notes/rivers/SecondaryCompression.md) | A second compression on a smaller scale inside a signed row | [verify_secondary_compression](all_bases/notes/rivers/verify_secondary_compression.py) |
 | [SublinearExponent](all_bases/notes/rivers/SublinearExponent.md) | An exponent sublinear in the radix for the number of meeting classes up to a cutoff | [verify_sparse_threshold](all_bases/notes/rivers/verify_sparse_threshold.py) |
