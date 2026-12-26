@@ -150,6 +150,12 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [PrescribedLag](all_bases/notes/rivers/PrescribedLag.md) | Prescribing a time difference at one carry in every base | — |
 | [PhaseBridge](all_bases/notes/rivers/PhaseBridge.md) | Merging every member of a finite early-passage table with independently corrected step counts | [verify_phase_bridge](all_bases/notes/rivers/verify_phase_bridge.py) |
 | [PhaseBridgeEntry](all_bases/notes/rivers/PhaseBridgeEntry.md) | Sufficient physical entry ranges and exclusion of a hit exactly at the deadline | [verify_phase_bridge](all_bases/notes/rivers/verify_phase_bridge.py) |
+| [PhaseBridgeDelay](all_bases/notes/rivers/PhaseBridgeDelay.md) | Reducing a clock delay by successive factors of the base | [verify_phase_bridge_powers](all_bases/notes/rivers/verify_phase_bridge_powers.py) |
+| [PhaseBridgeGrid](all_bases/notes/rivers/PhaseBridgeGrid.md) | A unit speed bound for any fixed number of extra units above the threshold | [verify_phase_bridge_powers](all_bases/notes/rivers/verify_phase_bridge_powers.py) |
+| [PhaseBridgeBlocks](all_bases/notes/rivers/PhaseBridgeBlocks.md) | Sorting the preceding two blocks and isolating a short interval of critical repetitions | [verify_phase_bridge_powers](all_bases/notes/rivers/verify_phase_bridge_powers.py) |
+| [PhaseBridgePowers](all_bases/notes/rivers/PhaseBridgePowers.md) | Excluding sustained lag and proving coalescence at large bases conditional on whole-cycle exit | [verify_phase_bridge_powers](all_bases/notes/rivers/verify_phase_bridge_powers.py) |
+| [PhaseBridgeSubdivisions](all_bases/notes/rivers/PhaseBridgeSubdivisions.md) | A unit bound on a growing interval of coefficients above the upper threshold | [verify_phase_bridge_several](all_bases/notes/rivers/verify_phase_bridge_several.py) |
+| [PhaseBridgeSeveral](all_bases/notes/rivers/PhaseBridgeSeveral.md) | Reducing cycles with different thresholds to early passages or bounded positive offsets | [verify_phase_bridge_several](all_bases/notes/rivers/verify_phase_bridge_several.py) |
 | [FastMeetings](all_bases/notes/rivers/FastMeetings.md) | A sharp exponent for meetings with a prescribed positive lag | — |
 | [ExitTimeScale](all_bases/notes/rivers/ExitTimeScale.md) | The time needed to collapse a full set of entries | [verify_exit_estimates](all_bases/notes/rivers/verify_exit_estimates.py) |
 | [FastScale](all_bases/notes/rivers/FastScale.md) | A necessary arithmetic condition for fast meetings | — |
