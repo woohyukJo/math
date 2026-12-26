@@ -161,6 +161,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [TargetPassage](all_bases/notes/rivers/TargetPassage.md) | Joining all early records to one specified offset above the cut | [verify_target_passage](all_bases/notes/rivers/verify_target_passage.py) |
 | [RaisedCoefficient](all_bases/notes/rivers/RaisedCoefficient.md) | Conditional coalescence at distinct thresholds and an unconditional reduction to one first-repetition interval in large radices | [verify_raised_coefficient](all_bases/notes/rivers/verify_raised_coefficient.py) |
 | [RecordRuns](all_bases/notes/rivers/RecordRuns.md) | A forced run of exceptional phases across many preceding blocks and a class bound from selected unit gaps | [verify_record_runs](all_bases/notes/rivers/verify_record_runs.py) |
+| [ExponentialGrid](all_bases/notes/rivers/ExponentialGrid.md) | A simultaneous allowance of order b over log b on long cycles | [verify_exponential_grid](all_bases/notes/rivers/verify_exponential_grid.py) |
 | [FastMeetings](all_bases/notes/rivers/FastMeetings.md) | A sharp exponent for meetings with a prescribed positive lag | — |
 | [ExitTimeScale](all_bases/notes/rivers/ExitTimeScale.md) | The time needed to collapse a full set of entries | [verify_exit_estimates](all_bases/notes/rivers/verify_exit_estimates.py) |
 | [FastScale](all_bases/notes/rivers/FastScale.md) | A necessary arithmetic condition for fast meetings | — |
