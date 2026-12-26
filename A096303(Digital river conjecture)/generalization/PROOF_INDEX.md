@@ -111,6 +111,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SingleTarget](all_bases/notes/rivers/SingleTarget.md) | One pair per surviving candidate, the obstruction at equal times and the gcd of meeting lags | [verify_single_target](all_bases/notes/rivers/verify_single_target.py) |
 | [LinearWindows](all_bases/notes/rivers/LinearWindows.md) | Coalescence on intervals of linear width at selected rows, and a limit on the width to the left | [verify_linear_windows](all_bases/notes/rivers/verify_linear_windows.py) |
 | [BroadRows](all_bases/notes/rivers/BroadRows.md) | Near-full rows on one label, a common fraction for all labels and the actual orbits missing them | [verify_broad_rows](all_bases/notes/rivers/verify_broad_rows.py) |
+| [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
+| [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
 ### Choosing the drift
 
