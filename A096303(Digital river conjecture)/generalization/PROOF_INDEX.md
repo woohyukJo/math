@@ -169,6 +169,9 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [ExponentialGrid](all_bases/notes/rivers/ExponentialGrid.md) | A simultaneous allowance of order b over log b on long cycles | [verify_exponential_grid](all_bases/notes/rivers/verify_exponential_grid.py) |
 | [LogStarBound](all_bases/notes/rivers/LogStarBound.md) | A class count logarithmic in the number of iterated logarithms, without exact exit hypotheses in sufficiently large bases | [verify_two_unit_transfer](all_bases/notes/comparison/verify_two_unit_transfer.py) |
 | [FiniteClasses](all_bases/notes/rivers/FiniteClasses.md) | Uniform finiteness of the meeting classes at all nonnegative drifts in every sufficiently large base, by a hand argument | [verify_speed_b_records](all_bases/notes/comparison/verify_speed_b_records.py) |
+| [LinearRows](all_bases/notes/rivers/LinearRows.md) | A single drift synchronizes two-sided intervals of linear width on linearly many rows at corrected phases | [verify_linear_rows](all_bases/notes/rivers/verify_linear_rows.py) |
+| [WideLinearRows](all_bases/notes/rivers/WideLinearRows.md) | Two repetitions enlarge the interval to at least 18 percent of a row, approaching a full row for long cycles | [verify_linear_rows](all_bases/notes/rivers/verify_linear_rows.py) |
+| [ExitDigits](all_bases/notes/rivers/ExitDigits.md) | Bounded ranks for $a\le k^\gamma$, and a power saving for pairs avoiding the tests at all selected digit positions | [verify_linear_rows](all_bases/notes/rivers/verify_linear_rows.py) |
 | [FastMeetings](all_bases/notes/rivers/FastMeetings.md) | A sharp exponent for meetings with a prescribed positive lag | — |
 | [ExitTimeScale](all_bases/notes/rivers/ExitTimeScale.md) | The time needed to collapse a full set of entries | [verify_exit_estimates](all_bases/notes/rivers/verify_exit_estimates.py) |
 | [FastScale](all_bases/notes/rivers/FastScale.md) | A necessary arithmetic condition for fast meetings | — |

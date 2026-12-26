@@ -4,6 +4,8 @@ Take $D=b-1=2^\alpha m$ with $m$ odd. Fix an external drift $e\ge0$ and a nonzer
 
 **Current unconditional result.** [FiniteClasses](../rivers/FiniteClasses.md) gives a hand argument for a finite number of meeting classes in every sufficiently large base, uniformly in $e$. Its last step bounds the images of displaced records by one per incoming phase. The result allows more than one class per nonzero label.
 
+[LinearRows](../rivers/LinearRows.md) and [WideLinearRows](../rivers/WideLinearRows.md) use the same speed-$b$ estimates for a single ordinary drift. They give a common time with a row correction on linearly many intervals of linear width. [ExitDigits](../rivers/ExitDigits.md) derives a restriction on pairs of distinct exits simultaneously over a range of digit positions.
+
 ## Two distinct issues
 
 At a multiple $Y$ of $P^2$, $P=b^h$, the two tasks are to bring every older orbit to one of a few prescribed positions and to merge those positions. There is an unconditional solution of the second task **if all the prescribed positions are early** and the exponent can be chosen as required in [PhaseBridge](../rivers/PhaseBridge.md). They have the form
