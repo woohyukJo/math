@@ -56,6 +56,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 |---|---|---|
 | [ExitCertificate](all_bases/notes/rivers/ExitCertificate.md) | A finite exit certificate and its range | [exit_oracle](all_bases/notes/rivers/exit_oracle.py) · [verify_exit_ranks](all_bases/notes/rivers/verify_exit_ranks.py) |
 | [CommonPair](all_bases/notes/rivers/CommonPair.md) | A common pair for many drifts if the conjecture fails | — |
+| [SmallerDrifts](all_bases/notes/rivers/SmallerDrifts.md) | One tuple stays disjoint from a fixed lower drift through almost a power, with an explicit rank cost for the whole progression | [verify_drift_tests](all_bases/notes/rivers/verify_drift_tests.py) |
 | [CommonTransversals](all_bases/notes/rivers/CommonTransversals.md) | Common transversals at different drifts | [verify_transversals](all_bases/notes/rivers/verify_transversals.py) |
 | [TowerPartitions](all_bases/notes/rivers/TowerPartitions.md) | One partition across a tower of exit scales | [verify_tower](all_bases/notes/rivers/verify_tower.py) |
 | [NaturalRanks](all_bases/notes/rivers/NaturalRanks.md) | How a finite exit rank propagates to smaller drifts | [verify_natural_ranks](all_bases/notes/rivers/verify_natural_ranks.py) |
@@ -154,6 +155,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [RankIntervals](all_bases/notes/rivers/RankIntervals.md) | A coalescence criterion from positive lower density and spacing of the early leads | [verify_rank_intervals](all_bases/notes/rivers/verify_rank_intervals.py) |
 | [HeightDensity](all_bases/notes/rivers/HeightDensity.md) | A density estimate from the last high phases in the one-unit case | [verify_height_density](all_bases/notes/rivers/verify_height_density.py) |
 | [TableIntervals](all_bases/notes/rivers/TableIntervals.md) | A common set of heights for several terminal tables and an ordered test for the changes of rank | [verify_table_intervals](all_bases/notes/rivers/verify_table_intervals.py) |
+| [LeadGraph](all_bases/notes/rivers/LeadGraph.md) | A simultaneous graph of all positive lag tests up to and including the difference in arrival leads | [verify_drift_tests](all_bases/notes/rivers/verify_drift_tests.py) |
 | [PhaseBridgeEntry](all_bases/notes/rivers/PhaseBridgeEntry.md) | Sufficient physical entry ranges and exclusion of a hit exactly at the deadline | [verify_phase_bridge](all_bases/notes/rivers/verify_phase_bridge.py) |
 | [PhaseBridgeDelay](all_bases/notes/rivers/PhaseBridgeDelay.md) | Reducing a clock delay by successive factors of the base | [verify_phase_bridge_powers](all_bases/notes/rivers/verify_phase_bridge_powers.py) |
 | [PhaseBridgeGrid](all_bases/notes/rivers/PhaseBridgeGrid.md) | A unit speed bound for any fixed number of extra units above the threshold | [verify_phase_bridge_powers](all_bases/notes/rivers/verify_phase_bridge_powers.py) |

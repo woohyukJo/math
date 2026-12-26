@@ -70,6 +70,8 @@ $$
 
 라는 전파 법칙이다. $\psi^s$는 $s$회 합성이다. 따라서 허용되는 지수에서의 최솟값 $\rho(d)=\min_k R(d,k)$는 $d$에 대해 비감소한다. 최초 최소 지수 $K_d$를 찾는 유한 종료 규칙은 아직 없다. $\rho$가 일정한 구간에서는 전파된 지수 범위 안에서 작은 입력들에 대한 분할도 유지된다. 최솟값이 결국 일정해지고 이 범위들이 계속 겹치면 그 값이 실제 합류류 수가 된다. 자세한 겹침 조건은 [NaturalRanks §4](all_bases/notes/rivers/NaturalRanks.md)에 있다.
 
+[작은 이동량까지 한 쌍으로 검사하는 조건](all_bases/notes/rivers/SmallerDrifts.md)은 공통 쌍의 적용 범위를 넓힌다. 고정한 $e$에 반례가 있으면, 임의로 고정한 $a_*>e$에 대해 $a_*+1$부터 $P-Dh-40D$까지 공차 $D$인 **수열 전체**에서 같은 두 점이 각각 $b^{\lfloor P/D\rfloor}$회 이상 분리되어야 한다. $P=b^h$이다. 모든 진법의 충분히 큰 $h$에서 두 점은 $P$에 $h$의 다항식과 로그를 곱한 범위 안에 있다. 충분히 큰 진법에서는 하밀도가 양수인 높이들에서 $O(mP)$면 된다. [검산](all_bases/notes/rivers/verify_drift_tests.py)은 한 이동량에 관한 예외 횟수와 출구 개수 감소의 관계를 확인한다.
+
 ### 이동량마다 이웃 한 쌍만 고르는 검사
 
 [증가하는 이웃쌍](all_bases/notes/rivers/RisingEdges.md)은 출구가 여러 개일 때 확인할 입력 쌍을 좁힌다. $F(x)=x+s_b(x)$라 하자. 간격이 $m$인 이웃에 대해
@@ -432,6 +434,8 @@ $$
 [마지막 높은 기록의 위상으로 세는 높이](all_bases/notes/rivers/HeightDensity.md)는 모든 간격 $C-c_r$이 1 이하일 때의 밀도 조건을 다룬다. $R=\lfloor(\log b/\log\log b)^{1/3}\rfloor$라 하자. 순환 길이 $\ell=gu$에서 $g$는 $b$의 소인수만 가진 최대 약수다. $\ell\le b/R$, $g\ge R$, 또는 $u>1$이고 $b$의 법 $u$에서의 곱셈 위수가 $u^{3/5}$ 이상인 경우 중 하나가 성립하면, 사용할 수 없는 높이의 상밀도는 $O(1/R)$ 이하이다. 이때도 위의 통과 시각 간격 조건은 별개로 남는다. [정수 검산](all_bases/notes/rivers/verify_height_density.py)은 위상의 일치 조건과 주기 집계를 확인한다.
 
 [여러 마지막 계수의 시차를 함께 쓰는 판정](all_bases/notes/rivers/TableIntervals.md)에서는 같은 가정에서 $C$부터 $C+\lceil(\log b)^a\rceil$까지의 통과표를 **공통의 높이 집합**에서 쓸 수 있다. 여기서 $a\ge1$은 임의로 고정한 상수다. 출구 개수가 감소하는 순서까지 반영하여, 각 단계에서 허용 시차를 가장 촘촘하게 제공하는 표를 고를 수 있다. 이 판정이 모든 실제 표에서 성공하는지는 아직 모른다. [유리수 검산](all_bases/notes/rivers/verify_table_intervals.py)은 합성 자료에서 직접 계산과 그래프 판정을 대조한다.
+
+[통과 시차 그래프](all_bases/notes/rivers/LeadGraph.md)에서는 같은 출구 집합에 가능한 시차 검사를 모두 적용한다. 초기에 도달한 두 점의 자료를 $\tau_i<\tau_j$ 순으로 놓고 $1\le k\le\tau_j-\tau_i$에서 $2^k\chi_i=\chi_j$인 $k$가 하나라도 있으면 두 점을 잇는다. 등호의 경우도 포함된다. 모든 진법에서 높이의 자연밀도 1인 집합에 대해, 실제로 나타난 표 안의 출구들은 서로 연결되지 않은 꼭짓점들이다. 그러므로 표가 모든 입력을 덮는 높이의 **상밀도**가 양수이면 같은 라벨의 합류류 수는 그래프의 최대 독립집합 크기 이하다. 예컨대 시각의 최소 차이가 $\ell-1$ 이상이면 이 조건에서 합류한다. 표 밖의 경로에 관한 가정은 여전히 남는다. [검산](all_bases/notes/rivers/verify_drift_tests.py)은 위상과 시차, 독립집합의 두 정의를 대조한다.
 
 [어떤 입력이 이 목록에 들어오는가](all_bases/notes/rivers/PhaseBridgeEntry.md)에서는 임계 계수 $A$의 통과 가정과 속도 및 마감 시각 조건 아래 최종 블록의 진입 오프셋이 $[0,2Dh]$ 또는 $[P-h^a,P+Dh+o(h)]$에 있으면 충분함을 보인다. 여기서 $a$는 임의의 고정 양의 정수다. 충분히 큰 진법에서는 통과 가정에서 속도와 마감 시각 조건도 따라온다. [정수 검산](all_bases/notes/rivers/verify_phase_bridge.py)은 이중 자리올림과 개별 시차의 계산을 확인한다.
 
