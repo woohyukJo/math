@@ -206,6 +206,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [CriticalSpeed](all_bases/notes/comparison/CriticalSpeed.md) | Last passage times and a critical coefficient | — |
 | [DepartureTimes](all_bases/notes/comparison/DepartureTimes.md) | Sparse departure times for an actual digital river | — |
 | [CriticalPassages](all_bases/notes/comparison/CriticalPassages.md) | Finite exact first-passage data at the fastest upper speed and one inverse equation per triple | [verify_critical_passages](all_bases/notes/comparison/verify_critical_passages.py) |
+| [StableRecords](all_bases/notes/comparison/StableRecords.md) | Exact indefinite continuation after a passage or a polynomial miss at the fastest upper speed | [verify_stable_records](all_bases/notes/comparison/verify_stable_records.py) |
 | [CrossingCost](all_bases/notes/comparison/CrossingCost.md) | Computing critical speeds by a weighted crossing cost | — |
 | [UniformSpeedGap](all_bases/notes/comparison/UniformSpeedGap.md) | Excluding speed $b$ for all nonzero labels at coefficient at most one, with a bound on repeated rows | [Exact finite range](all_bases/notes/comparison/verify_speed_gap.py) |
 | [PhaseSpeed](all_bases/notes/comparison/PhaseSpeed.md) | A cycle-dependent weighted cost bounds the fastest critical speed by one in every sufficiently large radix | — |
