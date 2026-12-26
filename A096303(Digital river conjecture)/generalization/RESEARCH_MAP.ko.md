@@ -360,6 +360,8 @@ $$
 
 이는 임의의 순환 길이에 대한 손증명 후보이다. [정수 검산](all_bases/notes/comparison/verify_digit_scales.py)은 좌표와 올림 항등식을 확인한다. 작은 진법의 구체적 수치나 임계값에 가까운 정수 비용은 이 정리로 결정되지 않는다. 더구나 같은 순환을 회전하여 얻은 위상들은 분포 $\mu_b$가 같다. 실제 두 강을 합치려면 아직 위상별 걸음 수의 차이를 알아야 한다.
 
+[순환 평균의 오차](all_bases/notes/comparison/RotationMargins.md)와 [자리별 오차 누적](all_bases/notes/comparison/ScaleError.md)을 정량화하면, [줄어드는 비용 오차](all_bases/notes/comparison/ShrinkingMargin.md)에서는 $\epsilon_b=\exp(-\sqrt{\log b}/10)$을 위 $\epsilon$ 자리에 쓸 수 있다. 따라서 충분히 큰 모든 $b$에서 합류류 개수의 상계 지수는 $2b\epsilon_b+5$ 이하이고, 라벨 하나에 맞춘 행의 오른쪽 합류 구간은 행 폭의 $1-8\epsilon_b$ 비율 이상이다. 정수 경계의 반올림은 별도다. 이 값은 점근적인 감소율이며, 실제로 어느 진법부터 적용되는지는 계산하지 않았다. 정수 비용으로 환산한 오차 $b\epsilon_b$는 여전히 커진다.
+
 균일 분포에서는 [같은 유리수 구간 계산의 면적](all_bases/notes/comparison/UniformRotation.md#5-a-separate-bound-for-the-threshold-at-all-depths)으로 전 높이 임계값에도 $0.016300<\Lambda<0.031408$을 얻는다. [실제 행 반복 정리](all_bases/notes/rivers/RowRegions.md)는 $P=b^h$, $d=P-Dh-1+\delta$일 때 행을 $P$개씩 묶는다. 실제 위상의 부호를 바꾼 순환에서, $(\delta+q)/b$가 임계값보다 충분히 작으면 $q$번째 묶음에서 적어도 한 번은 행이 반복된다. 충분히 큰 쪽의 마지막 연속 구간 전체에서는 반복이 많아야 한 번이다. 어느 위상에서 정확히 몇 번 더 반복되는지는 정해지지 않는다. [정수 검산](all_bases/notes/rivers/verify_sparse_threshold.py)은 좌표와 작은 깊이의 복구를 확인한다.
 
 임의 진법에서 남은 핵심은 고정된 강의 **모든** 허용 시작점을 통제하는 일이다. [출구 검사](all_bases/notes/rivers/RankDensity.md)에서는 이동량에 따라 바뀌는 이웃쌍을, [밀도 경로](all_bases/notes/rivers/ReturnWindows.md)에서는 영원히 만나지 않는 예외 쌍의 수를 더 강하게 제한해야 한다.

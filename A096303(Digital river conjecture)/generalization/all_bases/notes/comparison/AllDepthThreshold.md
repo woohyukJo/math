@@ -25,7 +25,7 @@ $$
 For $E<b$ also assume $x_{i_0}\ge i_0$. It reaches at least $E$ by clock $E$ without an earlier negative output. In particular an exact path from the indicated origin at clock zero remains nonnegative and passes **every** such target on time.
 * If $\delta/b\ge\Lambda_b+\epsilon$, the upper comparison from arbitrary entries at most $200b$ stays below $b^h$ for as long as it remains nonnegative. From entries at most $b^r$ with $r\ge h$ its peak is below $b^{3r}$ and its value at clock $b^n$ is at most $b^r$ whenever $n\ge6r+4$, if present. Fresh starts under the same bounds are allowed. The upper statements also hold for larger costs with their corresponding phase conditions.
 
-This is an asymptotic decision outside a fixed margin in the **normalized** cost. No margin depending on $b$ is asserted. The conclusion is uniform in the height after choosing $b_0$ and does not deduce an unbounded comparison by interchanging two limits. It concerns the comparison, not the final identification of river classes.
+This is an asymptotic decision outside a fixed margin in the **normalized** cost. [ShrinkingMargin](ShrinkingMargin.md) gives a separate quantitative version with a margin depending on $b$. The conclusion is uniform in the height after choosing $b_0$ and does not deduce an unbounded comparison by interchanging two limits. It concerns the comparison, not the final identification of river classes.
 
 We use [DigitScales](DigitScales.md) for a fixed finite number of scales. For definiteness choose $h\ge6$ so $2^{-(h-2)}<\epsilon/8$. Write
 $$
