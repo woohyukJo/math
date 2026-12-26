@@ -20,7 +20,7 @@ Factor $b-1=2^\alpha m$ with $m$ odd. Call $x+e\bmod m$ the **phase** of $x$ and
 
 ## Hand argument for sufficiently large bases
 
-[Uniform finiteness](all_bases/notes/rivers/FiniteClasses.md) gives a candidate proof that for every sufficiently large $b$ there is a finite $K_b$ bounding the number of meeting classes for every drift $e\ge0$. [The linear bound](all_bases/notes/rivers/LinearClasses.md) gives $K_b=O(m)$ with an absolute implied constant, where $m$ counts phases. The argument leaves open uniqueness within a nonzero label and gives no explicit base cutoff. See the [proof outline](all_bases/notes/common/LargeBaseReduction.md) for its relation to the full conjecture.
+[Uniform finiteness](all_bases/notes/rivers/FiniteClasses.md) gives a candidate proof that for every sufficiently large $b$ there is a finite $K_b$ bounding the number of meeting classes for every drift $e\ge0$. [The linear bound](all_bases/notes/rivers/LinearClasses.md) gives $K_b=O(m)$ with an absolute implied constant, where $m$ counts phases. [For almost every base](all_bases/notes/rivers/TypicalRadices.md) the upper bound improves to $m(1+O((\log b)^{-1/2}))$. The argument leaves open uniqueness within a nonzero label and gives no explicit base cutoff. See the [proof outline](all_bases/notes/common/LargeBaseReduction.md) for its relation to the full conjecture.
 
 ## What is proved in Lean
 
