@@ -180,6 +180,9 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 |---|---|---|
 | [Returns](all_bases/notes/comparison/Returns.md) | Single-digit crossings in nonzero doubling cycles | — |
 | [CycleThreshold](all_bases/notes/comparison/CycleThreshold.md) | A digit-sum threshold for an arbitrary doubling cycle | — |
+| [UnitRotation](all_bases/notes/comparison/UnitRotation.md) | A rotation number and a threshold continuous in the distribution of a cycle | — |
+| [CubeThreshold](all_bases/notes/comparison/CubeThreshold.md) | Third-digit passage or bounded comparison, uniformly over all cycles at large radices | [verify_cube_threshold](all_bases/notes/comparison/verify_cube_threshold.py) |
+| [UniformRotation](all_bases/notes/comparison/UniformRotation.md) | Rational enclosure of the third-digit threshold for uniform phases | [verify_rotation_bound](all_bases/notes/comparison/verify_rotation_bound.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

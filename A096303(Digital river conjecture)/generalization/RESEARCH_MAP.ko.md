@@ -338,4 +338,12 @@ $$
 - [실제 궤도의 지연](all_bases/notes/comparison/AllTimeLag.md)에서는 $P=b^h$, $B=qP$, $d=B-Dh-q+1-a$로 두고 $q,a$를 고정한다. $O(h)$의 시작점에서 처음으로 기준선 $nB$보다 한 행 앞서는 시각 $\tau$는 $\log_b(q\tau/P)=h^{1/2+o(1)}$을 만족한다. 한 궤도의 진행 속도를 아는 것만으로 두 궤도의 합류 시각은 결정되지 않는다.
 - [유한 조건에서의 환원](all_bases/notes/common/FiniteReduction.md)과 [짝짓기](all_bases/notes/common/FinitePairs.md)는 검사에 성공한 경우에 적용한다. [주기 2](all_bases/notes/comparison/OrderTwoReturn.md), [주기 2~6](all_bases/notes/comparison/ShortCycles.md), [전형적인 순환](all_bases/notes/comparison/TypicalCycles.md)에 대한 연구가 있다. [같은 주기에서 다른 거동](all_bases/notes/comparison/SparseCycles.md)은 주기만으로 동일한 탈출 규칙을 가정할 수 없는 이유를 보여 준다.
 
+### 순환의 길이와 무관한 세 자리 통과 임계값
+
+비교식 $x_{i+1}=x_i+s_b(x_i)+1-\delta-s_b(i)$에서 위상은 $(x_i-i-\delta)\bmod D$이다. 이 순환의 원소를 $D$로 나눈 분포를 $\mu_b$라 하면, [한 자리에서의 평균 진행량](all_bases/notes/comparison/UnitRotation.md)을 이용해 임계값 $\Theta(\mu_b)$를 정할 수 있다. 처음에는 $b$걸음씩, 다음에는 $b^2$걸음씩 묶는다. 간격이 $D$인 같은 나머지류에서는 $b^3$에 닿기 전까지 한 걸음으로 순서가 뒤집히지 않아 부등식 형태에도 적용할 수 있다.
+
+[세 자리 통과 정리](all_bases/notes/comparison/CubeThreshold.md)는 충분히 큰 진법의 **모든 순환**에 동시에 적용된다. 임의의 고정된 $\epsilon>0$에 대해 $\delta/b$가 임계값보다 $\epsilon$ 이상 작으면 명시된 초기조건에서 $O_\epsilon(b^2)$걸음 안에 $b^3$에 도달한다. 반대로 $\epsilon$ 이상 크면 $200b$ 이하의 작은 입력에서는 계속 $b^3$ 미만에 머물거나 음수가 되어 끝난다. 큰 입력에 대한 상계도 있다. 두 자리와 세 자리의 임계값은 고정된 비영 유리수 순환마다 다르다. 임계값에 가까운 범위와 통과 쪽에서 임의 높이까지 가는 문제는 남아 있다. [정수 검산](all_bases/notes/comparison/verify_cube_threshold.py)은 점화식과 좌표 변환을 다룬다.
+
+위상 분포가 균일해지는 경우의 [수치 상하한](all_bases/notes/comparison/UniformRotation.md)은 $0.031400<\Theta<0.031408$이다. 이 범위는 [정수·유리수 구간 계산](all_bases/notes/comparison/verify_rotation_bound.py)에 의존한다. 임계값의 정의와 일반 정리는 이 계산에 의존하지 않는다. 여기서 판정 대상은 보조 점화식의 높이이며, 원래 두 강의 합류 여부는 아직 판정하지 못한다.
+
 임의 진법에서 남은 핵심은 고정된 강의 **모든** 허용 시작점을 통제하는 일이다. [출구 검사](all_bases/notes/rivers/RankDensity.md)에서는 이동량에 따라 바뀌는 이웃쌍을, [밀도 경로](all_bases/notes/rivers/ReturnWindows.md)에서는 영원히 만나지 않는 예외 쌍의 수를 더 강하게 제한해야 한다.
