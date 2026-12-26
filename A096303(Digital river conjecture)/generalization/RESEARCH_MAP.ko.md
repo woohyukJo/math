@@ -468,6 +468,8 @@ $$
 
 [지수함수를 쓴 격자 추정](all_bases/notes/rivers/ExponentialGrid.md)은 위의 $J_b$를 $J_*=\lfloor b\omega/(4000\log b)\rfloor$로 바꾼다. 여기서 $\omega=1-U-a_0/b$는 [속도 상계](all_bases/notes/comparison/SpeedEnvelope.md)의 매개변수다. 연속으로 다루는 블록의 수는 모든 비영 순환에서 적어도 $b/(\log b)^3$ 차수이고, 길이가 $b^{3/4}$ 이상인 순환에서는 $b/\log b$ 차수이다. 이전 추정의 높이별 기록 수와 별개로 초기 높이와 통과 시각을 동시에 제어한다. [유리수 검산](all_bases/notes/rivers/verify_exponential_grid.py)은 미분 부등식과 이산적인 합산을 확인한다.
 
+[계수별 출구 수와 평균](all_bases/notes/comparison/LayerCounts.md)은 계수 차이가 1 이하라는 가정을 없애고 **충분히 큰 진법의 모든 라벨**에 상계를 준다. $v_r=C-c_r$, $N=J_*-\Delta-3$, $v_*=\max_r\min_{0\le i<N}v_{r+i}$로 두자. $H_X=1+\log(2+e+\log_b^* X)$일 때 시작점 $X$까지 한 라벨의 합류류 수는 $O_b(H_X^{\max(0,v_*-1)})$이다. 연속해서 예외가 되려면 해당하는 모든 블록을 통과해야 하므로, 그 안에서 계수 차이가 제일 작은 블록 하나를 골라 센다. $g\le N$이면 $v_*=C-\max_r c_r$이다. 모든 라벨을 더해도 $O_b(H_X^{\lfloor2b\eta_b\rfloor})$여서 이전의 추가 로그 인자가 사라진다. 이 지수는 일반적으로 0이라고 할 수 없다. [정수 검산](all_bases/notes/comparison/verify_layer_counts.py)은 연속 접두부 제거와 기록 손실의 합을 확인한다.
+
 최소 회전 집합 수 $g$가 $N$ 이하이면 간격 0인 집합 하나로 충분하다. 간격 1인 집합이 하나라도 있으면 다른 간격이 더 커도 합류류가 유한하다. 이들 간격의 실제 크기에 대한 일반 상계는 아직 너무 크다. [정수 검산](all_bases/notes/rivers/verify_record_runs.py)은 블록 사이의 걸음 수와 순환 순서를 확인한다.
 
 첫 단계는 짧은 시간에 다시 출발하는 후보들이 특정 시각에 몰리는 높이를 제외한다. 두 번째 단계는 가능한 진입 위치의 목록을 먼저 계산해 높이를 고른 뒤에야 실제 강의 연속 구간들을 한 번에 배치한다. 상한은 시작 높이 하나의 유한 출력 수와 순환의 길이의 합이다. [유한 검산](all_bases/notes/common/verify_height_choices.py)은 부호 공식, 높이별 나머지, 연속 구간의 접합을 확인한다. 정확한 통과 조건이 임의 진법에서 항상 성립하는지와 남은 대표들을 하나로 합치는 문제는 열려 있다.
