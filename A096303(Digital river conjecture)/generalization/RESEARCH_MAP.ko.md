@@ -528,6 +528,8 @@ $$
 
 [모든 유계 길이 순환의 출구 수](all_bases/notes/rivers/FrontCount.md)는 위의 $U+\lambda=1$ 조건을 없앤다. **순환 길이의 상한을 먼저 고정하면 충분히 큰 모든 진법에서 해당 라벨의 합류류 수는 $\ell$ 이하이다.** $0<\gamma<1$을 고정하고 $e\le k^\gamma$로 제한하면 충분히 큰 $k$에서 전체 첫 출구 수에도 같은 정수 상계가 성립한다. 상계와 하계에서 모두 $\Xi$를 사용해 예외가 생기는 구간의 상대적 폭을 임의로 작게 만든다. [검산](all_bases/notes/comparison/verify_rotation_step.py)은 양쪽 여유와 평행이동을 확인한다. 진법의 명시적인 하한은 주지 않으며 $\ell$개를 한 개로 줄이는 문제는 남는다.
 
+[모든 비영 순환의 단일 이동량 합류 구간](all_bases/notes/rivers/FrontRows.md)은 순환 길이 가정을 없앤다. 임의로 작은 $\epsilon>0$을 먼저 고정하면 충분히 큰 진법의 각 비영 라벨에서 한 이동량으로 각 행의 $(1-3\epsilon-1/b)$ 이상을 덮는 합류 검사가 가능하다. 별도로 전체 이동량 나머지 중 $(1-4\epsilon)b-1$개 이상에 양의 비율의 폭을 얻는다. 전체 궤도가 이 구간에 들어온다는 보장은 없고 합류의 충분조건에는 행 번호를 반영한 위상 일치가 필요하다. [검산](all_bases/notes/comparison/verify_signed_front.py)은 마지막 자리의 부등식과 반복 뒤의 시계, 위상이 같은 두 미달값의 합류를 다룬다.
+
 [출구의 자릿수 제약](all_bases/notes/rivers/ExitDigits.md)은 $0<\gamma<1$을 고정하면 $a\le k^\gamma$에서 자연 출구 수 $R(a,k)$가 유계임을 보인다. 이 영역에서 실제로 서로 다른 출구들은 여러 자릿수 위치에서 위 구간 검사를 동시에 피해야 한다. 두 점을 자유롭게 고르면 모든 검사를 피하는 쌍은 $O(X^{2-\delta})$개뿐이다. 실제 출구가 그 드문 쌍으로만 이루어질 가능성은 남는다. [정수 검산](all_bases/notes/rivers/verify_linear_rows.py)은 행 번호, 반복 뒤의 시계 보정과 출구 집합의 포함 관계를 확인한다.
 
 [0 라벨의 첫 출구](all_bases/notes/rivers/ZeroExit.md)는 이미 알려진 최종 합류에 위치 상계를 더한다. 충분히 큰 진법 $b$에서 모든 충분히 큰 정수 $k$와 $0\le e\le k-10b\lceil\log_b k\rceil$에 대해, $b^{k-1}$ 미만의 0 라벨 시작점들은 $b^k$ 미만에서 합류한다. $e$를 고정하면 $X$ 이하의 시작점들은 충분히 큰 $X$마다 $b^2 X$ 미만에서 만난다. [검산](all_bases/notes/rivers/verify_finite_speed_b.py)은 비교식의 자리올림, 부호와 마지막 위치를 다룬다. 시작 지수의 수치값은 정하지 않았다.
@@ -567,6 +569,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 [회전 속도 함수의 극한](all_bases/notes/comparison/RotationStep.md)은 부호 구간과 다른 정보를 준다. 모든 두 배 변환 불변분포 $\mu$에 대해 $f_j(s)$는 $s<-\Xi(\mu)$에서 1, $s>-\Xi(\mu)$에서 0으로 수렴한다. 속도 1의 경계 $-\Xi$와 위에서 다룬 부호 구간의 경계 $\Lambda$를 구별해야 한다. [유한 단계에서의 판정](all_bases/notes/comparison/UnitFront.md)은 $\Xi$의 연속성과 한 주기 안에서 엄격하게 한 단위를 전진하는 비교 경로의 존재를 보인다.
 
 [속도 $b$의 임계값](all_bases/notes/comparison/SpeedFront.md)은 이 경계를 정수 점화식으로 옮긴다. 정규화한 계수 $a/b$가 $\Xi$보다 고정된 양만큼 높으면 충분히 큰 초기 높이에서 한 자리 배수인 목표에 마감보다 늦어도 한 걸음 뒤에 도달한다. 그만큼 낮으면 고정된 배수의 시간으로는 목표의 고정된 비율도 전진하지 못한다. [유리수·정수 검산](all_bases/notes/comparison/verify_rotation_step.py)은 가중 좌표의 경계 통과, 한 주기의 부등식과 큰 자리올림 뒤의 복구식을 다룬다.
+
+[속도 임계값 위의 부호 점화식](all_bases/notes/comparison/SignedFront.md)은 $\Xi<a/b<1+\Xi$의 양 끝에서 고정된 여유가 있으면 마감 시각의 미달량이 유계임을 보인다. 아래쪽에서는 한 위상마다 하나의 미달값, 중간에서는 두 상태 계산, 위쪽에서는 한 위상마다 하나의 이른 기록을 얻는다. 구간 사이에 남긴 좁은 범위는 기록을 분류하지 않아도 지나갈 수 있다.
 
 [정수 점화식으로의 전달](all_bases/notes/comparison/DigitScales.md)과 [전 높이 비교 정리](all_bases/notes/comparison/AllDepthThreshold.md)는 다음 순서로 양화한다. 먼저 $\epsilon>0$을 고정한다. 충분히 큰 모든 $b$와 그 안의 모든 두 배 순환에 대해, $|\delta|\le2b$에서 $\delta/b\le\Lambda(\mu_b)-\epsilon$이면 명시된 시작 조건 아래 모든 $d b^n$에 그 시각까지 도달한다. $1\le d<b$이고 $n$에는 상한이 없다. 반대쪽 $\delta/b\ge\Lambda(\mu_b)+\epsilon$에서는 작은 입력으로부터의 높이가 유계이고, 큰 입력에도 다항식 상계가 있다. 높은 올림에서 직전의 후퇴량을 먼저 제어하므로, 고정된 자릿수에서 얻은 극한을 무한히 반복한다고 가정하지 않는다.
 
