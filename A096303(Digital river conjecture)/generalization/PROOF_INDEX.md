@@ -82,6 +82,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SparseClocks](all_bases/notes/rivers/SparseClocks.md) | A polylogarithmic bound in the iterated logarithm | [verify_sparse_clocks](all_bases/notes/rivers/verify_sparse_clocks.py) |
 | [SublinearExponent](all_bases/notes/rivers/SublinearExponent.md) | An exponent sublinear in the radix for the number of meeting classes up to a cutoff | [verify_sparse_threshold](all_bases/notes/rivers/verify_sparse_threshold.py) |
 | [RowRegions](all_bases/notes/rivers/RowRegions.md) | Groups of rows where a repetition is forced and a tail with at most one repetition | [verify_sparse_threshold](all_bases/notes/rivers/verify_sparse_threshold.py) |
+| [CriticalRows](all_bases/notes/rivers/CriticalRows.md) | At most two row repetitions on a long physical block tuned to the upper threshold | [verify_critical_rows](all_bases/notes/rivers/verify_critical_rows.py) |
 | [LowDigits](all_bases/notes/rivers/LowDigits.md) | Low digits along a digital river | — |
 | [IndividualWords](all_bases/notes/rivers/IndividualWords.md) | Prescribed low-digit words on every orbit, with polynomial bounds in digit length | [verify_individual_words](all_bases/notes/rivers/verify_individual_words.py) |
 | [ModularWords](all_bases/notes/rivers/ModularWords.md) | Exact criterion for any finite modular word on one orbit and single visits at growing moduli | [verify_modular_words](all_bases/notes/rivers/verify_modular_words.py) |
@@ -177,6 +178,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [GridTimes](all_bases/notes/comparison/GridTimes.md) | One-sided growth at terminating times and simultaneous affine approximations of actual rivers | — |
 | [CriticalSpeed](all_bases/notes/comparison/CriticalSpeed.md) | Last passage times and a critical coefficient | — |
 | [DepartureTimes](all_bases/notes/comparison/DepartureTimes.md) | Sparse departure times for an actual digital river | — |
+| [CriticalPassages](all_bases/notes/comparison/CriticalPassages.md) | Finite exact first-passage data at the fastest upper speed and one inverse equation per triple | [verify_critical_passages](all_bases/notes/comparison/verify_critical_passages.py) |
 | [CrossingCost](all_bases/notes/comparison/CrossingCost.md) | Computing critical speeds by a weighted crossing cost | — |
 | [UniformSpeedGap](all_bases/notes/comparison/UniformSpeedGap.md) | Excluding speed $b$ for all nonzero labels at coefficient at most one, with a bound on repeated rows | [Exact finite range](all_bases/notes/comparison/verify_speed_gap.py) |
 | [PhaseSpeed](all_bases/notes/comparison/PhaseSpeed.md) | A cycle-dependent weighted cost bounds the fastest critical speed by one in every sufficiently large radix | — |

@@ -370,6 +370,14 @@ $$
 
 [유한 검산](all_bases/notes/comparison/verify_growth_equivalence.py)에서는 여유 있는 계수로 만든 920개 구간과 평행이동한 사본들을 확인했다. 위 손증명은 중간 상태를 낮출 수 있다는 점을 사용한다. 실제 디지털 강에서 부등호를 등호로 바꾸면 그 조작은 허용되지 않는다. 따라서 실제 강의 합류 판정이나 일반 추측의 결정가능성은 이 결과의 범위 밖이다.
 
+### 임계 계수에서 실제 강으로 넘어가는 두 결과
+
+[최초 통과 자료의 유한성](all_bases/notes/comparison/CriticalPassages.md)은 상계 비교식의 임계 계수 $a$와 가장 빠른 속도 $b^v$를 고정한다. 높이 $P=b^h$를 시각 $B=b^{h-v}$까지 처음 넘는 경우에 한해, 시각이 얼마나 앞서는지와 초과량은 $h$와 무관한 유한 목록에 들어간다. 시작 높이는 $h^{12}$까지 허용한다. 마감 시각의 위상으로 표시한 목록은 충분히 큰 $h$에서 줄어들기만 하므로 결국 일정하다. 이 결론은 **등식으로 진행하는 경로에도** 적용된다. 목록이 비어 있지 않다는 보장은 없으며, 등식의 장기적인 통과 가능성은 [3절의 역방향 점화식](all_bases/notes/comparison/CriticalPassages.md#3-a-single-inverse-tree-for-each-exact-triple)으로 옮길 수 있다.
+
+[임계 계수에서의 실제 행 반복](all_bases/notes/rivers/CriticalRows.md)은 $b\ge3$에서 물리적 순환의 부호를 바꾼 뒤 그 상계 임계값으로 $d=P-Dh-a$를 정한다. 충분히 큰 $h$에서 $P b^{\lfloor\gamma\sqrt h\rfloor}$번째 행까지 반복은 전체를 통틀어 최대 두 번이다. 두 번이라면 첫 번째는 $h^{1+o(1)}$행 안이고 두 번째는 $B-O(1)$행 이후다. 초반 이후 한 번이라도 반복하거나 행 안의 부호 있는 위치가 음이 아닌 쪽으로 넘어오면, 반복 횟수로 보정한 위상이 같은 궤도들을 실제 고정 이동량에서 합칠 수 있다. 이 조건을 피한 궤도는 장시간 음의 구간에서만 움직여야 한다.
+
+[통과 검산](all_bases/notes/comparison/verify_critical_passages.py)과 [실제 행 검산](all_bases/notes/rivers/verify_critical_rows.py)은 짧은 예제에서 좌표 변환과 걸음 수를 확인한다. 검산에는 임계값과 다른 계수, 작은 자릿수에서 반복이 두 번을 넘거나 행을 건너뛰는 예제도 포함한다.
+
 ### 순환의 길이와 무관한 세 자리 통과 임계값
 
 비교식 $x_{i+1}=x_i+s_b(x_i)+1-\delta-s_b(i)$에서 위상은 $(x_i-i-\delta)\bmod D$이다. 이 순환의 원소를 $D$로 나눈 분포를 $\mu_b$라 하면, [한 자리에서의 평균 진행량](all_bases/notes/comparison/UnitRotation.md)을 이용해 임계값 $\Theta(\mu_b)$를 정할 수 있다. 처음에는 $b$걸음씩, 다음에는 $b^2$걸음씩 묶는다. 간격이 $D$인 같은 나머지류에서는 $b^3$에 닿기 전까지 한 걸음으로 순서가 뒤집히지 않아 부등식 형태에도 적용할 수 있다.
