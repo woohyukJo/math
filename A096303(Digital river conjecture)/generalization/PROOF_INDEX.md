@@ -110,6 +110,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SparseControl](all_bases/notes/rivers/SparseControl.md) | Phase alignment with changes only at sparse rows and a polynomial list of witness locations | [verify_sparse_control](all_bases/notes/rivers/verify_sparse_control.py) |
 | [SingleTarget](all_bases/notes/rivers/SingleTarget.md) | One pair per surviving candidate, the obstruction at equal times and the gcd of meeting lags | [verify_single_target](all_bases/notes/rivers/verify_single_target.py) |
 | [LinearWindows](all_bases/notes/rivers/LinearWindows.md) | Coalescence on intervals of linear width at selected rows, and a limit on the width to the left | [verify_linear_windows](all_bases/notes/rivers/verify_linear_windows.py) |
+| [BroadRows](all_bases/notes/rivers/BroadRows.md) | Near-full rows on one label, a common fraction for all labels and the actual orbits missing them | [verify_broad_rows](all_bases/notes/rivers/verify_broad_rows.py) |
 
 ### Choosing the drift
 
