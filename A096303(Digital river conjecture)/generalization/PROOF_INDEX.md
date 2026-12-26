@@ -81,6 +81,9 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [ExplicitCeilings](all_bases/notes/rivers/ExplicitCeilings.md) | Explicit comparison constants for sparse clocks | — |
 | [SparseClocks](all_bases/notes/rivers/SparseClocks.md) | A polylogarithmic bound in the iterated logarithm | [verify_sparse_clocks](all_bases/notes/rivers/verify_sparse_clocks.py) |
 | [LowDigits](all_bases/notes/rivers/LowDigits.md) | Low digits along a digital river | — |
+| [IndividualWords](all_bases/notes/rivers/IndividualWords.md) | Prescribed low-digit words on every orbit, with polynomial bounds in digit length | [verify_individual_words](all_bases/notes/rivers/verify_individual_words.py) |
+| [MinimalShift](all_bases/notes/rivers/MinimalShift.md) | Invariance at the smallest phase-preserving drift difference | [verify_individual_words](all_bases/notes/rivers/verify_individual_words.py) |
+| [EdgeChoices](all_bases/notes/rivers/EdgeChoices.md) | No bounded look ahead can locate all changes of a separating invariant | [verify_edge_choices](all_bases/notes/rivers/verify_edge_choices.py) |
 | [CarryProcess](all_bases/notes/rivers/CarryProcess.md) | Coalescence for a random carry process | — |
 | [LocalMeeting](all_bases/notes/rivers/LocalMeeting.md) | Equal-time coalescence for almost every translate in every base | — |
 | [UniformWindows](all_bases/notes/rivers/UniformWindows.md) | Uniform local coalescence in every interval | [verify_uniform_windows](all_bases/notes/rivers/verify_uniform_windows.py) |
@@ -105,6 +108,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SingleDrift](all_bases/notes/rivers/SingleDrift.md) | One drift for intervals of near-linear size and several starting clocks | [verify_single_drift](all_bases/notes/rivers/verify_single_drift.py) |
 | [ShiftedWindows](all_bases/notes/rivers/ShiftedWindows.md) | Local coalescence in shifted drift windows | [verify_shifted_windows](all_bases/notes/rivers/verify_shifted_windows.py) |
 | [DigitSteering](all_bases/notes/rivers/DigitSteering.md) | Steering a finite sequence of low digits with one drift | [verify_steering](all_bases/notes/rivers/verify_steering.py) |
+| [JointDigits](all_bases/notes/rivers/JointDigits.md) | One future word after observing the prefixes of several orbits | [verify_edge_choices](all_bases/notes/rivers/verify_edge_choices.py) |
 | [ClusterSwitches](all_bases/notes/rivers/ClusterSwitches.md) | A digit switch at several starting positions | [verify_cluster_switches](all_bases/notes/rivers/verify_cluster_switches.py) · [verify_unit_switches](all_bases/notes/rivers/verify_unit_switches.py) |
 | [SimultaneousIntervals](all_bases/notes/rivers/SimultaneousIntervals.md) | One drift for several intervals at arbitrary locations | [verify_group_folds](all_bases/notes/rivers/verify_group_folds.py) · [verify_simultaneous](all_bases/notes/rivers/verify_simultaneous.py) |
 | [FrequentIntervals](all_bases/notes/rivers/FrequentIntervals.md) | Frequent translated intervals at a fixed drift | — |
