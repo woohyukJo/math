@@ -352,9 +352,23 @@ $$
 - 비교식 $x'=x+s_b(x)+a-s_b(t)$의 [선형 상계](all_bases/notes/comparison/LinearComparison.md)는 고정된 보폭에서 [한 구간의 행 반복 횟수](all_bases/notes/comparison/BoundedRepetitions.md)를 지수 $h$와 무관하게 제한한다. [자릿수 순서](all_bases/notes/comparison/BalancedPrefixes.md), [역방향 상계](all_bases/notes/comparison/AnyStride.md), [복귀 시간](all_bases/notes/comparison/SquareRootReturn.md)은 역순으로 시계를 읽는 비교를 다룬다.
 - [극한 궤도](all_bases/notes/comparison/LimitPaths.md)의 양의 유한한 미분계수는 $b$의 정수 거듭제곱이다. [임계 속도](all_bases/notes/comparison/CriticalSpeed.md), [마지막 통과 시각](all_bases/notes/comparison/DepartureTimes.md), [통과 비용](all_bases/notes/comparison/CrossingCost.md), [로그 오차](all_bases/notes/comparison/LogarithmicError.md)는 이러한 제약을 구체적인 구간에서 쓰는 방법을 제공한다.
 - [모든 비영 라벨의 통과 비용](all_bases/notes/comparison/UniformSpeedGap.md)은 단위 시계에서 $a\le1$이면 임계 속도 $b$ 이상을 배제한다. $b\ge64$는 두 자리 부등식으로, 작은 범위는 [유리수 계산](all_bases/notes/comparison/verify_speed_gap.py)으로 처리한다. 실제 행에서는 $b\ge64$, $\delta+q\ge0$일 때 충분히 큰 깊이에서 $q$번째 묶음의 반복이 앞에서 이어진 한 번을 빼고 $b/2$회 미만이다.
-- [위상 순서를 쓰는 통과 비용](all_bases/notes/comparison/PhaseSpeed.md)은 충분히 큰 모든 진법의 모든 비영 순환에서 정확한 식과 두 배 순서를 보존하는 상계식 각각의 가장 빠른 임계 속도가 $1$ 이하임을 보인다. $a_*\le1$이라는 가정이 필요 없다. 따라서 그 임계 계수에서 시작값이 $M$ 이하면 $x_i\le i+O_b(1+M+\log(2+i))$다. 정확한 임계 정수와 속도의 하한은 남는다.
+- [위상 순서를 쓰는 통과 비용](all_bases/notes/comparison/PhaseSpeed.md)은 충분히 큰 모든 진법의 모든 비영 순환에서 정확한 식과 두 배 순서를 보존하는 상계식 각각의 가장 빠른 임계 속도가 $1$ 이하임을 보인다. $a_*\le1$이라는 가정이 필요 없다. 따라서 그 임계 계수에서 시작값이 $M$ 이하면 $x_i\le i+O_b(1+M+\log(2+i))$다. 정확한 등식의 임계 정수와 속도의 하한은 남는다.
 - [실제 궤도의 지연](all_bases/notes/comparison/AllTimeLag.md)에서는 $P=b^h$, $B=qP$, $d=B-Dh-q+1-a$로 두고 $q,a$를 고정한다. $O(h)$의 시작점에서 처음으로 기준선 $nB$보다 한 행 앞서는 시각 $\tau$는 $\log_b(q\tau/P)=h^{1/2+o(1)}$을 만족한다. 한 궤도의 진행 속도를 아는 것만으로 두 궤도의 합류 시각은 결정되지 않는다.
 - [유한 조건에서의 환원](all_bases/notes/common/FiniteReduction.md)과 [짝짓기](all_bases/notes/common/FinitePairs.md)는 검사에 성공한 경우에 적용한다. [주기 2](all_bases/notes/comparison/OrderTwoReturn.md), [주기 2~6](all_bases/notes/comparison/ShortCycles.md), [전형적인 순환](all_bases/notes/comparison/TypicalCycles.md)에 대한 연구가 있다. [같은 주기에서 다른 거동](all_bases/notes/comparison/SparseCycles.md)은 주기만으로 동일한 탈출 규칙을 가정할 수 없는 이유를 보여 준다.
+
+### 상계 비교식의 임계 계수와 속도를 결정하는 유한 검사
+
+[성장 조건의 동치](all_bases/notes/comparison/GrowthEquivalence.md)는 $b\ge3$, $q\mid b$인 보폭과 지정한 위상 순서에서 다음 **부등식**을 다룬다. 시계는 $t=qi$이고, 위상은 법 $m$ 또는 법 $D$의 안정된 순환에서 정한다.
+
+$$
+ x(t+q)\le x(t)+s_b(x(t))+a-s_b(t).
+$$
+
+손증명에서 세 정수 임계값이 일치한다. 출발 높이에 대한 선형 상계가 처음 깨지는 계수, 유한한 높이에서 출발해 음수가 되지 않고 계속 갈 수 있는 첫 계수, 시계와 같은 규모로 성장할 수 있는 첫 계수가 같다. 이 값에서는 가장 빠른 속도를 유한 구간의 평행이동 반복으로 실현한다.
+
+핵심은 공간의 자릿수를 한 자리씩 늘리면서 목표에 도달하는 데 필요한 시계의 자릿수와 비교하는 것이다. 두 자릿수의 차가 같은 구간을 길게 확보하면 올림 횟수가 줄지 않도록 잘라서 반복할 구간을 찾을 수 있다. 그 아래 계수의 유계성 검사와 이 반복 구간을 동시에 찾으면 어느 정수가 임계값인지 결정된다. [속도 검사](all_bases/notes/comparison/CertifiedSpeed.md)는 한 단계 더 빠른 속도를 이미 배제한 결과를 이용해 가장 빠른 속도 $b^v$의 지수까지 결정한다. 종료를 보이는 논증이며 실제 탐색량은 크다.
+
+[유한 검산](all_bases/notes/comparison/verify_growth_equivalence.py)에서는 여유 있는 계수로 만든 920개 구간과 평행이동한 사본들을 확인했다. 위 손증명은 중간 상태를 낮출 수 있다는 점을 사용한다. 실제 디지털 강에서 부등호를 등호로 바꾸면 그 조작은 허용되지 않는다. 따라서 실제 강의 합류 판정이나 일반 추측의 결정가능성은 이 결과의 범위 밖이다.
 
 ### 순환의 길이와 무관한 세 자리 통과 임계값
 

@@ -102,4 +102,4 @@ To check retention to the end put $Z=\max(0,Dt_l-A)$. A step from $y\ge B$ gives
 
 Take $h=n-\lceil C E_{*}(\log(n+2))\rceil$. Then the first inequality in (6) holds. For an infinite path the second must fail, so $X_n>b^h-h^3$. Finally let $b^n\le t<b^{n+1}$, and use the translated comparison at coefficient $a-1$ starting at this particular input. Its uniform linear bound gives $X_{n+1}\le C_1(x_i+1)$. Applying the lower bound at $n+1$ proves (3). $\square$
 
-In particular the result applies at the first coefficient in the exponential alternative of GrowthGap, if an infinite path exists there. The only bounded test used is at the preceding coefficient. We do not infer that an infinite path exists at the first coefficient, or that every value in (2) occurs.
+In particular the result applies at the first coefficient in the exponential alternative of GrowthGap. The only bounded test used is at the preceding coefficient. [GrowthEquivalence](GrowthEquivalence.md) now supplies an infinite path at the first coefficient, without asserting that every value in (2) occurs.

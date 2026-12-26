@@ -158,6 +158,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [NearLinear](all_bases/notes/comparison/NearLinear.md) | Near-linear return and a stronger growth dichotomy | — |
 | [SquareRootReturn](all_bases/notes/comparison/SquareRootReturn.md) | A square-root scale for the extra digits in a return | — |
 | [ClockRates](all_bases/notes/comparison/ClockRates.md) | Growth of a surviving comparison at powers of the base | — |
+| [GrowthEquivalence](all_bases/notes/comparison/GrowthEquivalence.md) | Coincidence and computability of the upper growth thresholds, with a repeatable fastest path | [Verify translated pieces](all_bases/notes/comparison/verify_growth_equivalence.py) |
+| [CertifiedSpeed](all_bases/notes/comparison/CertifiedSpeed.md) | Finite tests determining the fastest critical upper speed | — |
 | [RowSpeed](all_bases/notes/comparison/RowSpeed.md) | A speed bound in every base and a count of row repetitions | — |
 | [LinearComparison](all_bases/notes/comparison/LinearComparison.md) | A linear bound for digit-sum comparisons | — |
 | [AnyStride](all_bases/notes/comparison/AnyStride.md) | Reverse estimates at every positive integer stride | — |

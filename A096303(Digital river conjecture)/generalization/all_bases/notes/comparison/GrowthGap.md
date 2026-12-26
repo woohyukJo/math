@@ -99,4 +99,4 @@ $$
 $$
 For the ordinary clock, the threshold on a preceding phase set can be at most one higher. This is one reason adjacent coefficients appear in [FiniteAlternation](../common/FiniteAlternation.md).
 
-The theorem leaves open whether the thresholds always coincide. Even equality of the two thresholds for the upper comparison would leave the exact exit, lag and synchronization questions.
+[GrowthEquivalence](GrowthEquivalence.md) proves that the thresholds coincide and gives a terminating test for the upper comparison. The exact exit, lag and synchronization questions remain separate.
