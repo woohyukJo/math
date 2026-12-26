@@ -148,6 +148,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | Note | Subject | Checks and code |
 |---|---|---|
 | [PrescribedLag](all_bases/notes/rivers/PrescribedLag.md) | Prescribing a time difference at one carry in every base | — |
+| [PhaseBridge](all_bases/notes/rivers/PhaseBridge.md) | Merging every member of a finite early-passage table with independently corrected step counts | [verify_phase_bridge](all_bases/notes/rivers/verify_phase_bridge.py) |
+| [PhaseBridgeEntry](all_bases/notes/rivers/PhaseBridgeEntry.md) | Sufficient physical entry ranges and exclusion of a hit exactly at the deadline | [verify_phase_bridge](all_bases/notes/rivers/verify_phase_bridge.py) |
 | [FastMeetings](all_bases/notes/rivers/FastMeetings.md) | A sharp exponent for meetings with a prescribed positive lag | — |
 | [ExitTimeScale](all_bases/notes/rivers/ExitTimeScale.md) | The time needed to collapse a full set of entries | [verify_exit_estimates](all_bases/notes/rivers/verify_exit_estimates.py) |
 | [FastScale](all_bases/notes/rivers/FastScale.md) | A necessary arithmetic condition for fast meetings | — |
