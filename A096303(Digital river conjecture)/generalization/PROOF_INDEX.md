@@ -82,6 +82,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SparseClocks](all_bases/notes/rivers/SparseClocks.md) | A polylogarithmic bound in the iterated logarithm | [verify_sparse_clocks](all_bases/notes/rivers/verify_sparse_clocks.py) |
 | [LowDigits](all_bases/notes/rivers/LowDigits.md) | Low digits along a digital river | — |
 | [IndividualWords](all_bases/notes/rivers/IndividualWords.md) | Prescribed low-digit words on every orbit, with polynomial bounds in digit length | [verify_individual_words](all_bases/notes/rivers/verify_individual_words.py) |
+| [FeedbackWords](all_bases/notes/rivers/FeedbackWords.md) | Finite-state choices of the step and a stopping criterion | — |
+| [Brackets](all_bases/notes/rivers/Brackets.md) | Tracking an interval with like-colored ends under two drift choices | [verify_brackets](all_bases/notes/rivers/verify_brackets.py) |
 | [MinimalShift](all_bases/notes/rivers/MinimalShift.md) | Invariance at the smallest phase-preserving drift difference | [verify_individual_words](all_bases/notes/rivers/verify_individual_words.py) |
 | [EdgeChoices](all_bases/notes/rivers/EdgeChoices.md) | No bounded look ahead can locate all changes of a separating invariant | [verify_edge_choices](all_bases/notes/rivers/verify_edge_choices.py) |
 | [CarryProcess](all_bases/notes/rivers/CarryProcess.md) | Coalescence for a random carry process | — |
@@ -91,6 +93,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [ReturnWindows](all_bases/notes/rivers/ReturnWindows.md) | Counting changes between successive returns to a phase | [verify_return_windows](all_bases/notes/rivers/verify_return_windows.py) |
 | [InvariantMatrix](all_bases/notes/rivers/InvariantMatrix.md) | The matrix rank required of an invariant separating two classes within one label | [verify_invariant_matrix](all_bases/notes/rivers/verify_invariant_matrix.py) |
 | [TwoLocalDrifts](all_bases/notes/rivers/TwoLocalDrifts.md) | Steering within two consecutive blocks and distinguishing prefix partitions | [verify_two_drifts](all_bases/notes/rivers/verify_two_drifts.py) |
+| [TwoDriftSeparation](all_bases/notes/rivers/TwoDriftSeparation.md) | All spacings divisible by the radix minus one and linearly many distinct prefix partitions | [verify_brackets](all_bases/notes/rivers/verify_brackets.py) |
 | [SparseControl](all_bases/notes/rivers/SparseControl.md) | Phase alignment with changes only at sparse rows and a polynomial list of witness locations | [verify_sparse_control](all_bases/notes/rivers/verify_sparse_control.py) |
 | [SingleTarget](all_bases/notes/rivers/SingleTarget.md) | One pair per surviving candidate, the obstruction at equal times and the gcd of meeting lags | [verify_single_target](all_bases/notes/rivers/verify_single_target.py) |
 | [LinearWindows](all_bases/notes/rivers/LinearWindows.md) | Coalescence on intervals of linear width at selected rows, and a limit on the width to the left | [verify_linear_windows](all_bases/notes/rivers/verify_linear_windows.py) |
@@ -141,6 +144,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [AnyStride](all_bases/notes/comparison/AnyStride.md) | Reverse estimates at every positive integer stride | — |
 | [GrowingStride](all_bases/notes/comparison/GrowingStride.md) | Repeated increasing clocks and reverse bounds with explicit stride dependence | [verify_single_drift](all_bases/notes/rivers/verify_single_drift.py) |
 | [FastStride](all_bases/notes/comparison/FastStride.md) | Recovery above the stride with a logarithmic margin | — |
+| [ShortMargins](all_bases/notes/comparison/ShortMargins.md) | Explicit upper and lower margins in bases at least eleven | [verify_brackets](all_bases/notes/rivers/verify_brackets.py) |
 | [BoundedRepetitions](all_bases/notes/comparison/BoundedRepetitions.md) | A bounded number of repeated rows in every base | — |
 | [AllTimeLag](all_bases/notes/comparison/AllTimeLag.md) | Finite clocks, sparse entries and the largest lag over all time | — |
 
