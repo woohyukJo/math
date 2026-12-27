@@ -297,6 +297,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 |---|---|---|
 | [LimitPaths](all_bases/notes/comparison/LimitPaths.md) | Slopes and intercepts of limiting comparisons | — |
 | [GridTimes](all_bases/notes/comparison/GridTimes.md) | One-sided growth at terminating times and simultaneous affine approximations of actual rivers | — |
+| [CenteredDigits](all_bases/notes/comparison/CenteredDigits.md) | One integer comparison on both sides of time zero, with digits from $-1$ to $b-2$. Its number of distinct tails is between neighboring grid ranks | [verify_centered_digits](all_bases/notes/comparison/verify_centered_digits.py) |
 | [CriticalSpeed](all_bases/notes/comparison/CriticalSpeed.md) | Last passage times and a critical coefficient | — |
 | [DepartureTimes](all_bases/notes/comparison/DepartureTimes.md) | Sparse departure times for an actual digital river | — |
 | [CriticalPassages](all_bases/notes/comparison/CriticalPassages.md) | Finite exact first-passage data at the fastest upper speed and one inverse equation per triple | [verify_critical_passages](all_bases/notes/comparison/verify_critical_passages.py) |
