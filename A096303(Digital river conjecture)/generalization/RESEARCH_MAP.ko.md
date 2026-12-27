@@ -621,6 +621,8 @@ $$
 
 [계수 구간 전체의 출력 폭](all_bases/notes/rivers/CoefficientSweep.md)을 더한 결과, 충분히 큰 진법에서 $\ell\le c b/\log b$인 라벨의 모든 시작점이 합류한다는 손증명 후보를 얻었다. 고정된 수만큼 계수를 올리고 위치를 한 칸 옮기면, 가능한 높이 차이를 한정하는 정수 상계가 유한 차수의 모든 자리올림 비용을 감당한다. 이를 계수마다 더하면 위상별 출력 폭의 합이 작은 계수가 있으며, 격자 순위는 $O(\ell/\beta^2)$로 내려간다. [검산](all_bases/notes/rivers/verify_coefficient_sweep.py)은 이 비교와 망원합 및 순환 길이를 확인한다. 높은 차수로 올라가는 부분은 위의 손증명에 의존한다.
 
+[모든 큰 거듭제곱에서의 출구](all_bases/notes/rivers/ProgrammedExits.md)는 같은 상계를 $e\le c_b\log_b^{(4)} k$에서 $b^k$의 최초 출구까지 확장한다. 여기서 위첨자 (4)는 로그를 네 번 취한다는 뜻이다. 판정 범위 안의 라벨에서 이동량을 고정하면 $X$ 이하의 모든 시작점이 $X+o(X)$인 같은 위치를 지나고, 첫 합류까지 양쪽 중 더 오래 걸리는 쪽의 최대 걸음 수는 $2X/((b-1)\log_b X)$에 점근한다. [검산](all_bases/notes/rivers/verify_programmed_exits.py)은 하위 블록과 출구 집합 포함관계를 대조한다.
+
 [음의 자릿값을 하나 허용한 비교식](all_bases/notes/comparison/CenteredDigits.md)은 자릿값 $-1,0,\ldots,b-2$에서 자릿수 합 $\bar s$를 정의한다. $X(t+1)=X(t)+\bar s(X(t))+C+L-\bar s(t)$의 시각과 위치에서 같은 길이의 레퓨닛을 빼거나 더하면 위 격자의 연속 차수들이 정확히 연결된다. 어느 시각에서든 같은 시각에 만나면 같은 꼬리로 셀 때 꼬리 수는 이웃한 두 계수의 격자 순위 사이에 있다. 주기가 유계인 반례라면 한 정규화 위상에만도 $\gg_\ell\sqrt K$개의 다른 꼬리가 필요하다. [검산](all_bases/notes/comparison/verify_centered_digits.py)은 두 자리 체계의 양쪽 부호와 연속 차수에서의 좌표를 대조한다.
 
 [거듭제곱에서 나타나는 복사본](all_bases/notes/comparison/PowerCopies.md)은 이 보조 점화식의 모든 고정 출발 궤도에서 보통 자릿수 합이 $s_b(t)\le\lfloor1.47K\rfloor-L$인 큰 시각마다 $X(t)=2t+O_b(1)$임을 보인다. $t$의 끝에 0이 많으면 시간에서 $t$, 위치에서 $2t$를 뺀 궤도는 계수가 $s_b(t)$만큼 높은 비교식과 긴 구간에서 정확히 일치한다. 위상이 같은 두 꼬리가 이 복사 과정에서 합쳐질 수 없다는 제약도 얻는다. [검산](all_bases/notes/comparison/verify_power_copies.py)은 여러 자리의 좌표 변화와 반복 및 구간 포함관계를 대조한다.
