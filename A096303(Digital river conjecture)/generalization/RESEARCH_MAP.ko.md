@@ -548,6 +548,8 @@ $$
 
 [블록 전체의 반복 횟수와 첫 출구](all_bases/notes/rivers/HarmonicHolds.md)는 $z=j/K=H_k+\lambda/(k+1)$일 때를 다룬다. $\lambda$가 0과 1에서 떨어진 경우, 깊이 $o(KQ)$의 입구는 $P+k$걸음에 $P^2$를 넘고 깊이가 $KQ$보다 훨씬 큰 입구는 한 걸음 더 걸린다. 두 경우 모두 출구 초과량은 $(z-\lambda+o(1))KQ$다. 중간 입구의 두 걸음 수를 가르는 깊이도 하나의 식으로 주어진다. [검산](all_bases/notes/rivers/verify_harmonic_holds.py)은 조화수 사이의 위치가 보존되는 계산과 실제 반복 횟수·시계의 관계를 확인한다.
 
+[같은 계수의 연속 비교](all_bases/notes/rivers/RepeatedCells.md)에서는 마감 때 높이 $B$를 빼고 같은 규칙을 다시 쓴다. 중간에서 오래 머문 뒤 비로소 위쪽으로 나가는 경로는 지나온 상태가 모두 다르다. $b/3$회 이상 반복하면 계수와 반복 길이를 합쳐서도 예외 쌍의 평균 개수는 $O(\ell/\log b)$다. [더 작은 눈금에서의 출구](all_bases/notes/rivers/HarmonicGrid.md)는 위의 조화수 구간과 입력 조건 아래 이 계산을 실제 강에 적용한다. 첫 출구는 마지막 반복의 시계가 정하는 이웃한 두 $Q=P/b$ 배수 근처에 모인다. 작은 눈금의 행 검사에 들지 않는 출구와 처음부터 분리 경계에 걸린 입력은 구별해야 한다. [검산](all_bases/notes/rivers/verify_repeated_cells.py)은 시계를 멈추지 않는 비교의 부호식과 실제 위치를 대조한다.
+
 [모든 큰 진법의 합류류 수](all_bases/notes/rivers/AllRadixCount.md)는 위 추정으로 **진법을 가리지 않고 $\sup_e N_e\le(1+o(1))m$** 을 얻는다. 고정한 $0<\gamma<1$에 대해 $e\le k^\gamma$인 전체 첫 출구 수도 충분히 큰 $k$에서 같은 상계를 갖는다. 순환마다 필요한 조건을 만족하지 않는 부분은 전체 위상 중 차지하는 비율과 알려진 거친 상계를 함께 사용해 처리한다. $m$은 $b-1$의 홀수 부분이다. 목표인 두 배 순환의 개수와는 여전히 차이가 있다. [검산](all_bases/notes/rivers/verify_relative_front.py)은 오차의 크기와 중심이 달라지는 구간의 개수 계산을 점검한다.
 
 [위상 수를 넘는 부분의 상계](all_bases/notes/rivers/LogarithmicCount.md)는 복구에 필요한 자리 수를 줄인 결과를 이전 기록의 개수에 적용한다. 각 라벨에서 합류류 수가 순환 길이 $\ell$을 초과하는 양만 더해도 모든 큰 진법에서 $o(m/\log b)$이다. 충분히 높은 첫 출구의 개수에도 같은 결론이 적용된다. 특히 순환 길이가 상수배의 $(\log b)^{1/5}$ 이하이면 두 개수 모두 $\ell$ 이하이다. 정수 상계가 적용되는 순환 길이가 진법과 함께 커진다.
