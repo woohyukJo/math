@@ -617,6 +617,8 @@ $$
 
 [여러 입구의 공통 색칠](all_bases/notes/rivers/SharedColors.md)은 자연 출구의 지수 범위를 $k\le b^{a^q}$로 잡고, 큰 정수 $q$에서 안정되는 순위를 $r^\dagger$라 쓴다. $N_e(\mathcal R)\le r_*\le r^\dagger\le\ell$이며 $r^\dagger\mid\ell$이다. 같은 이동량에서 여러 입구의 대표들을 함께 색칠해야 하므로, 앞 입구와 뒷입구에서 따로 성립할 수 있는 색칠도 배제할 수 있다. $n$이 커지는 한 수열에서 $p\le n$ 중 $o(n)$개를 빼면 가능한 모든 국소 시험에 같은 타일을 쓴다. [검산](all_bases/notes/rivers/verify_shared_colors.py)은 복제와 색칠 조건을 검사한다.
 
+[드문 시험의 공통 색칠](all_bases/notes/rivers/SparseColors.md)은 충분히 큰 **모든** $n$에서 $[n,b^n]$의 지수를 상수 개만 제외하고, 크기 $r_*$ 이상의 타일을 포함관계에 따라 증가하도록 고를 수 있음을 보인다. 각 타일은 해당 지수의 모든 입구 시험을 만족한다. 타일의 변경은 $\ell-r_*$번 이하다. 따라서 각 소수 거듭제곱 차수의 충돌이 비율 간격이 유계인 지수열에서 발생하기만 해도 합류가 따른다. 필요한 충돌의 존재는 미해결이다. [검산](all_bases/notes/rivers/verify_sparse_colors.py)은 구간을 자르는 논증과 예외 개수 및 차수 판정을 다룬다.
+
 [원분다항식과 위상차](all_bases/notes/rivers/CyclotomicRanks.md)는 [Hu 외의 12월 22일 논문](https://arxiv.org/html/2609.14026v2)과 [Prajapati의 독립 증명](https://arxiv.org/html/2609.22280v1)에 나오는 코븐–마이어로위츠 조건 T2를 각 색의 타일링 보완집합에 적용한다. 한 소수의 서로 다른 거듭제곱을 가법 차수로 가진 위상차가 각각 양의 하밀도로 합쳐지면 그 개수만큼 $r^\dagger$의 상계에서 해당 소인수를 뺀다. 예컨대 주기 12에서는 차이 6, 3, 4가 충분하다. [타일링 검산](all_bases/notes/rivers/verify_cyclotomic_ranks.py)은 합류 시험에 필요한 원분 조건을 확인한다. 필요한 차수들이 실제로 충분히 자주 나오는지는 미해결이다.
 
 [관측한 나머지와 위상 정보](all_bases/notes/rivers/PhaseProbes.md)는 법 $d$만 알고 색을 맞힐 수 있는 최대 비율을 정한다. 절반을 넘기려면 타일에 지정된 모든 소수 거듭제곱이 $d$를 나누어야 한다. [산술 텐서 기하학의 부록 A](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7044)를 적용하면 여러 법에서의 관측을 둘로 자른 행렬의 계수는 양쪽 최소공배수의 최대공약수다. 동기화된 위상 회전만 쓸 때는 이 값이 항상 $\ell$이므로 위상을 구분하는 정보가 그대로 보존된다. [검산](all_bases/notes/rivers/verify_phase_probes.py)은 유한 타일과 서로 다른 체에서의 행렬 계수를 비교한다.
