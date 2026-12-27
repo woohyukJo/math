@@ -729,6 +729,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 
 [속도 $b$의 상대 오차 추정](all_bases/notes/comparison/RelativeSpeedB.md)으로 이 결과를 정수 비교에 옮기면 [조화수 통과 법칙](all_bases/notes/comparison/UniformHarmonic.md)과 동시 허용량의 상수 $2/3$에서 분포 조건을 없앨 수 있다. **모든 비영 순환**에 적용되고 $b/(\log b)^3\ll K\le2b/(3\log b)$이다. 여전히 $x\to1$에서는 두 시간 척도 사이에 차이가 있다. [유한 검산](all_bases/notes/comparison/verify_lag_gain.py)은 시간 삽입, 부족분의 증가, 자릿수 분리와 회복 시간의 부등식을 다룬다.
 
+[유한 차수에서의 조화수 법칙](all_bases/notes/comparison/FiniteHarmonic.md)은 각 공간 경계에서 큰 초과량이 처음 생기는 시계 구간을 기록한다. 한 차수에서 하계가 실패하면 한 단계 더 작은 차수에서 더 엄격한 실패가 필요하며, 그 차이를 나타내는 정수쌍은 $b^2$개 이하다. 이로써 충분히 큰 진법에서 $h\ge b^{b^6}$ 전체에 통과시간 추정을 쓸 수 있다. 이 크기의 계산을 수행한다는 뜻은 아니다. [검산](all_bases/notes/comparison/verify_finite_harmonic.py)은 시계 접두부와 정수 부등식을 대조한다.
+
 [긴 순환의 짧은 통과 시간](all_bases/notes/comparison/LongHarmonic.md)은 $\ell\ge b^{3/4}$일 때 조화수 법칙을 $x\to\infty$까지 연장한다. $L=\log b$, $s=(\log L/L)^{1/3}$, $K=\beta b/L$로 놓고 $2\le x\le sL$에서 비교 궤도가 $b^h$를 처음 통과하는 시간을 $T$라 하자. $x$도 커지면 $T/(Kb^{h-1})=\exp(\gamma_E-x+o(1))$이며 $\gamma_E$는 오일러 상수다. 따라서 통과 시간이 주어지면 시작 위치를 작은 칸 $b^{h-1}$ 단위로 $o(K)$ 오차까지 복원한다. [유한 항등식 검산](all_bases/notes/comparison/verify_long_harmonic.py)은 보간과 접두부 제거를 다룬다.
 
 [속도 $b$의 임의의 고정 배수](all_bases/notes/comparison/WeightedBoost.md)는 순환과 무관한 하계 비교를 다룬다. 고정된 $M>1$에 대해 충분히 큰 $b$에서 계수가 $C_M b^2/\log b$ 이상이면 $b^h$까지 $b^{h-1}/M$ 안에 도달한다. 한 주기 안에서 이동한 거리를 여러 자리의 자릿수 합으로 가중해 세고, 주기를 세분할 때의 오차를 계수의 변화로 상쇄한다. [검산](all_bases/notes/comparison/verify_weighted_boost.py)은 부호가 있는 좌표 변환, 가중치와 그 미분의 항등식, 어긋난 자리의 개수 계산을 확인한다.
