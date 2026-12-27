@@ -20,7 +20,7 @@ Factor $b-1=2^\alpha m$ with $m$ odd. Call $x+e\bmod m$ the **phase** of $x$ and
 
 ## Hand argument for sufficiently large bases
 
-[The bound on excess classes](all_bases/notes/rivers/LogarithmicCount.md) gives a candidate hand proof that there are at most $m+o(m/\log b)$ meeting classes as $b\to\infty$, uniformly in the drift. The same upper bound applies to the number of first exits at sufficiently high powers in the specified range of drifts. The argument combines [relative control of the exceptional positions](all_bases/notes/rivers/RelativeFront.md) with [a shorter carry order for recovery](all_bases/notes/comparison/ShorterShifts.md). It leaves open uniqueness within a nonzero label and gives no explicit base cutoff. See the [proof outline](all_bases/notes/common/LargeBaseReduction.md) for its relation to the full conjecture.
+[The additive bound](all_bases/notes/rivers/ConstantExcess.md) gives a candidate hand proof that the number of meeting classes is at most $m+O(1)$ over all sufficiently large bases and all nonnegative drifts. The implied constant is absolute. A corresponding bound holds for first exits at sufficiently high powers in the specified range of drifts. The argument counts [a common coordinate across consecutive blocks](all_bases/notes/rivers/NormalizedRuns.md) and uses [a shorter carry order for recovery](all_bases/notes/comparison/ShorterShifts.md). It leaves open uniqueness within a nonzero label and gives no explicit base cutoff. See the [proof outline](all_bases/notes/common/LargeBaseReduction.md) for its relation to the full conjecture.
 
 ## What is proved in Lean
 
