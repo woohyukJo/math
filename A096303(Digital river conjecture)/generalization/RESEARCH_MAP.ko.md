@@ -709,6 +709,12 @@ $$
 
 [연속한 거듭제곱 사이의 사상](all_bases/notes/rivers/ExitStream.md)으로 각 단계의 출구를 추적할 수 있다. 현재 출구를 모두 표시하고, 표시한 것들이 각 라벨에서 하나씩만 남을 때마다 그 단계의 전체 출구를 다시 표시한다. 이 일이 무한히 자주 일어나는 조건은 해당 $b,e$에서의 추측과 동치다. 충분히 큰 $b$와 $e$를 각각 고정하면 합류류 대표를 내장한 판정 알고리즘은 존재한다. 모든 $b,e$에서 그 대표를 찾아내는 알고리즘이나 $\Pi^0_1$ 환원은 아직 없다. [검산](all_bases/notes/rivers/verify_exit_stream.py)은 작은 유한 영역에서 직접 계산과 대조한다.
 
+### 출발과 합류에 같은 기한을 두면
+
+[Willie Wong의 질문](https://mathoverflow.net/questions/385747/convergence-of-rivers-of-numbers/516539#516539)은 $1,\dots,N$에서 출발해 $N$ 이하에서 만나는 경우만 묶었을 때의 개수 $E(N)$를 다룬다. [Max Alekseyev의 추가 증명](https://mathoverflow.net/questions/385747/convergence-of-rivers-of-numbers/516545#516545)은 십진법에서 $E(N)\to\infty$임을 보였다. [마지막 기한의 정확한 공식](all_bases/notes/rivers/CutoffMaximum.md)에서는 모든 진법에서 $E(N)\le k$인 가장 큰 $N$을 $L_k$라 할 때 $L_0=0$, $L_k=L_{k-1}+1+b^{\lfloor(L_{k-1}+2)/(b-1)\rfloor}$임을 보인다. 이 지점에서는 정확히 마지막 $k$개 정수만 다음 걸음에 기한을 넘는다. [연속 구간의 최대 길이](all_bases/notes/rivers/ConsecutiveTerminals.md)를 제한한 경우에도 마지막 기한을 구했다. [직접 검산](all_bases/notes/rivers/verify_cutoff_maximum.py)은 유한한 궤도와 정수 분해식을 대조한다.
+
+[기한 바로 다음의 서로 다른 방문점](all_bases/notes/rivers/FirstExitDensity.md)은 $N$까지의 모든 시작점이 $N$을 처음 넘을 때 어디에 도착하는지 센다. $t=\log_b^*X$라 하면 $N\ge X$에서 이 개수의 최솟값은 $(\rho_b+o(1))t$다. $\rho_b$는 $x+s_b(x)$ 꼴인 정수의 밀도이며 [Guaraldo의 공식](https://www.fq.math.ca/Scanned/16-5/guaraldo.pdf#page=2)의 겹침을 작은 정수들의 합으로 센다. 십진법에서 $\rho_{10}=0.9022222222119422\ldots$이다. [정수 검산](all_bases/notes/rivers/verify_first_exit_density.py)은 소수점 아래 38자리와 나머지별 식을 확인한다. 출발점을 $N$까지 전부 허용했으므로, 더 이른 구간에서 출발시킨 궤도들의 합류나 기한 없는 합류와는 다른 문제다.
+
 [두 계수의 정량적인 평균](all_bases/notes/comparison/QuantitativeImages.md)에서는 큰 올림에서 시계 지연을 줄이는 데 필요한 자릿수를 $O(b)$로 제한하고, 여러 종료 시각을 함께 셀 때 마감까지 남은 칸의 수만 사용한다. [진법별 합류류 수 상계](all_bases/notes/rivers/RadixCount.md)는 임계값 아래에서 진행하는 블록 수를 선택한다. 같은 출구에서 출발한 경로가 뒤의 넓은 합류 구간을 놓칠 수 있는 길이는 많아야 하나다. 따라서 모든 출구를 놓고 한꺼번에 길이를 정하면 예외의 수가 $O(1/b)$ 비율로 줄어든다.
 
 $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체 합류류 수가 $O(m(\log b/\log\log b)^{2/3})$ 이하라는 손증명 후보를 얻는다. 이 상계의 상수는 진법과 이동량에 무관하다. $m$은 위상의 수이므로, 이 결과로는 순환 하나에 강이 몇 개 있는지 결정할 수 없다. [검산](all_bases/notes/comparison/verify_radix_counts.py)은 시간과 위치의 이동, 블록별 계수, 순환의 합산에 쓰인 자릿수 항등식을 확인한다.

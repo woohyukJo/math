@@ -84,6 +84,9 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | Note | Subject | Checks and code |
 |---|---|---|
 | [SparseBoundary](all_bases/notes/rivers/SparseBoundary.md) | A sublinear bound in the iterated logarithm for every base | — |
+| [CutoffMaximum](all_bases/notes/rivers/CutoffMaximum.md) | Last cutoff with at most $k$ components before that cutoff, on all bases, and the lower envelope on each label | [verify_cutoff_maximum](all_bases/notes/rivers/verify_cutoff_maximum.py) |
+| [ConsecutiveTerminals](all_bases/notes/rivers/ConsecutiveTerminals.md) | Exact inverse for the longest run of adjacent last vertices and its suffix | [verify_cutoff_maximum](all_bases/notes/rivers/verify_cutoff_maximum.py) |
+| [FirstExitDensity](all_bases/notes/rivers/FirstExitDensity.md) | Sharp leading coefficient in the minimum number of distinct positions just beyond a cutoff, using the density of generated integers | [verify_first_exit_density](all_bases/notes/rivers/verify_first_exit_density.py) |
 | [ExplicitCeilings](all_bases/notes/rivers/ExplicitCeilings.md) | Explicit comparison constants for sparse clocks | — |
 | [SparseClocks](all_bases/notes/rivers/SparseClocks.md) | A polylogarithmic bound in the iterated logarithm | [verify_sparse_clocks](all_bases/notes/rivers/verify_sparse_clocks.py) |
 | [EarlyFilter](all_bases/notes/rivers/EarlyFilter.md) | Removing the earliest possible crossings before counting active prefixes | [verify_early_filter](all_bases/notes/rivers/verify_early_filter.py) |
