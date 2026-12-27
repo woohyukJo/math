@@ -677,6 +677,10 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 
 [속도 $b$의 유한 판정](all_bases/notes/comparison/FastBracket.md)에서는 한 최소 회전 궤도마다 정수 $f_r$를 계산한다. 계수가 $f_r$보다 작으면 시간 $b^h$ 안에 작은 시작점에서 오른 높이는 $o(b^{h+1})$이다. 계수가 $f_r+2$ 이상이고 $2b$ 이하이면 [두 단위 추적](all_bases/notes/comparison/FastTracking.md)으로 부호 비교가 마감에 목표를 넘거나 진법에만 의존하는 거리 이내까지 온다. 첫 계수의 후보는 세 정수이고 두 방향의 판정이 갈리는 곳은 $f_r,f_r+1$ 두 값이다. 단위 속도의 $d_r$와 구별한다. [검산](all_bases/notes/comparison/verify_fast_bracket.py)은 작은 차수의 도달집합과 자리올림·회복 부등식을 확인한다. $b^{O(b)}$ 크기의 점근적 판정 절차를 실용적인 계산으로 실행한 것은 아니다.
 
+[첫 속도 $b$의 기록표](all_bases/notes/comparison/FastRecords.md)는 각 마감 위상에 기록을 최대 네 개 허용한다. 실패 기록이 있는 위상에서는 모든 큰 시작점이 성공한다. 반대로 실제 통과 기록이 하나라도 있으면 [계수를 한 단위만 올려도](all_bases/notes/comparison/FastOneUnit.md) 부호 비교에서 마감까지의 오차가 유계다. [검산](all_bases/notes/comparison/verify_fast_records.py)은 두 자리 길이가 다른 좌표 변환과 한 단위 추적을 다룬다.
+
+[짧은 재출발 직전의 한 구간](all_bases/notes/rivers/FastPulse.md)에서는 $P=b^h$를 넘지 않고 시간 $Q=P/b$에 $P-MQ$ 이상까지 와야 하는 비교를 센다. $\beta=\Xi+\Lambda$가 양의 상수 이상이면, 임의의 초기 높이 중 폭 $Q$ 이내만 가능하다. 한 회전 궤도의 위상 수가 $u$일 때 각 계수에서 가능한 서로 다른 정수 끝값 수의 높이별 상평균은 $O(u/b)$이다. [검산](all_bases/notes/rivers/verify_fast_pulse.py)은 마지막 기록과 시계의 이동 관계를 확인한다.
+
 [두 속도 사이의 통과 시간 상계](all_bases/notes/comparison/Interpolation.md)는 $\beta=\Xi+\Lambda$가 0에서 떨어져 있을 때 계수 $a/b$가 $-\Lambda$와 $\Xi$ 사이인 경우를 다룬다. 목표 $P=b^h$까지의 시간은 $Q=P/b$를 단위로 하면 지수 $(\Xi-a/b)/\beta$에 임의의 고정 양수를 더한 거듭제곱 이내다. 한 주기의 잔여 시간에는 속도 1로 다음 구간의 일부를 지나고, 시계의 자리올림 직후 속도 $b$로 나머지를 지나면 매 주기 한 칸을 더 확보한다. [정수 검사](all_bases/notes/comparison/verify_interpolation.py)는 두 종류의 대기식과 정수 시간 배분을 다룬다. 속도 $b$의 기존 노트에서 목표의 앞자리 계수가 $b$일 때 마지막 자릿수 차이에 $b-1$이 더해지는 항도 바로잡았다.
 
 [통과 시간의 지수와 예외 궤도의 위치](all_bases/notes/comparison/PassageExponent.md)는 $\int\|x\|\,d\mu_b$가 0에서 떨어져 있을 때 반대 부등식까지 보인다. 시작 비율 $\theta$가 1과 떨어져 있고 $a/b+\theta$가 두 임계값 $-\Lambda,\Xi$ 사이에서 양 끝과 떨어져 있으면 첫 도달 시각 $T$는 $\log_b(T/Q)=(\Xi-a/b-\theta)/(\Xi+\Lambda)+o(1)$을 만족한다. 예외 블록의 경우 $q=j+C-c_r$라 두면 시작 깊이는 $w/P=(\Xi+\Lambda)(1-\log_b q)+o(1)$이다. 이전 위치 추정에 있던 최대공약수 조건은 없어졌다. 다만 $\log_b q$가 1로 가면 중심도 0으로 가므로 위치 추정만으로 개수 상계를 결론 내릴 수는 없다.
