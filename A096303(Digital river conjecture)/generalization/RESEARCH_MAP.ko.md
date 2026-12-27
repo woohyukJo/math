@@ -627,6 +627,8 @@ $$
 
 [같은 표로 연속 귀환](all_bases/notes/rivers/RowChains.md)은 하나의 이동량에서 $N+1$개의 입구를 연결한다. $N=\lfloor b^{1-0.008s}\rfloor$이고 $s=(\log\log b/\log b)^{1/3}$이다. 충분히 큰 진법에서는 양의 하밀도를 갖는 지수에서 모든 전이가 존재한다. 자리올림 뒤 두 입구의 위상을 행에 맞게 보정하면 블록마다 $P+1$씩 전진한다. 계수 $c_i+1$의 정해진 입력 처리와 실패 계수에서의 속도 조건이 추가로 성립하면, 귀환 사상들은 하나의 단조 함수 $f$로부터 $i\mapsto f(i)+DP+t$로 주어지며 $t$는 한 번에 하나씩 줄어든다. 임계 속도가 $1/b$일 때의 한 걸음 보정도 포함한다. [검산](all_bases/notes/rivers/verify_row_chains.py)은 여러 블록에 걸친 시계와 실제 걸음 수 및 순환 위상의 식을 대조한다.
 
+[한 구간만 달라지는 귀환](all_bases/notes/rivers/IntervalReturns.md)은 연속 귀환식의 보정이 한 원호에서만 한 칸 다를 때 적용된다. 귀환이 $2\ell$번 이상이면 한 색의 크기 $\ell/r^\dagger$는 비자명한 경우 짧은 쪽 원호 길이 $d$에 대해 $d(d+3)/2$보다 커야 한다. 색이 같아야 하는 변들이 삼각수만큼 이동하기 때문이다. $\ell$이 2의 거듭제곱이면 모든 변이 덮여 합류가 따른다. 주기 6은 한 칸짜리 보정만으로는 부족한 예다. [검산](all_bases/notes/rivers/verify_interval_returns.py)은 작은 순환의 모든 타일 색칠과 전이의 직접 계산을 대조한다.
+
 [모든 라벨의 출구 수](all_bases/notes/rivers/AllLinearDrifts.md)는 $d\le k-(b+1)\log_b k-6b$에서 비영 순환별로 $\ell+o(\beta\ell/\log b)$개 이하이고 영 순환에서는 하나다. 전부 합하면 $m+o(m/\log b)$개 이하다. 이 범위는 $d\le k^\gamma$에서 얻었던 $m+O_\gamma(1)$보다 넓고 오차도 크다. [유한 검산](all_bases/notes/rivers/verify_uniform_grid.py)은 격자의 허용량과 접두부 길이를 확인한다.
 
 [실제 방문 구간](all_bases/notes/rivers/QuadraticWindows.md)은 고정한 외부 상수 $e$에서 $X$ 이하의 모든 궤도가 위 개수만큼의 지점 중 하나를 방문할 때까지 필요한 위치의 범위다. 충분히 큰 진법에서 $X$ 바로 뒤로 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$면 충분하다. 또 무한히 많은 자릿수 $N$에서 적어도 $c_{b,e}b^N/\sqrt N$개인 $N$자리 수 $X$에 대해서는 필요한 길이가 $(\log X)^2$와 같은 차수다. [직접 계산](all_bases/notes/rivers/verify_quadratic_windows.py)으로 실제 궤도의 행 이동과 자릿수 식을 대조한다.
