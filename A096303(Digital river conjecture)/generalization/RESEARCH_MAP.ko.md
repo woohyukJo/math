@@ -757,6 +757,10 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 
 [긴 순환의 짧은 통과 시간](all_bases/notes/comparison/LongHarmonic.md)은 $\ell\ge b^{3/4}$일 때 조화수 법칙을 $x\to\infty$까지 연장한다. $L=\log b$, $s=(\log L/L)^{1/3}$, $K=\beta b/L$로 놓고 $2\le x\le sL$에서 비교 궤도가 $b^h$를 처음 통과하는 시간을 $T$라 하자. $x$도 커지면 $T/(Kb^{h-1})=\exp(\gamma_E-x+o(1))$이며 $\gamma_E$는 오일러 상수다. 따라서 통과 시간이 주어지면 시작 위치를 작은 칸 $b^{h-1}$ 단위로 $o(K)$ 오차까지 복원한다. [유한 항등식 검산](all_bases/notes/comparison/verify_long_harmonic.py)은 보간과 접두부 제거를 다룬다.
 
+[정수 시계의 양 끝에서 세는 방법](all_bases/notes/comparison/IntegerPeriods.md)은 공간 한 칸을 마칠 때 필요한 작은 시계 수와 큰 시계 하나에서 마칠 수 있는 칸 수를 함께 센다. 시작 쪽에서 조화수 $H_i$, 끝 쪽에서 $H_{j+1}-1$이 나오고 두 지표의 곱이 전체 규모를 결정한다. [검산](all_bases/notes/comparison/verify_integer_periods.py)은 두 방향의 정수 합이 일치하는지 확인한다.
+
+[긴 순환의 통과 시간 보정](all_bases/notes/comparison/SharpPassage.md)에서는 $\ell\ge b^{3/4}$일 때 $K'(\log K'+2\gamma-1)=\beta b$로 규모를 정한다. $\gamma$는 오일러 상수다. 조화수 구간 안에서 통과 시간의 오차를 $K'\exp(-(\log\log b)^{3/2})$의 상수배로 줄였다. 첫 구간의 중심이 $2K$에서 $2K'$로 바뀌므로 기존 식의 오차만 줄여 쓸 수는 없다. [검산](all_bases/notes/comparison/verify_sharp_passage.py)은 끝 시계 하나에 맞추는 계산, 접두부 변화, 정수 수열을 검사한다. 이 정밀도와 큰 진법 조건은 손증명 후보에 해당한다.
+
 [속도 $b$의 임의의 고정 배수](all_bases/notes/comparison/WeightedBoost.md)는 순환과 무관한 하계 비교를 다룬다. 고정된 $M>1$에 대해 충분히 큰 $b$에서 계수가 $C_M b^2/\log b$ 이상이면 $b^h$까지 $b^{h-1}/M$ 안에 도달한다. 한 주기 안에서 이동한 거리를 여러 자리의 자릿수 합으로 가중해 세고, 주기를 세분할 때의 오차를 계수의 변화로 상쇄한다. [검산](all_bases/notes/comparison/verify_weighted_boost.py)은 부호가 있는 좌표 변환, 가중치와 그 미분의 항등식, 어긋난 자리의 개수 계산을 확인한다.
 
 [두 가지 시간 눈금으로 얻는 상계](all_bases/notes/comparison/UpperBoost.md)와 [통과 시간의 양쪽 추정](all_bases/notes/comparison/HigherSpeed.md)으로 배수까지 정해진다. 시계 0에서 $x/P=u$로 출발하고 $u$가 1에서 떨어져 있을 때, $a\log b/b^2\to c>0$이면 높이 $P$의 첫 통과 시각은 $(1-u)e^{-c}P/b+o(P/b)$다. $a/b^2\to\alpha\in(0,1)$이면 $P/b$에 대한 시간 비율은 $b^{-\alpha+o(1)}$이다. 두 결과 모두 각 진법에서 차수를 먼저 충분히 크게 잡는다. [검산](all_bases/notes/comparison/verify_higher_speed.py)은 공간과 시간의 분할 깊이를 바꿀 때의 가중치와 계수 변화를 확인한다.
