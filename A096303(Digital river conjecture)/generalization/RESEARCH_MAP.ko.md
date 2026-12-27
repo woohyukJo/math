@@ -548,6 +548,8 @@ $$
 
 [작은 행 실험을 같은 높은 차수에 배치하기](all_bases/notes/rivers/PhaseRouteSampling.md)에서는 접두부가 바뀌는 지점을 정해 둔 실험들을 함께 쓴다. 한 계수의 표가 양의 하밀도로 모든 자연 입구를 덮을 때, $[n,b^n]$ 안의 충분히 많은 서로 다른 차수에서 만나는 위상차는 큰 출구 집합에서 어느 회전으로도 나타날 수 없다. 따라서 순환 길이만큼 합류류가 남는다면, 정해진 범위의 실험에서 두 위상이 만나는 차수는 $X$까지 $O_b(1+\log_b^*X)$개 이하다. 필요한 작은 실험의 출현을 증명하는 단계는 열려 있다. [검산](all_bases/notes/rivers/verify_phase_route_sampling.py)은 유한 합류와 여러 자릿수 구간을 함께 고르는 계산을 다룬다.
 
+[같은 선행 시간의 자릿수 제약](all_bases/notes/rivers/PhaseRouteInverse.md)은 표의 마지막 입력을 역순으로 복원한다. 모든 선행 시간이 $\tau$로 같으면 $A+s_b(\tau)-1\ge D$ 또는 $s_b(\tau)\ge D$가 필요하다. 주기 2에서는 $A+s_b(\tau)-1>11D/6-2$가 필요하다. 따라서 이 범위에서 벗어나는 기록이 덮개가 확보된 표에 하나라도 있으면 주기 2의 합류를 얻는다. 그러한 기록이 항상 존재하는지는 열려 있다. [검산](all_bases/notes/rivers/verify_phase_route_inverse.py)은 바닥함수의 역상이 비는 지점을 확인한다.
+
 [연속 예외 구간의 깊이 보정](all_bases/notes/rivers/NormalizedRuns.md)은 예외 경로마다 한 블록만 세던 방식을 바꾼다. $Q=b^{h-1}$로 두고 블록 $j$의 끝 깊이 $w_j$에 $jQ$를 더한다. 이 보정값이 같은 두 블록은 번호 차이가 2 이하다. 다음 블록의 점화식이 첫 반복 전까지 정확히 평행하게 움직이고 그때 뒤쪽도 한 칸 이내에 목표를 넘기 때문이다. 서로 다른 종료 시점에서 생기는 보정값을 한꺼번에 세면 도착 위치의 평균 개수가 $O(\ell/\omega^3)$까지 줄어든다.
 
 [위상 수를 넘는 양의 절대상계](all_bases/notes/rivers/ConstantExcess.md)는 이를 이용해 **모든 충분히 큰 진법에서 전체 합류류 수가 $m+O(1)$ 이하**임을 보인다. 각 라벨에서 순환 길이를 초과한 부분만 합쳐도 $O(m/b)$이다. 충분히 작은 절대상수 $c>0$에 대해 길이 $cb$ 이하인 모든 순환에서는 합류류가 그 길이 이하이다. 정수값 상계를 얻은 것이며, 순환 하나당 한 합류류라는 결론은 별도다. [검산](all_bases/notes/rivers/verify_normalized_runs.py)은 보정값, 통과 시계와 종료 시점의 합집합을 확인한다.
@@ -609,6 +611,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 [지연을 줄이는 작은 자리올림](all_bases/notes/comparison/ShorterShifts.md)은 기존의 $U\mapsto U/b$ 대신 한 자리 배수인 $U=k b^p$를 사용한다. 매번 2배에서 32배 사이로 지연을 줄이면 고정 배수의 속도로도 충분하다. 한 단계에 필요한 자리올림 차수는 $O(b/\log b)$가 된다.
 
 [지연 복구의 경계](all_bases/notes/comparison/LagThreshold.md)는 계수 $A$에서 $\alpha=A/b-\Xi$가 0과 1 사이의 양 끝에서 떨어져 있을 때, 마감 기록이 차수에 무관하게 유계인 초기 허용폭의 비율이 $\alpha^b e^{o(b)}$임을 보인다. 두 자리로 시계 이동량을 정해 복구하고 반대쪽에서는 지연이 매 구간 끝에 같은 크기로 남음을 보인다. [같은 크기에서의 합류](all_bases/notes/comparison/OneGapSynchronization.md)는 지연을 풀고 만나는 시각이 다섯 번째 절단점 이내임을 준다. 반면 서로 다른 크기에서는 같은 위상에도 $b/\log b$ 차수의 서로 다른 마감값을 만들 수 있다. 이 하계는 임의의 초기 입력에 관한 것으로 실제 강에서 그만큼 살아남는다는 결론은 없다. [경계 검산](all_bases/notes/comparison/verify_lag_threshold.py)과 [합류 검산](all_bases/notes/comparison/verify_one_gap_sync.py)은 이동식과 음수 쪽 복구를 확인한다.
+
+[지연이 풀린 뒤의 재귀식](all_bases/notes/comparison/OneGapRecursion.md)은 다음 절단점까지 높게 남은 경로를 처음 성공하는 거듭제곱으로 분류한다. 밀도 1의 차수에서 성공 직후 임의의 고정 횟수만큼 결손 크기가 $1/b$씩 줄어든다. 이웃한 규모의 합류 여부는 위상당 한 번의 비교로 판정된다. 다만 모든 위상이 이웃 규모와 곧장 합쳐진다면 다음 차수에서는 같은 판정이 모두 실패한다. [검산](all_bases/notes/comparison/verify_one_gap_recursion.py)은 차수 변경과 이웃한 두 시계의 연결을 확인한다.
 
 [속도 임계값 위의 부호 점화식](all_bases/notes/comparison/SignedFront.md)은 $\Xi<a/b<1+\Xi$의 양 끝에서 고정된 여유가 있으면 마감 시각의 미달량이 유계임을 보인다. 아래쪽에서는 한 위상마다 하나의 미달값, 중간에서는 두 상태 계산, 위쪽에서는 한 위상마다 하나의 이른 기록을 얻는다. 구간 사이에 남긴 좁은 범위는 기록을 분류하지 않아도 지나갈 수 있다.
 
