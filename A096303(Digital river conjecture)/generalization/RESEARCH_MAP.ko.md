@@ -607,6 +607,8 @@ $$
 
 [이웃한 두 방문 기록](all_bases/notes/rivers/AdjacentVisits.md)을 함께 쓰면 물리 블록의 번호가 두 후보로 좁혀진다. 블록을 하나 건널 때 보정된 위상의 순환 길이를 $t=\ell/\gcd(\ell,1+(b-1)b^{h-1})$라 하자. 단 한 궤도라도 마지막 조기 통과표를 피하면, 지정된 같은 눈금에서 $\gg\sqrt{K\min(K,t)}$개의 서로 다른 값이 필요하다. $t=\ell$인 높이를 골라 쓸 수 있지만 현재 상계 $o(K\ell)$로 이 가능성을 배제할 수는 없다. [정수 검산](all_bases/notes/rivers/verify_adjacent_visits.py)은 번호, 위상, 순환별 개수의 관계를 점검한다.
 
+[격자 출력의 전달](all_bases/notes/rivers/GridTransport.md)은 같은 계수에서 차수를 한 칸 내릴 때 출력 수가 안정되면, 그 출력 모두가 다음 계수에서도 구별됨을 보인다. 조화수 매개변수 $K=(\Xi+\Lambda)b/\log b$를 쓰면 반례가 있는 라벨은 $1.44K\le L\le1.47K$인 **모든** 정수에서 계수 $C+L$의 격자 비교가 충분히 큰 **모든** 차수에 걸쳐 $\gg\sqrt{K\min(K,\ell)}$개의 서로 다른 출력을 가져야 한다. 입력은 예측된 중심의 임의로 작은 고정 비율 안으로 제한할 수 있다. 주기가 유계이면 현재 상계는 $o(K)$여서 아직 모순은 아니다. [검산](all_bases/notes/rivers/verify_grid_transport.py)은 세 번째 셀까지의 좌표, 위상 이동과 순위 계산을 확인한다.
+
 [뒤쪽 블록에서의 예외](all_bases/notes/rivers/LateEscape.md)는 합류류가 순환 길이 $\ell$보다 많으려면 어떤 일이 일어나야 하는지 다룬다. 위치에서 매번 $Q=P/b$를 빼고 시계는 $P$만큼 진행시키면 같은 계수 $a_0$의 비교가 반복된다. 이 비교가 좁은 구간에서 $b$에 비례하는 횟수만큼 서로 다른 입력을 거쳐 나와야 한다. $\ell\ge b^{3/4}$이면 마지막 블록 안에서 한 회전 궤도의 모든 위상이 조기 통과 기록을 가지면서 각 위상에 임의로 큰 실패 입력도 있어야 한다. [검산](all_bases/notes/rivers/verify_late_escape.py)은 좌표·시계·위상을 대조했다. 작은 수치 예는 첫 큰 블록 안에서 범위를 벗어났고 전체 예외열을 재현한 사례는 없다.
 
 [예외에 필요한 위상 수](all_bases/notes/rivers/ExceptionalPhases.md)는 $\ell$개보다 많은 합류류가 생기려면 적어도 $\log b$의 상수배만큼 많은 위상이 까다로운 경우에 속해야 함을 보인다. 해당 회전 궤도에서는 $c_r=d_r\le C-2$이고 모든 위상이 조기 통과와 임의로 큰 실패 입력을 함께 허용한다. $\ell>b/2$이면 최소 회전 궤도가 네 개 이하라 필요한 위상 수도 $b/8$개를 넘는다. [정수 검산](all_bases/notes/rivers/verify_exceptional_phases.py)은 순환 길이와 두 층의 계수·시간 부등식을 확인한다.
