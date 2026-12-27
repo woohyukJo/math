@@ -426,6 +426,8 @@ $$
 
 [정확한 경로의 생존으로 완화](all_bases/notes/comparison/ExactLiftSurvival.md)는 각 집합의 상계 임계값에서 위 통과 마감 시각을 없앤다. 정해진 초기 시각의 충분히 큰 입력은 영원히 음수가 되지 않고, 작은 입력은 처음 두 시각에서 출발해 계속 생존하거나 고정된 시각까지 일찍 탈락한다는 조건이면 같은 $l m_*/g$ 상한이 나온다. 이 조건의 일반 증명은 남아 있다. 한편 높이와 시각이 $H$ 이하인 출발점 중 $T=b^{5\lceil\log_b H\rceil}$까지 생존한 경로의 서로 다른 끝값 수가 $(\log H)^{2+o(1)}$ 이하라는 부분은 **무조건적**이다. [검산](all_bases/notes/comparison/verify_exact_lift_survival.py)은 블록 연결과 정규화한 위상 전이를 확인한다.
 
+[한 단계 더 작은 생존 문제](all_bases/notes/comparison/SurvivorRecursion.md)를 적용해 같은 조건에서 끝값 수 상계를 $(\log\log H)^{1/2+o(1)}$로 낮췄다. 다음 높이를 넘는 데 쓰인 시간의 첫 자릿수를 보존하고, 그 안에서 다시 작은 초기값과 시각의 생존 궤도를 센다. 이 결과는 상계 임계값에서만 쓰며, 한두 단위 높은 계수의 기록 목록 상계로 곧바로 옮길 수는 없다. [검산](all_bases/notes/comparison/verify_survivor_recursion.py)은 두 가지 시작 시각을 같은 시계로 옮긴 뒤의 궤도와 마지막 구간의 보완식을 확인한다.
+
 [정확한 통과 계산](all_bases/notes/comparison/ExactLiftAlgorithm.md)에서는 같은 자릿수 구간의 계산을 다시 사용한다. 고정 진법에서 높이 $P=b^h$ 아래의 모든 시작점을 한꺼번에 검사하는 비용은 $P\,\mathrm{poly}(h)$다. 상계 임계값과 속도가 인증돼 있으면 다항식 크기의 초기 높이에서 최종 통과 표만 구하는 비용은 $\mathrm{poly}(h)$로 줄어든다. [명시적인 마감 시각 검사](all_bases/notes/comparison/ExactLiftDeadline.md)는 다음 구간에 진입할 때 약간 모자라도 회복을 허용한다. 여러 위상 집합의 임계값 차가 2 이상이면 전체 최솟값에 1을 더한 것만으로는 전순환의 통과를 보장할 수 없다. [계산 대조](all_bases/notes/comparison/verify_exact_lift_algorithm.py)와 [부호 및 회복 검산](all_bases/notes/comparison/verify_exact_lift_deadline.py)은 각각 유한한 예제와 비교했다.
 
 [계수 한 단위의 효과](all_bases/notes/comparison/ExactLiftOneMore.md)를 보면, 계수 $A$의 상계 경로 $U$와 $A+1$의 정확한 경로 $x$가 같은 안정 위상일 때 $U-x\le b^2$가 처음으로 깨지려면 적어도 $b+4$자리의 올림이 필요하다. [여러 단위를 더하는 경우](all_bases/notes/comparison/ExactLiftMargins.md)에도 해당 나머지에서 허용할 수 있는 최대 차이와 첫 실패에 필요한 최소 자릿수를 계산한다. [한 단위 검산](all_bases/notes/comparison/verify_exact_lift_one_more.py)과 [여러 단위 검산](all_bases/notes/comparison/verify_exact_lift_margins.py)은 이 국소 계산을 확인한다. 무한히 많은 올림을 한꺼번에 처리하는 데에는 반복 상계의 크기나 위치에 대한 추가 조건이 있다.
@@ -445,6 +447,8 @@ $$
 [두 크기의 합류 배치를 포개기](all_bases/notes/rivers/NestedPlacements.md)에서는 큰 진법에 한해 더 강한 결론을 얻는다. 작은 배치의 세 번째 앞 블록 안쪽에서 출발하면 늦은 반복을 강제하는 직사각형이 있다. 큰 배치의 출구는 조기 통과 시각의 차이만큼 이 직사각형의 행 번호가 옮겨지고, 행 안의 오차는 작다. 이로써 $H$부터 길이 $\asymp_b(\log H)^2$인 구간에서 지정한 비율 이상의 차수마다 조기 통과표를 합칠 수 있다. 모든 차수를 요구한다면 길이 $\gg_b\log H$인 연속 구간들이 있다. 짧은 주기의 반례는 $B_1(n)+B_2(n)\gg_b(\log n)^2$를 무한히 자주 만족해야 한다. [검산](all_bases/notes/rivers/verify_nested_placements.py)은 두 배치에서의 통과 시각과 접두부, 행 이동을 확인한다.
 
 [임계 계수에서의 중간 출구](all_bases/notes/rivers/CriticalExits.md)는 주기보다 합류류가 더 많을 수 있는지 따로 다룬다. 한 궤도는 $\asymp_b\sqrt h$개 연속 경계 가운데 많아야 한 곳에서만 행 검사를 벗어난다. 주기 초과가 실제로 생기려면 첫 경계에서 폭 $\Delta Q+O_b(h^3)$인 띠에 서로 다른 출구가 $\gg_b\sqrt h$개 있어야 한다. 마지막 구간을 시간과 위치에서 함께 옮기면 대부분의 예외 경로는 여러 중간 경계에서 $b^{h^\xi}$보다 큰 초과량을 가져야 한다. 여기서 $0<\xi<1/4$다. [검산](all_bases/notes/rivers/verify_critical_exits.py)은 작은 차수에서 부호 좌표가 유효한 부분까지 실제 걸음을 대조한다.
+
+[중간 경계에서 필요한 초과량](all_bases/notes/rivers/DeepBands.md)을 더 크게 잡을 수 있다. 주기 초과가 있다면 $o_b(\sqrt h)$개를 뺀 모든 검사에서 각 중간 위치는 $kQ+Q-Qb^{-\sqrt h/\log\log h}$를 넘어야 한다. $Q=P/b$ 한 칸에 거의 이르는 초과량이다. 앞의 [생존 궤도 계산](all_bases/notes/comparison/SurvivorRecursion.md)에서 얻은 통과 기록을 서로 다른 마지막 시계가 공유하지 못한다는 점을 이용한다.
 
 [중간 시차를 고르는 방법](all_bases/notes/rivers/IntermediateLag.md)은 두 통과의 앞선 시각 차이가 $q$일 때, 위상과 맞는 $1\le k<q$를 지정하면 자연밀도 1의 높이에서 실제로 그 시차로 두 궤도를 합칠 수 있음을 보인다. 같은 높이에서 여러 쌍을 시험할 수 있으나 필요한 이동량은 쌍에 따라 다르다. 이동량을 선택할 때 이미 쓴 합들과 그 뒤의 합들을 구분하기 위해, 지정한 합 하나만 바꾸는 자릿수 쌍을 마련한다. [정수 검산](all_bases/notes/rivers/verify_intermediate_lag.py)은 이 변화와 실제 시차의 합동식을 확인한다.
 
