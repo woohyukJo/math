@@ -2,9 +2,9 @@
 
 Take $D=b-1=2^\alpha m$ with $m$ odd. Fix an external drift $e\ge0$ and a nonzero doubling cycle $\mathcal R$ of $x+e\bmod m$, of length $\ell$. The goal is one meeting class under $T_e(x)=x+s_b(x)+e$, allowing different step counts. This note connects hand arguments for sufficiently large $b$. The general conjecture is open. In particular an unspecified lower cutoff on $b$ would still leave a range of bases to cover even after the large-base problem is solved.
 
-**Current unconditional hand argument.** [AllRadixCount](../rivers/AllRadixCount.md) gives
+**Current unconditional hand argument.** [LogarithmicCount](../rivers/LogarithmicCount.md) gives
 $$
-                    \sup_{e\ge0} N_e\le(1+o(1))m\qquad(b\to\infty)
+                    \sup_{e\ge0} N_e\le m+o(m/\log b)\qquad(b\to\infty)
 $$
 over all integer bases, where $N_e$ counts meeting classes on all labels. It also bounds the entire first-exit image from permitted starts below $b^{k-1}$ at $b^k$, for fixed $0<\gamma<1$, $e\le k^\gamma$ and sufficiently large $k$ at the given base. These bounds still allow several classes per nonzero label.
 
@@ -14,7 +14,7 @@ The step to all bases uses two distinct rotation thresholds. [RotationStep](../c
 $$
               (P/b)\ b^{(\Xi-a/b)/(\Xi+\Lambda)+o(1)} .
 $$
-[Interpolation](../comparison/Interpolation.md) gives the faster direction of the estimate by using the time left in a clock period to cover a partial spatial interval. [RelativeFront](../rivers/RelativeFront.md) controls the width of the interval of possible exceptional positions even if it approaches zero. When counting a terminating chain, its length and the number of possible final indices then carry the same small factor. This removes the common-divisor condition from the upper count.
+[Interpolation](../comparison/Interpolation.md) gives the faster direction of the estimate by using the time left in a clock period to cover a partial spatial interval. [RelativeFront](../rivers/RelativeFront.md) controls the width of the interval of possible exceptional positions even if it approaches zero. When counting a terminating chain, its length and the number of possible final indices then carry the same small factor. This removes the common-divisor condition in [AllRadixCount](../rivers/AllRadixCount.md). For the further logarithmic saving, [WeightedBoost](../comparison/WeightedBoost.md) forces any fixed multiple of speed $b$ at a coefficient of order $b^2/\log b$. [ShorterShifts](../comparison/ShorterShifts.md) uses successive one-digit shifts to cut the required carry order to $O(b/\log b)$. This reduces the number of preceding orders that can contribute large deficits in the count of second-layer losses.
 
 [LinearRows](../rivers/LinearRows.md), [WideLinearRows](../rivers/WideLinearRows.md) and [SuccessiveRows](../rivers/SuccessiveRows.md) use the same speed-$b$ estimates for a single ordinary drift. [FrontRows](../rivers/FrontRows.md) extends the row test to almost all drift residues on every nonzero label. [SplitRows](../rivers/SplitRows.md) moves the change of time correction into the row. [PulseProfile](../rivers/PulseProfile.md) gives the trajectory and a lower bound on meeting times for the separated starts. [FiniteSpeedB](../comparison/FiniteSpeedB.md) gives a finite height bound and [ZeroExit](../rivers/ZeroExit.md) gives a common visit before the next power for zero-label starts up to a power at fixed drift and large exponents. [ExitDigits](../rivers/ExitDigits.md) derives a restriction on pairs of distinct exits simultaneously over a range of digit positions. [LinearExits](../rivers/LinearExits.md) bounds the full finite exit image by $O(m)$ for fixed drift and all sufficiently high powers. [ExitStream](../rivers/ExitStream.md) gives the corresponding infinite test. By [SmallerDrifts](../rivers/SmallerDrifts.md), a counterexample forces the same pair to survive at every drift in a progression extending down to a fixed starting value.
 
