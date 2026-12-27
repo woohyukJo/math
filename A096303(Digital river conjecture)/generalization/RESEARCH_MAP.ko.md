@@ -625,6 +625,8 @@ $$
 
 [조기 통과표의 위상 순서](all_bases/notes/rivers/TableRows.md)에서는 $C+1$ 블록의 중간에서 행을 시작한다. $C$ 블록을 나올 때까지 정확히 $2P+1-\lceil P/5\rceil-j$걸음이므로 입력의 위상차가 보존된다. 다음 자리올림에서 한 걸음이 달라지는 위상을 읽으면 이 변화를 두 입구의 공통 색칠에 대입할 수 있다. [유한 예시](all_bases/notes/rivers/verify_table_rows.py)는 두 종류의 입구와 위상 순서를 검사한다.
 
+[같은 표로 연속 귀환](all_bases/notes/rivers/RowChains.md)은 하나의 이동량에서 $N+1$개의 입구를 연결한다. $N=\lfloor b^{1-0.008s}\rfloor$이고 $s=(\log\log b/\log b)^{1/3}$이다. 충분히 큰 진법에서는 양의 하밀도를 갖는 지수에서 모든 전이가 존재한다. 자리올림 뒤 두 입구의 위상을 행에 맞게 보정하면 블록마다 $P+1$씩 전진한다. 계수 $c_i+1$의 정해진 입력 처리와 실패 계수에서의 속도 조건이 추가로 성립하면, 귀환 사상들은 하나의 단조 함수 $f$로부터 $i\mapsto f(i)+DP+t$로 주어지며 $t$는 한 번에 하나씩 줄어든다. 임계 속도가 $1/b$일 때의 한 걸음 보정도 포함한다. [검산](all_bases/notes/rivers/verify_row_chains.py)은 여러 블록에 걸친 시계와 실제 걸음 수 및 순환 위상의 식을 대조한다.
+
 [모든 라벨의 출구 수](all_bases/notes/rivers/AllLinearDrifts.md)는 $d\le k-(b+1)\log_b k-6b$에서 비영 순환별로 $\ell+o(\beta\ell/\log b)$개 이하이고 영 순환에서는 하나다. 전부 합하면 $m+o(m/\log b)$개 이하다. 이 범위는 $d\le k^\gamma$에서 얻었던 $m+O_\gamma(1)$보다 넓고 오차도 크다. [유한 검산](all_bases/notes/rivers/verify_uniform_grid.py)은 격자의 허용량과 접두부 길이를 확인한다.
 
 [실제 방문 구간](all_bases/notes/rivers/QuadraticWindows.md)은 고정한 외부 상수 $e$에서 $X$ 이하의 모든 궤도가 위 개수만큼의 지점 중 하나를 방문할 때까지 필요한 위치의 범위다. 충분히 큰 진법에서 $X$ 바로 뒤로 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$면 충분하다. 또 무한히 많은 자릿수 $N$에서 적어도 $c_{b,e}b^N/\sqrt N$개인 $N$자리 수 $X$에 대해서는 필요한 길이가 $(\log X)^2$와 같은 차수다. [직접 계산](all_bases/notes/rivers/verify_quadratic_windows.py)으로 실제 궤도의 행 이동과 자릿수 식을 대조한다.
