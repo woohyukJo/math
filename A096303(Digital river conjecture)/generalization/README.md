@@ -26,6 +26,10 @@ For a nonzero label of period $\ell$, the [coefficient sweep](all_bases/notes/ri
 
 [First exits at near-linear drift](all_bases/notes/rivers/TwoExtra.md) gives a total of at most $m+\lfloor5m/(2b)\rfloor\le m+2$ distinct first offsets at $b^k$ from all permitted starts below $b^{k-1}$ when $0\le e\le k-(b+1)\log_b k-6b$. The proof uses the [second term in the passage scale](all_bases/notes/comparison/SharpPassage.md) on long cycles and [bounds for a single height](all_bases/notes/rivers/AdjacentVisits.md). For fixed $e$, [short intervals after an arbitrary initial segment](all_bases/notes/rivers/QuadraticWindows.md) bound the distance to a set of visits of this size.
 
+## When the meeting point must also lie below a cutoff
+
+With zero drift, let $E_b(N)$ count the classes of $1,\ldots,N$ under meeting at or below $N$. [Alekseyev's MathOverflow addendum](https://mathoverflow.net/questions/385747/convergence-of-rivers-of-numbers/516545#516545) proves divergence in base ten. In every base we obtain the [last cutoff with at most a given count](all_bases/notes/rivers/CutoffMaximum.md) and the [leading term for distinct first positions beyond the cutoff](all_bases/notes/rivers/FirstExitDensity.md). With starts through $M$ and meetings allowed through $M+w$, [a lower bound on the required extra distance](all_bases/notes/rivers/CutoffDelay.md) applies in every base. These counts can tend to infinity on a label whose starts all meet when the deadline is removed.
+
 ## What is proved in Lean
 
 | Scope | Conclusion | Source |

@@ -715,6 +715,8 @@ $$
 
 [기한 바로 다음의 서로 다른 방문점](all_bases/notes/rivers/FirstExitDensity.md)은 $N$까지의 모든 시작점이 $N$을 처음 넘을 때 어디에 도착하는지 센다. $t=\log_b^*X$라 하면 $N\ge X$에서 이 개수의 최솟값은 $(\rho_b+o(1))t$다. $\rho_b$는 $x+s_b(x)$ 꼴인 정수의 밀도이며 [Guaraldo의 공식](https://www.fq.math.ca/Scanned/16-5/guaraldo.pdf#page=2)의 겹침을 작은 정수들의 합으로 센다. 십진법에서 $\rho_{10}=0.9022222222119422\ldots$이다. [정수 검산](all_bases/notes/rivers/verify_first_exit_density.py)은 소수점 아래 38자리와 나머지별 식을 확인한다. 출발점을 $N$까지 전부 허용했으므로, 더 이른 구간에서 출발시킨 궤도들의 합류나 기한 없는 합류와는 다른 문제다.
 
+[합류 기한에 필요한 추가 거리](all_bases/notes/rivers/CutoffDelay.md)는 출발점의 상한을 $M$, 합류 위치의 상한을 $M+w$로 나눈다. $t=\log_b^* M$이라 할 때 $w=o(t^2/\log t)$이면 모든 고정 진법에서 각 라벨의 개수는 여전히 무한대로 간다. 충분히 큰 고정 진법에서는 무한히 많은 $M$에서 $w=O_b(t^2)$만으로 전체 $m$개 이하를 얻는다. 필요한 여유의 지수는 2로 맞지만 로그 인자 하나가 남는다. [검산](all_bases/notes/rivers/verify_cutoff_delay.py)은 큰 자리올림 전후의 걸음 수 후보와 작은 블록의 배치를 대조한다.
+
 [두 계수의 정량적인 평균](all_bases/notes/comparison/QuantitativeImages.md)에서는 큰 올림에서 시계 지연을 줄이는 데 필요한 자릿수를 $O(b)$로 제한하고, 여러 종료 시각을 함께 셀 때 마감까지 남은 칸의 수만 사용한다. [진법별 합류류 수 상계](all_bases/notes/rivers/RadixCount.md)는 임계값 아래에서 진행하는 블록 수를 선택한다. 같은 출구에서 출발한 경로가 뒤의 넓은 합류 구간을 놓칠 수 있는 길이는 많아야 하나다. 따라서 모든 출구를 놓고 한꺼번에 길이를 정하면 예외의 수가 $O(1/b)$ 비율로 줄어든다.
 
 $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체 합류류 수가 $O(m(\log b/\log\log b)^{2/3})$ 이하라는 손증명 후보를 얻는다. 이 상계의 상수는 진법과 이동량에 무관하다. $m$은 위상의 수이므로, 이 결과로는 순환 하나에 강이 몇 개 있는지 결정할 수 없다. [검산](all_bases/notes/comparison/verify_radix_counts.py)은 시간과 위치의 이동, 블록별 계수, 순환의 합산에 쓰인 자릿수 항등식을 확인한다.
