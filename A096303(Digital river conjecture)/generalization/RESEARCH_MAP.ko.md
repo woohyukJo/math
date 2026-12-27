@@ -613,6 +613,8 @@ $$
 
 [격자 출력의 전달](all_bases/notes/rivers/GridTransport.md)은 같은 계수에서 차수를 한 칸 내릴 때 출력 수가 안정되면, 그 출력 모두가 다음 계수에서도 구별됨을 보인다. 조화수 매개변수 $K=(\Xi+\Lambda)b/\log b$를 쓰면 반례가 있는 라벨은 $1.44K\le L\le1.47K$인 **모든** 정수에서 계수 $C+L$의 격자 비교가 충분히 큰 **모든** 차수에 걸쳐 $\gg\sqrt{K\min(K,\ell)}$개의 서로 다른 출력을 가져야 한다. 입력은 예측된 중심의 임의로 작은 고정 비율 안으로 제한할 수 있다. 주기가 유계이면 현재 상계는 $o(K)$여서 아직 모순은 아니다. [검산](all_bases/notes/rivers/verify_grid_transport.py)은 세 번째 셀까지의 좌표, 위상 이동과 순위 계산을 확인한다.
 
+[유한 차수의 격자 비교](all_bases/notes/rivers/FiniteGrid.md)는 격자에서 계수를 하나 더 올리는 계산을 유한 차수에 적용한다. 입력을 위상마다 따로 제한하면, 각 위상에서 입력이 걸친 격자 구간 수만큼만 끝점 후보를 세고 나머지 예외 쌍은 모든 위상을 합쳐 한 번만 센다. [검산](all_bases/notes/rivers/verify_finite_grid.py)은 서로 다른 세 좌표에서의 식과 위상별 개수 및 예외 합집합을 대조한다.
+
 [음의 자릿값을 하나 허용한 비교식](all_bases/notes/comparison/CenteredDigits.md)은 자릿값 $-1,0,\ldots,b-2$에서 자릿수 합 $\bar s$를 정의한다. $X(t+1)=X(t)+\bar s(X(t))+C+L-\bar s(t)$의 시각과 위치에서 같은 길이의 레퓨닛을 빼거나 더하면 위 격자의 연속 차수들이 정확히 연결된다. 어느 시각에서든 같은 시각에 만나면 같은 꼬리로 셀 때 꼬리 수는 이웃한 두 계수의 격자 순위 사이에 있다. 주기가 유계인 반례라면 한 정규화 위상에만도 $\gg_\ell\sqrt K$개의 다른 꼬리가 필요하다. [검산](all_bases/notes/comparison/verify_centered_digits.py)은 두 자리 체계의 양쪽 부호와 연속 차수에서의 좌표를 대조한다.
 
 [거듭제곱에서 나타나는 복사본](all_bases/notes/comparison/PowerCopies.md)은 이 보조 점화식의 모든 고정 출발 궤도에서 보통 자릿수 합이 $s_b(t)\le\lfloor1.47K\rfloor-L$인 큰 시각마다 $X(t)=2t+O_b(1)$임을 보인다. $t$의 끝에 0이 많으면 시간에서 $t$, 위치에서 $2t$를 뺀 궤도는 계수가 $s_b(t)$만큼 높은 비교식과 긴 구간에서 정확히 일치한다. 위상이 같은 두 꼬리가 이 복사 과정에서 합쳐질 수 없다는 제약도 얻는다. [검산](all_bases/notes/comparison/verify_power_copies.py)은 여러 자리의 좌표 변화와 반복 및 구간 포함관계를 대조한다.
