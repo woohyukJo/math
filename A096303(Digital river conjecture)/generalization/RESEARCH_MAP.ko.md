@@ -10,7 +10,7 @@
 
 **최근의 큰 진법 환원은 [영문 요약](all_bases/notes/common/LargeBaseReduction.md)에 정리했다.** [마지막 계수를 올리는 방법](#마지막-계수를-올리면-남는-문제)에서는 임계값에서의 초기 통과, 연속 예외 위상의 배제, 허용 높이의 밀도와 시차를 이용하는 조건을 따로 다룬다. 하나의 실제 경로가 단위 속도를 유지하는 것과 모든 큰 초기값이 그 속도를 얻는 것은 다르다. 후자가 성립하지 않더라도 합류를 증명할 수 있는 조건을 함께 조사하고 있다. 이 부분은 손증명 연구이며 모든 진법에 대한 완전증명은 아직 없다.
 
-[모든 큰 진법의 합류류 상계](all_bases/notes/rivers/PeriodBound.md)에 대한 손증명 후보를 얻었다. $b-1$의 홀수 부분을 $m$이라 하면 모든 이동량에서 전체 합류류는 $m$개 이하다. [조기 통과표의 동시 성립](all_bases/notes/rivers/DenseTables.md)으로 길이 $\ell$인 순환의 합류류 수를 $\ell$의 약수인 제약 최소 순위 $r_*$ 이하로 제한했다. $s=(\log\log b/\log b)^{1/3}$이면 $e\le k^{1-s}$일 때 첫 출구도 전체 $m$개 이하다. 계수 구간을 합산한 새 결과는 영원히 서로 만나지 않는 궤도 수의 상계를 개선한다.
+[모든 큰 진법의 합류류 상계](all_bases/notes/rivers/PeriodBound.md)에 대한 손증명 후보를 얻었다. $b-1$의 홀수 부분을 $m$이라 하면 모든 이동량에서 전체 합류류는 $m$개 이하다. [조기 통과표의 동시 성립](all_bases/notes/rivers/DenseTables.md)으로 길이 $\ell$인 순환의 합류류 수를 $\ell$의 약수인 제약 최소 순위 $r_*$ 이하로 제한했다. [기울기가 다른 두 구간을 함께 쓴 상계](all_bases/notes/rivers/TwoSlopes.md)에서 $\epsilon=\exp(-(\log\log b)^{3/2})$이면 $0\le e\le k^{1-\sqrt\epsilon}$일 때 첫 출구도 전체 $m$개 이하다. 계수 구간을 합산한 새 결과는 영원히 서로 만나지 않는 궤도 수의 상계를 개선한다.
 
 [라벨 수의 분포](all_bases/notes/rivers/LabelCounts.md)는 [아르틴 원시근 정리의 밀도 공식](https://github.com/markprizmic1-source/artin-lean/blob/2d3fe54851211576235cba6c82e85b45a2ba8dda/Solution.lean#L34-L39)으로 $X$ 이하에서 라벨이 정확히 두 개인 진법이 $2\mathfrak A X/\log X$개에 점근함을 보인다. $\mathfrak A$는 아르틴 상수다. [데데킨트 제타 함수의 영점 정리](https://math.mit.edu/~drew/erh/)를 쓰면 거의 모든 진법에서 라벨 수의 자연로그는 $(\log\log b)(\log\log\log b)$에 점근한다. 라벨 수는 실제 합류류 수의 하한이며 일반 추측이 참일 때 둘이 일치한다. [검산](all_bases/notes/rivers/verify_label_counts.py)은 순환을 직접 따라가 약수 합 공식과 대조한다.
 
@@ -642,6 +642,8 @@ $$
 [순환 길이 상계](all_bases/notes/rivers/PeriodBound.md)는 이보다 더 나아가 모든 충분히 큰 진법에서 한 라벨의 합류류가 그 순환 길이 $\ell$을 넘지 못함을 보인다. 앞의 경로에서 두 번째 층으로 넘겼던 예외를 속도 $b$의 첫 번째 층에서 다시 센다. 한 회전 궤도에 위상이 많으면 $j$를 서로 다른 작은 거듭제곱 크기로 잡는다. 그러면 다음 블록에서 필요한 위치들이 서로 떨어져, 직전의 한 기록을 이들에 중복해서 쓸 수 없다. [정수 검산](all_bases/notes/rivers/verify_period_bound.py)은 물리적 합류 직전과 직후의 시계, 위치 이동과 위상 수를 대조한다.
 
 [모든 순환의 조기 통과표](all_bases/notes/rivers/DenseTables.md)에서는 $s=(\log\log b/\log b)^{1/3}$일 때 $C$부터 $C+\lfloor b^{1-0.026s}\rfloor$까지의 표가 동시에 모든 입구를 처리함을 보인다. 라벨마다 실패할 수 있는 높이의 상밀도는 $O(s/\log\log b)$다. 긴 순환에서 같은 마지막 기록을 너무 많이 쓰려면 위상 회전이 짧은 주기에 매우 가까워야 한다. 그런데 그 경우 서로 다른 통과 시간에 필요한 위치 수가 부족하다. [정수 검산](all_bases/notes/rivers/verify_dense_tables.py)은 기록의 위상식과 회전의 이동량을 확인한다. 이로써 [타일 정리](all_bases/notes/rivers/TileRanks.md)의 가정이 모든 충분히 큰 진법에서 충족된다. **순환 길이의 약수인 것은 제약 최소 순위 $r_*$**이고, 실제 합류류 수는 이 순위 이하이다. 첫 출구 상계도 $e\le k^{1-s}$에서 $\ell$이 된다.
+
+[기울기가 다른 두 구간](all_bases/notes/rivers/TwoSlopes.md)을 함께 쓰면 위 결과에서 동시에 검사하는 계수를 $C$부터 $C+\lfloor0.40K\rfloor$까지 늘릴 수 있다. $\epsilon=\exp(-(\log\log b)^{3/2})$로 두면 한 라벨에서 이들 중 하나라도 실패하는 높이의 상밀도는 $O(\epsilon\log b)$ 이하다. 긴 순환에서 실패가 일어나면 같은 궤도의 끝 깊이가 기울기 $-2$와 $-3$인 두 직선 근처를 지나므로, 마지막 기록을 반복해서 쓸 수 있는 횟수가 제한된다. $0\le e\le k^{1-\sqrt\epsilon}$에서 모든 충분히 큰 $b^k$의 첫 출구는 전체 $m$개 이하다. 합류를 지정한 희소한 높이들까지 표가 성공한다는 결론은 아직 없다. [검산](all_bases/notes/rivers/verify_two_slopes.py)은 두 회전의 보폭과 위상식을 대조한다.
 
 [여러 입구의 공통 색칠](all_bases/notes/rivers/SharedColors.md)은 자연 출구의 지수 범위를 $k\le b^{a^q}$로 잡고, 큰 정수 $q$에서 안정되는 순위를 $r^\dagger$라 쓴다. $N_e(\mathcal R)\le r_*\le r^\dagger\le\ell$이며 $r^\dagger\mid\ell$이다. 같은 이동량에서 여러 입구의 대표들을 함께 색칠해야 하므로, 앞 입구와 뒷입구에서 따로 성립할 수 있는 색칠도 배제할 수 있다. $n$이 커지는 한 수열에서 $p\le n$ 중 $o(n)$개를 빼면 가능한 모든 국소 시험에 같은 타일을 쓴다. [검산](all_bases/notes/rivers/verify_shared_colors.py)은 복제와 색칠 조건을 검사한다.
 
