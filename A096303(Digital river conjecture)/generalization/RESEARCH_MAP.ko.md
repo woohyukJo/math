@@ -597,6 +597,8 @@ $$
 
 [예외에 필요한 위상 수](all_bases/notes/rivers/ExceptionalPhases.md)는 $\ell$개보다 많은 합류류가 생기려면 적어도 $\log b$의 상수배만큼 많은 위상이 까다로운 경우에 속해야 함을 보인다. 해당 회전 궤도에서는 $c_r=d_r\le C-2$이고 모든 위상이 조기 통과와 임의로 큰 실패 입력을 함께 허용한다. $\ell>b/2$이면 최소 회전 궤도가 네 개 이하라 필요한 위상 수도 $b/8$개를 넘는다. [정수 검산](all_bases/notes/rivers/verify_exceptional_phases.py)은 순환 길이와 두 층의 계수·시간 부등식을 확인한다.
 
+[순환 길이 상계](all_bases/notes/rivers/PeriodBound.md)는 이보다 더 나아가 모든 충분히 큰 진법에서 한 라벨의 합류류가 그 순환 길이 $\ell$을 넘지 못함을 보인다. 앞의 경로에서 두 번째 층으로 넘겼던 예외를 속도 $b$의 첫 번째 층에서 다시 센다. 한 회전 궤도에 위상이 많으면 $j$를 서로 다른 작은 거듭제곱 크기로 잡는다. 그러면 다음 블록에서 필요한 위치들이 서로 떨어져, 직전의 한 기록을 이들에 중복해서 쓸 수 없다. [정수 검산](all_bases/notes/rivers/verify_period_bound.py)은 물리적 합류 직전과 직후의 시계, 위치 이동과 위상 수를 대조한다.
+
 [모든 라벨의 출구 수](all_bases/notes/rivers/AllLinearDrifts.md)는 $d\le k-(b+1)\log_b k-6b$에서 비영 순환별로 $\ell+o(\beta\ell/\log b)$개 이하이고 영 순환에서는 하나다. 전부 합하면 $m+o(m/\log b)$개 이하다. 이 범위는 $d\le k^\gamma$에서 얻었던 $m+O_\gamma(1)$보다 넓고 오차도 크다. [유한 검산](all_bases/notes/rivers/verify_uniform_grid.py)은 격자의 허용량과 접두부 길이를 확인한다.
 
 [실제 방문 구간](all_bases/notes/rivers/QuadraticWindows.md)은 고정한 외부 상수 $e$에서 $X$ 이하의 모든 궤도가 위 개수만큼의 지점 중 하나를 방문할 때까지 필요한 위치의 범위다. 충분히 큰 진법에서 $X$ 바로 뒤로 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$면 충분하다. 또 무한히 많은 자릿수 $N$에서 적어도 $c_{b,e}b^N/\sqrt N$개인 $N$자리 수 $X$에 대해서는 필요한 길이가 $(\log X)^2$와 같은 차수다. [직접 계산](all_bases/notes/rivers/verify_quadratic_windows.py)으로 실제 궤도의 행 이동과 자릿수 식을 대조한다.

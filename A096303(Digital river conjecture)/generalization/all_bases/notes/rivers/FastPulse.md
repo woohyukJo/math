@@ -23,7 +23,7 @@ $$
                         Z^f_{r,h-2}\gg b .                         \tag{2}
  \end{gathered}
 $$
-Here and below constants and base cutoffs may depend on $\beta_0,M$. The tag $p$ has no miss at $g$, and that coefficient has at least one hit. For a **fixed** $a$ the number of distinct values of $X(Q)$ in (1) is
+In fact (2) holds on every nonzero cycle with constants independent of $\beta_0$. Formula (3) below assumes the indicated lower bound on $\beta$. The tag $p$ has no miss at $g$, and that coefficient has at least one hit. For a **fixed** $a$ the number of distinct values of $X(Q)$ in (1) is
 $$
                    \boxed{\qquad O_{\beta_0,M}(Z^f_{r,h-2}/b) .\qquad} \tag{3}
 $$
@@ -63,7 +63,7 @@ Indeed test cuts two through $K_f+2$ in any witness at the larger order. If all 
 
 ## 2. Locating the entry
 
-Since $J/b=\beta+o(1)$ we have $\beta_0 b/2\le J\le0.7 b$. If $X(0)\le (J+\theta)Q$, take the final nonnegative portion above $JQ$. Its coefficient is $g$, its entry is at most $\theta Q$, and its endpoint is between $(b-J-M)Q$ and $(b-J)Q$. Apply (4) with $T=R$, $B=Q$, $d=b$. Both alternatives are impossible. The same proof excludes any later crossing from below that begins the final nonnegative portion. Therefore the excess over $JQ$ is nonnegative throughout on every path under consideration.
+We have $J/b=\beta+o(1)$ and $J\le0.7b$. Even without the lower bound on $\beta$, we have $J\to\infty$ uniformly. In fact at $a_0$ through $a_0+\lfloor K/2\rfloor$, with $K=\beta b/\log b$, [UniformHarmonic, Sections 1 and 3](../comparison/UniformHarmonic.md) excludes attainment of $P-o_h(P)$ by $Q$ from a fixed floor. As $g$ admits a trajectory of speed $b$, $g>a_0+\lfloor K/2\rfloor$. Now use $\Delta=o(K)$ and $K\to\infty$. If $X(0)\le (J+\theta)Q$, take the final nonnegative portion above $JQ$. Its coefficient is $g$, its entry is at most $\theta Q$, and its endpoint is between $(b-J-M)Q$ and $(b-J)Q$. Apply (4) with $T=R$, $B=Q$, $d=b$. Both alternatives are impossible. The same proof excludes any later crossing from below that begins the final nonnegative portion. Therefore the excess over $JQ$ is nonnegative throughout on every path under consideration.
 
 If the starting tag $p$ has a miss at $g$, the resulting ordinary start $X(0)-JQ>\theta Q$ is successful by FastRecords. But its gap at the time $Q$ from the target $P$ is greater than $JQ$, contradicting the uniform exclusion for successful paths in that note. Thus this tag has no miss, so it has a hit. We may use [FastOneUnit](../comparison/FastOneUnit.md) at $g+1$.
 
@@ -83,7 +83,7 @@ The horizon $b-l$ is at least three. If a witness was not yet present at $lR$, t
 
 ## 4. Only boundedly many cut indices per terminating component
 
-For (3) we need more than the $o(b)$ width in (7). Fix a terminating high record and compare two of its uses before first low cuts $l_1\le l_2$. Put the spatial origin at $(l_i-2)Q$ and the time origin at $(l_i-1)R$ for the two uses. In these coordinates the **same** trajectory supplies the two endpoints $w_i$, at clocks
+For (3) assume $\beta\ge\beta_0>0$, so $J\ge\beta_0 b/2$. We need more than the $o(b)$ width in (7). Fix a terminating high record and compare two of its uses before first low cuts $l_1\le l_2$. Put the spatial origin at $(l_i-2)Q$ and the time origin at $(l_i-1)R$ for the two uses. In these coordinates the **same** trajectory supplies the two endpoints $w_i$, at clocks
 $$
                   t_i=(b-l_i+1)R,\qquad
                   y_i(Q)=(l_i-2)Q+w_i .                            \tag{8}
