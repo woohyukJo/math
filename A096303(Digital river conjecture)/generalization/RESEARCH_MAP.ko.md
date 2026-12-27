@@ -8,7 +8,7 @@
 
 **최근의 큰 진법 환원은 [영문 요약](all_bases/notes/common/LargeBaseReduction.md)에 정리했다.** [마지막 계수를 올리는 방법](#마지막-계수를-올리면-남는-문제)에서는 임계값에서의 초기 통과, 연속 예외 위상의 배제, 허용 높이의 밀도와 시차를 이용하는 조건을 따로 다룬다. 하나의 실제 경로가 단위 속도를 유지하는 것과 모든 큰 초기값이 그 속도를 얻는 것은 다르다. 후자가 성립하지 않더라도 합류를 증명할 수 있는 조건을 함께 조사하고 있다. 이 부분은 손증명 연구이며 모든 진법에 대한 완전증명은 아직 없다.
 
-[모든 큰 진법의 합류류 상계](all_bases/notes/rivers/ConstantExcess.md)에 대한 손증명 후보를 얻었다. $b-1$의 홀수 부분을 $m$이라 하면 $b\to\infty$에서 모든 이동량에 대해 전체 합류류는 $m+O(1)$개 이하다. 진법의 예외 집합을 제외할 필요가 없다. 목표는 위상 $m$개가 이루는 두 배 순환마다 한 개씩만 남는다는 것이다.
+[모든 큰 진법의 합류류 상계](all_bases/notes/rivers/PeriodBound.md)에 대한 손증명 후보를 얻었다. $b-1$의 홀수 부분을 $m$이라 하면 모든 이동량에서 전체 합류류는 $m$개 이하다. [조기 통과표의 동시 성립](all_bases/notes/rivers/DenseTables.md)으로 길이 $\ell$인 순환의 합류류 수를 $\ell$의 약수인 제약 최소 순위 $r_*$ 이하로 제한했다. $s=(\log\log b/\log b)^{1/3}$이면 $e\le k^{1-s}$일 때 첫 출구도 전체 $m$개 이하다. 남은 목표는 각 순환마다 합류류가 하나임을 보이는 것이다.
 
 지금 남은 문제를 따라가려면 다음 세 결과가 중요하다.
 
@@ -599,6 +599,8 @@ $$
 
 [순환 길이 상계](all_bases/notes/rivers/PeriodBound.md)는 이보다 더 나아가 모든 충분히 큰 진법에서 한 라벨의 합류류가 그 순환 길이 $\ell$을 넘지 못함을 보인다. 앞의 경로에서 두 번째 층으로 넘겼던 예외를 속도 $b$의 첫 번째 층에서 다시 센다. 한 회전 궤도에 위상이 많으면 $j$를 서로 다른 작은 거듭제곱 크기로 잡는다. 그러면 다음 블록에서 필요한 위치들이 서로 떨어져, 직전의 한 기록을 이들에 중복해서 쓸 수 없다. [정수 검산](all_bases/notes/rivers/verify_period_bound.py)은 물리적 합류 직전과 직후의 시계, 위치 이동과 위상 수를 대조한다.
 
+[모든 순환의 조기 통과표](all_bases/notes/rivers/DenseTables.md)에서는 $s=(\log\log b/\log b)^{1/3}$일 때 $C$부터 $C+\lfloor b^{1-0.026s}\rfloor$까지의 표가 동시에 모든 입구를 처리함을 보인다. 라벨마다 실패할 수 있는 높이의 상밀도는 $O(s/\log\log b)$다. 긴 순환에서 같은 마지막 기록을 너무 많이 쓰려면 위상 회전이 짧은 주기에 매우 가까워야 한다. 그런데 그 경우 서로 다른 통과 시간에 필요한 위치 수가 부족하다. [정수 검산](all_bases/notes/rivers/verify_dense_tables.py)은 기록의 위상식과 회전의 이동량을 확인한다. 이로써 [타일 정리](all_bases/notes/rivers/TileRanks.md)의 가정이 모든 충분히 큰 진법에서 충족된다. **순환 길이의 약수인 것은 제약 최소 순위 $r_*$**이고, 실제 합류류 수는 이 순위 이하이다. 첫 출구 상계도 $e\le k^{1-s}$에서 $\ell$이 된다.
+
 [모든 라벨의 출구 수](all_bases/notes/rivers/AllLinearDrifts.md)는 $d\le k-(b+1)\log_b k-6b$에서 비영 순환별로 $\ell+o(\beta\ell/\log b)$개 이하이고 영 순환에서는 하나다. 전부 합하면 $m+o(m/\log b)$개 이하다. 이 범위는 $d\le k^\gamma$에서 얻었던 $m+O_\gamma(1)$보다 넓고 오차도 크다. [유한 검산](all_bases/notes/rivers/verify_uniform_grid.py)은 격자의 허용량과 접두부 길이를 확인한다.
 
 [실제 방문 구간](all_bases/notes/rivers/QuadraticWindows.md)은 고정한 외부 상수 $e$에서 $X$ 이하의 모든 궤도가 위 개수만큼의 지점 중 하나를 방문할 때까지 필요한 위치의 범위다. 충분히 큰 진법에서 $X$ 바로 뒤로 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$면 충분하다. 또 무한히 많은 자릿수 $N$에서 적어도 $c_{b,e}b^N/\sqrt N$개인 $N$자리 수 $X$에 대해서는 필요한 길이가 $(\log X)^2$와 같은 차수다. [직접 계산](all_bases/notes/rivers/verify_quadratic_windows.py)으로 실제 궤도의 행 이동과 자릿수 식을 대조한다.
@@ -692,6 +694,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 [한 주기에서 얻는 여유](all_bases/notes/comparison/LagGain.md)는 분포가 0에 집중될 때 적용된다. 위치가 처음 0에 도달한 시각을 $c$, 그때까지 이동한 거리를 $w$라 하자. 처음 위치를 조금 내린 다음 $c$에서 속도 $w/c$의 짧은 구간을 끼운다. 이렇게 해도 한 주기에 한 단위를 넘을 수 없다면 다음 단계의 속도 부족분이 얼마나 커지는지 계산할 수 있다. 이 양자택일로 $O((\log\log b)^3)$단계 안에 경계를 $\beta=\Xi+\Lambda$에 비례하는 오차로 판정한다.
 
 [속도 $b$의 상대 오차 추정](all_bases/notes/comparison/RelativeSpeedB.md)으로 이 결과를 정수 비교에 옮기면 [조화수 통과 법칙](all_bases/notes/comparison/UniformHarmonic.md)과 동시 허용량의 상수 $2/3$에서 분포 조건을 없앨 수 있다. **모든 비영 순환**에 적용되고 $b/(\log b)^3\ll K\le2b/(3\log b)$이다. 여전히 $x\to1$에서는 두 시간 척도 사이에 차이가 있다. [유한 검산](all_bases/notes/comparison/verify_lag_gain.py)은 시간 삽입, 부족분의 증가, 자릿수 분리와 회복 시간의 부등식을 다룬다.
+
+[긴 순환의 짧은 통과 시간](all_bases/notes/comparison/LongHarmonic.md)은 $\ell\ge b^{3/4}$일 때 조화수 법칙을 $x\to\infty$까지 연장한다. $L=\log b$, $s=(\log L/L)^{1/3}$, $K=\beta b/L$로 놓고 $2\le x\le sL$에서 비교 궤도가 $b^h$를 처음 통과하는 시간을 $T$라 하자. $x$도 커지면 $T/(Kb^{h-1})=\exp(\gamma_E-x+o(1))$이며 $\gamma_E$는 오일러 상수다. 따라서 통과 시간이 주어지면 시작 위치를 작은 칸 $b^{h-1}$ 단위로 $o(K)$ 오차까지 복원한다. [유한 항등식 검산](all_bases/notes/comparison/verify_long_harmonic.py)은 보간과 접두부 제거를 다룬다.
 
 [속도 $b$의 임의의 고정 배수](all_bases/notes/comparison/WeightedBoost.md)는 순환과 무관한 하계 비교를 다룬다. 고정된 $M>1$에 대해 충분히 큰 $b$에서 계수가 $C_M b^2/\log b$ 이상이면 $b^h$까지 $b^{h-1}/M$ 안에 도달한다. 한 주기 안에서 이동한 거리를 여러 자리의 자릿수 합으로 가중해 세고, 주기를 세분할 때의 오차를 계수의 변화로 상쇄한다. [검산](all_bases/notes/comparison/verify_weighted_boost.py)은 부호가 있는 좌표 변환, 가중치와 그 미분의 항등식, 어긋난 자리의 개수 계산을 확인한다.
 
