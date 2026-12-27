@@ -237,6 +237,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [BalancedPrefixes](all_bases/notes/comparison/BalancedPrefixes.md) | Reversing digit order with control at intermediate prefixes | — |
 | [NearLinear](all_bases/notes/comparison/NearLinear.md) | Near-linear return and a stronger growth dichotomy | — |
 | [SquareRootReturn](all_bases/notes/comparison/SquareRootReturn.md) | A square-root scale for the extra digits in a return | — |
+| [IntervalSplits](all_bases/notes/comparison/IntervalSplits.md) | Split the longer current interval, controlling the weight changes even across opposite digit boundaries | [verify_adaptive_prefixes](all_bases/notes/comparison/verify_adaptive_prefixes.py) |
+| [AdaptivePrefixes](all_bases/notes/comparison/AdaptivePrefixes.md) | Reverse the order with intermediate cost $O_b(\sqrt{p\log\log(10+p)})$ and improve the reverse peak and return estimates | [verify_adaptive_prefixes](all_bases/notes/comparison/verify_adaptive_prefixes.py) |
 | [ClockRates](all_bases/notes/comparison/ClockRates.md) | Growth of a surviving comparison at powers of the base | — |
 | [GrowthEquivalence](all_bases/notes/comparison/GrowthEquivalence.md) | Coincidence and computability of the upper growth thresholds, with a repeatable fastest path | [Verify translated pieces](all_bases/notes/comparison/verify_growth_equivalence.py) |
 | [ExactLiftSurvival](all_bases/notes/comparison/ExactLiftSurvival.md) | Counting exact survivors at the critical coefficient and replacing the early deadline by survival | [verify_exact_lift_survival](all_bases/notes/comparison/verify_exact_lift_survival.py) |
