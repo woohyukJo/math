@@ -569,6 +569,10 @@ $$
 
 [임계계수에서 짧은 구간의 출발](all_bases/notes/comparison/LocalLaunches.md)은 이 결과를 $c_r$에 적용한다. 구간 길이가 끝점 로그보다 빠르게 커지면 어느 위치에서든 실패 비율이 0으로 간다. 더 짧은 구간도 주변 자릿수 합의 변화가 작으면 되므로 [미리 설계한 연속 높이](all_bases/notes/rivers/PowerPlacements.md)에도 적용된다. 한 단위 높은 계수에서 지정된 입력을 해제하는 경우를 포함한다. 예외 경로가 임의로 택하는 큰 입력 전체의 성공은 아직 보이지 않았다.
 
+[한 단위 높은 계수의 기록 분리](all_bases/notes/comparison/ProjectedRecords.md)에서는 두 기록이 합쳐질 때 사라지는 선행 기록을 센다. 한쪽이 순환에 있으면 다른 쪽의 전체 이력을, 양쪽이 순환 밖이면 양쪽 이력을 센다. 그래서 $c_r+1\le C$일 때 같은 마감 위상의 서로 다른 결손 $e,f\le b^{\delta n}$은 임의의 고정 $\delta<1/2$에서 $|F(e)-F(f)|\to\infty$를 만족한다. [검산](all_bases/notes/comparison/verify_record_separation.py)은 부분함수와 부호 있는 자리 변화를 다룬다.
+
+[접두부를 통한 합류](all_bases/notes/comparison/PrefixCapture.md)와 [선형 간격 정리](all_bases/notes/comparison/LinearDeficits.md)는 더 작은 결손은 직접 분리한다. 도달 기록에 크기 0, 미도달 기록에 그 결손을 부여하면, 같은 마감 위상에서 크기가 $\kappa_b n^2/\log n$ 이하인 두 기록은 같거나 크기 차가 $\kappa_b n$ 이상이다. 특히 서로 다른 선행 시간을 포함한 모든 도달과 $\kappa_b n$ 미만의 결손을 합쳐도 위상당 하나 이하다. 이 결과는 어떤 시작 시각에도 적용되지만, 그런 기록이 존재한다는 증명은 따로 필요하다. [접두부](all_bases/notes/comparison/verify_prefix_capture.py)와 [해제 시각](all_bases/notes/comparison/verify_linear_deficits.py)의 정수 계산을 검산했다.
+
 ### 하나의 이동량에서 여러 행을 합치는 구간
 
 [한 이동량의 선형 구간](all_bases/notes/rivers/LinearRows.md)은 충분히 큰 진법에서 $P=b^h$, $d=P-(b-1)h-A$로 놓는다. 각 행의 기준점 $iP$ 양쪽으로 폭이 $P$에 비례하는 구간을 잡고, 행 번호만큼 걸음 수를 보정한다. 그러면 이 구간들에 속하는 비영 라벨의 두 점은 보정한 위상이 같을 때 정해 둔 시각에 만난다. [두 번의 행 반복](all_bases/notes/rivers/WideLinearRows.md)을 이용하면 한쪽 폭을 $0.18P$ 이상으로 넓힐 수 있고, 순환 길이가 $b^{3/4}$ 이상이면 이 폭의 비율이 진법이 커질 때 1로 간다.
