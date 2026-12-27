@@ -62,7 +62,7 @@ $$
 $$
 without a negative step. This is the shifted barrier of BoostedShift, Section 1. Indeed at shifted clock $t-U$ the coefficient is at least $A-s(U)=A-k\ge\lceil b/2\rceil+8$ by subadditivity. In the barrier proof of [SpeedB, Section 2](SpeedB.md), the lag is bounded by $8b$ outside a recovery and by $3Dn+6b$ within it. Hence $C_2$ may be chosen uniformly over these shifts at the given base.
 
-To start (4) at $U_0$, an initial negative value is first translated by $U_0$, giving the ordinary rule at $A+D(n-\log_b U_0)$ up to a return. SpeedB gives a return by $U_0/b+1$. Fresh negative runs before $U_0$ have deficits at most $D\log_b U_0+O_b(1)$ on entry. They obey the reverse formula in BoostedShift, so the bound of [AnyStride](AnyStride.md) leaves deficit at most $D\log_b U_0+o_b(n)$ at $U_0$. At that clock or within two further steps the position is nonnegative by (1). This proves the initial assertion, with $|y(0)|\le U_0$ as required.
+To start (4) at $U_0$, an initial negative value is first translated by $U_0$, giving the ordinary rule at $A+D(n-\log_b U_0)-1$ up to a return. SpeedB gives a return by $U_0/b+1$. Fresh negative runs before $U_0$ have deficits at most $D\log_b U_0+O_b(1)$ on entry. They obey the reverse formula in BoostedShift, so the bound of [AnyStride](AnyStride.md) leaves deficit at most $D\log_b U_0+o_b(n)$ at $U_0$. At that clock or within two further steps the position is nonnegative by (1). This proves the initial assertion, with $|y(0)|\le U_0$ as required.
 
 ## 3. The change and the wait
 

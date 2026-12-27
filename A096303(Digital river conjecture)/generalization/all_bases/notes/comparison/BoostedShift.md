@@ -49,7 +49,7 @@ $$
 $$
 where $C_b$ is the constant of [FastStride](FastStride.md). Put $U_0=R/b^{m+3}$ and take $\epsilon_b=b^{-m-4}$, so that $|y(0)|\le U_0$. All powers used below are integral for sufficiently large $n$ at the fixed base.
 
-If $y(0)<0$, on adding $U_0$ to the state in (3) we have the ordinary comparison at $A+D(n-\log_b U_0)$ until $y\ge0$. SpeedB, part 1, forces this by $U_0/b+1$ and prevents a fall below $-U_0$. From a nonnegative input any fresh fall to a negative value before $U_0$ has deficit $r=-1-y\le D\log_b U_0+O_b(1)$. On this side
+If $y(0)<0$, on adding $U_0$ to the state in (3) we have the ordinary comparison at $A+D(n-\log_b U_0)-1$ until $y\ge0$. Indeed $s(-1-y)=D\log_b U_0-s(y+U_0)$ on this interval. SpeedB, part 1, forces this by $U_0/b+1$ and prevents a fall below $-U_0$. From a nonnegative input any fresh fall to a negative value before $U_0$ has deficit $r=-1-y\le D\log_b U_0+O_b(1)$. On this side
 $$
  r'=F(r)+1-A-D(n-\log_b U_0)-s(U_0-1-t) .
 $$
