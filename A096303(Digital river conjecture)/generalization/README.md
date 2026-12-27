@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**The meeting criterion is proved in Lean for bases 2 through 10, for every nonnegative drift and every permitted pair of starts.** The criterion for arbitrary bases remains open.
+**The full meeting criterion is proved in Lean for bases 2 through 10.** A [hand proof candidate](all_bases/notes/rivers/CoefficientSweep.md) now covers a set of bases of natural density one, simultaneously for every nonnegative drift and every permitted pair of starts. The result for every base remains open.
 
 Preprints on Zenodo: [bases $2^\alpha+1$](https://doi.org/10.5281/zenodo.25529970) · [bases 4, 6, 7 and 8](https://doi.org/10.5281/zenodo.25530759) · [base ten](https://doi.org/10.5281/zenodo.25549638) · [base two](https://doi.org/10.5281/zenodo.25450294)
 
@@ -20,7 +20,9 @@ Factor $b-1=2^\alpha m$ with $m$ odd. Call $x+e\bmod m$ the **phase** of $x$ and
 
 ## Hand argument for sufficiently large bases
 
-[The period bound](all_bases/notes/rivers/PeriodBound.md) gives a hand proof that a cycle of length $\ell$ has at most $\ell$ meeting classes for every nonnegative drift. Thus the total is at most $m$. [Simultaneous early tables](all_bases/notes/rivers/DenseTables.md) give the same bound on first offsets at $b^k$ from all permitted starts below $b^{k-1}$ for $e\le k^{1-s}$, where $s=(\log\log b/\log b)^{1/3}$ and $k$ is sufficiently large at the given base. The [constrained rank](all_bases/notes/rivers/TileRanks.md) bounding the number of classes on a nonzero label divides $\ell$. Uniqueness on each label and an explicit cutoff in the base remain open. See the [proof outline](all_bases/notes/common/LargeBaseReduction.md).
+For a nonzero label of period $\ell$, the [coefficient sweep](all_bases/notes/rivers/CoefficientSweep.md) bounds the number of meeting classes by $1+O((\ell\log b/b)^2)$. In particular every label with $\ell\le c b/\log b$ has exactly one class for some absolute $c>0$. The total exceeds the number of labels by at most $O((\log b)^2)$. The [normal order of the Carmichael function](https://math.dartmouth.edu/~carlp/PDF/lambda.pdf#page=2) puts every label in the one-class range for almost all bases. The new argument has not been verified in Lean. The main remaining case for large bases is a period comparable with $b$. The proof gives no numerical lower cutoff in the base.
+
+[The period bound](all_bases/notes/rivers/PeriodBound.md) gives a hand proof that a cycle of length $\ell$ has at most $\ell$ meeting classes for every nonnegative drift. Thus the total is at most $m$. [Simultaneous early tables](all_bases/notes/rivers/DenseTables.md) give the same bound on first offsets at $b^k$ from all permitted starts below $b^{k-1}$ for $e\le k^{1-s}$, where $s=(\log\log b/\log b)^{1/3}$ and $k$ is sufficiently large at the given base. The [constrained rank](all_bases/notes/rivers/TileRanks.md) bounding the number of classes on a nonzero label divides $\ell$. The bounds for first offsets concern finite cuts along the orbits. See the [proof outline](all_bases/notes/common/LargeBaseReduction.md).
 
 [First exits at near-linear drift](all_bases/notes/rivers/AllLinearDrifts.md) gives a total of at most $m+o(m/\log b)$ distinct first offsets at $b^k$ from all permitted starts below $b^{k-1}$ when $0\le e\le k-(b+1)\log_b k-6b$. This uses [the harmonic passage law on all nonzero cycles](all_bases/notes/comparison/UniformHarmonic.md) and [a grid estimate at every large height](all_bases/notes/rivers/UniformGrid.md). For fixed $e$, [short intervals after an arbitrary initial segment](all_bases/notes/rivers/QuadraticWindows.md) give a bound on the distance to a set of visits of this size.
 

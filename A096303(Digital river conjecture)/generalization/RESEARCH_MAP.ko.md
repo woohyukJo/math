@@ -1,6 +1,8 @@
 # 일반 디지털 강 연구 지도
 
-**2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다.** 임의 진법에서는 모든 강이 하나가 되는 조건과 0번 강의 범위를 증명했다. 남은 문제는 한 비영 순환 안에서 서로 다른 두 강이 영원히 분리될 수 있는가이다.
+**2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다.** 임의 진법에서는 모든 강이 하나가 되는 조건과 0번 강의 범위를 증명했다.
+
+**[진법의 자연밀도 1인 집합에서 전체 합류 판정이 성립한다는 손증명 후보](all_bases/notes/rivers/CoefficientSweep.md)를 얻었다.** 충분히 큰 진법에서 주기 $\ell\le c b/\log b$인 모든 비영 라벨은 각각 하나의 합류류를 이룬다. 여기서 $c>0$은 절대상수다. 긴 주기까지 포함해 라벨별로 예측보다 많은 합류류 수는 $O((\ell\log b/b)^2)$ 이하이며, 전체 초과량은 $O((\log b)^2)$ 이하다. [카마이클 함수의 정상 차수](https://math.dartmouth.edu/~carlp/PDF/lambda.pdf#page=2)를 적용하면 거의 모든 진법의 모든 라벨이 위 주기 범위에 들어온다. 이 새 결과는 Lean으로 검증하지 않았다. 진법과 비슷하게 긴 주기, 그리고 큰 진법 정리의 적용 범위가 명시되지 않은 문제가 남아 있다.
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
@@ -8,7 +10,7 @@
 
 **최근의 큰 진법 환원은 [영문 요약](all_bases/notes/common/LargeBaseReduction.md)에 정리했다.** [마지막 계수를 올리는 방법](#마지막-계수를-올리면-남는-문제)에서는 임계값에서의 초기 통과, 연속 예외 위상의 배제, 허용 높이의 밀도와 시차를 이용하는 조건을 따로 다룬다. 하나의 실제 경로가 단위 속도를 유지하는 것과 모든 큰 초기값이 그 속도를 얻는 것은 다르다. 후자가 성립하지 않더라도 합류를 증명할 수 있는 조건을 함께 조사하고 있다. 이 부분은 손증명 연구이며 모든 진법에 대한 완전증명은 아직 없다.
 
-[모든 큰 진법의 합류류 상계](all_bases/notes/rivers/PeriodBound.md)에 대한 손증명 후보를 얻었다. $b-1$의 홀수 부분을 $m$이라 하면 모든 이동량에서 전체 합류류는 $m$개 이하다. [조기 통과표의 동시 성립](all_bases/notes/rivers/DenseTables.md)으로 길이 $\ell$인 순환의 합류류 수를 $\ell$의 약수인 제약 최소 순위 $r_*$ 이하로 제한했다. $s=(\log\log b/\log b)^{1/3}$이면 $e\le k^{1-s}$일 때 첫 출구도 전체 $m$개 이하다. 남은 목표는 각 순환마다 합류류가 하나임을 보이는 것이다.
+[모든 큰 진법의 합류류 상계](all_bases/notes/rivers/PeriodBound.md)에 대한 손증명 후보를 얻었다. $b-1$의 홀수 부분을 $m$이라 하면 모든 이동량에서 전체 합류류는 $m$개 이하다. [조기 통과표의 동시 성립](all_bases/notes/rivers/DenseTables.md)으로 길이 $\ell$인 순환의 합류류 수를 $\ell$의 약수인 제약 최소 순위 $r_*$ 이하로 제한했다. $s=(\log\log b/\log b)^{1/3}$이면 $e\le k^{1-s}$일 때 첫 출구도 전체 $m$개 이하다. 계수 구간을 합산한 새 결과는 영원히 서로 만나지 않는 궤도 수의 상계를 개선한다.
 
 [라벨 수의 분포](all_bases/notes/rivers/LabelCounts.md)는 [아르틴 원시근 정리의 밀도 공식](https://github.com/markprizmic1-source/artin-lean/blob/2d3fe54851211576235cba6c82e85b45a2ba8dda/Solution.lean#L34-L39)으로 $X$ 이하에서 라벨이 정확히 두 개인 진법이 $2\mathfrak A X/\log X$개에 점근함을 보인다. $\mathfrak A$는 아르틴 상수다. [데데킨트 제타 함수의 영점 정리](https://math.mit.edu/~drew/erh/)를 쓰면 거의 모든 진법에서 라벨 수의 자연로그는 $(\log\log b)(\log\log\log b)$에 점근한다. 라벨 수는 실제 합류류 수의 하한이며 일반 추측이 참일 때 둘이 일치한다. [검산](all_bases/notes/rivers/verify_label_counts.py)은 순환을 직접 따라가 약수 합 공식과 대조한다.
 

@@ -2,7 +2,20 @@
 
 Take $D=b-1=2^\alpha m$ with $m$ odd. Fix an external drift $e\ge0$ and a nonzero doubling cycle $\mathcal R$ of $x+e\bmod m$, of length $\ell$. The goal is one meeting class under $T_e(x)=x+s_b(x)+e$, allowing different step counts. This note connects hand arguments for sufficiently large $b$. The general conjecture is open. In particular an unspecified lower cutoff on $b$ would still leave a range of bases to cover even after the large-base problem is solved.
 
-**Current unconditional hand argument.** [PeriodBound](../rivers/PeriodBound.md) gives
+**Current hand proof candidate.** [CoefficientSweep](../rivers/CoefficientSweep.md) gives $N_e(\mathcal R)-1\ll(\ell\log b/b)^2$ and hence one meeting class for $\ell\le c b/\log b$ with some absolute $c>0$. This includes every bounded period once the base is sufficiently large. Summing gives at most $O((\log b)^2)$ classes in excess of the number of labels. The full criterion follows on a density-one set of bases by the normal order of the Carmichael function. Large orders of two modulo the odd part of $b-1$ remain possible. No Lean check of this argument is claimed.
+
+### How the finite comparison enters
+
+1. [AdjacentVisits](../rivers/AdjacentVisits.md) counts distinct visits required by a physical path avoiding the final list. [GridTransport](../rivers/GridTransport.md) transfers that lower bound to the eventual grid rank at one coefficient and then to every coefficient in a later band.
+2. [FiniteHarmonic](../comparison/FiniteHarmonic.md) bounds passage times at specified orders. [FiniteFastAgreement](../comparison/FiniteFastAgreement.md) places the collisions that force uniqueness inside towers of bounded height. [FiniteLayers](../comparison/FiniteLayers.md) starts at a finite lower endpoint and charges deletions of records even when their last occurrence is unknown.
+3. [FiniteRepeated](../rivers/FiniteRepeated.md) bounds a sum of exceptional pairs on finite order intervals. [FiniteGrid](../rivers/FiniteGrid.md) bounds the eventual rank by a composition of two maps at such an order.
+4. At that order a constant increase in coefficient controls every adverse carry, by [ExactLiftMargins](../comparison/ExactLiftMargins.md). The sum of widths telescopes over coefficients, so one composition has rank $O(\ell/(\Xi+\Lambda)^2)$. [PhaseBridge](../rivers/PhaseBridge.md) joins the listed visits at suitably chosen heights. The remaining count gives the bound above.
+
+[CenteredDigits](../comparison/CenteredDigits.md) and [PowerCopies](../comparison/PowerCopies.md) give a separate interpretation of the eventual ranks by integer trajectories on a common clock. They are not prerequisites of the coefficient sweep.
+
+### Earlier bounds and first offsets
+
+[PeriodBound](../rivers/PeriodBound.md) gives
 $$
        \sup_{e\ge0}N_e(\mathcal R)\le\ell,\qquad\sup_{e\ge0} N_e\le m
 $$
