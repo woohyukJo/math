@@ -14,6 +14,8 @@
 
 [라벨 수의 분포](all_bases/notes/rivers/LabelCounts.md)는 [아르틴 원시근 정리의 밀도 공식](https://github.com/markprizmic1-source/artin-lean/blob/2d3fe54851211576235cba6c82e85b45a2ba8dda/Solution.lean#L34-L39)으로 $X$ 이하에서 라벨이 정확히 두 개인 진법이 $2\mathfrak A X/\log X$개에 점근함을 보인다. $\mathfrak A$는 아르틴 상수다. [데데킨트 제타 함수의 영점 정리](https://math.mit.edu/~drew/erh/)를 쓰면 거의 모든 진법에서 라벨 수의 자연로그는 $(\log\log b)(\log\log\log b)$에 점근한다. 라벨 수는 실제 합류류 수의 하한이며 일반 추측이 참일 때 둘이 일치한다. [검산](all_bases/notes/rivers/verify_label_counts.py)은 순환을 직접 따라가 약수 합 공식과 대조한다.
 
+[긴 순환을 가진 진법의 수](all_bases/notes/rivers/LongLabels.md)는 주기 조건 하나만으로 처리되지 않는 범위의 크기를 계산한다. 고정된 $c>0$에서 최대 주기가 $c b/\log b$보다 긴 $X$ 이하 진법 수는 $(X/\log X)\exp((2e^{-\gamma/2}+o(1))\log\log X/\sqrt{\log\log\log X})$로 나온다. $\gamma$는 오일러 상수다. 상계에는 고전적 소수 추정만 쓰고, 하계에는 [Kurlberg–Pomerance의 정리 6](https://msp.org/ant/2013/7-4/ant-v7-n4-p08-p.pdf#page=7)과 [데데킨트 제타 함수의 영점 정리](https://math.mit.edu/~drew/erh/)를 적용한다. 실제 반례의 수는 이로부터 하한을 얻지 못한다. [검산](all_bases/notes/rivers/verify_long_labels.py)은 소수 거듭제곱의 중복과 가중치 계산을 확인한다.
+
 지금 남은 문제를 따라가려면 다음 세 결과가 중요하다.
 
 - [첫 단위 속도 계수의 유한 구간](all_bases/notes/comparison/FiniteUnitBracket.md)과 [기록표 확정 절차](all_bases/notes/comparison/TerminalTables.md)는 큰 진법에서 정수 계수 후보를 세 개로 줄이고 그보다 높은 구간에서 위상별 표를 계산한다. 실제 첫 계수의 [하한](all_bases/notes/comparison/UnitTrials.md)은 두 번 이내로 올라가지만 마지막 변경은 미리 알 수 없다.

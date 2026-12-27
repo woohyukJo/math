@@ -252,6 +252,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [NearPhaseCount](all_bases/notes/rivers/NearPhaseCount.md) | An upper bound close to the length of a label from its angular distribution and rotation orbits | [verify_lower_terminal](all_bases/notes/comparison/verify_lower_terminal.py) |
 | [TypicalRadices](all_bases/notes/rivers/TypicalRadices.md) | An upper bound of $(1+o(1))m$ on all meeting classes for a density-one set of bases | [verify_lower_terminal](all_bases/notes/comparison/verify_lower_terminal.py) |
 | [LabelCounts](all_bases/notes/rivers/LabelCounts.md) | Artin's density at two gives the frequency of bases with exactly two labels. Normal orders of the number and largest size of the labels give a typical first-exit estimate | [verify_label_counts](all_bases/notes/rivers/verify_label_counts.py) |
+| [LongLabels](all_bases/notes/rivers/LongLabels.md) | Count the bases whose maximum period exceeds $c b/(\log b)^\kappa$. A matching secondary term uses the recent Dedekind zeta result for the lower bound | [verify_long_labels](all_bases/notes/rivers/verify_long_labels.py) |
 | [FastMeetings](all_bases/notes/rivers/FastMeetings.md) | A sharp exponent for meetings with a prescribed positive lag | — |
 | [ExitTimeScale](all_bases/notes/rivers/ExitTimeScale.md) | The time needed to collapse a full set of entries | [verify_exit_estimates](all_bases/notes/rivers/verify_exit_estimates.py) |
 | [FastScale](all_bases/notes/rivers/FastScale.md) | A necessary arithmetic condition for fast meetings | — |
