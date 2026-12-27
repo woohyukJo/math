@@ -591,6 +591,8 @@ $$
 
 [전체 비영 순환의 격자 상계](all_bases/notes/rivers/UniformGrid.md)에서는 속도 $b$에 대한 여유를 $\beta=\Xi+\Lambda$에 비례하게 잡는다. 작은 격자에서 생기는 오차 $O(\ell/(\beta^2\log b))$는 $\beta$가 작아져도 $o(K\ell)$이다. 네 위치를 쓰는 재귀까지 적용하면 순환에 대한 분포 조건 없이 모든 충분히 큰 높이에서 실제 첫 출구 수의 상계를 얻는다.
 
+[이웃한 두 방문 기록](all_bases/notes/rivers/AdjacentVisits.md)을 함께 쓰면 물리 블록의 번호가 두 후보로 좁혀진다. 블록을 하나 건널 때 보정된 위상의 순환 길이를 $t=\ell/\gcd(\ell,1+(b-1)b^{h-1})$라 하자. 단 한 궤도라도 마지막 조기 통과표를 피하면, 지정된 같은 눈금에서 $\gg\sqrt{K\min(K,t)}$개의 서로 다른 값이 필요하다. $t=\ell$인 높이를 골라 쓸 수 있지만 현재 상계 $o(K\ell)$로 이 가능성을 배제할 수는 없다. [정수 검산](all_bases/notes/rivers/verify_adjacent_visits.py)은 번호, 위상, 순환별 개수의 관계를 점검한다.
+
 [모든 라벨의 출구 수](all_bases/notes/rivers/AllLinearDrifts.md)는 $d\le k-(b+1)\log_b k-6b$에서 비영 순환별로 $\ell+o(\beta\ell/\log b)$개 이하이고 영 순환에서는 하나다. 전부 합하면 $m+o(m/\log b)$개 이하다. 이 범위는 $d\le k^\gamma$에서 얻었던 $m+O_\gamma(1)$보다 넓고 오차도 크다. [유한 검산](all_bases/notes/rivers/verify_uniform_grid.py)은 격자의 허용량과 접두부 길이를 확인한다.
 
 [실제 방문 구간](all_bases/notes/rivers/QuadraticWindows.md)은 고정한 외부 상수 $e$에서 $X$ 이하의 모든 궤도가 위 개수만큼의 지점 중 하나를 방문할 때까지 필요한 위치의 범위다. 충분히 큰 진법에서 $X$ 바로 뒤로 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$면 충분하다. 또 무한히 많은 자릿수 $N$에서 적어도 $c_{b,e}b^N/\sqrt N$개인 $N$자리 수 $X$에 대해서는 필요한 길이가 $(\log X)^2$와 같은 차수다. [직접 계산](all_bases/notes/rivers/verify_quadratic_windows.py)으로 실제 궤도의 행 이동과 자릿수 식을 대조한다.
