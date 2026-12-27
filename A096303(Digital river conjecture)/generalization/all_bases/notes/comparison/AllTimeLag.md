@@ -130,9 +130,9 @@ Taking $C_6$ sufficiently large makes this less than $h$. No hit of $B$ can occu
 ## 5. Phase-specific versions
 
 For $q\mid b$, fix the shifted residue of $X_0$ and use the phase sets of [DepartureTimes](DepartureTimes.md) at every integer $j$. Their formula (2) also holds for negative $j$, since 2 is invertible modulo the odd part of $b-1$. In (6) one may use a separate $c_{0,j}$ if the fixed-phase comparison at all coefficients through $c_{0,j}-1$ has uniform linear peak from every floor. Indeed the translation by $lR$ preserves those phase sets for large $h$. For periodic choices of these sets and thresholds one can use
-$
+$$
  K=\max(0,a-\max_j c_{0,j})
-$
+$$
 in (1)–(4). In Section 3 count only bands of one residue class of $j$ modulo the period attaining the **largest** threshold. Their entry clocks have the same spacing bound, and a consecutive list of bands has length at most the period times one plus the number of counted bands. The finite table of Section 4 of DepartureTimes has the required linear estimates, so for its rows one may use $c_{0,j}=a_j$. The definition of the critical coefficient alone does not supply a uniform linear peak at every smaller coefficient.
 
 For instance in base six with $q=1$, $a=4$ and $X_0+d\equiv1,4\bmod5$, the exponent $K=2$ works. A successful entry into an even band requires $s(l)\le2$ in (6), and one into an odd band requires $s(l)\le3$. These are tests on the actual integer clock up to the polynomial window in (6), including when the time horizon grows with $h$.

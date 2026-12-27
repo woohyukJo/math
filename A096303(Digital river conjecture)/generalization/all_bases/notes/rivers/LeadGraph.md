@@ -43,10 +43,10 @@ $$
 Indeed take $N\le h\le 2N$ and $X=\lfloor b^N/2\rfloor$. All these $J_h$ lie in $[X,b^{\lfloor X/(3D)\rfloor}]$ for large $N$, and are strictly increasing. For sufficiently large bases the last assertion of [LinearExits](LinearExits.md) with $\gamma=1/2$ applies. Each drift in (4) costs $O(m)$ exceptions in this whole interval, and their union costs $O_{b,C_1}(\log N)$. Summing over dyadic intervals proves the claim, even with $O_{b,C_1,a_*,A}(1+\log^2 H_0)$ exceptions through height $H_0$.
 
 For an arbitrary fixed base use the same fixed-domain proof with initial domain bound $b^{3N}$, larger than all $J_h$ in the interval. At drift $d-1$ the first child gives natural inputs for the second child, of drift $d$. The first exponent $k=(J_N-d+1)/D$ has $k\asymp_b b^N$. To bound the natural rank at $(d,k-1)$ take $P'=b^l$ the least power above $(2C_1+10)\log(2+2N)$, $d'=P'-Dl-30D$, $u=2l+2$. By [SparseClocks](SparseClocks.md), $R(d',u)\ll_b l^{57D}\log(2+l)$. Now $d'-d\ge3$ for all large $N$, $u+d'-d<k-1$ and $\psi^3(u)>k$ with $\psi$ of NaturalRanks, since $b^u\ge(\log N)^2$. Propagation gives the same rank bound at $(d,k-1)$. Hence the total exceptional count in the dyadic interval is at most
-$
+$$
              O_{b,C_1,A}(\log N\,(1+\log\log N)^{57D}
                                  \log(2+\log\log N))=o(N) .
-$
+$$
 This proves the stated density in every base.
 
 The use of one fixed domain for the long range is essential. A separate exceptional set for each dyadic interval **in $J$** would give no information on this exponentially spaced sequence.

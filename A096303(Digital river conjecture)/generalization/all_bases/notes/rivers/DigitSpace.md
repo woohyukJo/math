@@ -79,9 +79,9 @@ Here $S$ and $E$ are held fixed during the limit and the constant is independent
 This also works with one initial parameter uniform on a general interval of length $L$. Use full blocks of length $b^{\lfloor(\log_b L)/2\rfloor}$ and a remainder of negligible mass, incorporating their starting values into the constants.
 
 **Joint version.** If a segment in Section 1 has length $j$, the limiting upper probability of **any prescribed tuple** of its residues modulo $S$ is
-$
+$$
  O_{b,A,B}((1+h)S^{-j}). \tag{8}
-$
+$$
 Select $j$ variable columns with a nonsingular minor on the segment. Expose the other variables and all digits of the selected variables above the cut. The remaining $j$ lower parts are independent uniform residues. Guess the high quotients as before at bounded cost. The feedback below the cut for the first row of the segment has $O(1+h)$ possibilities. For a prescribed tuple, (3) fixes the change in that feedback at every subsequent row, since each added digit sum below the cut is now specified. Thus each guess and each first feedback give one linear system modulo $S$. For the selected minor of determinant $\Delta\ne0$, multiplication by its adjugate bounds the number of solutions by $|\Delta|^j$, independently of $S$. All possible minors come from a finite list. If the segment starts at the first row of the system, there is no first feedback and the factor $1+h$ can be omitted.
 
 ## 4. Application to a witness formula

@@ -67,9 +67,9 @@ $$
                        v(T_i)\ge\rho P-1 .                          \tag{5}
 $$
 For the lower bound apply [GrowthEquivalence, (2)](../comparison/GrowthEquivalence.md) with spatial exponent $h-1$ and clock exponent $h+l$. Since $l\ge i_0$, the required separation of exponents holds. A height at most $Q-h^3$ would give peak at most $Q+O_b(h)$ on the entire remaining unheld path. The upper bound follows from (4). Thus (5) proves the at-most-once assertion, including the possible first bad index $i_0$. Since the earlier arrival cannot have occurred with negative depth, (3) and (5) give
-$
+$$
            P-1-qQ-2b < x_{i_0}< P-1-Q+h^3 .
-$
+$$
 
 For the last interval put
 $$

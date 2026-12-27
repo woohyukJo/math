@@ -54,9 +54,9 @@ $$
  d\equiv A+1\pmod D . \tag{4}
 $$
 The drift stays between $H$ and $3H$, since the total principal loss is at most $(2H+D)/4$. The total number of blocks is $O_b(B)=o(P)$, and the sum of the drift and $D$ times the exponent at any stage is $P+O_b(a+B)$. All entries are below $2P$. To place the string as in [CommonSpacing, Section 3](CommonSpacing.md), take the first multiple of $b^{K}$ above $M$, with $K=h-\lfloor H/(8D)\rfloor$. Its enclosing prefix has effective drift below $H/4$. At the last block of exponent $k_f$ the required extra prefix weight is positive and at most $d_f$, so a prefix ending in a nonzero digit fits since
-$
+$$
  k_f+d_f/D+2\le P/D+o(P)<h/2.
-$
+$$
 Reverse the successive carries by the rule $V_{\mathrm{prev}}=V b^\tau-1$ on prefixes. The first block has a preceding prefix of weight one less, so all starts enter the domain defining the first image. The entire placement fits (1).
 
 For each initial pair on a common label retain an obligation until treated. At each trial choose an untreated pair with matching entrance phases or gap at least $200bB_1H$, if one exists. Equal offsets already give a meeting and can be marked treated without a trial. The phase of an entrance uses the new drift, fixed modulo $D$ before the choice. The label propagates since $b^k+A\equiv d\bmod m$. When no eligible pair is left, take one final principal trial, with any allowed drift, and partition each label by phase at that final entrance. Within a part, nonmeeting pairs must already have been treated, since none with equal entrance phases was left. It suffices to prove the required estimates when treating an eligible pair. Always propagate all offsets through the selected block by ordinary iteration, regardless of which obligations have been marked.
