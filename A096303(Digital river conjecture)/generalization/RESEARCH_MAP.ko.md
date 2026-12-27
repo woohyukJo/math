@@ -638,6 +638,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 
 [두 가지 시간 눈금으로 얻는 상계](all_bases/notes/comparison/UpperBoost.md)와 [통과 시간의 양쪽 추정](all_bases/notes/comparison/HigherSpeed.md)으로 배수까지 정해진다. 시계 0에서 $x/P=u$로 출발하고 $u$가 1에서 떨어져 있을 때, $a\log b/b^2\to c>0$이면 높이 $P$의 첫 통과 시각은 $(1-u)e^{-c}P/b+o(P/b)$다. $a/b^2\to\alpha\in(0,1)$이면 $P/b$에 대한 시간 비율은 $b^{-\alpha+o(1)}$이다. 두 결과 모두 각 진법에서 차수를 먼저 충분히 크게 잡는다. [검산](all_bases/notes/comparison/verify_higher_speed.py)은 공간과 시간의 분할 깊이를 바꿀 때의 가중치와 계수 변화를 확인한다.
 
+[속도 $b$ 근처의 오차](all_bases/notes/comparison/TightSpeed.md)를 더 줄였다. $a=O(b)$일 때 위상을 지정하지 않아도 길이 $t$인 부분 구간의 증가량은 $(1+O_k(\log b/b))bt+3P/b^k+o_h(P)$ 이하다. $k$는 임의의 고정 양의 정수다. $a/b\to\infty$, $\limsup a/b^2<1$이면 $\log((1-u)P/(bT))\sim a\log b/b^2$라서, 기존 통과 시간의 비가 1로 수렴하는 영역에서도 처음 줄어드는 양을 얻는다. [검산](all_bases/notes/comparison/verify_tight_speed.py)은 순증가량이 작을 때 앞으로 가는 걸음 수와 접두부 계산을 확인한다.
+
 [지연을 줄이는 작은 자리올림](all_bases/notes/comparison/ShorterShifts.md)은 기존의 $U\mapsto U/b$ 대신 한 자리 배수인 $U=k b^p$를 사용한다. 매번 2배에서 32배 사이로 지연을 줄이면 고정 배수의 속도로도 충분하다. 한 단계에 필요한 자리올림 차수는 $O(b/\log b)$가 된다.
 
 [지연 복구의 경계](all_bases/notes/comparison/LagThreshold.md)는 계수 $A$에서 $\alpha=A/b-\Xi$가 0과 1 사이의 양 끝에서 떨어져 있을 때, 마감 기록이 차수에 무관하게 유계인 초기 허용폭의 비율이 $\alpha^b e^{o(b)}$임을 보인다. 두 자리로 시계 이동량을 정해 복구하고 반대쪽에서는 지연이 매 구간 끝에 같은 크기로 남음을 보인다. [같은 크기에서의 합류](all_bases/notes/comparison/OneGapSynchronization.md)는 지연을 풀고 만나는 시각이 다섯 번째 절단점 이내임을 준다. 반면 서로 다른 크기에서는 같은 위상에도 $b/\log b$ 차수의 서로 다른 마감값을 만들 수 있다. 이 하계는 임의의 초기 입력에 관한 것으로 실제 강에서 그만큼 살아남는다는 결론은 없다. [경계 검산](all_bases/notes/comparison/verify_lag_threshold.py)과 [합류 검산](all_bases/notes/comparison/verify_one_gap_sync.py)은 이동식과 음수 쪽 복구를 확인한다.
