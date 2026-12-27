@@ -65,6 +65,8 @@ $$
  R_d(H')<b^{m_0+4(d+\lceil D/2\rceil+3)_+},\qquad
          m_0=\max(20,\lceil\log_b(3bH'+1)\rceil).                   \tag{5}
 $$
+For the unrestricted reverse envelope this bound may be proved on actual upper paths with restarts. In fact from a floor, at each step every nonnegative height up to the envelope is attainable. This follows by choosing a maximizing input below the previous ceiling and then lowering the new output, or by restarting. Hence bounding every such path bounds the envelope as well.
+
 Indeed the starting bound at $d\le-\lceil D/2\rceil-3$ follows from [SpeedB, Section 1](SpeedB.md). Suppose all coefficients through $d-1$ have bound $<b^m$. At $d$ induct on the depth $l$ of the descending clock list below $b^l$, allowing segments. Through $l\le m+2$, [ExactLiftOneMore, (9)](ExactLiftOneMore.md) gives $O(H'+b^{m+3})<b^{m+4}$. For $l>m+2$, every nonfinal child has coefficient at most $d-1$ by removing its positive clock prefix. An inherited height $r<b^m$ at the left endpoint of a child cannot violate this bound before returning to the floor, stopping, or restarting. Indeed, with $u$ increasing from zero by clock complementation in that child, the complement $y=b^m-1-r$ obeys
 $$
                   y'\ge F(y)+D(l-1-m)-d'-s(u),

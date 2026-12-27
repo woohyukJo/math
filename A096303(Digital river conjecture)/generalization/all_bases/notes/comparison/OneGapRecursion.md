@@ -38,11 +38,11 @@ Use $J=\lfloor b\omega/100\rfloor$ from that note. For (1), test the successive 
 $$
                          V=Q,bQ,\ldots,R .
 $$
-At a test let $d=b-1$ for $V<b^{N-1}$ and $d=b-2$ for $V=R$. In the first case the end time is $bV$, and in the second it is $(b-1)R$. If $X(V)\le JV/b$, the following are the only choices:
+At a test let $d=b-1$ for $V<b^{N-1}$ and $d=b-2$ for $V=R$. In the first case the end time is $bV$, and in the second it is $(b-1)R$. Under $X(V)\le JV/b$ we have the dichotomy
 $$
  \begin{array}{ll}
- \text{small:}& X((d+1)V)\le (3+3\Delta)V+O_b(N),\\
- \text{continuing:}&X((d+1)V)=dV+O_b(N),
+ \text{small}& X((d+1)V)\le (3+3\Delta)V+O_b(N),\\
+ \text{continuing}&X((d+1)V)=dV+O_b(N),
                   \quad\text{fixed by the deadline tag}.
  \end{array}                                                        \tag{4}
 $$

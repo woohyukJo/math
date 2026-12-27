@@ -30,7 +30,7 @@ Use $A'=A-1$ and a nonnegative upper comparison
 $$
                   x'\le F(x)+A'-s(i),\qquad 0\le i<Q,               \tag{3}
 $$
-with the prescribed cycle in doubling order. An entry is allowed at any clock in the period. We claim that the following upper bounds hold for the **whole peak** through the deadline:
+with the prescribed cycle in doubling order. An entry is allowed at any clock in the period. We bound the peak through the deadline in terms of the entry height.
 $$
 \begin{array}{c|c}
  \text{entry bound}&\text{peak bound}\\ \hline

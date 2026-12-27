@@ -429,6 +429,8 @@ $$
 
 [반복되는 이동량으로 구간 줄이기](all_bases/notes/rivers/RepeatedTranslations.md)는 자릿수 합 때문에 $T_{bj}=T_j$가 강제될 때 인접한 두 걸음에 서로 반대인 이동량을 넣는 방법이다. [연속된 차수에서의 합류](all_bases/notes/rivers/ThickBridges.md)는 같은 조기 통과 목록을 합칠 수 있는 차수들이 임의로 긴 연속 구간을 이룸을 보인다. 시작 차수 $H$에서 확보한 길이는 $\gg_b\log\log H/(\log\log\log H)^{42}$이다. 따라서 모든 입구가 그 목록에 도달하는 차수 사이의 간격이 유계이면 충분하다. 주기가 유계이고 진법이 충분히 클 때 반례가 있다면 두 예외 기록 목록의 합이 이 길이에 비례하는 수준까지 커지는 차수가 무한히 많다. 이 성장을 배제하는 일은 남았다. [검산](all_bases/notes/rivers/verify_thick_bridges.py)은 반복 항의 배치와 위상, 구간의 손실 합을 확인하고 작은 실험에서 마지막 자리올림보다 폭이 좁아지는 경우를 별도로 센다.
 
+[연속 구간의 자리올림 합](all_bases/notes/rivers/CarryCost.md)은 앞부분에서 일일이 지정하는 이동량을 자릿수 합 하나로 대체한다. 길이 $Y$인 마지막 구간마다 자리올림 개수의 합을 아래에서 제어해 초깃값의 범위를 줄인다. 그 결과 시작 차수 $H$에 대해 적어도 $\exp((\log\log H)^{1/2-\xi})$개의 연속된 차수에서 같은 표를 합칠 수 있다. $\xi>0$은 임의로 작게 고정할 수 있다. 앞의 반례에 필요한 기록 수 하한도 함께 커진다. [검산](all_bases/notes/rivers/verify_carry_cost.py)은 자리올림 합과 음수 좌표에서의 이동식을 확인한다.
+
 [중간 시차를 고르는 방법](all_bases/notes/rivers/IntermediateLag.md)은 두 통과의 앞선 시각 차이가 $q$일 때, 위상과 맞는 $1\le k<q$를 지정하면 자연밀도 1의 높이에서 실제로 그 시차로 두 궤도를 합칠 수 있음을 보인다. 같은 높이에서 여러 쌍을 시험할 수 있으나 필요한 이동량은 쌍에 따라 다르다. 이동량을 선택할 때 이미 쓴 합들과 그 뒤의 합들을 구분하기 위해, 지정한 합 하나만 바꾸는 자릿수 쌍을 마련한다. [정수 검산](all_bases/notes/rivers/verify_intermediate_lag.py)은 이 변화와 실제 시차의 합동식을 확인한다.
 
 [허용 시차와 출구 개수의 관계](all_bases/notes/rivers/RankIntervals.md)는 쌍마다 다른 이동량을 고를 때 생기는 문제를 다룬다. 먼저 이동량 선택에 앞서 모든 후보가 들어갈 수 있는 공통 출구 집합을 정한다. 그 뒤 두 후보를 합칠 때마다 일정 범위에서 보존되는 출구 개수와 모순이 생긴다. 이로부터 **허용 높이의 하밀도가 양수**이고 마지막 계수 $C$의 서로 다른 통과 시각이 충분히 떨어져 있으면 합류한다. 예를 들어 순환 길이가 $\ell$일 때 최소 시각 차이가 $\ell(1+1/2+\cdots+1/(\ell-1))$보다 크면 된다. 높이의 밀도와 시각 간격은 각각 조건으로 남아 있다. [정수·유리수 검산](all_bases/notes/rivers/verify_rank_intervals.py)은 시차 분수와 공통 출구 집합을 확인한다.
@@ -615,6 +617,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 [지연 복구의 경계](all_bases/notes/comparison/LagThreshold.md)는 계수 $A$에서 $\alpha=A/b-\Xi$가 0과 1 사이의 양 끝에서 떨어져 있을 때, 마감 기록이 차수에 무관하게 유계인 초기 허용폭의 비율이 $\alpha^b e^{o(b)}$임을 보인다. 두 자리로 시계 이동량을 정해 복구하고 반대쪽에서는 지연이 매 구간 끝에 같은 크기로 남음을 보인다. [같은 크기에서의 합류](all_bases/notes/comparison/OneGapSynchronization.md)는 지연을 풀고 만나는 시각이 다섯 번째 절단점 이내임을 준다. 반면 서로 다른 크기에서는 같은 위상에도 $b/\log b$ 차수의 서로 다른 마감값을 만들 수 있다. 이 하계는 임의의 초기 입력에 관한 것으로 실제 강에서 그만큼 살아남는다는 결론은 없다. [경계 검산](all_bases/notes/comparison/verify_lag_threshold.py)과 [합류 검산](all_bases/notes/comparison/verify_one_gap_sync.py)은 이동식과 음수 쪽 복구를 확인한다.
 
 [지연이 풀린 뒤의 재귀식](all_bases/notes/comparison/OneGapRecursion.md)은 다음 절단점까지 높게 남은 경로를 처음 성공하는 거듭제곱으로 분류한다. 밀도 1의 차수에서 성공 직후 임의의 고정 횟수만큼 결손 크기가 $1/b$씩 줄어든다. 이웃한 규모의 합류 여부는 위상당 한 번의 비교로 판정된다. 다만 모든 위상이 이웃 규모와 곧장 합쳐진다면 다음 차수에서는 같은 판정이 모두 실패한다. [검산](all_bases/notes/comparison/verify_one_gap_recursion.py)은 차수 변경과 이웃한 두 시계의 연결을 확인한다.
+
+[특수 차수의 반사 항등식](all_bases/notes/comparison/OneGapSparse.md)은 $h=b^L+L+1$일 때 음수 입력 $x$와 양의 입력 $Db^L+x$의 다음 값이 일치하는 범위를 준다. 이 차수들에서 연속한 두 검사 위상의 기록이 모두 미달이면 둘째 검사까지는 반드시 성공한다. 여기서 밀도 1은 $L$에 관한 것이며, 전체 차수 $h$에 대한 밀도 1과 구별한다. [검산](all_bases/notes/comparison/verify_one_gap_sparse.py)은 반사와 움직이는 접두부, 공통 역상을 확인한다.
 
 [속도 임계값 위의 부호 점화식](all_bases/notes/comparison/SignedFront.md)은 $\Xi<a/b<1+\Xi$의 양 끝에서 고정된 여유가 있으면 마감 시각의 미달량이 유계임을 보인다. 아래쪽에서는 한 위상마다 하나의 미달값, 중간에서는 두 상태 계산, 위쪽에서는 한 위상마다 하나의 이른 기록을 얻는다. 구간 사이에 남긴 좁은 범위는 기록을 분류하지 않아도 지나갈 수 있다.
 
