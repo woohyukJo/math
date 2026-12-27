@@ -663,6 +663,10 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 
 [시계의 첫 자릿수를 남긴 하계](all_bases/notes/comparison/HarmonicBound.md)와 [조화수 통과 시간](all_bases/notes/comparison/HarmonicPassage.md)은 앞선 지수로 구별되지 않는 $b/\log b$ 크기의 변화를 다룬다. $K=(\Xi+\Lambda)b/\log b$, $x=(a-a_0+b\theta)/K$라 하자. 위의 분포 조건과 $a\ge C$ 아래, $x$가 유계이고 1에서 떨어져 있을 때 $x<1$이면 $T/P\to1$이고, $x>1$이면 $H_k\le x\le H_{k+1}$에서 $T/(KQ)=(1+H_k-x)/k+o(1)$이다. $x=1$로 접근하는 경우의 양쪽 추정은 남아 있다. [유리수 검산](all_bases/notes/comparison/verify_harmonic_passage.py)은 구간 경계와 정수 시계 반올림을 확인한다.
 
+[한 주기에서 얻는 여유](all_bases/notes/comparison/LagGain.md)는 분포가 0에 집중될 때 적용된다. 위치가 처음 0에 도달한 시각을 $c$, 그때까지 이동한 거리를 $w$라 하자. 처음 위치를 조금 내린 다음 $c$에서 속도 $w/c$의 짧은 구간을 끼운다. 이렇게 해도 한 주기에 한 단위를 넘을 수 없다면 다음 단계의 속도 부족분이 얼마나 커지는지 계산할 수 있다. 이 양자택일로 $O((\log\log b)^3)$단계 안에 경계를 $\beta=\Xi+\Lambda$에 비례하는 오차로 판정한다.
+
+[속도 $b$의 상대 오차 추정](all_bases/notes/comparison/RelativeSpeedB.md)으로 이 결과를 정수 비교에 옮기면 [조화수 통과 법칙](all_bases/notes/comparison/UniformHarmonic.md)과 동시 허용량의 상수 $2/3$에서 분포 조건을 없앨 수 있다. **모든 비영 순환**에 적용되고 $b/(\log b)^3\ll K\le2b/(3\log b)$이다. 여전히 $x\to1$에서는 두 시간 척도 사이에 차이가 있다. [유한 검산](all_bases/notes/comparison/verify_lag_gain.py)은 시간 삽입, 부족분의 증가, 자릿수 분리와 회복 시간의 부등식을 다룬다.
+
 [속도 $b$의 임의의 고정 배수](all_bases/notes/comparison/WeightedBoost.md)는 순환과 무관한 하계 비교를 다룬다. 고정된 $M>1$에 대해 충분히 큰 $b$에서 계수가 $C_M b^2/\log b$ 이상이면 $b^h$까지 $b^{h-1}/M$ 안에 도달한다. 한 주기 안에서 이동한 거리를 여러 자리의 자릿수 합으로 가중해 세고, 주기를 세분할 때의 오차를 계수의 변화로 상쇄한다. [검산](all_bases/notes/comparison/verify_weighted_boost.py)은 부호가 있는 좌표 변환, 가중치와 그 미분의 항등식, 어긋난 자리의 개수 계산을 확인한다.
 
 [두 가지 시간 눈금으로 얻는 상계](all_bases/notes/comparison/UpperBoost.md)와 [통과 시간의 양쪽 추정](all_bases/notes/comparison/HigherSpeed.md)으로 배수까지 정해진다. 시계 0에서 $x/P=u$로 출발하고 $u$가 1에서 떨어져 있을 때, $a\log b/b^2\to c>0$이면 높이 $P$의 첫 통과 시각은 $(1-u)e^{-c}P/b+o(P/b)$다. $a/b^2\to\alpha\in(0,1)$이면 $P/b$에 대한 시간 비율은 $b^{-\alpha+o(1)}$이다. 두 결과 모두 각 진법에서 차수를 먼저 충분히 크게 잡는다. [검산](all_bases/notes/comparison/verify_higher_speed.py)은 공간과 시간의 분할 깊이를 바꿀 때의 가중치와 계수 변화를 확인한다.
