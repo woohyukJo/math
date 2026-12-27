@@ -49,6 +49,17 @@ def rules(b, rng, stats):
         assert extra >= 0 and extra % D == 0
         assert (x-w+a-z+t-ap) % D == 0
         stats["translation"] += 1
+        # The finite mesh controls the deficit in position units.
+        # Recovery takes at most that many clocks for h >= 2*p0+6.
+        p0 = rng.randint(2, 14)
+        h1 = 2*p0+6+rng.randrange(5)
+        Q1, R1, B = b**(h1-1), b**(h1-2), b**p0
+        assert R1+30+B < Q1
+        for k in (1, b, rng.randint(1, b-1)):
+            for gap, delay in ((B, B-1), (rng.randint(1, B), rng.randrange(B))):
+                gain = digits(k*Q1-gap, b)-digits(k*R1+delay, b)
+                assert gain >= D*(h1-1-2*p0)-1 >= 1
+                stats["finite mesh recovery"] += 1
         z = rng.randrange((v+1)*R)
         Y = i*Q+(b-v-1)*R
         t = rng.randrange(R)
