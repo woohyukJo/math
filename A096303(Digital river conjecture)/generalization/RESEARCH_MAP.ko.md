@@ -544,6 +544,8 @@ $$
 
 [예외 위치의 상대오차](all_bases/notes/rivers/RelativeFront.md)는 $\log_b q$가 1에 가까울 때도 시작 깊이의 비율을 $(\Xi+\Lambda+o(1))(1-\log_b q)$로 좁힌다. 계수 구간의 아래쪽 여유를 $(\log b)^{-5/12}$로 줄이고, 위쪽에는 작은 상수를 고정해 두었다. 이 추정은 필요한 네 번째와 세 번째 블록에서 모든 순환 길이에 적용된다. 조건은 음의 안정 순환에서 원점까지의 평균 원주 거리가 0에서 떨어져 있는 것이다.
 
+[조화수 경계와 예외 구간](all_bases/notes/rivers/HarmonicRuns.md)은 $K=(\Xi+\Lambda)b/\log b$일 때, 계수의 증가량·초기 깊이·통과 시각을 같은 수의 칸으로 제한하는 검사에서 경계가 $(2/3+o(1))K$임을 보인다. 극한 경로가 속도 1의 직선을 넘어서는 첫 계수 증가량은 $(1+o(1))K$다. 예외 블록 $j$의 첫 반복 전 시각 $uQ$에서 $z=(j-u)/K$가 0과 1 사이의 양 끝에서 떨어져 있으면 깊이를 $KQ$로 나눈 값은 $1+H_k-(k+1)z+o(1)$이다. 여기서 $1/(k+1)\le z\le1/k$이고 $H_k$는 조화수다. 같은 강에서 연속한 두 칸의 정수 단위 차이까지 결정하는 정밀도는 아니다.
+
 [모든 큰 진법의 합류류 수](all_bases/notes/rivers/AllRadixCount.md)는 위 추정으로 **진법을 가리지 않고 $\sup_e N_e\le(1+o(1))m$** 을 얻는다. 고정한 $0<\gamma<1$에 대해 $e\le k^\gamma$인 전체 첫 출구 수도 충분히 큰 $k$에서 같은 상계를 갖는다. 순환마다 필요한 조건을 만족하지 않는 부분은 전체 위상 중 차지하는 비율과 알려진 거친 상계를 함께 사용해 처리한다. $m$은 $b-1$의 홀수 부분이다. 목표인 두 배 순환의 개수와는 여전히 차이가 있다. [검산](all_bases/notes/rivers/verify_relative_front.py)은 오차의 크기와 중심이 달라지는 구간의 개수 계산을 점검한다.
 
 [위상 수를 넘는 부분의 상계](all_bases/notes/rivers/LogarithmicCount.md)는 복구에 필요한 자리 수를 줄인 결과를 이전 기록의 개수에 적용한다. 각 라벨에서 합류류 수가 순환 길이 $\ell$을 초과하는 양만 더해도 모든 큰 진법에서 $o(m/\log b)$이다. 충분히 높은 첫 출구의 개수에도 같은 결론이 적용된다. 특히 순환 길이가 상수배의 $(\log b)^{1/5}$ 이하이면 두 개수 모두 $\ell$ 이하이다. 정수 상계가 적용되는 순환 길이가 진법과 함께 커진다.
@@ -615,6 +617,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 [두 속도 사이의 통과 시간 상계](all_bases/notes/comparison/Interpolation.md)는 $\beta=\Xi+\Lambda$가 0에서 떨어져 있을 때 계수 $a/b$가 $-\Lambda$와 $\Xi$ 사이인 경우를 다룬다. 목표 $P=b^h$까지의 시간은 $Q=P/b$를 단위로 하면 지수 $(\Xi-a/b)/\beta$에 임의의 고정 양수를 더한 거듭제곱 이내다. 한 주기의 잔여 시간에는 속도 1로 다음 구간의 일부를 지나고, 시계의 자리올림 직후 속도 $b$로 나머지를 지나면 매 주기 한 칸을 더 확보한다. [정수 검사](all_bases/notes/comparison/verify_interpolation.py)는 두 종류의 대기식과 정수 시간 배분을 다룬다. 속도 $b$의 기존 노트에서 목표의 앞자리 계수가 $b$일 때 마지막 자릿수 차이에 $b-1$이 더해지는 항도 바로잡았다.
 
 [통과 시간의 지수와 예외 궤도의 위치](all_bases/notes/comparison/PassageExponent.md)는 $\int\|x\|\,d\mu_b$가 0에서 떨어져 있을 때 반대 부등식까지 보인다. 시작 비율 $\theta$가 1과 떨어져 있고 $a/b+\theta$가 두 임계값 $-\Lambda,\Xi$ 사이에서 양 끝과 떨어져 있으면 첫 도달 시각 $T$는 $\log_b(T/Q)=(\Xi-a/b-\theta)/(\Xi+\Lambda)+o(1)$을 만족한다. 예외 블록의 경우 $q=j+C-c_r$라 두면 시작 깊이는 $w/P=(\Xi+\Lambda)(1-\log_b q)+o(1)$이다. 이전 위치 추정에 있던 최대공약수 조건은 없어졌다. 다만 $\log_b q$가 1로 가면 중심도 0으로 가므로 위치 추정만으로 개수 상계를 결론 내릴 수는 없다.
+
+[시계의 첫 자릿수를 남긴 하계](all_bases/notes/comparison/HarmonicBound.md)와 [조화수 통과 시간](all_bases/notes/comparison/HarmonicPassage.md)은 앞선 지수로 구별되지 않는 $b/\log b$ 크기의 변화를 다룬다. $K=(\Xi+\Lambda)b/\log b$, $x=(a-a_0+b\theta)/K$라 하자. 위의 분포 조건과 $a\ge C$ 아래, $x$가 유계이고 1에서 떨어져 있을 때 $x<1$이면 $T/P\to1$이고, $x>1$이면 $H_k\le x\le H_{k+1}$에서 $T/(KQ)=(1+H_k-x)/k+o(1)$이다. $x=1$로 접근하는 경우의 양쪽 추정은 남아 있다. [유리수 검산](all_bases/notes/comparison/verify_harmonic_passage.py)은 구간 경계와 정수 시계 반올림을 확인한다.
 
 [속도 $b$의 임의의 고정 배수](all_bases/notes/comparison/WeightedBoost.md)는 순환과 무관한 하계 비교를 다룬다. 고정된 $M>1$에 대해 충분히 큰 $b$에서 계수가 $C_M b^2/\log b$ 이상이면 $b^h$까지 $b^{h-1}/M$ 안에 도달한다. 한 주기 안에서 이동한 거리를 여러 자리의 자릿수 합으로 가중해 세고, 주기를 세분할 때의 오차를 계수의 변화로 상쇄한다. [검산](all_bases/notes/comparison/verify_weighted_boost.py)은 부호가 있는 좌표 변환, 가중치와 그 미분의 항등식, 어긋난 자리의 개수 계산을 확인한다.
 
