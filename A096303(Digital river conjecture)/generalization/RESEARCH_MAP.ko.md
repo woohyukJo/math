@@ -10,6 +10,8 @@
 
 [모든 큰 진법의 합류류 상계](all_bases/notes/rivers/PeriodBound.md)에 대한 손증명 후보를 얻었다. $b-1$의 홀수 부분을 $m$이라 하면 모든 이동량에서 전체 합류류는 $m$개 이하다. [조기 통과표의 동시 성립](all_bases/notes/rivers/DenseTables.md)으로 길이 $\ell$인 순환의 합류류 수를 $\ell$의 약수인 제약 최소 순위 $r_*$ 이하로 제한했다. $s=(\log\log b/\log b)^{1/3}$이면 $e\le k^{1-s}$일 때 첫 출구도 전체 $m$개 이하다. 남은 목표는 각 순환마다 합류류가 하나임을 보이는 것이다.
 
+[라벨 수의 분포](all_bases/notes/rivers/LabelCounts.md)는 [아르틴 원시근 정리의 밀도 공식](https://github.com/markprizmic1-source/artin-lean/blob/2d3fe54851211576235cba6c82e85b45a2ba8dda/Solution.lean#L34-L39)으로 $X$ 이하에서 라벨이 정확히 두 개인 진법이 $2\mathfrak A X/\log X$개에 점근함을 보인다. $\mathfrak A$는 아르틴 상수다. [데데킨트 제타 함수의 영점 정리](https://math.mit.edu/~drew/erh/)를 쓰면 거의 모든 진법에서 라벨 수의 자연로그는 $(\log\log b)(\log\log\log b)$에 점근한다. 라벨 수는 실제 합류류 수의 하한이며 일반 추측이 참일 때 둘이 일치한다. [검산](all_bases/notes/rivers/verify_label_counts.py)은 순환을 직접 따라가 약수 합 공식과 대조한다.
+
 지금 남은 문제를 따라가려면 다음 세 결과가 중요하다.
 
 - [첫 단위 속도 계수의 유한 구간](all_bases/notes/comparison/FiniteUnitBracket.md)과 [기록표 확정 절차](all_bases/notes/comparison/TerminalTables.md)는 큰 진법에서 정수 계수 후보를 세 개로 줄이고 그보다 높은 구간에서 위상별 표를 계산한다. 실제 첫 계수의 [하한](all_bases/notes/comparison/UnitTrials.md)은 두 번 이내로 올라가지만 마지막 변경은 미리 알 수 없다.
@@ -604,6 +606,8 @@ $$
 [여러 입구의 공통 색칠](all_bases/notes/rivers/SharedColors.md)은 자연 출구의 지수 범위를 $k\le b^{a^q}$로 잡고, 큰 정수 $q$에서 안정되는 순위를 $r^\dagger$라 쓴다. $N_e(\mathcal R)\le r_*\le r^\dagger\le\ell$이며 $r^\dagger\mid\ell$이다. 같은 이동량에서 여러 입구의 대표들을 함께 색칠해야 하므로, 앞 입구와 뒷입구에서 따로 성립할 수 있는 색칠도 배제할 수 있다. $n$이 커지는 한 수열에서 $p\le n$ 중 $o(n)$개를 빼면 가능한 모든 국소 시험에 같은 타일을 쓴다. [검산](all_bases/notes/rivers/verify_shared_colors.py)은 복제와 색칠 조건을 검사한다.
 
 [원분다항식과 위상차](all_bases/notes/rivers/CyclotomicRanks.md)는 [Hu 외의 12월 22일 논문](https://arxiv.org/html/2609.14026v2)과 [Prajapati의 독립 증명](https://arxiv.org/html/2609.22280v1)에 나오는 코븐–마이어로위츠 조건 T2를 각 색의 타일링 보완집합에 적용한다. 한 소수의 서로 다른 거듭제곱을 가법 차수로 가진 위상차가 각각 양의 하밀도로 합쳐지면 그 개수만큼 $r^\dagger$의 상계에서 해당 소인수를 뺀다. 예컨대 주기 12에서는 차이 6, 3, 4가 충분하다. [타일링 검산](all_bases/notes/rivers/verify_cyclotomic_ranks.py)은 합류 시험에 필요한 원분 조건을 확인한다. 필요한 차수들이 실제로 충분히 자주 나오는지는 미해결이다.
+
+[관측한 나머지와 위상 정보](all_bases/notes/rivers/PhaseProbes.md)는 법 $d$만 알고 색을 맞힐 수 있는 최대 비율을 정한다. 절반을 넘기려면 타일에 지정된 모든 소수 거듭제곱이 $d$를 나누어야 한다. [산술 텐서 기하학의 부록 A](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L6991-L7044)를 적용하면 여러 법에서의 관측을 둘로 자른 행렬의 계수는 양쪽 최소공배수의 최대공약수다. 동기화된 위상 회전만 쓸 때는 이 값이 항상 $\ell$이므로 위상을 구분하는 정보가 그대로 보존된다. [검산](all_bases/notes/rivers/verify_phase_probes.py)은 유한 타일과 서로 다른 체에서의 행렬 계수를 비교한다.
 
 [조기 통과표의 위상 순서](all_bases/notes/rivers/TableRows.md)에서는 $C+1$ 블록의 중간에서 행을 시작한다. $C$ 블록을 나올 때까지 정확히 $2P+1-\lceil P/5\rceil-j$걸음이므로 입력의 위상차가 보존된다. 다음 자리올림에서 한 걸음이 달라지는 위상을 읽으면 이 변화를 두 입구의 공통 색칠에 대입할 수 있다. [유한 예시](all_bases/notes/rivers/verify_table_rows.py)는 두 종류의 입구와 위상 순서를 검사한다.
 
