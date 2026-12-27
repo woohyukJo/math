@@ -500,6 +500,8 @@ $$
 
 [한 단위의 유한 증서](all_bases/notes/comparison/OneGapTest.md)는 임의의 음이 아닌 $D$의 배수를 더할 수 있는 부호 비교가 언제나 마감 시각에 유계 오차로 도달하는지를 다룬다. 각 위상과 시계마다 도달 가능한 최솟값 한 개를 갱신한다. 특정 꼴의 한 차수에서 검사가 통과하는 것이 이 강한 명제와 동치이고, 더 작은 차수의 지연 검사도 충분하다. 모든 순환에서 통과한다는 결론이나 실패를 유한하게 판정하는 절차는 얻지 않았다. [검산](all_bases/notes/comparison/verify_one_gap_test.py)은 작은 도달집합의 전수 계산과 최솟값 갱신을 비교한다.
 
+[첫 단위 속도 계수의 유한 구간](all_bases/notes/comparison/FiniteUnitBracket.md)은 충분히 큰 진법에서 최소 회전 궤도마다 상계 비교를 유한 차수에서 검사한다. 통과하는 첫 계수를 $d_r$라 하면 $d_r\le c_r\le d_r+2$이고 $d_{r-1}\le d_r+1$이다. 어떤 위상에서든 한 번의 근접 통과를 얻으면 [두 단위 위에서 추적](all_bases/notes/comparison/FiniteTracking.md)해 부호 비교의 마감 결손을 제한할 수 있다. 검사에 쓰는 시계 수는 $b^{o(b)}$로, 작은 계산이라는 보장은 없다. 연속 예외에서 두 번째 층이 필요하려면 $c_r=d_r$가 필수이고, $c_r=d_r+2$이면 그 궤도는 예외에 쓸 수 없다. [정수 검산](all_bases/notes/comparison/verify_finite_unit_bracket.py)은 유한 상계 갱신을 전수 도달집합과 비교하고 두 단위 추적의 이동식을 확인한다.
+
 [전체 합류류 수 상계](all_bases/notes/rivers/LogStarBound.md)는 충분히 큰 모든 진법에서 별도 통과 가정 없이
 $$
                     R_b(e;X)\ll_b 1+\log(2+e+\log_b^* X)
