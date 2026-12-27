@@ -573,6 +573,8 @@ $$
 
 [접두부를 통한 합류](all_bases/notes/comparison/PrefixCapture.md)와 [선형 간격 정리](all_bases/notes/comparison/LinearDeficits.md)는 더 작은 결손은 직접 분리한다. 도달 기록에 크기 0, 미도달 기록에 그 결손을 부여하면, 같은 마감 위상에서 크기가 $\kappa_b n^2/\log n$ 이하인 두 기록은 같거나 크기 차가 $\kappa_b n$ 이상이다. 특히 서로 다른 선행 시간을 포함한 모든 도달과 $\kappa_b n$ 미만의 결손을 합쳐도 위상당 하나 이하다. 이 결과는 어떤 시작 시각에도 적용되지만, 그런 기록이 존재한다는 증명은 따로 필요하다. [접두부](all_bases/notes/comparison/verify_prefix_capture.py)와 [해제 시각](all_bases/notes/comparison/verify_linear_deficits.py)의 정수 계산을 검산했다.
 
+[두 결손의 동시 해제](all_bases/notes/comparison/SimultaneousRelease.md)에서는 두 결손의 차가 작다는 가정 없이, 차수를 바꿔 둘을 같은 접두부 안에 넣는다. [정렬된 기록](all_bases/notes/comparison/AlignedRecords.md)은 이를 실제 궤도가 만드는 중첩된 기록 집합에 적용한다. $c_r+1$에서 한 경로라도 $x(t)=t+o((\log t)^2/\log\log t)$를 만족하면 그 궤도가 속한 회전 집합의 모든 위상에 고정 기록표가 생긴다. [추적 가능한 경로의 출발](all_bases/notes/comparison/TrackedLaunches.md)에서는 오차를 조금 더 제한해 전형적인 초기값까지 확장한다. 특히 첫 계수가 두 단위 차이로 중간값 없이 나뉜 경우, 모든 회전 집합이 활성이고 최솟값을 갖는 곳 하나에서만 이 추적 경로를 찾아도 제약 순위가 순환 길이보다 작아진다. **그 경로의 일반적 존재는 미해결**이다. [검산](all_bases/notes/comparison/verify_aligned_records.py)은 부호 해제·구간별 기록·차수 이동의 항등식을 대조한다.
+
 ### 하나의 이동량에서 여러 행을 합치는 구간
 
 [한 이동량의 선형 구간](all_bases/notes/rivers/LinearRows.md)은 충분히 큰 진법에서 $P=b^h$, $d=P-(b-1)h-A$로 놓는다. 각 행의 기준점 $iP$ 양쪽으로 폭이 $P$에 비례하는 구간을 잡고, 행 번호만큼 걸음 수를 보정한다. 그러면 이 구간들에 속하는 비영 라벨의 두 점은 보정한 위상이 같을 때 정해 둔 시각에 만난다. [두 번의 행 반복](all_bases/notes/rivers/WideLinearRows.md)을 이용하면 한쪽 폭을 $0.18P$ 이상으로 넓힐 수 있고, 순환 길이가 $b^{3/4}$ 이상이면 이 폭의 비율이 진법이 커질 때 1로 간다.
