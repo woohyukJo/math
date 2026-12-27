@@ -533,6 +533,8 @@ $$
 
 [첫 단위 속도 계수의 유한 구간](all_bases/notes/comparison/FiniteUnitBracket.md)은 충분히 큰 진법에서 최소 회전 궤도마다 상계 비교를 유한 차수에서 검사한다. 통과하는 첫 계수를 $d_r$라 하면 $d_r\le c_r\le d_r+2$이고 $d_{r-1}\le d_r+1$이다. 어떤 위상에서든 한 번의 근접 통과를 얻으면 [두 단위 위에서 추적](all_bases/notes/comparison/FiniteTracking.md)해 부호 비교의 마감 결손을 제한할 수 있다. 검사에 쓰는 시계 수는 $b^{o(b)}$로, 작은 계산이라는 보장은 없다. 연속 예외에서 두 번째 층이 필요하려면 $c_r=d_r$가 필수이고, $c_r=d_r+2$이면 그 궤도는 예외에 쓸 수 없다. [정수 검산](all_bases/notes/comparison/verify_finite_unit_bracket.py)은 유한 상계 갱신을 전수 도달집합과 비교하고 두 단위 추적의 이동식을 확인한다.
 
+[유한 차수에서 두 단계 손실을 합산](all_bases/notes/comparison/FiniteLayers.md)할 때는 실제 첫 단위 계수 대신 유한 하한 $d_r$를 쓴다. $d_r$의 기록이 뒤늦게 사라지는 차수는 따로 세므로, 마지막 삭제 시점을 몰라도 임의의 유한 구간에서 누적 손실에 상계를 줄 수 있다. 처음 남은 기록의 수와 추가 비용은 높이가 고정된 거듭제곱 탑으로 제어한다. [검산](all_bases/notes/comparison/verify_finite_layers.py)은 두 좌표와 부분함수 및 삭제 시점이 달라지는 유한합을 확인한다.
+
 [단위 속도 계수의 단계별 하한](all_bases/notes/comparison/UnitTrials.md)은 $d_r$에서 출발해 많아야 두 번 값을 올리며 결국 $c_r$가 된다. 직선 주위만 검사해도 된다는 사실과 한 번의 실패가 그 뒤의 모든 차수로 전파된다는 귀납을 함께 쓴다. 충분히 큰 각 진법에서 $c_r\le A$는 모든 단계의 하한이 $A$ 이하라는 전칭 검사와 동치이고, 진법을 고정하면 각 단계의 비용은 차수에 대해 다항식이다. 마지막 변경의 시점은 판정하지 못한다. 전체 합류 문제의 결정 가능성은 따르지 않는다. [구현과 검산](all_bases/notes/comparison/verify_unit_trials.py)은 작은 범위에서 직접 계산과 구간 재사용 결과를 대조한다.
 
 [종료가 보장되는 기록표 계산](all_bases/notes/comparison/TerminalTables.md)은 각 궤도의 유한 검사를 많아야 세 차수 더 진행해 $d_r\le p_r\le c_r$를 정한다. $p_r+2$부터 논증에서 정한 범위까지는 각 위상에 기록이 하나씩 남으면 계산을 멈춰도 된다. 극한 회전값을 미리 알지 않고도 모든 궤도가 동시에 조기 통과하는 계수 구간을 고를 수 있다. 주기 2에서는 계산한 두 선행 시간이 다르면 그 라벨의 합류가 따른다. 차이가 반드시 생긴다는 결론은 없다. [구현과 검산](all_bases/notes/comparison/verify_terminal_tables.py)은 음수 상태를 포함한 표를 두 번째 구간의 양수 좌표에서 계산한다. 작은 모형에서 부호식의 범위를 벗어나는 경우도 두 계산이 모두 거부하는지 확인한다.
