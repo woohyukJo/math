@@ -577,6 +577,8 @@ $$
 
 [한 자리를 제거하는 비교](all_bases/notes/rivers/GridDescent.md)에서는 음의 입력 구간을 한 자리 작은 눈금의 같은 구간에 옮긴다. 정수 격자에서 얻지 못하는 출력 수도 증가하지 않는다. 따라서 기존 평균 상계를 모든 충분히 큰 높이에서 쓸 수 있다. [경계 상태의 개수](all_bases/notes/rivers/SeparatingStates.md)는 이 방법이 바로 적용되지 않는 궤도가 작은 눈금의 서로 떨어진 네 위치를 지나야 한다는 점을 쓴다. 각 기록은 큰 눈금의 출력 최대 세 개에만 쓰일 수 있어 재귀의 계수가 $3/4$가 된다. 순환의 평균 거리 조건 아래에서 실제 블록 열의 전체 첫 출구 수도 모든 충분히 큰 높이에서 $o(K\ell)$이다. [검산](all_bases/notes/rivers/verify_grid_descent.py)은 두 단계 좌표 변환과 기록 수 계산을 다룬다.
 
+[상수가 높이에 가까울 때의 첫 출구](all_bases/notes/rivers/LinearDrifts.md)는 같은 순환 조건에서 $d\le k-(b+2)\log_b k$인 모든 상수에 대해 $b^{k-1}$ 미만의 시작점들이 $b^k$에서 만드는 첫 출구를 $\ell+o(\ell/\log b)$개로 제한한다. 이 범위는 $k^\gamma$보다 넓다. $\ell=O(\log b)$이면 정수 상계가 $\ell$이다. 이 상계가 실제 합류류 수와 같을 때에는 $P=b^h$마다 $P+Dh+O_b(1)$ 미만에서 뽑은 같은 대표들이 $P-Dh-O_b(1)$까지의 호환되는 상수 모두에서 영구히 분리돼야 한다. [검산](all_bases/notes/rivers/verify_linear_drifts.py)은 접두부 길이와 작은 첫 출구 집합을 점검한다.
+
 [같은 계수의 연속 비교](all_bases/notes/rivers/RepeatedCells.md)에서는 마감 때 높이 $B$를 빼고 같은 규칙을 다시 쓴다. 중간에서 오래 머문 뒤 비로소 위쪽으로 나가는 경로는 지나온 상태가 모두 다르다. $b/3$회 이상 반복하면 계수와 반복 길이를 합쳐서도 예외 쌍의 평균 개수는 $O(\ell/\log b)$다. [더 작은 눈금에서의 출구](all_bases/notes/rivers/HarmonicGrid.md)는 위의 조화수 구간과 입력 조건 아래 이 계산을 실제 강에 적용한다. 첫 출구는 마지막 반복의 시계가 정하는 이웃한 두 $Q=P/b$ 배수 근처에 모인다. 작은 눈금의 행 검사에 들지 않는 출구와 처음부터 분리 경계에 걸린 입력은 구별해야 한다. [검산](all_bases/notes/rivers/verify_repeated_cells.py)은 시계를 멈추지 않는 비교의 부호식과 실제 위치를 대조한다.
 
 [모든 큰 진법의 합류류 수](all_bases/notes/rivers/AllRadixCount.md)는 위 추정으로 **진법을 가리지 않고 $\sup_e N_e\le(1+o(1))m$** 을 얻는다. 고정한 $0<\gamma<1$에 대해 $e\le k^\gamma$인 전체 첫 출구 수도 충분히 큰 $k$에서 같은 상계를 갖는다. 순환마다 필요한 조건을 만족하지 않는 부분은 전체 위상 중 차지하는 비율과 알려진 거친 상계를 함께 사용해 처리한다. $m$은 $b-1$의 홀수 부분이다. 목표인 두 배 순환의 개수와는 여전히 차이가 있다. [검산](all_bases/notes/rivers/verify_relative_front.py)은 오차의 크기와 중심이 달라지는 구간의 개수 계산을 점검한다.
