@@ -94,32 +94,70 @@ def projected_deficits(b, rng, counts):
         counts["projected deficit"] += 1
 
 
+def directed_tests(b, rng, counts):
+    D = b-1
+    m = D
+    while m % 2 == 0:
+        m //= 2
+    k = D//m
+    for _ in range(50):
+        H = 3*D
+        P = b**3
+        B = rng.randrange(-b//5, b//5)
+        post = P-H-B
+        outer = 3
+        x = rng.randrange(H+1)
+        x += -(x+2-B) % k
+        f = x+s(x, b)
+        # Force the second offset on the next stable phase.
+        y = rng.randrange(min(P, post-D))
+        y += (2*(x+2-B)-(y+2-B)) % D
+        d = y-f
+        assert (d-(2-B)) % D == 0
+        if d <= outer:
+            assert y <= x+s(x, b)+outer
+            counts["small jump"] += 1
+            continue
+        if d > post+1-D:
+            assert y > P-H-B-D
+            counts["row correction"] += 1
+            continue
+        theta, rem = divmod(post+1-d, D)
+        assert rem == 0 and theta >= 1
+        length = d-outer
+        assert outer+length-1+D*theta == post
+        assert outer+length+f == y
+        if length+theta < 500:
+            V = (b**length-1)//D
+            Y = V*b**theta*P**2
+            assert Y+x+s(Y+x, b)+outer == Y+y
+            counts["actual direct jump"] += 1
+        counts["chosen drift"] += 1
+
+
 def abstract_orbits(counts):
     for g in range(2, 8):
         for ell in (g, 2*g):
-            for i in range(g):
-                # Every predicted index advances by 1 modulo g.
+            for i in range(ell):
                 P = g*100
-                for j in range(i, ell, g):
-                    prior = (j-P-1) % ell
-                    prior2 = (j-P-2) % ell
-                    assert prior % g == (i-1) % g
-                    assert prior2 % g == (i-2) % g
-                    assert (prior+P) % ell == (prior2+P+1) % ell
-                    counts["adjacent phases"] += 1
-        # 0 denotes a highest coefficient, 3 denotes at least three lower.
-        for depth in product(range(4), repeat=g):
-            if min(depth) != 0 or any(depth[i] == depth[i-1] == 0 for i in range(g)):
+                prior = (i-P-1) % ell
+                assert (prior+P) % ell == (i-1) % ell
+                assert (prior+P+1) % ell == i
+                counts["adjacent phases"] += 1
+        # With at least one ordinary small member, a non-small or early
+        # member would have a first such index in the predicted order.
+        for word in product(range(3), repeat=g):
+            if min(word) != 0 or max(word) == 0:
                 continue
-            for i in range(g):
-                if depth[i] != 0 or depth[i-1] != 3 or depth[i-2] not in (0, 3):
-                    continue
-                named = [z > 0 for z in depth]
-                tiny = [named[j] or named[j-1] for j in range(g)]
-                known = [z == 0 and named[j-1] or z >= 3 and tiny[j-1]
-                         for j, z in enumerate(depth)]
-                assert known[i-1] and known[i-2]
-                counts["orbit pattern"] += 1
+            assert any(word[i-1] == 0 and word[i] != 0 for i in range(g))
+            counts["cyclic forcing"] += 1
+        for coeff in product(range(5), repeat=g):
+            if max(coeff)-min(coeff) < 3:
+                continue
+            for level in range(max(coeff), min(coeff)+1, -1):
+                assert any(level >= x+2 for x in coeff)
+            assert min(coeff)+2 < max(coeff)
+            counts["coefficient span"] += 1
 
 
 if __name__ == "__main__":
@@ -129,6 +167,7 @@ if __name__ == "__main__":
     random = Random(84)
     for base in (*range(12, 48), 64, 100, 135, 1000):
         signed_cuts(base, random, stats)
+        directed_tests(base, random, stats)
         small_placements(base, random, stats)
         projected_deficits(base, random, stats)
     abstract_orbits(stats)

@@ -102,4 +102,32 @@ $$
 $$
 until first reaching $U$, by complementation and $s(i+1)\le s(i)+1$. The initial magnitude fits since $x\le b^{-5}P$. Here use $|B|\le b/5$, as in the application below. [SpeedB, part 1](../comparison/SpeedB.md) gives recovery by $U/b+1$ without a prior lower exit. Every fresh negative run from a nonnegative input has entry size at most $H+O_b(1)$ and remains at most $H+o_b(h)$ by the complementary reverse bound of RaisedCoefficient. If a hypothetical last input at clock $P-1$ would already be beyond the physical boundary, use its actual first offset there and the time $P$. If desired, for the depth comparison only extend the negative rule at that final input using the signed clock in RaisedCoefficient. Its output is $O_b(h)$, so it does not imitate either a near hit or a positive fraction of the target.
 
-The [next application](PhaseRouteGap.md) uses this one-step difference between the first two outcomes and ordinary successful arrivals. The [finite checks](verify_phase_route.py) cover the prefix choice and the correction both before and after the change.
+## 5. Choosing the next drift from two offsets
+
+The next drift need not have the form of a row test. Take any two offsets $x,y$ at a common cut of coefficient $B$. They may belong to the same or to different phases. Let $c_0$ be a constant of eventual constancy in [TileRanks](TileRanks.md) and put
+$$
+                   a_h=\lceil 2c_0 \log_b(2h)\rceil .
+$$
+For **any** integer $d$ with
+$$
+        a_h<d\le \delta_B+1-D,\qquad d\equiv2-B\pmod D,              \tag{5}
+$$
+put $\theta=(\delta_B+1-d)/D$. A common visit of $x,y$ at drift $d$, below $b^\theta P^2$, identifies the two corresponding table members for the natural rank test at $(a_h,3P)$.
+
+Indeed repeat the proof of Section 3 with external drift $a_h$, using a repunit of length $d-a_h$. There is room for the preceding blocks since $\theta+d-a_h\ge(\delta_B+1-a_h)/D\to\infty$. The prefix digit sums are unchanged after including the new external drift, so the lists through this cut are unchanged too. The continuations with drift $d$ agree with the translated physical paths throughout $[Y,Y+b^\theta P^2)$, still below $b^{3P}$. We have
+$$
+                           r_*\le R(a_h,3P)
+$$
+for large $h$ since $3P\le b^{b^{a_h/c_0}}$. In particular, an identification of two distinct table members implies $r_*<\ell$. The proof also allows the row tests of Section 2 with $d>a_h$ on this same natural domain.
+
+A useful special case is an **adjacent pair in doubling order** with
+$$
+                       y+2-B\equiv 2(x+2-B)\pmod D .                \tag{6}
+$$
+Use the stable representatives in (6), which are available after the preceding blocks. At these large heights even the listed early points themselves have stable phase by the comparison congruence of RankIntervals. The choice
+$$
+                                  d=y-F(x),\qquad F(x)=x+s(x)
+$$
+then has exactly the residue required in (5). If it is in range, $T_d(x)=y$ is an immediate physical identification. In particular a much larger second offset is often easier to use than a nearby one.
+
+The [application](PhaseRouteGap.md) combines this one-step test with the two possible row corrections at $t=0$. The [finite checks](verify_phase_route.py) cover the prefix choice, direct step, and correction before and after the change.

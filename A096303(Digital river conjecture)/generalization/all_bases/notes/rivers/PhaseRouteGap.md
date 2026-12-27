@@ -1,77 +1,84 @@
-# A phase collision when neighboring first coefficients differ by three
+# A phase collision when the first exact coefficients span three units
 
-Work with the rotation orbits $\mathcal P_i$ of the negative stable cycle, indexed so doubling advances $i$ by one modulo $g$, as in [RecordRuns](RecordRuns.md). Let $c_i$ be their first exact unit-speed coefficients. A rotation orbit is active if its table at $c_i$ contains an early hit. Write
+Use a sufficiently large radix $b$, $D=b-1=2^\alpha m$ with $m$ odd, and a nonzero doubling label $\mathcal R$ modulo $m$ of period $\ell$. For a drift $e\ge0$ let $N_e(\mathcal R)$ count the permanent classes of $T_e(x)=x+s_b(x)+e$ on the label, allowing independent step counts. Use the rotation orbits of the negative stable cycle as in [RecordRuns](RecordRuns.md). Write $c_i$ for their first exact unit-speed coefficients and put
 $$
-                  M=\max_i c_i,\qquad L=\log b.
+                    c_-=\min_i c_i,\qquad c_+=\max_i c_i .
 $$
-The following is a sufficient condition on the coefficients. It does not require any difference of leads within an early table.
+A rotation orbit is active if its table at $c_i$ contains an early hit.
 
-**Theorem.** Fix an upper bound on the period $\ell$. Take a sufficiently large base in terms of this bound. Suppose there are no adjacent maxima in the cyclic list $(c_i)$ and for some $i$,
+**Theorem (hand argument).** Suppose the heights in [PhaseRouteCuts](PhaseRouteCuts.md) are regular on a set of positive lower density. Assume that every rotation orbit is active and
 $$
-       c_i=M,\qquad c_{i-1}\le M-3,\qquad
-                  c_{i-2}=M\ \text{or}\ c_{i-2}\le M-3 .             \tag{1}
+                                c_+-c_-\ge3 .                        \tag{1}
 $$
-Then the number of permanent classes on this label at every drift is at most the largest proper divisor of $\ell$. For prime $\ell$ this proves coalescence on the label at every drift.
+Then $r_*<\ell$ for the constrained minimum rank of [TileRanks](TileRanks.md). In particular $\sup_e N_e(\mathcal R)$ is at most the largest proper divisor of $\ell$. If $\ell$ is prime, all permitted starts on the label meet at every drift.
 
-In particular, for a label of period two with two rotation orbits, a difference of at least three suffices. The case of two orbits at this period is $2\mid b$. If both orbits are active then [LowerTerminal, (6)](../comparison/LowerTerminal.md) already bounds the absolute difference by three. Consequently a counterexample for this label in sufficiently large even bases would require both orbits to be active, all their critical tags to be early, and **the two first exact coefficients to differ by at most two**. We have not proved that condition (1) occurs, or excluded a smaller difference.
+For every fixed bound on the period and all sufficiently large bases, the regularity assumption follows from [SimultaneousCoverage](SimultaneousCoverage.md). An inactive orbit already gives one class in this range by RecordRuns. Thus the conclusion for **permanent classes** under (1) in this period range does not need either additional assumption. There is no condition on how maxima or minima are distributed around the cycle.
 
-The proof follows the same list through the three coefficients $M+1,M,M-1$. At $M+1$ one missing passage can still leave a large offset. A choice between several physical carries tests this offset. At $M-1$ the two selected phases are forced to have different corrections.
+For example, in a sufficiently large even base with a label of period two, there are two rotation orbits. A counterexample on that label would require $|c_1-c_0|\le2$. This improves the necessary bound of three given by [LowerTerminal, (6)](../comparison/LowerTerminal.md). In sufficiently large odd bases the period-two label, when present, has a single rotation orbit. The theorem does not separate two tied phases at one common first coefficient. It does not assert that the hypothesis (1) is realized.
 
-## 1. The row tests and the heights in use
+## 1. A small offset forces all the others to be small
 
-Keep $C,a_0,\Delta=C-a_0,P=b^h,H=(b-1)h,Q=P/b$ of [SimultaneousCoverage](SimultaneousCoverage.md) and use [PhaseRouteCuts](PhaseRouteCuts.md). We have $a_0\le c_i\le C$, $\Delta=o(b)$, and $g\le\ell$ is bounded. If any phase is a miss at its first exact coefficient, or if $M=C$, the criterion of RecordRuns already gives one class. Indeed the length of the required string tends to infinity and the excluded phase or zero gap prevents that string for a suitable rotation. Thus we assume that all critical tags are early and $M<C$.
+Keep $P=b^h$, $H=Dh$, $Q=P/b$, $s=s_b$, $F(x)=x+s(x)$, $C,a_0,\Delta=C-a_0$ as in [RaisedCoefficient](RaisedCoefficient.md), and use $B$ for the coefficient of a block in [PhaseRouteCuts](PhaseRouteCuts.md). Its drift is $\delta_B=P-H-B$. The first offset $x$ at its right boundary has phase $x+2-B\bmod m$ when used by any of the following tests. The stable lift of that phase is given by the same expression modulo $D$.
 
-For the bounded periods in use, $\omega=1-U-a_0/b$ is bounded away from zero by [LogarithmicCount, Section 2](LogarithmicCount.md). Here $U$ is the largest translated mean fractional part on the negative stable lift. Also $\Xi\ge1-U$ by [RotationStep](../comparison/RotationStep.md) and $a_0/b=-\Lambda+o(1)$ as in [PassageExponent](../comparison/PassageExponent.md). Use
-$$
-                        J=\lfloor b\omega/100\rfloor .
-$$
-For each $B\in[M-1,M+1]$ the test at coefficient $A=B+D-1$ of PhaseRouteCuts is available. In fact $A/b=1-\Lambda+o(1)$ lies in the interior range of [FrontRows](FrontRows.md), with a fixed margin depending only on the bound on the period. Its left width in units of the row length can be taken above $2J/b$ since $1+\Xi-A/b\ge\omega-o(1)$. The other margin follows from $\Xi\le1/2$ and $\Lambda\le1/6$. We use only $0\le t\le5$ in that test, with row lengths $P/b^t$. The number $C-B$ of further complete blocks is at most $\Delta+1$, so it fits the prefix in PhaseRouteCuts.
+All coefficients in $[a_0,C]$ have $|B|\le b/5$ for sufficiently large bases. We can always use the row test of PhaseRouteCuts at scale $P$ for two positions within $O_b(h)$ of $0$ or $P$. In fact the coefficient there is $A=B+D-1=b+B-2$. It is allowed by [LinearRows, Section 1](LinearRows.md). We have $A/b\ge 5/6-o(1)$ and $2-U-A/b=\omega+o((\log b)^{-2})$ in the notation of [SpeedEnvelope](../comparison/SpeedEnvelope.md), with $\omega\gg(\log b)^{-2}$. Here use the fixed multiple of $(\log b)^{-2}$ allowed by the proof in LinearRows, or [ExitTiles, Section 6](ExitTiles.md). Thus the windows have positive width relative to $P$ at the given base. The choice of cutoff can be made over these finitely many $B$.
 
-For arbitrarily large regular heights all the additional estimates below will hold simultaneously. In particular (4) of PhaseRouteCuts gives the bound by the count of corrected phases at every indicated cut and scale. By [TileRanks](TileRanks.md), it suffices to rule out $r_*=\ell$. If this equality holds, no collision of two corrected phases can occur in any of these tests. We assume this absence for the rest of the proof.
-
-## 2. A short list of possible displacements at $c_i+1$
-
-For any orbit of first coefficient $c$ with $c+1\le C$, take a nonnegative exact portion at $c+1$, starting at an arbitrary clock with height at most $h^{12}$, having no hit of $P$ by $P$. At a set of heights of lower density $1-O_\ell(1/b)$, simultaneously for all these orbits and entries, the endpoint $w$ satisfies at least one of
+Suppose that $r_*=\ell$. Consider the calculated offsets of the $\ell$ listed members at one regular height sufficiently large for all tests. Assign each member a **predicted** outgoing phase $\chi_j$ in doubling order, $\chi_{j+1}=2\chi_j\bmod m$, using every phase once. Suppose each output $x_j$ is at most $P+H+O_b(1)$ and satisfies one of
 $$
  \begin{array}{ll}
-       w\le JQ,\\
-       P-1-w=P/b^t+O_b(h) &\text{for some }1\le t\le5,\\
-       0\le P-1-w\le P/b^5 .
+      \text{ordinary:}& x_j+2-B\equiv\chi_j\pmod m,\\
+      \text{one step earlier:}& x_j+2-B\equiv\chi_{j-1}\pmod m,
+                                     \quad x_j=O_b(h).
  \end{array}                                                       \tag{2}
 $$
+All the constants in these bounds are uniform at fixed base. We claim that if one output is ordinary and at most $H+O_b(\log h)$, then
+$$
+       \boxed{\quad
+       \text{every output is ordinary},\qquad
+       \max_j x_j\le H+O_b(\log h),\qquad
+       \max_j x_j-\min_j x_j=O_b(\log h).\quad}                      \tag{3}
+$$
 
-To see this, use the first-layer loss $Z_{1,n}$ of [LinearClasses, Section 2](LinearClasses.md) at $n=h-1$, with high threshold $J$ and $K=\lfloor J/20\rfloor$. This loss has upper mean at most the size of the orbit. Discard orders with $Z_{1,n}\ge K$, at cost $O_\ell(1/b)$ in upper density, since $K\gg_\ell b$. Do so at all five successive orders $n=h-1,\ldots,h-5$ on all the orbits. The number of such tests is bounded in terms of the period.
+Start at that output $x_j=x$. If $x_{j+1}=y$ took one step less than predicted, then $x,y$ both fit in row zero and have equal phase. This contradicts $r_*=\ell$ by PhaseRouteCuts. Thus $y$ is ordinary and equation (6) of that note holds, because the actual phases are stable. Now put $d=y-F(x)$.
 
-At the first order use the cuts $jQ$ from $j=2$. A low cut at $j\le K+2$ gives either $w\le(j+2+3\Delta)Q+O_b(h)\le JQ$ or $w=(b-1)Q+O_b(h)$ by translation to $c$ and [LinearClasses, Section 1](LinearClasses.md). A first low cut later would terminate a chain of at least $K$ high records, contradicting the retained loss bound. If all cuts through the last are high, projection to the last cell gives a miss at order $h-1$ with **unchanged deficit** and entry at most $(h-1)^{12}$. Its phase belongs to the same orbit by the clock translation. Here and at each succeeding order use the projection of [IntermediateCounts, Section 1](../comparison/IntermediateCounts.md) with the larger threshold of LinearClasses. The allowance for the first cell is valid since the initial polynomial is negligible at that scale.
+* If $a_h<d\le\delta_B+1-D$, the placement in Section 5 of PhaseRouteCuts identifies the two members in one step. Here $a_h=O_b(\log h)$ is the natural test drift there.
+* If $d>\delta_B+1-D$, then $y>P-H-O_b(1)$, so $x$ is in row zero and $y$ in row one at the scale $P$. The corrected phases agree, again contradicting full rank.
+* We must therefore have $y\le F(x)+a_h=x+O_b(\log h)$, since $x=O_b(h)$.
 
-After a projection, the small alternative $w'\le JQ/b$ in this smaller problem cannot persist as a separate case if the projected miss had height at least $JQ/b$. To avoid the endpoint equality issue, the actual small bound from the low cut is **strictly below** $JQ/b$, by $K+4+3\Delta<J$ at large bases and the fixed-base height cutoff. The same reasoning applies after any further projection. Thus the first low cut gives a displacement $P/b^t+O_b(h)$, or the five projections leave deficit at most $P/b^5$. This proves (2).
+Iterate around the fixed finite cycle. The cumulative increase is $O_b(\log h)$ and the same bound holds on the directed arc from the minimum to the maximum. This proves (3). In particular we did not need a table of possible outcomes at a coefficient one above an orbit's first exact coefficient.
 
-## 3. Three types of launch from near the row origin
+## 2. The two departure times
 
-At the block of coefficient $B$ let $x$ denote its incoming offset, $\chi$ its phase and $\chi'=2^{P+1}\chi\bmod m$ its predicted outgoing phase. The comparison orbit for this launch is that containing the negative stable lift of $\chi'$. This follows from the separate first step and the deadline tag as in [NextTables, Section 3](NextTables.md). All starts below are stable from the preceding blocks.
+Take an incoming offset $0\le x\le H+O_b(\log h)$ at coefficient $B\in[a_0,C]$. If $\chi=x+\delta_B\bmod m$ is its phase, predict the outgoing phase $2^{P+1}\chi\bmod m$. The first step gives signed depth
+$$
+                         v(0)=H+B-1-F(x).
+$$
+Use physical position $(i+1)P-1-v(i)$ at clock $i$. The phase $v(0)+B-1$ modulo $D$ is the negative of the shifted phase after that first step. The clock-$P$ comparison tag is therefore the negative lift of the predicted outgoing phase.
 
-Here are the launch rules needed in the proof.
+We verify (2) on **every** such trajectory. No second coefficient transfer is used here. The initial signed entry is between $-O_b(\log h)$ and $H+O_b(1)$. On each negative run the magnitude is at most $H+o_b(h)$ by the physical reverse calculation of RaisedCoefficient, Section 2. Every fresh nonnegative portion has polynomial entry height. By [FirstUnitCoefficient, Section 1](../comparison/FirstUnitCoefficient.md), any first hit of $P$ by clock $P$ has bounded lead and overshoot, and the lead is positive by [PhaseBridgeEntry, Section 2](PhaseBridgeEntry.md). A hit at $P-\tau$ with overshoot $w$ puts the physical path at distance $\tau P+1+w$ below the boundary. The first jump from there leaves it at distance $(\tau-1)P-y$ below the boundary, where
+$$
+                          y=H-1-B-F(w)-s(\tau).
+$$
+The remaining $\tau-1$ jumps change the small offset by $O_b(\log h)$ each, by the digit identities of [NextTables, Section 3](NextTables.md). Thus it first crosses after $P+1$ actual steps and has offset $H+O_b(\log h)$.
 
-1. **At least two above the first coefficient.** Suppose the orbit has coefficient $c$ and $B\ge c+2$, with $B\le C$. If $x$ is a bounded nonnegative integer or $H+O_b(\log h)$, the block gives the canonical record of [LowerTerminal, Section 2](../comparison/LowerTerminal.md) for that tag. In fact the initial signed depth $H+B-1-F(x)$ is in $[-2H,h^{12}]$. The first physical offset is again bounded or $H+O_b(\log h)$, and its phase is $\chi'$.
-2. **At the first coefficient.** When $B=c$, an input from a known preceding canonical record gives its critical record and phase $\chi'$ on a density-one set of heights. This is the prescribed-input claim of NextTables, Section 3, using [TypicalLaunches](../comparison/TypicalLaunches.md). It is used only for the finitely many prescribed formulas, not an arbitrary selection from the interval $H+O_b(\log h)$. The output is bounded or $H+O_b(\log h)$.
-3. **Three above, with a larger input.** If $c+3\le B\le C$ and $0\le x\le P/b^5$, the output is bounded or $H+O_b(\log h)$ with phase $\chi'$. No assertion of a prescribed record is needed in this case.
+Without a hit, no physical crossing occurs before clock $P-1$ since the signed chart is valid. A negative depth at that clock gives the earlier crossing after $P$ steps with offset $O_b(h)$. Otherwise the step to clock $P$ crosses, after $P+1$ steps, with offset $P-1-v(P)\le P+H+O_b(1)$ by the last jump bound. This proves (2), including the possibility that a large deficit leaves an offset in the middle of the row.
 
-For the third rule, the initial negative depth recovers by $P/b^5+1$ as in Section 4 of PhaseRouteCuts. At clock $R_0=P/b^2$ a remaining negative magnitude is at most $H+o_b(h)$. All hits of $P$ by its own clock on nonnegative portions from polynomial height have bounded positive lead and bounded overshoot, by [FirstUnitCoefficient, Section 1](../comparison/FirstUnitCoefficient.md) and [PhaseBridgeEntry, Section 2](PhaseBridgeEntry.md). An initial nonnegative input and every fresh nonnegative entry are polynomial. Thus any such hit gives the stated output and time. In the absence of a hit, apply the delayed argument of [LowerTerminal, Section 3](../comparison/LowerTerminal.md) with reference $A=B-1$ on this single orbit. It uses only the arrival bound (3) there at $A\ge c+2$ and the speed-$b$ crossing on boosted intervals. Taking the last fixed shift large enough, all aligned clock shifts are multiples of $g$, so the orbit in that bound is unchanged. The initial shift $R_0$ corresponds to $L=1$ in [PhaseBridgeDelay, Sections 3–4](PhaseBridgeDelay.md). At the last fixed shift $S_0$ the propagated estimate up to shifted clock $P-2S_0$ gives depth at least $P-O_b(1)$ by physical clock $P-S_0$. Indeed the possible watched level there is $P-2S_0$ or $P-S_0$, of bounded order. Thus a negative input at the last clock $P-1$ is impossible since each loss is $O_b(h)$. At the deadline the same estimate with shifted clock $P-S_0$ gives bounded deficit. This proves the third rule.
+Two stronger facts apply on a specified rotation orbit. The orbit in each assertion is that of the **negative lift of the predicted phase**.
 
-A fourth observation concerns $B=c-1$ from the small inputs in the first rule. No hit is possible, and the deadline depth is at most $JQ$ with negative part $O_b(h)$. For $c=a_0$ use the subcritical bound. Otherwise use [FirstUnitCoefficient, (6)](../comparison/FirstUnitCoefficient.md) on the initial or last nonnegative portion, which has polynomial entry. Its peak is at most $(2+3\Delta)Q+O_b(h)<JQ$ since its table is empty. This proves the observation, with the convention of PhaseRouteCuts for an earlier negative arrival at clock $P-1$.
+* If $B\ge c_i+2$ on that orbit, its active signed table by [LowerTerminal, Section 2](../comparison/LowerTerminal.md) gives an ordinary offset at most $H+O_b(\log h)$. Indeed the initial depth fits the range $[-2H,h^{12}]$. A bounded miss from this table gives the bounded offset itself.
+* If $B<c_i$, the small alternative of [FirstUnitCoefficient, Section 3, (6)](../comparison/FirstUnitCoefficient.md) applies to the initial or last nonnegative portion, or to a portion ending at a proposed first hit. Its peak is at most $(2+3\Delta)Q+O_b(h)<P/2$ since its table is empty. Thus there is no hit. The earlier crossing from negative depth is allowed, but otherwise the final offset is **at least** $P/2-1$, using the same bound on a nonnegative terminal depth.
 
-## 4. The forced collision
+These two outcomes cannot coexist for one predicted list satisfying the conditions of Section 1, by (3).
 
-Use the regular heights that also satisfy (2) and rule 2 of Section 3. They form a set of positive lower density for all sufficiently large bases, by the bounded-period conclusion of SimultaneousCoverage and the finite exceptional-set estimates above. At the start there are $\ell$ table members with distinct phases. Through the blocks from $C-1$ down to $M+2$ all give their predicted phases, by rule 1. This range can be empty. When $M+1<C$, each incoming offset at $M+1$ is therefore a known formula from the preceding block. When $M+1=C$, use the known outputs of the initial table directly and omit the following analysis of the $M+1$ block.
+## 3. Descending from the common table
 
-Use phase indices in doubling order, so multiplication by two advances one place. For each block the predicted phases use all indices if the previous ones did. The preceding index to a predicted phase on orbit $i$ lies on orbit $i-1$. From one block to the next the orbit of a given predicted trajectory advances by one, since $g\mid P$ and the physical phase rotates by $P+1$.
+Use any sufficiently large regular height. Start with the $\ell$ members of the table at $C$. Their outgoing phases are all distinct and their offsets are $H+O_b(\log h)$ by the formula for an early hit. Consider successively the blocks
+$$
+                            C-1,\ C-2,\ \ldots,\ c_-+2 .
+$$
+The list fits the prefix of PhaseRouteCuts since $\Delta=o(b)$ and $N=o(b)$. If (1) holds then it includes the last displayed block.
 
-In block $M+1$, a nonmaximal orbit has a known canonical output by rule 1. Take any predicted phase on a maximal orbit. Its predecessor in phase order has just such a known output by the no-adjacency assumption. The maximal trajectory is at $c+1$. A hit gives the expected small offset and phase by the upper record bound as above. Without a hit use (2) on the last nonnegative portion, or the signed small case if the depth is negative at the end. In the first case of (2) the ordinary row test $t=0$ of PhaseRouteCuts gives corrected phase $2^{-1}\chi'$ and hence a collision with the predecessor. In the second case the test at the displaced power $P/b^t$ does the same. The predecessor is in row zero at every one of these scales. Consequently absence of collision forces output at most $P/b^5$ with the predicted phase on every maximal orbit. The phase assertion also holds on the last alternative of (2), since the offset is obtained at clock $P$ after the separate first step. Thus all the phases are still present in their predicted order.
+At each step the predicted phases use all $\ell$ members because the actual incoming phases do. In particular there is a trajectory predicted on an orbit where $c_i=c_-$. Its coefficient is at least $c_i+2$, so the first stronger fact of Section 2 gives the one ordinary small offset needed in Section 1. The resulting conclusion (3) gives all the actual predicted phases and the required incoming range for the next step. This is a finite induction after fixing $b$.
 
-At coefficient $M$ we need only the trajectories predicted on orbits $i-1$ and $i-2$ of (1). On $i-1$, rule 3 applies to the incoming offset just bounded, since $M\ge c_{i-1}+3$. On $i-2$, if $c_{i-2}\le M-3$ use rule 3 again. If $c_{i-2}=M$, the trajectory came from orbit $i-3$, a nonmaximal orbit. Its incoming offset is therefore a known formula, so rule 2 applies. In both cases these two trajectories have small outputs and the predicted phases.
+At $B=c_-+2$ some predicted phase is on an orbit with $c_i=c_+>B$. The second stronger fact of Section 2 contradicts (3). Thus $r_*<\ell$, as claimed. The bound by the largest proper divisor follows from $r_*\mid\ell$ and $\sup_e N_e(\mathcal R)\le r_*$ of TileRanks. The permanent count is at least one since the label is nonempty. $\square$
 
-Finally take two adjacent predicted phases at coefficient $M-1$, on orbits $i$ and $i-1$ respectively. Their incoming offsets are precisely of the two kinds just treated, as the orbit number advances by one. The first trajectory is now one coefficient **below** its first exact coefficient. By the last observation of Section 3 the row test at $t=0$ corrects its predicted phase backwards by one. The second trajectory is still at least two coefficients above its first one, so rule 1 gives a row-zero output of unchanged predicted phase. These corrected phases agree, a contradiction.
-
-Thus $r_*<\ell$. The divisor assertion and the upper bound on all permanent counts follow from TileRanks. If coalescence already followed from RecordRuns, the same upper bound on permanent counts holds directly without a conclusion about $r_*$. $\square$
-
-The [finite checks](verify_phase_route.py) include phase indices, small and displaced corrections, and the unchanged relative deficit across projections. These computations do not supply numerical cutoffs on the base or height.
+The [integer checks](verify_phase_route.py) compare the physical prefix sums, one-step choice, phase correction and propagation over predicted cyclic orders. They do not verify the asymptotic assumptions on the base or the exact coefficients.
