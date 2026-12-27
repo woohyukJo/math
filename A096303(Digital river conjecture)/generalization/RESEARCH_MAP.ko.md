@@ -22,7 +22,7 @@
 - [연속된 합류 배치](all_bases/notes/rivers/PowerPlacements.md)는 같은 조기 통과표를 합칠 수 있는 차수를 길이 $(\log H)^c$ 이상의 연속 구간으로 지정한다. 실제 입구가 전부 이 표에 도달하는 차수가 그 구간에 하나라도 있는지는 미해결이다.
 - [조화수 통과 법칙](all_bases/notes/comparison/UniformHarmonic.md)은 모든 비영 순환에서 예외 궤도의 입구와 중간 위치를 제한한다. [네 위치를 쓰는 격자 추정](all_bases/notes/rivers/UniformGrid.md)은 전환 구간의 입력까지 세어 모든 충분히 큰 높이에서 출구 수를 제어한다. 개별 궤도가 반드시 조기 통과표에 도달한다는 결론까지는 얻지 못했다.
 
-[높이에 가까운 이동량까지의 상계](all_bases/notes/rivers/TwoExtra.md)는 $0\le e\le k-(b+1)\log_b k-6b$인 모든 경우에 $b^{k-1}$ 미만에서 출발한 궤도들이 $b^k$에서 만드는 첫 출구를 전체 $m+\lfloor5m/(2b)\rfloor\le m+2$개로 제한한다. [방문 위치의 상계](all_bases/notes/rivers/QuadraticWindows.md)는 고정한 $e$에서 $X$ 이하의 모든 궤도가 이 개수 안의 지점 중 하나를 $X$ 이후 거리 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$ 안에서 방문함을 보인다.
+[자리올림을 앞당긴 상계](all_bases/notes/rivers/EarlyCuts.md)는 $0\le e\le k-(b+1)\log_b k-6b$인 모든 경우에 $b^{k-1}$ 미만에서 출발한 궤도들이 $b^k$에서 만드는 첫 출구를 라벨당 $\ell$개, 전체 $m$개 이하로 제한한다. [방문 위치의 상계](all_bases/notes/rivers/QuadraticWindows.md)는 고정한 $e$에서 $X$ 이하의 모든 궤도가 이 개수 안의 지점 중 하나를 $X$ 이후 거리 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$ 안에서 방문함을 보인다.
 
 ## 1. 합류 문제를 세 가지로 나누기
 
@@ -676,6 +676,8 @@ $$
 [모든 라벨의 출구 수](all_bases/notes/rivers/AllLinearDrifts.md)는 $d\le k-(b+1)\log_b k-6b$에서 비영 순환별로 $\ell+o(\beta\ell/\log b)$개 이하이고 영 순환에서는 하나다. 전부 합하면 $m+o(m/\log b)$개 이하다. 이 범위는 $d\le k^\gamma$에서 얻었던 $m+O_\gamma(1)$보다 넓고 오차도 크다. [유한 검산](all_bases/notes/rivers/verify_uniform_grid.py)은 격자의 허용량과 접두부 길이를 확인한다.
 
 [첫 출구의 초과분 두 개](all_bases/notes/rivers/TwoExtra.md)에서는 같은 이동량 범위에서 한 라벨당 $\ell+\lfloor5\ell/(2b)\rfloor$개, 전체로는 $m+\lfloor5m/(2b)\rfloor$개 이하로 줄였다. 통과 시간의 정밀한 상계를 쓰면 한 방문 기록이 쓰일 수 있는 블록 수가 줄어든다. 여기에 블록 길이의 선택 범위를 늘리면 초과분은 모든 진법에서 두 개 이하, 홀수 진법에서 하나 이하, $b\equiv1\bmod4$일 때는 0이다. 충분히 큰 진법과 충분히 높은 거듭제곱에 대한 결론이다. [검산](all_bases/notes/rivers/verify_two_extra.py)은 한 기록의 중복과 블록 길이의 개수 및 정수 합을 대조한다.
+
+[자리올림을 앞당긴 첫 출구 상계](all_bases/notes/rivers/EarlyCuts.md)에서는 이 초과분을 없앴다. 마지막 블록까지 기다리지 않고 그 전에 자리올림을 넣는다. 이미 표를 통과한 경로는 다음 구간의 0번 행에 들어온다. 네 블록을 더 가도 표를 피하는 경로는 통과 시간의 상계와 하계에 따라 1번 행 근처에 들어온다. 두 경우 사이에서 벗어나는 위치는 같은 경로당 최대 일곱 곳이고, 구분할 경로의 수가 가능한 위치 수보다 작다. 각 높이에서 긴 라벨 전체에 쓸 위치를 동시에 고를 수 있다. 이로써 같은 이동량 범위에서 라벨당 첫 출구는 $\ell$개 이하, 전체는 $m$개 이하다. 라벨당 한 개로 줄이는 일은 남는다. [검산](all_bases/notes/rivers/verify_early_cuts.py)은 복귀 패턴과 자리올림 전후의 실제 궤도 및 위상을 대조한다.
 
 [실제 방문 구간](all_bases/notes/rivers/QuadraticWindows.md)은 고정한 외부 상수 $e$에서 $X$ 이하의 모든 궤도가 위 개수만큼의 지점 중 하나를 방문할 때까지 필요한 위치의 범위다. 충분히 큰 진법에서 $X$ 바로 뒤로 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$면 충분하다. 또 무한히 많은 자릿수 $N$에서 적어도 $c_{b,e}b^N/\sqrt N$개인 $N$자리 수 $X$에 대해서는 필요한 길이가 $(\log X)^2$와 같은 차수다. [직접 계산](all_bases/notes/rivers/verify_quadratic_windows.py)으로 실제 궤도의 행 이동과 자릿수 식을 대조한다.
 
