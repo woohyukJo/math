@@ -454,6 +454,8 @@ $$
 
 [두 크기의 합류 배치를 포개기](all_bases/notes/rivers/NestedPlacements.md)에서는 큰 진법에 한해 더 강한 결론을 얻는다. 작은 배치의 세 번째 앞 블록 안쪽에서 출발하면 늦은 반복을 강제하는 직사각형이 있다. 큰 배치의 출구는 조기 통과 시각의 차이만큼 이 직사각형의 행 번호가 옮겨지고, 행 안의 오차는 작다. 이로써 $H$부터 길이 $\asymp_b(\log H)^2$인 구간에서 지정한 비율 이상의 차수마다 조기 통과표를 합칠 수 있다. 모든 차수를 요구한다면 길이 $\gg_b\log H$인 연속 구간들이 있다. 짧은 주기의 반례는 $B_1(n)+B_2(n)\gg_b(\log n)^2$를 무한히 자주 만족해야 한다. [검산](all_bases/notes/rivers/verify_nested_placements.py)은 두 배치에서의 통과 시각과 접두부, 행 이동을 확인한다.
 
+[같은 차수에서 여러 통과표의 합류 지정](all_bases/notes/rivers/CommonHeight.md)에서는 하나의 정수 $h$와 미리 정한 유한 개의 이동 $h+\delta_i$에 대해 서로 다른 계수와 라벨의 시각 보정을 함께 설계한다. 마지막 행을 읽을 때 쓰는 거듭제곱의 크기를 서로 다르게 두어 다른 시험의 기록들이 한꺼번에 선택되는 일을 피한다. 각 실험의 물리적 배치는 별개다. 전체 합류를 지정하면 그 라벨의 자연 출구 최소 순위가 결국 $\rho_\infty$일 때 표에 없는 출구가 시험마다 $\rho_\infty-1$개 이상 필요하다. [정수 검산](all_bases/notes/rivers/verify_common_height.py)은 자리올림, 높이 이동, 실험별 시차와 위상식을 확인한다.
+
 [임계 계수에서의 중간 출구](all_bases/notes/rivers/CriticalExits.md)는 주기보다 합류류가 더 많을 수 있는지 따로 다룬다. 한 궤도는 $\asymp_b\sqrt h$개 연속 경계 가운데 많아야 한 곳에서만 행 검사를 벗어난다. 주기 초과가 실제로 생기려면 첫 경계에서 폭 $\Delta Q+O_b(h^3)$인 띠에 서로 다른 출구가 $\gg_b\sqrt h$개 있어야 한다. 마지막 구간을 시간과 위치에서 함께 옮기면 대부분의 예외 경로는 여러 중간 경계에서 $b^{h^\xi}$보다 큰 초과량을 가져야 한다. 여기서 $0<\xi<1/4$다. [검산](all_bases/notes/rivers/verify_critical_exits.py)은 작은 차수에서 부호 좌표가 유효한 부분까지 실제 걸음을 대조한다.
 
 [중간 경계에서 필요한 초과량](all_bases/notes/rivers/DeepBands.md)을 더 크게 잡을 수 있다. 주기 초과가 있다면 $o_b(\sqrt h)$개를 뺀 모든 검사에서 각 중간 위치는 $kQ+Q-Qb^{-\sqrt h/\log\log h}$를 넘어야 한다. $Q=P/b$ 한 칸에 거의 이르는 초과량이다. 앞의 [생존 궤도 계산](all_bases/notes/comparison/SurvivorRecursion.md)에서 얻은 통과 기록을 서로 다른 마지막 시계가 공유하지 못한다는 점을 이용한다.
