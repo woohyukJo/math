@@ -13,7 +13,7 @@
 지금 남은 문제를 따라가려면 다음 세 결과가 중요하다.
 
 - [첫 단위 속도 계수의 유한 구간](all_bases/notes/comparison/FiniteUnitBracket.md)과 [기록표 확정 절차](all_bases/notes/comparison/TerminalTables.md)는 큰 진법에서 정수 계수 후보를 세 개로 줄이고 그보다 높은 구간에서 위상별 표를 계산한다. 실제 첫 계수의 [하한](all_bases/notes/comparison/UnitTrials.md)은 두 번 이내로 올라가지만 마지막 변경은 미리 알 수 없다.
-- [연속된 합류 배치](all_bases/notes/rivers/LongPlacements.md)는 같은 조기 통과표를 합칠 수 있는 차수를 긴 연속 구간으로 지정한다. 실제 입구가 전부 이 표에 도달하는 차수가 그 구간에 하나라도 있는지는 미해결이다.
+- [연속된 합류 배치](all_bases/notes/rivers/PowerPlacements.md)는 같은 조기 통과표를 합칠 수 있는 차수를 길이 $(\log H)^c$ 이상의 연속 구간으로 지정한다. 실제 입구가 전부 이 표에 도달하는 차수가 그 구간에 하나라도 있는지는 미해결이다.
 - [조화수 경계](all_bases/notes/rivers/HarmonicRuns.md)는 분포 조건 아래 예외가 생길 수 있는 입구와 중간 위치를 제한한다. [작은 눈금의 출구 계산](all_bases/notes/rivers/HarmonicGrid.md)에서 경계 부근의 입력은 여전히 따로 다뤄야 한다.
 
 ## 1. 합류 문제를 세 가지로 나누기
@@ -438,6 +438,8 @@ $$
 [연속 구간의 자리올림 합](all_bases/notes/rivers/CarryCost.md)은 앞부분에서 일일이 지정하는 이동량을 자릿수 합 하나로 대체한다. 길이 $Y$인 마지막 구간마다 자리올림 개수의 합을 아래에서 제어해 초깃값의 범위를 줄인다. 그 결과 시작 차수 $H$에 대해 적어도 $\exp((\log\log H)^{1/2-\xi})$개의 연속된 차수에서 같은 표를 합칠 수 있다. $\xi>0$은 임의로 작게 고정할 수 있다. 앞의 반례에 필요한 기록 수 하한도 함께 커진다. [검산](all_bases/notes/rivers/verify_carry_cost.py)은 자리올림 합과 음수 좌표에서의 이동식을 확인한다.
 
 [짧은 자릿수 열의 구성](all_bases/notes/rivers/PackedColumns.md)은 작은 배수에서는 지정한 차이를 정확히 만들고 모든 큰 배수까지는 부호를 살린 평균을 제어한다. [연속 배치의 길이](all_bases/notes/rivers/LongPlacements.md)는 이 평균에서 오차가 커질 수 있는 구간에만 추가 자리올림을 배치한다. 이제 $\log T\gg_b\log\log H/(\log\log\log H)^{209}$이고, 특히 임의의 고정 $\xi>0$에 대해 적어도 $\exp((\log\log H)^{1-\xi})$개의 연속된 차수에서 같은 조기 통과 목록을 합친다. 앞의 짧은 주기 조건 아래 이 정도까지도 늘지 못하는 예외 기록 목록이라면 합류가 따른다. 그런 목록 상계는 미해결이다. [검산](all_bases/notes/rivers/verify_packed_columns.py)은 여러 소인수가 있는 진법의 곱셈, 자릿수 열의 겹침, 회전과 부호 합을 확인한다.
+
+[연속 배치의 거듭제곱 하한](all_bases/notes/rivers/PowerPlacements.md)은 $H$에서 시작하는 합류 구간의 길이를 $T\ge(\log H)^c$까지 늘린다. $c>0$은 고정된 진법과 자료에서 일정하다. [짧은 구간 합의 조절](all_bases/notes/rivers/MeanWindows.md)로 큰 이동을 여러 번에 나누고 정수배 위치에서 생기는 변화를 보정한다. [여러 크기의 자리올림을 한 덧셈에 넣기](all_bases/notes/rivers/CarryMask.md)로 $b^p$번의 갱신에 필요한 총 자리 수를 $O_b(p)$로 묶는다. 따라서 위의 짧은 주기 조건에서 반례가 있으려면 두 기록 목록의 크기 합이 무한히 많은 $n$에서 $(\log n)^c$ 이상이어야 한다. 이 합이 $(\log n)^{o(1)}$임을 증명하면 그 주기에서는 끝난다. 아직 간극이 있다. [구간 검산](all_bases/notes/rivers/verify_mean_windows.py), [자리올림 검산](all_bases/notes/rivers/verify_carry_mask.py), [실제 좌표 검산](all_bases/notes/rivers/verify_power_placements.py)은 정수 항등식과 유한 예를 다룬다.
 
 [중간 시차를 고르는 방법](all_bases/notes/rivers/IntermediateLag.md)은 두 통과의 앞선 시각 차이가 $q$일 때, 위상과 맞는 $1\le k<q$를 지정하면 자연밀도 1의 높이에서 실제로 그 시차로 두 궤도를 합칠 수 있음을 보인다. 같은 높이에서 여러 쌍을 시험할 수 있으나 필요한 이동량은 쌍에 따라 다르다. 이동량을 선택할 때 이미 쓴 합들과 그 뒤의 합들을 구분하기 위해, 지정한 합 하나만 바꾸는 자릿수 쌍을 마련한다. [정수 검산](all_bases/notes/rivers/verify_intermediate_lag.py)은 이 변화와 실제 시차의 합동식을 확인한다.
 
