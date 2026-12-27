@@ -20,6 +20,31 @@ On every bounded period at large bases, [SimultaneousCoverage](../rivers/Simulta
 
 [LinearRows](../rivers/LinearRows.md), [WideLinearRows](../rivers/WideLinearRows.md) and [SuccessiveRows](../rivers/SuccessiveRows.md) use the same speed-$b$ estimates for a single ordinary drift. [FrontRows](../rivers/FrontRows.md) extends the row test to almost all drift residues on every nonzero label. [SplitRows](../rivers/SplitRows.md) moves the change of time correction into the row. [PulseProfile](../rivers/PulseProfile.md) gives the trajectory and a lower bound on meeting times for the separated starts. [FiniteSpeedB](../comparison/FiniteSpeedB.md) gives a finite height bound and [ZeroExit](../rivers/ZeroExit.md) gives a common visit before the next power for zero-label starts up to a power at fixed drift and large exponents. [ExitDigits](../rivers/ExitDigits.md) derives a restriction on pairs of distinct exits simultaneously over a range of digit positions. [LinearExits](../rivers/LinearExits.md) bounds the full finite exit image by $O(m)$ for fixed drift and all sufficiently high powers. [ExitStream](../rivers/ExitStream.md) gives the corresponding infinite test. By [SmallerDrifts](../rivers/SmallerDrifts.md), a counterexample forces the same pair to survive at every drift in a progression extending down to a fixed starting value.
 
+## What the newer estimates resolve
+
+| Question | Result | Remaining issue |
+|---|---|---|
+| Does a fastest limiting line for the exact rule describe an individual infinite path? | [ExactAttainment](../comparison/ExactAttainment.md) realizes it in every allowed phase. [AlignedDeficits](../comparison/AlignedDeficits.md) gives error $O_b(\log t)$. | Its speed can only be asserted to be a power of $b$. Equality to one is a separate question. |
+| How precisely can the first unit coefficient be located? | [FiniteUnitBracket](../comparison/FiniteUnitBracket.md) leaves three consecutive candidate integers. [UnitTrials](../comparison/UnitTrials.md) approaches the true value from below with at most two changes. | A long run of unchanged estimates gives no general stopping test. |
+| Can the early tables in a lead test actually be determined? | [TerminalTables](../comparison/TerminalTables.md) gives a terminating procedure on an explicit interval of coefficients above the bracket. | The resulting leads are not known to force enough collisions. |
+| How many consecutive heights can implement the same prescribed mergers? | [LongPlacements](../rivers/LongPlacements.md) gives $\log T\gg_b\log\log H/(\log\log\log H)^{209}$ for intervals of length $T$ starting at arbitrarily large $H$. | Coverage at some height in such an interval is unproved. |
+| Where can an exceptional trajectory enter a block? | [HarmonicRuns](../rivers/HarmonicRuns.md) and [HarmonicHolds](../rivers/HarmonicHolds.md) determine the normalized depth in the open harmonic intervals under a moment hypothesis. | A vanishing interval in normalized units can still contain many integers. |
+
+All of these are hand arguments. A finite computation with an unspecified large-base cutoff is not a certificate for a particular numerical base.
+
+### Two quantitative scales
+
+Set $L=\log b$, $P=b^h$, $Q=P/b$. Use the normalized measure on the negative stable lift and assume its mean distance from the nearest integer stays bounded away from zero. Put $K=(\Xi+\Lambda)b/L$. Write $T$ for first passage through $P$ starting at fraction $\theta$ at clock zero in the comparison. In the range of [HarmonicPassage](../comparison/HarmonicPassage.md), let $x=(a-a_0+b\theta)/K$ be bounded and separated from one. The height tends to infinity first. Then
+$$
+ \begin{array}{ll}
+    T/P=1+o(1)&(x<1),\\
+    T/(KQ)=(1+H_k-x)/k+o(1)&(H_k\le x\le H_{k+1},\ x>1),
+ \end{array}\qquad H_k=\displaystyle\sum_{i=1}^k1/i .
+$$
+The sharp leading constant in the simultaneous allowance on coefficient, entry and time is $2/3$ in units of $K$. Away from the separating depth, the first exit of a physical block can be tested again at a smaller spatial power. [RepeatedCells](../rivers/RepeatedCells.md) and [HarmonicGrid](../rivers/HarmonicGrid.md) bound the mean number of remaining exceptional offsets there by $O(\ell/L)$. This bound excludes the separating window itself.
+
+For the higher coefficient $aL/b^2\to c>0$, [HigherSpeed](../comparison/HigherSpeed.md) gives $T/Q=(1-\theta)e^{-c}+o(1)$ without a phase condition. Its signed application in [LagThreshold](../comparison/LagThreshold.md) identifies the fraction of negative inputs allowed for bounded deadline errors as $\alpha^b e^{o(b)}$ when $\alpha=A/b-\Xi$ stays in a compact subinterval of $(0,1)$. [OneGapSynchronization](../comparison/OneGapSynchronization.md) merges inputs within a single surviving scale. [OneGapRecursion](../comparison/OneGapRecursion.md) compares consecutive scales. Distinct scales can still give different positions at the first deadline even at the same phase.
+
 ## Two distinct issues
 
 At a multiple $Y$ of $P^2$, $P=b^h$, the two tasks are to bring every older orbit to one of a few prescribed positions and to merge those positions. There is an unconditional solution of the second task **if all the prescribed positions are early** and the exponent can be chosen as required in [PhaseBridge](../rivers/PhaseBridge.md). They have the form
@@ -42,18 +67,21 @@ On the stable lift of the negative label modulo $D$, partition the phases into t
 |---|---|
 | $a_0$ | The ordered upper threshold on the whole stable lift. [GrowthEquivalence](../comparison/GrowthEquivalence.md) gives a terminating search using inequalities. |
 | $a_r^{\rm part}$ | The corresponding threshold on one rotation set. In the conditional exit argument it can equivalently be taken modulo $m$ under the exit hypothesis there. |
+| $a_{*,r}$ | First macroscopic coefficient for the exact comparison. By [CriticalLaunches](../comparison/CriticalLaunches.md) the maximal speed is attained on a set of natural density one in each fixed phase progression for sufficiently large $b$. |
+| $d_r,\ p_r$ | Finite lower bounds for $c_r$. The first uses the ordered tests of [FiniteUnitBracket](../comparison/FiniteUnitBracket.md) and the second refines it by at most three further orders in [TerminalTables](../comparison/TerminalTables.md). |
 | $c_r$ | The first integer admitting an infinite **exact** comparison on $\mathcal P_r$ with $x(t)/t\to1$. [FirstUnitCoefficient](../comparison/FirstUnitCoefficient.md) proves existence and one recurring terminal record per tag, without an effective stabilization index. |
 | $C$ | The chosen terminal coefficient $1-\lfloor b(\Lambda-\eta_b)\rfloor$ from [RaisedCoefficient](../rivers/RaisedCoefficient.md). The existing lower bound at this coefficient supplies the early exits, also for signed entries. |
 
-On the stable lift $a_0\le a_r^{\rm part}\le c_r\le C$ and $\Delta=C-a_0\le2b\eta_b+1$. This estimate is small relative to $b$ but can be large as an integer. In particular it does not give $C-c_r\le1$.
+On the stable lift $a_0\le a_r^{\rm part}\le c_r\le C$ and $\Delta=C-a_0\le2b\eta_b+1$. Also $a_r^{\rm part}\le a_{*,r}\le c_r$ and $d_r\le p_r\le c_r\le d_r+2$. These last bounds compare finite ordered near hits with true unit speed. They do not identify $d_r$ with the ordered growth threshold. The estimate for $\Delta$ is small relative to $b$ but can be large as an integer. In particular it does not give $C-c_r\le1$.
 
-## Three sufficient routes
+## Sufficient routes
 
 1. **Early exits at the separate thresholds.** [RaisedCoefficient, Section 5](../rivers/RaisedCoefficient.md) proves coalescence under the exact early exit hypothesis of [RepeatedPassages](RepeatedPassages.md) at each $a_r^{\rm part}$. The thresholds can differ. Raising the coefficient used at the end removes the extra positive offsets of the older placement in [PhaseBridgeSeveral](../rivers/PhaseBridgeSeveral.md).
 2. **Exclude a run of exceptional phases.** [RecordRuns](../rivers/RecordRuns.md) gives a necessary sequence of phases for any failure of the entry argument. One can choose their order to be a single cycle. A phase in that sequence must have $C>c_r$, have an early record at $c_r$ and admit arbitrarily large unsuccessful clock-zero starts. A miss is ruled out by [RecordLaunches](../comparison/RecordLaunches.md). The run must have length at least $J_*-\Delta-3$ with $J_*$ from [ExponentialGrid](../rivers/ExponentialGrid.md). This gives a separate route to coalescence without assuming exact exits at $a_r^{\rm part}$.
 3. **Use many admissible heights.** [RankIntervals](../rivers/RankIntervals.md) replaces the prescribed heights by positive lower density and a condition on differences of early leads. Its common first-exit image permits a different drift choice for each candidate pair using [IntermediateLag](../rivers/IntermediateLag.md). [HeightDensity](../rivers/HeightDensity.md) proves the density condition under $C-c_r\le1$ for all $r$ and the indicated period conditions. [TableIntervals](../rivers/TableIntervals.md) then lets several choices of terminal coefficient act on a single ordered rank test. [HalfCell](../rivers/HalfCell.md) removes the extra period hypotheses and needs just one orbit with gap at most one or no early record in each specified long string. [LeadGraph](../rivers/LeadGraph.md) applies every available lag to the same set of exits and includes equality with the difference of leads. Neither coverage nor success of this graph criterion has been established for all actual tables.
+4. **Bound the size of two lists at selected orders.** For the periods in (5) of [ThickBridges](../rivers/ThickBridges.md), a counterexample forces large first-layer lists or large second-layer successor sets at the beginnings of the intervals in LongPlacements. In particular a bound $\exp((\log\log n)^{1-\epsilon})$ for their total at every sufficiently large order $n$, for any fixed $\epsilon>0$, would suffice. The available averages bound the losses of records, which is a different quantity.
 
-The first two routes use the specially chosen heights directly. The third needs no intersection of two separately selected sets of heights. None of the conditional hypotheses in this list is part of the statement of the conjecture.
+The first two routes use the specially chosen heights directly. The third needs no intersection of two separately selected sets of heights. The fourth estimates a whole interval of specially chosen heights. None of the conditional hypotheses in this list is part of the statement of the conjecture.
 
 ## The remaining comparison in the second route
 
@@ -66,3 +94,11 @@ Here the active rotation set is the one **after** the repetition. At clock $(j+C
 For an unconditional count put $v_r=C-c_r$, $N=J_*-\Delta-3$ and $v_*=\max_r\min_{0\le i<N}v_{r+i}$. [LayerCounts](../comparison/LayerCounts.md) bounds the number of classes represented up to $X$ on a label by $O_b((1+\log(2+e+\log_b^*X))^{\max(0,v_*-1)})$. This gives finiteness if $v_*\le1$. [TwoUnitTransfer](../comparison/TwoUnitTransfer.md) and [LogStarBound](../rivers/LogStarBound.md) reduce the exponent to at most one without any gap hypothesis. The resulting bound for all labels together is $O_b(1+\log(2+e+\log_b^*X))$ in every sufficiently large radix. [BoostedShift](../comparison/BoostedShift.md) and [ImageLoss](../comparison/ImageLoss.md) improve this to $O_b((1+\log H_X)^{p_b})$ with $H_X=1+\log(2+e+\log_b^*X)$ and a fixed positive integer $p_b$. [SpeedBCeiling](../comparison/SpeedBCeiling.md) and [SpeedBRecords](../comparison/SpeedBRecords.md) now supply the bounded images needed in [FiniteClasses](../rivers/FiniteClasses.md), removing both $X$ and $e$ from the bound.
 
 The counting approach at $c_r+1$ is in [IntermediateCounts](../comparison/IntermediateCounts.md) and [LargeDeficits](../comparison/LargeDeficits.md). It controls averages over the exponents. The growth rates used for the long-cycle counting argument are given by [GroupSpeed](../comparison/GroupSpeed.md) and [SpeedEnvelope](../comparison/SpeedEnvelope.md). All the integer scripts linked by these notes test finite identities or examples. They do not certify the large-base conclusions in Lean.
+
+The finite lower bounds sharpen the unresolved window. Write $v_r=C-c_r$, $q=j+v_r$ and $s_r=\min(v_r,2-(c_r-d_r))$. The held input must satisfy
+$$
+                      (q-s_r)Q<i<qQ
+$$
+by [FiniteUnitBracket, Section 4](../comparison/FiniteUnitBracket.md). Thus the second layer requires $c_r=p_r=d_r$ and $v_r\ge2$. A further sufficient condition for ruling out that layer is the one-order test of [OneGapTest](../comparison/OneGapTest.md).
+
+For bounded periods, [PhaseRouteCuts](../rivers/PhaseRouteCuts.md) allows tests at several different carries on the same list. A spread of at least three among the $c_r$ gives a proper rank reduction by [PhaseRouteGap](../rivers/PhaseRouteGap.md). [PhaseRouteSampling](../rivers/PhaseRouteSampling.md) shows that full rank forces extreme sparsity of certain smaller collisions. In the period-two case a counterexample requires a common lead $\tau$ in each covered table and, by [PhaseRouteInverse](../rivers/PhaseRouteInverse.md), $A+s_b(\tau)-1>11D/6-2$ at its coefficient $A$. None of these tests asserts that two distinct leads occur in every base.

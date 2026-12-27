@@ -10,6 +10,12 @@
 
 [모든 큰 진법의 합류류 상계](all_bases/notes/rivers/ConstantExcess.md)에 대한 손증명 후보를 얻었다. $b-1$의 홀수 부분을 $m$이라 하면 $b\to\infty$에서 모든 이동량에 대해 전체 합류류는 $m+O(1)$개 이하다. 진법의 예외 집합을 제외할 필요가 없다. 목표는 위상 $m$개가 이루는 두 배 순환마다 한 개씩만 남는다는 것이다.
 
+지금 남은 문제를 따라가려면 다음 세 결과가 중요하다.
+
+- [첫 단위 속도 계수의 유한 구간](all_bases/notes/comparison/FiniteUnitBracket.md)과 [기록표 확정 절차](all_bases/notes/comparison/TerminalTables.md)는 큰 진법에서 정수 계수 후보를 세 개로 줄이고 그보다 높은 구간에서 위상별 표를 계산한다. 실제 첫 계수의 [하한](all_bases/notes/comparison/UnitTrials.md)은 두 번 이내로 올라가지만 마지막 변경은 미리 알 수 없다.
+- [연속된 합류 배치](all_bases/notes/rivers/LongPlacements.md)는 같은 조기 통과표를 합칠 수 있는 차수를 긴 연속 구간으로 지정한다. 실제 입구가 전부 이 표에 도달하는 차수가 그 구간에 하나라도 있는지는 미해결이다.
+- [조화수 경계](all_bases/notes/rivers/HarmonicRuns.md)는 분포 조건 아래 예외가 생길 수 있는 입구와 중간 위치를 제한한다. [작은 눈금의 출구 계산](all_bases/notes/rivers/HarmonicGrid.md)에서 경계 부근의 입력은 여전히 따로 다뤄야 한다.
+
 ## 1. 합류 문제를 세 가지로 나누기
 
 진법 $b\ge2$에서 $s_b(x)$를 자릿수 합이라 하자. 음이 아닌 정수 $e$를 고정하고 $T_e(x)=x+s_b(x)+e$를 반복한다. 시작점은 $x\ge0$, $x+e>0$을 만족해야 한다. 두 시작점이 **합류한다**는 말은 어떤 $i,j\ge0$에 대해 $T_e^i(x)=T_e^j(y)$라는 뜻이다. 두 걸음 수는 달라도 된다.
