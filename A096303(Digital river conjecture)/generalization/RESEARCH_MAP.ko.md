@@ -601,6 +601,12 @@ $$
 
 [모든 순환의 조기 통과표](all_bases/notes/rivers/DenseTables.md)에서는 $s=(\log\log b/\log b)^{1/3}$일 때 $C$부터 $C+\lfloor b^{1-0.026s}\rfloor$까지의 표가 동시에 모든 입구를 처리함을 보인다. 라벨마다 실패할 수 있는 높이의 상밀도는 $O(s/\log\log b)$다. 긴 순환에서 같은 마지막 기록을 너무 많이 쓰려면 위상 회전이 짧은 주기에 매우 가까워야 한다. 그런데 그 경우 서로 다른 통과 시간에 필요한 위치 수가 부족하다. [정수 검산](all_bases/notes/rivers/verify_dense_tables.py)은 기록의 위상식과 회전의 이동량을 확인한다. 이로써 [타일 정리](all_bases/notes/rivers/TileRanks.md)의 가정이 모든 충분히 큰 진법에서 충족된다. **순환 길이의 약수인 것은 제약 최소 순위 $r_*$**이고, 실제 합류류 수는 이 순위 이하이다. 첫 출구 상계도 $e\le k^{1-s}$에서 $\ell$이 된다.
 
+[여러 입구의 공통 색칠](all_bases/notes/rivers/SharedColors.md)은 자연 출구의 지수 범위를 $k\le b^{a^q}$로 잡고, 큰 정수 $q$에서 안정되는 순위를 $r^\dagger$라 쓴다. $N_e(\mathcal R)\le r_*\le r^\dagger\le\ell$이며 $r^\dagger\mid\ell$이다. 같은 이동량에서 여러 입구의 대표들을 함께 색칠해야 하므로, 앞 입구와 뒷입구에서 따로 성립할 수 있는 색칠도 배제할 수 있다. $n$이 커지는 한 수열에서 $p\le n$ 중 $o(n)$개를 빼면 가능한 모든 국소 시험에 같은 타일을 쓴다. [검산](all_bases/notes/rivers/verify_shared_colors.py)은 복제와 색칠 조건을 검사한다.
+
+[원분다항식과 위상차](all_bases/notes/rivers/CyclotomicRanks.md)는 [Hu 외의 12월 22일 논문](https://arxiv.org/html/2609.14026v2)과 [Prajapati의 독립 증명](https://arxiv.org/html/2609.22280v1)에 나오는 코븐–마이어로위츠 조건 T2를 각 색의 타일링 보완집합에 적용한다. 한 소수의 서로 다른 거듭제곱을 가법 차수로 가진 위상차가 각각 양의 하밀도로 합쳐지면 그 개수만큼 $r^\dagger$의 상계에서 해당 소인수를 뺀다. 예컨대 주기 12에서는 차이 6, 3, 4가 충분하다. [타일링 검산](all_bases/notes/rivers/verify_cyclotomic_ranks.py)은 합류 시험에 필요한 원분 조건을 확인한다. 필요한 차수들이 실제로 충분히 자주 나오는지는 미해결이다.
+
+[조기 통과표의 위상 순서](all_bases/notes/rivers/TableRows.md)에서는 $C+1$ 블록의 중간에서 행을 시작한다. $C$ 블록을 나올 때까지 정확히 $2P+1-\lceil P/5\rceil-j$걸음이므로 입력의 위상차가 보존된다. 다음 자리올림에서 한 걸음이 달라지는 위상을 읽으면 이 변화를 두 입구의 공통 색칠에 대입할 수 있다. [유한 예시](all_bases/notes/rivers/verify_table_rows.py)는 두 종류의 입구와 위상 순서를 검사한다.
+
 [모든 라벨의 출구 수](all_bases/notes/rivers/AllLinearDrifts.md)는 $d\le k-(b+1)\log_b k-6b$에서 비영 순환별로 $\ell+o(\beta\ell/\log b)$개 이하이고 영 순환에서는 하나다. 전부 합하면 $m+o(m/\log b)$개 이하다. 이 범위는 $d\le k^\gamma$에서 얻었던 $m+O_\gamma(1)$보다 넓고 오차도 크다. [유한 검산](all_bases/notes/rivers/verify_uniform_grid.py)은 격자의 허용량과 접두부 길이를 확인한다.
 
 [실제 방문 구간](all_bases/notes/rivers/QuadraticWindows.md)은 고정한 외부 상수 $e$에서 $X$ 이하의 모든 궤도가 위 개수만큼의 지점 중 하나를 방문할 때까지 필요한 위치의 범위다. 충분히 큰 진법에서 $X$ 바로 뒤로 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$면 충분하다. 또 무한히 많은 자릿수 $N$에서 적어도 $c_{b,e}b^N/\sqrt N$개인 $N$자리 수 $X$에 대해서는 필요한 길이가 $(\log X)^2$와 같은 차수다. [직접 계산](all_bases/notes/rivers/verify_quadratic_windows.py)으로 실제 궤도의 행 이동과 자릿수 식을 대조한다.
