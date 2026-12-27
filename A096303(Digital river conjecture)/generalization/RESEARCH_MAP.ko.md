@@ -675,6 +675,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 
 [속도 $b$의 임계값](all_bases/notes/comparison/SpeedFront.md)은 이 경계를 정수 점화식으로 옮긴다. 정규화한 계수 $a/b$가 $\Xi$보다 고정된 양만큼 높으면 충분히 큰 초기 높이에서 한 자리 배수인 목표에 마감보다 늦어도 한 걸음 뒤에 도달한다. 그만큼 낮으면 고정된 배수의 시간으로는 목표의 고정된 비율도 전진하지 못한다. [유리수·정수 검산](all_bases/notes/comparison/verify_rotation_step.py)은 가중 좌표의 경계 통과, 한 주기의 부등식과 큰 자리올림 뒤의 복구식을 다룬다.
 
+[속도 $b$의 유한 판정](all_bases/notes/comparison/FastBracket.md)에서는 한 최소 회전 궤도마다 정수 $f_r$를 계산한다. 계수가 $f_r$보다 작으면 시간 $b^h$ 안에 작은 시작점에서 오른 높이는 $o(b^{h+1})$이다. 계수가 $f_r+2$ 이상이고 $2b$ 이하이면 [두 단위 추적](all_bases/notes/comparison/FastTracking.md)으로 부호 비교가 마감에 목표를 넘거나 진법에만 의존하는 거리 이내까지 온다. 첫 계수의 후보는 세 정수이고 두 방향의 판정이 갈리는 곳은 $f_r,f_r+1$ 두 값이다. 단위 속도의 $d_r$와 구별한다. [검산](all_bases/notes/comparison/verify_fast_bracket.py)은 작은 차수의 도달집합과 자리올림·회복 부등식을 확인한다. $b^{O(b)}$ 크기의 점근적 판정 절차를 실용적인 계산으로 실행한 것은 아니다.
+
 [두 속도 사이의 통과 시간 상계](all_bases/notes/comparison/Interpolation.md)는 $\beta=\Xi+\Lambda$가 0에서 떨어져 있을 때 계수 $a/b$가 $-\Lambda$와 $\Xi$ 사이인 경우를 다룬다. 목표 $P=b^h$까지의 시간은 $Q=P/b$를 단위로 하면 지수 $(\Xi-a/b)/\beta$에 임의의 고정 양수를 더한 거듭제곱 이내다. 한 주기의 잔여 시간에는 속도 1로 다음 구간의 일부를 지나고, 시계의 자리올림 직후 속도 $b$로 나머지를 지나면 매 주기 한 칸을 더 확보한다. [정수 검사](all_bases/notes/comparison/verify_interpolation.py)는 두 종류의 대기식과 정수 시간 배분을 다룬다. 속도 $b$의 기존 노트에서 목표의 앞자리 계수가 $b$일 때 마지막 자릿수 차이에 $b-1$이 더해지는 항도 바로잡았다.
 
 [통과 시간의 지수와 예외 궤도의 위치](all_bases/notes/comparison/PassageExponent.md)는 $\int\|x\|\,d\mu_b$가 0에서 떨어져 있을 때 반대 부등식까지 보인다. 시작 비율 $\theta$가 1과 떨어져 있고 $a/b+\theta$가 두 임계값 $-\Lambda,\Xi$ 사이에서 양 끝과 떨어져 있으면 첫 도달 시각 $T$는 $\log_b(T/Q)=(\Xi-a/b-\theta)/(\Xi+\Lambda)+o(1)$을 만족한다. 예외 블록의 경우 $q=j+C-c_r$라 두면 시작 깊이는 $w/P=(\Xi+\Lambda)(1-\log_b q)+o(1)$이다. 이전 위치 추정에 있던 최대공약수 조건은 없어졌다. 다만 $\log_b q$가 1로 가면 중심도 0으로 가므로 위치 추정만으로 개수 상계를 결론 내릴 수는 없다.
