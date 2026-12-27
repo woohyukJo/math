@@ -151,6 +151,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 |---|---|---|
 | [PrescribedLag](all_bases/notes/rivers/PrescribedLag.md) | Prescribing a time difference at one carry in every base | — |
 | [PhaseBridge](all_bases/notes/rivers/PhaseBridge.md) | Merging every member of a finite early-passage table with independently corrected step counts | [verify_phase_bridge](all_bases/notes/rivers/verify_phase_bridge.py) |
+| [RepeatedTranslations](all_bases/notes/rivers/RepeatedTranslations.md) | Compress an interval of length $\delta N$ with shifts satisfying $T_j=T_{bj}$, using $O_b(N(\log N)^{42})$ digits | [verify_thick_bridges](all_bases/notes/rivers/verify_thick_bridges.py) |
+| [ThickBridges](all_bases/notes/rivers/ThickBridges.md) | A single early list merges on arbitrarily long consecutive height intervals. On short cycles any failure forces growth of the exceptional record lists | [verify_thick_bridges](all_bases/notes/rivers/verify_thick_bridges.py) |
 | [IntermediateLag](all_bases/notes/rivers/IntermediateLag.md) | Selecting a prescribed intermediate lag at density one with new digits after the drift decision | [verify_intermediate_lag](all_bases/notes/rivers/verify_intermediate_lag.py) |
 | [RankIntervals](all_bases/notes/rivers/RankIntervals.md) | A coalescence criterion from positive lower density and spacing of the early leads | [verify_rank_intervals](all_bases/notes/rivers/verify_rank_intervals.py) |
 | [HeightDensity](all_bases/notes/rivers/HeightDensity.md) | A density estimate from the last high phases in the one-unit case | [verify_height_density](all_bases/notes/rivers/verify_height_density.py) |
