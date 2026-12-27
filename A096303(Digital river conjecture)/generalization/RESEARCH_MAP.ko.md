@@ -593,6 +593,8 @@ $$
 
 [이웃한 두 방문 기록](all_bases/notes/rivers/AdjacentVisits.md)을 함께 쓰면 물리 블록의 번호가 두 후보로 좁혀진다. 블록을 하나 건널 때 보정된 위상의 순환 길이를 $t=\ell/\gcd(\ell,1+(b-1)b^{h-1})$라 하자. 단 한 궤도라도 마지막 조기 통과표를 피하면, 지정된 같은 눈금에서 $\gg\sqrt{K\min(K,t)}$개의 서로 다른 값이 필요하다. $t=\ell$인 높이를 골라 쓸 수 있지만 현재 상계 $o(K\ell)$로 이 가능성을 배제할 수는 없다. [정수 검산](all_bases/notes/rivers/verify_adjacent_visits.py)은 번호, 위상, 순환별 개수의 관계를 점검한다.
 
+[뒤쪽 블록에서의 예외](all_bases/notes/rivers/LateEscape.md)는 합류류가 순환 길이 $\ell$보다 많으려면 어떤 일이 일어나야 하는지 다룬다. 위치에서 매번 $Q=P/b$를 빼고 시계는 $P$만큼 진행시키면 같은 계수 $a_0$의 비교가 반복된다. 이 비교가 좁은 구간에서 $b$에 비례하는 횟수만큼 서로 다른 입력을 거쳐 나와야 한다. $\ell\ge b^{3/4}$이면 마지막 블록 안에서 한 회전 궤도의 모든 위상이 조기 통과 기록을 가지면서 각 위상에 임의로 큰 실패 입력도 있어야 한다. [검산](all_bases/notes/rivers/verify_late_escape.py)은 좌표·시계·위상을 대조했다. 작은 수치 예는 첫 큰 블록 안에서 범위를 벗어났고 전체 예외열을 재현한 사례는 없다.
+
 [모든 라벨의 출구 수](all_bases/notes/rivers/AllLinearDrifts.md)는 $d\le k-(b+1)\log_b k-6b$에서 비영 순환별로 $\ell+o(\beta\ell/\log b)$개 이하이고 영 순환에서는 하나다. 전부 합하면 $m+o(m/\log b)$개 이하다. 이 범위는 $d\le k^\gamma$에서 얻었던 $m+O_\gamma(1)$보다 넓고 오차도 크다. [유한 검산](all_bases/notes/rivers/verify_uniform_grid.py)은 격자의 허용량과 접두부 길이를 확인한다.
 
 [실제 방문 구간](all_bases/notes/rivers/QuadraticWindows.md)은 고정한 외부 상수 $e$에서 $X$ 이하의 모든 궤도가 위 개수만큼의 지점 중 하나를 방문할 때까지 필요한 위치의 범위다. 충분히 큰 진법에서 $X$ 바로 뒤로 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$면 충분하다. 또 무한히 많은 자릿수 $N$에서 적어도 $c_{b,e}b^N/\sqrt N$개인 $N$자리 수 $X$에 대해서는 필요한 길이가 $(\log X)^2$와 같은 차수다. [직접 계산](all_bases/notes/rivers/verify_quadratic_windows.py)으로 실제 궤도의 행 이동과 자릿수 식을 대조한다.
