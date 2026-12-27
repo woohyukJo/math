@@ -8,6 +8,8 @@ $$
 $$
 over all integer bases, where $N_e$ counts meeting classes on all labels. It also bounds the entire first-exit image from permitted starts below $b^{k-1}$ at $b^k$, for fixed $0<\gamma<1$, $e\le k^\gamma$ and sufficiently large $k$ at the given base. These bounds still allow several classes per nonzero label.
 
+[AllLinearDrifts](../rivers/AllLinearDrifts.md) allows $0\le e\le k-(b+1)\log_b k-6b$ at the cost of the larger total bound $m+o(m/\log b)$ on first exits. At fixed $e$, [QuadraticWindows](../rivers/QuadraticWindows.md) places that many possible visits in an interval immediately after $X$ of length $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$ for all starts through $X$. On many intervals the necessary and sufficient length for the stated allowances is of order $(\log X)^2$.
+
 The earlier steps are [FiniteClasses](../rivers/FiniteClasses.md) for uniform finiteness and [LinearClasses](../rivers/LinearClasses.md) for an $O(m)$ bound. [RadixCount](../rivers/RadixCount.md) permits a choice of how many whole blocks to use. [NearPhaseCount](../rivers/NearPhaseCount.md) restricts the index of a lost record using the position needed in the next block. [WitnessTransport](../comparison/WitnessTransport.md) and [TypicalRadices](../rivers/TypicalRadices.md) yield the quantitative upper bound $m(1+O((\log b)^{-1/2}))$ on a density-one set of bases.
 
 The step to all bases uses two distinct rotation thresholds. [RotationStep](../comparison/RotationStep.md) and [UnitFront](../comparison/UnitFront.md) locate $\Xi$ for speed $b$. Write $-\Lambda$ for the limiting normalized coefficient at speed one. For $a/b$ strictly between them, away from the endpoints and with the cycle condition of [PassageExponent](../comparison/PassageExponent.md), the time from a small admissible height to $P=b^h$ is
@@ -28,22 +30,28 @@ On every bounded period at large bases, [SimultaneousCoverage](../rivers/Simulta
 | How precisely can the first unit coefficient be located? | [FiniteUnitBracket](../comparison/FiniteUnitBracket.md) leaves three consecutive candidate integers. [UnitTrials](../comparison/UnitTrials.md) approaches the true value from below with at most two changes. | A long run of unchanged estimates gives no general stopping test. |
 | Can the early tables in a lead test actually be determined? | [TerminalTables](../comparison/TerminalTables.md) gives a terminating procedure on an explicit interval of coefficients above the bracket. | The resulting leads are not known to force enough collisions. |
 | How many consecutive heights can implement the same prescribed mergers? | [NestedPlacements](../rivers/NestedPlacements.md) gives runs of length $\gg_b\log H$ and a high proportion of usable orders over intervals of length $\asymp_b(\log H)^2$. | Coverage at some height in such an interval is unproved. |
-| Where can an exceptional trajectory enter a block? | [HarmonicRuns](../rivers/HarmonicRuns.md) and [HarmonicHolds](../rivers/HarmonicHolds.md) determine the normalized depth in the open harmonic intervals under a moment hypothesis. | A vanishing interval in normalized units can still contain many integers. |
+| Where can an exceptional trajectory enter a block? | [HarmonicRuns](../rivers/HarmonicRuns.md) and [HarmonicHolds](../rivers/HarmonicHolds.md) determine the normalized depth in the open harmonic intervals on every nonzero cycle by [UniformHarmonic](../comparison/UniformHarmonic.md). | A vanishing interval in normalized units can still contain many integers. |
 
 All of these are hand arguments. A finite computation with an unspecified large-base cutoff is not a certificate for a particular numerical base.
 
 ### Two quantitative scales
 
-Set $L=\log b$, $P=b^h$, $Q=P/b$. Use the normalized measure on the negative stable lift and assume its mean distance from the nearest integer stays bounded away from zero. Put $K=(\Xi+\Lambda)b/L$. Write $T$ for first passage through $P$ starting at fraction $\theta$ at clock zero in the comparison. In the range of [HarmonicPassage](../comparison/HarmonicPassage.md), let $x=(a-a_0+b\theta)/K$ be bounded and separated from one. The height tends to infinity first. Then
+Set $L=\log b$, $P=b^h$, $Q=P/b$. Use the normalized measure on any nonzero negative stable lift. Put $\beta=\Xi+\Lambda$ and $K=\beta b/L$ with $L^{-2}\ll\beta\le2/3$. [LagGain](../comparison/LagGain.md) and [RelativeSpeedB](../comparison/RelativeSpeedB.md) control the errors relative to $\beta$ even when it tends to zero. Write $T$ for first passage through $P$ starting at fraction $\theta$ at clock zero in the comparison. In the range of [UniformHarmonic](../comparison/UniformHarmonic.md), let $x=(a-a_0+b\theta)/K$ be bounded and separated from one. The height tends to infinity first. Then
 $$
  \begin{array}{ll}
     T/P=1+o(1)&(x<1),\\
     T/(KQ)=(1+H_k-x)/k+o(1)&(H_k\le x\le H_{k+1},\ x>1),
  \end{array}\qquad H_k=\displaystyle\sum_{i=1}^k1/i .
 $$
-The sharp leading constant in the simultaneous allowance on coefficient, entry and time is $2/3$ in units of $K$. Away from the separating depth, the first exit of a physical block can be tested again at a smaller spatial power. [RepeatedCells](../rivers/RepeatedCells.md) and [HarmonicGrid](../rivers/HarmonicGrid.md) bound the mean number of remaining exceptional offsets there by $O(\ell/L)$. This bound excludes the separating window itself.
+The sharp leading constant in the simultaneous allowance on coefficient, entry and time is $2/3$ in units of $K$. Away from the separating depth, the first exit of a physical block can be tested again at a smaller spatial power. [RepeatedCells](../rivers/RepeatedCells.md) and [HarmonicGrid](../rivers/HarmonicGrid.md) bound the mean number of remaining exceptional offsets there by $O(\ell/L)$. This last mean estimate uses $\beta$ bounded below and excludes the separating window itself.
+
+For the full list through the block at $C$, [HarmonicSteps](../rivers/HarmonicSteps.md), [GridDescent](../rivers/GridDescent.md) and [SeparatingStates](../rivers/SeparatingStates.md) allow the separating window. [UniformGrid](../rivers/UniformGrid.md) gives $o(K\ell)$ distinct first offsets at **every** sufficiently large order on all nonzero cycles. The grid error becomes $O(\ell/(L\beta^2))=o(K\ell)$, which suffices for the recursion with four visits and at most three parents. Averaging over the possible lengths after this list gives the estimate for near-linear drifts in AllLinearDrifts.
 
 For the higher coefficient $aL/b^2\to c>0$, [HigherSpeed](../comparison/HigherSpeed.md) gives $T/Q=(1-\theta)e^{-c}+o(1)$ without a phase condition. [TightSpeed](../comparison/TightSpeed.md) gives the first correction even when $a/b\to\infty$ and $aL/b^2\to0$. The signed application in [LagThreshold](../comparison/LagThreshold.md) identifies the fraction of negative inputs allowed for bounded deadline errors as $\alpha^b e^{o(b)}$ when $\alpha=A/b-\Xi$ stays in a compact subinterval of $(0,1)$. [OneGapSynchronization](../comparison/OneGapSynchronization.md) merges inputs within a single surviving scale. [OneGapRecursion](../comparison/OneGapRecursion.md) compares consecutive scales. Distinct scales can still give different positions at the first deadline even at the same phase.
+
+### Varying the power of the physical cut
+
+Write $P=b^h$ and take cuts $P^2 b^i$ with $10\log_b(h+2)\le i\le\lambda\sqrt h$, $0<\lambda<\sqrt{2/D}$. Under drift $P-Dh-a_0$, [CriticalExits](../rivers/CriticalExits.md) permits an exit outside the two specified row windows at most once per path. The same holds at coefficient $a_0+1$ for a density-one set of heights by [OneAboveExits](../rivers/OneAboveExits.md). The proof uses [SurvivorRecursion](../comparison/SurvivorRecursion.md) and [LifetimeWindows](../comparison/LifetimeWindows.md) to control the comparison after removing the leading clock digit. At $a_0+2$, [StartingClocks](../comparison/StartingClocks.md) and [TwoAboveExits](../rivers/TwoAboveExits.md) bound the number of **consecutive pairs** of such exceptions for typical heights. A path with many nonconsecutive exceptions is still possible under those estimates.
 
 ## Two distinct issues
 

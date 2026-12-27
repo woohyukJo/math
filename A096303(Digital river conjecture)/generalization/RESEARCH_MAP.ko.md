@@ -14,7 +14,9 @@
 
 - [첫 단위 속도 계수의 유한 구간](all_bases/notes/comparison/FiniteUnitBracket.md)과 [기록표 확정 절차](all_bases/notes/comparison/TerminalTables.md)는 큰 진법에서 정수 계수 후보를 세 개로 줄이고 그보다 높은 구간에서 위상별 표를 계산한다. 실제 첫 계수의 [하한](all_bases/notes/comparison/UnitTrials.md)은 두 번 이내로 올라가지만 마지막 변경은 미리 알 수 없다.
 - [연속된 합류 배치](all_bases/notes/rivers/PowerPlacements.md)는 같은 조기 통과표를 합칠 수 있는 차수를 길이 $(\log H)^c$ 이상의 연속 구간으로 지정한다. 실제 입구가 전부 이 표에 도달하는 차수가 그 구간에 하나라도 있는지는 미해결이다.
-- [조화수 경계](all_bases/notes/rivers/HarmonicRuns.md)는 분포 조건 아래 예외가 생길 수 있는 입구와 중간 위치를 제한한다. [작은 눈금의 출구 계산](all_bases/notes/rivers/HarmonicGrid.md)에서 경계 부근의 입력은 여전히 따로 다뤄야 한다.
+- [조화수 통과 법칙](all_bases/notes/comparison/UniformHarmonic.md)은 모든 비영 순환에서 예외 궤도의 입구와 중간 위치를 제한한다. [네 위치를 쓰는 격자 추정](all_bases/notes/rivers/UniformGrid.md)은 전환 구간의 입력까지 세어 모든 충분히 큰 높이에서 출구 수를 제어한다. 개별 궤도가 반드시 조기 통과표에 도달한다는 결론까지는 얻지 못했다.
+
+[높이에 가까운 이동량까지의 상계](all_bases/notes/rivers/AllLinearDrifts.md)는 $0\le e\le k-(b+1)\log_b k-6b$인 모든 경우에 $b^{k-1}$ 미만에서 출발한 궤도들이 $b^k$에서 만드는 첫 출구를 전체 $m+o(m/\log b)$개로 제한한다. [방문 위치의 상계](all_bases/notes/rivers/QuadraticWindows.md)는 고정한 $e$에서 $X$ 이하의 모든 궤도가 이 개수 안의 지점 중 하나를 $X$ 이후 거리 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$ 안에서 방문함을 보인다.
 
 ## 1. 합류 문제를 세 가지로 나누기
 
