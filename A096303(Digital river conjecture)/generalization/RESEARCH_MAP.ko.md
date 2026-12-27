@@ -600,6 +600,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 
 [속도 $b$의 임의의 고정 배수](all_bases/notes/comparison/WeightedBoost.md)는 순환과 무관한 하계 비교를 다룬다. 고정된 $M>1$에 대해 충분히 큰 $b$에서 계수가 $C_M b^2/\log b$ 이상이면 $b^h$까지 $b^{h-1}/M$ 안에 도달한다. 한 주기 안에서 이동한 거리를 여러 자리의 자릿수 합으로 가중해 세고, 주기를 세분할 때의 오차를 계수의 변화로 상쇄한다. [검산](all_bases/notes/comparison/verify_weighted_boost.py)은 부호가 있는 좌표 변환, 가중치와 그 미분의 항등식, 어긋난 자리의 개수 계산을 확인한다.
 
+[두 가지 시간 눈금으로 얻는 상계](all_bases/notes/comparison/UpperBoost.md)와 [통과 시간의 양쪽 추정](all_bases/notes/comparison/HigherSpeed.md)으로 배수까지 정해진다. 시계 0에서 $x/P=u$로 출발하고 $u$가 1에서 떨어져 있을 때, $a\log b/b^2\to c>0$이면 높이 $P$의 첫 통과 시각은 $(1-u)e^{-c}P/b+o(P/b)$다. $a/b^2\to\alpha\in(0,1)$이면 $P/b$에 대한 시간 비율은 $b^{-\alpha+o(1)}$이다. 두 결과 모두 각 진법에서 차수를 먼저 충분히 크게 잡는다. [검산](all_bases/notes/comparison/verify_higher_speed.py)은 공간과 시간의 분할 깊이를 바꿀 때의 가중치와 계수 변화를 확인한다.
+
 [지연을 줄이는 작은 자리올림](all_bases/notes/comparison/ShorterShifts.md)은 기존의 $U\mapsto U/b$ 대신 한 자리 배수인 $U=k b^p$를 사용한다. 매번 2배에서 32배 사이로 지연을 줄이면 고정 배수의 속도로도 충분하다. 한 단계에 필요한 자리올림 차수는 $O(b/\log b)$가 된다.
 
 [속도 임계값 위의 부호 점화식](all_bases/notes/comparison/SignedFront.md)은 $\Xi<a/b<1+\Xi$의 양 끝에서 고정된 여유가 있으면 마감 시각의 미달량이 유계임을 보인다. 아래쪽에서는 한 위상마다 하나의 미달값, 중간에서는 두 상태 계산, 위쪽에서는 한 위상마다 하나의 이른 기록을 얻는다. 구간 사이에 남긴 좁은 범위는 기록을 분류하지 않아도 지나갈 수 있다.
