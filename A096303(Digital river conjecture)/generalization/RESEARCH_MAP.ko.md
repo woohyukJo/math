@@ -587,6 +587,12 @@ $$
 
 [상수가 높이에 가까울 때의 첫 출구](all_bases/notes/rivers/LinearDrifts.md)는 같은 순환 조건에서 $d\le k-(b+2)\log_b k$인 모든 상수에 대해 $b^{k-1}$ 미만의 시작점들이 $b^k$에서 만드는 첫 출구를 $\ell+o(\ell/\log b)$개로 제한한다. 이 범위는 $k^\gamma$보다 넓다. $\ell=O(\log b)$이면 정수 상계가 $\ell$이다. 이 상계가 실제 합류류 수와 같을 때에는 $P=b^h$마다 $P+Dh+O_b(1)$ 미만에서 뽑은 같은 대표들이 $P-Dh-O_b(1)$까지의 호환되는 상수 모두에서 영구히 분리돼야 한다. [검산](all_bases/notes/rivers/verify_linear_drifts.py)은 접두부 길이와 작은 첫 출구 집합을 점검한다.
 
+[전체 비영 순환의 격자 상계](all_bases/notes/rivers/UniformGrid.md)에서는 속도 $b$에 대한 여유를 $\beta=\Xi+\Lambda$에 비례하게 잡는다. 작은 격자에서 생기는 오차 $O(\ell/(\beta^2\log b))$는 $\beta$가 작아져도 $o(K\ell)$이다. 네 위치를 쓰는 재귀까지 적용하면 순환에 대한 분포 조건 없이 모든 충분히 큰 높이에서 실제 첫 출구 수의 상계를 얻는다.
+
+[모든 라벨의 출구 수](all_bases/notes/rivers/AllLinearDrifts.md)는 $d\le k-(b+1)\log_b k-6b$에서 비영 순환별로 $\ell+o(\beta\ell/\log b)$개 이하이고 영 순환에서는 하나다. 전부 합하면 $m+o(m/\log b)$개 이하다. 이 범위는 $d\le k^\gamma$에서 얻었던 $m+O_\gamma(1)$보다 넓고 오차도 크다. [유한 검산](all_bases/notes/rivers/verify_uniform_grid.py)은 격자의 허용량과 접두부 길이를 확인한다.
+
+[실제 방문 구간](all_bases/notes/rivers/QuadraticWindows.md)은 고정한 외부 상수 $e$에서 $X$ 이하의 모든 궤도가 위 개수만큼의 지점 중 하나를 방문할 때까지 필요한 위치의 범위다. 충분히 큰 진법에서 $X$ 바로 뒤로 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$면 충분하다. 또 무한히 많은 자릿수 $N$에서 적어도 $c_{b,e}b^N/\sqrt N$개인 $N$자리 수 $X$에 대해서는 필요한 길이가 $(\log X)^2$와 같은 차수다. [직접 계산](all_bases/notes/rivers/verify_quadratic_windows.py)으로 실제 궤도의 행 이동과 자릿수 식을 대조한다.
+
 [같은 계수의 연속 비교](all_bases/notes/rivers/RepeatedCells.md)에서는 마감 때 높이 $B$를 빼고 같은 규칙을 다시 쓴다. 중간에서 오래 머문 뒤 비로소 위쪽으로 나가는 경로는 지나온 상태가 모두 다르다. $b/3$회 이상 반복하면 계수와 반복 길이를 합쳐서도 예외 쌍의 평균 개수는 $O(\ell/\log b)$다. [더 작은 눈금에서의 출구](all_bases/notes/rivers/HarmonicGrid.md)는 위의 조화수 구간과 입력 조건 아래 이 계산을 실제 강에 적용한다. 첫 출구는 마지막 반복의 시계가 정하는 이웃한 두 $Q=P/b$ 배수 근처에 모인다. 작은 눈금의 행 검사에 들지 않는 출구와 처음부터 분리 경계에 걸린 입력은 구별해야 한다. [검산](all_bases/notes/rivers/verify_repeated_cells.py)은 시계를 멈추지 않는 비교의 부호식과 실제 위치를 대조한다.
 
 [모든 큰 진법의 합류류 수](all_bases/notes/rivers/AllRadixCount.md)는 위 추정으로 **진법을 가리지 않고 $\sup_e N_e\le(1+o(1))m$** 을 얻는다. 고정한 $0<\gamma<1$에 대해 $e\le k^\gamma$인 전체 첫 출구 수도 충분히 큰 $k$에서 같은 상계를 갖는다. 순환마다 필요한 조건을 만족하지 않는 부분은 전체 위상 중 차지하는 비율과 알려진 거친 상계를 함께 사용해 처리한다. $m$은 $b-1$의 홀수 부분이다. 목표인 두 배 순환의 개수와는 여전히 차이가 있다. [검산](all_bases/notes/rivers/verify_relative_front.py)은 오차의 크기와 중심이 달라지는 구간의 개수 계산을 점검한다.
