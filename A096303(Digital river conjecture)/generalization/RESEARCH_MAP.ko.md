@@ -187,6 +187,8 @@ $$
 
 [늦은 빠른 출발의 30% 상계](all_bases/notes/comparison/FastDelay.md)는 $b\ge128$, $g_i-c_i\le0.68b$에서 성립한다. [멈춤 전후의 두 속도](all_bases/notes/rivers/BothSpeeds.md)는 이 결과를 합류 자체에 적용한다. 공통 조기 통과와 명시된 수치 조건 아래, 임계 계수 차이가 한 단위 이내일 때 합류 실패에는 멈춤 뒤의 속도 1 실패와 직전 궤도의 속도 $b$ 실패가 정해진 위상 차이로 동시에 필요하다. 두 단위 이상 차이가 나면 추가로 배제할 경우가 식 (5)에 남는다. 이 조건들을 모든 진법에서 보인 단계는 아니다.
 
+[빠른 출발의 하한과 기록 개수](all_bases/notes/comparison/WideFast.md)는 위의 속도 $b$ 실패에 필요한 출발값을 $Q/20$ 초과에서 $7Q/8$ 초과로 높인다. 별도로 $b\ge128$에서 회전 궤도 하나의 첫 속도 $b$ 기록 수는 계수 차이와 무관하게 $(b-1)/2$ 이하이다. [빠른 기록의 전이](all_bases/notes/comparison/FastChains.md)는 이 둘을 결합해 계수 조건을 만족하는 각 궤도에서 특정 중간 끝값이 없는 높이가 양의 비율임을 보인다. 합류를 설계한 높이에서도 같은 배제가 필요하다.
+
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
 [출구 자릿수와 시각을 함께 자르는 방법](all_bases/notes/rivers/NestedCuts.md)은 대표점 목록을 $\ell(b^L+1)$개까지 허용하는 대신, 이를 모두 피한 **같은 한 궤도**에 대해 $L\le h^{1/4}/8$자리까지 중첩된 제한을 얻는다. 마지막 깊이의 첫 $j$자리만 남긴 수를 $A_j$라 하면 $s_b(A_j)$가 검사할 시각을 정한다. 시각과 깊이의 접두부를 함께 빼면 원래와 정확히 같은 비용의 점화식이 나온다. [6절](all_bases/notes/rivers/NestedCuts.md#6-reading-the-terminal-digits-one-unit-at-a-time)은 검사 시각의 깊이만으로 마지막 자릿값을 큰 것부터 한 단위씩 읽는 규칙을 준다. 대표점 수가 늘어나므로 이 결과로 합류류 수가 줄었다고 결론짓지는 않는다.
