@@ -49,7 +49,8 @@ def choices(b):
 
     def moderate(k, q):
         assert 2*(k-1)*r[k+q-1] > U*(b+4)
-        assert 4*(k+(b+2)//3+1) >= 3*(b-1)+16
+        if 4*(k+6+1) < 3*(b-1)+16:
+            return x0
         t = latest(k, q, x0)
         if t <= q:
             return x0

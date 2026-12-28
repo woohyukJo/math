@@ -152,6 +152,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [WrapWindows](all_bases/notes/rivers/WrapWindows.md) | Count the failure cost across spatial digits for one prescribed final phase | [checks](all_bases/notes/rivers/verify_wrap_windows.py) |
 | [FixedFastTransfer](all_bases/notes/rivers/FixedFastTransfer.md) | Reverse a failed fast input from base 1024 under explicit hypotheses, giving a meeting criterion without lead restrictions | [checks](all_bases/notes/rivers/verify_wrap_windows.py) |
 | [FixedBaseWindows](all_bases/notes/rivers/FixedBaseWindows.md) | Count the next hit to remove multiplicity across digits, and use two inner intervals to lower the conditional transfer to base 128 | [integer certificate](all_bases/notes/rivers/verify_fixed_base_windows.py) |
+| [FourUnitSurvival](all_bases/notes/comparison/FourUnitSurvival.md) | Four units above ordered growth suffice for survival and positive lower speed on every rotation orbit from base 128 | [checks](all_bases/notes/comparison/verify_four_unit_survival.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 

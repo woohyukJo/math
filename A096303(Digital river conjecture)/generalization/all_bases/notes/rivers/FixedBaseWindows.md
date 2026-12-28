@@ -1,17 +1,17 @@
 # Counting the next hit as well as the last high cut
 
-**Status.** Hand argument with an integer certificate for the coefficient inequalities and the cycle arithmetic. This lowers the base condition in [FixedFastTransfer](FixedFastTransfer.md) to 128. Its other hypotheses are unchanged.
+**Status.** Hand argument with an integer certificate for the coefficient inequalities and the cycle arithmetic. This lowers the base condition in [FixedFastTransfer](FixedFastTransfer.md) to 128. [FourUnitSurvival](../comparison/FourUnitSurvival.md) allows the former lower bound on $g$ to be replaced by a gap of four.
 
 Use $b\ge128$, $D=b-1$, $s=s_b$ and $F(x)=x+s(x)$. On one minimal rotation orbit $\mathcal P$ of size $u$ of a nonzero stable cycle let $c$ be the exact finite-peak threshold and $g$ the first exact speed-$b$ coefficient. Write $\sigma$ for doubling.
 
 **Theorem.** Suppose
 $$
-   g\ge\lceil b/3\rceil,\qquad g-c\le0.60b,\qquad
+   (g\ge\lceil b/3\rceil\ \text{or}\ g-c\ge4),\quad g-c\le0.60b,\qquad
          \sigma^{-1}\mathcal P\cap[g+1,(D+g-1)/2)\ne\varnothing .    \tag{1}
 $$
 Then at $g$ every sufficiently large clock-zero or clock-one launch of normalized parameter in $\mathcal P$ stays nonnegative and has speed $b$. Consequently the full label criterion in Section 5 of FixedFastTransfer holds in this range. It still needs the common early condition and its stated arithmetic and orbit hypotheses.
 
-It suffices to treat $128\le b<1024$, and to assume a hit occurs on the stabilized list at $g$. At $g$ there are then $u$ records and we have the signed table at $g+1$, by [NextFastTable](../comparison/NextFastTable.md). The main extra fact in Section 3 below is exact. Even if two spatial intervals overlap in the earlier estimate, their continuations in the next word cannot meet the two distinct time requirements. For the shorter bases we also use both ends of the reset interval, and allow a choice of signed clock prefix.
+For the positivity required by FixedFastTransfer use ThirdPassage in its original range, and otherwise FourUnitSurvival, since the ordered upper threshold on the orbit is at most $c$. For $b\ge1024$ this is the only change to that proof. It suffices now to treat $128\le b<1024$, and to assume a hit occurs on the stabilized list at $g$. At $g$ there are then $u$ records and we have the signed table at $g+1$, by [NextFastTable](../comparison/NextFastTable.md). The main extra fact in Section 3 below is exact. Even if two spatial intervals overlap in the earlier estimate, their continuations in the next word cannot meet the two distinct time requirements. For the shorter bases we also use both ends of the reset interval, and allow a choice of signed clock prefix.
 
 ## 1. Common bounds on the words
 
@@ -48,7 +48,7 @@ $$
 $$
 Call an input at most $x_0 M$ moderate. A moderate input gives output less than $x_1 M$ in any word with $1\le q\le q_*$. In fact the mass after resetting is bounded by $1/L_z$ plus the mass of the remaining clock multiplied by $z^{-q}$. This is precisely (4) after multiplication by $1-z^b$. A second hit would violate the same bound. Also, after an actual second hit its reset gives this small output bound if it fits in the word, by the duration estimate in (3). A hit on the last output instead gives an initial hit in the next word.
 
-For $q\ge2$ an input at least $(k-q+1)M$ is called high. It gives a hit strictly before $(q-1)Q$, by removing that spatial prefix and using the strictly early estimate of NextFastTable at $g+k+1\ge3D/4+4$. The upper bound $g+k+1\le1.6 b$ follows from FastLines. A hit before $(q-1)Q$ has the consequences of WrapWindows, Section 2. For $q>d$ it gives a second hit or a high input at $q-1$. For $q\le d$ a second hit is forced by $(k+q-1)Q+1$. These conclusions use only the lower comparison after the reset and retention. In particular when the input is already a hit, the next one is by $kQ+1$.
+For $q\ge2$ an input at least $(k-q+1)M$ is called high. It gives a hit strictly before $(q-1)Q$, by removing that spatial prefix and using the strictly early estimate of NextFastTable at $g+k+1\ge3D/4+4$. The certificate retains only digits with $k+7\ge3D/4+4$ and uses $g\ge6$ by PhaseCharge. The upper bound $g+k+1\le1.6 b$ follows from FastLines. A hit before $(q-1)Q$ has the consequences of WrapWindows, Section 2. For $q>d$ it gives a second hit or a high input at $q-1$. For $q\le d$ a second hit is forced by $(k+q-1)Q+1$. These conclusions use only the lower comparison after the reset and retention. In particular when the input is already a hit, the next one is by $kQ+1$.
 
 ## 2. Inner choices at both ends of the spatial interval
 
@@ -162,4 +162,4 @@ $$
 $$
 Use the inner choices at an inner height between $\sqrt{\log_b V}$ and $\tfrac12\log_b V$ as in FixedFastTransfer, Section 1. The overlap therefore gives the needed outer height for every sufficiently large $V$ and every fixed final phase. The clock-one translation and the propagation of an interval of failures in Sections 2–4 there prove the theorem. $\square$
 
-The certificate chooses weights numerically and checks both support inequalities and all power comparisons by integer bounds of denominator $10^{20}$. The timing and mass tests are strict. In (4) it uses the inequality after multiplying by $1-z^b$, so one reset interval contributes $1-z$. It rounds $K$ down strictly even at an integral endpoint and rounds $T_*$ down in the same way. It checks 1,838 base and orbit-size combinations from 7,692 nonzero cycles. Three bases in the range have no nonzero cycle. The smallest certified difference in the last inequality is $1004977/49282200$, at $b=132$, $u=65$. These checks concern the comparison of the two height ranges for the possible periods. They do not test (1) on actual values of the coefficients.
+The certificate chooses weights numerically and checks both support inequalities and all power comparisons by integer bounds of denominator $10^{20}$. The timing and mass tests are strict. In (4) it uses the inequality after multiplying by $1-z^b$, so one reset interval contributes $1-z$. It rounds $K$ down strictly even at an integral endpoint and rounds $T_*$ down in the same way. It checks 1,838 base and orbit-size combinations from 7,692 nonzero cycles. Three bases in the range have no nonzero cycle. The smallest certified difference in the last inequality is $17971/2240100$, at $b=132$, $u=65$. These checks concern the comparison of the two height ranges for the possible periods. They do not test (1) on actual values of the coefficients.
