@@ -174,6 +174,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [CircularReturns](all_bases/notes/rivers/CircularReturns.md) | The shortest spacing and its two neighboring gaps give a uniform run test with no label enumeration | [endpoint inequalities](all_bases/notes/rivers/verify_spacing_bounds.py) |
 | [WiderGap](all_bases/notes/rivers/WiderGap.md) | At $b\ge10000$ the conditional physical test allows $g_i-c\le0.68b$ on every rotation orbit | [checks](all_bases/notes/rivers/verify_wider_gap.py) |
 | **[SingleCost](all_bases/notes/rivers/SingleCost.md)** | Second hand proof for sufficiently large bases. A single comparison accuracy suffices over all nonzero labels, with no split by period | [checks](all_bases/notes/rivers/verify_single_cost.py) |
+| **[EffectiveTail](all_bases/notes/rivers/EffectiveTail.md)** | Explicit hand proof candidate for every integer radix $b\ge2^{256}$, all permitted starts and all fixed nonnegative drifts | [checks](all_bases/notes/rivers/verify_effective_tail.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
@@ -528,6 +529,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | **[PowerMargin](all_bases/notes/comparison/PowerMargin.md)** | A normalized cost margin $b^{-\alpha}$ at all orders for any fixed $0<\alpha<1/6$, uniformly over all cycles in sufficiently large bases | [checks](all_bases/notes/comparison/verify_power_margin.py) |
 | [MovingArgument](all_bases/notes/comparison/MovingArgument.md) | One-sided sampling along a moving reference, including curved segments and resonances at integer contacts | [checks](all_bases/notes/comparison/verify_moving_argument.py) |
 | **[ThirdMargin](all_bases/notes/comparison/ThirdMargin.md)** | Uniform all-order cost error $b^{-\gamma}$ for any fixed $0<\gamma<1/3$, by moving the reference and shortening the final cells | [checks](all_bases/notes/comparison/verify_third_margin.py) |
+| [EightRotations](all_bases/notes/comparison/EightRotations.md) | A descending strip uses a counted number of period seams. The limiting cost interval has width at most $2^{-26}$ after eight iterations | [integer certificate](all_bases/notes/comparison/verify_eight_rotations.py) |
+| [EffectiveScales](all_bases/notes/comparison/EffectiveScales.md) | Explicit bounds for the number of periods and the cost of changing digit scales at every $b\ge2^{256}$ | [checks](all_bases/notes/comparison/verify_effective_scales.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

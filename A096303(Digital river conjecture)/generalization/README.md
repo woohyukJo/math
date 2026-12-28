@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**There is a [hand proof candidate for every sufficiently large base](all_bases/notes/rivers/AllLargeBases.md)**, simultaneously for all nonnegative drifts and all permitted starts. It gives no numerical cutoff on the base. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
+**A [hand proof candidate covers every integer base $b\ge2^{256}$](all_bases/notes/rivers/EffectiveTail.md)**, simultaneously for all nonnegative drifts and all permitted starts. This explicit sufficient bound uses a [scalar integer certificate](all_bases/notes/comparison/EightRotations.md) and [bounds for the finite digit comparisons](all_bases/notes/comparison/EffectiveScales.md). The argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 
@@ -24,7 +24,7 @@ Factor $b-1=2^\alpha m$ with $m$ odd. Call $x+e\bmod m$ the **phase** of $x$ and
 
 For short periods the [coefficient sweep](all_bases/notes/rivers/CoefficientSweep.md) gives one class per label. For long periods [two choices of inner height](all_bases/notes/rivers/NestedHolds.md) force a possible exception into one of two narrow time intervals. In each interval a launch at a certain fast coefficient would have to fail. [Reversing the transfer](all_bases/notes/rivers/ReverseFastTransfer.md) turns a single such failure into whole intervals of failures and eventually a contradiction. The [combined argument](all_bases/notes/rivers/AllLargeBases.md) has not been verified in Lean.
 
-A [second hand proof candidate](all_bases/notes/rivers/SingleCost.md) treats every nonzero cycle by the same argument. Both the [unit comparison](all_bases/notes/comparison/PowerMargin.md) and the [fast comparison](all_bases/notes/comparison/FastMoment.md) are estimated relative to one quantity determined by the cycle. A comparison accuracy of $1/(100\lceil\log_2(b-1)\rceil^2)$ suffices in the stated range of the conditional reduction. Its availability is proved for sufficiently large bases, with no numerical cutoff.
+A [second argument](all_bases/notes/rivers/SingleCost.md) treats every nonzero cycle by the same inequalities. Both the [unit comparison](all_bases/notes/comparison/ThirdMargin.md) and the [fast comparison](all_bases/notes/comparison/FastMoment.md) are estimated relative to one quantity determined by the cycle. A normalized accuracy of $1/(100\lceil\log_2(b-1)\rceil^2)$ suffices in the conditional reduction. The [explicit bound](all_bases/notes/rivers/EffectiveTail.md) follows by establishing the two required inequalities with absolute constants.
 
 ## Uniform estimates for the remaining problem
 

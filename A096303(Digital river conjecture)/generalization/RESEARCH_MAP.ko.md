@@ -10,7 +10,7 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[충분히 큰 진법의 두 번째 증명 후보](all_bases/notes/rivers/SingleCost.md)는 비영 라벨의 목록도, 순환 길이에 따른 증명 분리도 쓰지 않는다.** 임의의 비영 라벨을 고른 뒤 [보통 속도](all_bases/notes/comparison/PowerMargin.md)와 [빠른 속도](all_bases/notes/comparison/FastMoment.md)를 같은 양 $\Lambda$에 대해 추정한다. $R=\lceil\log_2(b-1)\rceil$일 때 $b\ge2^{36}$에서는 정규화한 비용 오차 $1/(100R^2)$에 해당하는 두 조건이면 충분하다. 그 조건은 충분히 큰 $b$에서 보였다. **$2^{36}$부터 무조건 성립한다는 뜻은 아니다.** 이 경로도 아직 Lean으로 검증하지 않았다.
+**[모든 정수 진법 $b\ge2^{256}$의 합류 판정](all_bases/notes/rivers/EffectiveTail.md)에 명시적 상계를 얻었다.** 비영 라벨의 목록을 만들지 않고 임의의 순환에서 출발한다. [여덟 번 반복한 극한 연산](all_bases/notes/comparison/EightRotations.md)의 오차를 정수로 검산하고 [단계별 정수 비교](all_bases/notes/comparison/EffectiveScales.md)에 필요한 주기 수를 배분했다. [고정 진법에서의 환원](all_bases/notes/rivers/SingleCost.md)이 요구하는 두 조건이 이 범위에서 성립한다. $2^{36}$은 조건부 환원의 경계이고 $2^{256}$은 이 논증에서 얻은 충분한 하한이다. 최소 하한을 주장하지 않는다. 이 결과는 Lean 검증 전 손증명 후보다.
 
 일반 증명에 참여하려면 2절의 출구 검사와 3절의 밀도 추정을 먼저 읽으면 된다. 4절은 개별 진법에서 마지막 장애를 어떻게 넘었는지, 5절은 어떤 중간 성과를 재사용할 수 있는지 설명한다.
 
@@ -229,6 +229,7 @@ $$
 
 [가장 짧은 간격과 그 이웃](all_bases/notes/rivers/CircularReturns.md)은 $b\ge128$에서 합류 실패에 필요한 위상 배열을 라벨별 검사 없이 배제할 수 있는 길이를 준다. 전체 순환에서는 0 사이의 최소 간격이 변할 수 있는지를 양옆의 나눗셈 조건으로 판정한다. 순환의 일부만 보아도 간격이 감소하는 지점마다 그 앞의 간격이 엄격하게 커진다. [산술 확인](all_bases/notes/rivers/verify_spacing_bounds.py)은 이 공통 부등식의 끝값만 다룬다. 이 결론을 쓰려면 아직 동역학에서 식 (2)만큼 긴 구간과 공통 조기 통과를 확보해야 한다.
 [계수 차이 허용 범위 확대](all_bases/notes/rivers/WiderGap.md)는 $b\ge10000$에서 조건부 합류 판정에 허용되는 $g_i-c$의 상한을 $0.60b$에서 $0.68b$로 높인다. 늦은 출발이 갈 수 있는 거리의 비율을 $0.30$에서 $0.20$으로 줄이고 작은 쪽 높이의 선택 구간을 조정한다. 이로써 [한 가지 비용 오차에서 합류까지](all_bases/notes/rivers/SingleCost.md)에서는 모든 영 아닌 라벨에 같은 크기의 오차만 요구하면 된다.
+[명시적 하한이 있는 증명](all_bases/notes/rivers/EffectiveTail.md)은 이 환원의 앞부분에 필요한 두 부등식을 $b\ge2^{256}$에서 확보한다. 진법을 고른 뒤에만 ‘충분히 큰 높이’를 택하므로, 그 높이를 수치로 정하지 않아도 시작점과 이동량에 제한이 없다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
@@ -898,6 +899,7 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 [속도 하한에 오차폭을 한 번만 쓰기](all_bases/notes/comparison/LinearMargins.md)는 모든 두 배 변환 불변분포와 $0<r\le1$에 대해 $f_j(\Lambda-r)\ge r/(512\cdot2^j)$, $f_{j,-}(\Lambda+1+r)\le-r/(512\cdot2^j)$를 준다. 한 칸 안에서 이미 전진한 거리가 클수록 다음 주기에 더 많이 나아간다. 그 거리의 역수를 세면 $r$을 단계마다 다시 곱할 필요가 없다.
 [단위 길이보다 긴 구간의 속도 차이](all_bases/notes/comparison/UnitDrop.md)와 [네 주기 안의 오차 상쇄](all_bases/notes/comparison/FourPeriods.md)를 결합하면 각 자릿수 단계에서 같은 수의 주기를 써도 된다. [정수 비교식의 거듭제곱 오차](all_bases/notes/comparison/PowerMargin.md)는 모든 비영 라벨을 하나의 논증으로 다룬다. 임의의 $0<\alpha<1/6$을 고정하고 $b$가 충분히 크면 정규화한 비용 오차를 $b^{-\alpha}$로 잡을 수 있다. 따라서 같은 순환의 각 위상 묶음에서 실제 최대 높이의 임계값은 $|c_i+b\Lambda|\le b^{1-\alpha}+2$를 만족한다. 모든 높이에 대한 손증명 후보이며, 처음 적용 가능한 진법을 정한 결과는 아니다.
 [움직이는 기준 경로에서의 위상 평균](all_bases/notes/comparison/MovingArgument.md)은 첫 단계에서 기준 높이를 고정할 때 생기는 오차를 줄인다. 짧은 순환에서는 한 바퀴씩 평균을 내고, 긴 순환에서는 정수 높이에 머무는 부분과 곡선을 따라가는 부분의 진동을 따로 계산한다. [세제곱근에 가까운 비용 오차](all_bases/notes/comparison/ThirdMargin.md)에서는 이후 단계의 짧은 끝 구간도 비교에 포함해 위 지수 범위를 **임의의 고정된 $0<\gamma<1/3$**으로 넓혔다. 정규화한 오차는 $b^{-\gamma}$, 정수 비용의 오차는 $b^{1-\gamma}+2$ 이하이다. $1/3$ 자체나 특정 시작 진법은 이 추정으로 확정하지 않았다.
+[여덟 번의 반복](all_bases/notes/comparison/EightRotations.md)에서는 한 칸을 내려갈 때 반드시 지나는 시간 경계의 수를 센다. [정수 증서](all_bases/notes/comparison/verify_eight_rotations.py)로 8단계의 폭 $2^{-26}$, 9단계의 폭 $2^{-36}$을 얻었다. [명시적 단계 배분](all_bases/notes/comparison/EffectiveScales.md)은 첫 여섯 단계에서 네 주기마다 오차를 상쇄하고, 그 위에서는 비교할 주기 수를 줄인다. 큰 진법에만 의존하던 오차항을 모두 수치 부등식으로 교체해 [무한한 높이와 실제 합류](all_bases/notes/rivers/EffectiveTail.md)에 연결했다.
 
 [회전 속도 함수의 극한](all_bases/notes/comparison/RotationStep.md)은 부호 구간과 다른 정보를 준다. 모든 두 배 변환 불변분포 $\mu$에 대해 $f_j(s)$는 $s<-\Xi(\mu)$에서 1, $s>-\Xi(\mu)$에서 0으로 수렴한다. 속도 1의 경계 $-\Xi$와 위에서 다룬 부호 구간의 경계 $\Lambda$를 구별해야 한다. [유한 단계에서의 판정](all_bases/notes/comparison/UnitFront.md)은 $\Xi$의 연속성과 한 주기 안에서 엄격하게 한 단위를 전진하는 비교 경로의 존재를 보인다.
 
