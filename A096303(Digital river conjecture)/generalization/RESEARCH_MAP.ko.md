@@ -4,13 +4,15 @@
 
 **[128부터 256까지 모든 진법의 합류 판정](all_bases/notes/rivers/FullBand.md)은 유한 검증을 포함한 손증명 후보다.** 이 구간의 영 아닌 라벨 742개를 [첫 단계](all_bases/notes/rivers/RadixBand.md)에서 730개, [추가 논증](all_bases/notes/rivers/FullBand.md)에서 12개 처리했다. 각 라벨의 결론은 모든 허용 시작값과 고정 이동량에 적용된다. Lean 형식화는 하지 않았다.
 
-**[충분히 큰 모든 진법의 전체 합류 판정에 대한 손증명 후보](all_bases/notes/rivers/AllLargeBases.md)를 얻었다.** 짧은 순환은 [계수 합산](all_bases/notes/rivers/CoefficientSweep.md)으로 처리한다. 긴 순환은 [두 높이의 결합](all_bases/notes/rivers/NestedHolds.md)으로 실패가 일어날 수 있는 시각을 좁히고, [빠른 비교의 역방향 전이](all_bases/notes/rivers/ReverseFastTransfer.md)로 필요한 실패를 배제한다. 모든 고정 가산량과 시작점에 동시에 적용된다. 적용 가능한 최초의 진법을 지정하지 못했고, 큰 진법 논증은 Lean으로 검증하지 않았다. 임의의 $b\ge2$를 다루는 문제가 남는다.
+[충분히 큰 모든 진법의 전체 합류 판정을 다룬 초기 손증명](all_bases/notes/rivers/AllLargeBases.md)에서는 다음 두 경로를 사용했다. 짧은 순환은 [계수 합산](all_bases/notes/rivers/CoefficientSweep.md)으로 처리한다. 긴 순환은 [두 높이의 결합](all_bases/notes/rivers/NestedHolds.md)으로 실패가 일어날 수 있는 시각을 좁히고, [빠른 비교의 역방향 전이](all_bases/notes/rivers/ReverseFastTransfer.md)로 필요한 실패를 배제한다. 모든 고정 가산량과 시작점에 동시에 적용된다. 이 초기 논증에는 명시적인 시작 진법이 없었다. 아래 후속 논증에서 충분한 하한을 제시했다. 임의의 $b\ge2$를 다루는 문제가 남는다.
 
 [어느 정도 큰 진법인가](all_bases/notes/common/BaseScales.md)에서 개별 부등식의 수치를 구분했다. 기존 설정의 한 조건은 $b=10^{1\,290\,000}$에서도 실패한다. 한 주기 증가량의 주요항을 비교하는 별도의 식은 종전에는 $\log_{10} b$가 약 5억 2795만일 때 비로소 넘어가지만, 반복 횟수의 더 강한 상계를 유지하면 280만과 300만 사이에 넘어간다. [유리수 검산](all_bases/notes/common/verify_base_scales.py)으로 확인한 각각의 비교는 전체 정리의 충분한 하한을 제시하지 않는다.
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{42}$의 합류 판정](all_bases/notes/rivers/TaperedComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 순환 길이에 따라 두 논증을 쓴다. 어느 쪽도 비영 라벨을 열거할 필요가 없다. 수치 부등식은 유리수로 검산했다. 전체 논증은 Lean 검증 전이며 최소 하한은 알려지지 않았다.
+**[모든 정수 진법 $b\ge2^{38}$의 합류 판정](all_bases/notes/rivers/VariationComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 임의의 비영 라벨 하나를 잡고 순환 길이 $\ell$에 따라 두 논증을 적용한다. 수치 부등식은 유리수로 검산했다. 일반 진법 논증은 Lean 검증 전이며 최소 하한은 알려지지 않았다.
+
+[이전 하한 $2^{42}$](all_bases/notes/rivers/TaperedComparison.md)은 임계 구간이 좁으면 한 단계 일찍 멈추고, 넓으면 연속된 두 폭의 비율로 속도 차이를 보장한다.
 
 [이전 하한 $2^{48}$](all_bases/notes/rivers/TransportComparison.md)은 한 자리 아래의 비용이 어떻게 변하는지 정확히 추적하고, 높이가 충분히 올라오면 더 큰 증가량을 적용한다.
 
@@ -257,6 +259,8 @@ $$
 [기울기 방향을 이용한 위상 평균](all_bases/notes/comparison/SlopeAverage.md)은 기준 경로의 방향이 정해진 구간에서 두 시간 주파수 중 한 부호만 작아질 수 있다는 점을 쓴다. [비용 변환을 쓴 합류 논증](all_bases/notes/rivers/TransportComparison.md)은 이 추정과 위의 항등식을 결합해 $2^{48}\le b<2^{56}$을 채운다. 처음에는 매우 작은 증가량을 보장하고, 높이가 0.001에 이르면 더 큰 증가량으로 바꿔 올림 뒤의 복구를 앞당긴다. [검산 코드](all_bases/notes/rivers/verify_transport_comparison.py)는 라벨과 진법을 열거하지 않고 실수 구간의 양 끝에서 필요한 부등식을 검사한다.
 
 [새 위상 평균](all_bases/notes/comparison/TaperedAverage.md)은 위상 증가량이 0 근처에 오는 항에 삼각형 가중치를 주고, 시간과 높이의 변화에서 얻는 속도 차이를 따로 적분한다. [전체 합류 판정](all_bases/notes/rivers/TaperedComparison.md)에서 짧은 순환은 여러 자리의 경로를 동시에 쓰고, 긴 순환은 네 번째 임계 구간 폭 $d_4$에 따라 갈린다. $d_4\le0.00025$이면 거기서 멈춘다. 더 크면 $d_4/d_3$이 속도 차이의 하한이 되므로 비교를 한 번 더 진행한다. [검산](all_bases/notes/rivers/verify_tapered_comparison.py)은 각 구간의 양 끝을 사용한다.
+
+[진법 $2^{38}$부터의 두 경로](all_bases/notes/rivers/VariationComparison.md)는 $\ell\le b/2048$이면 [한 바퀴 길이의 구간을 움직여](all_bases/notes/comparison/SlidingAverage.md) 자릿수 경로 전체를 비교한다. $\ell>b/2048$이면 [기울기의 총변동](all_bases/notes/comparison/VariationAverage.md)을 이용해 경로가 정수 시각을 지날 때마다 같은 오차를 더하는 일을 피한다. [검산](all_bases/notes/rivers/verify_variation_comparison.py)은 두 범위가 만나는 지점과 임의 높이의 올림 뒤에 다시 전진하기 위한 여유를 포함한다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
