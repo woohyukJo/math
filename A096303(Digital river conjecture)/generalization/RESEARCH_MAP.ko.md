@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{36}$의 합류 판정](all_bases/notes/rivers/OrbitComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{36}\le b<2^{38}$에서는 순환 길이 $\ell$을 $b/1024$와 비교해 사용할 논증을 고른다. 개별 라벨은 열거하지 않는다. 수치 부등식을 검산했으며 일반 진법 논증은 Lean 검증 전이다.
+**[모든 정수 진법 $b\ge2^{34}$의 합류 판정](all_bases/notes/rivers/ShiftedComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{34}\le b<2^{36}$에서는 순환 길이 $\ell$을 $b/1024$와 비교해 논증을 고른다. 긴 순환에서는 첫 자리의 오차를 계산하는 방식이 $\ell=b/700$에서 한 번 더 갈린다. 일반 진법 논증은 Lean 검증 전이다.
+
+[이전 하한 $2^{36}$](all_bases/notes/rivers/OrbitComparison.md)은 회전 궤도마다 다른 입구 폭을 사용해 얻었다.
 
 [이전 하한 $2^{38}$](all_bases/notes/rivers/VariationComparison.md)은 비교 구간 양 끝의 오차를 한 번씩만 계산한다.
 
@@ -267,6 +269,8 @@ $$
 [회전 궤도마다 다른 입구 폭](all_bases/notes/rivers/OrbitWidth.md)을 쓰면 한 블록의 끝과 다음 블록의 시작에서 같은 궤도를 비교할 수 있다. 첫 단위 속도 계수 $a_i$를 끝까지 남겨 두면 $(a_i-c_i)+(C-a_i)=C-c_i$로 소거된다. 이에 따라 두 번째 가중치 부등식의 허용 지수는 극한에서 약 $0.4812$에서 $0.6931$까지 커진다. 첫 번째 부등식에서는 빠른 계수를 $C$와 비교해야 한다.
 
 [하한 $2^{36}$의 증명](all_bases/notes/rivers/OrbitComparison.md)은 이 소거를 사용해 [두 가중치 부등식](all_bases/notes/rivers/verify_orbit_comparison.py)을 함께 확인한다. 과거의 조건부 하한과 숫자는 같지만, 여기서는 필요한 조기 통과와 높이 상계를 각각 유도한다.
+
+[기준 시각을 옮기는 보조정리](all_bases/notes/comparison/ShiftedSeams.md)는 두 시계의 정수 부분이 한 칸 달라지는 구간을 이용해 누적 오차를 상쇄한다. [첫 자리 평균](all_bases/notes/comparison/DoubleAverage.md)에서는 같은 방향으로 움직이는 구간의 속도 역수를 쓴다. [하한 $2^{34}$의 증명](all_bases/notes/rivers/ShiftedComparison.md)에서는 처음에 얻은 높이가 두 배로 커질 때마다 더 큰 증가량을 보장해 올림 전의 시간 제한을 맞춘다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 

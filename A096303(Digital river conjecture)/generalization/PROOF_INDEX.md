@@ -184,7 +184,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [TransportComparison](all_bases/notes/rivers/TransportComparison.md) | Hand proof candidate for all $b\ge2^{48}$ using exact cost transport and two successive lower gains | [checks](all_bases/notes/rivers/verify_transport_comparison.py) |
 | [TaperedComparison](all_bases/notes/rivers/TaperedComparison.md) | All integer bases $b\ge2^{42}$ by the width ratio and the full profile on shorter cycles | [checks](all_bases/notes/rivers/verify_tapered_comparison.py) |
 | [VariationComparison](all_bases/notes/rivers/VariationComparison.md) | Every integer radix from $2^{38}$ by averaging on the entire excursion, with separate treatment at $\ell=b/2048$ | [checks](all_bases/notes/rivers/verify_variation_comparison.py) |
-| **[OrbitComparison](all_bases/notes/rivers/OrbitComparison.md)** | Complete meeting criterion for $b\ge2^{36}$ by matching each entrance to its rotation orbit | [checks](all_bases/notes/rivers/verify_orbit_comparison.py) |
+| [OrbitComparison](all_bases/notes/rivers/OrbitComparison.md) | Complete meeting criterion for $b\ge2^{36}$ by matching each entrance to its rotation orbit | [checks](all_bases/notes/rivers/verify_orbit_comparison.py) |
+| **[ShiftedComparison](all_bases/notes/rivers/ShiftedComparison.md)** | Every base from $2^{34}$ by shifting the reference clock and accelerating the initial ascent | [checks](all_bases/notes/rivers/verify_shifted_comparison.py) |
 | [ShortProfiles](all_bases/notes/rivers/ShortProfiles.md) | Every label of period at most $b/2^{20}$ from $b=2^{28}$ by a single comparison retaining all higher digits | [checks](all_bases/notes/rivers/verify_short_profiles.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
@@ -560,6 +561,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [TaperedAverage](all_bases/notes/comparison/TaperedAverage.md) | Tapering the phase increments and integrating the angular and spatial surpluses separately | [checks](all_bases/notes/comparison/verify_tapered_average.py) |
 | [VariationAverage](all_bases/notes/comparison/VariationAverage.md) | One charge for the endpoints of a moving phase sum over an arbitrary number of clock periods | [bounds](all_bases/notes/comparison/verify_variation_average.py) |
 | [SlidingAverage](all_bases/notes/comparison/SlidingAverage.md) | Centered full periods for the digit profile and a triangular average over a path in the fast comparison graph | [checks](all_bases/notes/rivers/verify_variation_comparison.py) |
+| [ShiftedSeams](all_bases/notes/comparison/ShiftedSeams.md) | A translation in time that recovers a velocity drop near each clock boundary | [checks](all_bases/notes/rivers/verify_shifted_comparison.py) |
+| [DoubleAverage](all_bases/notes/comparison/DoubleAverage.md) | Phase estimates with two short averages in the argument and a reciprocal derivative for directed motion | [bounds](all_bases/notes/comparison/verify_double_average.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

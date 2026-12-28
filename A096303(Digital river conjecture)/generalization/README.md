@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**A [hand proof candidate covers every integer base $b\ge2^{36}$](all_bases/notes/rivers/OrbitComparison.md)** for all nonnegative drifts and all permitted starts. It uses an [entrance bound specific to each rotation orbit](all_bases/notes/rivers/OrbitWidth.md) together with the [two phase estimates](all_bases/notes/rivers/VariationComparison.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
+**A [hand proof candidate covers every integer base $b\ge2^{34}$](all_bases/notes/rivers/ShiftedComparison.md)** for all nonnegative drifts and all permitted starts. A [shift of the reference clock](all_bases/notes/comparison/ShiftedSeams.md) offsets accumulated error near each integer time. The proof uses [two phase estimates](all_bases/notes/comparison/DoubleAverage.md) on longer cycles. The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
 A [separate hand argument for short cycles](all_bases/notes/rivers/ShortProfiles.md) applies from $b=2^{28}$ to every label whose period is at most $b/2^{20}$. The condition is on the period of the chosen label. It suffices for the full criterion at a base when it holds for the order of two modulo the odd part of $b-1$.
 
