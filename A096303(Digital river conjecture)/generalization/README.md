@@ -2,6 +2,8 @@
 
 **There is a [hand proof candidate for every sufficiently large base](all_bases/notes/rivers/AllLargeBases.md)**, simultaneously for all nonnegative drifts and all permitted starts. It gives no numerical cutoff on the base. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
+The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
+
 Preprints on Zenodo: [bases $2^\alpha+1$](https://doi.org/10.5281/zenodo.25529970) · [bases 4, 6, 7 and 8](https://doi.org/10.5281/zenodo.25530759) · [base ten](https://doi.org/10.5281/zenodo.25549638) · [base two](https://doi.org/10.5281/zenodo.25450294)
 
 [한국어 연구 지도](RESEARCH_MAP.ko.md) · [Proof and research index](PROOF_INDEX.md) · [Papers](all_bases/papers/README.md) · [Lean build and checks](all_bases/lean/HANDOFF.md)
@@ -21,6 +23,10 @@ Factor $b-1=2^\alpha m$ with $m$ odd. Call $x+e\bmod m$ the **phase** of $x$ and
 ## Hand argument for sufficiently large bases
 
 For short periods the [coefficient sweep](all_bases/notes/rivers/CoefficientSweep.md) gives one class per label. For long periods [two choices of inner height](all_bases/notes/rivers/NestedHolds.md) force a possible exception into one of two narrow time intervals. In each interval a launch at a certain fast coefficient would have to fail. [Reversing the transfer](all_bases/notes/rivers/ReverseFastTransfer.md) turns a single such failure into whole intervals of failures and eventually a contradiction. The [combined argument](all_bases/notes/rivers/AllLargeBases.md) has not been verified in Lean.
+
+## Uniform estimates for the remaining problem
+
+For $R=\max(12,\lceil\log_2(b-1)\rceil)$, the [ordered binary blocks](all_bases/notes/comparison/BinaryWidth.md) give a gap of at least $\min(1/24,1/(2R))$ in the rotation estimates. They yield the [first fast coefficient bound](all_bases/notes/comparison/FastFloor.md) $g_i>b/R-26$ without trial runs over bases or labels. A uniform proof still needs to turn the estimates into entry and coalescence at every base.
 
 ## Earlier bounds and quantitative results
 
