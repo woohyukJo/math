@@ -827,6 +827,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 
 [한 주기에서 얻는 여유](all_bases/notes/comparison/LagGain.md)는 분포가 0에 집중될 때 적용된다. 위치가 처음 0에 도달한 시각을 $c$, 그때까지 이동한 거리를 $w$라 하자. 처음 위치를 조금 내린 다음 $c$에서 속도 $w/c$의 짧은 구간을 끼운다. 이렇게 해도 한 주기에 한 단위를 넘을 수 없다면 다음 단계의 속도 부족분이 얼마나 커지는지 계산할 수 있다. 이 양자택일로 $O((\log\log b)^3)$단계 안에 경계를 $\beta=\Xi+\Lambda$에 비례하는 오차로 판정한다.
 
+[회전 단계 수의 명시적 상계](all_bases/notes/comparison/RotationRate.md)는 임의의 두 배 사상 불변 확률분포에 대해 $0<\delta\le 10^{-3}$일 때 $N=\lceil10^{62}\delta^{-3}\rceil$단계로 $-\Xi$의 양쪽을 오차 $5\delta$ 이내에 잡는다. 한 주기의 앞섬도 $e^{-N}$ 이상으로 확보한다. 가중 좌표에서 속도가 1과 다를 때의 손실을 재고, 속도가 1에 가까울 때는 부족분의 역수를 더 큰 매개변수의 값으로 제어한다. [상수 검산](all_bases/notes/comparison/verify_rotation_rate.py)을 붙인 손증명 후보이며, $N$은 보조 함수의 반복 횟수다. 일반 정리가 성립하는 진법의 하한은 여전히 별개의 문제다.
+
 [속도 $b$의 상대 오차 추정](all_bases/notes/comparison/RelativeSpeedB.md)으로 이 결과를 정수 비교에 옮기면 [조화수 통과 법칙](all_bases/notes/comparison/UniformHarmonic.md)과 동시 허용량의 상수 $2/3$에서 분포 조건을 없앨 수 있다. **모든 비영 순환**에 적용되고 $b/(\log b)^3\ll K\le2b/(3\log b)$이다. 여전히 $x\to1$에서는 두 시간 척도 사이에 차이가 있다. [유한 검산](all_bases/notes/comparison/verify_lag_gain.py)은 시간 삽입, 부족분의 증가, 자릿수 분리와 회복 시간의 부등식을 다룬다.
 
 [유한 차수에서의 조화수 법칙](all_bases/notes/comparison/FiniteHarmonic.md)은 각 공간 경계에서 큰 초과량이 처음 생기는 시계 구간을 기록한다. 한 차수에서 하계가 실패하면 한 단계 더 작은 차수에서 더 엄격한 실패가 필요하며, 그 차이를 나타내는 정수쌍은 $b^2$개 이하다. 이로써 충분히 큰 진법에서 $h\ge b^{b^6}$ 전체에 통과시간 추정을 쓸 수 있다. 이 크기의 계산을 수행한다는 뜻은 아니다. [검산](all_bases/notes/comparison/verify_finite_harmonic.py)은 시계 접두부와 정수 부등식을 대조한다.
