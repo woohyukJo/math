@@ -5,7 +5,7 @@ from verify_eight_rotations import scale_grid, minorant, S
 from verify_velocity_bounds import positive_counts, drop_counts, S as T
 
 
-def descent(w, depth, cap_order):
+def descent(w, depth, cap_order, extra=Q(1, 500)):
     grid = scale_grid()
     numer = [6*S for _ in grid]
     denom = [13*S+6*x for x in grid]
@@ -27,7 +27,7 @@ def descent(w, depth, cap_order):
         numer, denom = ns, ds
         bounds.append(new)
         if j+1 == cap_order:
-            i = bisect_left(grid, new+(S+499)//500)
+            i = bisect_left(grid, new-(-S*extra//1))
             cap = Q(denom[i]-numer[i], numer[i])
         w = new
     return bounds, cap

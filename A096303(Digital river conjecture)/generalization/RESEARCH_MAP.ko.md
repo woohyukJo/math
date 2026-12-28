@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{56}$의 합류 판정](all_bases/notes/rivers/CentralComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 임의의 비영 라벨 하나에 같은 증명 절차를 적용한다. [마지막에 필요한 비용 구간](all_bases/notes/comparison/CentralCosts.md)을 좁히고 [움직이는 경로의 위상 평균](all_bases/notes/comparison/MovingFrequency.md)을 직접 계산한다. 수치 부등식은 검산했으며 전체 논증은 Lean 검증 전이다. 최소 하한을 주장하지 않는다.
+**[모든 정수 진법 $b\ge2^{48}$의 합류 판정](all_bases/notes/rivers/TransportComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 임의의 비영 라벨 하나에 대해 순환 길이와 첫 단계의 임계 구간 폭으로 비교 차수를 정한다. 어느 경우에도 라벨의 목록은 필요하지 않다. 부등식은 유리수로 검산했고 전체 논증은 Lean 검증 전이다. 최소 하한은 알려지지 않았다.
+
+[이전 하한 $2^{56}$](all_bases/notes/rivers/CentralComparison.md)은 [마지막에 필요한 비용 구간](all_bases/notes/comparison/CentralCosts.md)을 좁히고 [움직이는 경로의 위상 평균](all_bases/notes/comparison/MovingFrequency.md)을 직접 계산한다.
 
 [이전 하한 $2^{64}$](all_bases/notes/rivers/IntegratedComparison.md)은 시각마다 [두 비교 경로의 속도 차이를 적분](all_bases/notes/comparison/IntegratedDrop.md)하고, [주파수마다 다른 반복 주기](all_bases/notes/comparison/FoldedWeights.md)를 이용한다.
 
@@ -246,7 +248,9 @@ $$
 [속도 차이의 적분을 이용한 합류 판정](all_bases/notes/rivers/IntegratedComparison.md)은 $2^{64}\le b<2^{80}$을 처리한다. 순환 하나를 임의로 잡고 길이와 처음 폭에 따라 계수를 고른다. [공통 격자 확인](all_bases/notes/rivers/verify_integrated_comparison.py)의 일곱 줄은 수치 부등식에 필요한 공통 범위를 다룬다. 개별 진법이나 라벨을 나열하지 않는다.
 [마지막 비교를 필요한 구간에 제한하기](all_bases/notes/rivers/CentralComparison.md)는 $2^{56}\le b<2^{64}$을 채운다. 긴 순환의 첫 자리는 위치를 고정하지 않고 움직이는 경로를 직접 쓴다. [계수와 오차 검산](all_bases/notes/rivers/verify_central_comparison.py)은 일반 비교와 음수에서 올라오는 직선 구간을 분리한다.
 
-[자리 사이에서 정확히 이어지는 비용](all_bases/notes/comparison/TransportCost.md)은 $H=(\delta+t-X)/(b-1)$을 사용한다. 한 자리를 내려가면 비용이 정확히 $H+\{t\}-X+m$이 된다. 이 양이 정해진 쪽에 머무는 한 주기 수를 미리 제한할 필요가 없고, 속도가 0인 구간을 한꺼번에 통과시킬 수 있다. 이 보조정리만으로는 진법의 하한이 바뀌지 않는다.
+[자리 사이에서 정확히 이어지는 비용](all_bases/notes/comparison/TransportCost.md)은 $H=(\delta+t-X)/(b-1)$을 사용한다. 한 자리를 내려가면 비용이 정확히 $H+\{t\}-X+m$이 된다. 이 양이 정해진 쪽에 머무는 한 주기 수를 미리 제한할 필요가 없고, 속도가 0인 구간을 한꺼번에 통과시킬 수 있다.
+
+[기울기 방향을 이용한 위상 평균](all_bases/notes/comparison/SlopeAverage.md)은 기준 경로의 방향이 정해진 구간에서 두 시간 주파수 중 한 부호만 작아질 수 있다는 점을 쓴다. [비용 변환을 쓴 합류 논증](all_bases/notes/rivers/TransportComparison.md)은 이 추정과 위의 항등식을 결합해 $2^{48}\le b<2^{56}$을 채운다. 처음에는 매우 작은 증가량을 보장하고, 높이가 0.001에 이르면 더 큰 증가량으로 바꿔 올림 뒤의 복구를 앞당긴다. [검산 코드](all_bases/notes/rivers/verify_transport_comparison.py)는 라벨과 진법을 열거하지 않고 실수 구간의 양 끝에서 필요한 부등식을 검사한다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
