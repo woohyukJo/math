@@ -169,6 +169,8 @@ $$
 
 [도약점을 이용한 양쪽 구간](all_bases/notes/rivers/RowMargins.md)은 모든 $b\ge11$에서 쓸 수 있다. $P=b^h$로 놓으면 자연밀도 1의 높이에서 첫 행의 오른쪽으로 $(b-\lceil b/3\rceil-\lceil3b/8\rceil)P/b$만큼, 이후 행의 왼쪽으로 $P b^{-(\log_b^* h)/(b-1)-O_b(1)}$만큼을 포함한다. 감소하는 시계의 최대 높이가 한 단위의 계수 차이로 크게 뛰는 곳을 골라, 같은 실제 궤도 안에서 각 행의 입력을 다음 블록의 짧은 구간으로 보낸다. 행 번호로 보정한 위상이 같으면 실제로 만난다. 모든 궤도가 이 구간에 든다는 주장이나 다른 위상의 합류는 별개다. [검산](all_bases/notes/rivers/verify_row_margins.py)은 두 보수 시계와 마지막 입력의 차이 등을 확인한다.
 
+[등식의 임계 계수에서 실제 행으로](all_bases/notes/rivers/CriticalRowWindows.md)는 모든 $b\ge11$에서 한 라벨의 음의 회전 궤도별 $a_{\rm f}$의 최솟값을 $c$로 놓는다. $\Delta=\lceil b/3\rceil-c$이면 첫 행의 앞 $(1-\Delta/b)P$와 다음 행 직전의 폭 $W=P b^{-\lceil(\log h)^{1/2+\epsilon}\rceil}$가 같은 작은 출구 구간으로 간다. 이번에는 한 걸음을 더 쓰는지 나타내는 비트도 위상 보정에 들어간다. 이 구간을 모두 피하는 초기 깊이는 $[W,\Delta P/b)$에 놓여야 한다. $\Delta=0$이면 영구 합류류 수는 주기 이하이고, 서로 다른 보정 위상까지 하나로 합치는 일은 남는다.
+
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
 [출구 자릿수와 시각을 함께 자르는 방법](all_bases/notes/rivers/NestedCuts.md)은 대표점 목록을 $\ell(b^L+1)$개까지 허용하는 대신, 이를 모두 피한 **같은 한 궤도**에 대해 $L\le h^{1/4}/8$자리까지 중첩된 제한을 얻는다. 마지막 깊이의 첫 $j$자리만 남긴 수를 $A_j$라 하면 $s_b(A_j)$가 검사할 시각을 정한다. 시각과 깊이의 접두부를 함께 빼면 원래와 정확히 같은 비용의 점화식이 나온다. [6절](all_bases/notes/rivers/NestedCuts.md#6-reading-the-terminal-digits-one-unit-at-a-time)은 검사 시각의 깊이만으로 마지막 자릿값을 큰 것부터 한 단위씩 읽는 규칙을 준다. 대표점 수가 늘어나므로 이 결과로 합류류 수가 줄었다고 결론짓지는 않는다.
@@ -586,6 +588,8 @@ $$
 [등식 경로의 최대 임계 속도 달성](all_bases/notes/comparison/ExactAttainment.md)은 출발값을 매번 바꿔 얻은 극한 직선을 한 무한 경로로 실현한다. $a_*$를 등식 경로가 $o(P)$에서 출발해 $O(P)$ 시간에 $P$의 고정 비율까지 갈 수 있는 첫 계수라고 하자. 이 계수의 최대 극한 속도 $V=b^v$를 각 위상에서 실제로 달성한다. 무한히 살아남는 임의의 등식 경로에서도 $x(b^n)/b^n$은 0 또는 $V$ 이하의 $b$의 정수 거듭제곱으로 수렴한다.
 
 [등식만 쓰는 성장 경계](all_bases/notes/comparison/ExactFloor.md)는 초기 높이 $H$에서 가능한 최대 높이 $K_a(H)$가 $O(H)$로 묶이지 않는 첫 계수를 $a_{\rm f}$로 정의한다. $a_0\le a_{\rm f}\le a_*$이며, $a_{\rm f}$에서 모든 위상별로 $\log_b K_a(H)\ge H/(b-1)-O(\sqrt{\log H\,\log\log\log H})$다. 거의 모든 차수 $h$에서 $Dh+a_{\rm f}-2$ 이하인 입력부터 $b^h-(h+1)^4$까지 도달하는 실제 등식 경로를 뽑는다. 이 경로들은 차수별로 달라도 된다. 시계 지수와 $h$의 차이가 무한 부분수열에서 유계이면 $a_{\rm f}=a_*$가 된다. [검산](all_bases/notes/comparison/verify_exact_floor.py)은 정렬된 접두부와 위상의 이동을 다룬다.
+
+[수명이 속하는 차수의 폭](all_bases/notes/comparison/JumpLifetime.md)은 정확한 등식의 $a_{\rm f}$에서 큰 입력까지 처리한다. 감소 시계의 도약점을 이용하면 한 궤도가 실패를 일으키는 차수가 $O_b(1+\log_b^* h)$개로 제한된다. 그 덕분에 자연밀도 1의 높이에서 시작 높이가 $b^{h-\lceil(\log h)^{1/2+\epsilon}\rceil}$ 이하인 모든 경로가 선택한 마감 전까지 위 또는 아래로 빠져나간다. 기존보다 더 긴 시계를 허용했다. [검산](all_bases/notes/comparison/verify_jump_lifetime.py)은 마지막 한 입력의 차이와 도약점에서 계수가 변하는 경우를 포함한다.
 
 [오른쪽 끝에서의 세분](all_bases/notes/comparison/AlignedDeficits.md)은 위 최대 속도 경로와 $c_{\mathcal P}$의 단위 속도 기록 경로에서 양방향 오차를 $O_b(\log t)$로 줄인다. [임계 속도를 내는 시작값](all_bases/notes/comparison/CriticalLaunches.md)은 충분히 큰 진법에서 $a_*$의 최대 속도 경로가 고정된 시계와 위상의 각 진행에서 자연밀도 1이며, 위상이 같으면 같은 시계에 결국 만난다는 결론이다. $a_*=c_{\mathcal P}$이면 $V=1$이고, $a_*<c_{\mathcal P}$이면 $V\le1/b$이다. 이 결과만으로 실제 강이 고르는 예외 입력까지 처리되지는 않는다. [정수 검산](all_bases/notes/comparison/verify_exact_attainment.py)은 공간과 시계의 차수가 다른 부호식과 위상별 충돌을 확인한다.
 
