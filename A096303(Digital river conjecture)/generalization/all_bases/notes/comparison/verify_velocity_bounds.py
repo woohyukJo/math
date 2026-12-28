@@ -44,12 +44,14 @@ def positive_counts(h=6):
     return rates
 
 
-def drop_counts(rates, h=5, depth=32):
+def drop_counts(rates, h=5, depth=32, extra=None):
     # Values here are upper bounds on the reciprocal drop.
     previous = [1]*(depth+1)
     result = []
     for j in range(1, h+1):
         delta = max(Q(17, 24)**j/factorial(j), Q(15, 8)-Q(j+1, 2))
+        if extra is not None:
+            delta = max(delta, extra[j])
         B = max(2+Q(j+1, 2), 1+(1+Q(j+1, 2))/delta)
         new = []
         for k in range(depth+1-j):

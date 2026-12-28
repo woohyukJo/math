@@ -178,6 +178,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | **[EightScales](all_bases/notes/rivers/EightScales.md)** | Hand proof candidate covering every integer radix $b\ge2^{128}$. Two precision choices for arbitrary periods suffice | [checks](all_bases/notes/rivers/verify_eight_scales.py) |
 | **[SevenOrEight](all_bases/notes/rivers/SevenOrEight.md)** | Hand proof candidate covering every integer radix $b\ge2^{96}$, using three choices of precision | [checks](all_bases/notes/rivers/verify_seven_or_eight.py) |
 | **[PeriodicBarrier](all_bases/notes/rivers/PeriodicBarrier.md)** | Hand proof candidate covering all integer bases $b\ge2^{80}$ by a periodic barrier after six or seven scales | [checks](all_bases/notes/rivers/verify_periodic_barrier.py) |
+| **[IntegratedComparison](all_bases/notes/rivers/IntegratedComparison.md)** | Hand proof candidate covering every integer radix $b\ge2^{64}$ with absolute bounds on the period counts and velocity integrals | [checks](all_bases/notes/rivers/verify_integrated_comparison.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
@@ -540,6 +541,9 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [FrequencyWeights](all_bases/notes/comparison/FrequencyWeights.md) | Explicit interval and full-cycle errors for the first digit, using divisor weights | [checks](all_bases/notes/comparison/verify_frequency_weights.py) |
 | [PeriodBarrier](all_bases/notes/comparison/PeriodBarrier.md) | A periodic solution gives both floor returns on the preceding digit scale and controls the signed launch after a high carry | [checks](all_bases/notes/rivers/verify_periodic_barrier.py) |
 | [TriangularClock](all_bases/notes/comparison/TriangularClock.md) | Unwrap the first clock digit and use a triangular average to pay the two endpoints only once | [checks](all_bases/notes/comparison/verify_triangular_clock.py) |
+| [IntegratedDrop](all_bases/notes/comparison/IntegratedDrop.md) | An integral of nearby velocities gains at each time seam, with a single bounded loss at the two ends | [checks](all_bases/notes/comparison/verify_integrated_drop.py) |
+| [DescentGrid](all_bases/notes/comparison/DescentGrid.md) | Faster downward motion and stronger quantitative separation through four iterations | [rational checks](all_bases/notes/comparison/verify_descent_grid.py) |
+| [FoldedWeights](all_bases/notes/comparison/FoldedWeights.md) | Using the shorter period of a Fourier frequency cancels its common-divisor loss in the time average | [checks](all_bases/notes/comparison/verify_folded_weights.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

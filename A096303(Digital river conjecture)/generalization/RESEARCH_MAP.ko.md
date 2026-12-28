@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{80}$의 합류 판정](all_bases/notes/rivers/PeriodicBarrier.md)에 대한 손증명 후보를 얻었다.** [주기 경로](all_bases/notes/comparison/PeriodBarrier.md)로 최상위 한 단계를 줄였고 [첫 자리 평균](all_bases/notes/comparison/TriangularClock.md)의 오차를 여러 주기에 걸쳐 한 번만 계산한다. 비영 라벨을 열거하지 않으며 모든 허용 시작값과 고정 이동량을 포함한다. 최소 하한을 주장하지 않는다. Lean 검증 전이며 $128\le b\le256$의 개별 검증과는 별도의 무한 범위다.
+**[모든 정수 진법 $b\ge2^{64}$의 합류 판정](all_bases/notes/rivers/IntegratedComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 시각마다 [두 비교 경로의 속도 차이를 적분](all_bases/notes/comparison/IntegratedDrop.md)하고, [주파수마다 다른 반복 주기](all_bases/notes/comparison/FoldedWeights.md)를 이용한다. 비영 라벨을 열거하지 않으며 모든 허용 시작값과 고정 이동량을 포함한다. 수치 부등식은 별도로 검산했고 전체 논증은 Lean 검증 전이다. 최소 하한을 주장하지 않는다.
+
+[이전 하한 $2^{80}$](all_bases/notes/rivers/PeriodicBarrier.md)은 [주기 경로](all_bases/notes/comparison/PeriodBarrier.md)로 최상위 한 단계를 줄였고 [첫 자리 평균](all_bases/notes/comparison/TriangularClock.md)의 오차를 여러 주기에 걸쳐 한 번만 계산한다. 이 경로는 $128\le b\le256$의 개별 검증과 구별한다.
 
 [이전 하한 $2^{96}$](all_bases/notes/rivers/SevenOrEight.md)은 순환 길이와 첫 단계의 임계 구간 폭에 따라 정밀도를 정한다. [속도 하한 계산](all_bases/notes/comparison/VelocityBounds.md)과 [첫 자리의 두 오차](all_bases/notes/comparison/FrequencyWeights.md)가 $2^{96}\le b<2^{128}$을 채운다.
 
@@ -239,6 +241,7 @@ $$
 [여덟 자릿수 단계의 비교](all_bases/notes/rivers/EightScales.md)는 처음의 명시적 하한을 $2^{128}$까지 낮춘다. 주기가 $b/2^{38}$ 이하이면 정밀도 $2^{-20}$, 그보다 길면 $2^{-11}$을 쓴다. [유리수 검산](all_bases/notes/rivers/verify_eight_scales.py)에는 두 선택에 대한 질량 부등식과 셀 오차가 들어 있다.
 [자릿수 단계를 일곱 또는 여덟으로 정하기](all_bases/notes/rivers/SevenOrEight.md)는 $2^{96}\le b<2^{128}$을 채운다. 순환 길이가 $b/2^{24}$ 이하이고 첫 단계 임계 구간의 폭이 $1/32$ 이하일 때만 일곱 단계를 쓴다. [검산](all_bases/notes/rivers/verify_seven_or_eight.py)은 짧은 주기에서의 두 정밀도와 긴 주기에서의 정밀도를 확인한다.
 [주기 경로를 이용한 합류 판정](all_bases/notes/rivers/PeriodicBarrier.md)은 마지막 한 단계의 장시간 평균을 없애 $2^{80}\le b<2^{96}$을 처리한다. 주기가 길면 첫 단계의 평균만 균일 분포로 비교하고, 실제 궤도의 위상과 라벨은 그대로 둔다. [검산](all_bases/notes/rivers/verify_periodic_barrier.py)은 계산 오차와 상계가 서로 겹치지 않는지를 확인한다.
+[속도 차이의 적분을 이용한 합류 판정](all_bases/notes/rivers/IntegratedComparison.md)은 $2^{64}\le b<2^{80}$을 처리한다. 순환 하나를 임의로 잡고 길이와 처음 폭에 따라 계수를 고른다. [공통 격자 확인](all_bases/notes/rivers/verify_integrated_comparison.py)의 일곱 줄은 수치 부등식에 필요한 공통 범위를 다룬다. 개별 진법이나 라벨을 나열하지 않는다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
@@ -912,6 +915,7 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 [이동 방향을 이용한 속도 차이](all_bases/notes/comparison/DirectionalDrop.md)는 두 비교 경로의 높이 차이를 한 칸 늘리는 동안 서로 같은 칸을 지나는 시간을 적분한다. [두 속도의 간격에 대한 상대 오차](all_bases/notes/comparison/RelativeWidth.md)에서는 처음부터 좁은 임계 구간이 이후 단계에서도 그 비율만큼 좁아짐을 보인다. 따라서 6단계에서의 남은 폭은 두 속도 간격의 하한인 $\omega$의 $3/2048$ 이하이다.
 [한 칸 전체의 속도 하한](all_bases/notes/comparison/VelocityBounds.md)은 칸의 앞부분과 뒷부분에서 가능한 속도의 차이를 계속 추적한다. [첫 자리 오차의 명시적 상계](all_bases/notes/comparison/FrequencyWeights.md)는 한 바퀴를 다 돌 때와 중간에 멈출 때의 비용을 따로 계산한다. 두 결과는 진법별 라벨 검사를 요구하지 않는다.
 [마지막 단계의 주기 경로](all_bases/notes/comparison/PeriodBarrier.md)는 한 주기 뒤 같은 높이로 돌아오는 경로를 위아래로 옮겨 두 상계를 모두 복구한다. 큰 올림에서 다시 시작할 때는 음의 깊이에 머무는 시간만큼 기준 경로를 늦춘다. [첫 자리의 삼각 가중 평균](all_bases/notes/comparison/TriangularClock.md)은 자릿수가 바뀌어도 시계를 처음부터 다시 세지 않아 끝점 오차를 전체 구간에서 한 번만 지불한다.
+[시계 경계마다 회복되는 양](all_bases/notes/comparison/IntegratedDrop.md)을 적분으로 나타내면 시작점과 끝점의 손실을 한 번만 센다. [하강 속도의 격자 하한](all_bases/notes/comparison/DescentGrid.md)을 넣어 필요한 관측 시간을 더 줄인다. [약수가 큰 주파수 처리](all_bases/notes/comparison/FoldedWeights.md)에서는 이 주파수의 주기가 짧아진다는 사실이 시간 평균에서 생기던 약수 손실을 상쇄한다.
 
 [회전 속도 함수의 극한](all_bases/notes/comparison/RotationStep.md)은 부호 구간과 다른 정보를 준다. 모든 두 배 변환 불변분포 $\mu$에 대해 $f_j(s)$는 $s<-\Xi(\mu)$에서 1, $s>-\Xi(\mu)$에서 0으로 수렴한다. 속도 1의 경계 $-\Xi$와 위에서 다룬 부호 구간의 경계 $\Lambda$를 구별해야 한다. [유한 단계에서의 판정](all_bases/notes/comparison/UnitFront.md)은 $\Xi$의 연속성과 한 주기 안에서 엄격하게 한 단위를 전진하는 비교 경로의 존재를 보인다.
 

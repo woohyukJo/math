@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**A [hand proof candidate covers every integer base $b\ge2^{80}$](all_bases/notes/rivers/PeriodicBarrier.md)**, simultaneously for all nonnegative drifts and all permitted starts. A [periodic comparison](all_bases/notes/comparison/PeriodBarrier.md) reduces the number of digit scales required in the [previous argument](all_bases/notes/rivers/SevenOrEight.md). This argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
+**A [hand proof candidate covers every integer base $b\ge2^{64}$](all_bases/notes/rivers/IntegratedComparison.md)**, simultaneously for all nonnegative drifts and all permitted starts. It uses a [velocity integral](all_bases/notes/comparison/IntegratedDrop.md) and the [period of each frequency](all_bases/notes/comparison/FoldedWeights.md) to extend the [periodic barrier argument](all_bases/notes/rivers/PeriodicBarrier.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 
