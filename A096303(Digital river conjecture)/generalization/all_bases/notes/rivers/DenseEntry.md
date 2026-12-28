@@ -1,6 +1,6 @@
 # Counting independent fast failures and using an early table on dense heights
 
-**Status.** Conditional full meeting criterion, for fixed $b\ge128$. This gives an alternative to requiring a usable terminal program and table coverage at the very same height. It uses different smaller drifts on different pairs of early records. Lead restrictions and hypotheses on the two comparisons remain.
+**Status.** Conditional full meeting criterion, for fixed $b\ge128$. This gives an alternative to requiring a usable terminal program and table coverage at the very same height. It uses different smaller drifts on different pairs of early records. The common early condition, coefficient restrictions and the final lead graph remain. The lower passage one unit above the first fast line follows from [MeshTracking](../comparison/MeshTracking.md).
 
 Fix $D=b-1=2^\alpha m$ with $m$ odd, $F(x)=x+s_b(x)$ and $T_e=F+e$. On a nonzero doubling label $\mathcal R$ of period $\ell$ use the negative stable lift and its orbits from [BothSpeeds](BothSpeeds.md). Let $\sigma$ be doubling. The coefficients $c_i,g_i$ are the exact finite-peak and first speed-$b$ coefficients on orbit $i$. Write $P=b^h$, $Q=P/b$, $R=Q/b$.
 
@@ -16,7 +16,8 @@ $$
                     K_i+5+2/b\le(1-\rho)b-J_i .                        \tag{1}
 $$
 Here $K_i$ is a graph length, distinct from the column count in BothSpeeds. Take $\rho=0.30$ throughout, or $\rho=0.285$ when $128\le b<640$. In the latter range [FastDelay, Section 4](../comparison/FastDelay.md) has certified slack greater than $0.0168$ starting with allowance $0.30$. Thus (3) there holds with terminal factor $0.285$ and unchanged entry allowance, and can be iterated, increasing the clock cutoff in its delayed version. The same replacement in the low bounds of WideFast and FastChains leaves their original $K_0$ valid.
-* On the preceding orbit at coefficient $g_{i-1}+1$ require ordinary launches from clock zero and height between $Q/20$ and $(b-J_i-1)Q$ to reach the latter target by clock $Q$ without a negative output. This holds if $g_{i-1}+1\ge\lfloor b/2\rfloor+3$ by [ZeroLeadRows, Section 2](ZeroLeadRows.md), since the speed-$b$ deadline with one extra step still fits. One can instead verify just the stated lower passage.
+
+For a possible failure we have the following **consequence** on the preceding orbit. If the stabilized list at $g_{i-1}$ has no hit, every tag has a miss, so (6) of BothSpeeds is impossible. Otherwise [MeshTracking](../comparison/MeshTracking.md) proves that ordinary launches at $g_{i-1}+1$ from clock zero and height between $Q/20$ and $(b-J_i-1)Q$ reach the latter target without a negative output by clock $(b-J_i-1)R+1<Q$. Thus no extra lower hypothesis at that coefficient is needed.
 
 In these tests one can omit from consideration any post-hold orbit ruled out by the phase conditions (6) in BothSpeeds, provided the exclusion holds on all sufficiently large orders. In particular orbits with no possible unsuccessful unit launch need not be included.
 
@@ -46,7 +47,7 @@ Consider a failing path at some large height, in the consecutive physical blocks
 $$
                          ((b-J_i)Q-2R,\ (b-J_i)Q).
 $$
-Now subtract one more $Q$ in position, on the last nonnegative excess. If this excess was present throughout from initial height at least $Q/20$, the extra lower hypothesis would give a hold by the observation, a contradiction. Otherwise it starts at height at most $Q/20$, allowing also a later crossing of size $O_b(h)$. We have a comparison $X$ at $g_{i-1}+1$ below the indicated target throughout its portion, with terminal height
+Now subtract one more $Q$ in position, on the last nonnegative excess. If this excess was present throughout from initial height at least $Q/20$, MeshTracking would give a hold by the observation, a contradiction. Otherwise it starts at height at most $Q/20$, allowing also a later crossing of size $O_b(h)$. We have a comparison $X$ at $g_{i-1}+1$ below the indicated target throughout its portion, with terminal height
 $$
              (b-J_i-1-2/b)Q<X(Q)<(b-J_i-1)Q.                       \tag{4}
 $$
@@ -105,7 +106,7 @@ $$
      0.22b\le g_i-c\le0.60b,\qquad
                     \max_i g_i-\min_i g_i\le0.08b .                 \tag{7}
 $$
-Assume the common early condition at $C$ and the ordinary lower test in Section 1 on every required preceding orbit. Then $\bar n>\mathcal L$ for some admissible choice in Section 1, and (3) holds. In particular a complete lead graph implies coalescence for the full label for every drift. The tests at $g_i+1$ are automatic if all $g_i\ge\lfloor b/2\rfloor+2$.
+Assume the common early condition at $C$. Then $\bar n>\mathcal L$ for some admissible choice in Section 1, and (3) holds. In particular a complete lead graph implies coalescence for the full label for every drift. There is no separate lower test at $g_i+1$.
 
 We prove the numerical assertion. Use $W=2$, $p=\min_i(g_i-c)$ and $K_i=K$ common. In the test of LaunchRectangles we need
 $$

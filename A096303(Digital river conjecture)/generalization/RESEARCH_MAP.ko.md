@@ -189,9 +189,11 @@ $$
 
 [빠른 출발의 하한과 기록 개수](all_bases/notes/comparison/WideFast.md)는 위의 속도 $b$ 실패에 필요한 출발값을 $Q/20$ 초과에서 $7Q/8$ 초과로 높인다. 별도로 $b\ge128$에서 회전 궤도 하나의 첫 속도 $b$ 기록 수는 계수 차이와 무관하게 $(b-1)/2$ 이하이다. [빠른 기록의 전이](all_bases/notes/comparison/FastChains.md)는 이 둘을 결합해 계수 조건을 만족하는 각 궤도에서 특정 중간 끝값이 없는 높이가 양의 비율임을 보인다. 합류를 설계한 높이에서도 같은 배제가 필요하다.
 
-[멈춤 시각을 한 자리 더 좁히는 법](all_bases/notes/rivers/ShortRelease.md)은 계수 조건 아래 멈춤 시각의 허용 폭을 $P/b^2$에서 $P/b^3$으로 바꾼다. [서로 다른 위상의 실패를 세는 법](all_bases/notes/rivers/DenseEntry.md)은 이 좁은 폭으로 각 위상에 서로 다른 전이 성분이 필요함을 보인다. §5에서는 $b\ge128$과 식 (7)의 계수 범위, 한 단위 차이, 두 통과 조건 아래 조기 도달 표에 모든 경로가 들어가는 높이가 양의 비율임을 얻는다. 이때 [LeadGraph](all_bases/notes/rivers/LeadGraph.md)의 그래프가 완전 그래프이면 그 라벨 전체가 합류한다. 아직 모든 라벨에서 계수·통과 조건과 마지막 합류를 보이지 못했다.
+[멈춤 시각을 한 자리 더 좁히는 법](all_bases/notes/rivers/ShortRelease.md)은 계수 조건 아래 멈춤 시각의 허용 폭을 $P/b^2$에서 $P/b^3$으로 바꾼다. [서로 다른 위상의 실패를 세는 법](all_bases/notes/rivers/DenseEntry.md)은 이 좁은 폭으로 각 위상에 서로 다른 전이 성분이 필요함을 보인다. §5에서는 $b\ge128$과 식 (7)의 계수 범위, 한 단위 차이, 공통 조기 통과 조건 아래 조기 도달 표에 모든 경로가 들어가는 높이가 양의 비율임을 얻는다. 이때 [LeadGraph](all_bases/notes/rivers/LeadGraph.md)의 그래프가 완전 그래프이면 그 라벨 전체가 합류한다. 아직 모든 라벨에서 계수·통과 조건과 마지막 합류를 보이지 못했다.
 
 [짧은 구간의 상계](all_bases/notes/comparison/CellCeiling.md)는 $b\ge128$에서 계수 $\lfloor b/2\rfloor+4$까지 적용된다. 시간의 자릿수가 3, 4, 5개인 구간 중 하나에서 허용 초기 높이를 유지하는 상계를 얻는다. [128부터 4095까지의 정수 검사](all_bases/notes/comparison/verify_cell_ceiling.c)와 [4096 이상 전체에 대한 한 번의 검사](all_bases/notes/comparison/verify_uniform_ceiling.c)를 분리했다. 이 명제 자체는 짧은 구간에 대한 결과다.
+
+[긴 구간의 하강](all_bases/notes/comparison/DeepPassage.md)은 너무 빠른 통과를 가정하면 위치에 한 자리를 더할 때마다 시간의 자릿수 합이 두 단위 이상 늘어남을 보인다. [짧은 구간으로의 사영](all_bases/notes/comparison/MeshPassage.md)은 남는 높이를 자릿수 합이 3 이하인 위치 이동으로 덮는다. [한 단위 추적](all_bases/notes/comparison/MeshTracking.md)은 이 두 결과와 [작은 역방향 계산](all_bases/notes/comparison/verify_mesh_passage.py)으로 $b\ge128$에서 첫 빠른 계수 $g$의 기록표에 도달 기록이 하나라도 있으면 $g+1$의 하한을 얻는다. 도달 기록이 없는 경우는 DenseEntry의 조건에서 이미 제외된다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
