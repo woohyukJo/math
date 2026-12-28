@@ -24,6 +24,8 @@ Factor $b-1=2^\alpha m$ with $m$ odd. Call $x+e\bmod m$ the **phase** of $x$ and
 
 For short periods the [coefficient sweep](all_bases/notes/rivers/CoefficientSweep.md) gives one class per label. For long periods [two choices of inner height](all_bases/notes/rivers/NestedHolds.md) force a possible exception into one of two narrow time intervals. In each interval a launch at a certain fast coefficient would have to fail. [Reversing the transfer](all_bases/notes/rivers/ReverseFastTransfer.md) turns a single such failure into whole intervals of failures and eventually a contradiction. The [combined argument](all_bases/notes/rivers/AllLargeBases.md) has not been verified in Lean.
 
+A [second hand proof candidate](all_bases/notes/rivers/SingleCost.md) treats every nonzero cycle by the same argument. Both the [unit comparison](all_bases/notes/comparison/PowerMargin.md) and the [fast comparison](all_bases/notes/comparison/FastMoment.md) are estimated relative to one quantity determined by the cycle. A comparison accuracy of $1/(100\lceil\log_2(b-1)\rceil^2)$ suffices in the stated range of the conditional reduction. Its availability is proved for sufficiently large bases, with no numerical cutoff.
+
 ## Uniform estimates for the remaining problem
 
 For $R=\max(12,\lceil\log_2(b-1)\rceil)$, the [ordered binary blocks](all_bases/notes/comparison/BinaryWidth.md) give a gap of at least $\min(1/24,1/(2R))$ in the rotation estimates. They yield the [first fast coefficient bound](all_bases/notes/comparison/FastFloor.md) $g_i>b/R-26$ without trial runs over bases or labels. A uniform proof still needs to turn the estimates into entry and coalescence at every base.

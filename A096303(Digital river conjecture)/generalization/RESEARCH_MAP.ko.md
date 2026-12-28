@@ -10,7 +10,7 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**전 진법 연구의 초점은 라벨을 하나씩 확인하는 과정을 없애는 것이다.** [이진 주기 부등식](all_bases/notes/comparison/BinaryWidth.md)과 [빠른 계수 하한](all_bases/notes/comparison/FastFloor.md)은 임의의 영 아닌 라벨에 같은 증명을 적용한다. 이 두 결과만으로 모든 진법의 합류가 따라오지는 않는다.
+**[충분히 큰 진법의 두 번째 증명 후보](all_bases/notes/rivers/SingleCost.md)는 비영 라벨의 목록도, 순환 길이에 따른 증명 분리도 쓰지 않는다.** 임의의 비영 라벨을 고른 뒤 [보통 속도](all_bases/notes/comparison/PowerMargin.md)와 [빠른 속도](all_bases/notes/comparison/FastMoment.md)를 같은 양 $\Lambda$에 대해 추정한다. $R=\lceil\log_2(b-1)\rceil$일 때 $b\ge2^{36}$에서는 정규화한 비용 오차 $1/(100R^2)$에 해당하는 두 조건이면 충분하다. 그 조건은 충분히 큰 $b$에서 보였다. **$2^{36}$부터 무조건 성립한다는 뜻은 아니다.** 이 경로도 아직 Lean으로 검증하지 않았다.
 
 일반 증명에 참여하려면 2절의 출구 검사와 3절의 밀도 추정을 먼저 읽으면 된다. 4절은 개별 진법에서 마지막 장애를 어떻게 넘었는지, 5절은 어떤 중간 성과를 재사용할 수 있는지 설명한다.
 
@@ -225,8 +225,10 @@ $$
 [128부터 256까지의 전 범위](all_bases/notes/rivers/FullBand.md)에서는 좋은 궤도에서 늦게 경계를 넘으면 다음 입구의 폭을 두 칸 더 줄일 수 있다. 이 사실을 연속 실패 구간의 첫 블록에 적용하고 두 가중치를 구간마다 비교하면 앞의 12개 라벨이 모두 처리된다. 따라서 이 129개 진법은 모든 시작값과 드리프트에서 합류 판정의 손증명 후보가 있다. [통합 검증](all_bases/notes/rivers/verify_full_band.py)은 앞의 세 프로그램을 이용하며, Lean 형식화와 257 이상 전체의 명시적 증명은 별개다.
 
 [이진 주기에서 얻는 두 간격](all_bases/notes/comparison/BinaryWidth.md)은 모든 영 아닌 안정 순환에서 $R=\lceil\log_2(b-1)\rceil$일 때 $\Xi+\Lambda\ge\min(1/24,1/(2R))$를 준다. 조화 척도에서 보장하는 길이가 $b/(\log b)^3$ 차수에서 $b/(\log b)^2$ 차수로 늘어난다. [빠른 계수의 계산 없는 하한](all_bases/notes/comparison/FastFloor.md)은 실제로 이어지는 이진 블록마다 한 단계의 이득을 더해 $g_i>b/\max(12,R)-26$을 보인다. 두 결과는 진법별 검사를 쓰지 않는 손증명 후보이며 [산술 확인](all_bases/notes/comparison/verify_binary_width.py)은 공통 상수만 다룬다. 모든 진법에 대한 공통 조기 통과와 최종 합류까지는 아직 남았다.
+[빠른 계수와 순환 평균의 관계](all_bases/notes/comparison/FastMoment.md)는 $b\ge128$에서 $g_i>-b\Lambda+b/(24R)-2\sqrt b\log b$를 준다. 이진 표현에서 같은 비트가 세 번 이상 연속되면 마지막 세 자리에서 추가 이득을 얻는다. 긴 구간이 드문 경우에는 정수까지의 평균 거리 자체가 커진다.
 
 [가장 짧은 간격과 그 이웃](all_bases/notes/rivers/CircularReturns.md)은 $b\ge128$에서 합류 실패에 필요한 위상 배열을 라벨별 검사 없이 배제할 수 있는 길이를 준다. 전체 순환에서는 0 사이의 최소 간격이 변할 수 있는지를 양옆의 나눗셈 조건으로 판정한다. 순환의 일부만 보아도 간격이 감소하는 지점마다 그 앞의 간격이 엄격하게 커진다. [산술 확인](all_bases/notes/rivers/verify_spacing_bounds.py)은 이 공통 부등식의 끝값만 다룬다. 이 결론을 쓰려면 아직 동역학에서 식 (2)만큼 긴 구간과 공통 조기 통과를 확보해야 한다.
+[계수 차이 허용 범위 확대](all_bases/notes/rivers/WiderGap.md)는 $b\ge10000$에서 조건부 합류 판정에 허용되는 $g_i-c$의 상한을 $0.60b$에서 $0.68b$로 높인다. 늦은 출발이 갈 수 있는 거리의 비율을 $0.30$에서 $0.20$으로 줄이고 작은 쪽 높이의 선택 구간을 조정한다. 이로써 [한 가지 비용 오차에서 합류까지](all_bases/notes/rivers/SingleCost.md)에서는 모든 영 아닌 라벨에 같은 크기의 오차만 요구하면 된다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 

@@ -170,7 +170,10 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [FullBand](all_bases/notes/rivers/FullBand.md) | Complete the meeting criterion for all labels and all drifts in every base from 128 through 256 | [joint verifier](all_bases/notes/rivers/verify_full_band.py) |
 | [BinaryWidth](all_bases/notes/comparison/BinaryWidth.md) | The width between the two estimates is bounded below by the smaller of 1/24 and half the reciprocal binary length | [rational checks](all_bases/notes/comparison/verify_binary_width.py) |
 | [FastFloor](all_bases/notes/comparison/FastFloor.md) | The ordered potential gives an explicit lower bound with leading constant one on all nonzero labels, without enumeration | [rational checks](all_bases/notes/comparison/verify_binary_width.py) |
+| [FastMoment](all_bases/notes/comparison/FastMoment.md) | Three bits in a binary run give a uniform lower bound on the fast coefficient relative to the limiting unit cost | [checks](all_bases/notes/comparison/verify_fast_moment.py) |
 | [CircularReturns](all_bases/notes/rivers/CircularReturns.md) | The shortest spacing and its two neighboring gaps give a uniform run test with no label enumeration | [endpoint inequalities](all_bases/notes/rivers/verify_spacing_bounds.py) |
+| [WiderGap](all_bases/notes/rivers/WiderGap.md) | At $b\ge10000$ the conditional physical test allows $g_i-c\le0.68b$ on every rotation orbit | [checks](all_bases/notes/rivers/verify_wider_gap.py) |
+| **[SingleCost](all_bases/notes/rivers/SingleCost.md)** | Second hand proof for sufficiently large bases. A single comparison accuracy suffices over all nonzero labels, with no split by period | [checks](all_bases/notes/rivers/verify_single_cost.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
