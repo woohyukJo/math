@@ -10,7 +10,7 @@ from verify_frequency_weights import check as check_frequencies
 
 
 def weights():
-    assert 440000*certify(S//64)[4] < S
+    assert 430000*certify(S//64)[4] < S
     assert 2700*certify(S//32)[4] < S//32
     w = certify()
     assert 2048*w[5] < w[0] and 8192*w[5] < S
@@ -18,7 +18,7 @@ def weights():
     N = 3*128**2
     assert 128*Q(".694") < 89
     for omega, width, a in (
-            (Q(1, 256), Q(1, 440000), 17),
+            (Q(1, 256), Q(1, 430000), 17),
             (Q(1, 192), Q(1, 192*900), 17),
             (Q(1, 96), Q(3, 96*2048), 16),
             (Q(".43"), Q(1, 8192), 10)):

@@ -47,7 +47,7 @@ $$
 $$
 as in Section 1 of EightScales.
 
-In the first row, apply the integer enclosure of [EightRotations](../comparison/EightRotations.md) starting with $w_1=1/64$ or $1/32$. The first choice gives $d_5<1/440000$ if $d_1\le1/64$. The second gives $d_5\le d_1/2700\le\omega/900$ otherwise, by the proportionality calculation in RelativeWidth. In the latter case $\omega>1/192$. In the second row $\omega>1/96$, and in the last row $\omega>0.43$ by FrequencyWeights.
+In the first row, apply the integer enclosure of [EightRotations](../comparison/EightRotations.md) starting with $w_1=1/64$ or $1/32$. The first choice gives $d_5<1/430000$ if $d_1\le1/64$. The second gives $d_5\le d_1/2700\le\omega/900$ otherwise, by the proportionality calculation in RelativeWidth. In the latter case $\omega>1/192$. In the second row $\omega>1/96$, and in the last row $\omega>0.43$ by FrequencyWeights.
 
 For the weight $r=b^{-1/(g_*-c)}$, $U=C-c+N+1$, use $\log b<89$, $N\le3\cdot128^2$ in [WiderGap](WiderGap.md). The [arithmetic checks](verify_seven_or_eight.py) give
 $$

@@ -12,6 +12,8 @@ def scale_grid():
 
 def minorant(grid, numer, denom):
     # On grid cell i, 1/(1+M) >= numer[i]/denom[i].
+    # evaluate() must retain the old slopes while the next table is filled.
+    numer, denom = tuple(numer), tuple(denom)
     prefix = [0]
     for i in range(1, len(grid)):
         prefix.append(prefix[-1]+(grid[i]-grid[i-1])*numer[i]//denom[i])
@@ -24,6 +26,17 @@ def minorant(grid, numer, denom):
         return prefix[i-1]+(x-grid[i-1])*numer[i]//denom[i]
 
     return evaluate
+
+
+def check_isolation():
+    grid = [0, S//2, S]
+    numer, denom = [1, 2, 3], [1, 5, 4]
+    low = minorant(grid, numer, denom)
+    point = 3*S//4
+    expected = (S//2)*2//5+(S//4)*3//4
+    assert low(point) == expected
+    numer[2], denom[2] = 1, 2
+    assert low(point) == expected
 
 
 def certify(w=(13*S+71)//72):
@@ -57,6 +70,7 @@ def certify(w=(13*S+71)//72):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled.")
+    check_isolation()
     result = certify()
     print("width exponents", [(S//w).bit_length()-1 for w in result])
     print("eighth width at scale 2**112", result[7])
