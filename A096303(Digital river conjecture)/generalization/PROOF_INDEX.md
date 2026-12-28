@@ -526,6 +526,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [UnitDrop](all_bases/notes/comparison/UnitDrop.md) | A quantitative decrease of the iterated velocity on every parameter interval a little longer than one | [checks](all_bases/notes/comparison/verify_unit_drop.py) |
 | [FourPeriods](all_bases/notes/comparison/FourPeriods.md) | An inequality on four complete periods gives a comparison independent of duration | [checks](all_bases/notes/comparison/verify_four_periods.py) |
 | **[PowerMargin](all_bases/notes/comparison/PowerMargin.md)** | A normalized cost margin $b^{-\alpha}$ at all orders for any fixed $0<\alpha<1/6$, uniformly over all cycles in sufficiently large bases | [checks](all_bases/notes/comparison/verify_power_margin.py) |
+| [MovingArgument](all_bases/notes/comparison/MovingArgument.md) | One-sided sampling along a moving reference, including curved segments and resonances at integer contacts | [checks](all_bases/notes/comparison/verify_moving_argument.py) |
+| **[ThirdMargin](all_bases/notes/comparison/ThirdMargin.md)** | Uniform all-order cost error $b^{-\gamma}$ for any fixed $0<\gamma<1/3$, by moving the reference and shortening the final cells | [checks](all_bases/notes/comparison/verify_third_margin.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |
