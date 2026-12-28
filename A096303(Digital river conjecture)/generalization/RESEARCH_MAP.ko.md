@@ -585,6 +585,8 @@ $$
 
 [등식 경로의 최대 임계 속도 달성](all_bases/notes/comparison/ExactAttainment.md)은 출발값을 매번 바꿔 얻은 극한 직선을 한 무한 경로로 실현한다. $a_*$를 등식 경로가 $o(P)$에서 출발해 $O(P)$ 시간에 $P$의 고정 비율까지 갈 수 있는 첫 계수라고 하자. 이 계수의 최대 극한 속도 $V=b^v$를 각 위상에서 실제로 달성한다. 무한히 살아남는 임의의 등식 경로에서도 $x(b^n)/b^n$은 0 또는 $V$ 이하의 $b$의 정수 거듭제곱으로 수렴한다.
 
+[등식만 쓰는 성장 경계](all_bases/notes/comparison/ExactFloor.md)는 초기 높이 $H$에서 가능한 최대 높이 $K_a(H)$가 $O(H)$로 묶이지 않는 첫 계수를 $a_{\rm f}$로 정의한다. $a_0\le a_{\rm f}\le a_*$이며, $a_{\rm f}$에서 모든 위상별로 $\log_b K_a(H)\ge H/(b-1)-O(\sqrt{\log H\,\log\log\log H})$다. 거의 모든 차수 $h$에서 $Dh+a_{\rm f}-2$ 이하인 입력부터 $b^h-(h+1)^4$까지 도달하는 실제 등식 경로를 뽑는다. 이 경로들은 차수별로 달라도 된다. 시계 지수와 $h$의 차이가 무한 부분수열에서 유계이면 $a_{\rm f}=a_*$가 된다. [검산](all_bases/notes/comparison/verify_exact_floor.py)은 정렬된 접두부와 위상의 이동을 다룬다.
+
 [오른쪽 끝에서의 세분](all_bases/notes/comparison/AlignedDeficits.md)은 위 최대 속도 경로와 $c_{\mathcal P}$의 단위 속도 기록 경로에서 양방향 오차를 $O_b(\log t)$로 줄인다. [임계 속도를 내는 시작값](all_bases/notes/comparison/CriticalLaunches.md)은 충분히 큰 진법에서 $a_*$의 최대 속도 경로가 고정된 시계와 위상의 각 진행에서 자연밀도 1이며, 위상이 같으면 같은 시계에 결국 만난다는 결론이다. $a_*=c_{\mathcal P}$이면 $V=1$이고, $a_*<c_{\mathcal P}$이면 $V\le1/b$이다. 이 결과만으로 실제 강이 고르는 예외 입력까지 처리되지는 않는다. [정수 검산](all_bases/notes/comparison/verify_exact_attainment.py)은 공간과 시계의 차수가 다른 부호식과 위상별 충돌을 확인한다.
 
 [기록별 초기값](all_bases/notes/comparison/RecordLaunches.md)을 보면, 목표에 조금 못 미치는 기록을 가진 위상에서는 시각 0 또는 1의 모든 충분히 큰 허용 초기값이 단위 속도로 계속 간다. 따라서 남은 예외는 **조기 통과 기록을 가진 위상**에서만 가능하다. 그 위상에도 시각 0에서 출발하는 임의로 큰 성공 사례가 있다. 예외가 되려면 시각 $qQ$부터 시계를 다시 센 깊이 $x$가 $l=3(c_{\mathcal P}-a_0)$에 대해 $0\le j\le J_b-l-2$인 모든 $j$에서 $x(jQ)>jQ+J_b Q/b$를 만족해야 한다. 한 번이라도 이 경계를 넘지 못하면 이미 처리한 두 구간에 들어간다. [정수 검산](all_bases/notes/comparison/verify_record_launches.py)은 초기값과 위상의 일치, 세 걸음 충돌, 접두부 계산을 확인한다.
