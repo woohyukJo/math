@@ -1,7 +1,7 @@
 """Integer and rational checks for NextFastTable, WrapWindows, FixedFastTransfer."""
 from fractions import Fraction as F
 from random import Random
-from verify_single_drift import digits
+from verify_early_release import digits
 from verify_short_release import exp_bounds
 
 

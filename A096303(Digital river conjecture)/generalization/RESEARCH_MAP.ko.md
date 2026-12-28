@@ -205,6 +205,8 @@ $$
 
 [이웃 궤도의 제약](all_bases/notes/comparison/AdjacentFast.md)으로 실패에 필요한 빠른 계수열은 한 번에 최대 1까지만 내려간다. [이진 주기별 분류](all_bases/notes/rivers/BinaryReturns.md)는 $b\ge128$에서 식 (1)의 공통 통과와 계수 조건을 전제로 개별 위상 검사를 없앤다. 음의 안정 리프트에서 이진 최소 주기에 0이 한 번 나오는 계열, 부호를 붙인 2의 거듭제곱 계열, 41개 라벨만 남는다. 특히 $b\ge547$이고 주기가 $2\lceil\log_2(b-1)\rceil$보다 길면 이 가정 아래 합류한다. [첫 구간](all_bases/notes/rivers/verify_binary_returns.py)과 [가운데 구간](all_bases/notes/rivers/verify_binary_returns.c)은 나머지의 산술 조건만 검사하고, 큰 구간은 이진 전개로 증명한다.
 
+[동시에 여러 접두부를 붙이는 논증](all_bases/notes/comparison/IntervalLift.md)은 작은 거듭제곱에서 먼저 합친 뒤 이후의 각 접두부마다 성공하는 시작값을 따로 사용한다. [한 구간 이상 이른 멈춤](all_bases/notes/rivers/EarlyRelease.md)은 이 방법으로 $b\ge128$, $0.32b\le g_i-c\le0.38b$에서 공통 조기 통과 계수 차이 $C-c$를 3까지 허용한다. 식 (2)의 연속 궤도 조건이 필요하다. [검산](all_bases/notes/rivers/verify_early_release.py)은 시간 한 칸의 보정과 마지막 재출발 높이를 다룬다.
+
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
 [출구 자릿수와 시각을 함께 자르는 방법](all_bases/notes/rivers/NestedCuts.md)은 대표점 목록을 $\ell(b^L+1)$개까지 허용하는 대신, 이를 모두 피한 **같은 한 궤도**에 대해 $L\le h^{1/4}/8$자리까지 중첩된 제한을 얻는다. 마지막 깊이의 첫 $j$자리만 남긴 수를 $A_j$라 하면 $s_b(A_j)$가 검사할 시각을 정한다. 시각과 깊이의 접두부를 함께 빼면 원래와 정확히 같은 비용의 점화식이 나온다. [6절](all_bases/notes/rivers/NestedCuts.md#6-reading-the-terminal-digits-one-unit-at-a-time)은 검사 시각의 깊이만으로 마지막 자릿값을 큰 것부터 한 단위씩 읽는 규칙을 준다. 대표점 수가 늘어나므로 이 결과로 합류류 수가 줄었다고 결론짓지는 않는다.

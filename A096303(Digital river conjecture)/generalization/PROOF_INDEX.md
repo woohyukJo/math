@@ -158,6 +158,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [UnitMesh](all_bases/notes/comparison/UnitMesh.md) | Five candidates for the first unit line under explicit weight inequalities, with a signed passage at the upper endpoint | [checks](all_bases/notes/comparison/verify_fractional_tracking.py) |
 | [AdjacentFast](all_bases/notes/comparison/AdjacentFast.md) | A failure forces a string of intervals for the fast coefficients, with drops of at most one | [checks](all_bases/notes/rivers/verify_binary_returns.py) |
 | [BinaryReturns](all_bases/notes/rivers/BinaryReturns.md) | Conditional coalescence except for two families of binary periods and 41 further labels, from base 128 | [short range](all_bases/notes/rivers/verify_binary_returns.py), [middle range](all_bases/notes/rivers/verify_binary_returns.c) |
+| [IntervalLift](all_bases/notes/comparison/IntervalLift.md) | One successful launch per prefix suffices for a simultaneous lower estimate on a whole interval | [checks](all_bases/notes/rivers/verify_early_release.py) |
+| [EarlyRelease](all_bases/notes/rivers/EarlyRelease.md) | Exclude the earlier hold alternative through a three-unit gap in a specified coefficient band | [checks](all_bases/notes/rivers/verify_early_release.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
