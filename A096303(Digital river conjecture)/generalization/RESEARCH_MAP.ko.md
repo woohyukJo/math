@@ -167,6 +167,8 @@ $$
 
 [넓은 행에서의 합류](all_bases/notes/rivers/BroadRows.md)는 큰 진법에서 위 구간을 확장한다. $\epsilon>0$을 먼저 고정하고 충분히 큰 $b$에서 라벨 하나를 지정하면 한 행의 앞 $1-\epsilon$ 비율을 쓸 수 있다. 모든 라벨에 한꺼번에 적용하는 비율도 $17/24-\epsilon$까지 보장한다. $P=b^h$에 대해 행 번호 $0\le i\le P b^{\lfloor\gamma\sqrt h\rfloor-1}$ 전체에 적용하며 $0<\gamma<\sqrt{2/(b-1)}$이다. 한 행 안에서는 같은 위상이 합쳐지고, 다른 행끼리는 행 번호만큼 걸음 수를 보정한 위상이 같아야 지정된 시각에 합쳐진다. 이 논증은 5절의 전 높이 임계값을 쓴다.
 
+[도약점을 이용한 양쪽 구간](all_bases/notes/rivers/RowMargins.md)은 모든 $b\ge11$에서 쓸 수 있다. $P=b^h$로 놓으면 자연밀도 1의 높이에서 첫 행의 오른쪽으로 $(b-\lceil b/3\rceil-\lceil3b/8\rceil)P/b$만큼, 이후 행의 왼쪽으로 $P b^{-(\log_b^* h)/(b-1)-O_b(1)}$만큼을 포함한다. 감소하는 시계의 최대 높이가 한 단위의 계수 차이로 크게 뛰는 곳을 골라, 같은 실제 궤도 안에서 각 행의 입력을 다음 블록의 짧은 구간으로 보낸다. 행 번호로 보정한 위상이 같으면 실제로 만난다. 모든 궤도가 이 구간에 든다는 주장이나 다른 위상의 합류는 별개다. [검산](all_bases/notes/rivers/verify_row_margins.py)은 두 보수 시계와 마지막 입력의 차이 등을 확인한다.
+
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
 [출구 자릿수와 시각을 함께 자르는 방법](all_bases/notes/rivers/NestedCuts.md)은 대표점 목록을 $\ell(b^L+1)$개까지 허용하는 대신, 이를 모두 피한 **같은 한 궤도**에 대해 $L\le h^{1/4}/8$자리까지 중첩된 제한을 얻는다. 마지막 깊이의 첫 $j$자리만 남긴 수를 $A_j$라 하면 $s_b(A_j)$가 검사할 시각을 정한다. 시각과 깊이의 접두부를 함께 빼면 원래와 정확히 같은 비용의 점화식이 나온다. [6절](all_bases/notes/rivers/NestedCuts.md#6-reading-the-terminal-digits-one-unit-at-a-time)은 검사 시각의 깊이만으로 마지막 자릿값을 큰 것부터 한 단위씩 읽는 규칙을 준다. 대표점 수가 늘어나므로 이 결과로 합류류 수가 줄었다고 결론짓지는 않는다.
@@ -319,6 +321,8 @@ $$
 [두 자리 통과 증명](all_bases/notes/comparison/TwoDigitPassage.md)은 **모든 $b\ge64$**에 적용되는 손증명 후보다. $C=\lfloor7b/16\rfloor$로 두면 $x'=x+s_b(x)+C-s_b(t)$는 초기 시계가 $0$에서 $C-1-\lceil b/4+1\rceil$ 사이일 때 모든 비음수 입력에서 출발해, $j b^h$를 그 시계까지 통과한다. 비음수 가산을 임의로 허용해도 된다. 앞부분에서의 증가와 뒷부분에서 손실이 연속할 수 없다는 성질을 같은 두 자리 식으로 처리한다. 비영 라벨의 정확한 비교에서는 $a\le C$일 때 다항식 크기의 입력이 큰 거듭제곱을 마감 시계와 정확히 같은 시각에 처음 밟는 경우도 배제한다. 실제 강의 합류를 위해서는 여기에 진입 조건과 통과 시각의 상계를 더해야 한다. [검산](all_bases/notes/comparison/verify_two_digit_passage.py)은 두 방향의 좌표, 임의 가산, 부등식과 높은 자리올림을 다룬다.
 
 [계수 $\lceil b/3\rceil$에서의 통과](all_bases/notes/comparison/ThirdPassage.md)는 **모든 $b\ge11$**로 범위를 넓힌다. 초기 시계가 $0$부터 $\max(1,\lfloor b/12\rfloor-2)$까지이면 모든 비음수 입력에서 출발해 간단한 목표 $j b^h$를 마감까지 통과한다. 같은 계수 이하에서 비영 라벨의 정확한 마감 적중도 배제한다. $b\ge1024$에는 세 걸음의 순손실이 하나 이하인 구간을 써서 손으로 증명한다. $11\le b<1024$에는 [한 가지 정수 검사](all_bases/notes/comparison/verify_third_passage.py)로 두세 자리 상하계를 확인하고 높은 자리올림은 공통 논증으로 처리한다. 이 검사는 개별 라벨이나 합류 여부를 열거하지 않는다. 통과가 지나치게 일찍 일어나는 경우와 실제 궤도의 진입은 여전히 별개다.
+
+[반대쪽 부등식](all_bases/notes/comparison/UpperDigit.md)은 모든 $b\ge11$에서 계수가 $-\lceil3b/8\rceil$ 이하인 증가 시계 비교의 최대 높이를 입력 상한의 상수배로 제어한다. $b\ge4096$에는 자릿수 하나의 전진 속도를 구간별로 세고, 나머지에는 [공통 정수 검사](all_bases/notes/comparison/verify_upper_digit.py)로 한두 자리의 주기적 상계를 확인했다. 따라서 순환에 관계없이 $1-\lceil3b/8\rceil\le a_0\le a_*\le\lceil b/3\rceil$이다.
 
 [두 이동량에 대한 분리 정리](all_bases/notes/rivers/TwoDriftSeparation.md)의 결론은 모든 $b$에서 $p$가 $D=b-1$의 양의 배수이면 $T_e$와 $T_{e+p}$에 공통으로 보존되는 값이 각 라벨에서 일정하다는 것이다. 반례의 지시함수에 적용하면 길이 $h$인 접두부가 만드는 서로 다른 색 분할은 적어도 $h$의 상수배이고, 자릿수 행렬의 랭크는 모든 체에서 $\log_2 h-O_b(1)$ 이상이어야 한다. [정수 검산](all_bases/notes/rivers/verify_brackets.py)은 끝자리 제어와 큰 이동량 차이에서의 걸음 수 조정을 확인한다. 일반 추측의 합류류는 한 이동량에 대해서만 보존되므로 두 번째 보존 조건은 별도로 확보해야 한다.
 

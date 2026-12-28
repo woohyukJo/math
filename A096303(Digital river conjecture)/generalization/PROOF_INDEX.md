@@ -127,6 +127,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SingleTarget](all_bases/notes/rivers/SingleTarget.md) | One pair per surviving candidate, the obstruction at equal times and the gcd of meeting lags | [verify_single_target](all_bases/notes/rivers/verify_single_target.py) |
 | [LinearWindows](all_bases/notes/rivers/LinearWindows.md) | Coalescence on intervals of linear width at selected rows, and a limit on the width to the left | [verify_linear_windows](all_bases/notes/rivers/verify_linear_windows.py) |
 | [BroadRows](all_bases/notes/rivers/BroadRows.md) | Near-full rows on one label, a common fraction for all labels and the actual orbits missing them | [verify_broad_rows](all_bases/notes/rivers/verify_broad_rows.py) |
+| [RowMargins](all_bases/notes/rivers/RowMargins.md) | For all $b\ge11$, a common physical merger on a linear right interval and a left interval losing only $(\log_b^*h)/D+O_b(1)$ digits on a density-one set of heights | [verify_row_margins](all_bases/notes/rivers/verify_row_margins.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
@@ -348,6 +349,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [ShortMargins](all_bases/notes/comparison/ShortMargins.md) | Explicit upper and lower margins in bases at least eleven | [verify_brackets](all_bases/notes/rivers/verify_brackets.py) |
 | [TwoDigitPassage](all_bases/notes/comparison/TwoDigitPassage.md) | At every $b\ge64$, passage by the unit deadline at $\lfloor7b/16\rfloor$ without a phase test, and exclusion of exact zero lead on nonzero labels at every lower coefficient | [verify_two_digit_passage](all_bases/notes/comparison/verify_two_digit_passage.py) |
 | [ThirdPassage](all_bases/notes/comparison/ThirdPassage.md) | Unit deadline and exclusion of zero lead at $\lceil b/3\rceil$ for all $b\ge11$. A uniform hand proof above a fixed threshold and an integer certificate for the remaining local inequalities | [verify_third_passage](all_bases/notes/comparison/verify_third_passage.py) |
+| [UpperDigit](all_bases/notes/comparison/UpperDigit.md) | Linear peak bound from arbitrary floors for increasing clocks at coefficient $-\lceil3b/8\rceil$, all $b\ge11$ | [verify_upper_digit](all_bases/notes/comparison/verify_upper_digit.py) |
 | [SpeedB](all_bases/notes/comparison/SpeedB.md) | A speed-$b$ crossing by $S/b+1$, an exact deadline on the stable nonzero cycles and a uniform class exponent $b+9$ | [verify_speed_b](all_bases/notes/comparison/verify_speed_b.py) |
 | [BoundedRepetitions](all_bases/notes/comparison/BoundedRepetitions.md) | A bounded number of repeated rows in every base | — |
 | [AllTimeLag](all_bases/notes/comparison/AllTimeLag.md) | Finite clocks, sparse entries and the largest lag over all time | — |
