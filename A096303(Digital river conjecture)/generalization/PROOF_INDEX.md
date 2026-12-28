@@ -137,6 +137,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [UnitWeights](all_bases/notes/comparison/UnitWeights.md) | First supported unit speeds at fixed bases, a late allowance of one plus the coefficient difference, and a necessary rectangle of positive-lead tags | [verify_unit_weights](all_bases/notes/comparison/verify_unit_weights.py) |
 | [ZeroLeadRows](all_bases/notes/rivers/ZeroLeadRows.md) | A short sequence of fast cells removes multiplicities caused by hits exactly at the deadline, with an explicit two-record example | [verify_zero_lead_rows](all_bases/notes/rivers/verify_zero_lead_rows.py) |
 | [HalfRows](all_bases/notes/rivers/HalfRows.md) | One drift for all nonzero labels in every base from 128, covering more than half a row, with a low-digit path bound for the first fast coefficient | [verify_half_rows](all_bases/notes/rivers/verify_half_rows.py) |
+| [OrbitRuns](all_bases/notes/rivers/OrbitRuns.md) | A fixed-base period bound unless one orbit contains two prescribed runs of unsuccessful launches with different step sizes | [verify_orbit_runs](all_bases/notes/rivers/verify_orbit_runs.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 

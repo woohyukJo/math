@@ -182,6 +182,7 @@ def base_test(b, stats):
     assert A-total+1 == b//2+3
     stats["longest table run"] = max(stats["longest table run"], L)
     stats["most cells"] = max(stats["most cells"], total)
+    return A, total, G
 
 
 if __name__ == "__main__":
