@@ -160,6 +160,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [BinaryReturns](all_bases/notes/rivers/BinaryReturns.md) | Conditional coalescence except for two families of binary periods and 41 further labels, from base 128 | [short range](all_bases/notes/rivers/verify_binary_returns.py), [middle range](all_bases/notes/rivers/verify_binary_returns.c) |
 | [IntervalLift](all_bases/notes/comparison/IntervalLift.md) | One successful launch per prefix suffices for a simultaneous lower estimate on a whole interval | [checks](all_bases/notes/rivers/verify_early_release.py) |
 | [EarlyRelease](all_bases/notes/rivers/EarlyRelease.md) | Exclude the earlier hold alternative through a three-unit gap in a specified coefficient band | [checks](all_bases/notes/rivers/verify_early_release.py) |
+| [LastReset](all_bases/notes/comparison/LastReset.md) | Bound the number of terminal states while varying the reset height at a fixed order | [checks](all_bases/notes/rivers/verify_last_reset.py) |
+| [VariableHeights](all_bases/notes/rivers/VariableHeights.md) | Exclude a whole range of earlier holds with one preceding fast test and a shared width and length inequality | [checks](all_bases/notes/rivers/verify_last_reset.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
