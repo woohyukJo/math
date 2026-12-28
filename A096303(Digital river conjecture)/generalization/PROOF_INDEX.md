@@ -177,6 +177,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | **[EffectiveTail](all_bases/notes/rivers/EffectiveTail.md)** | Explicit hand proof candidate for every integer radix $b\ge2^{256}$, all permitted starts and all fixed nonnegative drifts | [checks](all_bases/notes/rivers/verify_effective_tail.py) |
 | **[EightScales](all_bases/notes/rivers/EightScales.md)** | Hand proof candidate covering every integer radix $b\ge2^{128}$. Two precision choices for arbitrary periods suffice | [checks](all_bases/notes/rivers/verify_eight_scales.py) |
 | **[SevenOrEight](all_bases/notes/rivers/SevenOrEight.md)** | Hand proof candidate covering every integer radix $b\ge2^{96}$, using three choices of precision | [checks](all_bases/notes/rivers/verify_seven_or_eight.py) |
+| **[PeriodicBarrier](all_bases/notes/rivers/PeriodicBarrier.md)** | Hand proof candidate covering all integer bases $b\ge2^{80}$ by a periodic barrier after six or seven scales | [checks](all_bases/notes/rivers/verify_periodic_barrier.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
@@ -537,6 +538,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [RelativeWidth](all_bases/notes/comparison/RelativeWidth.md) | The width after six rotations is at most $3/2048$ of a lower estimate for the gap between two limiting speeds | [checks](all_bases/notes/comparison/verify_relative_width.py) |
 | [VelocityBounds](all_bases/notes/comparison/VelocityBounds.md) | Integer bounds on both signs and on velocity differences from the travel time across a whole strip | [certificate](all_bases/notes/comparison/verify_velocity_bounds.py) |
 | [FrequencyWeights](all_bases/notes/comparison/FrequencyWeights.md) | Explicit interval and full-cycle errors for the first digit, using divisor weights | [checks](all_bases/notes/comparison/verify_frequency_weights.py) |
+| [PeriodBarrier](all_bases/notes/comparison/PeriodBarrier.md) | A periodic solution gives both floor returns on the preceding digit scale and controls the signed launch after a high carry | [checks](all_bases/notes/rivers/verify_periodic_barrier.py) |
+| [TriangularClock](all_bases/notes/comparison/TriangularClock.md) | Unwrap the first clock digit and use a triangular average to pay the two endpoints only once | [checks](all_bases/notes/comparison/verify_triangular_clock.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |
