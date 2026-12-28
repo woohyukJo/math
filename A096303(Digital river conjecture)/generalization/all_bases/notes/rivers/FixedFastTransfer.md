@@ -1,6 +1,6 @@
 # Reversing a fast failure at a fixed base
 
-**Status.** Hand proof conditional on two comparison coefficients and an interval of residues. This version of [ReverseFastTransfer](ReverseFastTransfer.md) has an explicit base range. It needs neither an asymptotic distribution of the label nor any graph of the leads in the physical terminal table.
+**Status.** Hand proof conditional on two comparison coefficients and an interval of residues. This version of [ReverseFastTransfer](ReverseFastTransfer.md) has an explicit base range. It needs neither an asymptotic distribution of the label nor any graph of the leads in the physical terminal table. [FixedBaseWindows](FixedBaseWindows.md) extends the results below from 1024 down to 128.
 
 Let $b\ge1024$, $D=b-1$, $s=s_b$, $F(x)=x+s(x)$. On a nonzero stable cycle with doubling $\sigma$ take a minimal rotation orbit $\mathcal P$ of size $u$. Use the first speed-$b$ coefficient $g$ of [FastLines](../comparison/FastLines.md) and the exact finite-peak threshold $c$ of [ExactFloor](../comparison/ExactFloor.md). Assume
 $$
