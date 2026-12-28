@@ -176,6 +176,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | **[SingleCost](all_bases/notes/rivers/SingleCost.md)** | Second hand proof for sufficiently large bases. A single comparison accuracy suffices over all nonzero labels, with no split by period | [checks](all_bases/notes/rivers/verify_single_cost.py) |
 | **[EffectiveTail](all_bases/notes/rivers/EffectiveTail.md)** | Explicit hand proof candidate for every integer radix $b\ge2^{256}$, all permitted starts and all fixed nonnegative drifts | [checks](all_bases/notes/rivers/verify_effective_tail.py) |
 | **[EightScales](all_bases/notes/rivers/EightScales.md)** | Hand proof candidate covering every integer radix $b\ge2^{128}$. Two precision choices for arbitrary periods suffice | [checks](all_bases/notes/rivers/verify_eight_scales.py) |
+| **[SevenOrEight](all_bases/notes/rivers/SevenOrEight.md)** | Hand proof candidate covering every integer radix $b\ge2^{96}$, using three choices of precision | [checks](all_bases/notes/rivers/verify_seven_or_eight.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
@@ -534,6 +535,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [EffectiveScales](all_bases/notes/comparison/EffectiveScales.md) | Explicit bounds for the number of periods and the cost of changing digit scales at every $b\ge2^{256}$ | [checks](all_bases/notes/comparison/verify_effective_scales.py) |
 | [DirectionalDrop](all_bases/notes/comparison/DirectionalDrop.md) | A velocity difference on the entire real line with explicit constants for the first six iterates | [checks](all_bases/notes/comparison/verify_directional_drop.py) |
 | [RelativeWidth](all_bases/notes/comparison/RelativeWidth.md) | The width after six rotations is at most $3/2048$ of a lower estimate for the gap between two limiting speeds | [checks](all_bases/notes/comparison/verify_relative_width.py) |
+| [VelocityBounds](all_bases/notes/comparison/VelocityBounds.md) | Integer bounds on both signs and on velocity differences from the travel time across a whole strip | [certificate](all_bases/notes/comparison/verify_velocity_bounds.py) |
+| [FrequencyWeights](all_bases/notes/comparison/FrequencyWeights.md) | Explicit interval and full-cycle errors for the first digit, using divisor weights | [checks](all_bases/notes/comparison/verify_frequency_weights.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

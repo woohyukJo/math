@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{128}$의 합류 판정](all_bases/notes/rivers/EightScales.md)에 대한 손증명 후보를 얻었다.** $128\le b\le256$의 개별 검증과는 별도의 무한 범위다. 임의의 비영 라벨을 고르고 순환 길이에 따라 정밀도를 두 가지로 정한다. 주기가 짧을 때는 한 바퀴의 평균을 직접 쓰고 길 때는 [빠른 계수와 보통 계수 사이의 간격](all_bases/notes/comparison/RelativeWidth.md)이 넓다는 사실을 쓴다. 길이에 따른 두 부등식만 확인하면 되며 라벨 목록을 만들지 않는다. 모든 허용 시작값과 고정 이동량을 포함한다. 최소 하한은 알지 못하고 Lean으로 검증하지 않았다.
+**[모든 정수 진법 $b\ge2^{96}$의 합류 판정](all_bases/notes/rivers/SevenOrEight.md)에 대한 손증명 후보를 얻었다.** 임의의 비영 라벨을 고르고 순환 길이와 첫 단계의 임계 구간 폭에 따라 정밀도를 정한다. [속도 하한 계산](all_bases/notes/comparison/VelocityBounds.md)과 [첫 자리의 두 오차](all_bases/notes/comparison/FrequencyWeights.md)가 이전 하한 $2^{128}$ 아래의 구간을 채운다. 비영 라벨의 목록을 만들지 않는다. 모든 허용 시작값과 고정 이동량을 포함하며 Lean 검증 전이다. $128\le b\le256$의 개별 검증과는 별도의 무한 범위다.
+
+[이전 하한 $2^{128}$](all_bases/notes/rivers/EightScales.md)은 주기가 짧을 때 한 바퀴의 평균을 직접 쓰고 길 때는 [빠른 계수와 보통 계수 사이의 간격](all_bases/notes/comparison/RelativeWidth.md)이 넓다는 사실을 쓴다.
 
 [처음 명시한 $b\ge2^{256}$의 하한](all_bases/notes/rivers/EffectiveTail.md)은 [여덟 번 반복한 극한 연산](all_bases/notes/comparison/EightRotations.md)의 오차를 정수로 검산하고 [단계별 정수 비교](all_bases/notes/comparison/EffectiveScales.md)에 필요한 주기 수를 배분해 얻었다. [고정 진법에서의 환원](all_bases/notes/rivers/SingleCost.md)만으로 얻는 $2^{36}$은 별도의 조건부 경계다. 새 증명은 처음 정한 하한 아래의 $2^{128}\le b<2^{256}$까지 포함한다.
 
@@ -233,6 +235,7 @@ $$
 [계수 차이 허용 범위 확대](all_bases/notes/rivers/WiderGap.md)는 $b\ge10000$에서 조건부 합류 판정에 허용되는 $g_i-c$의 상한을 $0.60b$에서 $0.68b$로 높인다. 늦은 출발이 갈 수 있는 거리의 비율을 $0.30$에서 $0.20$으로 줄이고 작은 쪽 높이의 선택 구간을 조정한다. 이로써 [한 가지 비용 오차에서 합류까지](all_bases/notes/rivers/SingleCost.md)에서는 모든 영 아닌 라벨에 같은 크기의 오차만 요구하면 된다.
 [명시적 하한이 있는 증명](all_bases/notes/rivers/EffectiveTail.md)은 이 환원의 앞부분에 필요한 두 부등식을 $b\ge2^{256}$에서 확보한다. 진법을 고른 뒤에만 ‘충분히 큰 높이’를 택하므로, 그 높이를 수치로 정하지 않아도 시작점과 이동량에 제한이 없다.
 [여덟 자릿수 단계의 비교](all_bases/notes/rivers/EightScales.md)는 처음의 명시적 하한을 $2^{128}$까지 낮춘다. 주기가 $b/2^{38}$ 이하이면 정밀도 $2^{-20}$, 그보다 길면 $2^{-11}$을 쓴다. [유리수 검산](all_bases/notes/rivers/verify_eight_scales.py)에는 두 선택에 대한 질량 부등식과 셀 오차가 들어 있다.
+[자릿수 단계를 일곱 또는 여덟으로 정하기](all_bases/notes/rivers/SevenOrEight.md)는 $2^{96}\le b<2^{128}$을 채운다. 순환 길이가 $b/2^{24}$ 이하이고 첫 단계 임계 구간의 폭이 $1/32$ 이하일 때만 일곱 단계를 쓴다. [검산](all_bases/notes/rivers/verify_seven_or_eight.py)은 짧은 주기에서의 두 정밀도와 긴 주기에서의 정밀도를 확인한다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
@@ -904,6 +907,7 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 [움직이는 기준 경로에서의 위상 평균](all_bases/notes/comparison/MovingArgument.md)은 첫 단계에서 기준 높이를 고정할 때 생기는 오차를 줄인다. 짧은 순환에서는 한 바퀴씩 평균을 내고, 긴 순환에서는 정수 높이에 머무는 부분과 곡선을 따라가는 부분의 진동을 따로 계산한다. [세제곱근에 가까운 비용 오차](all_bases/notes/comparison/ThirdMargin.md)에서는 이후 단계의 짧은 끝 구간도 비교에 포함해 위 지수 범위를 **임의의 고정된 $0<\gamma<1/3$**으로 넓혔다. 정규화한 오차는 $b^{-\gamma}$, 정수 비용의 오차는 $b^{1-\gamma}+2$ 이하이다. $1/3$ 자체나 특정 시작 진법은 이 추정으로 확정하지 않았다.
 [여덟 번의 반복](all_bases/notes/comparison/EightRotations.md)에서는 한 칸을 내려갈 때 반드시 지나는 시간 경계의 수를 센다. [정수 증서](all_bases/notes/comparison/verify_eight_rotations.py)로 8단계의 폭 $2^{-26}$, 9단계의 폭 $2^{-36}$을 얻었다. [명시적 단계 배분](all_bases/notes/comparison/EffectiveScales.md)은 첫 여섯 단계에서 네 주기마다 오차를 상쇄하고, 그 위에서는 비교할 주기 수를 줄인다. 큰 진법에만 의존하던 오차항을 모두 수치 부등식으로 교체해 [무한한 높이와 실제 합류](all_bases/notes/rivers/EffectiveTail.md)에 연결했다.
 [이동 방향을 이용한 속도 차이](all_bases/notes/comparison/DirectionalDrop.md)는 두 비교 경로의 높이 차이를 한 칸 늘리는 동안 서로 같은 칸을 지나는 시간을 적분한다. [두 속도의 간격에 대한 상대 오차](all_bases/notes/comparison/RelativeWidth.md)에서는 처음부터 좁은 임계 구간이 이후 단계에서도 그 비율만큼 좁아짐을 보인다. 따라서 6단계에서의 남은 폭은 두 속도 간격의 하한인 $\omega$의 $3/2048$ 이하이다.
+[한 칸 전체의 속도 하한](all_bases/notes/comparison/VelocityBounds.md)은 칸의 앞부분과 뒷부분에서 가능한 속도의 차이를 계속 추적한다. [첫 자리 오차의 명시적 상계](all_bases/notes/comparison/FrequencyWeights.md)는 한 바퀴를 다 돌 때와 중간에 멈출 때의 비용을 따로 계산한다. 두 결과는 진법별 라벨 검사를 요구하지 않는다.
 
 [회전 속도 함수의 극한](all_bases/notes/comparison/RotationStep.md)은 부호 구간과 다른 정보를 준다. 모든 두 배 변환 불변분포 $\mu$에 대해 $f_j(s)$는 $s<-\Xi(\mu)$에서 1, $s>-\Xi(\mu)$에서 0으로 수렴한다. 속도 1의 경계 $-\Xi$와 위에서 다룬 부호 구간의 경계 $\Lambda$를 구별해야 한다. [유한 단계에서의 판정](all_bases/notes/comparison/UnitFront.md)은 $\Xi$의 연속성과 한 주기 안에서 엄격하게 한 단위를 전진하는 비교 경로의 존재를 보인다.
 

@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**A [hand proof candidate covers every integer base $b\ge2^{128}$](all_bases/notes/rivers/EightScales.md)**, simultaneously for all nonnegative drifts and all permitted starts. It extends the [first explicit bound](all_bases/notes/rivers/EffectiveTail.md) by using [the width of the first rotation](all_bases/notes/comparison/RelativeWidth.md). The argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
+**A [hand proof candidate covers every integer base $b\ge2^{96}$](all_bases/notes/rivers/SevenOrEight.md)**, simultaneously for all nonnegative drifts and all permitted starts. It extends the [eight-scale argument](all_bases/notes/rivers/EightScales.md) by choosing the precision according to the width at the first rotation. This argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 

@@ -26,11 +26,11 @@ def minorant(grid, numer, denom):
     return evaluate
 
 
-def certify():
+def certify(w=(13*S+71)//72):
     grid = scale_grid()
     assert grid[0] == 0 and grid[-1] == S
     assert all(a < b for a, b in zip(grid, grid[1:]))
-    w = (13*S+71)//72
+    assert 0 < w <= (13*S+71)//72
     # On [0,1] the generic majorant for M_j(r) is 7/6+r.
     numer = [6*S for x in grid]
     denom = [13*S+6*x for x in grid]
