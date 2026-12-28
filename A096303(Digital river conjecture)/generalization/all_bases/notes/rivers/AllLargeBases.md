@@ -1,6 +1,6 @@
 # The generalized digital river criterion for every sufficiently large base
 
-**Status.** Hand proof candidate. Its inputs are mathematical arguments in the linked notes. The bounds on the base are asymptotic. There is no effective cutoff here and no Lean verification of the large-base theorem.
+**Status.** Hand proof candidate. Its inputs are mathematical arguments in the linked notes. The bounds on the base are asymptotic. No numerical cutoff or Lean verification of this theorem is available. [BaseScales](../common/BaseScales.md) quantifies individual restrictions and improves one of them.
 
 Let $b\ge2$ be an integer, write $D=b-1=2^\alpha m$ with $m$ odd, and let $s_b(x)$ denote the sum of the base-$b$ digits of $x$. For each integer $e\ge0$ put
 $$

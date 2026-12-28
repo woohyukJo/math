@@ -47,6 +47,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [PhaseChoices](all_bases/notes/common/PhaseChoices.md) | Sorting several critical coefficients by row repetitions without a separate lag test | [verify_phase_choices](all_bases/notes/common/verify_phase_choices.py) |
 | [RepeatedPassages](all_bases/notes/common/RepeatedPassages.md) | At most the phases preceding a maximal threshold under the exact early exit hypothesis, without a restriction on threshold order | [verify_repeated_passages](all_bases/notes/common/verify_repeated_passages.py) |
 | [LargeBaseReduction](all_bases/notes/common/LargeBaseReduction.md) | Three sufficient routes for a nonzero label and the remaining comparison | — |
+| [BaseScales](all_bases/notes/common/BaseScales.md) | Magnitudes of three base-dependent conditions and a sharper split of the per-period and repetition bounds, without a numerical sufficient cutoff | [rational checks](all_bases/notes/common/verify_base_scales.py) |
 
 ## Rivers in arbitrary bases
 

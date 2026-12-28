@@ -155,7 +155,7 @@ $$
        2(L^{150}/b)^{1-3\sigma}+O(1/T)+o_h(1)
                         \le b^{-1+4\sigma}+o_h(1).
 $$
-After at most $b^{1-6\sigma}$ periods this gives $o_b(\sigma\omega)$ in the limit superior as $h\to\infty$, precluding the first attainment.
+The alternative in [BaseScales, Section 3](../common/BaseScales.md) uses $30\sigma,32\sigma$ in place of $4\sigma,6\sigma$ and gives the same total bound. With the displayed choice, after at most $b^{1-6\sigma}$ periods this gives $o_b(\sigma\omega)$ in the limit superior as $h\to\infty$, precluding the first attainment.
 
 Thus the initial-height allowance $J$ in [FirstUnitCoefficient](FirstUnitCoefficient.md), [RecordLaunches](RecordLaunches.md) and [IntermediateCounts](IntermediateCounts.md) can be replaced by $J'$ in the following sense. For the first note we only require the upper cell exclusion at $C$ and below, by $(\Delta+5)Q$. In the second, (7) uses the same exclusion at the smaller scale and the same fixed integer clock cutoff. In the third we can consequently test the larger threshold $J'B/b$ in the definition of a high record. Formula (3) of IntermediateCounts holds for $K=J'-l-6$ and the correspondingly narrower set of endpoints $[J'B,(d-J')B]$. The physical application for $d=b-3$ uses the wider right-hand entrance range $[P-J'Q-o(P),P+H+o(h)]$ of block 2, by the exclusion just proved at $C+2$. The left-hand entrance is unchanged. For long cycles this gives the order $b(\log\log b/\log b)^{1/3}$ for the number of records charged per exceptional exponent.
 
