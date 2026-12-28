@@ -2,13 +2,13 @@
 
 **2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다.** 임의 진법에서는 모든 강이 하나가 되는 조건과 0번 강의 범위를 증명했다.
 
-**[진법의 자연밀도 1인 집합에서 전체 합류 판정이 성립한다는 손증명 후보](all_bases/notes/rivers/CoefficientSweep.md)를 얻었다.** 충분히 큰 진법에서 주기 $\ell\le c b/\log b$인 모든 비영 라벨은 각각 하나의 합류류를 이룬다. 여기서 $c>0$은 절대상수다. 긴 주기까지 포함해 라벨별로 예측보다 많은 합류류 수는 $O((\ell\log b/b)^2)$ 이하이며, 전체 초과량은 $O((\log b)^2)$ 이하다. [카마이클 함수의 정상 차수](https://math.dartmouth.edu/~carlp/PDF/lambda.pdf#page=2)를 적용하면 거의 모든 진법의 모든 라벨이 위 주기 범위에 들어온다. 이 새 결과는 Lean으로 검증하지 않았다. 진법과 비슷하게 긴 주기, 그리고 큰 진법 정리의 적용 범위가 명시되지 않은 문제가 남아 있다.
+**[충분히 큰 모든 진법의 전체 합류 판정에 대한 손증명 후보](all_bases/notes/rivers/AllLargeBases.md)를 얻었다.** 짧은 순환은 [계수 합산](all_bases/notes/rivers/CoefficientSweep.md)으로 처리한다. 긴 순환은 [두 높이의 결합](all_bases/notes/rivers/NestedHolds.md)으로 실패가 일어날 수 있는 시각을 좁히고, [빠른 비교의 역방향 전이](all_bases/notes/rivers/ReverseFastTransfer.md)로 필요한 실패를 배제한다. 모든 고정 가산량과 시작점에 동시에 적용된다. 적용 가능한 최초의 진법을 지정하지 못했고, 큰 진법 논증은 Lean으로 검증하지 않았다. 임의의 $b\ge2$를 다루는 문제가 남는다.
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
 일반 증명에 참여하려면 2절의 출구 검사와 3절의 밀도 추정을 먼저 읽으면 된다. 4절은 개별 진법에서 마지막 장애를 어떻게 넘었는지, 5절은 어떤 중간 성과를 재사용할 수 있는지 설명한다.
 
-**최근의 큰 진법 환원은 [영문 요약](all_bases/notes/common/LargeBaseReduction.md)에 정리했다.** [마지막 계수를 올리는 방법](#마지막-계수를-올리면-남는-문제)에서는 임계값에서의 초기 통과, 연속 예외 위상의 배제, 허용 높이의 밀도와 시차를 이용하는 조건을 따로 다룬다. 하나의 실제 경로가 단위 속도를 유지하는 것과 모든 큰 초기값이 그 속도를 얻는 것은 다르다. 후자가 성립하지 않더라도 합류를 증명할 수 있는 조건을 함께 조사하고 있다. 이 부분은 손증명 연구이며 모든 진법에 대한 완전증명은 아직 없다.
+[큰 진법 증명의 영문 안내](all_bases/notes/common/LargeBaseReduction.md)는 현재 증명 경로와 앞선 충분조건을 구분한다. 아래의 연구 기록은 각 단계에서 남아 있던 질문도 보존했다. 개별 보조 점화식에 대한 질문이 남아 있어도 큰 진법의 합류 판정은 다른 경로로 해결할 수 있다.
 
 [모든 큰 진법의 합류류 상계](all_bases/notes/rivers/PeriodBound.md)에 대한 손증명 후보를 얻었다. $b-1$의 홀수 부분을 $m$이라 하면 모든 이동량에서 전체 합류류는 $m$개 이하다. [조기 통과표의 동시 성립](all_bases/notes/rivers/DenseTables.md)으로 길이 $\ell$인 순환의 합류류 수를 $\ell$의 약수인 제약 최소 순위 $r_*$ 이하로 제한했다. [기울기가 다른 두 구간을 함께 쓴 상계](all_bases/notes/rivers/TwoSlopes.md)에서 $\epsilon=\exp(-(\log\log b)^{3/2})$이면 $0\le e\le k^{1-\sqrt\epsilon}$일 때 첫 출구도 전체 $m$개 이하다. 계수 구간을 합산한 새 결과는 영원히 서로 만나지 않는 궤도 수의 상계를 개선한다.
 
@@ -16,11 +16,11 @@
 
 [긴 순환을 가진 진법의 수](all_bases/notes/rivers/LongLabels.md)는 주기 조건 하나만으로 처리되지 않는 범위의 크기를 계산한다. 고정된 $c>0$에서 최대 주기가 $c b/\log b$보다 긴 $X$ 이하 진법 수는 $(X/\log X)\exp((2e^{-\gamma/2}+o(1))\log\log X/\sqrt{\log\log\log X})$로 나온다. $\gamma$는 오일러 상수다. 상계에는 고전적 소수 추정만 쓰고, 하계에는 [Kurlberg–Pomerance의 정리 6](https://msp.org/ant/2013/7-4/ant-v7-n4-p08-p.pdf#page=7)과 [데데킨트 제타 함수의 영점 정리](https://math.mit.edu/~drew/erh/)를 적용한다. 실제 반례의 수는 이로부터 하한을 얻지 못한다. [검산](all_bases/notes/rivers/verify_long_labels.py)은 소수 거듭제곱의 중복과 가중치 계산을 확인한다.
 
-지금 남은 문제를 따라가려면 다음 세 결과가 중요하다.
+초기의 큰 진법 환원은 다음 세 결과를 중심으로 전개되었다.
 
 - [첫 단위 속도 계수의 유한 구간](all_bases/notes/comparison/FiniteUnitBracket.md)과 [기록표 확정 절차](all_bases/notes/comparison/TerminalTables.md)는 큰 진법에서 정수 계수 후보를 세 개로 줄이고 그보다 높은 구간에서 위상별 표를 계산한다. 실제 첫 계수의 [하한](all_bases/notes/comparison/UnitTrials.md)은 두 번 이내로 올라가지만 마지막 변경은 미리 알 수 없다.
-- [연속된 합류 배치](all_bases/notes/rivers/PowerPlacements.md)는 같은 조기 통과표를 합칠 수 있는 차수를 길이 $(\log H)^c$ 이상의 연속 구간으로 지정한다. 실제 입구가 전부 이 표에 도달하는 차수가 그 구간에 하나라도 있는지는 미해결이다.
-- [조화수 통과 법칙](all_bases/notes/comparison/UniformHarmonic.md)은 모든 비영 순환에서 예외 궤도의 입구와 중간 위치를 제한한다. [네 위치를 쓰는 격자 추정](all_bases/notes/rivers/UniformGrid.md)은 전환 구간의 입력까지 세어 모든 충분히 큰 높이에서 출구 수를 제어한다. 개별 궤도가 반드시 조기 통과표에 도달한다는 결론까지는 얻지 못했다.
+- [연속된 합류 배치](all_bases/notes/rivers/PowerPlacements.md)는 같은 조기 통과표를 합칠 수 있는 차수를 길이 $(\log H)^c$ 이상의 연속 구간으로 지정한다. 현재 경로에서는 [목표 지정](all_bases/notes/rivers/GrowingTargets.md)으로 새로운 높이 구간 안에 합류 배치를 넣는다.
+- [조화수 통과 법칙](all_bases/notes/comparison/UniformHarmonic.md)은 모든 비영 순환에서 예외 궤도의 입구와 중간 위치를 제한한다. [네 위치를 쓰는 격자 추정](all_bases/notes/rivers/UniformGrid.md)은 전환 구간의 입력까지 세어 모든 충분히 큰 높이에서 출구 수를 제어한다. 현재 경로에서는 긴 순환에 대해 별도로 고른 높이에서 모든 입구의 표 도달을 보인다.
 
 [자리올림을 앞당긴 상계](all_bases/notes/rivers/EarlyCuts.md)는 $0\le e\le k-(b+1)\log_b k-6b$인 모든 경우에 $b^{k-1}$ 미만에서 출발한 궤도들이 $b^k$에서 만드는 첫 출구를 라벨당 $\ell$개, 전체 $m$개 이하로 제한한다. [방문 위치의 상계](all_bases/notes/rivers/QuadraticWindows.md)는 고정한 $e$에서 $X$ 이하의 모든 궤도가 이 개수 안의 지점 중 하나를 $X$ 이후 거리 $O_{b,e}(X^{1-1/b}(\log X)^{1+1/b})$ 안에서 방문함을 보인다.
 
@@ -222,6 +222,10 @@ $$
 **[충분히 큰 모든 홀수 진법](all_bases/notes/rivers/AdjacentDigits.md)** 에서는 모든 가산량에 대해 라벨이 같을 때 그리고 그때에만 합류한다는 손증명 후보다. 충분히 큰 짝수 진법에서도 남는 라벨은 많아야 하나다. 법 $b-1$에서 $1$의 두 배 순환이 $-1$을 포함해야 하고 그 순환에서만 문제가 남는다. 따라서 $b-1$이 법 $8$에서 $7$인 소인수를 갖거나 각각 $3$과 $5$인 소인수를 모두 가지면 이 경우도 없다.
 
 핵심은 음의 안정 순환에서 $D/2$ 바로 아래와 위의 대표를 $l,r_+$라고 할 때 반례라면 $r_+=l+1$이어야 한다는 점이다. [두 칸의 하한](all_bases/notes/comparison/FastBarrier.md)은 첫 빠른 계수의 상한을 $l+2$로 내린다. [마지막 낮은 비트](all_bases/notes/comparison/LastLowBit.md)는 버지스의 문자합 추정과 마지막 두 자리올림을 이용해 어떤 태그에서는 $r_+$ 이하의 빠른 계수로 기한 내 도달이 불가능함을 보인다. [검산](all_bases/notes/comparison/verify_fast_barrier.py)은 점화식과 궤도 산술을 확인한다. 이 결과는 점근적인 손증명 후보이고 전체 진법이나 Lean 검증을 마친 결론은 아니다.
+
+**[빠른 비교의 역방향 전이](all_bases/notes/rivers/ReverseFastTransfer.md)** 로 앞에서 남은 짝수 진법의 긴 순환도 포함한다. 빠른 계수 $g$가 속도 1에 필요한 계수보다 충분히 높으므로 큰 입력은 속도 $b$를 얻지 못해도 음수가 되지 않는다. 따라서 한 시점의 실패값을 더 큰 차수의 한 자리올림 직후에 정확히 지정할 수 있다. 만약 큰 쪽에서 성공하면 원래 경로도 다음 기록을 얻어야 하므로, 실패 하나가 더 큰 차수의 연속 구간 전체로 전파된다. 두 번째부터는 회전량을 지정할 수 있어, 성공 입력이 반드시 있는 위상과 모순된다. [검산](all_bases/notes/rivers/verify_reverse_fast.py)은 지정값, 시계 전환과 위상 순회를 검사한다.
+
+[충분히 큰 모든 진법의 합류 판정](all_bases/notes/rivers/AllLargeBases.md)은 이 논증을 실제 경로로 돌려놓는다. 짧은 순환에 계수 합산을 쓰고, 긴 순환의 실패 경로가 반드시 위의 빠른 성공 궤도 중 하나를 지난다는 것을 이용한다. 앞서 얻은 문자합 추정과 홀수 진법 판정은 별도 경로로 남긴다. 여전히 모든 $b\ge2$의 판정을 위해서는 진법의 하한을 없애거나 그 아래를 다루는 공통 논증이 필요하다.
 
 이 방법은 공차 $D$인 여러 이동량과 여러 행을 동시에 다룬다. 한 행의 폭을 $P$라 하고 이동량을 $PZ-C$라 쓰면, 행 번호가 법 $Z$에서 같고 출발 시각을 보정한 위상이 같은 점들은 정해진 시각에 합친다. 행 번호의 나머지나 이동량을 바꾸어도 마지막에 **각자의 원점을 뺀 값**을 비교할 수 있다. 서로 다른 원점을 뺀 결과가 같다는 사실만으로 실제 합류를 결론지을 수는 없다. [정수 검산](all_bases/notes/rivers/verify_delayed_remainder.py)은 같은 마지막 갱신식이 나오는지 확인한다.
 

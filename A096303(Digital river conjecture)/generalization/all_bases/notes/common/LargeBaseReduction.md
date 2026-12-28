@@ -1,8 +1,15 @@
-# The large-base reduction and what remains open
+# The large-base criterion and the earlier reductions
 
-Take $D=b-1=2^\alpha m$ with $m$ odd. Fix an external drift $e\ge0$ and a nonzero doubling cycle $\mathcal R$ of $x+e\bmod m$, of length $\ell$. The goal is one meeting class under $T_e(x)=x+s_b(x)+e$, allowing different step counts. This note connects hand arguments for sufficiently large $b$. The general conjecture is open. In particular an unspecified lower cutoff on $b$ would still leave a range of bases to cover even after the large-base problem is solved.
+Take $D=b-1=2^\alpha m$ with $m$ odd. Fix an external drift $e\ge0$ and a doubling cycle $\mathcal R$ of $x+e\bmod m$ of length $\ell$. The goal is one meeting class under $T_e(x)=x+s_b(x)+e$, allowing different step counts. The [current proof candidate](../rivers/AllLargeBases.md) handles all sufficiently large integer bases. A numerical lower cutoff and a treatment of every remaining base are still missing.
 
-**Current hand proof candidate.** [CoefficientSweep](../rivers/CoefficientSweep.md) gives $N_e(\mathcal R)-1\ll(\ell\log b/b)^2$ and hence one meeting class for $\ell\le c b/\log b$ with some absolute $c>0$. This includes every bounded period once the base is sufficiently large. Summing gives at most $O((\log b)^2)$ classes in excess of the number of labels. The full criterion follows on a density-one set of bases by the normal order of the Carmichael function. Large orders of two modulo the odd part of $b-1$ remain possible. No Lean check of this argument is claimed.
+### The current long-period argument
+
+1. [NestedHolds](../rivers/NestedHolds.md) uses both widths in [PositiveWraps](../rivers/PositiveWraps.md). Choose an interval of heights where almost every tested block in a failing path would supply an ordinary comparison just below a power. [FastReduction](../rivers/FastReduction.md) gives the two observations and the table placement.
+2. Such an observation would force a large unsuccessful input at the first coefficient $g$ for speed $b$. The stabilized records of [FastRecords](../comparison/FastRecords.md) guarantee at least one source of successful inputs on an orbit encountered by the failed path.
+3. [ThreeCrossings](../rivers/ThreeCrossings.md), using only its larger digit here, and [FastTransfer](../rivers/FastTransfer.md) give an exact translation at clock one after a larger cut. [ReverseFastTransfer](../rivers/ReverseFastTransfer.md) uses positivity at speed one to reverse this transfer for a prescribed failed input at $g$. A whole interval of failures would follow. The next orders may be chosen in a prescribed progression, so repetition contradicts the source of successful inputs.
+4. [AllLargeBases](../rivers/AllLargeBases.md) combines this with the shorter-period argument and the zero label. The implication is a hand argument. The sections below describe estimates and alternative reductions developed before this step.
+
+**Short periods and an earlier density theorem.** [CoefficientSweep](../rivers/CoefficientSweep.md) gives $N_e(\mathcal R)-1\ll(\ell\log b/b)^2$ and hence one meeting class for $\ell\le c b/\log b$ with some absolute $c>0$. This includes every bounded period once the base is sufficiently large. Summing gives at most $O((\log b)^2)$ classes in excess of the number of labels. The full criterion follows on a density-one set of bases by the normal order of the Carmichael function. Large orders of two modulo the odd part of $b-1$ remain possible. No Lean check of this argument is claimed.
 
 ### How the finite comparison enters
 
