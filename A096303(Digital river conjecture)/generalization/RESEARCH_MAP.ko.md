@@ -262,6 +262,8 @@ $$
 
 [진법 $2^{38}$부터의 두 경로](all_bases/notes/rivers/VariationComparison.md)는 $\ell\le b/2048$이면 [한 바퀴 길이의 구간을 움직여](all_bases/notes/comparison/SlidingAverage.md) 자릿수 경로 전체를 비교한다. $\ell>b/2048$이면 [기울기의 총변동](all_bases/notes/comparison/VariationAverage.md)을 이용해 경로가 정수 시각을 지날 때마다 같은 오차를 더하는 일을 피한다. [검산](all_bases/notes/rivers/verify_variation_comparison.py)은 두 범위가 만나는 지점과 임의 높이의 올림 뒤에 다시 전진하기 위한 여유를 포함한다.
 
+[회전 궤도마다 다른 입구 폭](all_bases/notes/rivers/OrbitWidth.md)을 쓰면 한 블록의 끝과 다음 블록의 시작에서 같은 궤도를 비교할 수 있다. 첫 단위 속도 계수 $a_i$를 끝까지 남겨 두면 $(a_i-c_i)+(C-a_i)=C-c_i$로 소거된다. 이에 따라 두 번째 가중치 부등식의 허용 지수는 극한에서 약 $0.4812$에서 $0.6931$까지 커진다. 첫 번째 부등식에서는 빠른 계수를 $C$와 비교해야 한다.
+
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
 [출구 자릿수와 시각을 함께 자르는 방법](all_bases/notes/rivers/NestedCuts.md)은 대표점 목록을 $\ell(b^L+1)$개까지 허용하는 대신, 이를 모두 피한 **같은 한 궤도**에 대해 $L\le h^{1/4}/8$자리까지 중첩된 제한을 얻는다. 마지막 깊이의 첫 $j$자리만 남긴 수를 $A_j$라 하면 $s_b(A_j)$가 검사할 시각을 정한다. 시각과 깊이의 접두부를 함께 빼면 원래와 정확히 같은 비용의 점화식이 나온다. [6절](all_bases/notes/rivers/NestedCuts.md#6-reading-the-terminal-digits-one-unit-at-a-time)은 검사 시각의 깊이만으로 마지막 자릿값을 큰 것부터 한 단위씩 읽는 규칙을 준다. 대표점 수가 늘어나므로 이 결과로 합류류 수가 줄었다고 결론짓지는 않는다.
