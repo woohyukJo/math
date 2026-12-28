@@ -148,6 +148,9 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [DeepPassage](all_bases/notes/comparison/DeepPassage.md) | A finite descent of weighted clock intervals gives the upper estimate at all orders beyond an explicit threshold | [arithmetic](all_bases/notes/comparison/verify_mesh_passage.py) |
 | [MeshPassage](all_bases/notes/comparison/MeshPassage.md) | Sparse spatial shifts cover the remaining orders down to 23. A hit projects to a short witness with the same tag | [checks](all_bases/notes/comparison/verify_mesh_passage.py) |
 | [MeshTracking](all_bases/notes/comparison/MeshTracking.md) | One additional unit gives the lower passage after any actual fast hit for every base from 128 | [checks and reverse words](all_bases/notes/comparison/verify_mesh_passage.py) |
+| [NextFastTable](all_bases/notes/comparison/NextFastTable.md) | A single fast record per tag one unit above the threshold, under a residue test | [checks](all_bases/notes/rivers/verify_wrap_windows.py) |
+| [WrapWindows](all_bases/notes/rivers/WrapWindows.md) | Count the failure cost across spatial digits for one prescribed final phase | [checks](all_bases/notes/rivers/verify_wrap_windows.py) |
+| [FixedFastTransfer](all_bases/notes/rivers/FixedFastTransfer.md) | Reverse a failed fast input from base 1024 under explicit hypotheses, giving a meeting criterion without lead restrictions | [checks](all_bases/notes/rivers/verify_wrap_windows.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
