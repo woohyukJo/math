@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{38}$의 합류 판정](all_bases/notes/rivers/VariationComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 임의의 비영 라벨 하나를 잡고 순환 길이 $\ell$에 따라 두 논증을 적용한다. 수치 부등식은 유리수로 검산했다. 일반 진법 논증은 Lean 검증 전이며 최소 하한은 알려지지 않았다.
+**[모든 정수 진법 $b\ge2^{36}$의 합류 판정](all_bases/notes/rivers/OrbitComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{36}\le b<2^{38}$에서는 순환 길이 $\ell$을 $b/1024$와 비교해 사용할 논증을 고른다. 개별 라벨은 열거하지 않는다. 수치 부등식을 검산했으며 일반 진법 논증은 Lean 검증 전이다.
+
+[이전 하한 $2^{38}$](all_bases/notes/rivers/VariationComparison.md)은 비교 구간 양 끝의 오차를 한 번씩만 계산한다.
 
 [이전 하한 $2^{42}$](all_bases/notes/rivers/TaperedComparison.md)은 임계 구간이 좁으면 한 단계 일찍 멈추고, 넓으면 연속된 두 폭의 비율로 속도 차이를 보장한다.
 
@@ -28,7 +30,7 @@
 
 [이전 하한 $2^{128}$](all_bases/notes/rivers/EightScales.md)은 주기가 짧을 때 한 바퀴의 평균을 직접 쓰고 길 때는 [빠른 계수와 보통 계수 사이의 간격](all_bases/notes/comparison/RelativeWidth.md)이 넓다는 사실을 쓴다.
 
-[처음 명시한 $b\ge2^{256}$의 하한](all_bases/notes/rivers/EffectiveTail.md)은 [여덟 번 반복한 극한 연산](all_bases/notes/comparison/EightRotations.md)의 오차를 정수로 검산하고 [단계별 정수 비교](all_bases/notes/comparison/EffectiveScales.md)에 필요한 주기 수를 배분해 얻었다. [고정 진법에서의 환원](all_bases/notes/rivers/SingleCost.md)만으로 얻는 $2^{36}$은 별도의 조건부 경계다. 새 증명은 처음 정한 하한 아래의 $2^{128}\le b<2^{256}$까지 포함한다.
+[처음 명시한 $b\ge2^{256}$의 하한](all_bases/notes/rivers/EffectiveTail.md)은 [여덟 번 반복한 극한 연산](all_bases/notes/comparison/EightRotations.md)의 오차를 정수로 검산하고 [단계별 정수 비교](all_bases/notes/comparison/EffectiveScales.md)에 필요한 주기 수를 배분해 얻었다. [고정 진법에서의 환원](all_bases/notes/rivers/SingleCost.md)만으로 얻는 $2^{36}$은 별도의 조건부 경계다. 아래의 새 입구 폭 논증에서 같은 하한을 별도 가정 없이 다룬다.
 
 일반 증명에 참여하려면 2절의 출구 검사와 3절의 밀도 추정을 먼저 읽으면 된다. 4절은 개별 진법에서 마지막 장애를 어떻게 넘었는지, 5절은 어떤 중간 성과를 재사용할 수 있는지 설명한다.
 
@@ -263,6 +265,8 @@ $$
 [진법 $2^{38}$부터의 두 경로](all_bases/notes/rivers/VariationComparison.md)는 $\ell\le b/2048$이면 [한 바퀴 길이의 구간을 움직여](all_bases/notes/comparison/SlidingAverage.md) 자릿수 경로 전체를 비교한다. $\ell>b/2048$이면 [기울기의 총변동](all_bases/notes/comparison/VariationAverage.md)을 이용해 경로가 정수 시각을 지날 때마다 같은 오차를 더하는 일을 피한다. [검산](all_bases/notes/rivers/verify_variation_comparison.py)은 두 범위가 만나는 지점과 임의 높이의 올림 뒤에 다시 전진하기 위한 여유를 포함한다.
 
 [회전 궤도마다 다른 입구 폭](all_bases/notes/rivers/OrbitWidth.md)을 쓰면 한 블록의 끝과 다음 블록의 시작에서 같은 궤도를 비교할 수 있다. 첫 단위 속도 계수 $a_i$를 끝까지 남겨 두면 $(a_i-c_i)+(C-a_i)=C-c_i$로 소거된다. 이에 따라 두 번째 가중치 부등식의 허용 지수는 극한에서 약 $0.4812$에서 $0.6931$까지 커진다. 첫 번째 부등식에서는 빠른 계수를 $C$와 비교해야 한다.
+
+[하한 $2^{36}$의 증명](all_bases/notes/rivers/OrbitComparison.md)은 이 소거를 사용해 [두 가중치 부등식](all_bases/notes/rivers/verify_orbit_comparison.py)을 함께 확인한다. 과거의 조건부 하한과 숫자는 같지만, 여기서는 필요한 조기 통과와 높이 상계를 각각 유도한다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
