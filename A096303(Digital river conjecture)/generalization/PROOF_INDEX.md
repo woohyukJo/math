@@ -515,10 +515,14 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [DigitScales](all_bases/notes/comparison/DigitScales.md) | Transferring integer comparisons to successive fixed scales, including signed starts | [verify_digit_scales](all_bases/notes/comparison/verify_digit_scales.py) |
 | [AllDepthThreshold](all_bases/notes/comparison/AllDepthThreshold.md) | One asymptotic passage or boundedness criterion for all heights and all cycles | [verify_digit_scales](all_bases/notes/comparison/verify_digit_scales.py) |
 | [RotationMargins](all_bases/notes/comparison/RotationMargins.md) | Signed speed bounds and a finite error estimate for sampling a doubling cycle | — |
+| [LinearMargins](all_bases/notes/comparison/LinearMargins.md) | At distance $r$ from the two limiting sign boundaries, the speed is at least $r/(512\cdot 2^j)$ in magnitude at every iterate | [checks](all_bases/notes/comparison/verify_linear_margins.py) |
 | [ScaleError](all_bases/notes/comparison/ScaleError.md) | Error propagation through a growing number of comparison scales | — |
 | [ShrinkingMargin](all_bases/notes/comparison/ShrinkingMargin.md) | A radix-dependent cost margin with class-count and meeting-window consequences | — |
 | [DescentTime](all_bases/notes/comparison/DescentTime.md) | How the time to descend one strip bounds the next threshold interval | [verify_rotation_contraction](all_bases/notes/comparison/verify_rotation_contraction.py) |
 | [FasterMargin](all_bases/notes/comparison/FasterMargin.md) | A smaller normalized error at all depths using fewer scales | — |
+| [UnitDrop](all_bases/notes/comparison/UnitDrop.md) | A quantitative decrease of the iterated velocity on every parameter interval a little longer than one | [checks](all_bases/notes/comparison/verify_unit_drop.py) |
+| [FourPeriods](all_bases/notes/comparison/FourPeriods.md) | An inequality on four complete periods gives a comparison independent of duration | [checks](all_bases/notes/comparison/verify_four_periods.py) |
+| **[PowerMargin](all_bases/notes/comparison/PowerMargin.md)** | A normalized cost margin $b^{-\alpha}$ at all orders for any fixed $0<\alpha<1/6$, uniformly over all cycles in sufficiently large bases | [checks](all_bases/notes/comparison/verify_power_margin.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |
