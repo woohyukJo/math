@@ -201,6 +201,8 @@ $$
 
 [네 단위 위에서의 생존](all_bases/notes/comparison/FourUnitSurvival.md)은 $b\ge128$에서 위상 순서를 지킨 상계의 성장 임계값을 $a_0$라 할 때, $a_0+4$ 이상에서 모든 충분히 큰 출발이 양수로 남고 속도의 하극한도 양수임을 보인다. [검산](all_bases/notes/comparison/verify_four_unit_survival.py)은 서로 다른 시각·위치의 자리올림과 추적 폭을 검사한다. 따라서 앞 정리의 $g\ge\lceil b/3\rceil$ 대신 $g-c\ge4$로 충분하다. 이 결과만으로 속도 1의 마감까지 보장되지는 않는다.
 
+[상대 오차가 있는 추적](all_bases/notes/comparison/FractionalTracking.md)은 유한한 높이의 근접 도달을 더 큰 모든 높이에서 유계 오차의 도달로 바꾼다. [빠른 속도의 유한 판정](all_bases/notes/comparison/FastTrialGap.md)은 $b\ge128$에서 각 회전 궤도의 첫 계수 $g_i$를 연속한 다섯 정수 안에 놓으며, $g_{i-1}\le g_i+5$를 준다. [속도 1의 판정](all_bases/notes/comparison/UnitMesh.md)은 식 (1)의 가중치 조건과 속도 1 직선의 존재 아래 같은 폭을 얻는다. 두 판정은 종료 범위가 명시된 이론적 결과다. [검산](all_bases/notes/comparison/verify_fractional_tracking.py)은 지수와 좌표 변환을 확인하며, 그 거대한 높이 전부를 열거하지 않는다.
+
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
 [출구 자릿수와 시각을 함께 자르는 방법](all_bases/notes/rivers/NestedCuts.md)은 대표점 목록을 $\ell(b^L+1)$개까지 허용하는 대신, 이를 모두 피한 **같은 한 궤도**에 대해 $L\le h^{1/4}/8$자리까지 중첩된 제한을 얻는다. 마지막 깊이의 첫 $j$자리만 남긴 수를 $A_j$라 하면 $s_b(A_j)$가 검사할 시각을 정한다. 시각과 깊이의 접두부를 함께 빼면 원래와 정확히 같은 비용의 점화식이 나온다. [6절](all_bases/notes/rivers/NestedCuts.md#6-reading-the-terminal-digits-one-unit-at-a-time)은 검사 시각의 깊이만으로 마지막 자릿값을 큰 것부터 한 단위씩 읽는 규칙을 준다. 대표점 수가 늘어나므로 이 결과로 합류류 수가 줄었다고 결론짓지는 않는다.
