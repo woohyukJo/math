@@ -5,15 +5,20 @@ from verify_eight_rotations import scale_grid, minorant, S
 from verify_velocity_bounds import positive_counts, drop_counts, S as T
 
 
-def descent(w, depth, cap_order, extra=Q(1, 500)):
+def descent(w, depth, cap_order, extra=Q(1, 500), *,
+            contraction=Q(1, 2), initial=Q(13, 6)):
+    # Each caller proves its own contraction and bound 1+M(x) <= initial+x.
+    def initial_ratio(x):
+        return initial.denominator*S, initial.numerator*S+initial.denominator*x
+
     grid = scale_grid()
-    numer = [6*S for _ in grid]
-    denom = [13*S+6*x for x in grid]
+    numer = [initial_ratio(x)[0] for x in grid]
+    denom = [initial_ratio(x)[1] for x in grid]
     bounds, cap = [w], None
     for j in range(1, depth):
         low = minorant(grid, numer, denom)
         floor = low(w)
-        new = min((w+1)//2, w-floor)
+        new = min(-(-w*contraction//1), w-floor)
         z, count = S, 0
         # low uses the old cell table, kept unchanged throughout this loop.
         ns, ds = numer.copy(), denom.copy()
@@ -21,7 +26,7 @@ def descent(w, depth, cap_order, extra=Q(1, 500)):
             while low(z) > floor+2048+grid[i] and count < 100000:
                 z = low(z)
                 count += 1
-            ns[i], ds[i] = 6*S, 13*S+6*grid[i]
+            ns[i], ds[i] = initial_ratio(grid[i])
             if count*ds[i] > (count+1)*ns[i]:
                 ns[i], ds[i] = count, count+1
         numer, denom = ns, ds

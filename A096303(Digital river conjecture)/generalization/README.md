@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**A [hand proof candidate covers every integer base $b\ge2^{48}$](all_bases/notes/rivers/TransportComparison.md)**, simultaneously for all nonnegative drifts and all permitted starts. An [exact change of cost between scales](all_bases/notes/comparison/TransportCost.md) and [averaging over arcs of the reference path](all_bases/notes/comparison/SlopeAverage.md) extend the [previous bound](all_bases/notes/rivers/CentralComparison.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
+**A [hand proof candidate covers every integer base $b\ge2^{42}$](all_bases/notes/rivers/TaperedComparison.md)** for all nonnegative drifts and all permitted starts. It combines [profiles retaining the higher digits](all_bases/notes/comparison/DigitProfile.md) with [a phase average along moving paths](all_bases/notes/comparison/TaperedAverage.md). A ratio of consecutive threshold widths determines when one more comparison is effective. The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
 A [separate hand argument for short cycles](all_bases/notes/rivers/ShortProfiles.md) applies from $b=2^{28}$ to every label whose period is at most $b/2^{20}$. The condition is on the period of the chosen label. It suffices for the full criterion at a base when it holds for the order of two modulo the odd part of $b-1$.
 

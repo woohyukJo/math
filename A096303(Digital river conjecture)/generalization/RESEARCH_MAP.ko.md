@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{48}$의 합류 판정](all_bases/notes/rivers/TransportComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 임의의 비영 라벨 하나에 대해 순환 길이와 첫 단계의 임계 구간 폭으로 비교 차수를 정한다. 어느 경우에도 라벨의 목록은 필요하지 않다. 부등식은 유리수로 검산했고 전체 논증은 Lean 검증 전이다. 최소 하한은 알려지지 않았다.
+**[모든 정수 진법 $b\ge2^{42}$의 합류 판정](all_bases/notes/rivers/TaperedComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 순환 길이에 따라 두 논증을 쓴다. 어느 쪽도 비영 라벨을 열거할 필요가 없다. 수치 부등식은 유리수로 검산했다. 전체 논증은 Lean 검증 전이며 최소 하한은 알려지지 않았다.
+
+[이전 하한 $2^{48}$](all_bases/notes/rivers/TransportComparison.md)은 한 자리 아래의 비용이 어떻게 변하는지 정확히 추적하고, 높이가 충분히 올라오면 더 큰 증가량을 적용한다.
 
 **[순환 길이 $\ell\le b/2^{20}$인 라벨은 $b\ge2^{28}$에서 합류한다는 손증명 후보](all_bases/notes/rivers/ShortProfiles.md)도 얻었다.** [여러 자릿수를 동시에 유지한 경로](all_bases/notes/comparison/DigitProfile.md)는 자릿수 경계에 맞춘 구간의 양 끝 중 하나에서 최솟값을 갖는다. 시작 구간에서 두 칸을 얻으면 시간과 높이를 옮겨 끝까지 유지할 수 있다. [정수 점화식과의 비교](all_bases/notes/comparison/ProfileTransfer.md)는 첫 자리의 위상만 평균한다. 길이 조건은 라벨마다 적용되며 이 하한 위의 모든 진법을 무조건 포함하지는 않는다.
 
@@ -253,6 +255,8 @@ $$
 [자리 사이에서 정확히 이어지는 비용](all_bases/notes/comparison/TransportCost.md)은 $H=(\delta+t-X)/(b-1)$을 사용한다. 한 자리를 내려가면 비용이 정확히 $H+\{t\}-X+m$이 된다. 이 양이 정해진 쪽에 머무는 한 주기 수를 미리 제한할 필요가 없고, 속도가 0인 구간을 한꺼번에 통과시킬 수 있다.
 
 [기울기 방향을 이용한 위상 평균](all_bases/notes/comparison/SlopeAverage.md)은 기준 경로의 방향이 정해진 구간에서 두 시간 주파수 중 한 부호만 작아질 수 있다는 점을 쓴다. [비용 변환을 쓴 합류 논증](all_bases/notes/rivers/TransportComparison.md)은 이 추정과 위의 항등식을 결합해 $2^{48}\le b<2^{56}$을 채운다. 처음에는 매우 작은 증가량을 보장하고, 높이가 0.001에 이르면 더 큰 증가량으로 바꿔 올림 뒤의 복구를 앞당긴다. [검산 코드](all_bases/notes/rivers/verify_transport_comparison.py)는 라벨과 진법을 열거하지 않고 실수 구간의 양 끝에서 필요한 부등식을 검사한다.
+
+[새 위상 평균](all_bases/notes/comparison/TaperedAverage.md)은 위상 증가량이 0 근처에 오는 항에 삼각형 가중치를 주고, 시간과 높이의 변화에서 얻는 속도 차이를 따로 적분한다. [전체 합류 판정](all_bases/notes/rivers/TaperedComparison.md)에서 짧은 순환은 여러 자리의 경로를 동시에 쓰고, 긴 순환은 네 번째 임계 구간 폭 $d_4$에 따라 갈린다. $d_4\le0.00025$이면 거기서 멈춘다. 더 크면 $d_4/d_3$이 속도 차이의 하한이 되므로 비교를 한 번 더 진행한다. [검산](all_bases/notes/rivers/verify_tapered_comparison.py)은 각 구간의 양 끝을 사용한다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
