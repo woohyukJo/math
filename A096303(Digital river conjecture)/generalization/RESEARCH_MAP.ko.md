@@ -829,6 +829,8 @@ $m$을 $b-1$의 홀수 부분이라 하면 충분히 큰 모든 $b$에서 전체
 
 [마지막 미달 전의 기록](all_bases/notes/comparison/TerminalLaunches.md)에 쓰면 더 직접적인 제약이 생긴다. $c+1$에서 $dQ$ 시점의 끝값이 $(d-2)Q$ 이하면 그 앞의 높은 기록 중 어떤 것도 미달량 $Q/b$ 근방에 있을 수 없다. 또 차수 $n\asymp N$을 길이가 $\log N$보다 빠르게 자라는 구간에서 고를 때, 비율이 0으로 가는 차수만 제하면 **조기 도달과 모든 $Mn$ 이하 미달**이 동시에 배제된다. 여기서 $M$은 임의로 고정한다. 이 결론은 첫 번째 예외 경로 전체에 적용되며 초선형 미달들과 별도의 빠른 경로는 여전히 남는다. [검산](all_bases/notes/comparison/verify_power_lift.py)은 자리올림, 접두부, 시계 전환과 미달 해제식을 확인한다.
 
+[임계 계수의 연속 성공 구간](all_bases/notes/comparison/MiddleLaunches.md)에서는 [지수 구간](all_bases/notes/rivers/ExponentBands.md)의 각 $r$에 대해 $P=b^r$, $Q=P/b$로 둔다. 첫 단위 속도 계수 $c$에서 $2Q+B_0$부터 임의의 고정 배수 $A_*KQ$까지는 같은 위상의 **모든** 시작값이 시계 $P$에서 만나 단위 속도로 이어진다. 긴 순환에서는 위쪽 끝을 $(\beta-\epsilon)(1-\log_b(c-a_0+2))P$까지 높일 수 있다. 마지막 $Q$번은 부호를 계산하는 차수 $r$을 유지한 채 시계 길이만 줄인다. 따라서 $[2Q+B_0,P)$에서 실패하려면 $P$에 아주 일찍 도달하고 $P-Q$ 시점에도 큰 초과량이 남아야 한다. [검산](all_bases/notes/comparison/verify_middle_launches.py)은 접두부와 두 종류의 시계 및 위상 변환을 확인한다.
+
 [속도 임계값 위의 부호 점화식](all_bases/notes/comparison/SignedFront.md)은 $\Xi<a/b<1+\Xi$의 양 끝에서 고정된 여유가 있으면 마감 시각의 미달량이 유계임을 보인다. 아래쪽에서는 한 위상마다 하나의 미달값, 중간에서는 두 상태 계산, 위쪽에서는 한 위상마다 하나의 이른 기록을 얻는다. 구간 사이에 남긴 좁은 범위는 기록을 분류하지 않아도 지나갈 수 있다.
 
 [정수 점화식으로의 전달](all_bases/notes/comparison/DigitScales.md)과 [전 높이 비교 정리](all_bases/notes/comparison/AllDepthThreshold.md)는 다음 순서로 양화한다. 먼저 $\epsilon>0$을 고정한다. 충분히 큰 모든 $b$와 그 안의 모든 두 배 순환에 대해, $|\delta|\le2b$에서 $\delta/b\le\Lambda(\mu_b)-\epsilon$이면 명시된 시작 조건 아래 모든 $d b^n$에 그 시각까지 도달한다. $1\le d<b$이고 $n$에는 상한이 없다. 반대쪽 $\delta/b\ge\Lambda(\mu_b)+\epsilon$에서는 작은 입력으로부터의 높이가 유계이고, 큰 입력에도 다항식 상계가 있다. 높은 올림에서 직전의 후퇴량을 먼저 제어하므로, 고정된 자릿수에서 얻은 극한을 무한히 반복한다고 가정하지 않는다.
