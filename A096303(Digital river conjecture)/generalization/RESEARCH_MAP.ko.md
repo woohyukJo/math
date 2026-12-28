@@ -12,6 +12,8 @@
 
 **[모든 정수 진법 $b\ge2^{48}$의 합류 판정](all_bases/notes/rivers/TransportComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 임의의 비영 라벨 하나에 대해 순환 길이와 첫 단계의 임계 구간 폭으로 비교 차수를 정한다. 어느 경우에도 라벨의 목록은 필요하지 않다. 부등식은 유리수로 검산했고 전체 논증은 Lean 검증 전이다. 최소 하한은 알려지지 않았다.
 
+**[순환 길이 $\ell\le b/2^{20}$인 라벨은 $b\ge2^{28}$에서 합류한다는 손증명 후보](all_bases/notes/rivers/ShortProfiles.md)도 얻었다.** [여러 자릿수를 동시에 유지한 경로](all_bases/notes/comparison/DigitProfile.md)는 자릿수 경계에 맞춘 구간의 양 끝 중 하나에서 최솟값을 갖는다. 시작 구간에서 두 칸을 얻으면 시간과 높이를 옮겨 끝까지 유지할 수 있다. [정수 점화식과의 비교](all_bases/notes/comparison/ProfileTransfer.md)는 첫 자리의 위상만 평균한다. 길이 조건은 라벨마다 적용되며 이 하한 위의 모든 진법을 무조건 포함하지는 않는다.
+
 [이전 하한 $2^{56}$](all_bases/notes/rivers/CentralComparison.md)은 [마지막에 필요한 비용 구간](all_bases/notes/comparison/CentralCosts.md)을 좁히고 [움직이는 경로의 위상 평균](all_bases/notes/comparison/MovingFrequency.md)을 직접 계산한다.
 
 [이전 하한 $2^{64}$](all_bases/notes/rivers/IntegratedComparison.md)은 시각마다 [두 비교 경로의 속도 차이를 적분](all_bases/notes/comparison/IntegratedDrop.md)하고, [주파수마다 다른 반복 주기](all_bases/notes/comparison/FoldedWeights.md)를 이용한다.

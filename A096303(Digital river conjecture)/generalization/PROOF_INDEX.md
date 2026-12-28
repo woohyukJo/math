@@ -181,6 +181,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | **[IntegratedComparison](all_bases/notes/rivers/IntegratedComparison.md)** | Hand proof candidate covering every integer radix $b\ge2^{64}$ with absolute bounds on the period counts and velocity integrals | [checks](all_bases/notes/rivers/verify_integrated_comparison.py) |
 | [CentralComparison](all_bases/notes/rivers/CentralComparison.md) | Hand proof candidate covering every integer radix $b\ge2^{56}$ by restricting the final velocity estimate to the central costs | [checks](all_bases/notes/rivers/verify_central_comparison.py) |
 | **[TransportComparison](all_bases/notes/rivers/TransportComparison.md)** | Hand proof candidate for all $b\ge2^{48}$ using exact cost transport and two successive lower gains | [checks](all_bases/notes/rivers/verify_transport_comparison.py) |
+| [ShortProfiles](all_bases/notes/rivers/ShortProfiles.md) | Every label of period at most $b/2^{20}$ from $b=2^{28}$ by a single comparison retaining all higher digits | [checks](all_bases/notes/rivers/verify_short_profiles.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
@@ -550,6 +551,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [MovingFrequency](all_bases/notes/comparison/MovingFrequency.md) | A finite error $9000/\sqrt b$ for a reference with piecewise monotone derivative and a specified one-sided argument allowance | [checks](all_bases/notes/comparison/verify_moving_frequency.py) |
 | [TransportCost](all_bases/notes/comparison/TransportCost.md) | Exact change of the effective cost, period bounds without a time cutoff, and integration across a zero interval | [algebra and bounds](all_bases/notes/comparison/verify_transport_cost.py) |
 | [SlopeAverage](all_bases/notes/comparison/SlopeAverage.md) | Phase averages on arcs with fixed slope direction and a bound on the first fast coefficient | [checks](all_bases/notes/comparison/verify_slope_average.py) |
+| [DigitProfile](all_bases/notes/comparison/DigitProfile.md) | Returns on a finite sum of fractional parts, endpoint minima, and a translation that retains the initial advance | [bounds](all_bases/notes/comparison/verify_digit_profile.py) |
+| [ProfileTransfer](all_bases/notes/comparison/ProfileTransfer.md) | Simultaneous integer comparison for all retained digits with only one phase averaging error | [checks](all_bases/notes/comparison/verify_profile_transfer.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

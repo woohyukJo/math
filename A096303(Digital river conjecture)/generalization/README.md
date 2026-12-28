@@ -2,6 +2,8 @@
 
 **A [hand proof candidate covers every integer base $b\ge2^{48}$](all_bases/notes/rivers/TransportComparison.md)**, simultaneously for all nonnegative drifts and all permitted starts. An [exact change of cost between scales](all_bases/notes/comparison/TransportCost.md) and [averaging over arcs of the reference path](all_bases/notes/comparison/SlopeAverage.md) extend the [previous bound](all_bases/notes/rivers/CentralComparison.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
+A [separate hand argument for short cycles](all_bases/notes/rivers/ShortProfiles.md) applies from $b=2^{28}$ to every label whose period is at most $b/2^{20}$. The condition is on the period of the chosen label. It suffices for the full criterion at a base when it holds for the order of two modulo the odd part of $b-1$.
+
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 
 Preprints on Zenodo: [bases $2^\alpha+1$](https://doi.org/10.5281/zenodo.25529970) · [bases 4, 6, 7 and 8](https://doi.org/10.5281/zenodo.25530759) · [base ten](https://doi.org/10.5281/zenodo.25549638) · [base two](https://doi.org/10.5281/zenodo.25450294)
