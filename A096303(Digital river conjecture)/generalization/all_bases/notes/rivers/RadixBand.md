@@ -1,6 +1,6 @@
 # A common exit and a phase test over a band of bases
 
-**Status.** Hand proof candidate with finite integer certificates. It uses an orbit-dependent width in the proof of [VariableHeights](VariableHeights.md). Together with the earlier tests this proves the meeting criterion on 730 of the 742 nonzero labels for $128\le b\le256$. The remaining twelve labels are listed below. No computation of a finite initial segment of a physical river is used to infer its infinite behavior.
+**Status.** Hand proof candidate with finite integer certificates. It uses an orbit-dependent width in the proof of [VariableHeights](VariableHeights.md). Together with the earlier tests this proves the meeting criterion on 730 of the 742 nonzero labels for $128\le b\le256$. The remaining twelve labels are listed below and treated in [FullBand](FullBand.md). No computation of a finite initial segment of a physical river is used to infer its infinite behavior.
 
 Write $D=b-1=2^\alpha m$ with $m$ odd. Use $T_e(x)=x+s_b(x)+e$ for fixed $e\ge0$, $x\ge0$, $x+e>0$. The label of a start is the doubling cycle of $x+e\bmod m$. Representatives and tests below refer to the **negative** stable lift modulo $D$, with representatives divisible by $2^\alpha$.
 

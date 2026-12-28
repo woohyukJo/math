@@ -49,7 +49,7 @@ def window(b, n, g, lower, C):
     return (u+delta+4 <= b and r**(-u)+r**(b-delta) < 1+r*r)
 
 
-def run(ordered, unit, phase):
+def run(ordered, unit, phase, details=None):
     f = {}
     for line in ordered.read_text(encoding="ascii").splitlines():
         b, y, l, loose, g, *_ = map(int, line.split())
@@ -85,9 +85,12 @@ def run(ordered, unit, phase):
     lengths = Counter()
     bases = set()
     for line in completed.stdout.splitlines():
-        b, y, l, G, n, horizon = map(int, line.split())
+        b, y, l, G, n, horizon, *floor = map(int, line.split())
         lf, G0, g, low, high, C = tests.pop((b, y))
         assert l == lf and G == G0 and 1 <= n <= G and 0 <= horizon < b*b
+        assert len(floor) == G
+        if details is not None:
+            details[b, y] = (l, G, g, low, high, C, n, floor)
         lengths[n] += 1
         if not window(b, n, g, low, C):
             left.append((b, y, low, C, g, n))

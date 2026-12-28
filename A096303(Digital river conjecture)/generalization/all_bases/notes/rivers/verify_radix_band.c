@@ -114,7 +114,14 @@ int main(void) {
     }
     /* One full successful lap would force every repetition. */
     if(best>=G && best<2*G)best=G-1;
-    printf("%d %d %d %d %d %d\n",b,least,period,G,best+1,hor);
+    printf("%d %d %d %d %d %d",b,least,period,G,best+1,hor);
+    /* First coefficient still possible at each index, or zero. */
+    for(int i=0;i<G;i++){
+        int a=floor_a[i];
+        while(a<=ceiling_a[i]&&!pass(i,a,hor)&&!pass(i,a+1,hor))++a;
+        printf(" %d",a>ceiling_a[i]?0:a);
+    }
+    printf("\n");
     fflush(0);
  }
  return 0;
