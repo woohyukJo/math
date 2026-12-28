@@ -547,6 +547,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [FoldedWeights](all_bases/notes/comparison/FoldedWeights.md) | Using the shorter period of a Fourier frequency cancels its common-divisor loss in the time average | [checks](all_bases/notes/comparison/verify_folded_weights.py) |
 | [CentralCosts](all_bases/notes/comparison/CentralCosts.md) | Sharper one-period descent and the velocity gap on the restricted cost interval needed at the last scale | [integer bounds](all_bases/notes/comparison/verify_central_costs.py) |
 | [MovingFrequency](all_bases/notes/comparison/MovingFrequency.md) | A finite error $9000/\sqrt b$ for a reference with piecewise monotone derivative and a specified one-sided argument allowance | [checks](all_bases/notes/comparison/verify_moving_frequency.py) |
+| [TransportCost](all_bases/notes/comparison/TransportCost.md) | Exact change of the effective cost, period bounds without a time cutoff, and integration across a zero interval | [algebra and bounds](all_bases/notes/comparison/verify_transport_cost.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

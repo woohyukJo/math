@@ -246,6 +246,8 @@ $$
 [속도 차이의 적분을 이용한 합류 판정](all_bases/notes/rivers/IntegratedComparison.md)은 $2^{64}\le b<2^{80}$을 처리한다. 순환 하나를 임의로 잡고 길이와 처음 폭에 따라 계수를 고른다. [공통 격자 확인](all_bases/notes/rivers/verify_integrated_comparison.py)의 일곱 줄은 수치 부등식에 필요한 공통 범위를 다룬다. 개별 진법이나 라벨을 나열하지 않는다.
 [마지막 비교를 필요한 구간에 제한하기](all_bases/notes/rivers/CentralComparison.md)는 $2^{56}\le b<2^{64}$을 채운다. 긴 순환의 첫 자리는 위치를 고정하지 않고 움직이는 경로를 직접 쓴다. [계수와 오차 검산](all_bases/notes/rivers/verify_central_comparison.py)은 일반 비교와 음수에서 올라오는 직선 구간을 분리한다.
 
+[자리 사이에서 정확히 이어지는 비용](all_bases/notes/comparison/TransportCost.md)은 $H=(\delta+t-X)/(b-1)$을 사용한다. 한 자리를 내려가면 비용이 정확히 $H+\{t\}-X+m$이 된다. 이 양이 정해진 쪽에 머무는 한 주기 수를 미리 제한할 필요가 없고, 속도가 0인 구간을 한꺼번에 통과시킬 수 있다. 이 보조정리만으로는 진법의 하한이 바뀌지 않는다.
+
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
 [출구 자릿수와 시각을 함께 자르는 방법](all_bases/notes/rivers/NestedCuts.md)은 대표점 목록을 $\ell(b^L+1)$개까지 허용하는 대신, 이를 모두 피한 **같은 한 궤도**에 대해 $L\le h^{1/4}/8$자리까지 중첩된 제한을 얻는다. 마지막 깊이의 첫 $j$자리만 남긴 수를 $A_j$라 하면 $s_b(A_j)$가 검사할 시각을 정한다. 시각과 깊이의 접두부를 함께 빼면 원래와 정확히 같은 비용의 점화식이 나온다. [6절](all_bases/notes/rivers/NestedCuts.md#6-reading-the-terminal-digits-one-unit-at-a-time)은 검사 시각의 깊이만으로 마지막 자릿값을 큰 것부터 한 단위씩 읽는 규칙을 준다. 대표점 수가 늘어나므로 이 결과로 합류류 수가 줄었다고 결론짓지는 않는다.
