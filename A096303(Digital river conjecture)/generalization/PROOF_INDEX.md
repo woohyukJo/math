@@ -162,6 +162,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [EarlyRelease](all_bases/notes/rivers/EarlyRelease.md) | Exclude the earlier hold alternative through a three-unit gap in a specified coefficient band | [checks](all_bases/notes/rivers/verify_early_release.py) |
 | [LastReset](all_bases/notes/comparison/LastReset.md) | Bound the number of terminal states while varying the reset height at a fixed order | [checks](all_bases/notes/rivers/verify_last_reset.py) |
 | [VariableHeights](all_bases/notes/rivers/VariableHeights.md) | Exclude a whole range of earlier holds with one preceding fast test and a shared width and length inequality | [checks](all_bases/notes/rivers/verify_last_reset.py) |
+| [BackwardPhases](all_bases/notes/rivers/BackwardPhases.md) | Reverse the last input phases and eliminate all label exceptions to BinaryReturns under its coefficient and passage hypotheses | [case generation](all_bases/notes/rivers/verify_backward_phases.py), [finite inverse test](all_bases/notes/rivers/verify_backward_phases.c) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 
