@@ -306,8 +306,12 @@ $$
 [시계의 정수 경계를 세는 방법](all_bases/notes/comparison/SeamVariation.md)은 구간 길이와 정수 경계의 수를 각각 추적한다. 경계마다 받는 이득과 그때만 발생하는 오차를 같은 횟수에 맞춘다. [검산](all_bases/notes/comparison/verify_seam_variation.py)은 새 상계를 비용 구간 전체에서 확인한다.
 [주파수별 오차를 줄인 계산](all_bases/notes/comparison/ClippedFrequencies.md)은 합을 변형할 때 쓰는 함수가 일정해지는 구간을 만들어 그 안의 변화량 비용을 없앤다. 위상 주기가 약분될 때 가능한 격자 간격도 제한했다. [정수 합](all_bases/notes/comparison/clipped_frequencies.c)과 [유리수 검산](all_bases/notes/comparison/verify_clipped_frequencies.py)은 진법을 열거하지 않고 기울기와 격자 간격의 연속 범위를 덮는다.
 
+[블록별 제곱합](all_bases/notes/comparison/BlockSpectrum.md)은 각 주파수에서 일어날 수 있는 최악의 오차를 동시에 더할 때 생기는 손실을 줄인다. 같은 시간 나머지에 속하는 표본을 먼저 묶고, 별도로 두 배 순환이 만드는 곱셈 잉여류 전체의 제곱합을 쓴다. 전자는 공명에 가까운 주파수의 개수 대신 그 제곱근만 지불하게 한다. 후자는 평균을 낸 함수가 일정 비율 이상 감소함을 보여 시간 이동 없이 누적 오차를 상쇄한다. 산술 텐서 기하학에서 공유 인덱스를 유지하는 방식을 참고했고, 실제 부등식은 유한 푸리에 변환의 직교성과 코시–슈바르츠로 증명했다. [유리수 검산](all_bases/notes/comparison/verify_block_spectrum.py)에서 $1/\sqrt b$의 계수는 $P<2$일 때 $76$에서 $36$으로, $2\le P\le3.01$일 때 $77.5$에서 $52.2$로 줄었다.
+
 [하한 $2^{27}$의 손증명 후보](all_bases/notes/rivers/OneCrossing.md)에서는 짧은 순환의 출발 조건을 한 칸 전진으로 줄였다. 복귀 경로가 끝나기 조금 전 너무 낮아지면 마지막에 반드시 음수가 되므로, 시간 이동 후에도 한 칸 위에 작은 높이가 남는다. [검산](all_bases/notes/rivers/verify_one_crossing.py)은 짧은 순환 10개 구간과 긴 순환 7개 구간의 조건을 다룬다.
 [하한 $2^{26}$의 손증명 후보](all_bases/notes/rivers/SignedEntrance.md)는 첫 시각부터 음의 높이를 허용하는 비교 경로를 쓴다. 실제 궤도가 처음부터 정해진 시간 안에 음수가 되는 경우는 공통 진입 정리에서 이미 허용한다. 이 점을 이용해 맨 아랫자리의 별도 출발 논증을 생략했다. 첫 복귀의 손실 $1-q_1$도 $1/16$ 미만으로 줄였다. [검산](all_bases/notes/rivers/verify_signed_entrance.py)은 직접 비교 18개, 주파수 비교 14개, 위상 정렬 6개의 매개변수 구간을 확인한다.
+
+[긴 주기에서의 합류](all_bases/notes/rivers/BlockEntrance.md)는 새 제곱합 부등식을 첫 회전에 적용한다. $P=b/\ell<2$이면 $b\ge2^{24}$에서, $P\le3.01$이면 $b\ge2^{25}$에서 해당 라벨의 모든 궤도가 합류한다. [다섯 구간의 검산](all_bases/notes/rivers/verify_block_entrance.py)에서 진입 조건의 좌변 상계는 최대 $0.906446$, 우변 하계는 $0.9328$이다. 주기가 더 짧은 라벨에 이 계산을 그대로 적용할 수는 없다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
