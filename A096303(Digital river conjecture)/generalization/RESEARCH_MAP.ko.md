@@ -1,6 +1,8 @@
 # 일반 디지털 강 연구 지도
 
-**2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다.** 임의 진법에서는 모든 강이 하나가 되는 조건과 0번 강의 범위를 증명했다.
+**[모든 정수 진법 $b\ge128$에서 합류의 필요충분조건을 얻었다.](all_bases/notes/rivers/From128.md)** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 시작값과 고정된 음이 아닌 정수 $e$의 크기에는 제한이 없다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 유한 검증을 포함한 손증명 후보이며, 일반 논증의 Lean 형식화는 아직 없다.
+
+2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다. 현재 전 진법 정리에서 더 다룰 범위는 11부터 127까지의 일부 비영 라벨이다.
 
 **[11부터 31까지의 작은 진법](all_bases/notes/rivers/FiveSteps.md)** 중 11, 13, 17, 20, 21, 23~27, 29, 31진법에서 전체 판정을 얻었다. 17진법은 0번 라벨만 있다. 이 구간의 비영 라벨 38개 중 25개에서 임계 계수를 정확히 정하고, 속도 $b$의 첫 계수가 그보다 5 이상 크다는 사실을 쓴다. Lean 검증 전인 손증명 후보다.
 
@@ -8,7 +10,7 @@
 
 **[128부터 256까지 모든 진법의 합류 판정](all_bases/notes/rivers/FullBand.md)은 유한 검증을 포함한 손증명 후보다.** 이 구간의 영 아닌 라벨 742개를 [첫 단계](all_bases/notes/rivers/RadixBand.md)에서 730개, [추가 논증](all_bases/notes/rivers/FullBand.md)에서 12개 처리했다. 각 라벨의 결론은 모든 허용 시작값과 고정 이동량에 적용된다. Lean 형식화는 하지 않았다.
 
-**[257부터 32,767까지의 손증명 후보](all_bases/notes/rivers/MatchedRows.md)가 이 구간을 잇는다.** 영 아닌 두 배 순환 1,064,950개 가운데 77,021개는 짧은 주기 정리로 처리했다. [공통 검사](all_bases/notes/rivers/WordEntrance.md)로 987,393개를 처리하고, 남은 536개에는 [개별 매개변수](all_bases/notes/rivers/row_prices.txt)를 썼다. 이에 따라 128부터 32,767까지 모든 진법을 포괄한다.
+**[257부터 65,535까지](all_bases/notes/rivers/MatchedRows.md)** 영 아닌 두 배 순환은 2,810,092개다. 159,192개는 [짧은 주기 정리](all_bases/notes/rivers/ShortPeriodBand.md)로 처리하고, 2,650,333개는 [공통 검사](all_bases/notes/rivers/WordEntrance.md)를 통과했다. 남은 567개에는 [개별 매개변수](all_bases/notes/rivers/row_prices.txt)를 썼다. 마지막 구간인 32,768부터 65,535까지는 추가 증서 31건이 모두 통과했다. 전체 4,032개 분할에서 빠지거나 중복된 경우가 없는지 별도로 대조했다.
 
 [두 유한 비교](all_bases/notes/rivers/RowBarriers.md)의 상계에서는 먼저 $b^4$에서 귀납을 시작해 다시 허용하는 높이를 $4(b-1)$까지 낮춘다. 하계에서는 순방향으로 한 칸을 얻어야 하는 구간과 역방향으로 음수가 되지 않으면 충분한 구간을 분리한다. 가운데 행들은 높이 범위가 유지된다는 별도 검사를 통과할 때만 건너뛴다. 258진법과 456진법의 한 순환씩은 역방향에서 남는 결손의 상한을 직접 순방향 시작값으로 넘긴다. [통합 검사](all_bases/notes/rivers/verify_matched_rows.py)에 `--grid`를 붙이면 전수 분류와 목록의 일치까지 확인한다.
 
@@ -18,7 +20,7 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge 2^{16}=65\,536$의 합류 판정](all_bases/notes/rivers/LightLaunch.md)에 대한 유한 검산을 포함한 증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $e$는 임의의 고정된 음이 아닌 정수다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 일반 진법 논증은 Lean 검증 전이다.
+**[$2^{16}=65\,536$ 이상](all_bases/notes/rivers/LightLaunch.md)**에서는 위상 분포와 각 위상이 나타나는 순서를 함께 추정한다. 이 결과가 무한히 큰 진법까지 담당하고, 위의 두 유한 구간이 시작 진법을 128까지 낮춘다.
 
 [하한 $2^{16}$](all_bases/notes/rivers/LightLaunch.md)에서는 두 방향의 오차를 따로 추정한다. 느린 쪽의 비교에는 한 방향, 빠른 쪽에는 반대 방향의 오차가 들어가므로 합류 조건에는 두 오차의 합만 남는다. [위상 계산](all_bases/notes/comparison/DirectionalGrid.md)에서 남은 경우 중 96개는 첫 귀환의 적분을 정확히 계산한다.
 
@@ -281,7 +283,7 @@ $$
 
 [궤도별로 입구의 폭을 달리한 결과](all_bases/notes/rivers/RadixBand.md)는 $128\le b\le256$의 129개 진법 가운데 120개에서 모든 라벨의 합류를 준다. 나머지 9개 진법에서 이 조건을 통과하지 못한 라벨은 12개다. [위상 검사](all_bases/notes/rivers/verify_radix_band.c)와 [가중치 검사](all_bases/notes/rivers/verify_radix_band.py)를 결합한 손증명 후보이며, 256을 넘는 모든 진법에 대한 결론은 별개다.
 
-[128부터 256까지의 전 범위](all_bases/notes/rivers/FullBand.md)에서는 좋은 궤도에서 늦게 경계를 넘으면 다음 입구의 폭을 두 칸 더 줄일 수 있다. 이 사실을 연속 실패 구간의 첫 블록에 적용하고 두 가중치를 구간마다 비교하면 앞의 12개 라벨이 모두 처리된다. 따라서 이 129개 진법은 모든 시작값과 드리프트에서 합류 판정의 손증명 후보가 있다. [통합 검증](all_bases/notes/rivers/verify_full_band.py)은 앞의 세 프로그램을 이용하며, Lean 형식화와 257 이상 전체의 명시적 증명은 별개다.
+[128부터 256까지의 전 범위](all_bases/notes/rivers/FullBand.md)에서는 좋은 궤도에서 늦게 경계를 넘으면 다음 입구의 폭을 두 칸 더 줄일 수 있다. 이 사실을 연속 실패 구간의 첫 블록에 적용하고 두 가중치를 구간마다 비교하면 앞의 12개 라벨이 모두 처리된다. 따라서 이 129개 진법은 모든 시작값과 드리프트에서 합류 판정의 손증명 후보가 있다. [통합 검증](all_bases/notes/rivers/verify_full_band.py)은 앞의 세 프로그램을 이용하며, 더 큰 진법은 [별도의 구간별 논증](all_bases/notes/rivers/From128.md)이 담당한다.
 
 [두 자리 시계 이동으로 위상을 덮는 증명](all_bases/notes/rivers/PhaseCover.md)은 $j+r\le K$인 $jb+r$칸만큼 출발 시각을 옮겨 한 증인을 여러 위상에서 쓴다. 같은 나머지를 빼고 나면 실제 덮이는 위상 수가 정해진다. [탐색](all_bases/notes/rivers/search_phase_cover.c)에서 제안한 계수와 덮개를 [독립 검증기](all_bases/notes/rivers/replay_phase_cover.c)로 확인한다. 128∼256에서 742개 중 709개는 이 방법으로 인증하고 33개는 종전 탐색을 거쳐 통합 검증한다. [실행 스크립트](all_bases/notes/rivers/verify_phase_cover.py)의 34개 큰 진법 표본에서는 297개 라벨이 통과했다. 표본 사이의 진법은 이 결과에 포함되지 않는다. 전체 위상을 한 번씩 훑으면 상한 $T$까지 대략 $T^4/6$번의 갱신이 필요하다.
 

@@ -10,7 +10,7 @@ from tempfile import TemporaryDirectory
 from verify_row_scan import BANDS, build, costs, scan
 
 HERE = Path(__file__).resolve().parent
-COVERED = tuple(i for i in BANDS if i <= 14)
+COVERED = tuple(BANDS)
 
 
 def groups(b, ell):

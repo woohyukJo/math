@@ -1,8 +1,8 @@
-# The meeting criterion from base 257 through base 32767
+# The meeting criterion from base 257 through base 65535
 
 **Status.** Hand proof candidate with integer certificates. The first pass is [WordEntrance](WordEntrance.md). Here we prove the result for the cases left by that pass. The finite tests concern comparison trajectories. The proof for arbitrarily large inputs uses the comparison theorems cited there. No Lean verification of this interval is claimed.
 
-**Theorem.** Let $257\le b<32768$, let $m_0$ be the odd part of $b-1$, and put $T_e(x)=x+s_b(x)+e$ for any fixed integer $e\ge0$. For $x,y\ge0$ with $x+e,y+e>0$,
+**Theorem.** Let $257\le b<65536$, let $m_0$ be the odd part of $b-1$, and put $T_e(x)=x+s_b(x)+e$ for any fixed integer $e\ge0$. For $x,y\ge0$ with $x+e,y+e>0$,
 $$
  \boxed{\quad(\exists i,j\ge0)\ T_e^i(x)=T_e^j(y)
       \quad\Longleftrightarrow\quad
@@ -79,9 +79,10 @@ The two additional checks here are used only for $257\le b\le1024$. [The potenti
 | 4096–8191 | 94,224 | 10,276 | 83,937 | 11 |
 | 8192–16383 | 251,458 | 20,527 | 230,922 | 9 |
 | 16384–32767 | 662,830 | 41,096 | 621,716 | 18 |
-| **Total** | **1,064,950** | **77,021** | **987,393** | **536** |
+| 32768–65535 | 1,745,142 | 82,171 | 1,662,940 | 31 |
+| **Total** | **2,810,092** | **159,192** | **2,650,333** | **567** |
 
-The first pass and period counts are verified by [verify_row_scan.py](verify_row_scan.py). For the last column the driver checks equality of the list of triples $(b,d_0,\ell)$ with the cases left by the split. Of the 536 additional labels, 264 use an ordered potential, 89 require the additional inverse test, and two use the separate lower test. These counts can overlap. On each remaining label WordEntrance applies with the certified parameters. Together with the first pass this proves the theorem. $\square$
+The first pass and period counts are verified by [verify_row_scan.py](verify_row_scan.py). For the last column the driver checks equality of the list of triples $(b,d_0,\ell)$ with the cases left by the split. Of the 567 additional labels, 264 use an ordered potential, 89 require the additional inverse test, and two use the separate lower test. These counts can overlap. On each remaining label WordEntrance applies with the certified parameters. Together with the first pass this proves the theorem. $\square$
 
 Run the [driver](verify_matched_rows.py) from this directory with Python 3.10 or later and a C11 compiler. The full check is the longer command.
 
