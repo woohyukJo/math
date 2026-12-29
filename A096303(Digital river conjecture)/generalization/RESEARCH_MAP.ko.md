@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{25}$의 합류 판정](all_bases/notes/rivers/ThreeDigits.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{25}\le b<2^{26}$에서 두 배 순환의 길이를 $\ell$, $P=b/\ell$이라 둔다. $P\le3.01$과 $P\ge48$의 기존 결과 사이를 세 자릿수 비교로 이었다. 일반 진법 논증은 Lean 검증 전이다.
+**[모든 정수 진법 $b\ge 2^{24}=16\,777\,216$의 합류 판정](all_bases/notes/rivers/UniformEntrance.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $e$는 임의의 고정된 음이 아닌 정수다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 일반 진법 논증은 Lean 검증 전이다.
+
+[이전 하한 $2^{25}$](all_bases/notes/rivers/ThreeDigits.md)에서는 두 배 순환의 길이를 $\ell$, $P=b/\ell$이라 할 때 $P\le3.01$과 $P\ge48$ 사이를 세 자릿수 비교로 이었다.
 
 [이전 하한 $2^{26}$](all_bases/notes/rivers/SignedEntrance.md)은 첫 출발에서 음의 높이까지 비교하고 조화수로 진입 조건을 추정한다.
 
@@ -332,6 +334,10 @@ $$
 **검산 정정.** 처음 공개한 주파수 합산 코드가 소수의 배수를 제외하는 조건을 반대로 적용했다. 이를 고쳐 [1,365개 조건 조합](all_bases/notes/comparison/jump_spectrum.c)을 직접 대조하고 326종을 다시 계산했다. $P$가 $[10,12),[12,16),[16,20),[40,48)$인 네 구간에서는 오차 상계를 각각 $54.1,53.7,53.9,53.3$으로 올렸다. 새 값으로도 합류 부등식 44개가 모두 성립한다.
 
 [곱셈 잉여류의 제곱합](all_bases/notes/comparison/CosetEnergy.md)은 위상 분모 $m$의 소인수가 많을 때도 주파수 오차가 한꺼번에 커질 수 없음을 보인다. 큰 가우스 합이 가능한 주파수의 배수 조건을 반영하면 처음 $N$개 주파수의 에너지는 $Nm/\ell^2$ 이하다. 시간 주파수를 고정한 명제다. [수치 상계](all_bases/notes/comparison/verify_coset_energy.py)에서는 $b\ge2^{24}$, $P\le40$일 때 위상 평균의 오차를 $0.019597$ 이하로, 한 비용 구간의 보정 계수를 $1.274$ 미만으로 줄였다. 이 두 상계만으로 그 범위의 합류가 따라오지는 않는다.
+
+[하한 $2^{24}$의 증명](all_bases/notes/rivers/UniformEntrance.md)은 주기 비율 $P=b/\ell$에 따라 세 가지 논증을 잇는다. $P<2$는 이전 [긴 주기 증명](all_bases/notes/rivers/BlockEntrance.md)을 쓴다. $2\le P<48$에서는 [기울기의 변화와 진동을 함께 추정](all_bases/notes/comparison/CoherentSpectrum.md)한다. 적분의 두 항을 합친 다음 절댓값을 취하고, 평균에서 벗어나는 부분은 제곱합으로 제어한다. [기울기와 간격을 덮는 정수 계산](all_bases/notes/comparison/CoherentGrid.md)은 승수 3개에 대해 각각 홀수 약수 416개를 검사한다. [첫 하강 이후 남은 시간](all_bases/notes/comparison/FirstDrop.md)을 써서 단위 이동의 속도 차이를 $1/3$ 이상으로 키웠고 [진입 조건 60개](all_bases/notes/rivers/verify_uniform_entrance.py)가 성립한다.
+
+[$P\ge48$의 비교](all_bases/notes/rivers/MatchedRange.md)에서는 주기가 더 짧아질 때 [정수 점프 상계에 두 지수](all_bases/notes/comparison/TwoExponents.md)를 적용한다. 첫 회전 폭이 크면 그 폭에서, 작으면 이진 전개에서 1 직전의 0이 나타나는 빈도에서 필요한 여유를 얻는다. [시계 정렬 9개와 직접 비교 38개](all_bases/notes/rivers/verify_matched_range.py)로 이 범위를 덮는다.
 
 [주기 10 이하의 합류](all_bases/notes/rivers/ShortPeriodBand.md)는 모든 $b\ge2048$에서 성립하는 손증명 후보다. 위상별 귀환 중 가장 큰 매개변수를 택하고 한쪽에서만 시간 이동을 적용한다. [검산](all_bases/notes/rivers/verify_short_period_band.py)에서 224개 순환과 33개 진법 구간의 유효한 조합은 6,752개였다. $2048\le b<2^{26}$에서 각 순환의 기약분모가 $b-1$을 나누는 횟수를 합하면 168,328,781쌍이다. 주기가 긴 라벨은 이 계산에 포함하지 않았다.
 
