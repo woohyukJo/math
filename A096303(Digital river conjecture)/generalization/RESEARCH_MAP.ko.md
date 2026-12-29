@@ -2,6 +2,10 @@
 
 **2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다.** 임의 진법에서는 모든 강이 하나가 되는 조건과 0번 강의 범위를 증명했다.
 
+**[11부터 31까지의 작은 진법](all_bases/notes/rivers/FiveSteps.md)** 중 11, 13, 17, 20, 21, 23~27, 29, 31진법에서 전체 판정을 얻었다. 17진법은 0번 라벨만 있다. 이 구간의 비영 라벨 38개 중 25개에서 임계 계수를 정확히 정하고, 속도 $b$의 첫 계수가 그보다 5 이상 크다는 사실을 쓴다. Lean 검증 전인 손증명 후보다.
+
+[공간 블록 위의 가중치](all_bases/notes/comparison/BlockPotentials.md)를 계산할 때 시계 한 행 동안 높은 자리의 비용이 같다는 제약을 유지한다. [높은 올림에서의 회복](all_bases/notes/rivers/ShortCarry.md)에는 같은 계수에서 아래쪽 비교를 유지하다가, 실제 궤도가 더 높은 자리의 경계를 먼저 넘어서면 잠시 비교를 중지하고 그 경계에 시계가 도달한 뒤 $b$걸음 안에 다시 붙이는 방법을 쓴다. [검사기](all_bases/notes/rivers/verify_short_carry.py)는 두 방향의 가중치와 높이 부등식, 마지막 시간 조건을 함께 검사한다.
+
 **[128부터 256까지 모든 진법의 합류 판정](all_bases/notes/rivers/FullBand.md)은 유한 검증을 포함한 손증명 후보다.** 이 구간의 영 아닌 라벨 742개를 [첫 단계](all_bases/notes/rivers/RadixBand.md)에서 730개, [추가 논증](all_bases/notes/rivers/FullBand.md)에서 12개 처리했다. 각 라벨의 결론은 모든 허용 시작값과 고정 이동량에 적용된다. Lean 형식화는 하지 않았다.
 
 **[257부터 32,767까지의 손증명 후보](all_bases/notes/rivers/MatchedRows.md)가 이 구간을 잇는다.** 영 아닌 두 배 순환 1,064,950개 가운데 77,021개는 짧은 주기 정리로 처리했다. [공통 검사](all_bases/notes/rivers/WordEntrance.md)로 987,393개를 처리하고, 남은 536개에는 [개별 매개변수](all_bases/notes/rivers/row_prices.txt)를 썼다. 이에 따라 128부터 32,767까지 모든 진법을 포괄한다.
