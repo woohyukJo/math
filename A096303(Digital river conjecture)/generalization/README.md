@@ -1,8 +1,8 @@
 # Generalized digital rivers
 
-**A [proof candidate covers every integer base $b\ge2^{22}=4\,194\,304$](all_bases/notes/rivers/AllPeriods22.md)** for all nonnegative drifts and all permitted starts. The [ordered phase estimates](all_bases/notes/comparison/CyclicBlocks.md) and [integer checks](all_bases/notes/comparison/BlockGrid.md) extend the [previous threshold of $2^{23}$](all_bases/notes/rivers/AllPeriods23.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
+**A [proof candidate covers every integer base $b\ge2^{18}=262\,144$](all_bases/notes/rivers/ThreeLevels.md)** for all nonnegative drifts and all permitted starts. It extends the [previous threshold of $2^{22}$](all_bases/notes/rivers/AllPeriods22.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
-The [reduced denominator argument](all_bases/notes/rivers/ReducedDenominators.md) covers the smaller denominators in the new interval. For the remaining cases the proof separates the phase periods $\ell$ at $b/56$, $b/320$ and $b/1200$.
+[One moving-argument estimate](all_bases/notes/comparison/PathBounds.md) bounds the displacement and the first fast coefficient. The [finite calculation](all_bases/notes/comparison/OrderedGrid.md) uses the least eligible radix for each reduced denominator and keeps consecutive periods together when a single period gives too large an error.
 
 For smaller bases, [cycles of length at most ten](all_bases/notes/rivers/ShortPeriodBand.md) are covered from $b=2048$.
 
