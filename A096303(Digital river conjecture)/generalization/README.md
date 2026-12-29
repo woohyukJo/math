@@ -1,10 +1,10 @@
 # Generalized digital rivers
 
-**A [hand proof candidate covers every integer base $b\ge3\cdot2^{22}=12\,582\,912$](all_bases/notes/rivers/ThreeQuarters.md)** for all nonnegative drifts and all permitted starts. It extends the [bound of $2^{24}$](all_bases/notes/rivers/UniformEntrance.md) using [orbit-dependent weights](all_bases/notes/rivers/OrbitWeights.md), [a moving-cost estimate](all_bases/notes/comparison/PrimitiveSpectrum.md) and [a joint bound on width and cost](all_bases/notes/rivers/CoupledRange.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
+**A [proof candidate covers every integer base $b\ge2^{23}=8\,388\,608$](all_bases/notes/rivers/AllPeriods23.md)** for all nonnegative drifts and all permitted starts. It extends the [previous threshold of $3\cdot2^{22}$](all_bases/notes/rivers/ThreeQuarters.md) by [combining spatial Fourier coefficients on doubling orbits](all_bases/notes/comparison/PhaseEnergy.md). The [finite calculation](all_bases/notes/comparison/PhaseGrid.md) treats 995,957 bases in the new interval. The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
-For odd $b\ge2^{23}$ and for $b\equiv1\bmod4$ from $2^{22}$, [the reduced denominator argument](all_bases/notes/rivers/ReducedDenominators.md) covers all labels.
+The [reduced denominator argument](all_bases/notes/rivers/ReducedDenominators.md) also covers all labels when $b\equiv1\bmod4$ and $b\ge2^{22}$.
 
-For smaller bases, [cycles of length at most ten](all_bases/notes/rivers/ShortPeriodBand.md) are covered from $b=2048$. A second [hand argument for $\ell\le b/40$ or $\ell\ge b/3$](all_bases/notes/rivers/OuterPeriods.md) applies from $2^{23}$ and allows the period $\ell$ to grow with the radix.
+For smaller bases, [cycles of length at most ten](all_bases/notes/rivers/ShortPeriodBand.md) are covered from $b=2048$. The [outer period estimates](all_bases/notes/rivers/OuterPeriods.md) for $\ell\le b/40$ or $\ell\ge b/3$ are part of the proof from $2^{23}$.
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 
