@@ -4,7 +4,7 @@
 
 Let $b\ge22$, $D=b-1=2^\alpha m$ with $m$ odd. Use $T_e(x)=x+s_b(x)+e$ on nonnegative integers with $x+e>0$, for any fixed integer $e\ge0$. On a nonzero label take the negative stable lift of the cycle of $x+e\bmod m$. Write $d_0$ for its least positive representative modulo $D$, $d_i$ for the representatives in doubling order, and $\ell$ for their period.
 
-**Theorem.** On each cycle in [the list](orbit_windows.txt), two permitted starts meet if and only if their shifted residues are in the same doubling cycle modulo $m$. The iteration counts may differ. Together with [FiveSteps](FiveSteps.md) this proves the criterion on 305 of the 325 nonzero labels in bases 11 through 111.
+**Theorem.** On each cycle in [the list](orbit_windows.txt), two permitted starts meet if and only if their shifted residues are in the same doubling cycle modulo $m$. The iteration counts may differ. Together with [FiveSteps](FiveSteps.md) this proves the criterion on 308 of the 325 nonzero labels in bases 11 through 111.
 
 Necessity is reduction modulo $m$. The proof of sufficiency below uses [LaunchRectangles](LaunchRectangles.md) and the following refinement of the finite tests of [ShortCarry](ShortCarry.md).
 
@@ -76,6 +76,26 @@ For every power in the pivot proof of ShortCarry the removed clock length is a m
 
 The early set has at most eight new members per clock, so $8T$ storage slots suffice. In [the C test](orbit_words.c) the function `early_images` performs these updates, and `peak_floor` returns 2 if this alternative was used. The parameters need no additional fields.
 
+### A return over one more digit
+
+One can let the exact trajectories in the preceding test run longer. Use $a=A-1\le1$ again, set $H=7D$, $V=8D$, and test the upper word at $a-1$ for $M$ clocks with these two ceilings. It must return to at most $H$. This gives the upper word bound through $a-1$ with return to $V$ also at all smaller coefficients. Indeed at a decrease $\eta<D$ translate the height down by $\eta$ as in ShortCarry. At a decrease of at least $D$, use $F(x)\le V+D$ on $[0,V]$. To see this, in the last row the digit sum is at most $D$, and on earlier rows the maximum of $F$ is at most $7b-1+D+6$.
+
+Now use $a$ on a word of length $B=bM$. In the first $M$ clocks repeat the exact early image test with $H,V$ in place of $6D,7D$. Allow exact images below $2M$, while the common bound for later entries must stay below $M$ and return to at most $H$ at clock $M$. Continue each remaining exact state above $H$ at that clock by
+$
+                x(t+1)=F(x(t))+a-s_b(t),\qquad M\le t<B .
+$
+Require it to reach at most $H$ by $B$ without reaching $2B$. A nonnegative state returning to $[0,H]$ anywhere after the first $M$ clocks is covered for the rest of the word. In fact on each later word of length $M$ the coefficient after removing the clock prefix is at most $a-1$. The same argument covers every fresh entry at a later clock. These tests are performed for the entire group, so removals by multiples of $M$ are permitted. They prove a peak below $2B$ and return to $V$ on the long word at all coefficients through $a$.
+
+Here are the sizes for the changed pivot induction. For an entry bound $X\le b^7/4$ use $Y=b^7$. There is no crossing in the first $B$ clocks since $X+BH<Y$. Every later crossing supplies excess at most $H$. The clock prefix pays for the spatial unit, so the long word comparison prevents excess $Y$ and the peak is below $2Y$.
+
+For $X>b^7/4$ put $v=\max(18,1+\lceil\log_b(2X)\rceil)$, $Y=b^v$, $X'=vD+1<X$. Take $m=7$ if $X'\le b^7/4$, otherwise use the formula for $v$ at $X'$. With $j=2m+1$ we have
+$
+                       X+(b^j+1)X'<Y,\qquad 2b^m<Y .
+$
+For $m=7$ use $j=15$ and $v\ge18$. In the other case $v>50$ and $b^j\le\max(b^{37},4b^5(X')^2)$. The first inequality follows at 50 using $X\le Y/2$ and the ratio decreases thereafter for the remaining summand. As before, bound the excess over $Y$ on successive blocks of $b^j$ clocks by induction at $X'$. In the last $2b^m$ inputs the clock cost is at least $(m+1)D-1$ and the excess digit sum at most $mD+1$. This restores the incoming ceiling $X'$ for the next block. Hence the peak is bounded linearly and $c_i\ge A$.
+
+The verifier uses this extension whenever an upper group fails the shorter tests. Role 5 of the C program takes one phase index at a time. The driver requires **every** phase in the group to pass the extension. In the continuation the implementation divides clocks into rows of $b^2$ and positions into strips of $b^3$. The largest strip index is below $2b^2$, and the position before the continuation is below $2b^4<10^9$. Thus the continuation also needs no array of size $b^5$.
+
 ## 3. A shorter reverse graph
 
 Use [BlockPotentials](../comparison/BlockPotentials.md) with block size $b^p$, $p=2$ or 3, in the reverse direction at coefficient $-A$. Denote the table height there by $V$ to distinguish it from the early coefficient $C$. Write $r=(b-1)/b$, $S(n)=\sum_{i<n}r^{s_b(i)}$, $L=S(b)$ and $\epsilon=1/((L-1)(L^2-1))$. Set $\beta=.975$ for $b<32$ and $.990$ otherwise. On $b\le t<b^2$ check the following inequality at each integer $t$:
@@ -108,25 +128,25 @@ The range test uses the maximum of $F$ over all smaller nonnegative inputs. With
 
 ## 5. Coverage
 
-There are 280 distinct labels and 883 groups in the file. The counts for $N=1,2,3,4,5$ are $217,42,14,5,2$, respectively. The speed estimates use 260 ordered potentials and 20 forward block potentials. The latter and 280 reverse block potentials give 300 graph tables. The check includes 883 group floors, 1,149 lower certificates and 456 distinct short-order recovery tests. For 24 floors the proof uses the exact early images of Section 2. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
+There are 283 distinct labels and 887 groups in the file. The counts for $N=1,2,3,4,5$ are $220,42,14,5,2$, respectively. The speed estimates use 263 ordered potentials and 20 forward block potentials. The latter and 283 reverse block potentials give 303 graph tables. The check includes 887 group floors, 1,153 lower certificates and 459 distinct short-order recovery tests. For 24 floors the proof uses exact early images on the shorter word. Four more groups, with 121 phases, use the extra digit of Section 2. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
 
 The two lists here and in FiveSteps are disjoint. Count the stable cycles by following doubling from each unmarked positive multiple of $2^\alpha$ below $D$. The counts for the union are as follows.
 
 | Bases | Nonzero cycles | Covered | Remaining in this calculation |
 |---|---:|---:|---:|
 | 11–31 | 38 | 29 | 9 |
-| 32–47 | 46 | 45 | 1 |
-| 48–63 | 44 | 41 | 3 |
+| 32–47 | 46 | 46 | 0 |
+| 48–63 | 44 | 42 | 2 |
 | 64–79 | 65 | 63 | 2 |
 | 80–95 | 75 | 72 | 3 |
-| 96–111 | 57 | 55 | 2 |
-| **Total** | **325** | **305** | **20** |
+| 96–111 | 57 | 56 | 1 |
+| **Total** | **325** | **308** | **17** |
 
 With the [zero cycle](../../../zero_cycle/notes/AlignedZero.md) this gives the criterion without a label restriction in bases
 $$
 \begin{gathered}
- 11,13,17,20,21,\quad23\text{–}46,\quad48,50,\quad53\text{–}63,\quad65\text{–}77,\\
- 79,\quad81\text{–}89,\quad91\text{–}93,\quad95\text{–}107,\quad110,111.
+ 11,13,17,20,21,\quad23\text{–}48,\quad50,51,\quad53\text{–}63,\quad65\text{–}77,\\
+ 79,\quad81\text{–}89,\quad91\text{–}93,\quad95\text{–}108,\quad110,111.
 \end{gathered}
 $$
 

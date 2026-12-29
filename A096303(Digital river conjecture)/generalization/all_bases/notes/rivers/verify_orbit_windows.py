@@ -175,14 +175,29 @@ def work(exe, tasks, jobs):
                      if t[3] != 2 else t[0]**3, reverse=True)
     hits = [0, 0, 0]
     refined = 0
+    extended = set()
+    groups = 0
     for z in execute(exe, ordered, jobs):
         assert len(z) == 11 and z[:9] in tasks, z
-        assert z[-1] == 1 or (z[3] == 0 and z[-1] == 2), z
+        if z[3] == 0 and z[-1] == 0:
+            # The larger initial ceiling must apply to the entire group.
+            b, x, ell, _, i, a, h, e, j, G, _ = z
+            groups += 1
+            for p in range(i, ell, G):
+                extended.add((b, x, ell, 5, p, a, h, e, j))
+        else:
+            assert z[-1] == 1 or (z[3] == 0 and z[-1] == 2), z
         refined += int(z[-1] == 2)
         tasks.remove(z[:9])
         assert z[9] == gcd(z[2], z[0]**4)
         hits[z[3]] += 1
     assert not tasks
+    count = len(extended)
+    for z in execute(exe, sorted(extended, reverse=True), jobs):
+        assert len(z) == 11 and z[-1] == 1 and z[9] == gcd(z[2], z[0]**4), z
+        extended.remove(z[:9])
+    assert not extended
+    print("Extended upper groups and phases", groups, count, flush=True)
     print("Upper words, lower certificates and recovery tests", hits, flush=True)
     print("Upper words using exact initial images", refined, flush=True)
 

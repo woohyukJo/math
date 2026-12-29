@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**A [proof candidate covers every integer base $b\ge128$](all_bases/notes/rivers/From128.md)** for all nonnegative fixed drifts and all permitted starts. It combines hand arguments with finite integer and rational tests. The full criterion in bases 2 through 10 has been proved in Lean. The general argument has not been formalized. The assertion for every base remains open.
+**The meeting criterion has a proof candidate for [bases 2 to 111](all_bases/notes/rivers/SmallBases.md) and [every base from 128](all_bases/notes/rivers/From128.md).** The claims cover every nonnegative fixed drift and all permitted starts. The proof uses finite integer and rational certificates. Lean covers bases 2 to 10. The remaining interval is 112 through 127.
 
 For [bases from $2^{16}$](all_bases/notes/rivers/LightLaunch.md) the [phase calculation](all_bases/notes/comparison/DirectionalGrid.md) keeps separate upper and lower errors. For the remaining 743 combinations of radix and representative, [two finite comparisons](all_bases/notes/rivers/StripWord.md) use one-variable maps on blocks of clocks. The proof supplies the passage to arbitrarily high orders.
 
@@ -8,7 +8,7 @@ The [middle interval from 257 through 65,535](all_bases/notes/rivers/MatchedRows
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 
-For bases 11 through 111, [FiveSteps](all_bases/notes/rivers/FiveSteps.md), [OrbitWindows](all_bases/notes/rivers/OrbitWindows.md), [NeighborFloors](all_bases/notes/rivers/NeighborFloors.md) and [CenteredCells](all_bases/notes/rivers/CenteredCells.md) cover 322 of 325 nonzero labels. These lists give the full criterion from base 11 through 46 and in this range of study leave only one label each in bases 47, 51 and 108. The last argument tracks exact inverse images on both sides of a carry and gives a separate terminal step when the thresholds alternate.
+The [small-base inventory](all_bases/notes/rivers/verify_small_bases.py) checks that the four lists cover all 325 nonzero cycles from 11 to 111 exactly once. [OrbitWindows](all_bases/notes/rivers/OrbitWindows.md) follows the early reachable states for an extra digit when necessary. [CenteredCells](all_bases/notes/rivers/CenteredCells.md) takes inverse images on both sides of an arbitrarily high carry.
 
 Preprints on Zenodo: [bases $2^\alpha+1$](https://doi.org/10.5281/zenodo.25529970) · [bases 4, 6, 7 and 8](https://doi.org/10.5281/zenodo.25530759) · [base ten](https://doi.org/10.5281/zenodo.25549638) · [base two](https://doi.org/10.5281/zenodo.25450294)
 

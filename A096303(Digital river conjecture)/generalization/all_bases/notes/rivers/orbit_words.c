@@ -165,8 +165,31 @@ static int phase_max(int x){
  * entries may share one upper bound on their common progression. */
 enum { EARLY_ROWS=15, LIST_LIMIT=8*EARLY_ROWS*CAP*CAP+16 };
 static int current[LIST_LIMIT],sorted[LIST_LIMIT];
-static int early_images(int a,int p){
-    const int H=6*D,V=7*D,stop=EARLY_ROWS*L;
+/* Continue a surviving state from clock M until it re-enters the floor.
+ * Keep position in a strip of width Q so that a full step uses two
+ * small digit sums. Clock rows here have length b^2. */
+static int returns_to_floor(I x,int a,int H){
+    if(x<=H)return 1;
+    int q=(int)(x/Q),v=(int)(x%Q);
+    for(int row=L;row<Q;row++){
+        int adj=a-s[row];
+        for(int i=0;i<L;i++){
+            v+=s[q]+s[v]+adj-s[i];
+            if(v>=Q){
+                v-=Q;
+                if(++q==2*L)return 0;
+            }else if(v<0){
+                v+=Q;
+                if(--q<0)return 1;
+            }
+            if(!q&&v<=H)return 1;
+        }
+    }
+    return 0;
+}
+static int early_images(int a,int p,int longer){
+    const int H=(6+longer)*D,V=H+D,stop=EARLY_ROWS*L;
+    const int limit=(int)M*(1+longer);
     int count=0,tail=0;
     ck(stop<M&&-b/4<=a&&a<=1&&V<L);
     for(int row=0;row<L;row++){
@@ -189,7 +212,7 @@ static int early_images(int a,int p){
             for(int j=0;j<count;j++){
                 int x=current[j],y=x+ds1(x)+delta;
                 if(y<0||(t>=stop&&y<=tail))continue;
-                if(y>=M)return 0;
+                if(y>=limit)return 0;
                 int pos=size;
                 while(pos&&sorted[pos-1]<y)--pos;
                 if(pos&&sorted[pos-1]==y)continue;
@@ -201,14 +224,25 @@ static int early_images(int a,int p){
             for(int j=0;j<size;j++)current[j]=sorted[j];
         }
     }
-    return tail<=H&&(!count||current[0]<=H);
+    if(tail>H)return 0;
+    if(!longer)return !count||current[0]<=H;
+    for(int j=0;j<count;j++)
+        if(!returns_to_floor(current[j],a,H))return 0;
+    return 1;
+}
+static int long_floor(int A,int p){
+    int a=A-1,H=7*D,V=H+D;
+    ck(-b/4<=a&&a<=1&&b>=22);
+    int start=V-euclid(V+(a-1)-1-phases[p]);
+    Result y=segment(start,0,M,HIGH,a-1,H);
+    return y.ok&&y.x<=H&&early_images(a,p,1);
 }
 static int peak_floor(int A){
     int a=A-1;
     if(upper_pass(a))return 1;
     if(a< -b/4||a>1||!upper_pass(a-1))return 0;
     for(int p=group;p<len;p+=G)
-        if(!early_images(a,p))return 0;
+        if(!early_images(a,p,0))return 0;
     return 2;
 }
 static int order_ok(int K,int A,int Kmin){
@@ -266,7 +300,8 @@ static int recovery(int A,int depth,int longer){
 /* Role 0 certifies the floor, returning 2 for the exact initial images.
  * Role 1 checks a signed word.  Roles 2 and 3 check the recovery
  * below b^3 and b^4 respectively. Role 4 uses the longer clock window
- * of CenteredCells with orders starting at 16. */
+ * of CenteredCells with orders starting at 16. Role 5 checks one
+ * starting phase on an extended upper word of length b^5. */
 int main(void){
     ck(sizeof(int)==4&&sizeof(I)==8);
     for(;;){
@@ -275,7 +310,7 @@ int main(void){
         if(ct<0)break;
         ck(ct==9&&11<=base&&base<=127);
         setup(base,start,l);
-        ck(0<=role&&role<=4&&id>=0&&id<G&&4<=stop&&stop<=16);
+        ck(0<=role&&role<=5&&id>=0&&id<(role==5?len:G)&&4<=stop&&stop<=16);
         ck(1<=e&&e<=3&&1<=j&&j<=5&&A>=-b/4&&A<=(b+2)/3);
         if(role==3)ck(b<=31);
         group=id;H0=stop*D+b/3;allow=e*L;delay=b*j;
@@ -286,6 +321,7 @@ int main(void){
         int result;
         if(role==0)result=peak_floor(A);
         else if(role==1)result=lower_pass(A,1);
+        else if(role==5)result=long_floor(A,id);
         else result=recovery(A,stop,role>=3);
         printf("%d %d %d %d %d %d %d %d %d %d %d\n",b,start,len,role,id,A,stop,e,j,G,result);
     }
