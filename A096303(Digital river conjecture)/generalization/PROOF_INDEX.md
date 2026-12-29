@@ -563,6 +563,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SlidingAverage](all_bases/notes/comparison/SlidingAverage.md) | Centered full periods for the digit profile and a triangular average over a path in the fast comparison graph | [checks](all_bases/notes/rivers/verify_variation_comparison.py) |
 | [ShiftedSeams](all_bases/notes/comparison/ShiftedSeams.md) | A translation in time that recovers a velocity drop near each clock boundary | [checks](all_bases/notes/rivers/verify_shifted_comparison.py) |
 | [DoubleAverage](all_bases/notes/comparison/DoubleAverage.md) | Phase estimates with two short averages in the argument and a reciprocal derivative for directed motion | [bounds](all_bases/notes/comparison/verify_double_average.py) |
+| [FrequencyGrid](all_bases/notes/comparison/FrequencyGrid.md) | Two uniform kernel bounds from real slope intervals and reduced prime factors | [interval sums](all_bases/notes/comparison/frequency_grid.c), [driver](all_bases/notes/comparison/verify_frequency_grid.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

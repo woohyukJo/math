@@ -272,6 +272,8 @@ $$
 
 [기준 시각을 옮기는 보조정리](all_bases/notes/comparison/ShiftedSeams.md)는 두 시계의 정수 부분이 한 칸 달라지는 구간을 이용해 누적 오차를 상쇄한다. [첫 자리 평균](all_bases/notes/comparison/DoubleAverage.md)에서는 같은 방향으로 움직이는 구간의 속도 역수를 쓴다. [하한 $2^{34}$의 증명](all_bases/notes/rivers/ShiftedComparison.md)에서는 처음에 얻은 높이가 두 배로 커질 때마다 더 큰 증가량을 보장해 올림 전의 시간 제한을 맞춘다.
 
+[주파수 합의 구간 상계](all_bases/notes/comparison/FrequencyGrid.md)는 분모의 소인수를 줄인 뒤 각 주파수에서 실수 기울기 구간 전체를 덮는다. 기울기와 격자 간격을 같은 비율로 줄이면 두 함수의 값이 모두 커진다. 이 성질로 격자점 사이의 오차까지 제어한다. [정수 합산](all_bases/notes/comparison/frequency_grid.c)과 [검산 코드](all_bases/notes/comparison/verify_frequency_grid.py)는 진법과 라벨에 공통인 부등식을 확인한다.
+
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
 [출구 자릿수와 시각을 함께 자르는 방법](all_bases/notes/rivers/NestedCuts.md)은 대표점 목록을 $\ell(b^L+1)$개까지 허용하는 대신, 이를 모두 피한 **같은 한 궤도**에 대해 $L\le h^{1/4}/8$자리까지 중첩된 제한을 얻는다. 마지막 깊이의 첫 $j$자리만 남긴 수를 $A_j$라 하면 $s_b(A_j)$가 검사할 시각을 정한다. 시각과 깊이의 접두부를 함께 빼면 원래와 정확히 같은 비용의 점화식이 나온다. [6절](all_bases/notes/rivers/NestedCuts.md#6-reading-the-terminal-digits-one-unit-at-a-time)은 검사 시각의 깊이만으로 마지막 자릿값을 큰 것부터 한 단위씩 읽는 규칙을 준다. 대표점 수가 늘어나므로 이 결과로 합류류 수가 줄었다고 결론짓지는 않는다.
