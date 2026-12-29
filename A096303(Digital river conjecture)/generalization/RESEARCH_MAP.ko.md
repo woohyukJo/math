@@ -288,8 +288,10 @@ $$
 [하한 $2^{30}$의 합류 증명](all_bases/notes/rivers/LayeredComparison.md)은 짧은 순환에서 서로 다른 위상을 이진 단어로 구별하고, $01$과 $001$에 가중치를 주어 한쪽으로 쏠릴 수 있는 정도를 제한한다. 긴 순환에서는 첫 회전 위의 네 자리 비교를 사용한다. [수치 조건](all_bases/notes/rivers/verify_layered_comparison.py)은 진법과 순환 길이를 나눈 21개 구간에서 검사했다.
 
 [연속한 경계의 통과 시각](all_bases/notes/comparison/CrossingTimes.md)에서는 같은 구간에서 경계를 여러 번 넘을 때 앞서 쓴 시간을 다음 비교의 계수에서 뺀다. 전체 통과 시간의 하한을 한 단계 작은 비교에 다시 적용한다. [정수 검산](all_bases/notes/comparison/verify_crossing_times.py)은 이 과정을 유한 번 반복해도 충분함을 보인다.
+[조화수로 통과 비용 합산하기](all_bases/notes/comparison/CrossingPotential.md)에서는 각 구간의 마지막 경계에서도 자릿수 합 조건이 남는다는 점을 쓴다. 같은 시계 구간에서 연속해 $k$번 넘는 데 필요한 최소 계수를 적분으로 묶어, 출발 높이에 따른 손실이 절반만 들어가는 부등식을 얻는다. [검산](all_bases/notes/comparison/verify_crossing_potential.py)은 임계값이 겹치는 경우와 적분 하한을 포함한다.
 
 [늦게 들어온 궤도의 높이](all_bases/notes/rivers/DelayedWidth.md)를 첫 두 칸의 통과 여부에 따라 따로 추정한다. 이 결과와 통과 시각 하한을 결합하면, 가중치가 $e^{-\lambda}$이고 $b\lambda\ge18$일 때 허용하는 $\lambda(\Delta+N+3)$이 이전의 $\log 2$ 미만에서 $0.82$부터 $0.90$까지 커진다. 정확한 값은 $\lambda$의 크기에 따라 달라진다. 이 부등식을 적용하려면 여전히 공통 조기 통과 등 나머지 조건을 보여야 한다.
+[조화수로 얻은 진입 조건](all_bases/notes/rivers/HarmonicEntrance.md)은 $q\ge160$과 $5\le j\le q/20$을 고르고 $\lambda\le1/q$, $b\lambda\ge\log q+4$로 놓는다. 이때 $\lambda(\Delta+N+3)$의 허용 상한은 한 식으로 정해지고, $q$가 커지면 1에 가까워진다. 예전 조건은 그 자체로 $b\ge180000$을 요구했다. 새 식은 $b=10000$에서도 적용 가능한 매개변수가 있다. [유리수 검산](all_bases/notes/rivers/verify_harmonic_entrance.py)에 쓴 예는 계수에 관한 가정의 예시다. 해당 진법의 합류를 결론내리려면 실제 계수와 공통 조기 통과를 따로 증명해야 한다.
 
 [시계 이동으로 위상 맞추기](all_bases/notes/comparison/ClockMatching.md)는 한 주기 안에서 시계를 옮겨 두 정수 경로의 위상 순서를 맞춘다. 길이가 다른 두 구간의 증가량도 같은 총길이로 반복해 겹치는 조각마다 비교할 수 있다. [검산](all_bases/notes/comparison/verify_clock_matching.py)은 시계 이동과 구간 분할을 다룬다.
 
