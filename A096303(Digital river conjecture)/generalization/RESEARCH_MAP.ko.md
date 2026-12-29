@@ -28,9 +28,9 @@
 
 **[128부터 256까지 모든 진법의 합류 판정](all_bases/notes/rivers/FullBand.md)은 유한 검증을 포함한 손증명 후보다.** 이 구간의 영 아닌 라벨 742개를 [첫 단계](all_bases/notes/rivers/RadixBand.md)에서 730개, [추가 논증](all_bases/notes/rivers/FullBand.md)에서 12개 처리했다. 각 라벨의 결론은 모든 허용 시작값과 고정 이동량에 적용된다. Lean 형식화는 하지 않았다.
 
-**[257부터 65,535까지](all_bases/notes/rivers/MatchedRows.md)** 영 아닌 두 배 순환은 2,810,092개다. 159,192개는 [짧은 주기 정리](all_bases/notes/rivers/ShortPeriodBand.md)로 처리하고, 2,650,333개는 [공통 검사](all_bases/notes/rivers/WordEntrance.md)를 통과했다. 남은 567개에는 [개별 매개변수](all_bases/notes/rivers/row_prices.txt)를 썼다. 마지막 구간인 32,768부터 65,535까지는 추가 증서 31건이 모두 통과했다. 전체 4,032개 분할에서 빠지거나 중복된 경우가 없는지 별도로 대조했다.
+**[257부터 65,535까지](all_bases/notes/rivers/MatchedRows.md)** 영 아닌 두 배 순환은 2,810,092개다. 159,192개는 [짧은 주기 정리](all_bases/notes/rivers/ShortPeriodBand.md)로 처리하고, 2,650,900개는 같은 [두 유한 비교](all_bases/notes/rivers/RowBarriers.md)로 처리한다. [첫 탐색](all_bases/notes/rivers/WordEntrance.md)에서 남는 567개도 위상만으로 매개변수를 생성한다. 483개는 곧바로 통과한다. 나머지 84개는 순서를 반영한 속도 하계를 쓰고, 이 중 38개는 역방향 검사로 연속 실패 길이도 줄인다. [옛 계수표](all_bases/notes/rivers/row_prices.txt)는 비교용으로 남겨 두었다.
 
-[두 유한 비교](all_bases/notes/rivers/RowBarriers.md)의 상계에서는 먼저 $b^4$에서 귀납을 시작해 다시 허용하는 높이를 $4(b-1)$까지 낮춘다. 하계에서는 순방향으로 한 칸을 얻어야 하는 구간과 역방향으로 음수가 되지 않으면 충분한 구간을 분리한다. 가운데 행들은 높이 범위가 유지된다는 별도 검사를 통과할 때만 건너뛴다. 258진법과 456진법의 한 순환씩은 역방향에서 남는 결손의 상한을 직접 순방향 시작값으로 넘긴다. [통합 검사](all_bases/notes/rivers/verify_matched_rows.py)에 `--grid`를 붙이면 전수 분류와 목록의 일치까지 확인한다.
+핵심은 역방향에서 허용하는 결손 $K b^2$과 순방향 대기 시간 $Jb$를 분리하는 데 있다. 실제 역방향 계수에는 한 단위의 여유가 있다. 마지막 $b^2$걸음은 시계의 자릿수 합을 직접 더해 상계를 얻고, 그 이전에는 시계의 상위 자릿값이 공간 이동에 드는 한 단위를 지불한다. 따라서 $K=J-1$에서 $K=J+1$까지 허용할 수 있다. 확대된 범위에서는 처음 $Jb$걸음 안에 음수 구간의 하한에 도달하는지도 확인한다. 이 방법으로 258진법과 456진법의 별도 논증을 통합했다. [통합 검사](all_bases/notes/rivers/verify_matched_rows.py)의 `--grid`는 전체 4,032개 분할을 생성하고 모든 비교를 실행한다.
 
 [충분히 큰 모든 진법의 전체 합류 판정을 다룬 초기 손증명](all_bases/notes/rivers/AllLargeBases.md)에서는 다음 두 경로를 사용했다. 짧은 순환은 [계수 합산](all_bases/notes/rivers/CoefficientSweep.md)으로 처리한다. 긴 순환은 [두 높이의 결합](all_bases/notes/rivers/NestedHolds.md)으로 실패가 일어날 수 있는 시각을 좁히고, [빠른 비교의 역방향 전이](all_bases/notes/rivers/ReverseFastTransfer.md)로 필요한 실패를 배제한다. 모든 고정 가산량과 시작점에 동시에 적용된다. 이 초기 논증에는 명시적인 시작 진법이 없었다. 아래 후속 논증에서 충분한 하한을 제시했다. 임의의 $b\ge2$를 다루는 문제가 남는다.
 

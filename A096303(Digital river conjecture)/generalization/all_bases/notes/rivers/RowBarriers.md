@@ -15,12 +15,12 @@ The subscript $r$ selects the initial phase. A floor or ceiling at $v$ means cli
 
 ## 1. The tests
 
-Take integers $d_+,d_-,k_+,k_-,K$ with
+Take integers $d_+,d_-,k_+,k_-,J,K$ with
 $$
  \begin{gathered}
  0\le k_\pm\le b/16,\qquad k_++1\le d_+\le b/6,\qquad
             -b/6\le d_-<d_+,\\
- K\ge3,\qquad J=K+1,\qquad J+k_-\le b/8,\qquad d_-+J+k_-\le b/6.
+ J\ge3,\qquad 3\le K\le J+1,\qquad J+k_-\le b/8,\qquad d_-+J+k_-\le b/6.
  \end{gathered}                                                     \tag{2}
 $$
 For $\mathcal S_k=\{jb+v:j,v\ge0,\ j+v\le k\}$ with integer $j,v$, require the tested rotations $P_\pm$ to cover the phase circle by
@@ -41,13 +41,15 @@ $$
  \end{array}                                                       \tag{3}
 $$
 
+**Signed prefix.** For every starting phase, a signed start at clock zero from the first admissible height at least $-KM$ must reach $-3D/2$ or higher by clock $Jb$. Stop on doing so. On the earlier inputs require $x\ge-B$ and use (1) with $\delta=d_-$ and the additional summand $D$. Section 3 proves this automatically when $K<J$. For $K\ge J$ it is a test of at most $Jb$ inputs per phase.
+
 **Theorem.** On every rotation orbit of this cycle the exact finite-peak threshold $c_i$ satisfies
 $$
                     2-d_+\le c_i\le C=1-d_- .
 $$
-The full cycle satisfies the common early exit condition at $C$ of [WeightedBridge, Section 1](WeightedBridge.md). The upper word gives the first inequality. The lower word gives both remaining conclusions.
+The full cycle satisfies the common early exit condition at $C$ of [WeightedBridge, Section 1](WeightedBridge.md). The upper word gives the first inequality. The lower word with its signed prefix gives both remaining conclusions.
 
-The two terminal intervals in (3) have different purposes. The forward comparison can wait through $J$ rows even in later blocks. It needs the full spatial gain only at the earlier interval. At the later interval the reverse comparison needs to recover a nonnegative height.
+The parameter $K$ bounds a spatial deficit, while $J$ measures a delay. They need not move together. The two terminal intervals in (3) have different purposes. The forward comparison can wait through $J$ rows even in later blocks. It needs the full spatial gain only at the earlier interval. At the later interval the reverse comparison needs to recover a nonnegative height.
 
 ## 2. A small pivot before the general induction
 
@@ -83,16 +85,18 @@ If the target at clock $i+H$ is at least $Y_i-\kappa$, the same holds at the nex
 **Reverse clock.** As in StripWord, Section 3, use the decreasing clock $u$ and a nonnegative portion of
 $$
              w'\le w+s(w)+c'-s(u),\qquad
-             w-u+c'+1\equiv-d_i\pmod D,\qquad c'\le d_-.
+             w-u+c'+1\equiv-d_i\pmod D,\qquad c'\le d_--1.
 $$
-On a descending $M$-block remove the high clock cost from $c'$ to give $c''$. Complement at $B$ and translate to $x=KM-1-w$, $i=M-1-(u\bmod M)$. The lower rule has cost $\delta=c''+K$ until a first proposed failure of $w<B$. Take delay $H=h\in\mathcal S_{k_-}$ from the covering condition. Then $\eta\ge1$. At a full start, $x\ge0$ suffices to pass through the unmatched prefix, since $\delta+s(i)\le D+b/6$ there. At a fresh entry **anywhere** with $w\le M$, we have $x\ge(K-1)M-1$, sufficient even for an already aligned input. Thus $x\ge-M/2-D$, excluding the proposed failure. At an aligned end the last interval of (3) gives $x\ge D-\kappa>0$. In particular
+On a descending $M$-block remove the high clock cost from $c'$ to give $c''$. Complement at $B$ and translate to $x=KM-1-w$, $i=M-1-(u\bmod M)$. The lower rule has cost $\delta=c''+K$ until a first proposed failure of $w<B$. Take delay $H=h\in\mathcal S_{k_-}$ from the covering condition. Then $\eta\ge J-K+1\ge0$. At a full start, $x\ge0$ suffices to pass through the unmatched prefix, since $\delta+s(i)\le D+b/6$ there. At a fresh entry **anywhere** with $w\le M$, we have $x\ge(K-1)M-1$, sufficient even for an already aligned input. Thus $x\ge-M/2-D$, excluding the proposed failure. At an aligned end the last interval of (3) gives $x\ge D-\kappa>0$. In particular
 $$
          w<B\quad\text{throughout},\qquad w+1\le KM
                                 \quad\text{at the end}.             \tag{5}
 $$
 This restarts at the next block and also applies to reverse portions ending early, with only the first bound needed before the aligned end.
 
-**Forward clock.** At cost $d_-$ use the signed start of StripWord, Section 4. At clock zero allow a height at least $-KM$, or allow a nonnegative start after omitting at most $3b$ inputs. At negative inputs in $[-B,0)$ the lower rule gains at least an additional $D$. With $c=d_-+J$ compare on such inputs to
+**Forward clock.** At cost $d_-$ use the signed start of StripWord, Section 4. At clock zero allow a height at least $-KM$, or allow a nonnegative start after omitting at most $3b$ inputs. At negative inputs in $[-B,0)$ the lower rule gains at least an additional $D$. Up to the first time either height reaches $-3D/2$, comparison to the signed prefix follows from monotonicity of $A$ on the progression. Prefix protection applies from then on to the actual height, since it must reach that level at least as soon as the test height.
+
+When $K<J$ the signed prefix itself follows from a line. With $c=d_-+J$ compare on negative inputs to
 $$
                    L_i=bi-JM+c+d_i-D,\qquad 0\le i\le Jb .
 $$
@@ -102,21 +106,34 @@ Choose $H=Jb+h$, with $h\in\mathcal S_{k_-}$ aligning the sample after the fixed
 
 ## 4. Recovery at arbitrary orders
 
-We give the size changes in the waiting argument of [EffectiveTail, Section 3](EffectiveTail.md) and [ShortPeriodBand, Section 5](ShortPeriodBand.md). At reverse coefficient $c'\le d_--1$ any entry below $b^v$, $v\ge3$, has peak below $2b^v$. Use induction with pivot $b^v$. Up to a first failure the excess has coefficient at most $d_-$ and fresh entry at most $(v+5)b$. For $v\le64$ this is below $M$ so (5) suffices.
+The reverse coefficient in (5) is one lower than $d_-$. To keep this saving through the induction, use (5) where a nonzero clock prefix pays for the extra spatial digit. The last $M$ clocks have a direct bound, irrespective of the phase.
 
-For $v>64$ take $n=\lfloor v/2\rfloor$ and $v'=\max(3,\lceil\log_b((v+5)b+1)\rceil)$. We have $v'\le3+v/16$ and $n\ge2(v'+2)+6$, using $v+6\le b^{1+v/16}$ for $v\ge65$. In the descending blocks of $b^n$ clocks with nonzero prefix the excess coefficient after translation is at most $d_--1$. The induction applies to fresh excesses below $b^{v'}$. An inherited excess below $2b^{v'}$ first decreases until below $b^{v'}$ or until it ends, since during the initial $b^{v'+2}$ clocks the digit cost is at least $D(n-v'-2)$. This also allows induction for a continuing portion. In the last block use $2b^{v'}+b^n(v+5)b<b^v$.
-
-When a state leads the clock in distinct blocks of width $B$, take their highest differing place $k\ge3$ and the next multiple $C_0$ of $b^k$ above the clock. Wait for that clock or for an earlier exit from the common parent. The earlier exit restores a strict block lead or hits the target. During the wait use $w=C_0-1-x$, $u=C_0-1-i$ as in EffectiveTail. The reverse coefficient is $d_--1$ and the entry bound is $H_0=Dk+d_-$. If $H_0\le M$, (5) gives the required signed start at the matched clock.
-
-Otherwise $k>b$, and the first power $b^v>H_0$ has $v\ge3$. Thus
+**Peak lemma.** At reverse coefficient $c'\le d_--1$, for $Y=b^v$, $v\ge2$, any entry at most $Y+M$ satisfies
 $$
-                 w+1\le 2b^v\le2bH_0<b^k.
+                         w+1\le 2Y+\tfrac73 B .                     \tag{5a}
+$$
+Consider a nonnegative portion of the excess $z=w-Y$. By subadditivity of $s$ it has reverse coefficient $c'+1\le d_-$, and the residue is unchanged since $Y\equiv1\bmod D$. It enters up to $M$ at the start or up to $(v+5)b$ at a fresh crossing, by $s(w)\le vD$ before the crossing.
+
+For $2\le v\le64$ both bounds are at most $M$. On each descending block of $M$ clocks except the last, removing the high clock prefix gives coefficient at most $d_--1$. Thus (5) bounds $z$ by $B$ and returns it below $KM$. On the last block the incoming or fresh height is at most $KM$. Until a first proposed crossing of $3B$, use $s(z)\le 3D+2$. Each upper step allowance $3D+2+b/6-s(u)$ is positive for $0\le u<M$, and the sum on the whole block is
+$$
+                 (3D+2+b/6)M-DM=\tfrac{13}6 B .
+$$
+Since $K\le b/8+1$, we get $z+1\le KM+1+13B/6<7B/3$. This excludes the crossing and proves (5a).
+
+For $v>64$ use induction with $n=\lfloor v/2\rfloor$ and $v'=\max(3,\lceil\log_b((v+5)b+1)\rceil)$. We have $v'\le3+v/16$ and $n\ge2(v'+2)+6$, using $v+6\le b^{1+v/16}$ for $v\ge65$. In each descending block of $b^n$ clocks with nonzero prefix the excess coefficient after translation is again at most $d_--1$. The induction hypothesis from any fresh entry gives $z+1<5b^{v'}$. An inherited excess below this bound first decreases until below $b^{v'}$ or until it ends. Indeed the initial $b^{v'+2}$ clocks cost at least $D(n-v'-2)$ each, while $s(z)\le D(v'+1)$. This suffices to restart the induction. In the last block $5b^{v'}+b^n(v+5)b<Y$, using the step bound up to a proposed first crossing of $Y$ by $z$. This proves (5a) for every $v$.
+
+**Waiting and recovery.** When a state leads the clock in distinct blocks of width $B$, take their highest differing place $k\ge3$ and the next multiple $C_0$ of $b^k$ above the clock. Wait for that clock or for an earlier exit from the common parent. The earlier exit restores a strict block lead or hits the target. During the wait use $w=C_0-1-x$, $u=C_0-1-i$ as in [EffectiveTail, Section 3](EffectiveTail.md). The reverse coefficient is $d_--1$ and the entry bound is $H_0=Dk+d_-$. If $H_0\le M$, (5) gives the required signed start at the matched clock. A first entry at that clock itself has deficit at most $M+1\le KM$.
+
+Otherwise $k>b$. Choose the least power $Y\ge M$ such that $H_0\le Y+M$. Then $Y\le M+b(H_0-M)$. By (5a),
+$$
+                w+1\le2Y+\tfrac73 B
+                    \le 2bH_0+2M+B/3\le\tfrac52 bH_0<b^k .
 $$
 This justifies all complements by first crossing. At the matched clock any remaining deficit $r=C_0-x>0$ obeys
 $$
         r'\le r+s(r-1)+d_- -Dk+s(i-C_0).
 $$
-Up to $3b$ local steps and while $r\le2bH_0$ the two digit costs total at most $D(8+\log_2 k)$. Since $k>b\ge257$, this plus $2|d_-|$ is at most $H_0/4$. The decrease is at least $3H_0/4$ per step, so recovery fits in $3b$ steps. The signed argument of Section 3 now restores the strict block lead before local time $B$, using the additional nonnegative gain $D(k-3)$ on longer borrows.
+Up to $3b$ local steps and while $r\le\tfrac52 bH_0$ the two digit costs total at most $D(8+\log_2 k)$. Since $k>b\ge257$, this plus $2|d_-|$ is at most $H_0/6$. The decrease is at least $5H_0/6$ per step, so recovery fits in $3b$ steps. The signed argument of Section 3 now restores the strict block lead before local time $B$, using the additional nonnegative gain $D(k-3)$ on longer borrows.
 
 Each passage advances the clock and ends strictly before the larger power target unless it has been reached. This proves passage for every sufficiently high power. From clocks zero or one allow a first negative output through clock $M$. Otherwise the comparison gives its first gain as above. Starts at least $B$ through clock $M+1$ already have a strict block lead. This proves the common early exit with $I=M+1$. On every rotation orbit choose a fixed sufficiently large initial height of the correct residue at clock zero. Passage to arbitrarily high powers forces failure of the linear peak bound at $C$, hence $c_i\le C$. $\square$
 

@@ -43,18 +43,18 @@ static void barriers(void){
  }
 }
 static int failure,failq;
-static I run(int phase,int delta,int up,int budget,int lag,int lv){
+static I run(int phase,int delta,int up,int budget,int J,int K,int lv){
  int head=phase;
  I x=(up?5:-3)*(I)D;
  x-=modu(x-delta-ph[head],D);
- int crown=lag-1;
+ int crown=K-1;
  failure=failq=0;
  for(int q=0;q<b;q++){
    if((up||q>=b/10)&& (q==b/15 || q==b/12 || q==b/10 || q==b/8 || q==b/5)){
        int j=(int)(up?-floorq(Ulim-x,B):floorq(x-Llim,B));
        if(up)j=mx(1,j);
-       else j=mn(j,lag-2);
-       int end=up?b*91/100:mn(Lcost-delta+j+1,b-(lag+2+budget));
+       else j=mn(j,K-2);
+       int end=up?b*91/100:mn(Lcost-delta+j+1,b-(J+1+budget));
        if(j>=0&&j<b/4&&end>q&&(!up||delta+q-j>=Ucost)){
             head=(head+(I)(end-q)*b)%N;
             I h=(I)j*B+(up?Ulim:Llim),r=(I)b*end+delta+ph[head];
@@ -66,7 +66,7 @@ static I run(int phase,int delta,int up,int budget,int lag,int lv){
    I guard= -B/2;
    if(!up){
        if(q>=b-budget)guard=D;
-       if(q>=b-(lag+2+budget)&&q<=b-lag-1)guard=B+D;
+       if(q>=b-(J+1+budget)&&q<=b-J)guard=B+D;
    }
    while(u<b){
       int d=ph[head];
@@ -102,15 +102,19 @@ static I run(int phase,int delta,int up,int budget,int lag,int lv){
  return x;
 }
 
-static int run_set(int upper,int delta,int budget,int lag,int lv){
+static int word_set(int upper,int delta,int budget,int J,int K,int lv){
  int step=length(budget);
  int p=0;
- int cost=upper?delta-budget:delta+lag+1+budget;
+ int cost=upper?delta-budget:delta+J+budget;
  for(int h=0;h<l;h+=step){
-    run(h,cost,upper,budget,lag,lv);p++;
+    run(h,cost,upper,budget,J,K,lv);p++;
     if(failure)return -p;
  }
  return p;
+}
+
+static int run_set(int upper,int delta,int budget,int lag,int lv){
+ return word_set(upper,delta,budget,lag+1,lag,lv);
 }
 
 #include "../comparison/directed_paths.h"

@@ -60,14 +60,18 @@ def inventory():
     return total, short
 
 
-def scan(exe, band, jobs, out=None):
+def scan(exe, band, jobs, out=None, *, saved=None):
+    assert (exe is None) == (saved is not None)
     total, short = inventory()
     a, z, parts = BANDS[band]
     if out:
         out.mkdir(exist_ok=True, parents=True)
 
     def part(j):
-        data = subprocess.check_output([exe, str(a), str(z), str(parts), str(j)])
+        if saved is None:
+            data = subprocess.check_output([exe, str(a), str(z), str(parts), str(j)])
+        else:
+            data = (saved / f"band{band}_{j:04d}.txt").read_bytes()
         *extra, end = data.splitlines()
         assert end.split()[:2] == [b"counts", str(j).encode()]
         t = tuple(map(int, end.split()[2:]))

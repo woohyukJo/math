@@ -120,21 +120,31 @@ static int best(int ordered,int *bp,int *bm){
 }
 /* Columns b, least phase, period, loose bound, ordered bound, then
    p and M for each of the two choices. */
-/* With a command-line argument, read selected certificates:
- * radix, least representative, proposed p and height cap. */
+/* Read b,x,p,h for "selected" and b,x for "auto". */
+static void read_cycle(int x){
+    require(11<=b&&b<=BMAX&&1<=x&&x<b-1);
+    base_init();
+    int d=x;len=0;
+    do{
+        require(d>=x&&d<D&&len<D);
+        c[len++]=d;d=2*d%D;
+    }while(d!=x);
+}
 int main(int argc,char **argv){
- (void)argv;
+ if(argc==2&&argv[1][0]=='a'){
+    int x,p,h;
+    while(scanf("%d%d",&b,&x)==2){
+        read_cycle(x);
+        int g=best(1,&p,&h);
+        printf("%d %d %d %d\n",b,x,len,g);
+    }
+    return 0;
+ }
  if(argc==2){
     int x,p,h,m;
     while(scanf("%d%d%d%d",&b,&x,&p,&h)==4){
-        require(11<=b&&b<=BMAX&&1<=x&&x<b-1&&0<=p&&p<=b/2);
-        require(h>=1&&h<=MAXM);
-        base_init();
-        int d=x;len=0;
-        do{
-            require(d>=x&&d<D&&len<D);
-            c[len++]=d;d=2*d%D;
-        }while(d!=x);
+        read_cycle(x);
+        require(0<=p&&p<=b/2&&h>=1&&h<=MAXM);
         require(trial(p,1,h,&m));
         printf("%d %d %d %d\n",b,x,len,certify(p,1,m));
     }

@@ -1,4 +1,4 @@
-"""Check each complementary label. With --grid also regenerate the split."""
+"""Derive and check both words. Use --grid for a full run."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from math import gcd
@@ -9,7 +9,6 @@ from tempfile import TemporaryDirectory
 
 from verify_row_scan import BANDS, build, costs, scan
 
-HERE = Path(__file__).resolve().parent
 COVERED = tuple(BANDS)
 
 
@@ -27,6 +26,7 @@ def encode(rows):
 def batch(exe, rows, jobs, *args):
     if not rows:
         return []
+
     def part(chunk):
         data = subprocess.check_output([exe, *args], input=encode(chunk))
         out = [tuple(map(int, x.split())) for x in data.splitlines()]
@@ -42,54 +42,77 @@ def batch(exe, rows, jobs, *args):
     return out
 
 
-def replay(certs, exes, jobs):
-    extra = [r for r in certs if r[-1]]
-    assert all(257 <= r[0] <= 1024 for r in extra)
-    potentials = batch(exes["potential"], [r[:2] + r[-2:] for r in extra],
-                       jobs, "selected")
+def find(exe, keys, jobs, gains, lengths):
+    inputs = [k + (gains.get(k, 0), lengths.get(k, 0)) for k in keys]
+    results = batch(exe, inputs, jobs)
+    found = {}
+    for key, row in zip(keys, results, strict=True):
+        assert row[:3] == key and len(row) == 18
+        basic, run, g, n, success, plus, minus, k, delay, cap, level, a, v, count, final = row[3:]
+        b, x, ell = key
+        assert 6 <= g == max(basic, gains.get(key, 0))
+        assert 1 <= run <= min(49, groups(b, ell))
+        assert n == min(run, lengths.get(key, run)) and n >= 1
+        assert count >= 0 and success in (0, 1)
+        if success:
+            assert a == v and a > 0 and final >= 0
+            assert 3 <= cap <= delay+1 and 3 <= delay and delay+k <= b//8
+            assert 0 <= level <= 12 and 0 <= k <= b//16 and minus+delay+k <= b//6
+            assert -(b//6) <= minus < plus <= b//6 and k+1 <= plus
+            found[key] = row
+    return found, sum(r[-2] for r in results)
+
+
+def supplement(keys, exes, jobs):
+    keys = sorted(keys)
+    found, work = find(exes["rows"], keys, jobs, {}, {})
+    left = [k for k in keys if k not in found]
+    assert all(257 <= b <= 1024 for b, _, _ in left)
     gains = {}
-    for c, p in zip(extra, potentials, strict=True):
-        assert len(p) == 4 and p[:3] == c[:3]
-        gains[c[:3]] = p[3]
-    tests = batch(exes["rows"], [r[:13] for r in certs], jobs)
-    inv = []
-    need = {}
-    for row, t in zip(certs, tests, strict=True):
-        b, x, ell, g, n = row[:5]
-        assert len(t) == 8 and row[:3] == t[:3]
-        assert 6 <= g <= max(t[3], gains.get(row[:3], 0))
-        assert t[5] > 0 and t[6] > 0 and t[7] >= 0
-        assert 1 <= n <= t[4] <= min(49, groups(b, ell))
-        if n < t[4]:
-            assert b <= 1024
-            inv.append((b, x, ell, groups(b, ell), g))
-            need[row[:3]] = n
-    inverses = batch(exes["inverse"], inv, jobs)
-    for r, t in zip(inv, inverses, strict=True):
-        assert t[:4] == r[:4] and len(t) == 6 + r[3]
-        assert 1 <= t[4] <= need[r[:3]]
-    print("Additional labels, potential tables, inverse checks, separate tests",
-          len(certs), len(extra), len(inv), sum(r[9] == 0 for r in certs))
-    print("Upper and lower samples, lookups",
-          [sum(q[i] for q in tests) for i in (5, 6, 7)], flush=True)
+    pot = batch(exes["potential"], [k[:2] for k in left], jobs, "auto")
+    for key, row in zip(left, pot, strict=True):
+        assert row[:3] == key and len(row) == 4
+        gains[key] = row[3]
+
+    inv = [k + (groups(k[0], k[2]), gains[k]) for k in left
+           if groups(k[0], k[2]) > 1 and gains[k] >= 6]
+    lengths = {}
+    for q, row in zip(inv, batch(exes["inverse"], inv, jobs), strict=True):
+        assert q[:4] == row[:4] and len(row) == 6 + q[3]
+        assert 1 <= row[4] <= 2*q[3]+1
+        lengths[q[:3]] = row[4]
+
+    final, extra = find(exes["rows"], left, jobs, gains, lengths)
+    assert set(final) == set(left), sorted(set(left) - set(final))
+    found.update(final)
+    assert set(found) == set(keys)
+    values = list(found.values())
+    stats = (len(values), len(left), len(inv), sum(r[6] < r[4] for r in values),
+             sum(r[12] > r[11] for r in values), sum(r[14] for r in values),
+             work + extra, sum(r[-1] for r in values))
+    print("Labels, potentials, inverse runs, shorter strings, longer caps,",
+          "samples per side, search lookups, final lookups", stats, flush=True)
+    return stats
 
 
 def main():
     if not __debug__:
         raise RuntimeError("Enable assertions.")
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--jobs", type=int, default=min(10, os.cpu_count() or 1))
-    p.add_argument("--grid", action="store_true")
+    p.add_argument("--jobs", type=int, default=min(12, os.cpu_count() or 1))
+    mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--grid", action="store_true")
+    mode.add_argument("--saved", type=Path, help="Use prior partitions for the supplement only.")
     p.add_argument("--band", type=int, choices=COVERED, nargs="+")
     args = p.parse_args()
     if args.jobs < 1:
         p.error("Choose at least one worker.")
     costs()
-    data = (HERE / "row_prices.txt").read_bytes().splitlines()
-    rows = [tuple(map(int, s.split())) for s in data]
-    assert rows and all(len(r) == 15 for r in rows)
-    assert all(257 <= r[0] < 65536 and (r[-1] or not r[-2]) for r in rows)
-    assert rows == sorted(rows) and len(rows) == len(set(r[:3] for r in rows))
+    if not args.grid and args.saved is None:
+        print("Scalar tests passed. Use --grid to generate and verify the cycles.")
+        return
+    if args.saved is not None:
+        print("Checking the supplement only. The primary word tests are not rerun.")
     sources = dict(rows="../rivers/row_replay.c", potential="verify_ordered_charge.c",
                    inverse="../rivers/verify_radix_band.c")
     if args.grid:
@@ -99,17 +122,14 @@ def main():
         for key, source in sources.items():
             exes[key] = Path(tmp) / (key + (".exe" if os.name == "nt" else ""))
             build(exes[key], source)
-        for k in args.band or COVERED:
+        stats = []
+        bands = sorted(set(args.band or COVERED))
+        for k in bands:
             a, z, _ = BANDS[k]
-            certs = [r for r in rows if a <= r[0] < z]
             print("Bases", a, "to", z-1, flush=True)
-            if args.grid:
-                left = scan(exes["split"], k, args.jobs)
-                assert left == set(r[:3] for r in certs)
-                print("Full split matched", len(left), flush=True)
-            replay(certs, exes, args.jobs)
-        if not args.grid:
-            print("Checked the listed certificates only. Use --grid for coverage.")
+            left = scan(exes.get("split"), k, args.jobs, saved=args.saved)
+            stats.append(supplement(left, exes, args.jobs))
+        print("Combined", tuple(map(sum, zip(*stats, strict=True))), flush=True)
 
 
 if __name__ == "__main__":

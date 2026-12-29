@@ -1,6 +1,6 @@
 # The meeting criterion from base 257 through base 65535
 
-**Status.** Hand proof candidate with integer certificates. The first pass is [WordEntrance](WordEntrance.md). Here we prove the result for the cases left by that pass. The finite tests concern comparison trajectories. The proof for arbitrarily large inputs uses the comparison theorems cited there. No Lean verification of this interval is claimed.
+**Status.** Hand proof candidate with integer certificates. The first pass is [WordEntrance](WordEntrance.md). All further parameters are generated from the same cycles. The two word comparisons apply to every cycle outside the short-period theorem. The finite tests concern comparison trajectories. The proof for arbitrarily large inputs uses the comparison theorems cited there. No Lean verification of this interval is claimed.
 
 **Theorem.** Let $257\le b<65536$, let $m_0$ be the odd part of $b-1$, and put $T_e(x)=x+s_b(x)+e$ for any fixed integer $e\ge0$. For $x,y\ge0$ with $x+e,y+e>0$,
 $$
@@ -10,69 +10,45 @@ $$
 $$
 Necessity follows since $T_e(x)+e\equiv2(x+e)\pmod {m_0}$ and doubling is invertible. For sufficiency use [AlignedZero](../../../zero_cycle/notes/AlignedZero.md) on the zero label. In all other cases we prove the hypotheses of WordEntrance, or use [ShortPeriodBand](ShortPeriodBand.md) when $b\ge2048$ and the period is at most ten. The argument covers each orientation of the cycle.
 
-## 1. Individual parameters
+## 1. Trading a time delay for a spatial allowance
 
-Use $D=b-1$, $M=b^2$ and $B=b^3$. Take the phases $d_i$ in doubling order on the negative stable lift. [The data](row_prices.txt) have one line for each remaining radix and cycle, in the following order.
-$$
-   b,\ d_0,\ \ell,\ g,\ N,\ d_+,\ d_-,\ k_+,\ k_-,\ K,\ v,\ T,\ R,\ p,\ m .
-$$
-Here $d_0$ is the least positive phase, and $\ell$ the exact period. The speed bound $g$, run length $N$ and costs $d_\pm$ enter (2)–(3) of WordEntrance. The shift budgets $k_\pm$ and lag $K$ are as in [RowBarriers](RowBarriers.md). The implementation checks individual words with segments of at most $2^v$ steps. A final pair $p,m$ supplies an optional stronger speed estimate. Zeros in the column $K$ specify the alternate lower test of Section 2 below.
+Put $D=b-1$, $M=b^2$ and $B=b^3$. Use the phases $d_i$ on the negative stable lift and the two comparisons of [RowBarriers](RowBarriers.md). The upper comparison acts at cost $d_+-k$. In the lower comparison the same test at cost $d_-+J+k$ must bound a deficit on the decreasing clock and give a gain on the increasing clock. Here $Jb$ is the fixed delay and $KM$ is the deficit allowance. For the first pass $K=J-1$. For the additional cycles we can also take $K=J+1$.
 
-[The replay](row_replay.c) requires the upper word for every record. When $K>0$ it checks the lower word too, using $T=R=0$. The default moving estimate for $g$ is supplemented by the same bound at each bin count $2^j<b/2$ with $4\le j\le10$. The initial search used the fact that a difficult rotation can require a larger cost than the first phase. Whenever a trial failed we could adjust the price at that rotation. Only the final common parameters are used in the proof. In particular no monotonicity of the implementation as a function of the cost is required.
+The latter choice enlarges the ceiling of the lower comparison by two cells without changing its cost. Indeed the reverse coefficient in a real wait is $d_--1$. The spatial translation costs $K$, so after allowing the phase shift we need only
+$$
+                 d_--1+K+k\le d_-+J+k .
+$$
+To retain this saving for arbitrary large carries, [the peak lemma](RowBarriers.md) uses the nonzero clock prefix in each block except the last. On that last block we know the entire digit cost, with sum $DM$. It suffices to sum the remaining step bounds, since at these orders any residual deficit decreases rapidly after the carry.
 
-## 2. Separate reverse and forward tests
+The price of the larger ceiling is the signed prefix of RowBarriers. For each phase take the least admissible initial height above or equal to $-KM$. While below $-3D/2$ require the inputs at least $-B$ and use
+$$
+                    x'=A(x)+1-d_-+D-s_b(i).
+$$
+Require the height to reach $-3D/2$ or higher by $Jb$. This only tests the beginning of the same forward passage. For example the pairs $(b,d_0)=(258,1),(456,199)$ take $(J,K)=(3,4),(5,6)$, respectively. Both use the usual lower word with its two terminal intervals.
 
-For two short phase lists we use the following variant of RowBarriers. It removes the need to choose a common whole number of spatial cells for the deficit and the forward clipping level. All the quantities in the table are integers.
-$$
-\begin{array}{rrrrrrrrrr}
- b&d_0&\ell&g&N&d_+&d_-&T&R&C\\ \hline
- 258&1&16&71&3&6&-4&171967&151385&5\\
- 456&199&12&103&10&9&0&1097515&1063847&1
-\end{array}
-$$
-Use $C=1-d_-$ and test every rotation separately without shifting the clock. Let $s=s_b$. The reverse update at cost $c$ is
-$$
-           w'=w+s(w)+c-s(u),\qquad w-u+c+1\equiv-d_i\pmod D,
-                         \quad u=M-1,\ldots,0 .
-$$
-Start at the largest admissible $w\le T$. At every input allow a restart up to $M$ on that progression. Require all inputs and outputs below $B-D$ and use the two terminal conditions
-$$
-             w_{\rm end}\le T-D\quad(c=d_-),\qquad
-             w_{\rm end}\le R-1\quad(c=d_--1).                 \tag{1}
-$$
-Here $M\le T<B-D$ and $M<R<B$.
+## 2. Generating the parameters
 
-The first test works also at any lower coefficient $d_--\eta$. For $\kappa=\eta\bmod D$, an actual height is bounded by the test height plus $\kappa$. This holds at every fresh entry up to $M$ and every incoming height at most $T$ by the residue, and is preserved since $s(w+\kappa)\le s(w)+\kappa$ and $\eta\ge\kappa$. Monotonicity on the progression is used only below $B$, where adding $D$ makes at most two carries. Thus each decreasing block, after removal of the clock prefix, stays below $B$ and returns to at most $T$. This is all that is needed in the induction of RowBarriers, Section 4, for reverse entries below $b^v$, $v\ge3$. For the actual wait before a carry, the last decreasing block has coefficient exactly $d_--1$. The second test therefore bounds the remaining deficit by $R$ when $H_0\le M$ in that section. It includes a fresh entry within this last block. A fresh deficit at the matched clock itself is at most $M+1\le R$. For $H_0>M$ use the recovery within $3b$ clocks already proved there.
+The [program](row_replay.c) receives the radix, least representative and exact period from [the first pass](verify_row_scan.py). The default speed estimate of WordEntrance is supplemented by the same estimate at each bin count $2^j<b/2$ with $4\le j\le10$. Use $g$ for the resulting lower bound and $N$ for the run length. Section 3 gives optional improvements to both.
 
-For the two forward tests use $S$ and $A$ of RowBarriers, with progression $x-i-d_-\equiv d_i\bmod D$ and clock $0\le i<M$. A start at a lower bound is rounded **up** on this progression. Stop successfully on reaching $B$.
+For a trial shift budget $k$ the cost $d_+$ is proposed by bisection in $[k+1,\lfloor b/6\rfloor]$ using the upper word. Another bisection proposes $d_-$ subject to (2)–(3) of WordEntrance. For the delay try integers within six of the initial proposal from the width calculation of [RotationIteration](../comparison/RotationIteration.md). At each delay try the two allowances of Section 1, subject to the size checks. The longer allowance is tried only for $b\le1024$. Failure can lead to smaller shift budgets or shorter segments. The implementation specifies the trial order and the rounding at each step.
 
-1. Start at $-R$. Through clock $3b$ clip above at zero on the progression, so that delayed nonnegative entries are included. At input $x$ use
+A proposal is used only after recomputing the cost inequalities, both full word tests and the required signed prefix. In particular, bisection does not require a monotonicity theorem for the numerical comparisons. The cover uses $k_+=k_-=k$. Each accepted pair supplies the common early exit at $C=1-d_-$ and
 $$
-          x'=A_0(x)+1-d_--s(i),\qquad
-          A_0(x)=
-          \begin{cases}
-             A(x), & x\ge0,\\
-             \min(A(x)+D,2(x\bmod D)), & x<0.
-          \end{cases}
+                 2-d_+\le c_i\le C
 $$
-Require inputs strictly above $-B$ and last output at least $M$.
-2. Start at zero with $A$ in place of $A_0$ and no clipping. Require inputs strictly above $-M$ and both the final input and output at least $M$.
-
-The first test is a lower comparison with the signed rule. At a larger negative input on the progression, monotonicity gives at least $A(x)+D$ before the common clock term. At a nonnegative input the least possible value on the progression gives $A(x\bmod D)=2(x\bmod D)$. This proves the formula even when the two heights have different signs. Clipping covers the large-order recovery and the initial clock-one start. An initial ordinary portion may still stop at a negative output by clock $M$.
-
-For later blocks numbered $j=1,\ldots,b-1$, subtract $jM$ so that the spatial digit cancels the high clock cost. The second test applies. The original height stays positive since the relative height is greater than $-M$. It gains a full spatial cell at each block boundary and reaches $B$ before clock $B$ in the final block. This gives exactly the same passage to higher orders and common early exit at $C$ as RowBarriers, Section 4.
+on every rotation orbit. The criterion of WordEntrance then proves coalescence on the whole label.
 
 ## 3. Additional bounds on the fast coefficient and on failures
 
-The last two columns are either both zero or a pair $p,m$ for the [ordered potential](../comparison/OrderedCharge.md). With the latter, set the cap in the relaxation to $m$. Its output is used only after checking the height of every entry and **every** edge of (2) there, using integer lower roundings to millionths for the right side. The certified potential height may be smaller than $m$. The conversion (3) there uses upper roundings in the power of $r=1-1/b$. This yields a second independent lower bound for each $g_i$. The driver requires $g$ to be at most the larger of that result and the bound from Section 1.
+For the remaining cycles we run the [ordered potential](../comparison/OrderedCharge.md) with the [automatic search](../comparison/verify_ordered_charge.c). Its output is used only after checking the height of every entry and **every** required edge of (2) there, using integer lower roundings to millionths for the right side. The conversion (3) there uses upper roundings in the power of $r=1-1/b$. This yields a second lower bound for each $g_i$. We use the larger of the two bounds.
 
 When $N$ is smaller than the string length obtained in WordEntrance using this $g$, we additionally require the [inverse test](verify_radix_band.c) of [RadixBand, Section 4](RadixBand.md). It imposes (2) of [BackwardPhases](BackwardPhases.md) on each preceding representative at a common choice of $\gamma$ or $\gamma+1$ within the orbit. Retaining a candidate on overflow of a list of 64 entries can only weaken the test. The horizon is at most $80b$. The same greedy calculation as in WordEntrance is valid for these smaller sets of choices, selecting the least surviving value above the required lower bound. The driver requires the resulting sufficient length to be at most $N$.
 
-The two additional checks here are used only for $257\le b\le1024$. [The potential code](../comparison/verify_ordered_charge.c) accepts selected cases with a command-line argument. Its usual full output through 256 is unchanged. The inverse code has a larger array allowance. On the inverse inputs $j\le80b<b^2$, $s(j)\le2D$, and each addition before inversion is below $4b$. The heights fit below $4b(80b+1)<\min(b^4,2^{31})$. The potential powers are stored in signed 64-bit integers, with at most eight radix lengths of negative exponents and scale $10^6$. Even the power before division on a rounding step is bounded by $10^6 b(1-1/b)^{-8b}$ times two. In the separate test of Section 2 the heights and signed intermediate values have magnitude below $b^3+6b$ for $b\le1024$.
+These extra checks are used only for $257\le b\le1024$. On the inverse inputs $j\le80b<b^2$, $s_b(j)\le2D$, and each addition before inversion is below $4b$. The heights fit below $4b(80b+1)<\min(b^4,2^{31})$. The potential powers are stored in signed 64-bit integers, with at most eight radix lengths of negative exponents and scale $10^6$. Even the power before division on a rounding step is bounded by $10^6 b(1-1/b)^{-8b}$ times two. The signed prefix uses 64-bit heights in $[-B,B]$ and individual steps of magnitude below $6b$ before stopping.
 
 ## 4. Inventory and reproduction
 
-| Radices | Nonzero cycles | By short period | By the first pass | Separate prices |
+| Radices | Nonzero cycles | By short period | By the first pass | Additional search |
 |---|---:|---:|---:|---:|
 | 257–2047 | 20,512 | 0 | 20,044 | 468 |
 | 2048–4095 | 35,926 | 5,122 | 30,774 | 30 |
@@ -82,13 +58,14 @@ The two additional checks here are used only for $257\le b\le1024$. [The potenti
 | 32768–65535 | 1,745,142 | 82,171 | 1,662,940 | 31 |
 | **Total** | **2,810,092** | **159,192** | **2,650,333** | **567** |
 
-The first pass and period counts are verified by [verify_row_scan.py](verify_row_scan.py). For the last column the driver checks equality of the list of triples $(b,d_0,\ell)$ with the cases left by the split. Of the 567 additional labels, 264 use an ordered potential, 89 require the additional inverse test, and two use the separate lower test. These counts can overlap. On each remaining label WordEntrance applies with the certified parameters. Together with the first pass this proves the theorem. $\square$
+The [driver](verify_matched_rows.py) takes all triples $(b,d_0,\ell)$ left by the first pass and checks that the additional search succeeds on exactly this set. Of these 567 cycles, 483 pass before Section 3. The 84 remaining cycles use ordered potentials. Of the 73 inverse calculations, 38 shorten the sufficient string length. In all, 228 of the 567 use $K=J+1$. The final tests use 59,171 sampled words per side. These counts describe the output. No file of individual prices is required.
 
-Run the [driver](verify_matched_rows.py) from this directory with Python 3.10 or later and a C11 compiler. The full check is the longer command.
+Together with the independent enumeration in WordEntrance and the short-period argument, this proves the theorem. $\square$
+
+Run the full calculation from this directory with Python 3.10 or later, assertions enabled and a C11 compiler.
 
 ```text
-python -B verify_matched_rows.py --jobs 10
-python -B verify_matched_rows.py --grid --jobs 10
+python -B verify_matched_rows.py --grid --jobs 12
 ```
 
-Without the grid option the check verifies only the supplied prices, including the extra tests in Sections 2–3. To repeat one or more complete bands append `--band` followed by the desired indices from WordEntrance. Band 8 includes the whole first row. The larger bands can be computed independently. The listed prices and all verification steps use integers.
+For a subset of bands append `--band` followed by their indices from WordEntrance. Band 8 includes the entire first row. The default invocation without options tests scalar bounds only. With `--saved DIRECTORY` in place of `--grid`, the program checks the inventory of partitions saved with `verify_row_scan.py --grid --out DIRECTORY` and runs just the additional search. This shorter mode relies on the previous primary calculations. The [old price list](row_prices.txt) is retained for comparison.

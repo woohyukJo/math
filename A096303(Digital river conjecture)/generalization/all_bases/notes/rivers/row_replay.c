@@ -1,97 +1,110 @@
-/* Check individual prices and word witnesses for labels left by row_scan.c. */
+/* Terms in the word test. The search only proposes integer parameters.
+ * Every successful word and numerical inequality is checked separately. */
 #include "row_tests.h"
 
-static int basic,run0;
-static int prepare_case(int base,int x,int length0,int g,int n,int plus,int minus,int ku,int lv){
- ok(257<=base&&base<LIMIT&&1<=x&&x<base-1&&x%((base-1)&-(base-1))==0);
- ok(2<=length0&&length0<base-1&&lv>=0&&lv<=12);
- prepare(base,x,length0,12);
- for(int i=1;i<l;i++)ok(ph[i]>x);
- Prices v=statistics();
- int lambda=v.g;
- v.g=speed(lambda,0);
- for(int i=4;i<=10&&(1<<i)<b/2;i++)v.g=mx(v.g,speed(lambda,i));
- basic=v.g;
- ok(g>=6&&g<=v.top+3);
- v.g=g;v.span=streak(g,v.top);
- run0=v.span;
- ok(n>=1&&n<=run0);
- v.span=n;
- ok(ku>=0&&16*ku<=b&&plus>=ku+1&&plus<=b/6);
- ok(minus>=-b/6&&minus<plus);
- ok(plus<=upper_cost(v,minus)&&1-minus<=(b+2)/3&&b-plus>=(b+1)/2+8);
- barriers();
- int a=run_set(1,plus,ku,4,lv);
- ok(a>0);
- return a;
+/* Check the initial negative portion of the forward comparison. */
+static int early(int minus,int J,int K){
+ if(K<J)return 1;
+ for(int p=0;p<l;p++){
+    I x=-(I)K*B;
+    x+=modu(ph[p]+minus-x,D);
+    for(int i=0;i<J*b&&2*x< -3*D;i++){
+       if(x< -BB)return 0;
+       x=step(x,i/b,i%b,minus)+D;
+    }
+    if(2*x< -3*D)return 0;
+ }
+ return 1;
 }
 
-static int check_lower(int minus,int kl,int lag,int lv){
- ok(kl>=0&&kl<=b/16&&lag>=3&&lag<=b/8);
- ok(lag+1+kl<=b/8&&minus+lag+1+kl<=b/6);
- int a=run_set(0,minus,kl,lag,lv);
- ok(a>0);
- return a;
-}
-/* An alternate lower certificate on full phase lists. These inputs are
- * small enough to take each step. See MatchedRows. */
-static int digits2[1024*1024];
-static int digits3(int x){return x/(int)B+digits2[x%(int)B];}
-static int reverse_cap(int price,int t,int p){
- int x=t-(int)modu((I)t-B+1+price+1+ph[p],D);
- for(int u=(int)B-1;u>=0;u--){
-    if(x<B)x=(int)(B-modu(B-u+price+1+ph[p],D));
-    ok(0<=x&&x<BB-D);
-    x+=digits3(x)+price-digits2[u];
-    ok(x<BB-D);
-    if(++p==l)p=0;
+typedef struct{int plus,minus,k,J,K,lv;} Offer;
+
+static int choose(Prices u,int k,int lv,Offer *o){
+ int low=k,high=b/6+1;
+ while(high-low>1){
+    int mid=(high+low)/2;
+    if(run_set(1,mid,k,3,lv)>0)high=mid;
+    else low=mid;
  }
- return x;
-}
-static void forward_floor(int bound,int price,int p,int first){
- int x=bound+(int)modu((I)ph[p]+price-bound,D);
- for(int i=0;i<B;i++){
-    if(first&&i<=3*b&&x>0)x=-(int)modu(-ph[p]-i-price,D);
-    if(x>=BB)return;
-    ok(x>(first?-BB:-B));
-    if(!first&&i==B-1)ok(x>=B);
-    if(x<0){
-        int k=(-x+(int)B-1)/(int)B;
-        int v=x+digits2[x+k*(int)B]-k;
-        x=(first?mn(v+D,2*(int)modu(x,D)):v)+1-price-digits2[i];
-    }else x+=digits3(x)+1-price-digits2[i];
-    if(++p==l)p=0;
+ int plus=high;
+ if(plus>b/6)return 0;
+ low=-b/6-1;
+ while(high-low>1){
+    int mid=low+(high-low)/2;
+    if(upper_cost(u,mid)>=plus)high=mid;
+    else low=mid;
  }
- ok(x>=B);
-}
-static void separate(int price,int t,int r){
- ok(b<=1024&&B<=t&&t<BB-D&&B<r&&r<BB);
- for(int i=0;i<B;i++)digits2[i]=i/b+i%b;
- for(int i=0;i<l;i++){
-    ok(reverse_cap(price,t,i)+D<=t);
-    ok(reverse_cap(price-1,t,i)+1<=r);
-    forward_floor(-r,price,i,1);
-    forward_floor(0,price,i,0);
+ int minus=high;
+ if(minus>=plus||upper_cost(u,minus)<plus)return 0;
+ int center=1+mx(3,scaled(u.t*155/1000)),end=mn(b/8,b/6-minus)-k;
+ for(int i=0;i<=12;i++){
+    int J=center+(i%2?-(i+1)/2:i/2);
+    if(J<3||J>end)continue;
+    for(int K=J-1;K<=J+1;K+=2){
+       if(K<3||(K>J&&b>1024))continue;
+       if(word_set(0,minus,k,J,K,lv)>0&&early(minus,J,K)){
+          *o=(Offer){plus,minus,k,J,K,lv};return 1;
+       }
+    }
  }
+ return 0;
 }
+
+static int proposal(Prices u,Offer *o){
+ int k=b<=1024?0:mn(l-1,b/160);
+ if(choose(u,k,b<=1024?10:12,o))return 1;
+ if(k>0&&choose(u,k/2,10,o))return 1;
+ if(k>1&&b<8192&&choose(u,0,10,o))return 1;
+ return b<=1024&&choose(u,0,2,o);
+}
+
+static Prices setup(int base,int x,int ell,int gain,int inv,int *basic,int *run0){
+ ok(257<=base&&base<LIMIT&&1<=x&&x<base-1&&x%((base-1)&-(base-1))==0);
+ ok(2<=ell&&ell<base-1);
+ prepare(base,x,ell,12);
+ for(int i=1;i<l;i++)ok(ph[i]>x);
+ Prices u=statistics();
+ int lambda=u.g;
+ u.g=speed(lambda,0);
+ for(int j=4;j<=10&&(1<<j)<b/2;j++)u.g=mx(u.g,speed(lambda,j));
+ *basic=u.g;
+ u.g=mx(u.g,gain);
+ ok(6<=u.g&&u.g<=u.top+3);
+ *run0=streak(u.g,u.top);
+ u.span=inv?mn(*run0,inv):*run0;
+ ok(u.span>=1);
+ barriers();
+ return u;
+}
+
+static void check(Prices u,Offer o,int *a,int *v){
+ ok(o.k>=0&&o.k<=b/16&&o.lv>=0&&o.lv<=12);
+ ok(o.k+1<=o.plus&&o.plus<=b/6&&o.plus>o.minus&&o.minus>=-b/6);
+ ok(o.plus<=upper_cost(u,o.minus)&&1-o.minus<=(b+2)/3&&b-o.plus>=(b+1)/2+8);
+ ok(3<=o.J&&3<=o.K&&o.K<=o.J+1&&o.J+o.k<=b/8&&o.minus+o.J+o.k<=b/6);
+ ok(o.K<o.J||early(o.minus,o.J,o.K));
+ *a=word_set(1,o.plus,o.k,o.J,o.K,o.lv);
+ *v=word_set(0,o.minus,o.k,o.J,o.K,o.lv);
+ ok(*a>0&&*v>0);
+}
+
 int main(void){
- int base,x,length0,g,n,plus,minus,ku,kl,lag,lv,t,r;
+ int base,x,ell,gain,inv;
  ok(sizeof(int)==4&&sizeof(V)==8);
  prices();
  for(;;){
-    int ct=scanf("%d%d%d%d%d%d%d%d%d%d%d%d%d",&base,&x,&length0,&g,&n,&plus,&minus,&ku,&kl,&lag,&lv,&t,&r);
+    int ct=scanf("%d%d%d%d%d",&base,&x,&ell,&gain,&inv);
     if(ct<0)break;
-    ok(ct==13);
-    int a=prepare_case(base,x,length0,g,n,plus,minus,ku,lv);
-    int v=l;
-    if(lag){
-        ok(t==0&&r==0);
-        v=check_lower(minus,kl,lag,lv);
-    }else{
-        ok(kl==0);
-        separate(minus,t,r);
-    }
-    printf("%d %d %d %d %d %d %d %llu\n",base,x,length0,basic,run0,a,v,evals);
+    ok(ct==5);
+    int basic,run0,a=0,v=0;
+    Prices u=setup(base,x,ell,gain,inv,&basic,&run0);
+    Offer o={0};
+    int found=proposal(u,&o);
+    V trials=evals;evals=0;
+    if(found)check(u,o,&a,&v);
+    printf("%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %llu %llu\n",
+           base,x,ell,basic,run0,u.g,u.span,found,o.plus,o.minus,o.k,o.J,o.K,o.lv,
+           a,v,trials,evals);
     clear_all();
  }
  return 0;

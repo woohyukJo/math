@@ -38,7 +38,7 @@ The two word comparisons in [RowBarriers](RowBarriers.md) serve different purpos
 
 A third estimate bounds the first coefficient permitting speed $b$. [WordEntrance](WordEntrance.md) uses its separation from the slower coefficients to limit the time available for an early crossing. Arithmetic on the ordered phases excludes a consecutive run of failures of the required length. The resulting meeting theorem applies at arbitrarily high orders. None of the finite tests infer coalescence by following physical rivers to a numerical cutoff.
 
-Of the middle interval's nonzero cycles, 159,192 use [ShortPeriodBand](ShortPeriodBand.md), 2,650,333 pass the common search, and 567 use the [listed parameters](row_prices.txt). The checker independently counts cycles using Euler's totient and the order of two. It also compares the set of cases left by the search with the keys of the parameter file.
+Of the middle interval's nonzero cycles, 159,192 use [ShortPeriodBand](ShortPeriodBand.md). The first search gives word certificates for 2,650,333. The [same comparison with a flexible spatial allowance](MatchedRows.md) covers all 567 remaining cycles. The checker independently counts cycles using Euler's totient and the order of two. It generates the comparison parameters without a list of prices.
 
 ## 3. Verification and scope
 
@@ -48,6 +48,6 @@ In this directory use Python with assertions enabled and a C11 compiler. The fol
 python -B verify_matched_rows.py --grid --jobs 12
 ```
 
-Without the grid option only the additional certificates are checked. For the other two ranges follow [FullBand, Section 7](FullBand.md) and the [reproduction paragraph of LightLaunch](LightLaunch.md), including the checks in their cited earlier results.
+Without options only scalar bounds are checked. For the other two ranges follow [FullBand, Section 7](FullBand.md) and the [reproduction paragraph of LightLaunch](LightLaunch.md), including the checks in their cited earlier results.
 
 The starting base 128 is the lower endpoint of this combination of proofs. It has no conjectured significance for the dynamics. For smaller bases see the [research overview](../../../README.md).
