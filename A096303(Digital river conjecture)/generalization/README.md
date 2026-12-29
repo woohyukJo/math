@@ -2,6 +2,8 @@
 
 **A [hand proof candidate covers every integer base $b\ge2^{24}$](all_bases/notes/rivers/UniformEntrance.md)** for all nonnegative drifts and all permitted starts. Below the [previous bound of $2^{25}$](all_bases/notes/rivers/ThreeDigits.md), it combines [the longest periods](all_bases/notes/rivers/BlockEntrance.md), [a Fourier estimate for intermediate periods](all_bases/notes/comparison/CoherentSpectrum.md) and [two comparisons for shorter periods](all_bases/notes/rivers/MatchedRange.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
+For odd $b\ge2^{23}$ and for $b\equiv1\bmod4$ from $2^{22}$, [the reduced denominator argument](all_bases/notes/rivers/ReducedDenominators.md) covers all labels.
+
 For smaller bases, [cycles of length at most ten](all_bases/notes/rivers/ShortPeriodBand.md) are covered from $b=2048$. A second [hand argument for $\ell\le b/48$](all_bases/notes/rivers/CoupledRange.md) applies from $2^{23}$ and allows the period $\ell$ to grow with the radix.
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
