@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{30}$의 합류 판정](all_bases/notes/rivers/LayeredComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{30}\le b<2^{34}$에서는 순환 길이 $\ell$과 $b/1200$의 대소에 따라 논증을 나눈다. 긴 순환 중 $\ell>b/576$에서 쓰는 유한 검산은 모든 라벨에 공통인 두 주파수 합의 구간 상계다. 일반 진법 논증은 Lean 검증 전이다.
+**[모든 정수 진법 $b\ge2^{28}$의 합류 판정](all_bases/notes/rivers/ClockComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{28}\le b<2^{30}$에서는 $P=b/\ell$을 써서 주기 $\ell$에 따라 나눈다. $P<192$이면 주파수 합을 구간으로 추정하고, $192\le P<640$이면 위상 순서를 맞춘다. $P\ge640$이면 순환 전체를 평균해 여러 자리를 한꺼번에 비교한다. 일반 진법 논증은 Lean 검증 전이다.
+
+[이전 하한 $2^{30}$](all_bases/notes/rivers/LayeredComparison.md)은 첫 회전에서의 속도를 위쪽 네 자리의 비교에 직접 전달해 얻었다.
 
 [이전 하한 $2^{34}$](all_bases/notes/rivers/ShiftedComparison.md)은 시계의 시작점을 옮겨 누적 오차를 상쇄하고 높이에 따라 출발 속도 하한을 올려 얻었다.
 
@@ -22,7 +24,7 @@
 
 [이전 하한 $2^{48}$](all_bases/notes/rivers/TransportComparison.md)은 한 자리 아래의 비용이 어떻게 변하는지 정확히 추적하고, 높이가 충분히 올라오면 더 큰 증가량을 적용한다.
 
-**[순환 길이 $\ell\le b/2^{20}$인 라벨은 $b\ge2^{28}$에서 합류한다는 손증명 후보](all_bases/notes/rivers/ShortProfiles.md)도 얻었다.** [여러 자릿수를 동시에 유지한 경로](all_bases/notes/comparison/DigitProfile.md)는 자릿수 경계에 맞춘 구간의 양 끝 중 하나에서 최솟값을 갖는다. 시작 구간에서 두 칸을 얻으면 시간과 높이를 옮겨 끝까지 유지할 수 있다. [정수 점화식과의 비교](all_bases/notes/comparison/ProfileTransfer.md)는 첫 자리의 위상만 평균한다. 길이 조건은 라벨마다 적용되며 이 하한 위의 모든 진법을 무조건 포함하지는 않는다.
+[초기 짧은 순환 논증](all_bases/notes/rivers/ShortProfiles.md)은 $b\ge2^{28}$에서 $\ell\le b/2^{20}$을 추가로 요구했다. [여러 자릿수를 동시에 유지한 경로](all_bases/notes/comparison/DigitProfile.md)와 [정수 점화식의 비교](all_bases/notes/comparison/ProfileTransfer.md)를 도입한 단계다. 현재 같은 하한에서는 길이 제한을 없앴다.
 
 [이전 하한 $2^{56}$](all_bases/notes/rivers/CentralComparison.md)은 [마지막에 필요한 비용 구간](all_bases/notes/comparison/CentralCosts.md)을 좁히고 [움직이는 경로의 위상 평균](all_bases/notes/comparison/MovingFrequency.md)을 직접 계산한다.
 
@@ -289,6 +291,10 @@ $$
 [시계 이동으로 위상 맞추기](all_bases/notes/comparison/ClockMatching.md)는 한 주기 안에서 시계를 옮겨 두 정수 경로의 위상 순서를 맞춘다. 길이가 다른 두 구간의 증가량도 같은 총길이로 반복해 겹치는 조각마다 비교할 수 있다. [검산](all_bases/notes/comparison/verify_clock_matching.py)은 시계 이동과 구간 분할을 다룬다.
 
 [빠른 비교식의 이동 오차](all_bases/notes/comparison/DriftPenalty.md)는 일의 자리 값을 $b$로 나눠 위상과 함께 추적하고, 지수함수의 접선과 실제 값의 차이를 써서 큰 이동의 영향을 상쇄한다. [검산](all_bases/notes/comparison/verify_drift_penalty.py)은 이동량 항등식과 세 종류의 오차를 확인한다.
+
+[처음 두 복귀 비용의 간격](all_bases/notes/comparison/ReturnSeparation.md)은 한 주기에 움직이는 거리를 두 로그의 차이로 비교해 얻는다. 이 간격으로 위상을 맞추는 데 든 비용과 첫 출발의 손실을 감당한다. [검산](all_bases/notes/comparison/verify_return_separation.py)은 네 가지 오차 범위에서 양·음의 속도로 생기는 두 넓이를 비교한다.
+
+[하한 $2^{28}$의 손증명 후보](all_bases/notes/rivers/ClockComparison.md)는 긴 순환에서 [주파수 구간 상계](all_bases/notes/comparison/verify_clock_average.py)를 쓰고, 중간 순환에서 위상 순서를 맞추고, 짧은 순환에서 첫 복귀 높이의 두 넓이를 써서 비용의 하한을 높인다. [가중치 조건 27개](all_bases/notes/rivers/verify_clock_comparison.py)를 각 구간에서 확인했다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 

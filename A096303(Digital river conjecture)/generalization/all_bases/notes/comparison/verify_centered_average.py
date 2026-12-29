@@ -71,7 +71,7 @@ def factor(a, b, d):
     return min(two, (1+2*d*(1/m+j*step))/(1-2*d*l*step))
 
 
-def costs(a, b, d, p):
+def costs(a, b, d, p, *, bounds=BOUNDS, fixed=Q("25.4")):
     H = max(abs(a+Q(".5")), abs(b+Q(".5")))+1+d
     assert H < 6
     if a >= Q(".5")+d:
@@ -82,7 +82,7 @@ def costs(a, b, d, p):
         v = max(3+12*d, 2+6*d-2*a, 2*(b+1+d))
         e = Q("6.25")+18*d
     q = factor(a, b, d)
-    table = BOUNDS[p]
+    table = bounds[p]
     # A finite choice of slope cutoffs for the whole cost interval.
     choices = []
     for j in range(20, 81):
@@ -93,13 +93,13 @@ def costs(a, b, d, p):
         A1, A2 = Q(table[index], 10), Q(table[index+1], 10)
         per_var = Q("1.01")*A2/(2*PI*c)+Q(".01")
         R = c*A1+per_var*v+Q(".01")
-        J = Q("25.4")+per_var*e
+        J = fixed+per_var*e
         choices.append((q*R+J+Q(".75"), c))
     return min(choices)
 
 
-def charge(p, d):
-    return max(costs(Q(i, 20), Q(i+1, 20), d, p)+(i,) for i in range(-85, 85))
+def charge(p, d, **params):
+    return max(costs(Q(i, 20), Q(i+1, 20), d, p, **params)+(i,) for i in range(-85, 85))
 
 
 def check():

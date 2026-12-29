@@ -188,6 +188,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [OrbitComparison](all_bases/notes/rivers/OrbitComparison.md) | Complete meeting criterion for $b\ge2^{36}$ by matching each entrance to its rotation orbit | [checks](all_bases/notes/rivers/verify_orbit_comparison.py) |
 | **[ShiftedComparison](all_bases/notes/rivers/ShiftedComparison.md)** | Every base from $2^{34}$ by shifting the reference clock and accelerating the initial ascent | [checks](all_bases/notes/rivers/verify_shifted_comparison.py) |
 | **[LayeredComparison](all_bases/notes/rivers/LayeredComparison.md)** | Every base from $2^{30}$ by a shared centered phase field, binary word counts and a four-digit return profile | [checks](all_bases/notes/rivers/verify_layered_comparison.py) |
+| **[ClockComparison](all_bases/notes/rivers/ClockComparison.md)** | Meeting from $2^{28}$ using aligned clocks, a sharper fast bound and consecutive crossing times | [intervals](all_bases/notes/rivers/verify_clock_comparison.py), [phase sums](all_bases/notes/comparison/verify_clock_average.py) |
 | [ShortProfiles](all_bases/notes/rivers/ShortProfiles.md) | Every label of period at most $b/2^{20}$ from $b=2^{28}$ by a single comparison retaining all higher digits | [checks](all_bases/notes/rivers/verify_short_profiles.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
@@ -571,6 +572,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [CrossingTimes](all_bases/notes/comparison/CrossingTimes.md) | Last passage times at two resolutions give lower bounds on coefficients needed to cross successive cells | [integer bounds](all_bases/notes/comparison/verify_crossing_times.py) |
 | [ClockMatching](all_bases/notes/comparison/ClockMatching.md) | Align the input phases on two intervals and compare displacements even when the lengths differ | [checks](all_bases/notes/comparison/verify_clock_matching.py) |
 | [DriftPenalty](all_bases/notes/comparison/DriftPenalty.md) | The tangent error in the fast graph absorbs large jumps of the moving translate | [checks](all_bases/notes/comparison/verify_drift_penalty.py) |
+| [ReturnSeparation](all_bases/notes/comparison/ReturnSeparation.md) | Logarithmic comparisons of the inverse times bound the gap between the first two return costs | [checks](all_bases/notes/comparison/verify_return_separation.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

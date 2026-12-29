@@ -60,13 +60,13 @@ Both bounds are nonincreasing since the feasible sets in (1) are nested. Take an
 
 ## 2. Locating the velocity
 
-For this section assume $b\ge2^{28}$, $P\ge128$ and $|f_0(z)-(1/2-z)|\le0.09$. Let $G=Rf_0$ be the first rotation in [RotationIteration](RotationIteration.md). We can choose $F$ with
+For this section assume $b\ge2^{28}$, $P\ge128$ and $|f_0(z)-(1/2-z)|\le0.10$. Let $G=Rf_0$ be the first rotation in [RotationIteration](RotationIteration.md). We can choose $F$ with
 $$
                    G(A+\epsilon)\le F(A)\le G(A-\epsilon),          \tag{5}
 $$
 using $\epsilon=2.8/P+1000/b$ on the real line and $\epsilon=1.3/P+1000/b$ on $|A|\le1.26$.
 
-Use [SlidingAverage, (1)](SlidingAverage.md) and [ShiftedSeams, Section 2](ShiftedSeams.md) at argument $x$ for the reference with field $f_0$. The unwrapped slope satisfies $|1-Y'|\le H=|x+1/2|+1.09$. On (1) the same proof gives angular allowance $H/(2P)+10/b$ and displacement error
+Use [SlidingAverage, (1)](SlidingAverage.md) and [ShiftedSeams, Section 2](ShiftedSeams.md) at argument $x$ for the reference with field $f_0$. The unwrapped slope satisfies $|1-Y'|\le H=|x+1/2|+1.10$. On (1) the same proof gives angular allowance $H/(2P)+10/b$ and displacement error
 $$
                      (12/b)T+1/(4P)+3/P^2+100/b .
 $$

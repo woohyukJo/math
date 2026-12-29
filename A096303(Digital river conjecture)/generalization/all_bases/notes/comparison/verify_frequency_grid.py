@@ -38,25 +38,26 @@ def up(a, b):
     return -(-a//b)
 
 
-def squared(k):
-    # sin(y)/y through degree 100 with absolute remainder y^102 / 103!.
-    assert 1 <= k <= N and N*N < K*K*104*105
+def squared(k, K=K, terms=50):
+    # sin(y)/y through degree 2*terms with the next Taylor term for the error.
+    l = 2*terms+2
+    assert 1 <= k <= N and N*N < K*K*(l+2)*(l+3)
     x, y = k*k, K*K
     num = den = 1
-    for s in range(50, 0, -1):
+    for s in range(terms, 0, -1):
         den *= y*(2*s)*(2*s+1)
         num = den-x*num
-    assert den == factorial(101)*K**100
-    num = abs(num)*102*103*y+x**51
-    den *= 102*103*y
+    assert den == factorial(l-1)*K**(l-2)
+    num = abs(num)*l*(l+1)*y+x**(terms+1)
+    den *= l*(l+1)*y
     return min(SQ, up(K*K*SQ, k*k), up(num*num*SQ, den*den))
 
 
-def envelope():
+def envelope(K=K, terms=50, W=W, L=L):
     weights = [0]*(N+2)
     mass = moment = 0
     for k in range(N, 0, -1):
-        z = squared(k)
+        z = squared(k, K, terms)
         weights[k] = max(weights[k+1], z)
         mass += up(z*100000, 314159*k)
         moment += up(z*100000*SCALE, 314159*isqrt(k*SCALE**2))
@@ -65,12 +66,13 @@ def envelope():
     # Check the Horner calculation against direct rational sums.
     for k in (1, 191, 192, 593, 604, 1300, 4095, 4096):
         t = Q(k, K)
-        v = sum((-1)**j*t**(2*j)/factorial(2*j+1) for j in range(51))
-        assert squared(k) == -(-min(1, 1/t**2, (abs(v)+t**102/factorial(103))**2)*SQ//1)
+        v = sum((-1)**j*t**(2*j)/factorial(2*j+1) for j in range(terms+1))
+        err = t**(2*terms+2)/factorial(2*terms+3)
+        assert squared(k, K, terms) == -(-min(1, 1/t**2, (abs(v)+err)**2)*SQ//1)
     return weights
 
 
-def tail():
+def tail(K=K, fees=(340, 860)):
     assert prod(PRIMES[:10]) > TOP and isqrt(N)**2 == N
     maxima = []
     for r in range(1, 10):
@@ -82,7 +84,7 @@ def tail():
         a += (Q("5.4")*root_upper(6)*min(mixed, one)+Q("4.83")*one)/PI
         maxima.append((a, total/PI))
     a, f = (max(v)*Q(K*K, N*N) for v in zip(*maxima))
-    assert 2*a/3+3*f/2 < Q(".34") and 2*a+3*f/2 < Q(".86")
+    assert 2*a/3+3*f/2 < Q(fees[0], 1000) and 2*a+3*f/2 < Q(fees[1], 1000)
     assert Q("1.65")*(1+Q(7, 5)**2) < 5
 
 
@@ -126,8 +128,9 @@ def build(exe):
                     "-o", str(exe)], check=True)
 
 
-def compute(pairs, jobs, exe):
-    weights = envelope()
+def compute(pairs, jobs, exe, weights=None):
+    if weights is None:
+        weights = envelope()
     encoded = {
         g: " ".join(str(up(weights[g*j]*100000, 2**11*314159*j))
                     for j in range(1, N//g+1)).encode("ascii")
@@ -161,8 +164,8 @@ def compute(pairs, jobs, exe):
     return maxima
 
 
-def combine(families, maxima):
-    for lower, targets in BOUNDS.items():
+def combine(families, maxima, bounds=BOUNDS, fees=(340, 860)):
+    for lower, targets in bounds.items():
         worst = [0]*4
         for group in families.values():
             totals = [0]*4
@@ -182,7 +185,7 @@ def combine(families, maxima):
                         u = max(u, up(500000*SQ*SQ, 7*314159*g*bottom))
                     totals[j] += u
             worst = list(map(max, worst, totals))
-        caps = [up(x*1000, SQ)+(860 if j % 2 else 340) for j, x in enumerate(worst)]
+        caps = [up(x*1000, SQ)+fees[j % 2] for j, x in enumerate(worst)]
         print("P >=", lower, "bounds in thousandths", *caps)
         assert all(x <= 100*y for x, y in zip(caps, targets, strict=True))
 

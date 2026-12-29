@@ -15,8 +15,8 @@ def scalar():
                 assert (duration*b-s) % b == (-s) % b
                 if s:
                     assert (duration*b-s) % b == b-s
-    assert Q("4.29")+Q("2.8")/P+Q(1000, B)+Q("1.59") < 6
-    assert Q("1.27")+Q("1.3")/P+Q(1000, B)+Q("1.59") < Q("2.9")
+    assert Q("4.29")+Q("2.8")/P+Q(1000, B)+Q("1.60") < 6
+    assert Q("1.27")+Q("1.3")/P+Q(1000, B)+Q("1.60") < Q("2.9")
     for h, k in (("6", "2.8"), ("2.9", "1.3")):
         assert Q(h)/2+Q(1, 4)+Q(3, P) < Q(k)+Q(1, 2)
     assert Q(1, 4)+Q(3, P) < 1
