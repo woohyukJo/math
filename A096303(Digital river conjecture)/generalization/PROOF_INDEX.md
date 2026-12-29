@@ -186,6 +186,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [VariationComparison](all_bases/notes/rivers/VariationComparison.md) | Every integer radix from $2^{38}$ by averaging on the entire excursion, with separate treatment at $\ell=b/2048$ | [checks](all_bases/notes/rivers/verify_variation_comparison.py) |
 | [OrbitComparison](all_bases/notes/rivers/OrbitComparison.md) | Complete meeting criterion for $b\ge2^{36}$ by matching each entrance to its rotation orbit | [checks](all_bases/notes/rivers/verify_orbit_comparison.py) |
 | **[ShiftedComparison](all_bases/notes/rivers/ShiftedComparison.md)** | Every base from $2^{34}$ by shifting the reference clock and accelerating the initial ascent | [checks](all_bases/notes/rivers/verify_shifted_comparison.py) |
+| **[LayeredComparison](all_bases/notes/rivers/LayeredComparison.md)** | Every base from $2^{30}$ by a shared centered phase field, binary word counts and a four-digit return profile | [checks](all_bases/notes/rivers/verify_layered_comparison.py) |
 | [ShortProfiles](all_bases/notes/rivers/ShortProfiles.md) | Every label of period at most $b/2^{20}$ from $b=2^{28}$ by a single comparison retaining all higher digits | [checks](all_bases/notes/rivers/verify_short_profiles.py) |
 | [NestedCuts](all_bases/notes/rivers/NestedCuts.md) | Exact prefix removal at matched clocks, with a rule for decoding the terminal digits | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
 | [RowProfile](all_bases/notes/rivers/RowProfile.md) | Two possible first-exit times and the depth profile throughout an uninterrupted crossing | [verify_nested_cuts](all_bases/notes/rivers/verify_nested_cuts.py) |
@@ -564,6 +565,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [ShiftedSeams](all_bases/notes/comparison/ShiftedSeams.md) | A translation in time that recovers a velocity drop near each clock boundary | [checks](all_bases/notes/rivers/verify_shifted_comparison.py) |
 | [DoubleAverage](all_bases/notes/comparison/DoubleAverage.md) | Phase estimates with two short averages in the argument and a reciprocal derivative for directed motion | [bounds](all_bases/notes/comparison/verify_double_average.py) |
 | [FrequencyGrid](all_bases/notes/comparison/FrequencyGrid.md) | Two uniform kernel bounds from real slope intervals and reduced prime factors | [interval sums](all_bases/notes/comparison/frequency_grid.c), [driver](all_bases/notes/comparison/verify_frequency_grid.py) |
+| [CenteredAverage](all_bases/notes/comparison/CenteredAverage.md) | A shared centered reference for both signs, with an average over shifts of the clock | [checks](all_bases/notes/comparison/verify_centered_average.py) |
+| [LayeredProfile](all_bases/notes/comparison/LayeredProfile.md) | A single comparison above the first rotation for four higher digits, including protection at launch | [checks](all_bases/notes/comparison/verify_layered_profile.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

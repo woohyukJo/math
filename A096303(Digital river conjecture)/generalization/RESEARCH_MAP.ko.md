@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{34}$의 합류 판정](all_bases/notes/rivers/ShiftedComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{34}\le b<2^{36}$에서는 순환 길이 $\ell$을 $b/1024$와 비교해 논증을 고른다. 긴 순환에서는 첫 자리의 오차를 계산하는 방식이 $\ell=b/700$에서 한 번 더 갈린다. 일반 진법 논증은 Lean 검증 전이다.
+**[모든 정수 진법 $b\ge2^{30}$의 합류 판정](all_bases/notes/rivers/LayeredComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{30}\le b<2^{34}$에서는 순환 길이 $\ell$과 $b/1200$의 대소에 따라 논증을 나눈다. 긴 순환 중 $\ell>b/576$에서 쓰는 유한 검산은 모든 라벨에 공통인 두 주파수 합의 구간 상계다. 일반 진법 논증은 Lean 검증 전이다.
+
+[이전 하한 $2^{34}$](all_bases/notes/rivers/ShiftedComparison.md)은 시계의 시작점을 옮겨 누적 오차를 상쇄하고 높이에 따라 출발 속도 하한을 올려 얻었다.
 
 [이전 하한 $2^{36}$](all_bases/notes/rivers/OrbitComparison.md)은 회전 궤도마다 다른 입구 폭을 사용해 얻었다.
 
@@ -273,6 +275,12 @@ $$
 [기준 시각을 옮기는 보조정리](all_bases/notes/comparison/ShiftedSeams.md)는 두 시계의 정수 부분이 한 칸 달라지는 구간을 이용해 누적 오차를 상쇄한다. [첫 자리 평균](all_bases/notes/comparison/DoubleAverage.md)에서는 같은 방향으로 움직이는 구간의 속도 역수를 쓴다. [하한 $2^{34}$의 증명](all_bases/notes/rivers/ShiftedComparison.md)에서는 처음에 얻은 높이가 두 배로 커질 때마다 더 큰 증가량을 보장해 올림 전의 시간 제한을 맞춘다.
 
 [주파수 합의 구간 상계](all_bases/notes/comparison/FrequencyGrid.md)는 분모의 소인수를 줄인 뒤 각 주파수에서 실수 기울기 구간 전체를 덮는다. 기울기와 격자 간격을 같은 비율로 줄이면 두 함수의 값이 모두 커진다. 이 성질로 격자점 사이의 오차까지 제어한다. [정수 합산](all_bases/notes/comparison/frequency_grid.c)과 [검산 코드](all_bases/notes/comparison/verify_frequency_grid.py)는 진법과 라벨에 공통인 부등식을 확인한다.
+
+[위상 평균의 중심을 맞춘 비교](all_bases/notes/comparison/CenteredAverage.md)는 위·아래 비교에 같은 함수를 쓴다. 두 방향의 허용 오차에 각각 평균 구간의 반지름만 더하면 된다. 영점이 이동하므로 속도 변화량의 증명에서 그 위치를 구간으로 다룬다. [검산 코드](all_bases/notes/comparison/verify_centered_average.py)는 순환 길이별로 필요한 오차를 점검한다.
+
+[첫 회전 위의 네 자리 비교](all_bases/notes/comparison/LayeredProfile.md)는 아래 두 자리의 속도를 구한 뒤 나머지 네 자리를 한 번에 처리한다. 첫 출발에서는 오차보다 높이가 작을 수 있다. 그때는 첫 두 자리에서 높이 $0.9b^2$에 도달한 뒤 $0.8b^2$ 아래로 내려가지 못함을 따로 보인다. [검산](all_bases/notes/comparison/verify_layered_profile.py)은 출발과 복귀의 부등식, 자리 사이의 항등식을 다룬다.
+
+[하한 $2^{30}$의 합류 증명](all_bases/notes/rivers/LayeredComparison.md)은 짧은 순환에서 서로 다른 위상을 이진 단어로 구별하고, $01$과 $001$에 가중치를 주어 한쪽으로 쏠릴 수 있는 정도를 제한한다. 긴 순환에서는 첫 회전 위의 네 자리 비교를 사용한다. [수치 조건](all_bases/notes/rivers/verify_layered_comparison.py)은 진법과 순환 길이를 나눈 21개 구간에서 검사했다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 

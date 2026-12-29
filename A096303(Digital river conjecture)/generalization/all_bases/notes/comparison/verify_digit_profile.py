@@ -11,14 +11,17 @@ def interval_grid(unit, depth, parts):
             for i in range(parts+(j < depth), 2*parts+1)]
 
 
-def width_series(B, w1, order=6, depth=16, parts=8, cell_error=20):
+def width_series(B, w1, order=6, depth=16, parts=8, cell_error=20,
+                 *, negative_intercept=Q(7, 6)):
     assert S % B == 0
     grid = [0]+interval_grid(S, depth, parts)
     size = len(grid)
     error = (size+1)*cell_error*S//B
     w = -(-w1*S//1)
-    basic_n = [6*S]*size
-    basic_d = [13*S+6*x for x in grid]
+    # Start each velocity table with the bound M(x) <= negative_intercept+x.
+    a, b = negative_intercept.numerator, negative_intercept.denominator
+    basic_n = [b*S]*size
+    basic_d = [(a+b)*S+b*x for x in grid]
     numer, denom = basic_n.copy(), basic_d.copy()
     widths = [w]
     for j in range(1, order):
@@ -39,14 +42,17 @@ def width_series(B, w1, order=6, depth=16, parts=8, cell_error=20):
     return [Q(x, S) for x in widths], Q(error, S)
 
 
-def first_hits(B, order=5, depth=24, parts=8):
+def first_hits(B, order=5, depth=24, parts=8, *, initial_gain=None):
     grid = interval_grid(B, depth, parts)
     infinity = 10**18
     times = [infinity]*len(grid)
     result = []
     for j in range(1, order+1):
         if j == 1:
-            gains = [min(3*x, B)*B//(6*B+min(3*x, B)) for x in grid]
+            if initial_gain is None:
+                gains = [min(3*x, B)*B//(6*B+min(3*x, B)) for x in grid]
+            else:
+                gains = [initial_gain(x, B) for x in grid]
         else:
             gains = [0]*len(grid)
             for i, x in enumerate(grid):
