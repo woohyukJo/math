@@ -257,6 +257,8 @@ $$
 
 [두 자리 시계 이동으로 위상을 덮는 증명](all_bases/notes/rivers/PhaseCover.md)은 $j+r\le K$인 $jb+r$칸만큼 출발 시각을 옮겨 한 증인을 여러 위상에서 쓴다. 같은 나머지를 빼고 나면 실제 덮이는 위상 수가 정해진다. [탐색](all_bases/notes/rivers/search_phase_cover.c)에서 제안한 계수와 덮개를 [독립 검증기](all_bases/notes/rivers/replay_phase_cover.c)로 확인한다. 128∼256에서 742개 중 709개는 이 방법으로 인증하고 33개는 종전 탐색을 거쳐 통합 검증한다. [실행 스크립트](all_bases/notes/rivers/verify_phase_cover.py)의 34개 큰 진법 표본에서는 297개 라벨이 통과했다. 표본 사이의 진법은 이 결과에 포함되지 않는다. 전체 위상을 한 번씩 훑으면 상한 $T$까지 대략 $T^4/6$번의 갱신이 필요하다.
 
+[점프별 연속 구간 계산](all_bases/notes/rivers/PackedCharge.md)은 일의 자리에서 올림이 생기는 지점을 기준으로 둘로 잘라 같은 순서의 수들을 함께 처리한다. [C 구현](all_bases/notes/rivers/packed_charge.c)과 [통합 검산](all_bases/notes/rivers/verify_packed_charge.py)으로 기존 계수와 비교할 수 있다. [두 자리 전이 구간](all_bases/notes/rivers/DigitBlocks.md)은 한 증인을 확인할 때 높이와 시계가 달라도 자릿수 합의 차이가 같은 구간을 재사용한다. 전체 전이표를 만들 때의 이론적 복잡도와 실제 [작은 캐시 구현](all_bases/notes/rivers/digit_blocks.c)의 측정치를 구분했다. [재생 대조](all_bases/notes/rivers/verify_digit_blocks.py)와 [전이표 검사](all_bases/notes/rivers/verify_dyadic_blocks.py)는 각각 같은 결과를 직접 다시 계산한다.
+
 [이진 주기에서 얻는 두 간격](all_bases/notes/comparison/BinaryWidth.md)은 모든 영 아닌 안정 순환에서 $R=\lceil\log_2(b-1)\rceil$일 때 $\Xi+\Lambda\ge\min(1/24,1/(2R))$를 준다. 조화 척도에서 보장하는 길이가 $b/(\log b)^3$ 차수에서 $b/(\log b)^2$ 차수로 늘어난다. [빠른 계수의 계산 없는 하한](all_bases/notes/comparison/FastFloor.md)은 실제로 이어지는 이진 블록마다 한 단계의 이득을 더해 $g_i>b/\max(12,R)-26$을 보인다. 두 결과는 진법별 검사를 쓰지 않는 손증명 후보이며 [산술 확인](all_bases/notes/comparison/verify_binary_width.py)은 공통 상수만 다룬다. 모든 진법에 대한 공통 조기 통과와 최종 합류까지는 아직 남았다.
 [빠른 계수와 순환 평균의 관계](all_bases/notes/comparison/FastMoment.md)는 $b\ge128$에서 $g_i>-b\Lambda+b/(24R)-2\sqrt b\log b$를 준다. 이진 표현에서 같은 비트가 세 번 이상 연속되면 마지막 세 자리에서 추가 이득을 얻는다. 긴 구간이 드문 경우에는 정수까지의 평균 거리 자체가 커진다.
 
