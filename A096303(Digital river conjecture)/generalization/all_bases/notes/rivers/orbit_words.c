@@ -211,7 +211,7 @@ static int peak_floor(int A){
         if(!early_images(a,p))return 0;
     return 2;
 }
-static int order_ok(int K,int A){
+static int order_ok(int K,int A,int Kmin){
     refinements++;
     for(int i=0;i<len;i++){
         int p=i,v=-1;
@@ -226,7 +226,7 @@ static int order_ok(int K,int A){
             if(++p==len)p=0;
         }
         for(int j=0;j<delay&&v>=0;j++)
-            v=phase_max(v)+1-K-A+ds1(j);
+            v=phase_max(v)+1-Kmin-A+ds1(j);
         if(v>=0)return 0;
     }
     return 1;
@@ -241,7 +241,11 @@ static int range_ok(int s0,int e,int A){
     for(int j=0;j<delay&&v>=0;j++)
         v=fullmax(v)+1-s0*D-A+ds1(j);
     if(v<0)return 1;
-    if(s0==e)return order_ok(K,A);
+    /* Multiples of D preserve the residue in the refined interval test. */
+    if(s0==e||(allow==Q&&e<=s0+s0/4)){
+        if(order_ok(K,A,s0*D))return 1;
+        if(s0==e)return 0;
+    }
     int mid=(s0+e)/2;
     return range_ok(s0,mid,A)&&range_ok(mid+1,e,A);
 }
@@ -261,7 +265,8 @@ static int recovery(int A,int depth,int longer){
 
 /* Role 0 certifies the floor, returning 2 for the exact initial images.
  * Role 1 checks a signed word.  Roles 2 and 3 check the recovery
- * below b^3 and b^4 respectively. */
+ * below b^3 and b^4 respectively. Role 4 uses the longer clock window
+ * of CenteredCells with orders starting at 16. */
 int main(void){
     ck(sizeof(int)==4&&sizeof(I)==8);
     for(;;){
@@ -270,14 +275,18 @@ int main(void){
         if(ct<0)break;
         ck(ct==9&&11<=base&&base<=127);
         setup(base,start,l);
-        ck(0<=role&&role<=3&&id>=0&&id<G&&4<=stop&&stop<=16);
+        ck(0<=role&&role<=4&&id>=0&&id<G&&4<=stop&&stop<=16);
         ck(1<=e&&e<=3&&1<=j&&j<=5&&A>=-b/4&&A<=(b+2)/3);
         if(role==3)ck(b<=31);
         group=id;H0=stop*D+b/3;allow=e*L;delay=b*j;
+        if(role==4){
+            ck(stop==14&&e==1&&j==1);
+            allow=Q;
+        }
         int result;
         if(role==0)result=peak_floor(A);
         else if(role==1)result=lower_pass(A,1);
-        else result=recovery(A,stop,role==3);
+        else result=recovery(A,stop,role>=3);
         printf("%d %d %d %d %d %d %d %d %d %d %d\n",b,start,len,role,id,A,stop,e,j,G,result);
     }
     return 0;

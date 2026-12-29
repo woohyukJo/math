@@ -68,16 +68,17 @@ def request(b, x, rev):
 
 @cache
 def prefixes(b):
-    # M(j), j <= b^3+2, as integers with a common denominator.
+    # M(j), j <= b^3+b+2, as integers with a common denominator.
     den = b**(3*b)
-    digits = [0]*(b**3+2)
+    digits = [0]*(b**3+b+2)
     for i in range(1, len(digits)):
         digits[i] = digits[i//b]+i % b
     numer = [(b-1)**i*b**(3*b-i) for i in range(3*b+1)]
     return list(accumulate((numer[i] for i in digits), initial=0))
 
 
-def reverse_gap(b, A, reward):
+def reverse_gap(b, A, reward, allowance=1):
+    assert allowance in (1, b)
     r, L, eps, _, cap = parameters(b, 3)
     assert 0 < reward <= cap
     C = Q(reward, UNIT)
@@ -87,7 +88,7 @@ def reverse_gap(b, A, reward):
     v, w = int((1-eps)*common), int(alpha*common)
     worst = None
     for j in range(b*b, b**3):
-        gain = v*S[975*j//1000] - common*S[(j+2+b-1)//b] - w*S[j+2]
+        gain = v*S[975*j//1000] - common*S[(j+2+b-1)//b] - w*S[j+1+allowance]
         assert gain > 0, (b, A, reward, j)
         gap = (10**6*gain)//(common*S[j])
         worst = gap if worst is None else min(gap, worst)
