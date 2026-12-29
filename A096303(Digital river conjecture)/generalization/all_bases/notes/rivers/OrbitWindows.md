@@ -4,7 +4,7 @@
 
 Let $b\ge22$, $D=b-1=2^\alpha m$ with $m$ odd. Use $T_e(x)=x+s_b(x)+e$ on nonnegative integers with $x+e>0$, for any fixed integer $e\ge0$. On a nonzero label take the negative stable lift of the cycle of $x+e\bmod m$. Write $d_0$ for its least positive representative modulo $D$, $d_i$ for the representatives in doubling order, and $\ell$ for their period.
 
-**Theorem.** On each cycle in [the list](orbit_windows.txt), two permitted starts meet if and only if their shifted residues are in the same doubling cycle modulo $m$. The iteration counts may differ. Together with [FiveSteps](FiveSteps.md) this proves the criterion on 230 of the 268 nonzero labels in bases 11 through 95.
+**Theorem.** On each cycle in [the list](orbit_windows.txt), two permitted starts meet if and only if their shifted residues are in the same doubling cycle modulo $m$. The iteration counts may differ. Together with [FiveSteps](FiveSteps.md) this proves the criterion on 282 of the 325 nonzero labels in bases 11 through 111.
 
 Necessity is reduction modulo $m$. The proof of sufficiency below uses [LaunchRectangles](LaunchRectangles.md) and the following refinement of the finite tests of [ShortCarry](ShortCarry.md).
 
@@ -89,7 +89,7 @@ The range test uses the maximum of $F$ over all smaller nonnegative inputs. With
 
 ## 5. Coverage
 
-There are 205 distinct labels and 584 groups in the file. Of the label tests, 157 use $N=1$, 31 use $N=2$, 11 use $N=3$, four use $N=4$ and two use $N=5$. The speed estimates use 186 ordered potentials and 19 forward block potentials. The latter and 205 reverse block potentials give 224 graph tables. The check includes 584 upper words, 766 lower certificates and 342 distinct short-order recovery tests. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
+There are 257 distinct labels and 855 groups in the file. The counts for $N=1,2,3,4,5$ are $197,39,14,5,2$, respectively. The speed estimates use 238 ordered potentials and 19 forward block potentials. The latter and 257 reverse block potentials give 276 graph tables. The check includes 855 upper words, 1,121 lower certificates and 433 distinct short-order recovery tests. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
 
 The two lists here and in FiveSteps are disjoint. Count the stable cycles by following doubling from each unmarked positive multiple of $2^\alpha$ below $D$. The counts for the union are as follows.
 
@@ -100,13 +100,15 @@ The two lists here and in FiveSteps are disjoint. Count the stable cycles by fol
 | 48–63 | 44 | 39 | 5 |
 | 64–79 | 65 | 55 | 10 |
 | 80–95 | 75 | 64 | 11 |
-| **Total** | **268** | **230** | **38** |
+| 96–111 | 57 | 52 | 5 |
+| **Total** | **325** | **282** | **43** |
 
 With the [zero cycle](../../../zero_cycle/notes/AlignedZero.md) this gives the criterion without a label restriction in bases
 $$
 \begin{gathered}
  11,13,17,20,21,\quad 23\text{–}42,\quad 44,45,48,50,53,54,\\
- 56\text{–}62,\quad 65,66,68,70,71,73,75,81,83,84,86,88,89,92,93,95.
+ 56\text{–}62,\quad 65,66,68,70,71,73,75,81,83,84,86,88,89,92,93,95,96,\\
+ 98\text{–}102,\quad104\text{–}107,\quad110,111.
 \end{gathered}
 $$
 
