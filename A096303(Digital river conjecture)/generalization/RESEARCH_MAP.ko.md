@@ -2,7 +2,9 @@
 
 **[모든 정수 진법에서 합류의 필요충분조건을 얻었다.](all_bases/notes/rivers/AllBases.md)** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 시작값과 고정된 음이 아닌 정수 $e$의 크기에는 제한이 없다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 유한 검증을 포함한 손증명 후보이며, 일반 논증의 Lean 형식화는 아직 없다.
 
-2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다. 영문 증명은 [127 이하](all_bases/notes/rivers/SmallBases.md)와 [128 이상](all_bases/notes/rivers/From128.md)으로 연결된다. [작은 진법 검사기](all_bases/notes/rivers/verify_small_bases.py)는 11~127진법의 비영 라벨 400개가 다섯 목록에 정확히 한 번씩 나오는지 확인한다. 아래는 각 논증이 만들어진 순서다.
+2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다. 그 위의 비영 순환에는 [하나의 합류 논증](all_bases/notes/rivers/EntranceChain.md)을 쓴다. 마지막 합류 지점부터 거꾸로 읽으면, 그 지점을 피하는 경로에서는 시작 구간을 제외한 각 비교 구간에서 시계를 한 번만 반복할 수 있다. 따라서 반복 직전의 위상 묶음은 두 배 순서로 연속해서 나타난다. 반복 뒤의 묶음에서 출구를 확인하거나 반복 직전 묶음의 빠른 비교를 이용해 이 연속열을 배제한다.
+
+**현재 증명 경로.** [127 이하](all_bases/notes/rivers/SmallBases.md)의 비교 자료, [128~256](all_bases/notes/rivers/SuffixEntrance.md)의 위상별 시간 상계, [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$ 이상](all_bases/notes/rivers/ThreeLevels.md)의 구간별 추정이 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
 
 **[11부터 31까지의 작은 진법](all_bases/notes/rivers/FiveSteps.md)** 중 11, 13, 17, 20, 21, 23~27, 29, 31진법에서 전체 판정을 얻었다. 17진법은 0번 라벨만 있다. 이 구간의 비영 라벨 38개 중 25개에서 임계 계수를 정확히 정하고, 속도 $b$의 첫 계수가 그보다 5 이상 크다는 사실을 쓴다. Lean 검증 전인 손증명 후보다.
 
@@ -22,17 +24,19 @@
 
 **하계의 재사용.** [회전 구간 판정의 계수 이동](all_bases/notes/rivers/OrbitWindows.md)에서는 위치에 계수 차이만큼 더하고 자릿수 합의 부등식을 적용한다. 낮은 계수의 하계를 공통 계수까지 올려 쓰고 마지막에 필요하면 한 걸음을 더 확인한다. 이로써 356개 라벨에서 하계 검사를 1,468건에서 위상 묶음 수와 같은 1,186건으로 줄였다.
 
-**다음 연구 목표.** 진법이 클 때 쓰는 위상 추정과 작은 진법의 판정을 더 가깝게 연결하고, 표와 수치 검사를 줄인다.
+**위상 순서를 이용한 통합.** [128~256진법](all_bases/notes/rivers/SuffixEntrance.md)의 742개 순환에 공통 판정을 적용했다. 이전에는 12개를 별도로 처리했다. 이제 실패가 이어질 수 있는 1,574개 순서에 한해 각자 가중치 하나로 시간 상계를 확인한다. 더 정밀한 상계가 필요한 위상 묶음 7개는 [검사기](all_bases/notes/rivers/verify_suffix_entrance.py)가 정한다.
+
+**계수표 없는 구간.** [257~262,143진법](all_bases/notes/rivers/MovingRows.md)의 비영 순환 19,550,118개에는 짧은 주기 전용 목록을 포함해 미리 주어진 계수표가 필요 없다. 시계와 함께 격자를 움직이면 한 구간에서 다음 구간으로 갈 때 각도의 변동 한계가 줄어든다. 위상 부등식으로 부족할 때에는 정수 점화식 두 개를 비교한다. [폭을 정하는 공식](all_bases/notes/rivers/AutomaticWeight.md)은 두 직선의 양 끝과 교점만으로 가중치를 산출한다. [통합 검사기](all_bases/notes/rivers/verify_matched_rows.py)에서 `--all-periods --grid`를 사용한다. 총 5,568개 분할을 검사했다. 18,940,120개 순환은 위상 부등식으로 처리하고 609,998개만 긴 점화식을 확인했다. 이전 두 구간의 방식과 비교해 구간 사상 조회가 2,420,534,600,950회에서 391,684,908,983회로 줄었다. 격자 계산을 포함한 총 연산량과는 구분한 수치다.
 
 [공간 블록 위의 가중치](all_bases/notes/comparison/BlockPotentials.md)를 계산할 때 시계 한 행 동안 높은 자리의 비용이 같다는 제약을 유지한다. [높은 올림에서의 회복](all_bases/notes/rivers/ShortCarry.md)에는 같은 계수에서 아래쪽 비교를 유지하다가, 실제 궤도가 더 높은 자리의 경계를 먼저 넘어서면 잠시 비교를 중지하고 그 경계에 시계가 도달한 뒤 $b$걸음 안에 다시 붙이는 방법을 쓴다. [검사기](all_bases/notes/rivers/verify_short_carry.py)는 두 방향의 가중치와 높이 부등식, 마지막 시간 조건을 함께 검사한다.
 
-**[128부터 256까지 모든 진법의 합류 판정](all_bases/notes/rivers/FullBand.md)은 유한 검증을 포함한 손증명 후보다.** 이 구간의 영 아닌 라벨 742개를 [첫 단계](all_bases/notes/rivers/RadixBand.md)에서 730개, [추가 논증](all_bases/notes/rivers/FullBand.md)에서 12개 처리했다. 각 라벨의 결론은 모든 허용 시작값과 고정 이동량에 적용된다. Lean 형식화는 하지 않았다.
+**[128부터 256까지 모든 진법의 합류 판정](all_bases/notes/rivers/FullBand.md)은 유한 검증을 포함한 손증명 후보다.** 첫 증명에서는 이 구간의 영 아닌 라벨 742개를 [첫 단계](all_bases/notes/rivers/RadixBand.md)에서 730개, [추가 논증](all_bases/notes/rivers/FullBand.md)에서 12개 처리했다. 각 라벨의 결론은 모든 허용 시작값과 고정 이동량에 적용된다. Lean 형식화는 하지 않았다.
 
-**[257부터 65,535까지](all_bases/notes/rivers/MatchedRows.md)** 영 아닌 두 배 순환은 2,810,092개다. 159,192개는 [짧은 주기 정리](all_bases/notes/rivers/ShortPeriodBand.md)로 처리하고, 2,650,900개는 같은 [두 유한 비교](all_bases/notes/rivers/RowBarriers.md)로 처리한다. [첫 탐색](all_bases/notes/rivers/WordEntrance.md)에서 남는 567개도 위상만으로 매개변수를 생성한다. 483개는 곧바로 통과한다. 나머지 84개는 순서를 반영한 속도 하계를 쓰고, 이 중 38개는 역방향 검사로 연속 실패 길이도 줄인다. [옛 계수표](all_bases/notes/rivers/row_prices.txt)는 비교용으로 남겨 두었다.
+**[257부터 65,535까지](all_bases/notes/rivers/MatchedRows.md)** 기존 구간의 영 아닌 두 배 순환은 2,810,092개다. 159,192개는 [짧은 주기 정리](all_bases/notes/rivers/ShortPeriodBand.md)로 처리하고, 2,650,900개는 같은 [두 유한 비교](all_bases/notes/rivers/RowBarriers.md)로 처리한다. [첫 탐색](all_bases/notes/rivers/WordEntrance.md)에서 남는 567개도 위상만으로 매개변수를 생성한다. 483개는 곧바로 통과한다. 나머지 84개는 순서를 반영한 속도 하계를 쓰고, 이 중 38개는 역방향 검사로 연속 실패 길이도 줄인다. [옛 계수표](all_bases/notes/rivers/row_prices.txt)는 비교용으로 남겨 두었다.
 
 핵심은 역방향에서 허용하는 결손 $K b^2$과 순방향 대기 시간 $Jb$를 분리하는 데 있다. 실제 역방향 계수에는 한 단위의 여유가 있다. 마지막 $b^2$걸음은 시계의 자릿수 합을 직접 더해 상계를 얻고, 그 이전에는 시계의 상위 자릿값이 공간 이동에 드는 한 단위를 지불한다. 따라서 $K=J-1$에서 $K=J+1$까지 허용할 수 있다. 확대된 범위에서는 처음 $Jb$걸음 안에 음수 구간의 하한에 도달하는지도 확인한다. 이 방법으로 258진법과 456진법의 별도 논증을 통합했다. [통합 검사](all_bases/notes/rivers/verify_matched_rows.py)의 `--grid`는 전체 4,032개 분할을 생성하고 모든 비교를 실행한다.
 
-[충분히 큰 모든 진법의 전체 합류 판정을 다룬 초기 손증명](all_bases/notes/rivers/AllLargeBases.md)에서는 다음 두 경로를 사용했다. 짧은 순환은 [계수 합산](all_bases/notes/rivers/CoefficientSweep.md)으로 처리한다. 긴 순환은 [두 높이의 결합](all_bases/notes/rivers/NestedHolds.md)으로 실패가 일어날 수 있는 시각을 좁히고, [빠른 비교의 역방향 전이](all_bases/notes/rivers/ReverseFastTransfer.md)로 필요한 실패를 배제한다. 모든 고정 가산량과 시작점에 동시에 적용된다. 이 초기 논증에는 명시적인 시작 진법이 없었다. 아래 후속 논증에서 충분한 하한을 제시했다. 임의의 $b\ge2$를 다루는 문제가 남는다.
+[충분히 큰 모든 진법의 전체 합류 판정을 다룬 초기 손증명](all_bases/notes/rivers/AllLargeBases.md)에서는 다음 두 경로를 사용했다. 짧은 순환은 [계수 합산](all_bases/notes/rivers/CoefficientSweep.md)으로 처리한다. 긴 순환은 [두 높이의 결합](all_bases/notes/rivers/NestedHolds.md)으로 실패가 일어날 수 있는 시각을 좁히고, [빠른 비교의 역방향 전이](all_bases/notes/rivers/ReverseFastTransfer.md)로 필요한 실패를 배제한다. 모든 고정 가산량과 시작점에 동시에 적용된다. 이 초기 논증에는 명시적인 시작 진법이 없었다. 아래 후속 논증에서 충분한 하한을 제시했다. 당시 남았던 작은 진법은 이후 위의 공통 합류 판정으로 처리했다.
 
 [어느 정도 큰 진법인가](all_bases/notes/common/BaseScales.md)에서 개별 부등식의 수치를 구분했다. 기존 설정의 한 조건은 $b=10^{1\,290\,000}$에서도 실패한다. 한 주기 증가량의 주요항을 비교하는 별도의 식은 종전에는 $\log_{10} b$가 약 5억 2795만일 때 비로소 넘어가지만, 반복 횟수의 더 강한 상계를 유지하면 280만과 300만 사이에 넘어간다. [유리수 검산](all_bases/notes/common/verify_base_scales.py)으로 확인한 각각의 비교는 전체 정리의 충분한 하한을 제시하지 않는다.
 

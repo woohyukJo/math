@@ -7,9 +7,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from verify_row_scan import BANDS, build, costs, scan
-
-COVERED = tuple(BANDS)
+from verify_row_scan import BANDS, ALL_BANDS, build, costs, generated_costs, scan
 
 
 def groups(b, ell):
@@ -42,9 +40,9 @@ def batch(exe, rows, jobs, *args):
     return out
 
 
-def find(exe, keys, jobs, gains, lengths):
+def find(exe, keys, jobs, gains, lengths, all_periods):
     inputs = [k + (gains.get(k, 0), lengths.get(k, 0)) for k in keys]
-    results = batch(exe, inputs, jobs)
+    results = batch(exe, inputs, jobs, *(["1"] if all_periods else []))
     found = {}
     for key, row in zip(keys, results, strict=True):
         assert row[:3] == key and len(row) == 18
@@ -63,11 +61,11 @@ def find(exe, keys, jobs, gains, lengths):
     return found, sum(r[-2] for r in results)
 
 
-def supplement(keys, exes, jobs):
+def supplement(keys, exes, jobs, all_periods=False):
     keys = sorted(keys)
-    found, work = find(exes["rows"], keys, jobs, {}, {})
+    found, work = find(exes["rows"], keys, jobs, {}, {}, all_periods)
     left = [k for k in keys if k not in found]
-    assert all(257 <= b <= 1024 for b, _, _ in left)
+    assert all(257 <= b <= 1024 for b, _, _ in left), [k for k in left if k[0] > 1024][:10]
     gains = {}
     pot = batch(exes["potential"], [k[:2] for k in left], jobs, "auto")
     for key, row in zip(left, pot, strict=True):
@@ -82,7 +80,7 @@ def supplement(keys, exes, jobs):
         assert 1 <= row[4] <= 2*q[3]+1
         lengths[q[:3]] = row[4]
 
-    final, extra = find(exes["rows"], left, jobs, gains, lengths)
+    final, extra = find(exes["rows"], left, jobs, gains, lengths, all_periods)
     assert set(final) == set(left), sorted(set(left) - set(final))
     found.update(final)
     assert set(found) == set(keys)
@@ -103,11 +101,22 @@ def main():
     mode = p.add_mutually_exclusive_group()
     mode.add_argument("--grid", action="store_true")
     mode.add_argument("--saved", type=Path, help="Use prior partitions for the supplement only.")
-    p.add_argument("--band", type=int, choices=COVERED, nargs="+")
+    p.add_argument("--all-periods", action="store_true",
+                   help="Use MovingRows, including every period from base 257 through 262143.")
+    p.add_argument("--band", type=int, choices=ALL_BANDS, nargs="+")
+    p.add_argument("--out", type=Path, help="Save primary partitions for later tests.")
     args = p.parse_args()
     if args.jobs < 1:
         p.error("Choose at least one worker.")
-    costs()
+    options = ALL_BANDS if args.all_periods else BANDS
+    if args.band and any(k not in options for k in args.band):
+        p.error("Bands 16 and 17 require --all-periods.")
+    if args.out and not args.grid:
+        p.error("--out requires --grid.")
+    if args.all_periods:
+        generated_costs()
+    else:
+        costs()
     if not args.grid and args.saved is None:
         print("Scalar tests passed. Use --grid to generate and verify the cycles.")
         return
@@ -123,12 +132,13 @@ def main():
             exes[key] = Path(tmp) / (key + (".exe" if os.name == "nt" else ""))
             build(exes[key], source)
         stats = []
-        bands = sorted(set(args.band or COVERED))
+        bands = sorted(set(args.band or options))
         for k in bands:
-            a, z, _ = BANDS[k]
+            a, z, _ = options[k]
             print("Bases", a, "to", z-1, flush=True)
-            left = scan(exes.get("split"), k, args.jobs, saved=args.saved)
-            stats.append(supplement(left, exes, args.jobs))
+            left = scan(exes.get("split"), k, args.jobs, args.out,
+                        saved=args.saved, all_periods=args.all_periods)
+            stats.append(supplement(left, exes, args.jobs, args.all_periods))
         print("Combined", tuple(map(sum, zip(*stats, strict=True))), flush=True)
 
 

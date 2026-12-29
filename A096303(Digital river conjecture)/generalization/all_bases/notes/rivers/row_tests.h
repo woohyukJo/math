@@ -119,12 +119,24 @@ static int run_set(int upper,int delta,int budget,int lag,int lv){
 
 #include "../comparison/directed_paths.h"
 
-enum { LIMIT=65536, SCALE=1000000 };
+enum { LIMIT=262144, SCALE=1000000 };
 static int sorted[LIMIT], low0[LIMIT], high0[LIMIT];
 static U seen[LIMIT];
 static int lt(const void *x,const void *y){return *(const int*)x-*(const int*)y;}
 static int ceil_div(I a,I d){return (int)(a/d+(a%d>0));}
 typedef struct{int g,span,p,t,top;} Prices;
+
+static void order_list(void){
+ if(l<1024){qsort(sorted,l,sizeof(int),lt);return;}
+ int count[512]={0};
+ for(int i=0;i<l;i++)count[sorted[i]&511]++;
+ for(int i=1;i<512;i++)count[i]+=count[i-1];
+ for(int i=l-1;i>=0;i--)low0[--count[sorted[i]&511]]=sorted[i];
+ for(int i=0;i<512;i++)count[i]=0;
+ for(int i=0;i<l;i++)count[low0[i]>>9]++;
+ for(int i=1;i<512;i++)count[i]+=count[i-1];
+ for(int i=l-1;i>=0;i--)sorted[--count[low0[i]>>9]]=low0[i];
+}
 
 /* The exact phase term in RewardShift. The two other quantities p,t
  * only guide the choice of the word costs. All proposals are checked. */
@@ -136,7 +148,8 @@ static Prices statistics(void){
     else L=mx(L,x);
     sorted[i]=x;
  }
- qsort(sorted,l,sizeof(int),lt);
+ order_list();
+ for(int i=1;i<l;i++)ok(sorted[i-1]<sorted[i]);
  I r=(I)D*l,mean=0;
  for(int i=0;i<=l;i++){
     int left=i?D-sorted[l-i]:0,right=i==l?D:D-sorted[l-i-1];
@@ -188,7 +201,7 @@ static int speed(int lam,int bits){
  if(g*10>=4*b)return g;
  /* v/3.6 <= b/1.4. The angular partition remains valid.
   * Keep the angular rate and rescale the additive error. */
- U v=18*b/7;
+ U v=mn(18*b/7,262144);
  int k=bits?bits:b>=16384?8:b>=4096?7:b>=1024?6:5;
  U div=gcdx(ph[0],D);
  Direction t=path_pair(D/div,v,ph[0]/div,l,k,0).side[0];
@@ -219,6 +232,7 @@ static int streak(int g,int L){
        if(u>high0[j])break;
        t++;u--;if(++j==G)j=0;
     }
+    ok(G<=49||t<49);
     n=mx(n,t+1);
  }
  return mn(n,mn(G,49));
@@ -239,6 +253,8 @@ static void prices(void){
     cost[i]=ceil_div(i*y,scale);
  }
 }
+#include "entry_fraction.h"
+
 static int qlist[]={160,256,400,512,768,1000,1250,1600,2000,2500,3000,4000};
 static int caps[]={710,773,819,840,867,880,891,900,909,916,921,929};
 static int upper_cost(Prices u,int minus){
@@ -254,7 +270,10 @@ static int upper_cost(Prices u,int minus){
     val=mx(val,mn(a,60*b/100-u.top-1));
  }
  n=mn(n,b/15);
- for(int j=0;j<12&&qlist[j]<=n;j++){
+ if(use_fraction){
+    int a=minus+available(n,n)-u.span-2;
+    val=mx(val,mn(a,(b<10000?60:68)*b/100-u.top-1));
+ }else for(int j=0;j<12&&qlist[j]<=n;j++){
     int a=minus+caps[j]*n/1000-u.span-2;
     val=mx(val,mn(a,(b<10000?60:68)*b/100-u.top-1));
  }

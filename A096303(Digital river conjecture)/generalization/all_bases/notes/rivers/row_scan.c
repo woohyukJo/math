@@ -1,6 +1,7 @@
 /* Visit each nonzero stable doubling cycle in a radix interval once.
  * The endpoints are left inclusive and right exclusive. See WordEntrance. */
 #include "row_tests.h"
+#include "moving_rows.h"
 
 /* Try verified integer parameters around a proposed central value.
  * Positive returns count the trial, zero means that a case remains. */
@@ -50,11 +51,15 @@ static int solve(Prices u){
  return 0;
 }
 
-static V totals[6];
+static V totals[6],profiles[3];
+static int all_periods;
 static void check_label(int base,int startx,int length0,int trace){
  ok(257<=base&&base<LIMIT&&startx>0&&startx<base-1&&length0>=2&&length0<=base-1);
  failure=failq=0;
- prepare(base,startx,length0,12);
+ b=base;D=b-1;l=length0;B=(I)b*b;BB=B*b;
+ ph[0]=startx;
+ for(int i=1;i<=l;i++)ph[i]=2*ph[i-1]%D;
+ ok(ph[l]==startx);
  for(int i=1;i<l;i++)ok(ph[i]!=startx);
  Prices u=statistics();
  int lambda=u.g;
@@ -62,6 +67,15 @@ static void check_label(int base,int startx,int length0,int trace){
  u.g=speed(lambda,0);
  ok(u.g<=u.top+3);
  u.span=streak(u.g,u.top);
+ if(all_periods&&base>=16384){
+    int k=motion(u,lambda);
+    if(k){
+       profiles[k-1]++;
+       if(trace)printf("profile %d %d %d %d\n",base,startx,l,k);
+       return;
+    }
+ }
+ prepare(base,startx,length0,12);
  barriers();
  int j=solve(u);
  tests[0]+=evals;
@@ -72,10 +86,13 @@ static void check_label(int base,int startx,int length0,int trace){
  clear_all();
 }
 int main(int argc,char **argv){
- ok(sizeof(int)==4&&sizeof(V)==8&&argc==5);
+ ok(sizeof(int)==4&&sizeof(V)==8&&(argc==5||argc==6));
+ all_periods=argc==6;
+ if(all_periods)ok(atoi(argv[5])==1);
  int lowbase=atoi(argv[1]),highbase=atoi(argv[2]);
  int parts=atoi(argv[3]),offset=atoi(argv[4]);
  prices();
+ if(all_periods)make_fraction();
  if(!lowbase){
     int v,x,t;
     while(scanf("%d%d%d",&v,&x,&t)==3)check_label(v,x,t,1);
@@ -95,7 +112,7 @@ int main(int argc,char **argv){
                 y=2*y%d;
             }while(y!=x);
             cnt+=h;
-            if(base>=2048&&h<=10){totals[5]++;continue;}
+            if(base>=2048&&h<=10){totals[5]++;if(!all_periods)continue;}
             check_label(base,x,h,0);
         }
         ok(cnt==d/k-1);
@@ -104,6 +121,7 @@ int main(int argc,char **argv){
  printf("counts %d",offset);
  for(int i=0;i<6;i++)printf(" %llu",totals[i]);
  for(int i=0;i<5;i++)printf(" %llu",tests[i]);
+ if(all_periods)for(int i=0;i<3;i++)printf(" %llu",profiles[i]);
  printf("\n");
  return 0;
 }

@@ -21,7 +21,7 @@ static I lo64(I x,I y){return x<y?x:y;}
 static I floorq(I x,I d){return x/d-(x%d<0);}
 static I modu(I x,I d){I z=x%d;return z<0?z+d:z;}
 #define ok(t) do{if(!(t)){ printf("invalid at %d\n",__LINE__); exit(9);}}while(0)
-enum {MX=131072,INF=100000000,LOG=16,CH=1<<18};
+enum {MX=262144,INF=100000000,LOG=16,CH=1<<18};
 static int b,D,l,N,level,ph[MX+1];
 static I B,BB;
 typedef struct{int x,d;} Step;

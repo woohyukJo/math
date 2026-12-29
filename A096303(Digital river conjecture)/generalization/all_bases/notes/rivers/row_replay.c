@@ -88,10 +88,12 @@ static void check(Prices u,Offer o,int *a,int *v){
  ok(*a>0&&*v>0);
 }
 
-int main(void){
+int main(int argc,char **argv){
  int base,x,ell,gain,inv;
  ok(sizeof(int)==4&&sizeof(V)==8);
  prices();
+ if(argc==2){ok(atoi(argv[1])==1);make_fraction();}
+ else ok(argc==1);
  for(;;){
     int ct=scanf("%d%d%d%d%d",&base,&x,&ell,&gain,&inv);
     if(ct<0)break;

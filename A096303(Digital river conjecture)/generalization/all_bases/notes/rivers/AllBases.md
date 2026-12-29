@@ -38,12 +38,14 @@ A common value proves statement 3. Reduction modulo $m$ and invertibility of two
 
 It remains to prove sufficiency of a common cycle. The [combined Lean theorem](../../lean/Classification/ThroughTen.lean) gives it up to base ten. At every higher base the cycle of zero is covered by [AlignedZero](../../../zero_cycle/notes/AlignedZero.md). For a nonzero cycle lift each of its residues modulo $m$ to the unique multiple of $2^\alpha$ modulo $D$ and negate it. This is again a doubling cycle, of the same length. These are the phases used to index the auxiliary comparisons.
 
-The following two propositions apply to this same cycle and the given drift.
+Use the [entrance theorem](EntranceChain.md) on this cycle. At a suitable boundary all members of a finite list have a common continuation. A path missing that list would have to repeat a clock in each of a succession of blocks. Read the blocks backwards. In each block except the first in physical time, an upper bound on early progress forces the repetition to be unique. As a result, the groups of phases immediately before the repetitions must be consecutive in doubling order. The estimates exclude precisely that string.
 
-* [SmallBases](SmallBases.md) proves sufficiency up to 127. One [entrance argument](EntranceChain.md) applies to the comparison data of five lists. They cover the 400 nonzero cycles from 11 through 127 exactly once, as checked in the [independent enumeration](verify_small_bases.py).
-* [From128](From128.md) proves sufficiency from 128 onwards. It uses [FullBand](FullBand.md) through 256, [MatchedRows](MatchedRows.md) through 65,535 and [LightLaunch](LightLaunch.md) from 65,536, including the estimates for unbounded bases.
+There are two sources for the exclusion. A known exit on the group **after** a repetition can force the path back into an accepted interval. The fast comparison on the group **before** it can do the same at a common choice of height. Sections 4 and 5 of the entrance theorem give the two implications. The supporting estimates are as follows.
 
-The ranges are consecutive and exhaust the possible bases. This proves the theorem. $\square$
+* [SmallBases](SmallBases.md) supplies the direct exits on a sufficient set of groups for all 400 nonzero cycles from 11 through 127.
+* [From128](From128.md) supplies the speed and time bounds for all larger bases. [SuffixEntrance](SuffixEntrance.md) uses the possible strings themselves for 128 through 256. [MovingRows](MovingRows.md) covers every period in 257 through 262,143 with generated parameters. [ThreeLevels](ThreeLevels.md) starts at $2^{18}$ and includes the unbounded range by its cited estimates.
+
+These bounds cover all bases, and the same construction applies to both prescribed starts at their fixed drift. This proves the theorem. $\square$
 
 ## 3. The mechanism behind sufficiency
 

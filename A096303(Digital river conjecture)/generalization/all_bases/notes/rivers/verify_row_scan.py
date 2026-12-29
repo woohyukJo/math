@@ -19,6 +19,45 @@ BANDS = {8: (257, 2048, 64)}
 BANDS.update({i: (1 << i, 2 << i, 1 << (i-4)) for i in range(11, 16)})
 
 
+ALL_BANDS = {**BANDS, 16: (65536, 131072, 512), 17: (131072, 262144, 1024)}
+
+
+def generated_costs():
+    # AutomaticWeight, the profile and its signed transfer
+    assert log_bounds(1+Q(2**18, 15))[1]+1+Q(1,11) < 11
+    assert log_bounds(Q(16384))[1]+4 < Q(15*11,12)
+    assert log_bounds(Q(2))[0] > Q(".6931")
+    assert log_bounds(Q(2))[1] < Q(".694")
+    assert log_bounds(Q(8,3))[0]-Q(5,8)*log_bounds(Q(5,3))[1] > Q(".6615")
+    assert log_bounds(Q(10))[0]-sum(Q(1,t) for t in range(1,6)) > Q(".01")
+    assert Q(1,partial(Q(13))) < Q(1,10**5)
+    assert partial(Q(7)) > 1000
+    assert log_bounds(Q(3))[0] > 1
+    assert (1-Q(".02")/160)*(1+Q("2.02")/160) > 1
+    assert 1-Q(".38")+Q(".38")**2/2-Q(".38")**3/6+Q(1,3) > 1+Q(1,10**5)
+    assert Q(1,1-Q(1,10**5)) < Q(1,1+Q(2,3))*2
+    assert log_bounds(Q(160,4))[0] > 2
+    B = 16384
+    assert Q("1.39")*257 < Q("1.4")*256
+    assert 6*2**18+24*(6*4096+1) < 10**8
+    assert 19*2**18*10**12 < 2**63
+    assert Q("4.2") / (B-1) < Q(".0005")
+    z = Q(1)
+    for _ in range(3):
+        z = min(2*z/3, z/2+Q(".125")/6, z/3+Q(".675")/6)-Q(16,B)
+        assert z > (Q(".14") if _ == 2 else Q(".181"))
+    assert log_bounds(1+Q(1000,581))[0] > 1
+    assert 1/(partial(Q(1))-1)-Q(1,2) < Q(".082")
+    assert Q(".5")+log_bounds(Q("1.581"))[0] > Q(".958")
+    assert Q(".582")-log_bounds(Q("1.582"))[0] < Q(".124")
+    assert (Q(".025")+Q(33,B))*Q(B,B-1) < 1
+    assert Q(".055")+Q(61,B) < Q(".06")
+    assert Q(".181")/9+Q(44,B)+Q(".06")/B**2 < Q(".04")
+    assert Q(".94")-Q(".11")-Q(".06")*B/(B-1) > Q(".75")
+    assert Q(".06")*36 < 3
+    print("Arithmetic constants for all periods passed.", flush=True)
+
+
 def costs():
     scalar()
     assert log_bounds(Q(2))[0] > Q(".6931")
@@ -31,10 +70,9 @@ def costs():
 
 
 @cache
-def inventory():
+def inventory(bound=65536):
     # Number of cycles on the units of each odd divisor by Euler's
     # totient and the order of two. The C scan uses direct doubling.
-    bound = 65536
     phi = list(range(bound))
     lp = [0]*bound
     for p in range(2, bound):
@@ -60,25 +98,28 @@ def inventory():
     return total, short
 
 
-def scan(exe, band, jobs, out=None, *, saved=None):
+def scan(exe, band, jobs, out=None, *, saved=None, all_periods=False):
     assert (exe is None) == (saved is not None)
-    total, short = inventory()
-    a, z, parts = BANDS[band]
+    total, short = inventory(2**18 if all_periods else 65536)
+    a, z, parts = ALL_BANDS[band]
+    flag = ["1"] if all_periods else []
+    count = 14 if all_periods else 11
     if out:
         out.mkdir(exist_ok=True, parents=True)
 
     def part(j):
         if saved is None:
-            data = subprocess.check_output([exe, str(a), str(z), str(parts), str(j)])
+            data = subprocess.check_output([exe, str(a), str(z), str(parts), str(j), *flag])
         else:
             data = (saved / f"band{band}_{j:04d}.txt").read_bytes()
         *extra, end = data.splitlines()
         assert end.split()[:2] == [b"counts", str(j).encode()]
         t = tuple(map(int, end.split()[2:]))
-        assert len(t) == 11 and min(t) >= 0
+        assert len(t) == count and min(t) >= 0
         bases = range(a+j, z, parts)
         assert t[4] == len(bases) and t[5] == sum(short[b] for b in bases)
-        assert sum(t[:4]) + t[5] == sum(total[b] for b in bases)
+        covered = sum(t[11:]) if all_periods else t[5]
+        assert sum(t[:4]) + covered == sum(total[b] for b in bases)
         assert t[0] == len(extra) and t[9] == t[10] >= sum(t[1:4])
         cases = set()
         for r in extra:
@@ -93,7 +134,7 @@ def scan(exe, band, jobs, out=None, *, saved=None):
             (out / f"band{band}_{j:04d}.txt").write_bytes(data)
         return t, cases
 
-    totals = [0]*11
+    totals = [0]*count
     rest = set()
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         for j, (t, labels) in enumerate(pool.map(part, range(parts)), 1):
