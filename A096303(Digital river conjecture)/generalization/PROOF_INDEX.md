@@ -174,6 +174,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [CircularReturns](all_bases/notes/rivers/CircularReturns.md) | The shortest spacing and its two neighboring gaps give a uniform run test with no label enumeration | [endpoint inequalities](all_bases/notes/rivers/verify_spacing_bounds.py) |
 | [WiderGap](all_bases/notes/rivers/WiderGap.md) | At $b\ge10000$ the conditional physical test allows $g_i-c\le0.68b$ on every rotation orbit | [checks](all_bases/notes/rivers/verify_wider_gap.py) |
 | [OrbitWidth](all_bases/notes/rivers/OrbitWidth.md) | An orbit-dependent entrance bound cancels the first actual unit coefficient in the weight condition | [checks](all_bases/notes/rivers/verify_orbit_width.py) |
+| [DelayedWidth](all_bases/notes/rivers/DelayedWidth.md) | Two weights and a delayed-entry induction allow a larger error in the fixed-base criterion | [checks](all_bases/notes/comparison/verify_crossing_times.py) |
 | **[SingleCost](all_bases/notes/rivers/SingleCost.md)** | Second hand proof for sufficiently large bases. A single comparison accuracy suffices over all nonzero labels, with no split by period | [checks](all_bases/notes/rivers/verify_single_cost.py) |
 | **[EffectiveTail](all_bases/notes/rivers/EffectiveTail.md)** | Explicit hand proof candidate for every integer radix $b\ge2^{256}$, all permitted starts and all fixed nonnegative drifts | [checks](all_bases/notes/rivers/verify_effective_tail.py) |
 | **[EightScales](all_bases/notes/rivers/EightScales.md)** | Hand proof candidate covering every integer radix $b\ge2^{128}$. Two precision choices for arbitrary periods suffice | [checks](all_bases/notes/rivers/verify_eight_scales.py) |
@@ -567,6 +568,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [FrequencyGrid](all_bases/notes/comparison/FrequencyGrid.md) | Two uniform kernel bounds from real slope intervals and reduced prime factors | [interval sums](all_bases/notes/comparison/frequency_grid.c), [driver](all_bases/notes/comparison/verify_frequency_grid.py) |
 | [CenteredAverage](all_bases/notes/comparison/CenteredAverage.md) | A shared centered reference for both signs, with an average over shifts of the clock | [checks](all_bases/notes/comparison/verify_centered_average.py) |
 | [LayeredProfile](all_bases/notes/comparison/LayeredProfile.md) | A single comparison above the first rotation for four higher digits, including protection at launch | [checks](all_bases/notes/comparison/verify_layered_profile.py) |
+| [CrossingTimes](all_bases/notes/comparison/CrossingTimes.md) | Last passage times at two resolutions give lower bounds on coefficients needed to cross successive cells | [integer bounds](all_bases/notes/comparison/verify_crossing_times.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |

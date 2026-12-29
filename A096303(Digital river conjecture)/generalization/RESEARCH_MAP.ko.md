@@ -282,6 +282,10 @@ $$
 
 [하한 $2^{30}$의 합류 증명](all_bases/notes/rivers/LayeredComparison.md)은 짧은 순환에서 서로 다른 위상을 이진 단어로 구별하고, $01$과 $001$에 가중치를 주어 한쪽으로 쏠릴 수 있는 정도를 제한한다. 긴 순환에서는 첫 회전 위의 네 자리 비교를 사용한다. [수치 조건](all_bases/notes/rivers/verify_layered_comparison.py)은 진법과 순환 길이를 나눈 21개 구간에서 검사했다.
 
+[연속한 경계의 통과 시각](all_bases/notes/comparison/CrossingTimes.md)에서는 같은 구간에서 경계를 여러 번 넘을 때 앞서 쓴 시간을 다음 비교의 계수에서 뺀다. 전체 통과 시간의 하한을 한 단계 작은 비교에 다시 적용한다. [정수 검산](all_bases/notes/comparison/verify_crossing_times.py)은 이 과정을 유한 번 반복해도 충분함을 보인다.
+
+[늦게 들어온 궤도의 높이](all_bases/notes/rivers/DelayedWidth.md)를 첫 두 칸의 통과 여부에 따라 따로 추정한다. 이 결과와 통과 시각 하한을 결합하면, 가중치가 $e^{-\lambda}$이고 $b\lambda\ge18$일 때 허용하는 $\lambda(\Delta+N+3)$이 이전의 $\log 2$ 미만에서 $0.82$부터 $0.90$까지 커진다. 정확한 값은 $\lambda$의 크기에 따라 달라진다. 이 부등식을 적용하려면 여전히 공통 조기 통과 등 나머지 조건을 보여야 한다.
+
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
 [출구 자릿수와 시각을 함께 자르는 방법](all_bases/notes/rivers/NestedCuts.md)은 대표점 목록을 $\ell(b^L+1)$개까지 허용하는 대신, 이를 모두 피한 **같은 한 궤도**에 대해 $L\le h^{1/4}/8$자리까지 중첩된 제한을 얻는다. 마지막 깊이의 첫 $j$자리만 남긴 수를 $A_j$라 하면 $s_b(A_j)$가 검사할 시각을 정한다. 시각과 깊이의 접두부를 함께 빼면 원래와 정확히 같은 비용의 점화식이 나온다. [6절](all_bases/notes/rivers/NestedCuts.md#6-reading-the-terminal-digits-one-unit-at-a-time)은 검사 시각의 깊이만으로 마지막 자릿값을 큰 것부터 한 단위씩 읽는 규칙을 준다. 대표점 수가 늘어나므로 이 결과로 합류류 수가 줄었다고 결론짓지는 않는다.
