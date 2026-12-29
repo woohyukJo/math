@@ -15,7 +15,7 @@ void exit(int);
 typedef long long Z;
 enum { BASE_LIMIT=128, RANGE=4096, OFFSET=2048, UNIT=100000000 };
 static int b,D,L,K,W,P,word,reverse,ph[BASE_LIMIT],*heap,*pos,N;
-static int cut,jump,testing;
+static int cut,jump,testing,slot_phase;
 static unsigned short *ds;
 static Z *dist,limit,sink,power[RANGE];
 static unsigned long long edges;
@@ -52,6 +52,7 @@ static int pop(void){
 }
 
 static void targets(int r,int i,int u,Z src){
+    if(slot_phase>=0&&(i-u-slot_phase)%L)return;
     /* From any zero in the initial interval also test the suffix
        beginning at every slot of the time word. */
     int phase=reverse?-ph[i]-1:ph[i]+1+u;
@@ -125,6 +126,7 @@ static void run(int start){
     ck(2<=K&&K<=5);
     L=0;int x=start;
     do{ck(L<D&&x>=start);ph[L++]=x;x=2*x%D;}while(x!=start);
+    if(slot_phase>=0)ck(!reverse&&slot_phase<L&&b%L==0);
     P=1;
     for(int i=0;i<K;i++){ck(P<=8000000/b);P*=b;}
     ck(0<W&&W<P&&limit>=UNIT&&limit<=1000000000000000ll);
@@ -149,7 +151,7 @@ static void run(int start){
     for(int y=1;y<P;y++)ds[y]=ds[y/b]+y%b;
     proposal(count);
     check(count);
-    printf("%d %d %d %d %d %lld %llu\n",b,start,L,reverse,K,sink,edges);
+    printf("%d %d %d %d %d %lld %llu\n",b,start,L,slot_phase<0?reverse:2+slot_phase,K,sink,edges);
     free(ds);free(dist);free(heap);free(pos);
 }
 int main(void){
@@ -158,6 +160,9 @@ int main(void){
         int got=scanf("%d%d%d%d%d%lld",&b,&start,&reverse,&K,&W,&limit);
         if(got<0)break;
         ck(got==6);
+        /* Codes 2+i select the phase at slot zero in a forward row. */
+        slot_phase=reverse>=2?reverse-2:-1;
+        if(slot_phase>=0)reverse=0;
         run(start);
     }
     return 0;

@@ -245,7 +245,7 @@ static int range_ok(int s0,int e,int A){
     int mid=(s0+e)/2;
     return range_ok(s0,mid,A)&&range_ok(mid+1,e,A);
 }
-static int recovery(int A,int depth){
+static int recovery(int A,int depth,int longer){
     static int made;
     if(made!=b){
         made=b;
@@ -253,30 +253,31 @@ static int recovery(int A,int depth){
     }
     ck(4<=depth&&depth<=16&&delay>=b&&delay<=5*b);
     intervals=refinements=0;
-    int cap=(Q-1)/D;
+    int cap=longer?((int)M-1)/D:(Q-1)/D;
     for(int k=depth+2;k<=cap;k*=2)
         if(!range_ok(k,(int)minimum(2*k-1,cap),A))return 0;
     return 1;
 }
 
-/* Roles: 0 certifies a lower bound for the peak coefficient.
- * The result 2 denotes
- * the early image test. Role 1 checks one orbit's signed word and role 2 the carry recovery. */
+/* Role 0 certifies the floor, returning 2 for the exact initial images.
+ * Role 1 checks a signed word.  Roles 2 and 3 check the recovery
+ * below b^3 and b^4 respectively. */
 int main(void){
     ck(sizeof(int)==4&&sizeof(I)==8);
     for(;;){
         int base,start,l,role,id,A,stop,e,j;
         int ct=scanf("%d%d%d%d%d%d%d%d%d",&base,&start,&l,&role,&id,&A,&stop,&e,&j);
         if(ct<0)break;
-        ck(ct==9&&22<=base&&base<=127);
+        ck(ct==9&&11<=base&&base<=127);
         setup(base,start,l);
-        ck(0<=role&&role<=2&&id>=0&&id<G&&4<=stop&&stop<=16);
+        ck(0<=role&&role<=3&&id>=0&&id<G&&4<=stop&&stop<=16);
         ck(1<=e&&e<=3&&1<=j&&j<=5&&A>=-b/4&&A<=(b+2)/3);
+        if(role==3)ck(b<=31);
         group=id;H0=stop*D+b/3;allow=e*L;delay=b*j;
         int result;
         if(role==0)result=peak_floor(A);
         else if(role==1)result=lower_pass(A,1);
-        else result=recovery(A,stop);
+        else result=recovery(A,stop,role==3);
         printf("%d %d %d %d %d %d %d %d %d %d %d\n",b,start,len,role,id,A,stop,e,j,G,result);
     }
     return 0;

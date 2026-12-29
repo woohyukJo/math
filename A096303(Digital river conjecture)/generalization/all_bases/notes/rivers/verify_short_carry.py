@@ -95,7 +95,7 @@ def reverse_gap(b, A, reward):
 
 
 class Grid:
-    def __init__(self, b, z):
+    def __init__(self, b, z, gap=5, excess=2, order=3):
         p, q = z.numerator, z.denominator
         self.b = b
         self.w = [p**i*q**(b-1-i) for i in range(b)]
@@ -103,8 +103,11 @@ class Grid:
         self.l = self.s[-1]
         self.powers = [self.l**j for j in range(DEPTH+1)]
         L = Q(self.l, q**(b-1))
-        assert L*z**(b*b//2-(b+2)//3-5) < 1
-        self.factor = max(1, L*z**5)/z**2
+        higher = b*b//2-(b+2)//3-gap
+        assert higher > 0 and L*z**higher < 1
+        self.factor = max(1, L*z**gap)/z**excess
+        assert 1 <= order <= DEPTH
+        self.order = order
 
     def mass(self, i):
         if i == self.b**DEPTH:
@@ -117,8 +120,8 @@ class Grid:
         return value
 
     def upper(self, x, step):
-        weight = self.powers[DEPTH-3]
-        for _ in range(3):
+        weight = self.powers[DEPTH-self.order]
+        for _ in range(self.order):
             step, a = divmod(step, self.b)
             weight *= self.w[a]
         y = self.mass(x) + ceiling(weight*self.factor)
