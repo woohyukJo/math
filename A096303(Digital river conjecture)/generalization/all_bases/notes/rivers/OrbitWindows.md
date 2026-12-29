@@ -4,7 +4,7 @@
 
 Let $b\ge22$, $D=b-1=2^\alpha m$ with $m$ odd. Use $T_e(x)=x+s_b(x)+e$ on nonnegative integers with $x+e>0$, for any fixed integer $e\ge0$. On a nonzero label take the negative stable lift of the cycle of $x+e\bmod m$. Write $d_0$ for its least positive representative modulo $D$, $d_i$ for the representatives in doubling order, and $\ell$ for their period.
 
-**Theorem.** On each cycle in [the list](orbit_windows.txt), two permitted starts meet if and only if their shifted residues are in the same doubling cycle modulo $m$. The iteration counts may differ. Together with [FiveSteps](FiveSteps.md) this proves the criterion on 308 of the 325 nonzero labels in bases 11 through 111.
+**Theorem.** On each cycle in [the list](orbit_windows.txt), two permitted starts meet if and only if their shifted residues are in the same doubling cycle modulo $m$. The iteration counts may differ. Together with [FiveSteps](FiveSteps.md) this proves the criterion on 381 of the 400 nonzero labels in bases 11 through 127.
 
 Necessity is reduction modulo $m$. The proof of sufficiency below uses [LaunchRectangles](LaunchRectangles.md) and the following refinement of the finite tests of [ShortCarry](ShortCarry.md).
 
@@ -128,7 +128,7 @@ The range test uses the maximum of $F$ over all smaller nonnegative inputs. With
 
 ## 5. Coverage
 
-There are 283 distinct labels and 887 groups in the file. The counts for $N=1,2,3,4,5$ are $220,42,14,5,2$, respectively. The speed estimates use 263 ordered potentials and 20 forward block potentials. The latter and 283 reverse block potentials give 303 graph tables. The check includes 887 group floors, 1,153 lower certificates and 459 distinct short-order recovery tests. For 24 floors the proof uses exact early images on the shorter word. Four more groups, with 121 phases, use the extra digit of Section 2. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
+There are 356 distinct labels and 1,186 groups in the file. The counts for $N=1,\ldots,8$ are $258,52,20,16,5,1,3,1$, respectively. The speed estimates use 336 ordered potentials and 20 forward block potentials. The latter and 356 reverse block potentials give 376 graph tables. The check includes 1,186 group floors, 1,468 lower certificates and 562 distinct short-order recovery tests. For 24 floors the proof uses exact early images on the shorter word. Four more groups, with 121 phases, use the extra digit of Section 2. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
 
 The two lists here and in FiveSteps are disjoint. Count the stable cycles by following doubling from each unmarked positive multiple of $2^\alpha$ below $D$. The counts for the union are as follows.
 
@@ -140,13 +140,14 @@ The two lists here and in FiveSteps are disjoint. Count the stable cycles by fol
 | 64–79 | 65 | 63 | 2 |
 | 80–95 | 75 | 72 | 3 |
 | 96–111 | 57 | 56 | 1 |
-| **Total** | **325** | **308** | **17** |
+| 112–127 | 75 | 73 | 2 |
+| **Total** | **400** | **381** | **19** |
 
 With the [zero cycle](../../../zero_cycle/notes/AlignedZero.md) this gives the criterion without a label restriction in bases
 $$
 \begin{gathered}
  11,13,17,20,21,\quad23\text{–}48,\quad50,51,\quad53\text{–}63,\quad65\text{–}77,\\
- 79,\quad81\text{–}89,\quad91\text{–}93,\quad95\text{–}108,\quad110,111.
+ 79,\quad81\text{–}89,\quad91\text{–}93,\quad95\text{–}108,\quad110\text{–}114,\quad116\text{–}126.
 \end{gathered}
 $$
 

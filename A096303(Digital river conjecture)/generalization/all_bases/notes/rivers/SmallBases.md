@@ -1,8 +1,8 @@
 # Coalescence in the small bases
 
-**Status.** Hand proof candidate with finite integer and rational certificates for bases 11 through 111. The combined theorem through base 10 is formalized in Lean. The argument below for higher bases has not been formalized.
+**Status.** Hand proof candidate with finite integer and rational certificates for bases 11 through 127. The combined theorem through base 10 is formalized in Lean. The argument below for higher bases has not been formalized.
 
-Let $2\le b\le111$, let $s_b$ denote the sum of the base-$b$ digits, and write $b-1=2^\alpha m$ with $m$ odd. Fix any integer $e\ge0$ and set $T_e(n)=n+s_b(n)+e$.
+Let $2\le b\le127$, let $s_b$ denote the sum of the base-$b$ digits, and write $b-1=2^\alpha m$ with $m$ odd. Fix any integer $e\ge0$ and set $T_e(n)=n+s_b(n)+e$.
 
 **Theorem.** For $x,y\ge0$ with $x+e,y+e>0$,
 $$
@@ -27,20 +27,21 @@ The proof brings both physical paths to a finite list of early passages in the s
 * A lower comparison gives passage at a common coefficient. At a consecutive set of rotations it may also specify where passage first becomes possible.
 * A bound on the coefficient of the line of slope $b$ gives an upper bound on early progress via [BernoulliLines](../comparison/BernoulliLines.md). This limits which repetitions can obstruct entry to the last block.
 
-The reduction is [WeightedBridge](WeightedBridge.md) and its consecutive-rotation version [LaunchRectangles](LaunchRectangles.md). The following four lists provide the hypotheses or the indicated changes to the reduction. Heights of physical starts and the size of the fixed drift are unrestricted in every list.
+The reduction is [WeightedBridge](WeightedBridge.md) and its consecutive-rotation version [LaunchRectangles](LaunchRectangles.md). The following five lists provide the hypotheses or the indicated changes to the reduction. Heights of physical starts and the size of the fixed drift are unrestricted in every list.
 
 | Source | Nonzero cycles | Specific argument |
 |---|---:|---|
 | [FiveSteps](FiveSteps.md) | 25 | Equal certified thresholds with a speed gap of at least five |
-| [OrbitWindows](OrbitWindows.md) | 283 | A certified group in every short rotation interval, allowing uncertain thresholds elsewhere |
+| [OrbitWindows](OrbitWindows.md) | 356 | A certified group in every short rotation interval, allowing uncertain thresholds elsewhere |
 | [NeighborFloors](NeighborFloors.md) | 3 | Separate bounds on the groups immediately before and after a repeated clock |
-| [CenteredCells](CenteredCells.md) | 14 | Inverse images across a carry and the terminal step for alternating thresholds |
+| [CenteredCells](CenteredCells.md) | 15 | Inverse images across a carry and the terminal step for alternating thresholds |
+| [MissedCell](MissedCell.md) | 1 | A finite loss of one cell propagates to all larger orders, which excludes unit speed at the lower coefficient |
 
 ## 2. Exhaustion and verification
 
-Multiplication by $2^\alpha$ identifies the doubling cycles modulo $m$ with those on the stable subgroup modulo $D$. It commutes with doubling and takes the least representative of a cycle to its least stable representative. Negation permutes these cycles. Thus it suffices to enumerate the cycles on $1,\ldots,m-1$ in each base and use the representatives multiplied by $2^\alpha$ as the keys of the four lists.
+Multiplication by $2^\alpha$ identifies the doubling cycles modulo $m$ with those on the stable subgroup modulo $D$. It commutes with doubling and takes the least representative of a cycle to its least stable representative. Negation permutes these cycles. Thus it suffices to enumerate the cycles on $1,\ldots,m-1$ in each base and use the representatives multiplied by $2^\alpha$ as the keys of the five lists.
 
-[The inventory](verify_small_bases.py) enumerates 325 cycles containing 3,936 nonzero residues in total. Every key occurs once. The four results therefore exhaust the stated range. $\square$
+[The inventory](verify_small_bases.py) enumerates 400 cycles containing 5,186 nonzero residues in total. Every key occurs once. The five results therefore exhaust the stated range. $\square$
 
 Run the inventory from this directory with Python 3.10 or later and assertions enabled. The second command also runs the certificate checks with a C11 compiler. The worker count can be reduced.
 

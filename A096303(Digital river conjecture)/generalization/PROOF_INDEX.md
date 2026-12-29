@@ -6,6 +6,7 @@
 
 | Scope | Start here | Destination |
 |---|---|---|
+| **[All integer bases](all_bases/notes/rivers/AllBases.md)** | [Small bases](all_bases/notes/rivers/SmallBases.md) · [From 128](all_bases/notes/rivers/From128.md) | [Arithmetic and class counts](all_bases/notes/rivers/AllBases.md#4-consequences) |
 | [Shared methods](#shared-methods) | [Four-block reduction](all_bases/notes/common/LeanBlocks.md) | [Signed rows](all_bases/notes/common/LeanClock.md) |
 | [Rivers in arbitrary bases](#rivers-in-arbitrary-bases) | [First exits](all_bases/notes/rivers/ExitCertificate.md) · [Fixed-drift density](all_bases/notes/rivers/NeighborThreshold.md) | [Rank density](all_bases/notes/rivers/RankDensity.md) · [Return windows](all_bases/notes/rivers/ReturnWindows.md) |
 | [Comparison recurrences](#comparison-recurrences) | [Growth](all_bases/notes/comparison/LinearComparison.md) | [Critical speed](all_bases/notes/comparison/CriticalSpeed.md) |
@@ -14,7 +15,7 @@
 | [Base eight](#base-eight) | [Hand proof](base08/notes/EightMeeting.md) | [Lean proof guide](base08/notes/LeanCubic.md) |
 | [Base ten](#base-ten) | [Hand proof](base10/notes/DecimalMeeting.md) | [Lean proof guide](base10/notes/LeanDecimalComplete.md) |
 
-The shared methods include conditional reductions used by several bases. The individual Lean notes describe stages of a proof. For the final statements, see [ThroughTen](all_bases/lean/Classification/ThroughTen.lean) and the [independent specification](all_bases/lean/Audit.lean). For earlier manuscripts and their verification scripts, see [Papers](all_bases/papers/README.md).
+The shared methods include conditional reductions used by several bases. The individual Lean notes describe stages of a proof. For the Lean statements, see [ThroughTen](all_bases/lean/Classification/ThroughTen.lean) and the [independent specification](all_bases/lean/Audit.lean). For earlier manuscripts and their verification scripts, see [Papers](all_bases/papers/README.md).
 
 Run a linked Python check from its own folder with assertions enabled. For the longer octal terminal check use `python -B verify_eight_terminal.py --direct`. The Python examples test finite instances. Each note specifies what the calculation establishes.
 
@@ -214,12 +215,13 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [WordEntrance](all_bases/notes/rivers/WordEntrance.md) | A fixed-base criterion with word certificates, two estimates for the fast line and a test on failure runs | [first pass](all_bases/notes/rivers/row_scan.c), [driver](all_bases/notes/rivers/verify_row_scan.py) |
 | **[MatchedRows](all_bases/notes/rivers/MatchedRows.md)** | All labels and drifts for bases 257 through 65535 | [parameters](all_bases/notes/rivers/row_prices.txt), [individual checks](all_bases/notes/rivers/row_replay.c), [combined checker](all_bases/notes/rivers/verify_matched_rows.py) |
 | **[From128](all_bases/notes/rivers/From128.md)** | Combined theorem for every integer base from 128 | [middle interval](all_bases/notes/rivers/verify_matched_rows.py) |
-| **[SmallBases](all_bases/notes/rivers/SmallBases.md)** | The full criterion through base 111, with all 325 nonzero cycles from 11 through 111 | [inventory and replay](all_bases/notes/rivers/verify_small_bases.py) |
+| **[SmallBases](all_bases/notes/rivers/SmallBases.md)** | The full criterion through base 127, with all 400 nonzero cycles from 11 through 127 | [inventory and replay](all_bases/notes/rivers/verify_small_bases.py) |
 | [ShortCarry](all_bases/notes/rivers/ShortCarry.md) | Same-coefficient tracking across arbitrarily high carries with recovery in one clock row | [word tests](all_bases/notes/rivers/short_carry.c) |
 | **[FiveSteps](all_bases/notes/rivers/FiveSteps.md)** | Coalescence from a speed gap of five, with 25 nonzero labels in bases 11 through 31 | [joint checker](all_bases/notes/rivers/verify_short_carry.py) |
-| **[OrbitWindows](all_bases/notes/rivers/OrbitWindows.md)** | One certified group per window of rotations, with 283 additional labels through base 111 and returns over five digits | [parameters](all_bases/notes/rivers/orbit_windows.txt), [integer tests](all_bases/notes/rivers/orbit_words.c), [verifier](all_bases/notes/rivers/verify_orbit_windows.py) |
+| **[OrbitWindows](all_bases/notes/rivers/OrbitWindows.md)** | One certified group per window of rotations, with 356 additional labels through base 127 and returns over five digits | [parameters](all_bases/notes/rivers/orbit_windows.txt), [integer tests](all_bases/notes/rivers/orbit_words.c), [verifier](all_bases/notes/rivers/verify_orbit_windows.py) |
 | **[NeighborFloors](all_bases/notes/rivers/NeighborFloors.md)** | The groups on both sides of a repeated clock, completing bases 15 and 22 and a further label in base 16 | [integer tests](all_bases/notes/rivers/verify_neighbor_floors.py) |
-| **[CenteredCells](all_bases/notes/rivers/CenteredCells.md)** | Inverse intervals around a carry and a final realignment for alternating thresholds, giving 14 more labels | [inverse tests](all_bases/notes/rivers/centered_cells.c), [driver](all_bases/notes/rivers/verify_centered_cells.py) |
+| **[CenteredCells](all_bases/notes/rivers/CenteredCells.md)** | Inverse intervals around a carry and a final realignment for alternating thresholds, giving 15 more labels | [inverse tests](all_bases/notes/rivers/centered_cells.c), [driver](all_bases/notes/rivers/verify_centered_cells.py) |
+| **[MissedCell](all_bases/notes/rivers/MissedCell.md)** | One missed cell at base 127 excludes unit speed at every larger order | [cell program](all_bases/notes/rivers/missed_cell.c), [integer tests](all_bases/notes/rivers/verify_missed_cell.py) |
 | [ThreeLevels](all_bases/notes/rivers/ThreeLevels.md) | Every base from $2^{18}$ at every drift. A direct comparison retains three fractional parts and controls large carries at order four | [entrance](all_bases/notes/rivers/verify_three_levels.py), [phase calculation](all_bases/notes/comparison/verify_ordered_scan.py) |
 | [AllPeriods22](all_bases/notes/rivers/AllPeriods22.md) | Every base from $2^{22}$ for all fixed drifts. Ordered phases, full means and binary word counts | [21 tests](all_bases/notes/rivers/verify_all_periods_22.py), [phase bounds](all_bases/notes/comparison/verify_phase_blocks.py) |
 | [AllPeriods23](all_bases/notes/rivers/AllPeriods23.md) | All bases from $2^{23}$ and every drift. The full-denominator calculation covers $3<b/\ell<40$ | [profile and transfer](all_bases/notes/rivers/verify_all_periods_23.py), [78 rectangles](all_bases/notes/comparison/verify_phase_energy.py) |

@@ -1,4 +1,4 @@
-"""Coverage check for the four finite lists in SmallBases.
+"""Coverage check for the five finite lists in SmallBases.
 
 Enumerate orbits modulo the odd part independently of the full-modulus
 enumeration used by the word tests. Use --all to replay every certificate.
@@ -11,11 +11,12 @@ import subprocess
 import sys
 
 import verify_centered_cells
+import verify_missed_cell
 import verify_neighbor_floors
 import verify_orbit_windows
 import verify_short_carry
 
-LO, HI = 11, 111
+LO, HI = 11, 127
 
 
 def representatives(b):
@@ -44,6 +45,7 @@ def inventory():
         ("OrbitWindows", verify_orbit_windows.load()),
         ("NeighborFloors", verify_neighbor_floors.CASES),
         ("CenteredCells", verify_centered_cells.CASES),
+        ("MissedCell", [(verify_missed_cell.B, verify_missed_cell.X)]),
     )
     for name, rows in sources:
         for b, d, *_ in rows:
@@ -70,6 +72,7 @@ def main():
             (verify_short_carry, workers),
             (verify_neighbor_floors, []),
             (verify_centered_cells, workers),
+            (verify_missed_cell, []),
             (verify_orbit_windows, ["--words", *workers]),
         ):
             path = Path(module.__file__).resolve()

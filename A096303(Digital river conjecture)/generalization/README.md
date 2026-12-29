@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**The meeting criterion has a proof candidate for [bases 2 to 111](all_bases/notes/rivers/SmallBases.md) and [every base from 128](all_bases/notes/rivers/From128.md).** The claims cover every nonnegative fixed drift and all permitted starts. The proof uses finite integer and rational certificates. Lean covers bases 2 to 10. The remaining interval is 112 through 127.
+**[A proof candidate covers every integer base](all_bases/notes/rivers/AllBases.md)** and every fixed nonnegative integer drift. Two permitted starts meet exactly when their shifted residues belong to the same doubling cycle modulo the odd part of $b-1$. The proof combines [bases 2 to 127](all_bases/notes/rivers/SmallBases.md) and [every base from 128](all_bases/notes/rivers/From128.md). It uses finite integer and rational certificates. The classification through base ten is formalized in Lean. The general proof has not been formalized.
 
 For [bases from $2^{16}$](all_bases/notes/rivers/LightLaunch.md) the [phase calculation](all_bases/notes/comparison/DirectionalGrid.md) keeps separate upper and lower errors. For the remaining 743 combinations of radix and representative, [two finite comparisons](all_bases/notes/rivers/StripWord.md) use one-variable maps on blocks of clocks. The proof supplies the passage to arbitrarily high orders.
 
@@ -8,7 +8,7 @@ The [middle interval from 257 through 65,535](all_bases/notes/rivers/MatchedRows
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 
-The [small-base inventory](all_bases/notes/rivers/verify_small_bases.py) checks that the four lists cover all 325 nonzero cycles from 11 to 111 exactly once. [OrbitWindows](all_bases/notes/rivers/OrbitWindows.md) follows the early reachable states for an extra digit when necessary. [CenteredCells](all_bases/notes/rivers/CenteredCells.md) takes inverse images on both sides of an arbitrarily high carry.
+The [small-base inventory](all_bases/notes/rivers/verify_small_bases.py) checks that the five lists cover all 400 nonzero cycles from 11 to 127 exactly once. [OrbitWindows](all_bases/notes/rivers/OrbitWindows.md) follows the early reachable states for an extra digit when necessary. [CenteredCells](all_bases/notes/rivers/CenteredCells.md) takes inverse images on both sides of an arbitrarily high carry. [MissedCell](all_bases/notes/rivers/MissedCell.md) propagates a deficit at one power to all larger powers.
 
 Preprints on Zenodo: [bases $2^\alpha+1$](https://doi.org/10.5281/zenodo.25529970) · [bases 4, 6, 7 and 8](https://doi.org/10.5281/zenodo.25530759) · [base ten](https://doi.org/10.5281/zenodo.25549638) · [base two](https://doi.org/10.5281/zenodo.25450294)
 
@@ -32,9 +32,9 @@ For short periods the [coefficient sweep](all_bases/notes/rivers/CoefficientSwee
 
 A [second argument](all_bases/notes/rivers/SingleCost.md) treats every nonzero cycle by the same inequalities. Both the [unit comparison](all_bases/notes/comparison/ThirdMargin.md) and the [fast comparison](all_bases/notes/comparison/FastMoment.md) are estimated relative to one quantity determined by the cycle. A normalized accuracy of $1/(100\lceil\log_2(b-1)\rceil^2)$ suffices in the conditional reduction. The [explicit bound](all_bases/notes/rivers/EffectiveTail.md) follows by establishing the two required inequalities with absolute constants.
 
-## Uniform estimates for the remaining problem
+## Reducing the dependence on finite tests
 
-For $R=\max(12,\lceil\log_2(b-1)\rceil)$, the [ordered binary blocks](all_bases/notes/comparison/BinaryWidth.md) give a gap of at least $\min(1/24,1/(2R))$ in the rotation estimates. They yield the [first fast coefficient bound](all_bases/notes/comparison/FastFloor.md) $g_i>b/R-26$ without trial runs over bases or labels. A uniform proof still needs to turn the estimates into entry and coalescence at every base.
+For $R=\max(12,\lceil\log_2(b-1)\rceil)$, the [ordered binary blocks](all_bases/notes/comparison/BinaryWidth.md) give a gap of at least $\min(1/24,1/(2R))$ in the rotation estimates. They yield the [first fast coefficient bound](all_bases/notes/comparison/FastFloor.md) $g_i>b/R-26$ without trial runs over bases or labels. The remaining research goal is to prove the entrance estimates with fewer individual certificates.
 
 ## Earlier bounds and quantitative results
 
@@ -83,9 +83,9 @@ Each topic keeps its Lean project, manuscripts and notes together in `lean/`, `p
 
 ## Where to start
 
-- **To check the theorem**, read the [statement](all_bases/lean/Classification/Statement.lean), the [combined proof](all_bases/lean/Classification/ThroughTen.lean) and the [audit](all_bases/lean/Audit.lean). The [verification guide](all_bases/lean/HANDOFF.md) covers the build and axiom checks.
+- **To check the formalized cases**, read the [statement](all_bases/lean/Classification/Statement.lean), the [combined proof](all_bases/lean/Classification/ThroughTen.lean) and the [audit](all_bases/lean/Audit.lean). The [verification guide](all_bases/lean/HANDOFF.md) covers the build and axiom checks.
 - **To follow the proofs by base**, use the [proof index](PROOF_INDEX.md). The [Korean research map](RESEARCH_MAP.ko.md) traces the decisive arguments and explains what the earlier bounds established.
-- **To work on arbitrary bases**, start with [NaturalRanks](all_bases/notes/rivers/NaturalRanks.md), [RisingEdges](all_bases/notes/rivers/RisingEdges.md) and [RankDensity, §5](all_bases/notes/rivers/RankDensity.md). These hand proofs reduce one sufficient test to a single selected neighboring pair per drift. [Moving pairs](all_bases/notes/rivers/AffineWindows.md) and [digit-sum formulas](all_bases/notes/rivers/DigitSpace.md) restrict how such a pair could depend on the drift. The required frequency of success is open.
+- **For an alternative approach via ranks**, start with [NaturalRanks](all_bases/notes/rivers/NaturalRanks.md), [RisingEdges](all_bases/notes/rivers/RisingEdges.md) and [RankDensity, §5](all_bases/notes/rivers/RankDensity.md). These hand proofs reduce one sufficient test to a single selected neighboring pair per drift. [Moving pairs](all_bases/notes/rivers/AffineWindows.md) and [digit-sum formulas](all_bases/notes/rivers/DigitSpace.md) restrict how such a pair could depend on the drift. The required frequency of success is open.
 - **For the large-base reduction**, see [the three sufficient routes](all_bases/notes/common/LargeBaseReduction.md). They distinguish the first unit-speed exact path from coverage of arbitrary large inputs and identify the comparison still needed. The new arguments are hand proofs with open hypotheses.
 - **To reproduce the finite experiment**, use [ExitCertificate, §3](all_bases/notes/rivers/ExitCertificate.md). At drift 256 two integer algorithms agree on 40,832 inputs across bases 2 through 64. The transfer theorem covers an explicit finite range of starts for $0\le e\le255$.
 - **For finite-memory questions**, see [invariants at a fixed drift](all_bases/notes/rivers/InvariantMatrix.md) and [selecting a witness as the drift varies](all_bases/notes/rivers/FiniteSelectors.md). The former shows that any invariant computed by a finite automaton on the digits factors through the doubling cycle.

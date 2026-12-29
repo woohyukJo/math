@@ -22,6 +22,7 @@ Put $D=b-1=2^\alpha m$ with $m$ odd. Let $s=s_b$ be the digit sum, $F(x)=x+s(x)$
 | 90 | 5 | $-1$ | 36 |
 | 94 | 11 | $-1,-1$ | 35 |
 | 109 | 4 | $-2$ | 47 |
+| 115 | 2 | $0$ | 44 |
 
 Necessity follows since the shifted residue doubles. For sufficiency write $\ell$ for the period of the lift, $Q=b^3$, $U=\lceil Q/2\rceil$ and $V=\lfloor Q/2\rfloor$. The groups are residue classes of indices modulo $G=\gcd(\ell,Q)$. For the listed cycles $G=\gcd(\ell,b^4)$, so $G$ already contains the full part of $\ell$ supported on primes dividing $b$. It is unchanged at every higher power. Write $c_i$ for the thresholds of [ExactFloor](../comparison/ExactFloor.md) and $g_i$ for the first speed-$b$ line coefficients on these groups. Write $c=\min c_i$, $C=\max c_i$, and use $g$ for the last column.
 
@@ -202,6 +203,6 @@ Small arrivals and the usual right arrivals in block zero enter the finite table
 
 ## 7. Reproduction and scope
 
-Run `python -B verify_centered_cells.py --jobs 12` in this directory. The optional `--base` selects one listed radix. The calculation checks 35 group floors, 24 lower words, 19 centered tests with 1,596 inverse computations, 15 recovery tests with horizon $K+Q$, and the shorter-window recovery tests. The largest inverse list has 686 intervals and the least terminal lead in Section 2 is 86. For the enlarged horizon the direction of rounding and the two endpoints of each order interval are part of the certificate.
+Run `python -B verify_centered_cells.py --jobs 12` in this directory. The optional `--base` selects one listed radix. The calculation checks 36 group floors, 24 lower words, 20 centered tests with 1,848 inverse computations, 16 recovery tests with horizon $K+Q$, and the shorter-window recovery tests. The largest inverse list has 773 intervals and the least terminal lead in Section 2 is 86. For the enlarged horizon the direction of rounding and the two endpoints of each order interval are part of the certificate.
 
-The four lists counted in [SmallBases](SmallBases.md) cover all 325 nonzero labels in bases 11 through 111. With [AlignedZero](../../../zero_cycle/notes/AlignedZero.md) and [ThroughTen](../../lean/Classification/ThroughTen.lean) they give the full criterion in every integer base from 2 through 111.
+The five lists counted in [SmallBases](SmallBases.md) cover all 400 nonzero labels in bases 11 through 127. With [AlignedZero](../../../zero_cycle/notes/AlignedZero.md) and [ThroughTen](../../lean/Classification/ThroughTen.lean) they give the full criterion in every integer base from 2 through 127.
