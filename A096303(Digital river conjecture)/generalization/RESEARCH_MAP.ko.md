@@ -12,6 +12,8 @@
 
 **[모든 정수 진법 $b\ge 2^{24}=16\,777\,216$의 합류 판정](all_bases/notes/rivers/UniformEntrance.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $e$는 임의의 고정된 음이 아닌 정수다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 일반 진법 논증은 Lean 검증 전이다.
 
+주기 조건이 있는 두 결과의 적용 범위가 다르다. [주기 $\ell\le10$](all_bases/notes/rivers/ShortPeriodBand.md)은 $b\ge2048$부터다. [주기 $\ell\le b/48$](all_bases/notes/rivers/CoupledRange.md)은 $b\ge2^{23}$부터이며 진법에 따라 허용하는 주기가 무한히 커진다. 이 두 결과만으로는 $2^{23}\le b<2^{24}$에서 $\ell>b/48$인 경우가 남는다.
+
 [이전 하한 $2^{25}$](all_bases/notes/rivers/ThreeDigits.md)에서는 두 배 순환의 길이를 $\ell$, $P=b/\ell$이라 할 때 $P\le3.01$과 $P\ge48$ 사이를 세 자릿수 비교로 이었다.
 
 [이전 하한 $2^{26}$](all_bases/notes/rivers/SignedEntrance.md)은 첫 출발에서 음의 높이까지 비교하고 조화수로 진입 조건을 추정한다.
@@ -338,6 +340,8 @@ $$
 [하한 $2^{24}$의 증명](all_bases/notes/rivers/UniformEntrance.md)은 주기 비율 $P=b/\ell$에 따라 세 가지 논증을 잇는다. $P<2$는 이전 [긴 주기 증명](all_bases/notes/rivers/BlockEntrance.md)을 쓴다. $2\le P<48$에서는 [기울기의 변화와 진동을 함께 추정](all_bases/notes/comparison/CoherentSpectrum.md)한다. 적분의 두 항을 합친 다음 절댓값을 취하고, 평균에서 벗어나는 부분은 제곱합으로 제어한다. [기울기와 간격을 덮는 정수 계산](all_bases/notes/comparison/CoherentGrid.md)은 승수 3개에 대해 각각 홀수 약수 416개를 검사한다. [첫 하강 이후 남은 시간](all_bases/notes/comparison/FirstDrop.md)을 써서 단위 이동의 속도 차이를 $1/3$ 이상으로 키웠고 [진입 조건 60개](all_bases/notes/rivers/verify_uniform_entrance.py)가 성립한다.
 
 [$P\ge48$의 비교](all_bases/notes/rivers/MatchedRange.md)에서는 주기가 더 짧아질 때 [정수 점프 상계에 두 지수](all_bases/notes/comparison/TwoExponents.md)를 적용한다. 첫 회전 폭이 크면 그 폭에서, 작으면 이진 전개에서 1 직전의 0이 나타나는 빈도에서 필요한 여유를 얻는다. [시계 정렬 9개와 직접 비교 38개](all_bases/notes/rivers/verify_matched_range.py)로 이 범위를 덮는다.
+
+[$b\ge2^{23}$에서 $\ell\le b/48$의 증명](all_bases/notes/rivers/CoupledRange.md)은 귀환의 최대 높이와 비용 구간의 아래 끝점을 함께 추정한다. [하강에 걸리는 시간을 역으로 적분](all_bases/notes/comparison/InverseSeams.md)하면 첫 회전의 전체 폭에 걸쳐 하강 속도가 $1/2$ 이하가 된다. 네 번째 폭에서 반올림 여유를 넘는 양이 $t$이면 아래 끝점의 하한에 $35t$가 추가된다. 시계를 맞춘 경우에는 세 번째 폭을 써서 $(52/3)t$를 얻는다. [이진 순환에서 일부 비트를 지운 뒤의 접두부](all_bases/notes/comparison/CyclicPrefix.md)를 이용하면 빠른 비교에서 첫 폭 전체를 쓸 수 있고, 위상 이동에 따른 차감도 $2.42/P+40/b$로 줄어든다. [직접 비교 16개와 시계 정렬 13개](all_bases/notes/rivers/verify_coupled_range.py)는 첫 폭을 따로 나누지 않고 통과한다.
 
 [주기 10 이하의 합류](all_bases/notes/rivers/ShortPeriodBand.md)는 모든 $b\ge2048$에서 성립하는 손증명 후보다. 위상별 귀환 중 가장 큰 매개변수를 택하고 한쪽에서만 시간 이동을 적용한다. [검산](all_bases/notes/rivers/verify_short_period_band.py)에서 224개 순환과 33개 진법 구간의 유효한 조합은 6,752개였다. $2048\le b<2^{26}$에서 각 순환의 기약분모가 $b-1$을 나누는 횟수를 합하면 168,328,781쌍이다. 주기가 긴 라벨은 이 계산에 포함하지 않았다.
 
