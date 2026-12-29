@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**A [hand proof candidate covers every integer base $b\ge2^{27}$](all_bases/notes/rivers/OneCrossing.md)** for all nonnegative drifts and all permitted starts. A [bound on the variation at integer times](all_bases/notes/comparison/SeamVariation.md) controls longer cycles. A lower bound near the end of a return lets a shorter cycle advance with a single crossing. The proof builds on the [result from $2^{28}$](all_bases/notes/rivers/ClockComparison.md), including its [interval calculations](all_bases/notes/comparison/FrequencyGrid.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
+**A [hand proof candidate covers every integer base $b\ge2^{26}$](all_bases/notes/rivers/SignedEntrance.md)** for all nonnegative drifts and all permitted starts. The extension below the [previous bound of $2^{27}$](all_bases/notes/rivers/OneCrossing.md) uses a signed comparison at the start, a [harmonic sum for the entrance condition](all_bases/notes/rivers/HarmonicEntrance.md) and [sharper frequency estimates](all_bases/notes/comparison/ClippedFrequencies.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
 The earlier [short-cycle argument](all_bases/notes/rivers/ShortProfiles.md) required $b\ge2^{28}$ and a period at most $b/2^{20}$. The current bound has no period condition.
 

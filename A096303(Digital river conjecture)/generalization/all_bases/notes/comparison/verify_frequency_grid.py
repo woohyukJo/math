@@ -113,7 +113,7 @@ def groups():
     return result
 
 
-def build(exe):
+def build(exe, source="frequency_grid.c"):
     cc = os.environ.get("CC") or shutil.which("cc") or shutil.which("gcc") or shutil.which("clang")
     opts = []
     if not cc and os.name == "nt":
@@ -124,7 +124,7 @@ def build(exe):
             opts = ["--sysroot="+str(sysroot), "-fuse-ld=lld", "-DNO_HEADERS"]
     if not cc:
         raise RuntimeError("Set CC to a C compiler supporting -O3 and -std=c11.")
-    subprocess.run([cc, "-std=c11", "-O3", *opts, str(HERE/"frequency_grid.c"),
+    subprocess.run([cc, "-std=c11", "-O3", *opts, str(HERE/source),
                     "-o", str(exe)], check=True)
 
 
