@@ -583,6 +583,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [SeamVariation](all_bases/notes/comparison/SeamVariation.md) | Charge integer time seams once in the variation and clock-shift estimates | [checks](all_bases/notes/comparison/verify_seam_variation.py) |
 | [ClippedFrequencies](all_bases/notes/comparison/ClippedFrequencies.md) | A flat interval in the multiplier removes part of the variation charge for $2^{26}\le b<2^{27}$ | [Python bounds](all_bases/notes/comparison/verify_clipped_frequencies.py) · [C sums](all_bases/notes/comparison/clipped_frequencies.c) |
 | [BlockSpectrum](all_bases/notes/comparison/BlockSpectrum.md) | A squared norm on time residues and a second one on multiplicative cosets. The coefficient of $1/\sqrt b$ falls to $36$ at $b/\ell<2$ and $52.2$ at $2\le b/\ell\le3.01$ | [checks](all_bases/notes/comparison/verify_block_spectrum.py) |
+| [RewardShift](all_bases/notes/comparison/RewardShift.md) | At speed $b$, subtract the accumulated reward before bounding the motion of the phase. A full period costs at most $J(\ell/(b-1))$ for this motion | [checks](all_bases/notes/comparison/verify_reward_shift.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |
