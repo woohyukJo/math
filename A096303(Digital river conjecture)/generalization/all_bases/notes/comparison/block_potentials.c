@@ -122,7 +122,7 @@ static void run(int start){
     D=b-1;
     ck(reverse==0||reverse==1);
     ck(start>0&&start<D&&start%(D&-D)==0);
-    ck(3<=K&&K<=5);
+    ck(2<=K&&K<=5);
     L=0;int x=start;
     do{ck(L<D&&x>=start);ph[L++]=x;x=2*x%D;}while(x!=start);
     P=1;

@@ -1,0 +1,119 @@
+# Using a certified rotation in each window
+
+**Status.** A hand proof candidate with exact finite tests. The tests use the same methods for every record in [the parameter file](orbit_windows.txt). This note explains why certificates for just some of the rotation orbits can suffice even when the first growth coefficients within a single doubling cycle differ.
+
+Let $b\ge22$, $D=b-1=2^\alpha m$ with $m$ odd. Use $T_e(x)=x+s_b(x)+e$ on nonnegative integers with $x+e>0$, for any fixed integer $e\ge0$. On a nonzero label take the negative stable lift of the cycle of $x+e\bmod m$. Write $d_0$ for its least positive representative modulo $D$, $d_i$ for the representatives in doubling order, and $\ell$ for their period.
+
+**Theorem.** On each cycle in [the list](orbit_windows.txt), two permitted starts meet if and only if their shifted residues are in the same doubling cycle modulo $m$. The iteration counts may differ. Together with [FiveSteps](FiveSteps.md) this proves the criterion on 230 of the 268 nonzero labels in bases 11 through 95.
+
+Necessity is reduction modulo $m$. The proof of sufficiency below uses [LaunchRectangles](LaunchRectangles.md) and the following refinement of the finite tests of [ShortCarry](ShortCarry.md).
+
+## 1. The criterion
+
+Set $M=b^4$, $B=b^5$, $G_0=\gcd(\ell,M)$. Call a group of phases with the same index modulo $G_0$ a group in the following test. These are precisely the orbits of the shift by $M$. At high orders the rotation orbits used in LaunchRectangles are indexed by residues modulo the full part $G$ of $\ell$ supported on the primes of $b$. Since $G_0\mid G$, each group is a union of such orbits, and consecutive rotation indices give consecutive group indices.
+
+Let $c_i$ be the first coefficient without a linear peak bound on rotation orbit $i$, and $g_i$ its first coefficient of speed $b$. Require the following certificates.
+
+* An integer $C\le\lceil b/3\rceil$ satisfies the common early exit of [WeightedBridge](WeightedBridge.md). An integer $g$ satisfies $g_i\ge g\ge C+3$ on every orbit.
+* For each group $j$, a floor $a_j\le C$ certifies $c_i\ge a_j$ throughout the group. Mark the group as certified if either $a_j=C$ or the early exit at $a_j$ is also supplied throughout the group.
+* Every cyclic string of $N$ consecutive groups contains a certified group.
+
+Write $d=\min_j a_j$ and $u=\min a_j$ over certified groups. For each integer $c\in[d,u]$ put $U=C-c+N+1$. Require
+$$
+ \begin{gathered}
+       U+3\le b,\quad c+D-1\ge\lceil b/2\rceil+8,\\
+       0<z<1,\quad L_z=\sum_{i=0}^D z^i,\qquad
+       L_z z^{g-c}\le1,\qquad z^{-U}+z^b<1+z                         \tag{1}
+ \end{gathered}
+$$
+for some $z$ which can depend on $c$. This last check avoids having to know the actual minimum threshold.
+
+**Proof.** Every early exit at a group floor gives $c_i\le a_j$ by fixing a sufficiently large starting value on each progression and taking unbounded powers. Thus the threshold on a certified group equals its floor, and the true minimum lies in the tested interval. Apply LaunchRectangles with that minimum, $W=1$, and the indicated $N$. The required speed inequality holds since the exponent with the true minimum of $g_i$ is at least the one in (1).
+
+A marked phase in the sense of LaunchRectangles must be on an orbit with $c_i<C$ and arbitrarily large unsuccessful ordinary launches at $c_i$. This is impossible on a certified group. Indeed the early condition at its threshold gives hits at every sufficiently high power from every sufficiently large clock-zero start. By Section 2 of LaunchRectangles the resulting unit line has strict support. Equivalently one can use Section 3 of WeightedBridge. The records of [SupportedRecords](../comparison/SupportedRecords.md) show that each such launch continues with speed one, since one may take the power sufficiently high even for the fixed large starting value. Therefore a failure of meeting would require $N$ consecutive groups all outside the certified set. This contradicts the third condition. $\square$
+
+## 2. Testing the group floors and exits
+
+Use the words of ShortCarry with coefficient $A$ and the following changes. For the upper word take $A=a_j$ and test its coefficient $A-1$. For the early exit use $A=C$ and also $A=a_j$ where that extra test is requested. All word starts in group $j$ are tested. The resulting test concerns trajectories with normalized phase in group $j$.
+
+Removing a clock prefix at a multiple of $M$ preserves the group of the normalized phase, as does removing a larger power. The spatial pivot contributes one digit to the coefficient exactly when it subtracts a power from the position. Hence it too preserves that phase. The bounded-peak proof of ShortCarry applies to a single group. The upper and lower comparisons use $-b/4\le A\le\lceil b/3\rceil$. In the upper comparison with $a=A-1>0$ require $8+a\le D$ so that the argument at $V=8D+a$ still applies. The ceiling $V<b^2$ and all the size inequalities in the pivot induction hold in this range, using $b\ge22$. In particular the final descent still loses at least one per step since $a\le D-3$.
+
+For the lower word let $h,e_0,j_0$ be the three integers encoded by the chosen word parameter, and use
+$$
+ \Gamma=hD+\lfloor b/3\rfloor,\quad E=e_0 b^2,\quad R=j_0 b,\qquad
+          4\le h\le16,\quad 1\le e_0\le3,\quad 1\le j_0\le5 .
+$$
+Impose $y_i\le0$ through local clock $R$ in (2) of ShortCarry. The other bounds are unchanged with these values of $\Gamma,E$. The last comparison starts at $M-1-Y_p$ as before. The word construction closes around the group because each reference word advances its initial phase by $M$.
+
+In the high carry argument of ShortCarry, loss at order $k$ still requires $Z-t\le K+E$ for $K=Dk$. Moreover the distance lost is at least $D$ by congruence. Since
+$$
+                 Z+1+A-K\le x(t+1)\le Z-\Gamma-D,
+$$
+we need only $k\ge h+2$. Here $1+A+\lfloor b/3\rfloor>0$. Recover to at least $Z$ at some clock from $Z$ to $Z+R$. The position estimate during this interval holds since
+$$
+             K+b+1+(K+3b^2+5b)(3K+2b)<b^k
+$$
+for $b\ge22$, $k\ge6$. Check first at six by bounding the left side by $100b^3$, and then use its quadratic growth. This also leaves the final word of each larger target free of interruptions.
+
+For $K<b^3$, apply the decreasing-clock interval test of ShortCarry, Section 3, with $E$ in the initial clock bound and $R$ steps for the recovery. The single-order tests retain every rotation of the entire cycle, since the clock at which a loss occurs can be arbitrary. The same holds for the reverse graph at larger $K$.
+
+## 3. A shorter reverse graph
+
+Use [BlockPotentials](../comparison/BlockPotentials.md) with block size $b^p$, $p=2$ or 3, in the reverse direction at coefficient $-A$. Denote the table height there by $V$ to distinguish it from the early coefficient $C$. Write $r=(b-1)/b$, $S(n)=\sum_{i<n}r^{s_b(i)}$, $L=S(b)$ and $\epsilon=1/((L-1)(L^2-1))$. Set $\beta=.975$ for $b<32$ and $.990$ otherwise. On $b\le t<b^2$ check the following inequality at each integer $t$:
+$$
+ \begin{split}
+ (1-\epsilon)S(\lfloor\beta b^{3-p}t\rfloor)
+  &> S(\lceil (t+2)b^{2-p}\rceil)
+                   +\frac{r^A L^2}V S(t+1+e_0).                     \tag{2}
+ \end{split}
+$$
+Indeed for $K\ge b^3$ choose $n\ge0$ with $tb^{n+2}\le K<(t+1)b^{n+2}$. An initial deficit at most $K+b$ has the upper block count in (6) of BlockPotentials at most $b^n\lceil(t+2)b^{2-p}\rceil$. All charged clocks are below $K+E\le(t+1+e_0)b^{n+2}$. A deficit at least $\beta bK$ would include at least $b^n\lfloor\beta b^{3-p}t\rfloor$ full blocks. After division by $VL^n$, (2) contradicts (5)–(6) there.
+
+Through the first $b$ recovery steps the digit costs in (5) of ShortCarry satisfy
+$$
+                    D(3+\log_b K)+1+b/4 < (1-\beta)K.
+$$
+At $K=b^3$ this follows from $6D+1+b/4$ and the two lower base cutoffs, and the ratio decreases thereafter. Thus $b$ steps suffice in the large case. Together with Section 2 this proves the early conditions using the final reverse comparison of ShortCarry. The proof works at all orders above the same fixed initial range as in that note.
+
+## 4. Reading the certificates
+
+[The file](orbit_windows.txt) gives seven integer fields $b,d_0,C,g,p_0,m,p$ followed by one triple per group, in index order starting at zero. The group of $d_0$ has index zero.
+
+* For $p_0>0$, use the [ordered potential](../comparison/OrderedCharge.md) at $p_0$ with height allowance $m$ for the speed lower bound $g$. For $p_0=0$ use the forward graph of BlockPotentials with block size $b^m$. The reverse graph always uses size $b^p$.
+* Each triple gives the group floor, the code for the common early exit, and the code for the optional early exit at the floor. A zero in the last position omits the optional test. The code $100h+10e_0+j_0$ specifies the integers of Section 2.
+* Group counts, eligible strings and the weights in (1) are recomputed. For example the longest possible string outside the certified groups plus one is sufficient for $N$. The search for $z$ uses integer multiples of $10^{-4}$, with every accepted inequality checked by integer powers.
+
+[The word implementation](orbit_words.c) divides a clock interval into pieces of length $b^2$. During a piece the high clock digits are fixed. In a spatial strip of width $Q=b^3$ it stores the high index $q$ and the remainder $v$ separately. For nonnegative heights the digit term is $s_b(q)+s_b(v)$. In the signed comparison the high term for negative $q$ is $s_b(b^2+q)-b$. The last compatible point before a strip and the first one after it implement the two envelopes as in ShortCarry, Section 5. The bound for clipping is rounded down to the current progression using the incoming height itself. For (3) there, complement position and clock at $B-1$ to obtain the increasing lower rule at $A$ on the last $M$ clocks. The maximum over smaller deficits becomes the minimum over larger positions up to $B-1$. Crossing $B$ is success in this form.
+
+The range test uses the maximum of $F$ over all smaller nonnegative inputs. Within a strip of length $Q$ use a prefix maximum array. On preceding strips the last point has the greatest $F$ in its strip by digit complementation. The immediately preceding strip suffices since the high part is below $Q$ and any change of its digit sum is less than $Q$. Heights and large clocks use signed 64-bit arithmetic, and quotient indices are below $b^3$. Array indices and local remainders fit signed 32-bit integers. The interval tests check the digit decomposition bounds directly. The prefix calculation in (2) uses common denominator $b^{3D}$ since all the arguments there are less than $b^3$.
+
+## 5. Coverage
+
+There are 205 distinct labels and 584 groups in the file. Of the label tests, 157 use $N=1$, 31 use $N=2$, 11 use $N=3$, four use $N=4$ and two use $N=5$. The speed estimates use 186 ordered potentials and 19 forward block potentials. The latter and 205 reverse block potentials give 224 graph tables. The check includes 584 upper words, 766 lower certificates and 342 distinct short-order recovery tests. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
+
+The two lists here and in FiveSteps are disjoint. Count the stable cycles by following doubling from each unmarked positive multiple of $2^\alpha$ below $D$. The counts for the union are as follows.
+
+| Bases | Nonzero cycles | Covered | Remaining in this calculation |
+|---|---:|---:|---:|
+| 11–31 | 38 | 29 | 9 |
+| 32–47 | 46 | 43 | 3 |
+| 48–63 | 44 | 39 | 5 |
+| 64–79 | 65 | 55 | 10 |
+| 80–95 | 75 | 64 | 11 |
+| **Total** | **268** | **230** | **38** |
+
+With the [zero cycle](../../../zero_cycle/notes/AlignedZero.md) this gives the criterion without a label restriction in bases
+$$
+\begin{gathered}
+ 11,13,17,20,21,\quad 23\text{–}42,\quad 44,45,48,50,53,54,\\
+ 56\text{–}62,\quad 65,66,68,70,71,73,75,81,83,84,86,88,89,92,93,95.
+\end{gathered}
+$$
+
+Run [the verifier](verify_orbit_windows.py) with Python 3.10 or later and a C11 compiler. The full calculation in this note uses the following command.
+
+```text
+python -B verify_orbit_windows.py --words --jobs 12
+```
+
+The default omits the clock words and shorter-carry tests. The lower and upper radix options select any desired subinterval of the file. Use the separate checker in FiveSteps for the earlier 25 labels.

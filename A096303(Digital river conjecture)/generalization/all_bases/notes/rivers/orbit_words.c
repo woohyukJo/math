@@ -1,0 +1,232 @@
+/* Finite-word calculations, on phase groups of a stable cycle. */
+#ifdef NO_HEADERS
+int printf(const char *, ...);int scanf(const char *, ...);void exit(int);
+#else
+#include <stdio.h>
+#include <stdlib.h>
+#endif
+typedef long long I;
+typedef unsigned int U;
+enum { CAP=128, P3=CAP*CAP*CAP };
+static int b,D,L,Q,len,H0,allow,delay,G,group;
+static I M,B,entry[CAP];
+static int phases[CAP];
+static unsigned short s[P3];
+static int hd[2*CAP*CAP+4],*hi=hd+CAP*CAP+1;
+#define ck(x) do{if(!(x)){printf("failure %d %d %d\n",__LINE__,b,phases[0]);exit(17);}}while(0)
+static I minimum(I x,I y){return x<y?x:y;}
+static I maximum(I x,I y){return x>y?x:y;}
+static int euclid(I x){int v=(int)(x%D);return v>=0?v:v+D;}
+static int gcd1(int a,int k){return k?gcd1(k,a%k):a;}
+static void setup(int base,int start,int period){
+ static int prev=0;
+ b=base;D=b-1;L=b*b;Q=b*L;M=(I)b*Q;B=b*M;
+ ck(b>=11&&b<CAP&&0<start&&start<D&&start%(D&-D)==0);
+ if(prev!=b){
+   for(int i=1;i<Q;i++)s[i]=s[i/b]+i%b;
+   for(int i=0;i<L;i++){hi[i]=s[i];hi[i-L]=s[i]-b;}
+   prev=b;
+ }
+ int d=start;len=0;
+ do{ck(d>=start&&len<D);phases[len++]=d;d=d*2%D;}while(d!=start);
+ ck(len==period);
+ G=gcd1(len,(int)M);
+}
+enum{HIGH=1,LOW=2,FINISH=3};
+typedef struct{I x;int ok;} Result;
+
+
+/* A cell of b^2 inputs. The high time digits are fixed. */
+static inline Result cell(I x,I t,int mode,int adj,int H){
+ int q=(int)(x/Q-(x%Q<0));
+ int v=(int)(x-(I)q*Q);
+ I hbase=(I)q*Q;
+ for(int i=0;i<L;i++){
+    if(mode==HIGH){
+       if(hbase+v<H)v=(int)(H-hbase)-euclid(H-hbase-v);
+       if(hbase+v>=B-D)return (Result){0,0};
+    }else if(mode==LOW){
+       I z=minimum(t+i+allow,M-H0);
+       if(t+i<=delay)z=0;
+       if(hbase+v>z)v=(int)(z-hbase)-euclid(z-hbase-v);
+       if(hbase+v<=-B)return (Result){0,0};
+    }else{
+       if(hbase+v>=B)return (Result){hbase+v,1};
+       if(hbase+v<D)return (Result){0,0};
+    }
+    if(v<0||v>=Q){
+       q+=v<0?-1:1;
+       v+=v<0?Q:-Q;
+       hbase=(I)q*Q;
+    }
+    ck(v>=0&&v<Q&&q>=-L&&q<L);
+    int y=v+hi[q]+s[v];
+    if(mode==HIGH){
+       if(v<8*D&&q>0){
+           int w=v%D-D;
+           int alt=w+hi[q-1]+s[Q+w];
+           if(alt>y)y=alt;
+       }
+    }else if(v>Q-8*D){
+       int w=euclid(v-Q);
+       if(hbase+Q+w<(mode==LOW?M:B)){
+          int alt=Q+hi[q+1]+2*w;
+          if(alt<y)y=alt;
+       }
+    }
+    v=y+adj-s[i];
+ }
+ return (Result){hbase+v,1};
+}
+static inline Result segment(I x,I t,I duration,int mode,int A,int H){
+ ck(t>=0&&t%L==0&&duration%L==0&&t+duration<=B);
+ for(int i=(int)(t/L),last=(int)((t+duration)/L);i<last;i++){
+    Result z=cell(x,(I)i*L,mode,A-s[i],H);
+    if(!z.ok)return z;
+    x=z.x;
+    if(mode==FINISH&&x>=B)break;
+ }
+ return (Result){x,1};
+}
+
+static int upper_pass(int a){
+ int H=6*D+(a>0?a:0);
+ int V=H+(a>0?2:1)*D;
+ ck(V<L&&a>=-b/4-1&&a<=D-3);
+ if(a>0)ck(a+8<=D);
+ for(int i=group;i<len;i+=G){
+    int start=V-euclid(V+a-1-phases[i]);
+    Result z=segment(start,0,M,HIGH,a,H);
+    if(!z.ok||z.x>H)return 0;
+ }
+ return 1;
+}
+static int image(int A,int i,I *x){
+ if(*x<=M-B||*x> -H0||euclid(*x+A-1-phases[i]))return 0;
+ Result z=segment(*x,0,M,LOW,A,0);
+ if(!z.ok)return 0;
+ int j=(int)((i+M)%len);
+ *x=minimum(z.x-M,-H0-euclid(-H0+A-1-phases[j]));
+ return 1;
+}
+static int loop_pass(int A){
+ int p=group;
+ I x=-H0-euclid(-H0+A-1-phases[p]);
+ for(int k=0;k<12;k++){
+    I r=x;
+    do{
+       entry[p]=x;
+       if(!image(A,p,&x))return 0;
+       p=(int)((p+M)%len);
+    }while(p!=group);
+    if(x>=r)return 1;
+ }
+ return 0;
+}
+static int terminal(int A,int m){
+ I t=B-m*M;
+ ck(m>=1&&m<b-1);
+ for(int i=group;i<len;i+=G){
+    Result z=segment(t+entry[i],t,m*M,FINISH,A,0);
+    if(!z.ok||z.x<B)return 0;
+ }
+ return 1;
+}
+static int lower_pass(int A,int m){
+ ck(A>=-b/4&&A<=(b+2)/3&&H0>=4*D&&H0<M&&delay>=0&&delay+allow<M-H0);
+ return loop_pass(A)&&terminal(A,m);
+}
+
+/* Bounds for the reverse clock before the matched high carry.
+ * A whole interval is discarded only after the recovery test.
+ * At a singleton the full doubling cycle can be used. */
+static int peak_[P3];
+static int intervals,refinements;
+static int fullmax(int x){
+    ck(x>=0&&x<1000000000&&x/Q<Q);
+    int q=x/Q,r=x%Q;
+    int y=q*Q+s[q]+peak_[r];
+    if(q>0)y=(int)maximum(y,q*Q-1+s[q-1]+3*D);
+    return y;
+}
+static int ds1(int x){
+    ck(x>=0&&x<1000000000&&x/Q<Q);
+    return s[x/Q]+s[x%Q];
+}
+static int phase_max(int x){
+    int v=x+ds1(x);
+    if(x>=Q&&x%Q<8*D){
+        int y=x-x%Q+(x%Q)%D-D;
+        if(y+ds1(y)>v)v=y+ds1(y);
+    }
+    return v;
+}
+static int order_ok(int K,int A){
+    refinements++;
+    for(int i=0;i<len;i++){
+        int p=i,v=-1;
+        for(int u=K+allow-1;u>=0;u--){
+            int z=K-2-2*euclid(phases[p]-u-A);
+            if(v>=0){
+                ck(euclid(v-u-A+1+phases[p])==0);
+                int next=phase_max(v);
+                if(z<next)z=next;
+            }
+            v=z-A-ds1(u);
+            if(++p==len)p=0;
+        }
+        for(int j=0;j<delay&&v>=0;j++)
+            v=phase_max(v)+1-K-A+ds1(j);
+        if(v>=0)return 0;
+    }
+    return 1;
+}
+static int range_ok(int s0,int e,int A){
+    intervals++;
+    int K=D*e,v=-1;
+    for(int t=K+allow-1;t>=0;t--){
+        int bound=v<0?0:fullmax(v);
+        v=(int)maximum(bound,K-2)-A-ds1(t);
+    }
+    for(int j=0;j<delay&&v>=0;j++)
+        v=fullmax(v)+1-s0*D-A+ds1(j);
+    if(v<0)return 1;
+    if(s0==e)return order_ok(K,A);
+    int mid=(s0+e)/2;
+    return range_ok(s0,mid,A)&&range_ok(mid+1,e,A);
+}
+static int recovery(int A,int depth){
+    static int made;
+    if(made!=b){
+        made=b;
+        for(int i=1;i<Q;i++)peak_[i]=(int)maximum(peak_[i-1],i+s[i]);
+    }
+    ck(4<=depth&&depth<=16&&delay>=b&&delay<=5*b);
+    intervals=refinements=0;
+    int cap=(Q-1)/D;
+    for(int k=depth+2;k<=cap;k*=2)
+        if(!range_ok(k,(int)minimum(2*k-1,cap),A))return 0;
+    return 1;
+}
+
+/* Roles: 0 certifies a lower bound for the peak coefficient.
+ * Role 1 checks one orbit's signed word and role 2 the carry recovery. */
+int main(void){
+    ck(sizeof(int)==4&&sizeof(I)==8);
+    for(;;){
+        int base,start,l,role,id,A,stop,e,j;
+        int ct=scanf("%d%d%d%d%d%d%d%d%d",&base,&start,&l,&role,&id,&A,&stop,&e,&j);
+        if(ct<0)break;
+        ck(ct==9&&22<=base&&base<=127);
+        setup(base,start,l);
+        ck(0<=role&&role<=2&&id>=0&&id<G&&4<=stop&&stop<=16);
+        ck(1<=e&&e<=3&&1<=j&&j<=5&&A>=-b/4&&A<=(b+2)/3);
+        group=id;H0=stop*D+b/3;allow=e*L;delay=b*j;
+        int result;
+        if(role==0)result=upper_pass(A-1);
+        else if(role==1)result=lower_pass(A,1);
+        else result=recovery(A,stop);
+        printf("%d %d %d %d %d %d %d %d %d %d %d\n",b,start,len,role,id,A,stop,e,j,G,result);
+    }
+    return 0;
+}
