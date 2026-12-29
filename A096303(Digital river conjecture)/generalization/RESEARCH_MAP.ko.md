@@ -10,7 +10,11 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge 2^{23}=8\,388\,608$의 합류 판정](all_bases/notes/rivers/AllPeriods23.md)에 대한 유한 검산을 포함한 증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $e$는 임의의 고정된 음이 아닌 정수다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 일반 진법 논증은 Lean 검증 전이다.
+**[모든 정수 진법 $b\ge 2^{22}=4\,194\,304$의 합류 판정](all_bases/notes/rivers/AllPeriods22.md)에 대한 유한 검산을 포함한 증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $e$는 임의의 고정된 음이 아닌 정수다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 일반 진법 논증은 Lean 검증 전이다.
+
+이번 구간 $2^{22}\le b<2^{23}$에서 $P=b/\ell$이라 두자. 기약분모가 큰 경우 $P<56$이면 [위상을 실제 순서대로 묶는다](all_bases/notes/comparison/CyclicBlocks.md). 각 구간의 오차를 양쪽으로 계산하고, 한 주기에서 누적한 값의 최댓값과 최솟값 차이로 임의의 시작점과 관찰 시간을 한꺼번에 처리한다. 이때 구간마다 가장 불리한 위치를 독립적으로 고르면 상계가 너무 커질 수 있다. 이웃 구간 사이에 움직일 수 있는 거리만큼만 위치를 바꾸게 하자 [대칭을 반영한 대표 12,032,589개](all_bases/notes/comparison/BlockGrid.md) 가운데 정밀 검사가 필요했던 1,775개도 모두 통과했다.
+
+$56\le P<1200$에서는 한 진법과 기약분모를 고정하고 모든 라벨의 평균 오차를 함께 제한했다. 위상에 음수를 취해도 같은 순환이면 대응하는 푸리에 계수가 실수인 점을 썼다. $P\ge1200$에서는 길이 23의 서로 다른 이진 단어에 01, 001, 0001이 몇 번 나타날 수 있는지 세면 된다. 이 세 추정을 [진입 조건 21개](all_bases/notes/rivers/verify_all_periods_22.py)에 대입했다.
 
 주기 조건이 있는 두 결과의 적용 범위가 다르다. [주기 $\ell\le10$](all_bases/notes/rivers/ShortPeriodBand.md)은 $b\ge2048$부터다. [주기 $\ell\le b/40$ 또는 $\ell\ge b/3$](all_bases/notes/rivers/OuterPeriods.md)은 $b\ge2^{23}$부터이며 진법에 따라 허용하는 주기가 무한히 커진다.
 
@@ -351,7 +355,7 @@ $$
 
 [$2^{23}$부터 두 주기 범위를 확대한 증명](all_bases/notes/rivers/OuterPeriods.md)에서 $P=b/\ell\le3$이면 두 배 순환이 기약분모의 전체 가역 잉여류를 채우거나 정확히 그 절반을 차지한다. [소수 부분 함수의 위와 아래를 감싸는 119차 삼각다항식](all_bases/notes/comparison/WeightedBand.md)을 쓰고, 같은 시간 주파수의 기여를 제곱합과 부분적분에 나누어 배정했다. [빠른 비교에서 양쪽 끝의 구간을 각각 묶는 방법](all_bases/notes/comparison/JoinedWindows.md)으로 오차를 $.0244$보다 작게 만들었다. $P\ge40$에서는 시계 정렬과 귀환 폭 추정을 사용한다. [24개 구간의 검산](all_bases/notes/rivers/verify_outer_periods.py)이 두 범위의 진입 조건을 확인한다.
 
-[모든 주기의 하한 $2^{23}$](all_bases/notes/rivers/AllPeriods23.md)은 시간 주파수 하나를 고정했을 때 공간 주파수를 두 배 순환별로 묶는 [제곱합 부등식](all_bases/notes/comparison/PhaseEnergy.md)을 쓴다. 한 순환의 항들은 푸리에 계수의 절댓값이 같고, 순환마다 허용되는 시간 주파수에 배수 조건이 있다. 순환 안에서 합한 뒤 순환 사이에서 제곱합을 취하면 한 진법의 모든 기약분모 $b-1$ 라벨을 동시에 다룰 수 있다. [정수 계산](all_bases/notes/comparison/PhaseGrid.md)은 $2^{23}\le b<3\cdot2^{22}$의 짝수 진법 가운데 $3<b/\ell<40$인 995,957개를 검사했다. 진법 6구간과 주기 비율 13구간을 교차한 [진입 조건 78개](all_bases/notes/comparison/verify_phase_energy.py)가 모두 성립했다. 개별 시작값이나 고정 이동량은 열거하지 않는다.
+[이전 전 주기 하한 $2^{23}$](all_bases/notes/rivers/AllPeriods23.md)은 시간 주파수 하나를 고정했을 때 공간 주파수를 두 배 순환별로 묶는 [제곱합 부등식](all_bases/notes/comparison/PhaseEnergy.md)을 쓴다. 한 순환의 항들은 푸리에 계수의 절댓값이 같고, 순환마다 허용되는 시간 주파수에 배수 조건이 있다. 순환 안에서 합한 뒤 순환 사이에서 제곱합을 취하면 한 진법의 모든 기약분모 $b-1$ 라벨을 동시에 다룰 수 있다. [정수 계산](all_bases/notes/comparison/PhaseGrid.md)은 $2^{23}\le b<3\cdot2^{22}$의 짝수 진법 가운데 $3<b/\ell<40$인 995,957개를 검사했다. 진법 6구간과 주기 비율 13구간을 교차한 [진입 조건 78개](all_bases/notes/comparison/verify_phase_energy.py)가 모두 성립했다. 개별 시작값이나 고정 이동량은 열거하지 않는다.
 
 [주기 10 이하의 합류](all_bases/notes/rivers/ShortPeriodBand.md)는 모든 $b\ge2048$에서 성립하는 손증명 후보다. 위상별 귀환 중 가장 큰 매개변수를 택하고 한쪽에서만 시간 이동을 적용한다. [검산](all_bases/notes/rivers/verify_short_period_band.py)에서 224개 순환과 33개 진법 구간의 유효한 조합은 6,752개였다. $2048\le b<2^{26}$에서 각 순환의 기약분모가 $b-1$을 나누는 횟수를 합하면 168,328,781쌍이다. 주기가 긴 라벨은 이 계산에 포함하지 않았다.
 

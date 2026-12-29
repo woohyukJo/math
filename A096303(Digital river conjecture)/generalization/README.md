@@ -1,10 +1,10 @@
 # Generalized digital rivers
 
-**A [proof candidate covers every integer base $b\ge2^{23}=8\,388\,608$](all_bases/notes/rivers/AllPeriods23.md)** for all nonnegative drifts and all permitted starts. It extends the [previous threshold of $3\cdot2^{22}$](all_bases/notes/rivers/ThreeQuarters.md) by [combining spatial Fourier coefficients on doubling orbits](all_bases/notes/comparison/PhaseEnergy.md). The [finite calculation](all_bases/notes/comparison/PhaseGrid.md) treats 995,957 bases in the new interval. The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
+**A [proof candidate covers every integer base $b\ge2^{22}=4\,194\,304$](all_bases/notes/rivers/AllPeriods22.md)** for all nonnegative drifts and all permitted starts. The [ordered phase estimates](all_bases/notes/comparison/CyclicBlocks.md) and [integer checks](all_bases/notes/comparison/BlockGrid.md) extend the [previous threshold of $2^{23}$](all_bases/notes/rivers/AllPeriods23.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
-The [reduced denominator argument](all_bases/notes/rivers/ReducedDenominators.md) also covers all labels when $b\equiv1\bmod4$ and $b\ge2^{22}$.
+The [reduced denominator argument](all_bases/notes/rivers/ReducedDenominators.md) covers the smaller denominators in the new interval. For the remaining cases the proof separates the phase periods $\ell$ at $b/56$, $b/320$ and $b/1200$.
 
-For smaller bases, [cycles of length at most ten](all_bases/notes/rivers/ShortPeriodBand.md) are covered from $b=2048$. The [outer period estimates](all_bases/notes/rivers/OuterPeriods.md) for $\ell\le b/40$ or $\ell\ge b/3$ are part of the proof from $2^{23}$.
+For smaller bases, [cycles of length at most ten](all_bases/notes/rivers/ShortPeriodBand.md) are covered from $b=2048$.
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 
