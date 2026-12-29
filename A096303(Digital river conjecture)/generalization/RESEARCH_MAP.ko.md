@@ -286,6 +286,10 @@ $$
 
 [늦게 들어온 궤도의 높이](all_bases/notes/rivers/DelayedWidth.md)를 첫 두 칸의 통과 여부에 따라 따로 추정한다. 이 결과와 통과 시각 하한을 결합하면, 가중치가 $e^{-\lambda}$이고 $b\lambda\ge18$일 때 허용하는 $\lambda(\Delta+N+3)$이 이전의 $\log 2$ 미만에서 $0.82$부터 $0.90$까지 커진다. 정확한 값은 $\lambda$의 크기에 따라 달라진다. 이 부등식을 적용하려면 여전히 공통 조기 통과 등 나머지 조건을 보여야 한다.
 
+[시계 이동으로 위상 맞추기](all_bases/notes/comparison/ClockMatching.md)는 한 주기 안에서 시계를 옮겨 두 정수 경로의 위상 순서를 맞춘다. 길이가 다른 두 구간의 증가량도 같은 총길이로 반복해 겹치는 조각마다 비교할 수 있다. [검산](all_bases/notes/comparison/verify_clock_matching.py)은 시계 이동과 구간 분할을 다룬다.
+
+[빠른 비교식의 이동 오차](all_bases/notes/comparison/DriftPenalty.md)는 일의 자리 값을 $b$로 나눠 위상과 함께 추적하고, 지수함수의 접선과 실제 값의 차이를 써서 큰 이동의 영향을 상쇄한다. [검산](all_bases/notes/comparison/verify_drift_penalty.py)은 이동량 항등식과 세 종류의 오차를 확인한다.
+
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
 [출구 자릿수와 시각을 함께 자르는 방법](all_bases/notes/rivers/NestedCuts.md)은 대표점 목록을 $\ell(b^L+1)$개까지 허용하는 대신, 이를 모두 피한 **같은 한 궤도**에 대해 $L\le h^{1/4}/8$자리까지 중첩된 제한을 얻는다. 마지막 깊이의 첫 $j$자리만 남긴 수를 $A_j$라 하면 $s_b(A_j)$가 검사할 시각을 정한다. 시각과 깊이의 접두부를 함께 빼면 원래와 정확히 같은 비용의 점화식이 나온다. [6절](all_bases/notes/rivers/NestedCuts.md#6-reading-the-terminal-digits-one-unit-at-a-time)은 검사 시각의 깊이만으로 마지막 자릿값을 큰 것부터 한 단위씩 읽는 규칙을 준다. 대표점 수가 늘어나므로 이 결과로 합류류 수가 줄었다고 결론짓지는 않는다.

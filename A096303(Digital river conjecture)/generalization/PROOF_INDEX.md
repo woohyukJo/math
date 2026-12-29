@@ -569,6 +569,8 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | [CenteredAverage](all_bases/notes/comparison/CenteredAverage.md) | A shared centered reference for both signs, with an average over shifts of the clock | [checks](all_bases/notes/comparison/verify_centered_average.py) |
 | [LayeredProfile](all_bases/notes/comparison/LayeredProfile.md) | A single comparison above the first rotation for four higher digits, including protection at launch | [checks](all_bases/notes/comparison/verify_layered_profile.py) |
 | [CrossingTimes](all_bases/notes/comparison/CrossingTimes.md) | Last passage times at two resolutions give lower bounds on coefficients needed to cross successive cells | [integer bounds](all_bases/notes/comparison/verify_crossing_times.py) |
+| [ClockMatching](all_bases/notes/comparison/ClockMatching.md) | Align the input phases on two intervals and compare displacements even when the lengths differ | [checks](all_bases/notes/comparison/verify_clock_matching.py) |
+| [DriftPenalty](all_bases/notes/comparison/DriftPenalty.md) | The tangent error in the fast graph absorbs large jumps of the moving translate | [checks](all_bases/notes/comparison/verify_drift_penalty.py) |
 | [CriticalWindow](all_bases/notes/comparison/CriticalWindow.md) | Exact phase test in the transition interval | — |
 | [ThresholdBand](all_bases/notes/comparison/ThresholdBand.md) | A positive-width interval of bounded growth below the two-digit threshold | — |
 | [ThresholdReturn](all_bases/notes/comparison/ThresholdReturn.md) | A return after the first high digit | — |
