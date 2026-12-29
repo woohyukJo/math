@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**A [hand proof candidate covers every integer base $b\ge2^{24}$](all_bases/notes/rivers/UniformEntrance.md)** for all nonnegative drifts and all permitted starts. Below the [previous bound of $2^{25}$](all_bases/notes/rivers/ThreeDigits.md), it combines [the longest periods](all_bases/notes/rivers/BlockEntrance.md), [a Fourier estimate for intermediate periods](all_bases/notes/comparison/CoherentSpectrum.md) and [two comparisons for shorter periods](all_bases/notes/rivers/MatchedRange.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
+**A [hand proof candidate covers every integer base $b\ge3\cdot2^{22}=12\,582\,912$](all_bases/notes/rivers/ThreeQuarters.md)** for all nonnegative drifts and all permitted starts. It extends the [bound of $2^{24}$](all_bases/notes/rivers/UniformEntrance.md) using [orbit-dependent weights](all_bases/notes/rivers/OrbitWeights.md), [a moving-cost estimate](all_bases/notes/comparison/PrimitiveSpectrum.md) and [a joint bound on width and cost](all_bases/notes/rivers/CoupledRange.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
 For odd $b\ge2^{23}$ and for $b\equiv1\bmod4$ from $2^{22}$, [the reduced denominator argument](all_bases/notes/rivers/ReducedDenominators.md) covers all labels.
 
