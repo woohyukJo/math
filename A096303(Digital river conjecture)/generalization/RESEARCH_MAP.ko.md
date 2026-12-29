@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{26}$의 합류 판정](all_bases/notes/rivers/SignedEntrance.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{26}\le b<2^{27}$에서는 위상 주기 $\ell$에 대해 $P=b/\ell$로 놓는다. $P<48$에서는 주파수별 오차를 줄이고, $48\le P<448$에서는 위상 순서를 맞추고, $P\ge448$에서는 첫 복귀의 손실이 $1/16$ 미만임을 쓴다. 진입 조건은 조화수로 추정한다. 일반 진법 논증은 Lean 검증 전이다.
+**[모든 정수 진법 $b\ge2^{25}$의 합류 판정](all_bases/notes/rivers/ThreeDigits.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{25}\le b<2^{26}$에서 두 배 순환의 길이를 $\ell$, $P=b/\ell$이라 둔다. $P\le3.01$과 $P\ge48$의 기존 결과 사이를 세 자릿수 비교로 이었다. 일반 진법 논증은 Lean 검증 전이다.
+
+[이전 하한 $2^{26}$](all_bases/notes/rivers/SignedEntrance.md)은 첫 출발에서 음의 높이까지 비교하고 조화수로 진입 조건을 추정한다.
 
 [이전 하한 $2^{27}$](all_bases/notes/rivers/OneCrossing.md)은 한 칸 전진 후 남는 높이를 이용한다.
 
@@ -323,7 +325,9 @@ $$
 
 [긴 주기에서의 합류](all_bases/notes/rivers/BlockEntrance.md)는 새 제곱합 부등식을 첫 회전에 적용한다. $P=b/\ell<2$이면 $b\ge2^{24}$에서, $P\le3.01$이면 $b\ge2^{25}$에서 해당 라벨의 모든 궤도가 합류한다. [다섯 구간의 검산](all_bases/notes/rivers/verify_block_entrance.py)에서 진입 조건의 좌변 상계는 최대 $0.906446$, 우변 하계는 $0.9328$이다. 주기가 더 짧은 라벨에 이 계산을 그대로 적용할 수는 없다.
 
-[짧거나 중간인 주기에서의 합류](all_bases/notes/rivers/AlignedEntrance.md)는 $b\ge2^{25}$이고 $P\ge48$인 모든 라벨을 다룬다. $48\le P<512$에서는 위상을 맞춰 첫 회전을 추정한다. $P\ge512$에서는 첫 번째 푸리에 계수 하나에서 얻은 하한과 이진 단어의 빈도를 이용한다. [27개 직접 비교와 9개 위상 정렬 구간](all_bases/notes/rivers/verify_aligned_entrance.py)이 각각의 조화수 조건을 통과했다. 이 결과와 긴 주기의 결과를 합칠 때 $2^{25}\le b<2^{26}$에서 남는 범위는 $3.01<P<48$이다.
+[짧거나 중간인 주기에서의 합류](all_bases/notes/rivers/AlignedEntrance.md)는 $b\ge2^{25}$이고 $P\ge48$인 모든 라벨을 다룬다. $48\le P<512$에서는 위상을 맞춰 첫 회전을 추정한다. $P\ge512$에서는 첫 번째 푸리에 계수 하나에서 얻은 하한과 이진 단어의 빈도를 이용한다. [27개 직접 비교와 9개 위상 정렬 구간](all_bases/notes/rivers/verify_aligned_entrance.py)이 각각의 조화수 조건을 통과했다.
+
+[중간 주기의 세 자릿수 비교](all_bases/notes/rivers/ThreeDigits.md)는 $2^{25}\le b<2^{26}$이고 $3\le P<48$인 경우를 다룬다. [첫 하강에 드는 시간](all_bases/notes/comparison/RotationAreas.md)을 두 부호의 면적에 반영해 두 번째 회전의 폭을 $0.0225$ 미만으로 줄였다. 위쪽 자릿수 세 개만 남겨도 충분해져 아래쪽에서 필요한 기울기 범위가 좁아진다. [정수 높이를 지날 때의 이득](all_bases/notes/comparison/SpatialFeedback.md)과 [기울기의 점프 전후를 직접 비교한 추정](all_bases/notes/comparison/JumpSpectrum.md)을 함께 썼다. [주파수 합산](all_bases/notes/comparison/verify_jump_spectrum.py)은 약수 326종을, [진입 조건](all_bases/notes/rivers/verify_three_digits.py)은 주기와 진법의 조합 44개를 검사한다. 진법마다 라벨을 열거할 필요가 없다.
 
 [주기 10 이하의 합류](all_bases/notes/rivers/ShortPeriodBand.md)는 모든 $b\ge2048$에서 성립하는 손증명 후보다. 위상별 귀환 중 가장 큰 매개변수를 택하고 한쪽에서만 시간 이동을 적용한다. [검산](all_bases/notes/rivers/verify_short_period_band.py)에서 224개 순환과 33개 진법 구간의 유효한 조합은 6,752개였다. $2048\le b<2^{26}$에서 각 순환의 기약분모가 $b-1$을 나누는 횟수를 합하면 168,328,781쌍이다. 주기가 긴 라벨은 이 계산에 포함하지 않았다.
 
