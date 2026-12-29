@@ -26,9 +26,9 @@ for _ in range(46):
 # upper cost in tenths. The first endpoint is deliberately weakened to three.
 ROWS = (
     (3, 4, 140, 7, 555), (4, 6, 100, 9, 555), (6, 8, 90, 11, 550),
-    (8, 10, 70, 13, 545), (10, 12, 70, 15, 540), (12, 16, 50, 18, 535),
-    (16, 20, 45, 20, 530), (20, 24, 40, 23, 540), (24, 32, 35, 27, 550),
-    (32, 40, 30, 31, 540), (40, 48, 26, 35, 532)
+    (8, 10, 70, 13, 545), (10, 12, 70, 15, 541), (12, 16, 50, 18, 537),
+    (16, 20, 45, 20, 539), (20, 24, 40, 23, 540), (24, 32, 35, 27, 550),
+    (32, 40, 30, 31, 540), (40, 48, 26, 35, 533)
 )
 assert SMALL == (3, 5, 7, 11, 13) and N == D0
 
@@ -237,15 +237,33 @@ def arc(i, d, table):
 
 def check_grid(groups, values):
     interval = enclosure(groups, values)
+    valid = True
     for p, top, h, md, cap in ROWS:
         d = Q(md, 1000)
         table = {c:interval(p, top, c) for c in map(lambda i: Q(i, 16), range(22, 49))}
         upper, at = max((arc(i, d, table), i) for i in range(-308, 308))
         print("P lower, cost cell and charge ceiling in millionths", p, at,
               -(-upper*10**6//1), flush=True)
-        assert upper < Q(cap, 10)
+        valid &= upper < Q(cap, 10)
+    assert valid, "At least one charge exceeds the table."
+
+def mask_checks():
+    # Check the independent Python encoding against directly excluded
+    # factors at each pattern, without reproducing the C transform.
+    for ps, (_, terms) in classes().items():
+        for g, mask, _ in terms:
+            n = masks(g)
+            active = [p for h, p in enumerate(SMALL)
+                      if 1 << h < n and p in ps and g % p]
+            for i in range(n):
+                j = prod(p for h, p in enumerate(SMALL) if i & (1 << h))
+                assert (i & mask == 0) == all(j % p for p in active)
+                assert not mask or (mask & -mask) < n
+            assert 0 <= mask < n
+
 
 def scalar():
+    mask_checks()
     maxima = []
     for r in range(1, 7):
         total, euler = denominator(r, 6*N)
@@ -276,6 +294,7 @@ def scalar():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--grid", action="store_true", help="recompute the six integer bounds")
+    parser.add_argument("--masks", action="store_true", help="run the C exclusion tests alone")
     parser.add_argument("--jobs", type=int, default=min(14, os.cpu_count() or 1))
     args = parser.parse_args()
     if not __debug__:
@@ -283,13 +302,17 @@ def main():
     if args.jobs < 1:
         parser.error("Use a positive worker count.")
     scalar()
-    if args.grid:
+    if args.grid or args.masks:
         groups = classes()
         gs = sorted({g for _, terms in groups.values() for g, _, _ in terms})
         assert len(groups) == 122 and len(gs) == 326
         with TemporaryDirectory() as tmp:
             exe = Path(tmp)/("jump.exe" if os.name == "nt" else "jump")
             build(exe,"jump_spectrum.c")
+            assert subprocess.check_output([exe]).strip() == b"1365 masks passed"
+            print("All exclusion masks passed.", flush=True)
+            if not args.grid:
+                return
             values = compute(gs, args.jobs, exe)
         check_grid(groups, values)
 

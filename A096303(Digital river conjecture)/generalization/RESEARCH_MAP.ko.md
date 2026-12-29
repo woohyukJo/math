@@ -329,6 +329,8 @@ $$
 
 [중간 주기의 세 자릿수 비교](all_bases/notes/rivers/ThreeDigits.md)는 $2^{25}\le b<2^{26}$이고 $3\le P<48$인 경우를 다룬다. [첫 하강에 드는 시간](all_bases/notes/comparison/RotationAreas.md)을 두 부호의 면적에 반영해 두 번째 회전의 폭을 $0.0225$ 미만으로 줄였다. 위쪽 자릿수 세 개만 남겨도 충분해져 아래쪽에서 필요한 기울기 범위가 좁아진다. [정수 높이를 지날 때의 이득](all_bases/notes/comparison/SpatialFeedback.md)과 [기울기의 점프 전후를 직접 비교한 추정](all_bases/notes/comparison/JumpSpectrum.md)을 함께 썼다. [주파수 합산](all_bases/notes/comparison/verify_jump_spectrum.py)은 약수 326종을, [진입 조건](all_bases/notes/rivers/verify_three_digits.py)은 주기와 진법의 조합 44개를 검사한다. 진법마다 라벨을 열거할 필요가 없다.
 
+**검산 정정.** 처음 공개한 주파수 합산 코드가 소수의 배수를 제외하는 조건을 반대로 적용했다. 이를 고쳐 [1,365개 조건 조합](all_bases/notes/comparison/jump_spectrum.c)을 직접 대조하고 326종을 다시 계산했다. $P$가 $[10,12),[12,16),[16,20),[40,48)$인 네 구간에서는 오차 상계를 각각 $54.1,53.7,53.9,53.3$으로 올렸다. 새 값으로도 합류 부등식 44개가 모두 성립한다.
+
 [곱셈 잉여류의 제곱합](all_bases/notes/comparison/CosetEnergy.md)은 위상 분모 $m$의 소인수가 많을 때도 주파수 오차가 한꺼번에 커질 수 없음을 보인다. 큰 가우스 합이 가능한 주파수의 배수 조건을 반영하면 처음 $N$개 주파수의 에너지는 $Nm/\ell^2$ 이하다. 시간 주파수를 고정한 명제다. [수치 상계](all_bases/notes/comparison/verify_coset_energy.py)에서는 $b\ge2^{24}$, $P\le40$일 때 위상 평균의 오차를 $0.019597$ 이하로, 한 비용 구간의 보정 계수를 $1.274$ 미만으로 줄였다. 이 두 상계만으로 그 범위의 합류가 따라오지는 않는다.
 
 [주기 10 이하의 합류](all_bases/notes/rivers/ShortPeriodBand.md)는 모든 $b\ge2048$에서 성립하는 손증명 후보다. 위상별 귀환 중 가장 큰 매개변수를 택하고 한쪽에서만 시간 이동을 적용한다. [검산](all_bases/notes/rivers/verify_short_period_band.py)에서 224개 순환과 33개 진법 구간의 유효한 조합은 6,752개였다. $2048\le b<2^{26}$에서 각 순환의 기약분모가 $b-1$을 나누는 횟수를 합하면 168,328,781쌍이다. 주기가 긴 라벨은 이 계산에 포함하지 않았다.

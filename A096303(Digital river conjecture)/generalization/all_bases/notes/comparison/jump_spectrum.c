@@ -115,6 +115,27 @@ static inline Data kernels(U left,U right,U r,I i,U g) {
     return a;
 }
 
+/* A word contributes to exclusion E precisely when E and its prime
+   divisibility mask are disjoint. Sum over subsets of the complement. */
+static void exclusions(Vector *sums,I nmask) {
+    for(I p=1;p<nmask;p*=2)
+        for(I h=0;h<nmask;h++)if(h&p)
+            for(I f=0;f<F;f++)sums[h].v[f]+=sums[h-p].v[f];
+    for(I h=0;h<nmask/2;h++){
+        Vector tmp=sums[h];
+        sums[h]=sums[nmask-1-h];
+        sums[nmask-1-h]=tmp;
+    }
+}
+static void check_exclusions(void) {
+    for(I n=1;n<=MASK;n*=2)for(I i=0;i<n;i++){
+        Vector sums[MASK]={0};
+        for(I f=0;f<F;f++)sums[i].v[f]=f+1;
+        exclusions(sums,n);
+        for(I e=0;e<n;e++)for(I f=0;f<F;f++)
+            check(sums[e].v[f]==((i&e)?0:f+1));
+    }
+}
 static void scan(I g, I endk, I rate,I step,I begin,I end,I nmask) {
     I bin=0;
     U cap=48*D, edge=D/4;
@@ -138,10 +159,7 @@ static void scan(I g, I endk, I rate,I step,I begin,I end,I nmask) {
                     v[4]+=L[i]*a.z;
                     v[5]+=L[i]*a.w;
                 }
-                /* Sum over all divisibility patterns disjoint from each mask. */
-                for(I p=1;p<nmask;p*=2)
-                    for(I h=0;h<nmask;h++)if(!(h&p))
-                        for(I f=0;f<F;f++)sums[h].v[f]+=sums[h+p].v[f];
+                exclusions(sums,nmask);
                 for(I h=0;h<nmask;h++)for(I f=0;f<F;f++){
                     U s=sums[h].v[f]; if(s>peaks[h].v[f])peaks[h].v[f]=s;
                 }
@@ -159,7 +177,10 @@ static void scan(I g, I endk, I rate,I step,I begin,I end,I nmask) {
     }
 }
 int main(int argc,char **argv){
-    check(argc==8 && sizeof(U)==8 && sizeof(I)==4);
+    check(sizeof(U)==8 && sizeof(I)==4);
+    check_exclusions();
+    if(argc==1){printf("1365 masks passed\n");return 0;}
+    check(argc==8);
     I g=atoi(argv[1]),kmax=atoi(argv[2]), rate=atoi(argv[3]), step=atoi(argv[4]);
     I begin=atoi(argv[5]),end=atoi(argv[6]),nmask=atoi(argv[7]);
     check(1<=g && g<=kmax && kmax==N && rate==128 && step==4);

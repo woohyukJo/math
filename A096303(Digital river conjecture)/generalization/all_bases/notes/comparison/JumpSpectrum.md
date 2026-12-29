@@ -12,17 +12,17 @@ In the table the left endpoint is included. The two full means differ from $1/2-
 $$
 \begin{array}{c|r|r|r|r}
  P&h&10^3d&C&\text{charge rounded up}\\\hline
- [3,4)&140&7&55.5&54.711\\
- [4,6)&100&9&55.5&54.764\\
- [6,8)&90&11&55&54.159\\
+ [3,4)&140&7&55.5&55.073\\
+ [4,6)&100&9&55.5&55.133\\
+ [6,8)&90&11&55&54.164\\
  [8,10)&70&13&54.5&53.828\\
- [10,12)&70&15&54&53.418\\
- [12,16)&50&18&53.5&52.782\\
- [16,20)&45&20&53&52.091\\
+ [10,12)&70&15&54.1&54.002\\
+ [12,16)&50&18&53.7&53.630\\
+ [16,20)&45&20&53.9&53.814\\
  [20,24)&40&23&54&53.409\\
- [24,32)&35&27&55&54.485\\
+ [24,32)&35&27&55&54.569\\
  [32,40)&30&31&54&53.454\\
- [40,48)&26&35&53.2&52.738
+ [40,48)&26&35&53.3&53.244
 \end{array}                                                         \tag{2}
 $$
 
@@ -239,5 +239,7 @@ $$
 The error is below 1450 for the positive 32-bit arguments here, by the right Riemann sum, the missing last interval and the rounding errors. Use the lower difference plus 1450 for positive log ratios. The integer loop checks the weight ranges and a bound $2^{54}$ on each peak before the final upward rounding and multiplication by $d_1$. Its output unit is $2^{-19}$. The remaining sums and all tests of (7) use Python integers and fractions.
 
 For unsigned range checks, $gh\le2^{18}$, $d_0<2^{18}$, $jD\le2^{24}$, and $U<2^{27}$. There are at most 17 central points and at most 257 points per side through $h$. The sum of their squares times $3g$ is at most $3\cdot257\cdot2^{36}$. The scaled inverse-square numerator is $j2^{41}\le2^{53}$. The first distance after $h$ is at most $h+d_0$ and the zero-frequency distance is at most $3jD$, so the inverse-square denominators fit in 64 bits. For the jump numerator $2^{17}(h+1)\Gamma$ use $\Gamma\le\lceil 2^{24}8/11\rceil$ and $h\le2^{18}$. Each side integral in kernel units before scaling is less than $257(1+\log(2^{27}))$, by the displayed formulas. Together with the central sums and the two inverse squares and their tail, each kernel sum is below $15000\cdot2^{17}$. The sum of the integer weights is below $\sum_{j\le4096}(2^{25}/j+2)<2^{29}$. These bounds suffice before the peak check. After it the multiplication uses at most $\lceil 2^{54}/2^{17}\rceil d_1<2^{56}$.
+
+**Correction to the exclusion calculation.** The first version selected all patterns containing a requested mask instead of the patterns disjoint from it. The corrected calculation sums over the subsets of the complement. The C check now tests every basis vector for each of the six mask sizes, covering $1+4+16+64+256+1024=1365$ input and exclusion pairs, and the Python checks compare the encoding with the list of excluded primes. The charges in (2) have been recomputed. The allowances $C$ have been increased on $[10,12),[12,16),[16,20),[40,48)$ to $54.1,53.7,53.9,53.3$ respectively. The 44 tests of ThreeDigits pass with these allowances. Run `python -B verify_jump_spectrum.py --masks` to include the C mask tests without the full grid.
 
 Run `python -B verify_jump_spectrum.py --grid --jobs 14` in this directory to reproduce (2) for 122 prime sets and 326 representative divisors. The default invocation omits the lattice sums and checks the means, tails, duration inequalities and error budgets. $\square$
