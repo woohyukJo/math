@@ -8,7 +8,7 @@ int fflush(void *);
 #include <stdio.h>
 #include <stdlib.h>
 #endif
-enum { MAX_B = 546, CAP = 64 };
+enum { MAX_B = 1024, CAP = 64 };
 static int b, D, period, low, phase[MAX_B], sums[MAX_B*MAX_B];
 static int saved[MAX_B][MAX_B];
 

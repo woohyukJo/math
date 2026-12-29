@@ -4,6 +4,10 @@
 
 **[128부터 256까지 모든 진법의 합류 판정](all_bases/notes/rivers/FullBand.md)은 유한 검증을 포함한 손증명 후보다.** 이 구간의 영 아닌 라벨 742개를 [첫 단계](all_bases/notes/rivers/RadixBand.md)에서 730개, [추가 논증](all_bases/notes/rivers/FullBand.md)에서 12개 처리했다. 각 라벨의 결론은 모든 허용 시작값과 고정 이동량에 적용된다. Lean 형식화는 하지 않았다.
 
+**[257부터 32,767까지의 손증명 후보](all_bases/notes/rivers/MatchedRows.md)가 이 구간을 잇는다.** 영 아닌 두 배 순환 1,064,950개 가운데 77,021개는 짧은 주기 정리로 처리했다. [공통 검사](all_bases/notes/rivers/WordEntrance.md)로 987,393개를 처리하고, 남은 536개에는 [개별 매개변수](all_bases/notes/rivers/row_prices.txt)를 썼다. 이에 따라 128부터 32,767까지 모든 진법을 포괄한다.
+
+[두 유한 비교](all_bases/notes/rivers/RowBarriers.md)의 상계에서는 먼저 $b^4$에서 귀납을 시작해 다시 허용하는 높이를 $4(b-1)$까지 낮춘다. 하계에서는 순방향으로 한 칸을 얻어야 하는 구간과 역방향으로 음수가 되지 않으면 충분한 구간을 분리한다. 가운데 행들은 높이 범위가 유지된다는 별도 검사를 통과할 때만 건너뛴다. 258진법과 456진법의 한 순환씩은 역방향에서 남는 결손의 상한을 직접 순방향 시작값으로 넘긴다. [통합 검사](all_bases/notes/rivers/verify_matched_rows.py)에 `--grid`를 붙이면 전수 분류와 목록의 일치까지 확인한다.
+
 [충분히 큰 모든 진법의 전체 합류 판정을 다룬 초기 손증명](all_bases/notes/rivers/AllLargeBases.md)에서는 다음 두 경로를 사용했다. 짧은 순환은 [계수 합산](all_bases/notes/rivers/CoefficientSweep.md)으로 처리한다. 긴 순환은 [두 높이의 결합](all_bases/notes/rivers/NestedHolds.md)으로 실패가 일어날 수 있는 시각을 좁히고, [빠른 비교의 역방향 전이](all_bases/notes/rivers/ReverseFastTransfer.md)로 필요한 실패를 배제한다. 모든 고정 가산량과 시작점에 동시에 적용된다. 이 초기 논증에는 명시적인 시작 진법이 없었다. 아래 후속 논증에서 충분한 하한을 제시했다. 임의의 $b\ge2$를 다루는 문제가 남는다.
 
 [어느 정도 큰 진법인가](all_bases/notes/common/BaseScales.md)에서 개별 부등식의 수치를 구분했다. 기존 설정의 한 조건은 $b=10^{1\,290\,000}$에서도 실패한다. 한 주기 증가량의 주요항을 비교하는 별도의 식은 종전에는 $\log_{10} b$가 약 5억 2795만일 때 비로소 넘어가지만, 반복 횟수의 더 강한 상계를 유지하면 280만과 300만 사이에 넘어간다. [유리수 검산](all_bases/notes/common/verify_base_scales.py)으로 확인한 각각의 비교는 전체 정리의 충분한 하한을 제시하지 않는다.

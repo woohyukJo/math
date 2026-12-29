@@ -4,7 +4,7 @@
 
 The [phase calculation](all_bases/notes/comparison/DirectionalGrid.md) keeps separate upper and lower errors. For the remaining 743 combinations of radix and representative, [two finite comparisons](all_bases/notes/rivers/StripWord.md) use one-variable maps on blocks of clocks. The proof supplies the passage to arbitrarily high orders.
 
-For smaller bases, [cycles of length at most ten](all_bases/notes/rivers/ShortPeriodBand.md) are covered from $b=2048$.
+A [hand proof with finite certificates for bases 257 through 32767](all_bases/notes/rivers/MatchedRows.md) covers all 1,064,950 nonzero labels in that range. It uses [short-period estimates](all_bases/notes/rivers/ShortPeriodBand.md), [finite word tests](all_bases/notes/rivers/RowBarriers.md) and [an entrance criterion](all_bases/notes/rivers/WordEntrance.md). The short-period result also covers all cycles of length at most ten for $b\ge32768$.
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 

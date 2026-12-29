@@ -2,13 +2,14 @@
    C99, no floating point. Compile with -O3. */
 #ifdef NO_HEADERS
 int printf(const char *, ...);
+int scanf(const char *, ...);
 int fflush(void *);
 void exit(int);
 #else
 #include <stdio.h>
 #include <stdlib.h>
 #endif
-enum { BMAX=256, MAXM=9, SCALE=1000000, SWEEPS=40, OFFSET=8*BMAX };
+enum { BMAX=1024, MAXM=9, SCALE=1000000, SWEEPS=40, OFFSET=8*BMAX };
 static int b,D,c[BMAX],len;
 static int stamp[BMAX], H[BMAX][BMAX];
 static long long powers[24*BMAX], upper[2*BMAX];
@@ -119,8 +120,28 @@ static int best(int ordered,int *bp,int *bm){
 }
 /* Columns b, least phase, period, loose bound, ordered bound, then
    p and M for each of the two choices. */
-int main(void){
- for(b=11;b<=BMAX;b++){
+/* With a command-line argument, read selected certificates:
+ * radix, least representative, proposed p and height cap. */
+int main(int argc,char **argv){
+ (void)argv;
+ if(argc==2){
+    int x,p,h,m;
+    while(scanf("%d%d%d%d",&b,&x,&p,&h)==4){
+        require(11<=b&&b<=BMAX&&1<=x&&x<b-1&&0<=p&&p<=b/2);
+        require(h>=1&&h<=MAXM);
+        base_init();
+        int d=x;len=0;
+        do{
+            require(d>=x&&d<D&&len<D);
+            c[len++]=d;d=2*d%D;
+        }while(d!=x);
+        require(trial(p,1,h,&m));
+        printf("%d %d %d %d\n",b,x,len,certify(p,1,m));
+    }
+    return 0;
+ }
+ require(argc==1);
+ for(b=11;b<=256;b++){
     base_init();
     int step=D&-D;
     for(int y=step;y<D;y+=step){
