@@ -161,6 +161,56 @@ static int phase_max(int x){
     }
     return v;
 }
+/* Keep the exact images of early entries.  At later clocks all fresh
+ * entries may share one upper bound on their common progression. */
+enum { EARLY_ROWS=15, LIST_LIMIT=8*EARLY_ROWS*CAP*CAP+16 };
+static int current[LIST_LIMIT],sorted[LIST_LIMIT];
+static int early_images(int a,int p){
+    const int H=6*D,V=7*D,stop=EARLY_ROWS*L;
+    int count=0,tail=0;
+    ck(stop<M&&-b/4<=a&&a<=1&&V<L);
+    for(int row=0;row<L;row++){
+        int adj=a-s[row];
+        for(int u=0;u<L;u++){
+            int t=row*L+u,delta=adj-s[u];
+            if(t<stop){
+                int v=t?H:V;
+                ck(count+8<=LIST_LIMIT);
+                for(int z=v-euclid(v-t+a-1-phases[p]);z>=0;z-=D)
+                    current[count++]=z;
+                if(++p==len)p=0;
+            }else{
+                if(t==stop)tail=H-euclid(H-t+a-1-phases[p]);
+                else if(tail<H)tail=H-euclid(H-tail);
+                tail=phase_max(tail)+delta;
+                if(tail>=M)return 0;
+            }
+            int size=0;
+            for(int j=0;j<count;j++){
+                int x=current[j],y=x+ds1(x)+delta;
+                if(y<0||(t>=stop&&y<=tail))continue;
+                if(y>=M)return 0;
+                int pos=size;
+                while(pos&&sorted[pos-1]<y)--pos;
+                if(pos&&sorted[pos-1]==y)continue;
+                for(int k=size;k>pos;k--)sorted[k]=sorted[k-1];
+                sorted[pos]=y;
+                ++size;
+            }
+            count=size;
+            for(int j=0;j<size;j++)current[j]=sorted[j];
+        }
+    }
+    return tail<=H&&(!count||current[0]<=H);
+}
+static int peak_floor(int A){
+    int a=A-1;
+    if(upper_pass(a))return 1;
+    if(a< -b/4||a>1||!upper_pass(a-1))return 0;
+    for(int p=group;p<len;p+=G)
+        if(!early_images(a,p))return 0;
+    return 2;
+}
 static int order_ok(int K,int A){
     refinements++;
     for(int i=0;i<len;i++){
@@ -210,7 +260,8 @@ static int recovery(int A,int depth){
 }
 
 /* Roles: 0 certifies a lower bound for the peak coefficient.
- * Role 1 checks one orbit's signed word and role 2 the carry recovery. */
+ * The result 2 denotes
+ * the early image test. Role 1 checks one orbit's signed word and role 2 the carry recovery. */
 int main(void){
     ck(sizeof(int)==4&&sizeof(I)==8);
     for(;;){
@@ -223,7 +274,7 @@ int main(void){
         ck(1<=e&&e<=3&&1<=j&&j<=5&&A>=-b/4&&A<=(b+2)/3);
         group=id;H0=stop*D+b/3;allow=e*L;delay=b*j;
         int result;
-        if(role==0)result=upper_pass(A-1);
+        if(role==0)result=peak_floor(A);
         else if(role==1)result=lower_pass(A,1);
         else result=recovery(A,stop);
         printf("%d %d %d %d %d %d %d %d %d %d %d\n",b,start,len,role,id,A,stop,e,j,G,result);

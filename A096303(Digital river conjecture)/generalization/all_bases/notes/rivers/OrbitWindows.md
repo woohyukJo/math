@@ -4,7 +4,7 @@
 
 Let $b\ge22$, $D=b-1=2^\alpha m$ with $m$ odd. Use $T_e(x)=x+s_b(x)+e$ on nonnegative integers with $x+e>0$, for any fixed integer $e\ge0$. On a nonzero label take the negative stable lift of the cycle of $x+e\bmod m$. Write $d_0$ for its least positive representative modulo $D$, $d_i$ for the representatives in doubling order, and $\ell$ for their period.
 
-**Theorem.** On each cycle in [the list](orbit_windows.txt), two permitted starts meet if and only if their shifted residues are in the same doubling cycle modulo $m$. The iteration counts may differ. Together with [FiveSteps](FiveSteps.md) this proves the criterion on 282 of the 325 nonzero labels in bases 11 through 111.
+**Theorem.** On each cycle in [the list](orbit_windows.txt), two permitted starts meet if and only if their shifted residues are in the same doubling cycle modulo $m$. The iteration counts may differ. Together with [FiveSteps](FiveSteps.md) this proves the criterion on 305 of the 325 nonzero labels in bases 11 through 111.
 
 Necessity is reduction modulo $m$. The proof of sufficiency below uses [LaunchRectangles](LaunchRectangles.md) and the following refinement of the finite tests of [ShortCarry](ShortCarry.md).
 
@@ -57,6 +57,25 @@ for $b\ge22$, $k\ge6$. Check first at six by bounding the left side by $100b^3$,
 
 For $K<b^3$, apply the decreasing-clock interval test of ShortCarry, Section 3, with $E$ in the initial clock bound and $R$ steps for the recovery. The single-order tests retain every rotation of the entire cycle, since the clock at which a loss occurs can be arbitrary. The same holds for the reverse graph at larger $K$.
 
+### Keeping the exact images of early entries
+
+The following alternative test gives the same floor $A=a_j$. It resolves a difficulty caused by a carry at a multiple of $b^3$. The operation $F^+$ allows a path to switch to a smaller height on the same progression before every update. A switch just before a large carry can increase the next height even when no trajectory can use that smaller input.
+
+Put $a=A-1$ and require $-b/4\le a\le1$. Run the original upper test one coefficient lower, at $a-1$. Since $a-1\le0$, this proves the word bound with restart height $6D$ and initial ceiling $7D$ at every coefficient at most $a-1$, by [ShortCarry, Section 1](ShortCarry.md). At $a$ use the following test separately for every starting phase of this group. All sets at clock $t$ lie in the progression
+$
+                  x-t+a-1\equiv d_{p+t}\pmod D .
+$
+
+* Start with all nonnegative admissible inputs at most $7D$. At every later clock before $T=15b^2$ include all nonnegative admissible new inputs at most $6D$. Apply the exact update to every member, discard negative outputs and remove duplicates.
+* From clock $T$ on, use a single bound for the new inputs and their descendants. Initialize it to the greatest admissible input at most $6D$ at that clock. Before each later step raise it to at least the greatest admissible input at most $6D$. Update this bound by $F^+(x)+a-s_b(t)$.
+* Continue to advance the earlier set exactly. Outputs at or below the updated bound may now be erased from the set. Require all nonnegative outputs and the bound to remain below $M$ and all final heights at clock $M$ to be at most $6D$.
+
+At each step the union of the stored set and the nonnegative progression below or at the bound contains every reachable state. This follows by induction since $F^+$ is nondecreasing along that progression and its output has the required residue. When the bound becomes negative this part of the union is empty. No path erased by the second comparison can escape it. The time $T$ is just a choice that keeps the initial sets short.
+
+For every power in the pivot proof of ShortCarry the removed clock length is a multiple of $M$, so the normalized phase stays in the same group. At the initial pivot $b^6$ a crossing from below supplies excess at most $6D+a-1\le6D$. The time prefix is nonzero and pays for the spatial digit. At effective coefficient $a$ the actual motion now uses the exact test, and at every smaller coefficient the preceding upper test applies. Both tests restore at most $7D$ at a word boundary. This bounds the excess strictly below $b^6$. The higher pivot induction in ShortCarry uses only this bound, the ceiling $a\le1$ and the same exact prefix removals. Hence the linear peak bound holds at $a$, proving $c_i\ge A$. In particular there is no translation of an exact trajectory into an inequality trajectory at the coefficient where the new test is needed.
+
+The early set has at most eight new members per clock, so $8T$ storage slots suffice. In [the C test](orbit_words.c) the function `early_images` performs these updates, and `peak_floor` returns 2 if this alternative was used. The parameters need no additional fields.
+
 ## 3. A shorter reverse graph
 
 Use [BlockPotentials](../comparison/BlockPotentials.md) with block size $b^p$, $p=2$ or 3, in the reverse direction at coefficient $-A$. Denote the table height there by $V$ to distinguish it from the early coefficient $C$. Write $r=(b-1)/b$, $S(n)=\sum_{i<n}r^{s_b(i)}$, $L=S(b)$ and $\epsilon=1/((L-1)(L^2-1))$. Set $\beta=.975$ for $b<32$ and $.990$ otherwise. On $b\le t<b^2$ check the following inequality at each integer $t$:
@@ -89,26 +108,25 @@ The range test uses the maximum of $F$ over all smaller nonnegative inputs. With
 
 ## 5. Coverage
 
-There are 257 distinct labels and 855 groups in the file. The counts for $N=1,2,3,4,5$ are $197,39,14,5,2$, respectively. The speed estimates use 238 ordered potentials and 19 forward block potentials. The latter and 257 reverse block potentials give 276 graph tables. The check includes 855 upper words, 1,121 lower certificates and 433 distinct short-order recovery tests. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
+There are 280 distinct labels and 883 groups in the file. The counts for $N=1,2,3,4,5$ are $217,42,14,5,2$, respectively. The speed estimates use 260 ordered potentials and 20 forward block potentials. The latter and 280 reverse block potentials give 300 graph tables. The check includes 883 group floors, 1,149 lower certificates and 456 distinct short-order recovery tests. For 24 floors the proof uses the exact early images of Section 2. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
 
 The two lists here and in FiveSteps are disjoint. Count the stable cycles by following doubling from each unmarked positive multiple of $2^\alpha$ below $D$. The counts for the union are as follows.
 
 | Bases | Nonzero cycles | Covered | Remaining in this calculation |
 |---|---:|---:|---:|
 | 11–31 | 38 | 29 | 9 |
-| 32–47 | 46 | 43 | 3 |
-| 48–63 | 44 | 39 | 5 |
-| 64–79 | 65 | 55 | 10 |
-| 80–95 | 75 | 64 | 11 |
-| 96–111 | 57 | 52 | 5 |
-| **Total** | **325** | **282** | **43** |
+| 32–47 | 46 | 45 | 1 |
+| 48–63 | 44 | 41 | 3 |
+| 64–79 | 65 | 63 | 2 |
+| 80–95 | 75 | 72 | 3 |
+| 96–111 | 57 | 55 | 2 |
+| **Total** | **325** | **305** | **20** |
 
 With the [zero cycle](../../../zero_cycle/notes/AlignedZero.md) this gives the criterion without a label restriction in bases
 $$
 \begin{gathered}
- 11,13,17,20,21,\quad 23\text{–}42,\quad 44,45,48,50,53,54,\\
- 56\text{–}62,\quad 65,66,68,70,71,73,75,81,83,84,86,88,89,92,93,95,96,\\
- 98\text{–}102,\quad104\text{–}107,\quad110,111.
+ 11,13,17,20,21,\quad23\text{–}46,\quad48,50,\quad53\text{–}63,\quad65\text{–}77,\\
+ 79,\quad81\text{–}89,\quad91\text{–}93,\quad95\text{–}107,\quad110,111.
 \end{gathered}
 $$
 

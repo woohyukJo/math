@@ -174,13 +174,17 @@ def work(exe, tasks, jobs):
     ordered = sorted(tasks, key=lambda t: t[0]**4*(t[2]//gcd(t[0]**4, t[2]))
                      if t[3] != 2 else t[0]**3, reverse=True)
     hits = [0, 0, 0]
+    refined = 0
     for z in execute(exe, ordered, jobs):
-        assert len(z) == 11 and z[:9] in tasks and z[-1] == 1, z
+        assert len(z) == 11 and z[:9] in tasks, z
+        assert z[-1] == 1 or (z[3] == 0 and z[-1] == 2), z
+        refined += int(z[-1] == 2)
         tasks.remove(z[:9])
         assert z[9] == gcd(z[2], z[0]**4)
         hits[z[3]] += 1
     assert not tasks
     print("Upper words, lower certificates and recovery tests", hits, flush=True)
+    print("Upper words using exact initial images", refined, flush=True)
 
 
 def main():
