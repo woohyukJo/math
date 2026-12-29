@@ -4,7 +4,7 @@
 
 For odd $b\ge2^{23}$ and for $b\equiv1\bmod4$ from $2^{22}$, [the reduced denominator argument](all_bases/notes/rivers/ReducedDenominators.md) covers all labels.
 
-For smaller bases, [cycles of length at most ten](all_bases/notes/rivers/ShortPeriodBand.md) are covered from $b=2048$. A second [hand argument for $\ell\le b/48$](all_bases/notes/rivers/CoupledRange.md) applies from $2^{23}$ and allows the period $\ell$ to grow with the radix.
+For smaller bases, [cycles of length at most ten](all_bases/notes/rivers/ShortPeriodBand.md) are covered from $b=2048$. A second [hand argument for $\ell\le b/40$ or $\ell\ge b/3$](all_bases/notes/rivers/OuterPeriods.md) applies from $2^{23}$ and allows the period $\ell$ to grow with the radix.
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 

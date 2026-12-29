@@ -12,9 +12,9 @@
 
 **[모든 정수 진법 $b\ge 3\cdot2^{22}=12\,582\,912$의 합류 판정](all_bases/notes/rivers/ThreeQuarters.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $e$는 임의의 고정된 음이 아닌 정수다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 일반 진법 논증은 Lean 검증 전이다.
 
-주기 조건이 있는 두 결과의 적용 범위가 다르다. [주기 $\ell\le10$](all_bases/notes/rivers/ShortPeriodBand.md)은 $b\ge2048$부터다. [주기 $\ell\le b/48$](all_bases/notes/rivers/CoupledRange.md)은 $b\ge2^{23}$부터이며 진법에 따라 허용하는 주기가 무한히 커진다.
+주기 조건이 있는 두 결과의 적용 범위가 다르다. [주기 $\ell\le10$](all_bases/notes/rivers/ShortPeriodBand.md)은 $b\ge2048$부터다. [주기 $\ell\le b/40$ 또는 $\ell\ge b/3$](all_bases/notes/rivers/OuterPeriods.md)은 $b\ge2^{23}$부터이며 진법에 따라 허용하는 주기가 무한히 커진다.
 
-[기약분모를 사용한 전 주기 판정](all_bases/notes/rivers/ReducedDenominators.md)은 $b\ge2^{22}$이고 $m_0=m/\gcd(m,x+e)\le b^2/2^{24}$일 때 성립한다. 따라서 $b\ge2^{23}$인 모든 홀수 진법과 $b\ge2^{22}$인 $b\equiv1\pmod4$ 진법에서는 모든 라벨을 다룬다. $2^{23}\le b<3\cdot2^{22}$에서 이 결과들로 다루지 못한 경우는 짝수 진법 중 $\gcd(b-1,x+e)=1$이고 $\ell>b/48$인 라벨이다.
+[기약분모를 사용한 전 주기 판정](all_bases/notes/rivers/ReducedDenominators.md)은 $b\ge2^{22}$이고 $m_0=m/\gcd(m,x+e)\le b^2/2^{24}$일 때 성립한다. 따라서 $b\ge2^{23}$인 모든 홀수 진법과 $b\ge2^{22}$인 $b\equiv1\pmod4$ 진법에서는 모든 라벨을 다룬다. $2^{23}\le b<3\cdot2^{22}$에서 이 결과들로 다루지 못한 경우는 짝수 진법 중 $\gcd(b-1,x+e)=1$이고 $b/40<\ell<b/3$인 라벨이다.
 
 [이전 하한 $2^{25}$](all_bases/notes/rivers/ThreeDigits.md)에서는 두 배 순환의 길이를 $\ell$, $P=b/\ell$이라 할 때 $P\le3.01$과 $P\ge48$ 사이를 세 자릿수 비교로 이었다.
 
@@ -348,6 +348,8 @@ $$
 [시간 구간의 양쪽 끝에서 창을 접는 방법](all_bases/notes/comparison/ReflectedWindows.md)으로 각 시간 블록을 같은 횟수만큼 합산한다. 움직이는 입력값을 고정값으로 바꾸는 비용의 주요항이 절반으로 줄어든다. 또 위상의 기약분모 $m_0$를 쓰면 푸리에 오차의 크기를 $\sqrt{m_0}/b$로 추정할 수 있다. 이 값이 $1/4096$ 이하일 때에는 기존 주파수 격자를 다시 쓸 수 있다. [143개 구간에서 진입 부등식](all_bases/notes/rivers/verify_reduced_denominators.py)을 검산했다.
 
 [전체 하한을 $3\cdot2^{22}$로 내린 논증](all_bases/notes/rivers/ThreeQuarters.md)은 남은 주기 중 $P<40$에서 [평균의 도함수 오차를 다시 추정](all_bases/notes/comparison/PrimitiveSpectrum.md)하고 $40\le P<48$에서는 시계를 정렬한다. [회전 궤도별 가중치](all_bases/notes/rivers/OrbitWeights.md)는 한 단계 작은 거듭제곱에서 먼저 얻은 높이 상계를 이용해 늦은 출발의 비용을 한 단계에 한 칸으로 줄인다. 첫 교차에서 버리던 마지막 항을 남기면 조화수 부등식에 하한이 하나 더 생긴다. 이를 함께 사용해 $\lambda_0 U\le.973$까지 허용한다. [진입 조건 검산](all_bases/notes/rivers/verify_three_quarters.py)은 주파수 추정 72개와 시계 정렬 2개에 적용한다.
+
+[$2^{23}$부터 두 주기 범위를 확대한 증명](all_bases/notes/rivers/OuterPeriods.md)에서 $P=b/\ell\le3$이면 두 배 순환이 기약분모의 전체 가역 잉여류를 채우거나 정확히 그 절반을 차지한다. [소수 부분 함수의 위와 아래를 감싸는 119차 삼각다항식](all_bases/notes/comparison/WeightedBand.md)을 쓰고, 같은 시간 주파수의 기여를 제곱합과 부분적분에 나누어 배정했다. [빠른 비교에서 양쪽 끝의 구간을 각각 묶는 방법](all_bases/notes/comparison/JoinedWindows.md)으로 오차를 $.0244$보다 작게 만들었다. $P\ge40$에서는 시계 정렬과 귀환 폭 추정을 사용한다. [24개 구간의 검산](all_bases/notes/rivers/verify_outer_periods.py)이 두 범위의 진입 조건을 확인한다.
 
 [주기 10 이하의 합류](all_bases/notes/rivers/ShortPeriodBand.md)는 모든 $b\ge2048$에서 성립하는 손증명 후보다. 위상별 귀환 중 가장 큰 매개변수를 택하고 한쪽에서만 시간 이동을 적용한다. [검산](all_bases/notes/rivers/verify_short_period_band.py)에서 224개 순환과 33개 진법 구간의 유효한 조합은 6,752개였다. $2048\le b<2^{26}$에서 각 순환의 기약분모가 $b-1$을 나누는 횟수를 합하면 168,328,781쌍이다. 주기가 긴 라벨은 이 계산에 포함하지 않았다.
 
