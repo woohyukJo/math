@@ -2,7 +2,7 @@
 
 **A [hand proof candidate covers every integer base $b\ge2^{26}$](all_bases/notes/rivers/SignedEntrance.md)** for all nonnegative drifts and all permitted starts. The extension below the [previous bound of $2^{27}$](all_bases/notes/rivers/OneCrossing.md) uses a signed comparison at the start, a [harmonic sum for the entrance condition](all_bases/notes/rivers/HarmonicEntrance.md) and [sharper frequency estimates](all_bases/notes/comparison/ClippedFrequencies.md). The general argument has not been formalized in Lean. The full criterion in bases 2 through 10 has been proved in Lean. The assertion for every base remains open.
 
-The earlier [short-cycle argument](all_bases/notes/rivers/ShortProfiles.md) required $b\ge2^{28}$ and a period at most $b/2^{20}$. The current bound has no period condition.
+For shorter ranges of bases there are additional hand proofs. [Cycles of length at most ten](all_bases/notes/rivers/ShortPeriodBand.md) are covered from $b=2048$. At $b\ge2^{25}$ the [long-period](all_bases/notes/rivers/BlockEntrance.md) and [aligned-clock](all_bases/notes/rivers/AlignedEntrance.md) arguments cover $b/\ell\le3.01$ and $b/\ell\ge48$, where $\ell$ is the doubling period. The long-period proof also covers $b/\ell<2$ from $b=2^{24}$.
 
 The [hand proof with finite certificates for bases 128 through 256](all_bases/notes/rivers/FullBand.md) treats all 742 nonzero labels in that interval. Its verification covers finite comparison inequalities, with the passage to unbounded starting values and drifts supplied by the proof. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base. The interval result is not formalized in Lean.
 
