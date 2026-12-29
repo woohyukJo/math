@@ -10,7 +10,9 @@
 
 [영문 개요](README.md) · [논증별 색인](PROOF_INDEX.md) · [이전 경로와 대체 논증](legacy/README.md) · [Lean 검증 안내](all_bases/lean/HANDOFF.md)
 
-**[모든 정수 진법 $b\ge2^{28}$의 합류 판정](all_bases/notes/rivers/ClockComparison.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{28}\le b<2^{30}$에서는 $P=b/\ell$을 써서 주기 $\ell$에 따라 나눈다. $P<192$이면 주파수 합을 구간으로 추정하고, $192\le P<640$이면 위상 순서를 맞춘다. $P\ge640$이면 순환 전체를 평균해 여러 자리를 한꺼번에 비교한다. 일반 진법 논증은 Lean 검증 전이다.
+**[모든 정수 진법 $b\ge2^{27}$의 합류 판정](all_bases/notes/rivers/OneCrossing.md)에 대한 손증명 후보를 얻었다.** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. $2^{27}\le b<2^{28}$에서는 위상 주기 $\ell$에 대해 $P=b/\ell$로 놓는다. $P<64$에서는 시계 경계를 따로 세며, $64\le P<640$에서는 위상 순서를 맞추고, $P\ge640$에서는 한 칸 전진 후 남는 높이를 이용한다. 일반 진법 논증은 Lean 검증 전이다.
+
+[이전 하한 $2^{28}$](all_bases/notes/rivers/ClockComparison.md)은 이 범위에서 짧은 순환에만 적용되던 주기 제한을 없앴다.
 
 [이전 하한 $2^{30}$](all_bases/notes/rivers/LayeredComparison.md)은 첫 회전에서의 속도를 위쪽 네 자리의 비교에 직접 전달해 얻었다.
 
@@ -295,6 +297,10 @@ $$
 [처음 두 복귀 비용의 간격](all_bases/notes/comparison/ReturnSeparation.md)은 한 주기에 움직이는 거리를 두 로그의 차이로 비교해 얻는다. 이 간격으로 위상을 맞추는 데 든 비용과 첫 출발의 손실을 감당한다. [검산](all_bases/notes/comparison/verify_return_separation.py)은 네 가지 오차 범위에서 양·음의 속도로 생기는 두 넓이를 비교한다.
 
 [하한 $2^{28}$의 손증명 후보](all_bases/notes/rivers/ClockComparison.md)는 긴 순환에서 [주파수 구간 상계](all_bases/notes/comparison/verify_clock_average.py)를 쓰고, 중간 순환에서 위상 순서를 맞추고, 짧은 순환에서 첫 복귀 높이의 두 넓이를 써서 비용의 하한을 높인다. [가중치 조건 27개](all_bases/notes/rivers/verify_clock_comparison.py)를 각 구간에서 확인했다.
+
+[시계의 정수 경계를 세는 방법](all_bases/notes/comparison/SeamVariation.md)은 구간 길이와 정수 경계의 수를 각각 추적한다. 경계마다 받는 이득과 그때만 발생하는 오차를 같은 횟수에 맞춘다. [검산](all_bases/notes/comparison/verify_seam_variation.py)은 새 상계를 비용 구간 전체에서 확인한다.
+
+[하한 $2^{27}$의 손증명 후보](all_bases/notes/rivers/OneCrossing.md)에서는 짧은 순환의 출발 조건을 한 칸 전진으로 줄였다. 복귀 경로가 끝나기 조금 전 너무 낮아지면 마지막에 반드시 음수가 되므로, 시간 이동 후에도 한 칸 위에 작은 높이가 남는다. [검산](all_bases/notes/rivers/verify_one_crossing.py)은 짧은 순환 10개 구간과 긴 순환 7개 구간의 조건을 다룬다.
 
 [기존 궤도에 대한 양자택일](all_bases/notes/rivers/BroadRows.md#6-the-alternative-for-an-older-orbit)도 얻는다. 먼저 출발한 강이 위 대표점 중 하나라도 지나면 해당 대표와 합류한다. 모두 피한다면 첫 행부터 긴 연속 구간의 매 행에서 남은 좁은 부분을 실제로 방문해야 한다. 라벨의 주기가 $\ell$이면 대표점이 $\ell$개까지 남을 수 있고, 좁은 부분에 머무르는 궤도도 아직 배제하지 못했다. [정수 검산](all_bases/notes/rivers/verify_broad_rows.py)은 보수 좌표와 진법 공통 상수의 계산을 확인한다.
 
