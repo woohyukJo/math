@@ -78,6 +78,8 @@ def main():
             path = Path(module.__file__).resolve()
             print("Running", path.name, flush=True)
             subprocess.run([sys.executable, "-B", str(path), *extra], check=True)
+        chain = Path(__file__).resolve().with_name("verify_entrance_chain.py")
+        subprocess.run([sys.executable, "-B", str(chain)], check=True)
 
 
 if __name__ == "__main__":

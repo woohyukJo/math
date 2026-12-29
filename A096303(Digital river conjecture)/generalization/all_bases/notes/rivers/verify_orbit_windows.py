@@ -16,6 +16,18 @@ from verify_short_carry import UNIT, build, cycles, parameters
 ROOT = Path(__file__).resolve().parent
 
 
+def parse_group(token, C):
+    # Store just one signed word per group. The optional prefix is the
+    # separate peak floor. A C before the code selects the common price.
+    fields = token.split(",")
+    if len(fields) == 1:
+        return C, C, int(token)
+    lower, code = fields
+    a = int(lower)
+    assert a < C
+    return (a, C, int(code[1:])) if code.startswith("C") else (a, a, int(code))
+
+
 def load():
     rows = {}
     data = (ROOT / "orbit_windows.txt").read_text("ascii").splitlines()
@@ -24,7 +36,7 @@ def load():
         b, x, C, g, p, m, k = map(int, w[:7])
         assert 22 <= b <= 127 and (b, x) not in rows and k in (2, 3)
         ell = dict(cycles(b))[x]
-        parts = [tuple(map(int, u.split(","))) for u in w[7:]]
+        parts = [parse_group(u, C) for u in w[7:]]
         assert len(parts) == gcd(ell, b**4) and all(len(t) == 3 for t in parts)
         assert 0 <= p <= b//2 and 1 <= m <= 9 and (p or m in (3, 4))
         assert -b//4 <= C <= (b+2)//3 and 0 < g <= b
@@ -45,14 +57,19 @@ def has_weight(b, gap, U, z):
 
 @cache
 def weight(b, gap, U):
-    for z in range(9999, 6799, -1):
-        if has_weight(b, gap, U, z):
-            return z
-    raise AssertionError(("weight", b, gap, U))
+    lo, hi = 0, 10000
+    while lo+1 < hi:
+        z = (lo+hi)//2
+        if (10000**b-z**b)*z**gap <= (10000-z)*10000**(b+gap-1):
+            lo = z
+        else:
+            hi = z
+    assert lo and has_weight(b, gap, U, lo), (b, gap, U)
+    return lo
 
 
 def entrance(b, C, g, parts):
-    known = [int(a == C or prior != 0) for a, common, prior in parts]
+    known = [int(a == A) for a, A, _ in parts]
     assert any(known)
     N = blocked(known)+1
     bottom = min(a for a, _, _ in parts)
@@ -152,20 +169,20 @@ def tasks_for(rows, reverse):
     margin = None
     for (b, x), (ell, C, g, p, m, k, parts) in rows.items():
         r = Q(b-1, b)
-        for i, (a, common, own) in enumerate(parts):
-            assert 4*a >= -b and a <= C and common > 0
+        for i, (a, A, tag) in enumerate(parts):
+            assert 4*a >= -b and a <= A <= C and C-A < b-1
             tasks.add((b, x, ell, 0, i, a, 4, 1, 1))
-            for A, tag in ((C, common), (a, own)):
-                if not tag:
-                    continue
-                depth, units = divmod(tag, 100)
-                e, delay = divmod(units, 10)
-                assert 4 <= depth <= 16 and 1 <= e <= 3 and 1 <= delay <= 5
-                ratio = reverse_ratio(b, k, e)*reverse[b,x]/r**A
-                margin = ratio if margin is None else min(margin, ratio)
-                assert ratio > 1, (b, x, i, A, k, e, ratio)
+            depth, units = divmod(tag, 100)
+            e, delay = divmod(units, 10)
+            assert 4 <= depth <= 16 and 1 <= e <= 3 and 1 <= delay <= 5
+            ratio = reverse_ratio(b, k, e)*reverse[b,x]/r**A
+            margin = ratio if margin is None else min(margin, ratio)
+            assert ratio > 1, (b, x, i, A, k, e, ratio)
+            if A == C:
                 tasks.add((b, x, ell, 1, i, A, depth, e, delay))
-                tasks.add((b, x, ell, 2, 0, A, depth, e, delay))
+            else:
+                tasks.add((b, x, ell, 6, i, A, depth, e, delay, C))
+            tasks.add((b, x, ell, 2, 0, A, depth, e, delay))
     print("Least large-carry ratio in millionths", margin*10**6//1, flush=True)
     return tasks
 
@@ -174,11 +191,11 @@ def work(exe, tasks, jobs):
     ordered = sorted(tasks, key=lambda t: t[0]**4*(t[2]//gcd(t[0]**4, t[2]))
                      if t[3] != 2 else t[0]**3, reverse=True)
     hits = [0, 0, 0]
-    refined = 0
+    refined = shared = 0
     extended = set()
     groups = 0
     for z in execute(exe, ordered, jobs):
-        assert len(z) == 11 and z[:9] in tasks, z
+        assert z[:-2] in tasks, z
         if z[3] == 0 and z[-1] == 0:
             # The larger initial ceiling must apply to the entire group.
             b, x, ell, _, i, a, h, e, j, G, _ = z
@@ -188,9 +205,11 @@ def work(exe, tasks, jobs):
         else:
             assert z[-1] == 1 or (z[3] == 0 and z[-1] == 2), z
         refined += int(z[-1] == 2)
-        tasks.remove(z[:9])
-        assert z[9] == gcd(z[2], z[0]**4)
-        hits[z[3]] += 1
+        tasks.remove(z[:-2])
+        assert z[-2] == gcd(z[2], z[0]**4)
+        if z[3] == 6:
+            shared += 1
+        hits[1 if z[3] == 6 else z[3]] += 1
     assert not tasks
     count = len(extended)
     for z in execute(exe, sorted(extended, reverse=True), jobs):
@@ -200,6 +219,7 @@ def work(exe, tasks, jobs):
     print("Extended upper groups and phases", groups, count, flush=True)
     print("Upper words, lower certificates and recovery tests", hits, flush=True)
     print("Upper words using exact initial images", refined, flush=True)
+    print("Lower words shared with a higher coefficient", shared, flush=True)
 
 
 def main():

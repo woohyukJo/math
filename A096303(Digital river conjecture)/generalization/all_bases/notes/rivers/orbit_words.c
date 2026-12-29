@@ -36,6 +36,8 @@ enum{HIGH=1,LOW=2,FINISH=3};
 typedef struct{I x;int ok;} Result;
 
 
+static I hit_clock;
+
 /* A cell of b^2 inputs. The high time digits are fixed. */
 static inline Result cell(I x,I t,int mode,int adj,int H){
  int q=(int)(x/Q-(x%Q<0));
@@ -51,7 +53,7 @@ static inline Result cell(I x,I t,int mode,int adj,int H){
        if(hbase+v>z)v=(int)(z-hbase)-euclid(z-hbase-v);
        if(hbase+v<=-B)return (Result){0,0};
     }else{
-       if(hbase+v>=B)return (Result){hbase+v,1};
+       if(hbase+v>=B){hit_clock=t+i;return (Result){hbase+v,1};}
        if(hbase+v<D)return (Result){0,0};
     }
     if(v<0||v>=Q){
@@ -76,6 +78,7 @@ static inline Result cell(I x,I t,int mode,int adj,int H){
     }
     v=y+adj-s[i];
  }
+ if(mode==FINISH)hit_clock=t+L;
  return (Result){hbase+v,1};
 }
 static inline Result segment(I x,I t,I duration,int mode,int A,int H){
@@ -123,18 +126,26 @@ static int loop_pass(int A){
  }
  return 0;
 }
-static int terminal(int A,int m){
+static int terminal(int A,int m,int boost){
  I t=B-m*M;
  ck(m>=1&&m<b-1);
  for(int i=group;i<len;i+=G){
     Result z=segment(t+entry[i],t,m*M,FINISH,A,0);
     if(!z.ok||z.x<B)return 0;
+    if(z.x<B+boost){
+        /* On the strongest translated comparison one last step suffices. */
+        I v=B-1-z.x+boost;
+        if(hit_clock>=B)return 0;
+        int u=(int)(B-1-hit_clock);
+        ck(0<=v&&v<D&&0<=u&&(I)u<M);
+        if(2*v-A-boost-s[u/Q]-s[u%Q]>=0)return 0;
+    }
  }
  return 1;
 }
-static int lower_pass(int A,int m){
+static int lower_pass(int A,int m,int boost){
  ck(A>=-b/4&&A<=(b+2)/3&&H0>=4*D&&H0<M&&delay>=0&&delay+allow<M-H0);
- return loop_pass(A)&&terminal(A,m);
+ return loop_pass(A)&&terminal(A,m,boost);
 }
 
 /* Bounds for the reverse clock before the matched high carry.
@@ -301,16 +312,19 @@ static int recovery(int A,int depth,int longer){
  * Role 1 checks a signed word.  Roles 2 and 3 check the recovery
  * below b^3 and b^4 respectively. Role 4 uses the longer clock window
  * of CenteredCells with orders starting at 16. Role 5 checks one
- * starting phase on an extended upper word of length b^5. */
+ * starting phase on an extended upper word of length b^5. Role 6
+ * has a final column giving the largest coefficient also certified. */
 int main(void){
     ck(sizeof(int)==4&&sizeof(I)==8);
     for(;;){
-        int base,start,l,role,id,A,stop,e,j;
+        int base,start,l,role,id,A,stop,e,j,until;
         int ct=scanf("%d%d%d%d%d%d%d%d%d",&base,&start,&l,&role,&id,&A,&stop,&e,&j);
         if(ct<0)break;
         ck(ct==9&&11<=base&&base<=127);
         setup(base,start,l);
-        ck(0<=role&&role<=5&&id>=0&&id<(role==5?len:G)&&4<=stop&&stop<=16);
+        until=A;
+        if(role==6)ck(scanf("%d",&until)==1&&A<until&&until<=(b+2)/3&&until-A<D);
+        ck(0<=role&&role<=6&&id>=0&&id<(role==5?len:G)&&4<=stop&&stop<=16);
         ck(1<=e&&e<=3&&1<=j&&j<=5&&A>=-b/4&&A<=(b+2)/3);
         if(role==3)ck(b<=31);
         group=id;H0=stop*D+b/3;allow=e*L;delay=b*j;
@@ -320,10 +334,12 @@ int main(void){
         }
         int result;
         if(role==0)result=peak_floor(A);
-        else if(role==1)result=lower_pass(A,1);
+        else if(role==1||role==6)result=lower_pass(A,1,until-A);
         else if(role==5)result=long_floor(A,id);
         else result=recovery(A,stop,role>=3);
-        printf("%d %d %d %d %d %d %d %d %d %d %d\n",b,start,len,role,id,A,stop,e,j,G,result);
+        printf("%d %d %d %d %d %d %d %d %d",b,start,len,role,id,A,stop,e,j);
+        if(role==6)printf(" %d",until);
+        printf(" %d %d\n",G,result);
     }
     return 0;
 }

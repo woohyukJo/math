@@ -96,6 +96,34 @@ For $m=7$ use $j=15$ and $v\ge18$. In the other case $v>50$ and $b^j\le\max(b^{3
 
 The verifier uses this extension whenever an upper group fails the shorter tests. Role 5 of the C program takes one phase index at a time. The driver requires **every** phase in the group to pass the extension. In the continuation the implementation divides clocks into rows of $b^2$ and positions into strips of $b^3$. The largest strip index is below $2b^2$, and the position before the continuation is below $2b^4<10^9$. Thus the continuation also needs no array of size $b^5$.
 
+### One lower word for an interval of coefficients
+
+A single signed word at the floor can also prove the common early exit. This removes all duplicated lower words from the list. We give the argument because the ordinary update is not monotone in the starting height.
+
+Suppose the lower test uses $A$, let $0\le\delta=C-A<D$, and consider an actual trajectory $x$ at $A+\eta$ for any $0\le\eta\le\delta$ on this group. Put $y=x+\eta$. Its progression is precisely the one at $A$, and
+$
+ y'=F(y)+A-s_b(t)+D r_t,\qquad
+             D r_t=s_b(x)+\eta-s_b(x+\eta)\ge0 .                  \tag{3}
+$
+The last expression is divisible by $D$ and nonnegative by subadditivity. We compare $y$ to the signed lower word at $A$ up to the beginning of the last $M$ steps for the target $T=b^n$. Stop first if $x$ hits $T$.
+
+Within a strip the extra term in (3) can only help. At a loss across a higher carry $Z<T$ the same injection and recovery estimates apply to $y$. In defect coordinates every added multiple of $D$ is subtracted and the phase is unchanged, so each tested upper bound still applies. To justify the chart despite the added terms, after the first loss the actual position $x$ is within $K+2b$ of $Z$ since $y-x=\eta<b$. While within the chart the actual step has magnitude at most $3K+2b$ by the common prefix or complement formula at $A+\eta$. Thus the size estimate in Section 2, with $K+2b+1$ in place of $K+b+1$, still proves validity by first crossing. Every such interruption ends before the final $M$ clocks.
+
+There is one more possibility since $y$ can already have reached $T$. On any such input with $x<T$, we have $x\ge T-\eta$ and $s_b(x)\ge Dn-\eta+1$. Hence $y'\ge T+A+1$, enough to retain the comparison up to $T-M$. To see that the required positivity holds after a fixed initial interval, use $2B+1$ in place of $B+1$ in Section 4 of ShortCarry. After $2B$ the translated lower bound outside interruptions exceeds $\eta$, and the chart estimate protects the actual position within an interruption. The large-start clause follows by taking the starting height above the required finite bounds.
+
+For the last $M$ steps write $v=T-1-y$, so the actual deficit is $v+\eta$. Its initial upper bound in the translated coordinate is $M-1-Y_p$. At decreasing clock $u=T-1-t$, while the actual target is missed,
+$
+ v'=F(v+\eta)-A-2\eta-s_b(u).
+$
+If $v\ge0$, then $F(v+\eta)\le F(v)+2\eta$. If $v<0$ then $0\le v+\eta<\eta<b$, so $F(v+\eta)-2\eta=2v<0$. Thus up to and including the first negative output of the terminal upper test at $A$ the translated deficit is bounded by that test. This uses its progression maximum at each nonnegative bound, including when $v$ itself is negative.
+
+Let the first negative test output be $-1-w$ with $\tau$ clocks remaining. If $w\ge\delta$ all the required targets have already been attained. Otherwise require just
+$
+                   \tau\ge1,\qquad
+               2(\delta-1-w)-A-\delta-s_b(\tau-1)<0 .             \tag{4}
+$
+Indeed an actual deficit still present is between zero and $\eta-1-w<b$. On this interval $F$ doubles its input. The next deficit is at most the expression in (4) with $\eta$ in place of $\delta$, which increases with $\eta$. One step suffices. This proves the early condition simultaneously on the whole integer interval $[A,C]$.
+
 ## 3. A shorter reverse graph
 
 Use [BlockPotentials](../comparison/BlockPotentials.md) with block size $b^p$, $p=2$ or 3, in the reverse direction at coefficient $-A$. Denote the table height there by $V$ to distinguish it from the early coefficient $C$. Write $r=(b-1)/b$, $S(n)=\sum_{i<n}r^{s_b(i)}$, $L=S(b)$ and $\epsilon=1/((L-1)(L^2-1))$. Set $\beta=.975$ for $b<32$ and $.990$ otherwise. On $b\le t<b^2$ check the following inequality at each integer $t$:
@@ -116,11 +144,11 @@ At $K=b^3$ this follows from $6D+1+b/4$ and the two lower base cutoffs, and the 
 
 ## 4. Reading the certificates
 
-[The file](orbit_windows.txt) gives seven integer fields $b,d_0,C,g,p_0,m,p$ followed by one triple per group, in index order starting at zero. The group of $d_0$ has index zero.
+[The file](orbit_windows.txt) gives seven integer fields $b,d_0,C,g,p_0,m,p$ followed by one entry per group, in index order starting at zero. The group of $d_0$ has index zero.
 
 * For $p_0>0$, use the [ordered potential](../comparison/OrderedCharge.md) at $p_0$ with height allowance $m$ for the speed lower bound $g$. For $p_0=0$ use the forward graph of BlockPotentials with block size $b^m$. The reverse graph always uses size $b^p$.
-* Each triple gives the group floor, the code for the common early exit, and the code for the optional early exit at the floor. A zero in the last position omits the optional test. The code $100h+10e_0+j_0$ specifies the integers of Section 2.
-* Group counts, eligible strings and the weights in (1) are recomputed. For example the longest possible string outside the certified groups plus one is sufficient for $N$. The search for $z$ uses integer multiples of $10^{-4}$, with every accepted inequality checked by integer powers.
+* A bare word code gives the floor and test coefficient $C$. With a separate floor $a<C$, an entry such as `-2,421` runs code 421 at that floor and shares it through $C$ by (3)–(4). An entry such as `-2,C421` has the same floor but tests the lower word only at $C$. Code $100h+10e_0+j_0$ specifies the integers in Section 2.
+* Group counts, eligible strings and the weights in (1) are recomputed. For example the longest possible string outside the certified groups plus one is sufficient for $N$. Bisection finds the largest multiple of $10^{-4}$ below 1 with $L_z z^{g-c}\le1$. Both inequalities in (1) are checked by integer powers.
 
 [The word implementation](orbit_words.c) divides a clock interval into pieces of length $b^2$. During a piece the high clock digits are fixed. In a spatial strip of width $Q=b^3$ it stores the high index $q$ and the remainder $v$ separately. For nonnegative heights the digit term is $s_b(q)+s_b(v)$. In the signed comparison the high term for negative $q$ is $s_b(b^2+q)-b$. The last compatible point before a strip and the first one after it implement the two envelopes as in ShortCarry, Section 5. The bound for clipping is rounded down to the current progression using the incoming height itself. For (3) there, complement position and clock at $B-1$ to obtain the increasing lower rule at $A$ on the last $M$ clocks. The maximum over smaller deficits becomes the minimum over larger positions up to $B-1$. Crossing $B$ is success in this form.
 
@@ -128,7 +156,7 @@ The range test uses the maximum of $F$ over all smaller nonnegative inputs. With
 
 ## 5. Coverage
 
-There are 356 distinct labels and 1,186 groups in the file. The counts for $N=1,\ldots,8$ are $258,52,20,16,5,1,3,1$, respectively. The speed estimates use 336 ordered potentials and 20 forward block potentials. The latter and 356 reverse block potentials give 376 graph tables. The check includes 1,186 group floors, 1,468 lower certificates and 562 distinct short-order recovery tests. For 24 floors the proof uses exact early images on the shorter word. Four more groups, with 121 phases, use the extra digit of Section 2. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
+There are 356 distinct labels and 1,186 groups in the file. The counts for $N=1,\ldots,8$ are $258,52,20,16,5,1,3,1$, respectively. The speed estimates use 336 ordered potentials and 20 forward block potentials. The latter and 356 reverse block potentials give 376 graph tables. The check includes 1,186 group floors, 1,186 lower certificates and 526 distinct short-order recovery tests. Exactly 282 of the lower words also certify a larger coefficient, removing 282 additional word evaluations. For 24 floors the proof uses exact early images on the shorter word. Four more groups, with 121 phases, use the extra digit of Section 2. The least ratio of the left side of (2) minus its first term on the right to the remaining term exceeds $1.006$.
 
 The two lists here and in FiveSteps are disjoint. Count the stable cycles by following doubling from each unmarked positive multiple of $2^\alpha$ below $D$. The counts for the union are as follows.
 

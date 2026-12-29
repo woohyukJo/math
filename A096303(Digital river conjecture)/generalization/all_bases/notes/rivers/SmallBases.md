@@ -27,7 +27,7 @@ The proof brings both physical paths to a finite list of early passages in the s
 * A lower comparison gives passage at a common coefficient. At a consecutive set of rotations it may also specify where passage first becomes possible.
 * A bound on the coefficient of the line of slope $b$ gives an upper bound on early progress via [BernoulliLines](../comparison/BernoulliLines.md). This limits which repetitions can obstruct entry to the last block.
 
-The reduction is [WeightedBridge](WeightedBridge.md) and its consecutive-rotation version [LaunchRectangles](LaunchRectangles.md). The following five lists provide the hypotheses or the indicated changes to the reduction. Heights of physical starts and the size of the fixed drift are unrestricted in every list.
+The [entrance theorem](EntranceChain.md) gives the same implication from the comparison data for all 400 labels. A repetition moves the path to the next group, so the coefficient available after it determines how large an incoming interval the preceding block can accept. The [chain test](verify_entrance_chain.py) checks this cyclic condition and the required bounds on the clock. The following five lists supply the input data. Heights of physical starts and the size of the fixed drift are unrestricted in every list.
 
 | Source | Nonzero cycles | Specific argument |
 |---|---:|---|
