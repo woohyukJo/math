@@ -1,6 +1,6 @@
 """Phase part of DirectionalGrid, for 65536 <= b < 262144.
-With --grid this derives both supplemental lists and the speed bounds.
-The strip-word inequalities have a separate --file command in StripWord.
+With --grid derive the remaining cases, price both orientations, and
+check their two word inequalities. Both residual lists are generated.
 """
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -30,8 +30,6 @@ UNIFORM=19400
 PART=2048
 HERE=Path(__file__).resolve().parent
 sys.path.insert(0,str(HERE.parent/"rivers"))
-EXTRA=HERE.parent/"rivers"/"short_fields_16.txt"
-WORDS=HERE.parent/"rivers"/"strip_targets_16.txt"
 
 # (number of bits, offset, number of copies, rotation in eighths).
 STEPS=((9,6,1,0),(10,13,2,4),(10,14,4,0),(10,0,2,2),(10,12,4,0),
@@ -39,10 +37,6 @@ STEPS=((9,6,1,0),(10,13,2,4),(10,14,4,0),(10,0,2,2),(10,12,4,0),
 REFINE=((11,28,4,0),(11,31,2,4),(11,32,1,6),(11,30,2,0),(11,31,4,3),
         (11,29,4,5),(10,14,6,2),(10,14,6,6),(11,29,6,4))
 LARGE=10**6
-
-
-def read_file(file):
-    return [tuple(map(int,l.split())) for l in file.read_bytes().splitlines() if l.strip()]
 
 
 def parse(raw,i):
@@ -158,28 +152,73 @@ def price(b,l,plus,minus,fee):
     return margin
 
 
-def words(exe,needed):
-    certs=read_file(WORDS)
-    costs={(b,m,a,l):(p,n) for b,m,a,l,p,n,*_ in certs}
-    assert len(costs)==len(certs)==1044
-    required=set()
+def coefficients(m,b,a,l,fee):
+    """Price both orientations from their common quadratic moment."""
+    x=a
+    total=0
+    for _ in range(l):
+        total+=min(x,m-x)
+        x=2*x % m
+    assert x==a and 0<a<m and gcd(a,m)==1
+    moment=2*F*total//(3*m*l)
+    center=3*moment//5-68000
+    width=49000-9*fee//100
+    half=(width-20000)//2
+    plus=(center+half)*b//F
+    minus=plus-width*b//F
+    budget=(half-7000)*b//F
+    lag=b//50
+    assert 0<=budget<=b//16 and 3<=lag and lag+1+budget<=b//8
+    assert budget+1<=plus<=b//6 and minus+lag+1+budget<=b//6
+    assert -(b//6)<=minus<plus
+    return plus,minus,budget,lag
+
+
+def words(exe,needed,word_exe,jobs):
+    from verify_strip_word import samples
+    required={}
     slack=100
     for (m,b,a,l),z in zip(needed,query(exe,needed,9,0),strict=True):
         _,fp,up,rp,fn,un,rn=z
         assert rp==rn==0 and max(up,un)<=4100
         fee=max(fp,fn)
-        assert fee<=110000
+        assert fee<=110000 and b<=131072
+        params=coefficients(m,b,a,l,fee)
+        slack=min(slack,price(b,l,params[0],params[1],fee))
         signs=(a,) if l%2==0 and pow(2,l//2,m)==m-1 else (a,m-a)
         for y in signs:
             key=b,m,y,l
-            required.add(key)
-            p,n=costs[key]
-            slack=min(slack,price(b,l,p,n,fee))
-    assert set(costs)==required and slack>Q(".1")
-    print("Word prices",len(costs),"minimum slack in millionths",slack*F//1)
+            assert key not in required
+            required[key]=params
+    assert len(required)==1044 and slack>0
+    print("Derived words and minimum slack in millionths",
+          len(required),slack*F//1,flush=True)
+    pending=[]
+    for key,(p,n,k,lag) in required.items():
+        b,m,a,l=key
+        count=samples(b,l,k)
+        pending.append((count*b*b,(*key,p,n,k,lag),count))
+    pending.sort(reverse=True)
+
+    def run(item):
+        _,case,number=item
+        line=" ".join(map(str,case))+"\n"
+        out=tuple(map(int,subprocess.check_output([word_exe],input=line.encode("ascii")).split()))
+        assert len(out)==8 and out[:3]==case[:3],(case,out)
+        assert out[3:7]==(number,number,0,0),(case,out)
+        return number,out[-1]
+
+    count=lookups=0
+    with ThreadPoolExecutor(max_workers=jobs) as pool:
+        for j,(value,cost) in enumerate(pool.map(run,pending),1):
+            count+=value
+            lookups+=cost
+            if j%100==0 or j==len(pending):
+                print("Two-sided word tests",j,"of",len(pending),flush=True)
+    print("Samples per side, map lookups",count,lookups,flush=True)
 
 
-def finish(exe,data):
+def finish(exe,data,word_exe,jobs):
     summary=tuple(map(sum,zip(*(v[0]for v in data),strict=True)))
     stages=tuple(map(sum,zip(*(v[3]for v in data),strict=True)))
     cases=[x for v in data for x in v[1]]
@@ -188,15 +227,16 @@ def finish(exe,data):
     assert len(data)==128 and summary==(20,131050,6292953,3435637,8772267744,3169088,266549)
     assert stages==(266465,51688,7616,4565,2470,1895,1423,1391,1069,1034,998,
                    986,959,850,792,776,740,729,729,728,727)
-    assert sorted(cases)==read_file(EXTRA) and len(cases)==96
+    assert len(cases)==len(set(cases))==96
+    from verify_light_launch import verify_profiles
+    verify_profiles(sorted(cases))
     assert len(active)==727 and len(set(active))==727
     needed=next_bases(exe,active)
     assert len(needed)==743 and max(t[1]for t in needed)==115294
-    words(exe,needed)
+    words(exe,needed,word_exe,jobs)
 
 def scalar():
     assert END==128*PART and BASE==2**16
-    assert len(read_file(EXTRA))==96 and len(read_file(WORDS))==1044
     assert all(8<=bits<=11 and 0<=p<2**bits and h>=1 and 0<=j<8
                for bits,p,h,j in STEPS+REFINE)
     assert END//11<24000 and END*2**40<2**63
@@ -224,6 +264,8 @@ def main():
     with TemporaryDirectory() as tmp:
         exe=Path(tmp)/("shorter.exe" if os.name=="nt" else "shorter")
         build(exe,"shorter_scan.c")
+        word_exe=Path(tmp)/("moment.exe" if os.name=="nt" else "moment")
+        build(word_exe,"../rivers/phase_moment.c")
         data=[]
         with ThreadPoolExecutor(max_workers=args.jobs) as pool:
             tasks=[pool.submit(component,exe,i)for i in range(128)]
@@ -231,7 +273,7 @@ def main():
                 data.append(w.result())
                 if j%8==0:
                     print(j,"of 128 parts complete",flush=True)
-        finish(exe,data)
+        finish(exe,data,word_exe,args.jobs)
 
 
 if __name__=="__main__":

@@ -311,7 +311,7 @@ def supplement(records):
     return result
 
 
-def main():
+def verify_profiles(records):
     if not __debug__:
         raise RuntimeError("Enable assertions.")
     assert BASE==2**16 and END==2**18
@@ -321,12 +321,13 @@ def main():
     hits()
     margins=thresholds()
     assert len(margins)==6 and min(margins.values())>Q(".0013")
-    rows=(Path(__file__).parent/"short_fields_16.txt").read_bytes().splitlines()
-    assert len(rows)==96
-    additional=supplement([tuple(map(int,l.split()))for l in rows])
+    assert len(records)==96
+    additional=supplement(records)
     assert {k:n for k,(n,v) in additional.items()}=={"lattice":1398,"period":164,"special":4}
     assert min(v for n,v in additional.values())>Q(".0029")
 
 
 if __name__=="__main__":
-    main()
+    # For a quick standalone replay only. The full grid generates its own inputs.
+    rows=(Path(__file__).parent/"short_fields_16.txt").read_bytes().splitlines()
+    verify_profiles([tuple(map(int,l.split())) for l in rows])

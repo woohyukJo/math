@@ -42,7 +42,7 @@
 
 [하한 $2^{16}$](all_bases/notes/rivers/LightLaunch.md)에서는 두 방향의 오차를 따로 추정한다. 느린 쪽의 비교에는 한 방향, 빠른 쪽에는 반대 방향의 오차가 들어가므로 합류 조건에는 두 오차의 합만 남는다. [위상 계산](all_bases/notes/comparison/DirectionalGrid.md)에서 남은 경우 중 96개는 첫 귀환의 적분을 정확히 계산한다.
 
-나머지 진법과 대표의 조합 743개에는 [시계 $b^2$걸음의 정수 비교법](all_bases/notes/rivers/StripWord.md)을 쓴다. 아래쪽 비교 한 번으로 큰 자리올림 전의 부족분과 그 뒤의 재출발을 모두 제어한다. 한 구간에서 높이를 나타내는 정수 $w$를 고르면 매 걸음은 $w\mapsto w+1-\epsilon_i+\lfloor(w+d_i)/b\rfloor$가 된다. 이 식에 시계의 윗자리와 비용이 나타나지 않으므로 구간마다 함수를 한 번 합성해 여러 출발 위치에 재사용할 수 있다. 부호를 분리한 [1,044개 증서](all_bases/notes/rivers/strip_targets_16.txt)와 [진입 조건](all_bases/notes/rivers/verify_light_launch.py)을 검산했다.
+나머지 진법과 대표의 조합 743개는 두 방향을 구분하면 1,044건이다. [위상 계산](all_bases/notes/comparison/DirectionalGrid.md)에서 위상 $\alpha_i$의 이차식 $\alpha_i(1-\alpha_i)$의 평균과 기존 오차 상계로 모든 검사 계수를 정한다. 두 배 사상의 항등식 덕분에 평균을 구할 때는 가장 가까운 정수까지의 거리만 더하면 된다. 중간 진법에서도 쓰는 [행 단위 상하계](all_bases/notes/rivers/RowBarriers.md)를 적용해 구간 함수 조회를 약 1,159억 회에서 165억 회로 줄였다. 이는 조회 횟수의 약 85.7%를 절약한 수치다. [통합 검사기](all_bases/notes/comparison/verify_shorter_scan.py)는 `--grid`에서 남은 적분 96건과 위의 정수 비교를 직접 생성한다. [기존 매개변수 표](all_bases/notes/rivers/strip_targets_16.txt)는 이전 방식과 비교할 때만 필요하다.
 
 [이전 하한 $2^{18}$](all_bases/notes/rivers/ThreeLevels.md)에서는 세 자릿수의 소수 부분을 한꺼번에 비교한다. 큰 자리올림 직후의 부족분은 진입 높이를 처음으로 넘는 거듭제곱을 기준으로 잡아 $8b$걸음 안에 복구한다. 빠른 궤도의 속도를 추정할 때는 위반하는 경로 중 가장 짧은 것을 고르면, 임의의 점프가 있어도 누적 보상의 범위로 위상의 이동을 제한할 수 있다. 이 덕분에 [높이와 빠른 속도에 같은 위상 추정](all_bases/notes/comparison/PathBounds.md)을 쓴다.
 

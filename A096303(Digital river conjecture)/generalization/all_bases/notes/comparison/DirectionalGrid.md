@@ -1,6 +1,6 @@
 # Directed bounds and the remaining integer words
 
-**Scope.** This calculation supplies the inputs of [LightLaunch](../rivers/LightLaunch.md) for $2^{16}\le b<2^{18}$. The [driver](verify_shorter_scan.py) uses [shorter_scan.c](shorter_scan.c) and [directed_paths.h](directed_paths.h). The [strip-word calculation](../rivers/StripWord.md) checks the remaining integer inequalities.
+**Scope.** This calculation supplies the inputs of [LightLaunch](../rivers/LightLaunch.md) for $2^{16}\le b<2^{18}$. The [driver](verify_shorter_scan.py) uses [shorter_scan.c](shorter_scan.c) and [directed_paths.h](directed_paths.h). The same driver computes the residual phase moments and runs [the two comparison words](../rivers/phase_moment.c).
 
 Write $B=65536$, $B'=262144$. For every odd reduced denominator $3\le m<B'-1$ take
 $$
@@ -104,17 +104,51 @@ $$
  10&11&2&1&998&&&&&
 \end{array}
 $$
-Read down the left column first. After that column the driver sends the 12 representatives with remaining discrepancy ceiling above $.10$ to the exact integral calculation. The right column starts with 986. The combined set of 96 triples $(m,a,\ell)$ is checked for equality with [the integral list](../rivers/short_fields_16.txt), whose two orientations are handled in LightLaunch.
+Read down the left column first. After that column the driver sends the 12 representatives with remaining discrepancy ceiling above $.10$ to the exact integral calculation. The right column starts with 986. The driver sends all 96 distinct triples $(m,a,\ell)$ directly to the [integral calculation](../rivers/verify_light_launch.py) for both orientations. A [stored copy](../rivers/short_fields_16.txt) permits a separate replay.
 
 ## 3. Checking the last price intervals
 
 The 727 remaining representatives require a word calculation at $b_0$. At $b_0+m$ when in range, start afresh with the uniform 512-bin test followed by the left column of the table. Of these, 16 need word calculations there as well. The next repetition of that procedure at $b_0+2m$ covers every case still in range. We therefore require **743** combinations of radix and representative. A success of the path bounds extends to higher eligible bases, whereas an integer word applies at the actual radix only.
 
-The driver expands both orientations at each of these 743 combinations unless $2^{\ell/2}\equiv-1\bmod m$ with $\ell$ even. It checks exact set equality with the 1,044 entries of [the strip certificate list](../rivers/strip_targets_16.txt), keyed by $(b,m,a,\ell)$. The separate [word checker](../rivers/verify_strip_word.py) proves the comparisons. It gives $c_-=2-d_+$ and common exit at $C=1-d_-$. To estimate the fast coefficient at the actual radix use the upper and lower uniform bounds with 512 bins on the original representative. Both time rates $r$ vanish, both $U$ are at most $.0041$ and the larger $\omega$ is at most $.11$. Only the discrete estimate of [PathBounds, Section 2](PathBounds.md) is needed here. With $X=bU$ and $E_0\le U+36/b$ we have
-$$
+The driver expands both orientations at each of the 743 combinations unless $\ell$ is even and $2^{\ell/2}\equiv-1\bmod m$. This gives 1,044 distinct oriented inputs. We derive their parameters from one moment and the existing fee. To estimate the fast coefficient at the actual radix use the two uniform directional bounds with 512 bins on the original representative. Both time rates $r$ vanish, both $U$ are at most $.0041$ and the larger $\omega$ is at most $.11$. Only the discrete estimate of [PathBounds, Section 2](PathBounds.md) is needed here. With $X=bU$ and $E_0\le U+36/b$ we have
+$
        U/(b-1)+E_0/(1-E_0)<.005,\qquad
                        g_*/b>.495-\omega .
-$$
-Use $U_*=d_+-d_-+\min(49,\ell)+2$ and each $(q,\sigma)$ of [CompactEntrance](../rivers/CompactEntrance.md) with $\lambda_0=\min(1/q,\sigma/U_*)$. Keep $b\lambda_0\ge15$ and check $\lambda_0((.495-\omega)b-C)>\log(1+1/\lambda_0)$, rounding the logarithm argument up to an integer. Every entry has such a choice. The smallest margin after taking the best of the tested rows exceeds $.34$. The size bounds use $d_+\le b/6$, $|d_-|\le b/6$ and $g_i\le\lceil b/2\rceil+8$.
+$
+
+### One moment for both orientations
+
+For $\alpha_i=\{2^ia/m\}$ put $s_i=m\alpha_i$ and $\mu=\ell^{-1}\sum_i\alpha_i(1-\alpha_i)$. The elementary doubling identity
+$
+  \alpha_{i+1}(1-\alpha_{i+1})=
+        4\alpha_i(1-\alpha_i)-2\min(\alpha_i,1-\alpha_i)
+$
+gives
+$
+           3\mu=\frac2{m\ell}\sum_i\min(s_i,m-s_i).
+$
+In particular the quadratic moment is unchanged by reflection, and its exact computation uses just one sum of distances. This is also $4H/3$ in the notation of [BinaryWidth](BinaryWidth.md).
+
+Set $F=10^6$ and let $f$ be the larger fee in units of $1/F$ returned by the 512-bin test. In the same units set
+$
+ \begin{aligned}
+ h&=\lfloor 3\lfloor F\mu\rfloor/5\rfloor-68000,
+ & w&=49000-\lfloor9f/100\rfloor,\\
+ t&=\lfloor(w-20000)/2\rfloor,
+ & K&=\lfloor b/50\rfloor,\\
+ d_+&=\lfloor(h+t)b/F\rfloor,
+ & d_-&=d_+-\lfloor wb/F\rfloor,\\
+ k_+&=k_-=\lfloor(t-7000)b/F\rfloor .
+ \end{aligned}
+$
+This rule centers the two comparison costs near $3\mu/5-.068$ after normalization by the base. It reserves $K$ rows for the lower comparison. The rule proposes witnesses. We use no assertion about the accuracy of a moment approximation to a limiting speed.
+
+For every resulting tuple the [word test](../rivers/phase_moment.c) verifies (2)–(3) and both words of [RowBarriers](../rivers/RowBarriers.md). Its intermediate row bounds permit skipping runs of rows at a fixed spatial strip. The integer comparisons apply separately in the two orientations. They give $c_-=2-d_+$ and common exit at $C=1-d_-$. The checks give 8,470 samples on each side and 16,539,984,703 map lookups. For comparison the earlier [strip list](../rivers/strip_targets_16.txt) used 115,931,647,860 lookups. These counts measure evaluations of the segment maps only. There is no input list of word prices in the present proof.
+
+The actual bases here are at most 115,294, within the bound 131,072 of the segment code. Only the word operations are used from the common header. The chart indices, products of at most three powers of $b$, and the movement bounds obey [RowBarriers, Section 6](../rivers/RowBarriers.md), with $6\cdot131072+24(6\cdot4096+1)<10^8$ and $4\cdot131072^3<2^{63}$. The moment, price selection and final inequalities are calculated with unbounded integers and rationals.
+
+### Time margin
+
+Use $U_*=d_+-d_-+\min(49,\ell)+2$ and each $(q,\sigma)$ of [CompactEntrance](../rivers/CompactEntrance.md) with $\lambda_0=\min(1/q,\sigma/U_*)$. Keep $b\lambda_0\ge15$ and check $\lambda_0((.495-\omega)b-C)>\log(1+1/\lambda_0)$, rounding the logarithm argument up to an integer. Every entry has such a choice. The smallest margin after taking the best of the tested rows exceeds $.24$. The size bounds use $d_+\le b/6$, $|d_-|\le b/6$ and $g_i\le\lceil b/2\rceil+8$.
 
 **Arithmetic.** The programs use the exact 40-bit prefix and product-orbit constructions of OrderedGrid. The repeated length $l$ is at most $b$. The largest bin count is 2048, and the number of blocks is at most 12000. The signed recurrences store unrounded integer maxima. For the span subtract the terminal maximum times the prefix length from each extreme multiplied by $l$ before division. The magnitude before division is below $12(B')^3<2^{63}$. Products for rounding the rates are below $4\cdot10^6(B')^2<2^{63}$. The common scale for final charges is $10^6$, with upper rounding at each division. A phase with a smaller denominator is never identified with one of a different denominator. $\square$

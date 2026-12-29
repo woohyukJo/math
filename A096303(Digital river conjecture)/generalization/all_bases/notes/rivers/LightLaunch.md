@@ -19,7 +19,7 @@ $$
 $$
 Use the negative stable lift of the label. As before, the normalized phases are $\alpha_i=\{a2^i/m_0\}$ for a unit $a$ modulo $m_0$. Write $D=b-1$, $P=b/\ell$ and $\lambda=\min_z\operatorname{avg}_i\{z-\alpha_i\}$.
 
-[DirectionalGrid](../comparison/DirectionalGrid.md) gives the exhaustive split. Its modulus is $m_0$. Most cases use one of the comparison bounds of Sections 1–3 below. An additional 96 phase lists up to reflection use exact integrals in Section 4. For the last 743 radix-orbit pairs up to reflection we apply Section 5. The two finite lists are checked against the output of the split.
+[DirectionalGrid](../comparison/DirectionalGrid.md) gives the exhaustive split. Its modulus is $m_0$. Most cases use one of the comparison bounds of Sections 1–3 below. An additional 96 phase lists up to reflection use exact integrals in Section 4. For the last 743 radix-orbit pairs up to reflection we apply Section 5. The same computation generates the inputs for both remaining tests.
 
 ## 1. More progress at the first level
 
@@ -123,7 +123,7 @@ The endpoint test of ThreeLevels, Section 5, applies by convexity, allowing subd
 
 ## 4. Exact calculations on 96 short lists
 
-The [list](short_fields_16.txt) consists of triples $(m_0,a,\ell)$. Use both $a$ and $m_0-a$ and each $b\equiv1\bmod m_0$ in the specified radix range. Sort the phases as $x_1<\cdots<x_\ell$ and put $\bar x=\operatorname{avg}x_i$. Then
+The remaining integral tests use triples $(m_0,a,\ell)$. Use both $a$ and $m_0-a$ and each $b\equiv1\bmod m_0$ in the specified radix range. Sort the phases as $x_1<\cdots<x_\ell$ and put $\bar x=\operatorname{avg}x_i$. Then
 $$
           \lambda=\min_j(x_j+1-j/\ell)-\bar x.
 $$
@@ -148,17 +148,15 @@ Test (7) with $b_-=b_+=b$ and $N\le\min(49,\ell)$. These 1,566 tests, counting b
 
 ## 5. Integer comparison and conclusion
 
-For the remaining 743 pairs of radix and representative, use [StripWord](StripWord.md) in each required orientation. The [integer certificates](strip_targets_16.txt) give a common early exit at $C=1-d_-$ and $2-d_+\le c_i\le C$. Section 3 of DirectionalGrid verifies the fast coefficient and weight test on exactly these entries. CompactEntrance proves the meeting on the whole label.
+For the remaining 743 pairs of radix and representative, use the same [two word comparisons](RowBarriers.md) as in [WordEntrance](WordEntrance.md). The quadratic moment of the phases and the fee for the two directions give the integer parameters by [DirectionalGrid, Section 3](../comparison/DirectionalGrid.md). Its [word checker](phase_moment.c) gives a common early exit at $C=1-d_-$ and $2-d_+\le c_i\le C$. The same calculation verifies the fast coefficient and weight test. CompactEntrance proves the meeting on the whole label.
 
 Together with the exhaustive split in DirectionalGrid and the two earlier results at the start this proves the theorem. $\square$
 
-**Reproduction.** In the directory of each linked script use Python with assertions enabled. The first two commands below are run in the rivers directory. The third is run in the comparison directory, and the fourth in the rivers directory.
+**Reproduction.** In the directory of each linked script use Python with assertions enabled. Run the first command in the rivers directory and the second in the comparison directory. The second generates all the remaining cases, checks the scalar estimates and exact integrals of this note, and runs the two word comparisons.
 
 ```text
 python -B verify_compact_entrance.py --grid --jobs 15
-python -B verify_light_launch.py
 python -B verify_shorter_scan.py --grid --jobs 15
-python -B verify_strip_word.py --file strip_targets_16.txt --jobs 15
 ```
 
 The calculations use the word, clock and weight inequalities. The passage to every permitted start and unbounded iteration counts is in the hand arguments. The earlier ranges use the checks in their respective proofs.
