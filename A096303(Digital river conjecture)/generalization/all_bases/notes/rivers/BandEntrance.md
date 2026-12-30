@@ -1,6 +1,6 @@
 # One comparison test from $2^{18}$ to $2^{23}$
 
-**Status.** Hand proof candidate with a [finite integer and rational calculation](../comparison/BandScan.md). One calculation covers all reduced denominators in the five dyadic intervals. The last interval uses no ordered phase lists. It does not assume a separate result for the proper divisors of $b-1$.
+**Status.** Hand proof candidate with a [finite integer and rational calculation](../comparison/BandScan.md). In the last dyadic interval, [MiddleDepth](MiddleDepth.md) supplies the cases with $P\ge40$ and [LongPeriods](../comparison/LongPeriods.md) the longer periods on every proper divisor. The comparison tests below prove the rest without generating an ordered phase list in that interval.
 
 **Theorem.** For $2^{18}\le b<2^{23}$ let $m_{\rm odd}$ be the odd part of $b-1$. Fix any integer $e\ge0$. Write $T_e(x)=x+s_b(x)+e$. For nonnegative integers $x,y$ with $x+e,y+e>0$,
 $$
@@ -15,13 +15,16 @@ $$
 $$
 Here $m>1$ is odd and $\ell=\operatorname{ord}_m(2)$. A comparison applying to a given $m$ and all numerators automatically covers every lift of that denominator. Write $f_0(x)=\operatorname{avg}_i(\alpha_i-\lfloor x+\alpha_i\rfloor)$, $f_{\rm u}(x)=1/2-x$ and $d=\|f_0-f_{\rm u}\|_\infty$. We use the first velocity $G_{\rm u}=Rf_{\rm u}$ of [RotationIteration](../comparison/RotationIteration.md).
 
+For $h=22$, use the following tests only at $f=1$ and $P<40$. Sections 1–4 provide the local comparisons used by the other notes independently of this division into intervals.
+
 ## 1. What all the tests prove
 
 Use the exact peak and speed thresholds $c_i,g_i$ on the minimal rotation orbits, $c=\min c_i$ and $g_*=\min g_i$. Denote by $N$ the number of consecutive failed tests to exclude in [CircularReturns, (2)](CircularReturns.md). Take
 $$
- N=\min\left(G,\left\lceil1.5(h+1)^2+22(h+1)\right\rceil\right),
+ R=h+1,\quad K=\lfloor R/2\rfloor-1,\qquad
+ N=\min\{G,N_0\},\qquad N_0=KR-K(K+1)/2+11R,
 $$
-where $G$ is the largest divisor of $\ell$ supported on primes dividing $b$. We have $b-1>60(h+1)^2$.
+where $G$ is the largest divisor of $\ell$ supported on primes dividing $b$. We have $b-1>60(h+1)^2$. The bound uses Section 6 of CircularReturns. It increases with $R$, which can exceed $\lceil\log_2(b-1)\rceil$ by one.
 
 In [DigitProfile](../comparison/DigitProfile.md) normally use three fractional parts. Denote the final return cost, rounded height, launch reduction and total transfer tolerance by $a,w,\tau,\eta$. The three-digit direct test has height $b^4$. Both the four-digit direct test and the test that first takes a velocity have height $b^5$. In every case the clock is one power below the height. Set
 $$
@@ -43,7 +46,7 @@ $$
                        \quad\text{in increasing order of }h.
  \end{aligned}                                                       \tag{2}
 $$
-In each case take $j=\lfloor\sqrt q/2+q/160\rfloor$ and $N_0=\lceil1.5(h+1)^2+22(h+1)\rceil$. The fraction in (3) of AutomaticWeight exceeds the stated $\sigma$ in all fifteen tests. Put $V(t)=\max(W+t,\sigma q/b)$. Require
+In each case take $j=\lfloor\sqrt q/2+q/160\rfloor$ and $N_0$ as above. The fraction in (3) of AutomaticWeight exceeds the stated $\sigma$ in all fifteen tests. Put $V(t)=\max(W+t,\sigma q/b)$. Require
 $$
     17V(t)\le\sigma,\quad
     \log(1+bV(t)/\sigma)\le12.92,\quad
@@ -81,7 +84,7 @@ $$
 $$
 Use $L(t)=7/16-d-\omega-.0033$. In either case the fixed and rate terms are at most $.003$ each. The path estimates are detailed in [BandScan](../comparison/BandScan.md). The proof of PathBounds uses only $b\ge2^{18}$ in the numerical inequalities, so the same estimate for $g_*$ applies. The contraction factors use the velocity cells of ThreeLevels.
 
-The [scalar checker](../comparison/verify_interval_band.py) verifies (3) with the first weight in (2), $N$ replaced by $N_0$ and the extreme prices above. For each field and factor use the endpoints of the discrepancy interval, $1/b$ at $1/(2B)$ and $1/B$, and both ends of $t$. This suffices by joint convexity of $V\log(1+V/(\sigma x))$ in $V,x$, $x=1/b$, as in [RunSpacing](../comparison/RunSpacing.md). The upper bound on the logarithm is equivalent to a linear bound on $V/x$ after clearing the denominator. The smallest verified speed margin after division by $\sigma$ exceeds $.00176$.
+The [scalar checker](../comparison/verify_interval_band.py) verifies (3) with the first weight in (2), $N$ replaced by $N_0$ and the extreme prices above. For each field and factor use the endpoints of the discrepancy interval, $1/b$ at $1/(2B)$ and $1/B$, and both ends of $t$. This suffices by joint convexity of $V\log(1+V/(\sigma x))$ in $V,x$, $x=1/b$, as in [RunSpacing](../comparison/RunSpacing.md). The upper bound on the logarithm is equivalent to a linear bound on $V/x$ after clearing the denominator. The smallest verified speed margin after division by $\sigma$ exceeds $.00325$.
 
 ### Full periods
 
@@ -188,7 +191,7 @@ The same two radii as in Section 4 of that note give (6). For both uses of the d
 
 ### Resolving the remaining upper pairs
 
-In $2^{22}\le b<2^{23}$ the [joint spectrum](../comparison/JointBand.md) supplies (6) and (1) for every pair of a radix and a reduced denominator still needing a proof. It uses the same two-hit launch of Section 4 with $k=3$, and tests (3) with the last weight in (2). Thus the following transfer also applies to those pairs.
+For the remaining full denominators at $2^{22}\le b<2^{23}$ the [joint spectrum](../comparison/JointBand.md) supplies (6) and (1) for every pair of a radix and a reduced denominator still needing a proof. It uses the same two-hit launch of Section 4 with $k=3$, and tests (3) with the last weight in (2). Thus the following transfer also applies to those pairs.
 
 ## 4. Two observations that reduce the transfer error
 

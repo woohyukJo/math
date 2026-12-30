@@ -2,13 +2,15 @@
 
 **Status.** Hand proof candidate with a [fixed integer and rational calculation](verify_long_periods.py). No radix, phase denominator, cycle or starting point is enumerated.
 
-**Theorem.** Let $2^{23}\le b<2^{27}$ and let $\ell>b/40$ be the length of a nonzero doubling cycle modulo the odd part of $b-1$. At every fixed integer drift $e\ge0$, two nonnegative starts with $x+e,y+e$ on that cycle meet under $n\mapsto n+s_b(n)+e$, allowing unequal iteration counts.
+**Theorem.** Let $2^{22}\le b<2^{27}$ and let $\ell>b/40$ be the length of a nonzero doubling cycle modulo the odd part of $b-1$. Let $m$ be the reduced denominator of that cycle and $f=(b-1)/m$. Suppose $bf\ge2^{23}$. At every fixed integer drift $e\ge0$, two nonnegative starts with $x+e,y+e$ on that cycle meet under $n\mapsto n+s_b(n)+e$, allowing unequal iteration counts.
 
-This supplies the long periods in [MiddleDepth](../rivers/MiddleDepth.md). The height is $b^5$, the clock length is $b^4$ and three fractional parts remain after the first velocity. The main estimate has two primitives. The first removes the high temporal frequencies at the **two ends** of a moving integral. The second removes the error in the mean on arcs with nonzero speed. A single bound on characters of projected doubling cycles then suffices throughout.
+This supplies the denominator-independent estimate for long periods in [MiddleDepth](../rivers/MiddleDepth.md). The height is $b^5$, the clock length is $b^4$ and three fractional parts remain after the first velocity. The main estimate has two primitives. The first removes the high temporal frequencies at the **two ends** of a moving integral. The second removes the error in the mean on arcs with nonzero speed. A single bound on characters of projected doubling cycles then suffices throughout.
 
 ## 1. The first velocity
 
-Put $B=2^{23}$, $E=\sqrt b$, $P=b/\ell$ and $p=\lfloor P\rfloor$. The negative stable lift has phases $\alpha_i=\{2^ia/m\}$ with $(a,m)=1$, $m>1$ odd, $m\mid b-1$ and $\ell=\operatorname{ord}_m(2)$. Thus $1<P<40$. We use the lower and upper inequalities of [ClockMatching, (1)](ClockMatching.md), with arbitrary initial phase and height and with the step bound there. A nonincreasing right-continuous velocity $F$ at price $\eta_2$ will mean that for every $n\ge1$ and $|A|\le3.06$,
+Put $B=2^{23}$, $P=b/\ell$ and $p=\lfloor P\rfloor$. The negative stable lift has phases $\alpha_i=\{2^ia/m\}$ with $(a,m)=1$, $m>1$ odd, $m\mid b-1$ and $\ell=\operatorname{ord}_m(2)$. Put $\nu=1$ for $b\ge B$ and $\nu=2$ below $B$, $B_\nu=B/\nu$, $E=\sqrt{\nu b}$. Then $f\ge\nu$, $m<b/\nu$, $\nu<P<40$ and $E\ge\sqrt B>2896$. This is why the same fixed frequency calculation works at the smaller bases on every proper divisor of $b-1$.
+
+We use the lower and upper inequalities of [ClockMatching, (1)](ClockMatching.md), with arbitrary initial phase and height and with the step bound there. A nonincreasing right-continuous velocity $F$ at price $\eta_2$ will mean that for every $n\ge1$ and $|A|\le3.06$,
 $$
  \begin{aligned}
   A_i\le A-\eta_2 &\quad\Longrightarrow\quad X_{nb}-X_0\ge nF(A)-C_0,\\
@@ -50,17 +52,17 @@ Indeed use (2) at the two displayed arguments. This works on a neighborhood of $
 
 ### A speed bound
 
-Let $f_0(z)=\operatorname{avg}_i(\alpha_i-\lfloor z+\alpha_i\rfloor)$ and $\lambda=\min_z\operatorname{avg}_i\{z-\alpha_i\}$. By [CosetEnergy, (3)](CosetEnergy.md) with $h=2896/p$,
+Let $f_0(z)=\operatorname{avg}_i(\alpha_i-\lfloor z+\alpha_i\rfloor)$ and $\lambda=\min_z\operatorname{avg}_i\{z-\alpha_i\}$. Put $p'=p+1-\nu\ge1$. By [CosetEnergy, (3)](CosetEnergy.md) with $h=2896/p'$,
 $$
       \lambda\ge\tfrac12-\|f_0-f_{\rm u}\|_\infty
         \ge\tfrac12-M,\qquad
-      M=\frac{2(p+1)}B+\frac p{2896\pi}\big(\log(2896/p)+1.82\big).
+      M=\frac{2(p+1)}{B_\nu}+\frac {p'}{2896\pi}\big(\log(2896/p')+1.82\big).
 $$
-Here $(P-1)/E\le p/2896$. Use [PrimitiveReward, (2)](PrimitiveReward.md) at $h=1/350$, $u=1/1500$, $t_0=1/6000$. In its upper bounds $U,V,V_2$ substitute $P=p$, $b=B$, $\sqrt b=2896$ (separate lower bounds). Then $V<1$. Put
+Indeed $(1-\ell/\varphi(m))\sqrt m/\ell\le(P-\nu)/E\le p'/2896$. Use [PrimitiveReward, (2)](PrimitiveReward.md) at $h=1/350$, $u=1/1500$, $t_0=1/6000$. Use $p$ in place of $P$ and bound $b/(b-1)$ by $B_\nu/(B_\nu-1)$. The proof there bounds the time coefficients by $\sqrt m/b\le1/E$ after the period normalization, and the mesh mean square by $m/(12b^2)\le1/(12B)$. Use $1/2896$ and $1/(12B)$ respectively. Then $V<1$. Put
 $$
  Z=\left(\frac12+\frac V{3(1-V)}\right)V_2,\qquad
- X_0=2U+Z/p,\qquad e_0=X_0+(10+\log B)/B,
- \qquad \beta=M+h+Z+\frac B{B-1}X_0+\frac{e_0}{1-e_0}.
+ X_0=2U+Z/p,\qquad e_0=X_0+(10+\log B_\nu)/B_\nu,
+ \qquad \beta=M+h+Z+\frac {B_\nu}{B_\nu-1}X_0+\frac{e_0}{1-e_0}.
 $$
 That proof with $X=bX_0$ gives $g_*/b>1/2-\beta$ for the least first coefficient of speed $b$. Indeed $\beta<.05$ ensures positivity of the trial parameter.
 
@@ -85,16 +87,16 @@ Apply [BandEntrance, Sections 3–4](../rivers/BandEntrance.md) with $k=3$. Its 
 $$
  (u_2,u_3,u_*,N_0)=
  \begin{cases}
-   (163,801,1438,1392)&B\le b<2B,\\
-   (163,1007,1850,1700)&2B\le b<16B .
+   (163,737,1310,543)&B/2\le b<B,\\
+   (163,1007,1850,543)&B\le b<16B .
  \end{cases}
 $$
-The lower cost after all reductions exceeds $-.005$ since $q_0-(u_2+u_3+u_*+52)/b>-.005$. The upper cost is below $.053$. The inverse-time and straight upper estimates apply by $.5+.053+d+x<.85$. The geometric speed bound including the clock multiplier is at most $3.61$ by $(3.553+\delta+x)B/(B-1)<3.61$. In (10) of BandEntrance take
+The lower cost after all reductions exceeds $-.005$ since $q_0-(u_2+u_3+u_*+52)/b>-.005$. The upper cost is below $.053$. The inverse-time and straight upper estimates apply by $.5+.053+d+x<.85$. The geometric speed bound including the clock multiplier is at most $3.61$ by $(3.553+\delta+x)B_\nu/(B_\nu-1)<3.61$. In (10) of BandEntrance take
 $$
-           h_*=2.75/E,\qquad c_*=1.82,\qquad
-                         \eta=\eta_2+5.5/E+310/b .                 \tag{4}
+           h_*=2.75/\sqrt b,\qquad c_*=1.82,\qquad
+                         \eta=\eta_2+5.5/\sqrt b+310/b .                 \tag{4}
 $$
-Indeed $bh_*/3.61>350$, so [ReflectedWindows, (3)](../comparison/ReflectedWindows.md) gives the rate coefficient $3.61\cdot350/697<1.82$. With $D_*=18+7C_0<26$ the rate is bounded by $1.82C_0/(2.75E)+52/b$. The clock and height shifts are below $.003$ and $.001$. Thus $3.053+.003+3/b<3.06$ suffices at a mismatch in (1), and $2.75+4(1.82)C_0B/(2.75(B-1))<5.5$ gives (4). The fixed numerator is at most $2+(4\cdot52+99)B/(B-1)<310$. We have $\eta<.020$, $\bar p_2+\eta+20/b<.179$. The linear bounds on $G$ from [LayeredProfile, (2)](LayeredProfile.md), displaced by at most $x$, give the same omitted-block charge $2.25-I/3$.
+Indeed $bh_*/3.61>350$, so [ReflectedWindows, (3)](../comparison/ReflectedWindows.md) gives the rate coefficient $3.61\cdot350/697<1.82$. With $D_*=18+7C_0<26$ the rate is bounded by $1.82C_0/(2.75\sqrt b)+52/b$. The clock and height shifts are below $.003$ and $.001$. Thus $3.053+.003+3/b<3.06$ suffices at a mismatch in (1), and $2.75+4(1.82)C_0B_\nu/(2.75(B_\nu-1))<5.5$ gives (4). The fixed numerator is at most $2+(4\cdot52+99)B_\nu/(B_\nu-1)<310$. We have $\eta<.020$, $\bar p_2+\eta+20/b<.179$. The linear bounds on $G$ from [LayeredProfile, (2)](LayeredProfile.md), displaced by at most $x$, give the same omitted-block charge $2.25-I/3$.
 
 ### Width
 
@@ -104,18 +106,19 @@ $$
  G_*=\tfrac12-\beta+q_0-\eta-(u_2+u_3+u_*+120)/b,\qquad
                  \nu=52/3,\qquad t_*=.0036 .                      \tag{5}
 $$
-The bounds on $C,c,g_i$ there follow by the same early exit, finite peak and [FastLines](FastLines.md) estimates. Use [AutomaticWeight](../rivers/AutomaticWeight.md) at $q=278528$, $j=\lfloor\sqrt q/2+q/160\rfloor$, auxiliary scalar 17 and $N_0\le1700$. Its fraction exceeds $\sigma=.970$. With $n=\max(q,b(W+t)/\sigma)$ we need
+The bounds on $C,c,g_i$ follow by the same early exit, finite peak and [FastLines](FastLines.md) estimates. Use [AutomaticWeight](../rivers/AutomaticWeight.md) at $q=278528/\nu$, $j=\lfloor\sqrt q/2+q/160\rfloor$ and $\sigma=.970$. For $\nu=1$ the fraction exceeds $\sigma$ with auxiliary scalar 17 and $N_0$ enlarged to 1700. For $\nu=2$ take the auxiliary scalar 14 and the actual length bound 428 from [CircularReturns](../rivers/CircularReturns.md). The fraction is the third one of BandEntrance at exponent 22. Retaining 543 in (5) weakens only the estimate of the total width. With $n=\max(q,b(W+t)/\sigma)$ we need
 $$
                  n/b<1/20,\qquad
                  (n/b)\log(1+n)<G_*+\nu t .                         \tag{6}
 $$
-The other size bounds hold at $n/b=1/20$ since $b\le16B$.
+The other size bounds hold for $\nu=1$ at $n/b=1/20$ since $b\le16B$. For $\nu=2$ also check $17n\le b$ and $\log(1+n)<12.92$ as in BandEntrance.
 
-For each $p$ check $\eta_s-x$ on $[B,16B]$. For $p\ge33$ also set
+In each range $[B_\nu,B']$ of the launch calculation, check $\eta_s-x$ throughout. For $p\ge33$ also set
 $$
-       r=\left\lceil\frac{K}{1/(2p)-\alpha-240/B}\right\rceil .
+       r=\left\lceil\frac{K}{1/(2p)-\alpha-240/B_\nu}\right\rceil,\qquad
+       b_*=\min(B',\lceil r^2/\nu\rceil).
 $$
-Bound the minimum in (3) by $\eta_m$ on $[B,r^2]$ and by $\eta_s$ on $[r^2,16B]$. Each tested price has nonnegative coefficients of $1,1/\sqrt b,1/b$. Intersect these intervals with the two launch ranges, including endpoints for upper bounds. At $t=0,t_*$ and both endpoints in $b$ the [rational checks](verify_long_periods.py) give (6) with margin greater than $.000757$ in the logarithmic test. This suffices by monotonicity for the size test and convexity in $t$ and $\log b$ as in MiddleDepth, Section 3. For the latter, $b(W+t)>2534$ on these intervals. This proves the theorem from (2) by [EntranceChain, Section 5](../rivers/EntranceChain.md).
+Bound the minimum in (3) by $\eta_m$ through $b_*$ and by $\eta_s$ from $b_*$ if $b_*<B'$. Each tested price has nonnegative coefficients of $1,1/\sqrt b,1/b$. At $t=0,t_*$ and both endpoints in $b$ of each resulting interval the [rational checks](verify_long_periods.py) give (6) with margin greater than $.001407$ for $\nu=1$ and $.000801$ for $\nu=2$. This suffices by monotonicity for the size tests and convexity in $t$ and $\log b$ as in MiddleDepth, Section 3. For the latter, $b(W+t)>2534$ on these intervals. This proves the theorem from (2) by [EntranceChain, Section 5](../rivers/EntranceChain.md).
 
 ## 3. Projecting the frequencies
 
@@ -182,21 +185,21 @@ $$
                      \max_{j\ {\rm odd},\,1\le j<120}
                                   j\sum_{j\mid k} w_k}.
 $$
-Here $w$ is a fresh list of test weights. Set $\Delta=2(p+1)/b$. The following upper bounds suffice with $s_k=2B_k$, $a_k=B_k/(\pi k)$ and $h'_k=h_k/(2\pi k)$:
+Here $w$ is a fresh list of test weights. Recall $p'=p+1-\nu$. Set $\Delta=2(p+1)/b$. The following upper bounds suffice with $s_k=2B_k$, $a_k=B_k/(\pi k)$ and $h'_k=h_k/(2\pi k)$:
 $$
  \begin{aligned}
  \|\widetilde f-f_{\rm u}\|_\infty
-    &\le d=\frac pE \mathcal L(a)+1.8\Delta,\\
+    &\le d=\frac{p'}E \mathcal L(a)+1.8\Delta,\\
  \|1+\widetilde f'\|_\infty
-    &\le d_s=\frac pE \mathcal L(s)+250\Delta,\\
+    &\le d_s=\frac{p'}E \mathcal L(s)+250\Delta,\\
  \|1+\widetilde f'\|_2
-    &\le\epsilon=\frac pE\left(\frac12\sum_k(s_k^*)^2\right)^{1/2}
+    &\le\epsilon=\frac{p'}E\left(\frac12\sum_k(s_k^*)^2\right)^{1/2}
                    +250\Delta,\\
- E\|H_0\|_\infty&\le U=p Q(h,w)+E\Delta \mathcal L(h),\\
- E\|\mathcal H\|_\infty&\le V=p Q(h',h')+E\Delta \mathcal L(h').
+ E\|H_0\|_\infty&\le U=p' Q(h,w)+E\Delta \mathcal L(h),\\
+ E\|\mathcal H\|_\infty&\le V=p' Q(h',h')+E\Delta \mathcal L(h').
  \end{aligned}                                                       \tag{9}
 $$
-Subtract the transform on all units from $T_0(k)$. The difference has the bounds in [CosetEnergy, (1)–(2)](CosetEnergy.md) with factor $(1-\ell/\varphi(m))\sqrt m/\ell\le(P-1)/E$. Apply partial summation with decreasing envelopes for the first two inequalities, and Parseval followed by partial summation with the squared envelope for the third. For the last two use Cauchy–Schwarz with the test weights, then the divisor maximum of CosetEnergy, (1). The removed unit term contributes at most $\Delta$ times the envelope sum by the Ramanujan sum bound of PhaseEnergy, since $2^{\omega(m)}/\varphi(m)\le2P/b$. We have $\mathcal L(a)<1.8$, $\mathcal L(s)<250$. In the computation replace $1/E$ by $1/2896$, $\Delta$ by $2(p+1)/B$ and $E\Delta$ by $2(p+1)/2896$, rounding up further as in Section 6. We keep the same names for these uniform bounds. In particular $d\le.01766$, $d_s\le.9824$, so the field is decreasing.
+Subtract the transform on all units from $T_0(k)$. The difference has the bounds in [CosetEnergy, (1)–(2)](CosetEnergy.md) with factor $(1-\ell/\varphi(m))\sqrt m/\ell\le(P-\nu)/E$. Apply partial summation with decreasing envelopes for the first two inequalities, and Parseval followed by partial summation with the squared envelope for the third. For the last two use Cauchy–Schwarz with the test weights, then the divisor maximum of CosetEnergy, (1). The removed unit term contributes at most $\Delta$ times the envelope sum by the Ramanujan sum bound of PhaseEnergy, since $2^{\omega(m)}/\varphi(m)\le2P/b$. We have $\mathcal L(a)<1.8$, $\mathcal L(s)<250$. In the computation replace $1/E$ by $1/2896$, $\Delta$ by $2\nu(p+1)/B$ and $E\Delta$ by $2\nu(p+1)/2896$, rounding up further as in Section 6. At $p\ge2$ the driver checks that the rounded bounds at $\nu=1$ also hold for $\nu=2$. The decrease from $p$ to $p-1$ in the first term pays for doubling the unit contribution. We keep the same names for these uniform bounds. In particular $d\le.01766$, $d_s\le.9824$, so the field is decreasing.
 
 ### A single primitive for the zero time frequency
 
@@ -227,7 +230,7 @@ Indeed the residual in (10) is bounded in scaled units by $R_0(x)+D_0(x)|1-a_0(\
 
 Use the unwrapped argument of [JumpSpectrum, Section 1](JumpSpectrum.md) for the reference with field $\widetilde f$ at $|A|\le3.07$. The slope satisfies $|u|\le1+|A+1/2|+d<4.65$. On the adverse strip, first compare the step arguments by monotonicity of the original floor rules. Apply the one-sided polynomials with the angular cost $1/240$ and integrate directly in time as in TemporalPrimitive. Restore the integer floors by translation. The step correction costs $12/b$ per time and $20/b$ in angle. The bounds in Sections 3–4 apply at every constant angular shift of the reference, without any time-centering charge.
 
-Integrate the resulting four kernel bounds as in [CoherentSpectrum, Sections 2–4](CoherentSpectrum.md), with all errors in units of $1/E$. In detail use $\epsilon$ of (9) for the derivative error, add $12/2896$ to the scaled rate, and retain the harmless $.001$ extra endpoint allowance of that calculation. With angular surplus parameter $\tau$ at shift $\tau/E$, let the resulting bound on an interval of duration $T'$ with $n'$ interior clock seams be $RT'+Sn'+J$, after accounting for the surplus. In addition, (5) of TemporalPrimitive costs $7/(24\cdot680)$ once in the original units. Either of the following scaled charges suffices:
+Integrate the resulting four kernel bounds as in [CoherentSpectrum, Sections 2–4](CoherentSpectrum.md), with all errors in units of $1/E$. In detail use $\epsilon$ of (9) for the derivative error, add $24/2896\ge12E/b$ to the scaled rate, and retain the harmless $.001$ extra endpoint allowance of that calculation. With angular surplus parameter $\tau$ at shift $\tau/E$, let the resulting bound on an interval of duration $T'$ with $n'$ interior clock seams be $RT'+Sn'+J$, after accounting for the surplus. In addition, (5) of TemporalPrimitive costs $7/(24\cdot680)$ once in the original units. Either of the following scaled charges suffices:
 $$
            2R+S+J+\tau,\qquad q(R+S)+J+S\quad(\tau=0).            \tag{12}
 $$
@@ -236,7 +239,7 @@ The first choice uses the shifted clock at $(R+S)/E$ after trimming the partial 
 Section 6 gives a choice with charge at most $K$ on every needed cost cell. The angular cost and endpoint cost, the charge in (12) divided by $E$, and $260/b$ for the step and strip allowances give exactly (2). Indeed the partial mismatch loss is at most $100/b$ as in [JumpSpectrum, Section 4](JumpSpectrum.md), and the bottom of the strip is $20/b$. The height ceiling is below
 $$
                     \frac7{24\cdot680}+\frac{37}{2896}
-                              +\frac{250}B<.014 .
+                              +\frac{250}{B_\nu}<.014 .
 $$
 The full-period comparison of [ShiftedSeams, (1)](ShiftedSeams.md) thus gives displacement allowance $1.014<C_0$. This proves the spectral input to Section 1.
 
@@ -282,4 +285,4 @@ Use closed cost cells of length $.05$ from $-3.07$ to $3.07$, clipping the last 
 
 The integer bounds of PhaseGrid still apply. In particular the raw detuning is below $1300DL$, $D\le128$, $L\le48$, and $3\cdot2000000\cdot270000^2<2^{63}$ covers the linear part of the multiplier. Each column sum over both signs is below $2^{28}$ at scale $2^{25}$. The rounded ratio multiplier is below 11 because $r/\sqrt{g(j,r)}\le\sqrt{119}$ before rounding. The product before dividing by $300000$ is bounded by $680\cdot2^{28}\cdot11\cdot300000<2^{64}$. At each odd part $j$ there are at most $n/r$ terms. Use its own column bound $3\cdot2^{25}\sum_{o(k)=j,k>0}w_k$ plus the number of its signed indices for rounding. These bounds sum to less than $2^{28}$. Since the rounded ratio multiplier is at most $r$, the sum after maximization is at most $n(2^{28}+1000)$ including roundings. With $n(a+1)/L<765$ the next upward rounding fits below $2^{42}$. Multiplication by a million is safe. The code checks the 32-bit output conversions and the defining integer inequalities for each square root after a floating-point suggestion.
 
-Of the 39 comparisons the smallest slack in (12) is $.038109$ on $32\le P<33$, where the largest charge is $30.801891$ against $K=30.84$. The smallest slack in (6) occurs at $p=25$. This finishes the calculation. $\square$
+Of the 39 comparisons the smallest slack in (12) is $.029821$ on $32\le P<33$, where the largest charge is $30.810179$ against $K=30.84$. The smallest slack in (6) occurs at $p=33$ for $\nu=1$ and $p=32$ for $\nu=2$. This finishes the calculation. $\square$

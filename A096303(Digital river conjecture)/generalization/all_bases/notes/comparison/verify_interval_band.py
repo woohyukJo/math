@@ -1,9 +1,9 @@
-"""Uniform entrance and ordered phase tests for 2**18 <= b < 2**23.
+"""Unified finite tests for 2**18 <= b < 2**27.
 
 The plain command checks the scalar estimates. --counts tests which
 denominators are covered before constructing phase sequences. --grid
-also generates and checks the remaining orbits. --upper proves the interval
-[2**22,2**23) separately without constructing ordered phase lists.
+also generates and checks the remaining orbits and runs the fixed grids.
+--upper proves [2**22,2**27) alone without constructing ordered phase lists.
 """
 import argparse
 from collections import Counter
@@ -24,6 +24,9 @@ from verify_crossing_potential import log_bounds
 from verify_run_spacing import test as spacing, RADII
 from verify_poisson_bound import check as poisson
 from verify_slow_digits import check as slow_digits
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"rivers"))
+from verify_spacing_bounds import short_bound
 from verify_digit_profile import first_hits, activation
 
 ROOT = 2**18
@@ -55,7 +58,7 @@ def price(e,small,wide=False):
         sig=Q((930,945,956,964,970)[e-18],1000)
     j=(isqrt(6400*q)+q)//160
     assert 5<=j<=q//20
-    n=(3*(e+1)**2+1)//2+22*(e+1)
+    n=short_bound(e+1)
     H=sum(Q(1,i) for i in range(1,j+1))
     a=1+logq(j)[0]+Q(".98")/q-Q(j,q)*(4+logq(Q(q,j))[1])
     assert sig<1-Q(2,q) and sig<(Q(".38")-Q(10,q))*(1+H)/Q("1.388")-Q(2*j,q)
@@ -140,14 +143,13 @@ def payload():
     return (" ".join(map(str,result))+"\n").encode("ascii")
 
 def scalar():
-    sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"rivers"))
     from verify_three_levels import inverse
 
     inverse()
     spacing()
     poisson()
     slow_digits()
-    assert 23**2*60 < ROOT-1 and (3*23**2+1)//2+22*23==1300
+    assert 23**2*60 < ROOT-1 and short_bound(23)==428
     assert Q(".05")*46 < 3
     assert Q("2.35")+Q("1.05")/192 < Q("2.36")
     assert Q(1,6)+Q("2.36")/192+Q(80,ROOT)<Q(".18")
@@ -254,7 +256,7 @@ def relative(paths,cases,raw=None,options=()):
     return rest,counts
 
 
-def primary(raw,idx,count_only):
+def primary(raw,idx,count_only,upper_only=False):
     upper=[]
     high=None
     records=[]
@@ -267,7 +269,7 @@ def primary(raw,idx,count_only):
         if label==b"T":
             m,b,l=a
             assert m//PART==idx and m%2 and 119<m<b and TAIL<=b<END
-            assert (b-1)%m==0 and (b-1)//m<=6 and 5*l<=b<36*l
+            assert m+1==b and 5*l<=b<36*l
             upper.append((m,b,l))
         elif label==b"High":
             assert len(a)==6 and min(a)>=0 and high is None
@@ -299,9 +301,9 @@ def primary(raw,idx,count_only):
             raise AssertionError(line[:100])
     assert len(rows)==7 and part==idx
     lo,hi=idx*PART,(idx+1)*PART
-    expected=sum((END-2)//m-(TAIL-2)//m for m in range(max(lo+1,3),hi,2))
+    expected=len(range(max(lo+1,TAIL-1),min(hi,END-1),2))
     assert sum(high)==expected and high[5]==len(upper) and len(upper)==len(set(upper))
-    expected_low=PART//2-(idx in (0,TAIL//PART-1)) if lo<TAIL else 0
+    expected_low=PART//2-(idx in (0,TAIL//PART-1)) if lo<TAIL and not upper_only else 0
     assert sum(r[0] for r in rows)==expected_low
     assert rows[5][4]==len(failures) and rows[6][4]==len(records)
     return rows,records,failures,high,upper
@@ -340,10 +342,11 @@ def run(scan,paths,jobs,count_only,save,upper_only=False):
     if save:
         save.mkdir(parents=True,exist_ok=False)
     def job(i):
-        raw=subprocess.check_output([scan,str(i),"2" if count_only else "1"],input=data)
+        mode="3" if upper_only else "2" if count_only else "1"
+        raw=subprocess.check_output([scan,str(i),mode],input=data)
         if save:
             (save/f"m{i:03}.txt").write_bytes(raw)
-        rows,records,failures,high,upper=primary(raw,i,count_only)
+        rows,records,failures,high,upper=primary(raw,i,count_only,upper_only)
         second=batch(paths,records) if records else b""
         if records and save:
             (save/f"r{i:03}.txt").write_bytes(second)
@@ -353,31 +356,33 @@ def run(scan,paths,jobs,count_only,save,upper_only=False):
     parts=END//PART
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         # Interleave high and low moduli to spread out the time costs.
-        work=[pool.submit(job,(i*193)%parts) for i in range(parts)]
+        indices=[(i*193)%parts for i in range(parts)]
+        if upper_only:
+            indices=[i for i in indices if i>=TAIL//PART-1]
+        work=[pool.submit(job,i) for i in indices]
         for i,fut in enumerate(as_completed(work),1):
             results.append(fut.result())
-            if i%16==0:
-                print(i,"of",parts,"parts complete",flush=True)
-    assert len(results)==parts and gcd(193,parts)==1
+            if i%16==0 or i==len(indices):
+                print(i,"of",len(indices),"parts complete",flush=True)
+    assert len(results)==len(indices) and gcd(193,parts)==1
     aggregate=[]
     for j in range(7):
         row=tuple(sum(r[0][j][i] for r in results) for i in range(5))
         peak=max(r[0][j][5] for r in results)
-        print("Lower class",j+1,row,"peak",peak,flush=True)
+        if not upper_only:
+            print("Lower class",j+1,row,"peak",peak,flush=True)
         aggregate.append(row)
-    assert sum(r[0] for r in aggregate)==TAIL//2-2
+    assert sum(r[0] for r in aggregate)==(0 if upper_only else TAIL//2-2)
     total=tuple(sum(r[4][i] for r in results) for i in range(6))
     upper=sorted(case for row in results for case in row[5])
     assert len(upper)==total[5]
-    print("Upper pairs",sum(total),total,flush=True)
+    assert sum(total)==TAIL//2 and total[0]==0
+    print("Full denominators",sum(total),"long periods",sum(total)-total[4],total,flush=True)
+    if upper_only:
+        return upper
     title="Projected lower histogram visits" if count_only else "Lower histogram visits"
     print(title,aggregate[5][3],"ordered visits",aggregate[6][3],
           "active phase representatives",aggregate[5][2]+aggregate[6][2],flush=True)
-    if upper_only:
-        from verify_joint_band import run as joint
-        joint(upper,jobs)
-        print("All upper pairs passed without phase lists.",flush=True)
-        return
     if count_only:
         print("Coverage count only. No ordered path or histogram was tested.")
         return
@@ -394,9 +399,7 @@ def run(scan,paths,jobs,count_only,save,upper_only=False):
     assert not failed,failed[:10]
     assert sum(counts.values())==aggregate[6][-1]
     print("All lower orbits passed.",flush=True)
-    from verify_joint_band import run as joint
-    joint(upper,jobs)
-    print("Every remaining orbit passed.",flush=True)
+    return upper
 
 
 def main():
@@ -426,7 +429,16 @@ def main():
         if args.audit or args.grid:
             audit(exe,path)
         if args.counts or args.upper or args.grid:
-            run(exe,path,args.jobs,args.counts or args.upper,args.save,args.upper)
+            upper=run(exe,path,args.jobs,args.counts or args.upper,args.save,args.upper)
+        if args.grid or args.upper:
+            from verify_joint_band import run as joint
+            from verify_middle_depth import check as middle
+            from verify_long_periods import scalar as bounds, grid as projection
+            joint(upper,args.jobs)
+            middle()
+            bounds()
+            projection(compiler("long_periods"),args.jobs)
+            print("All upper cases passed without ordered phase lists.",flush=True)
 
 
 if __name__=="__main__":

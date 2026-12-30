@@ -17,12 +17,13 @@ from tempfile import TemporaryDirectory
 from verify_phase_energy import (B, STAT, TOP, PI, S, build, ceil_cost,
                                  upper, root_up, weights, polys, tails,
                                  estimate, motions, log_bounds)
-from verify_interval_band import launch
+from verify_interval_band import launch, price
 from verify_coherent_spectrum import phi
 from verify_jump_spectrum import durations
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"rivers"))
 from verify_middle_depth import fraction
+from verify_spacing_bounds import short_bound
 
 END = 16*B
 ROOT = isqrt(B)
@@ -146,26 +147,36 @@ def costs(p):
     rms = upper(r*gamma+250*delta, 10**4)
     u = upper(a*p+b*Q(2*h, ROOT))
     v = upper(c*p+d*Q(2*h, ROOT))
+    if p >= 2:
+        # At b>=B/2 with cofactor >=2 we may use E=sqrt(2b).
+        # The deleted principal character saves one more unit.
+        x = Q(p-1, ROOT)
+        assert m*x+Q("3.6")*delta <= amp
+        assert s*x+500*delta <= slope and r*x+500*delta <= rms
+        assert a*(p-1)+b*Q(4*h, ROOT) <= u
+        assert c*(p-1)+d*Q(4*h, ROOT) <= v
     d0, d1, j0, j1 = tail_bounds()
     assert amp < Q(".018") and slope < 1
     return amp, slope, rms, u, v, upper(d0+d1*h), upper(j0+j1*h)
 
 
-def fast(p):
+def fast(p, factor):
     """PrimitiveReward (2) and the unmodified full mean."""
+    low = B//factor
     def lw(a):
         return Q("1.5")+max(0, log_bounds(1/(PI*a))[1])
 
     h, x, y = Q(1, 350), Q(1, 1500), Q(1, 6000)
     u = x/3+lw(h)*lw(p*x)/(PI**2*ROOT)
-    v = Q(B, B-1)*(1/h-1)*(2*y/3+lw(p*y)/(PI*ROOT))
+    v = Q(low, low-1)*(1/h-1)*(2*y/3+lw(p*y)/(PI*ROOT))
     assert v < 1
-    z = (Q(".5")+v/(3*(1-v)))*(Q(B, B-1)*(1/h-1))**2/(12*B)
+    z = (Q(".5")+v/(3*(1-v)))*(Q(low, low-1)*(1/h-1))**2/(12*B)
     loss = 2*u+z/p
-    e = loss+(10+log_bounds(Q(B))[1])/B
-    assert e < 1 and 1/(30*Q(ROOT, p)**2) < Q(".01")
-    orig = Q(2*(p+1), B)+Q(p, ROOT)*(log_bounds(Q(ROOT, p))[1]+Q("1.82"))/PI
-    fee = h+z+Q(B, B-1)*loss+e/(1-e)
+    e = loss+(10+log_bounds(Q(low))[1])/low
+    adj = p+1-factor
+    assert e < 1 and 1/(30*Q(ROOT, adj)**2) < Q(".01")
+    orig = Q(2*(p+1), low)+Q(adj, ROOT)*(log_bounds(Q(ROOT, adj))[1]+Q("1.82"))/PI
+    fee = h+z+Q(low, low-1)*loss+e/(1-e)
     assert orig+fee < Q(".05")
     return orig+fee
 
@@ -177,10 +188,12 @@ def setup():
     assert Q(17*20, 18) > log_bounds(Q(QMIN))[1]+4
     assert log_bounds(1+Q(END, 20))[1]+1+Q(1, 17) < 17
     assert log_bounds(2534)[0] > 4
-    assert (3*24**2+1)//2+22*24 == 1392
-    assert (3*27**2+1)//2+22*27 <= 1700
-    assert launch(23, 3) == (163, 801, 1438)
-    counts = [launch(i, 3) for i in range(24, 27)]
+    assert 60*27**2 < B//2-1
+    assert max(short_bound(r) for r in range(22, 28)) == 543
+    assert price(22, False, wide=True) == (QMIN//2, SIGMA, 428)
+    assert launch(22, 3) == (163, 737, 1310)
+    low = B//2
+    counts = [launch(i, 3) for i in range(23, 27)]
     assert tuple(map(max, zip(*counts))) == (163, 1007, 1850)
     d = Q(".018")
     u, w = Q(".581")-2*d, Q(".582")+2*d
@@ -194,22 +207,23 @@ def setup():
     assert Q(".5")-d-2*SHIFT > Q(1, 3)
     assert (hi+2*SHIFT)*(1+2*d+2*SHIFT)/4 < Q(".066")
     assert Q(".031408")+d+SHIFT < Q(".053")
-    assert Q(".0163")-d-SHIFT-Q(163+1007+1850+52, B) > -Q(".005")
+    loss = max(Q(163+1007+1850+52, B), Q(163+737+1310+52, low))
+    assert Q(".0163")-d-SHIFT-loss > -Q(".005")
     # Both stages fit inside the domains used for the previous one.
     assert Q("3.07")+Q("1.5")+d < Q("4.65")
-    assert Q("3.053")+Q(".003")+Q(3, B)+SHIFT < Q("3.07")
-    assert (Q("3.553")+d+SHIFT)*B/(B-1) < Q("3.61")
+    assert Q("3.053")+Q(".003")+Q(3, low)+SHIFT < Q("3.07")
+    assert (Q("3.553")+d+SHIFT)*low/(low-1) < Q("3.61")
     assert Q("3.61")*350/697 < Q("1.82")
-    assert Q(1, DIRECT)+Q(22, B) < Q(".031")
+    assert Q(1, DIRECT)+Q(22, low) < Q(".031")
     assert 18+7*Q("1.031") < 26
     rate = Q("1.82")*Q("1.031")/Q("2.75")
-    assert Q("2.75")*ROOT > 1400
-    rx = rate/ROOT+Q(52, B)
-    assert 3*rx < Q(".003") and rx+Q(99, B) < Q(".001")
-    assert Q("2.75")+4*rate*B/(B-1) < Q("5.5")
-    assert 2+Q(B, B-1)*(4*52+99) < 310
-    assert THETA-Q(1, 240)+Q(37, ROOT)+Q(260, B) < Q(".014")
-    assert THETA+Q(37, ROOT)+Q(260, B) < Q(".018")
+    assert Q("2.75")*isqrt(low) > 1400
+    rx = rate/isqrt(low)+Q(52, low)
+    assert 3*rx < Q(".003") and rx+Q(99, low) < Q(".001")
+    assert Q("2.75")+4*rate*low/(low-1) < Q("5.5")
+    assert 2+Q(low, low-1)*(4*52+99) < 310
+    assert THETA-Q(1, 240)+Q(37, ROOT)+Q(260, low) < Q(".014")
+    assert THETA+Q(37, ROOT)+Q(260, low) < Q(".018")
     assert Q("1.8")*3*2**25+238 < 2**28
     assert 680*2**28*11*300000 < 2**64
     assert 765*(2**28+1000) < 2**42 and 2**42*S < 2**64
@@ -218,46 +232,51 @@ def setup():
     assert 822*2000000*680*48 < 2**63
 
 
-def entrance(p):
+def entrance(p, factor):
+    low = B//factor
+    high = END if factor == 1 else B
+    q = QMIN//factor
     d = costs(p)[0]
     K = limit(p)
-    fee = fast(p)
+    fee = fast(p, factor)
+    r3, tau = (1007, 1850) if factor == 1 else (737, 1310)
     shift = SHIFT if p >= DIRECT else 0
     q0 = Q(".0163")-d-shift
     assert 0 < K <= 37
-    # Test the displaced spectral price on the whole interval. When
-    # matching, the other price is bounded by two functions meeting
-    # near r^2. The two upper bounds need not agree at the cut.
-    tests = [(B, END, THETA-shift, K, 260)]
+    tests = [(low, high, THETA-shift, K, 260)]
     if shift:
-        r = -(-K//(Q(1, 2*p)-THETA-Q(240, B)))
-        assert B < r*r < END
-        tests += [(B, r*r, Q(1, 2*p), 0, 20), (r*r, END, THETA, K, 260)]
+        r = -(-K//(Q(1, 2*p)-THETA-Q(240, low)))
+        cut = min(high, (r*r+factor-1)//factor)
+        assert cut >= low
+        tests.append((low, cut, Q(1, 2*p), 0, 20))
+        if cut < high:
+            tests.append((cut, high, THETA, K, 260))
     best = Q(1)
     for left, right, alpha, beta, gamma in tests:
         assert alpha > 0
-        for a, z, n0, launch3, tau in [(B, 2*B, 1392, 801, 1438),
-                                       (2*B, END, 1700, 1007, 1850)]:
-            if z < left or a > right:
-                continue
-            for b in {max(a, left), min(z, right)}:
-                eta = alpha+(beta+Q("5.5"))/isqrt(b)+Q(gamma+310, b)
-                assert eta < Q(".020")
-                w = 2*eta+Q(tau+n0+100, b)
-                gap = Q(".5")-fee+q0-eta-Q(163+launch3+tau+120, b)
-                for t in [Q(0), Q(".0036")]:
-                    n = max(Q(QMIN), b*(w+t)/SIGMA)
-                    assert n/b < Q(1, 20)
-                    best = min(best, gap+Q(52, 3)*t-n*log_bounds(1+n)[1]/b)
+        for b in (left, right):
+            eta = alpha+Q(beta, isqrt(factor*b))+Q("5.5")/isqrt(b)+Q(gamma+310, b)
+            assert eta < Q(".020")
+            w = 2*eta+Q(tau+543+100, b)
+            gap = Q(".5")-fee+q0-eta-Q(163+r3+tau+120, b)
+            for t in [Q(0), Q(".0036")]:
+                n = max(Q(q), b*(w+t)/SIGMA)
+                assert n/b < Q(1, 20)
+                if factor == 2:
+                    assert 17*n <= b and log_bounds(1+n)[1] < Q("12.92")
+                best = min(best, gap+Q(52, 3)*t-n*log_bounds(1+n)[1]/b)
+    assert isinstance(best, Q)
     return best
 
 
 def scalar():
     setup()
-    margins = [(entrance(p), p) for p in range(1, 40)]
-    margin, p = min(margins)
-    print("Entrance margin in millionths", margin*S//1, "at", p, flush=True)
-    assert margin > Q(".0005")
+    for factor in [1, 2]:
+        margins = [(entrance(p, factor), p) for p in range(factor, 40)]
+        margin, p = min(margins)
+        print("Factor", factor, "minimum entrance slack in millionths",
+              margin*S//1, "at", p, flush=True)
+        assert margin > Q(".0008")
     print("Largest amplitude and slope errors",
           *(str(max(costs(p)[j] for p in range(1, 40))) for j in (0, 1)), flush=True)
     durations()
@@ -295,6 +314,7 @@ def curve(p, L, raw, *, bounds=None, step=D):
 
 def score(p, tables, *, bounds=None, step=D, base=B):
     d, ds, eps = (costs(p) if bounds is None else bounds)[:3]
+    reserve = Q(12, ROOT) if bounds is None else Q(0)
     prices = []
     for i in range(-307, 307, 5):
         l, r = Q(i, 100), Q(min(307, i+5), 100)
@@ -303,7 +323,7 @@ def score(p, tables, *, bounds=None, step=D, base=B):
         if Q(".5") < l < Q(".92") <= r:
             l = Q(".92")
         for mo in motions(l, r, d, ds, eps):
-            choices = [estimate(t, mo, d, eps, base, 0, 0, p, D=step, L=L,
+            choices = [estimate(t, mo, d, eps, base, reserve, 0, p, D=step, L=L,
                                 slates=SLATES, linear=len(LINEAR), spatial=True)
                        for L, t in tables]
             prices.append(min(choices)[0])

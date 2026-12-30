@@ -176,7 +176,7 @@ static void audit(void){
 
 
 /* Common coverage of [2^18,2^23). The second argument is 1 for the
- * comparison and 2 for the cost count with no ordered lists. */
+ * comparison, 2 for counting, 3 for the full denominators alone. */
 #include "band_bound.h"
 typedef struct {
     V mods,orbits,seen,volume,extra;
@@ -185,7 +185,7 @@ typedef struct {
 
 static void joint_run(U idx,U mode){
     const U lo=idx*WIDTH,hi=lo+WIDTH;
-    ck(hi<=BAND_END && (mode==1||mode==2));
+    ck(hi<=BAND_END && 1<=mode && mode<=3);
     JointRow all[8]={0};
     V high_counts[7]={0};
     band_input();
@@ -193,23 +193,24 @@ static void joint_run(U idx,U mode){
     for(U m=lo+1;m<hi;m+=2){
         if(m<3||m+1>=BAND_END)continue;
         Mod md=init(m);
-        U first=1+(U)up(BAND_BASE-1,m)*m;
-        U d=(V)first<(V)BAND_CAP*md.ell?mean_bound(md,band_w,band_real):0;
-        /* Independently exhaust every pair above the cut. This part
-         * never asks for the order of phases along the orbit. */
-        U head=1+(U)up(BAND_TAIL-1,m)*m;
-        for(;head<BAND_END && (V)head<1500ull*md.ell;head+=m){
-            U how=band_proof(&md,head,d);
+        if(m+1>=BAND_TAIL){
+            /* For b>=2^22 only m=b-1 and b/ell<40 need testing. */
+            U b=m+1;
+            if((V)b>=40ull*md.ell){high_counts[5]++;continue;}
+            U d=mean_bound(md,band_w,band_real);
+            U how=band_proof(&md,b,d);
             if(!how){
-                ck((V)5*md.ell<=head && (V)head<36ull*md.ell && (head-1)/m<=6);
-                printf("T %u %u %u\n",m,head,md.ell);
+                ck((V)5*md.ell<=b && (V)b<36ull*md.ell);
+                printf("T %u %u %u\n",m,b,md.ell);
                 how=6;
             }
             high_counts[how]++;
+            continue;
         }
-        if(head<BAND_END)high_counts[5]+=1+(BAND_END-1-head)/m;
-        if(first>=BAND_TAIL)continue;
+        if(mode==3)continue;
 
+        U first=1+(U)up(BAND_BASE-1,m)*m;
+        U d=(V)first<(V)BAND_CAP*md.ell?mean_bound(md,band_w,band_real):0;
         /* Below the cut use just the least radix that needs the list. */
         U b=first;
         U method=0;

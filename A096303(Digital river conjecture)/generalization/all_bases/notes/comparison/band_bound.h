@@ -33,7 +33,8 @@ static Band band_data(U b,U ell){
     ck(b>=BAND_BASE && b<BAND_END && ell<b);
     U e=0,B=BAND_BASE;
     while(2*B<=b){B*=2;e++;}
-    U h=e+19,n=(3*h*h+1)/2+22*h;
+    U h=e+19,k=h/2-1;
+    U n=k*h-k*(k+1)/2+11*h; /* CircularReturns (2) */
     U remaining=ell,g=1;
     for(U r=gcdx(remaining,b);r>1;r=gcdx(remaining,b)){
         g*=r;remaining/=r;

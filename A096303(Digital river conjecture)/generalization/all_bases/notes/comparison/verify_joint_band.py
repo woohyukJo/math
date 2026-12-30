@@ -30,10 +30,8 @@ def mesh(p):
     return 16, 16, (185, 220)
 
 
-def group(m, b, p):
-    # Divide the three lowest bands by height and cofactor. For larger
-    # p keep only the cofactor. Every row has its own amplitude gain.
-    return ((b-B)//STEP if p < 8 else 0), (b-1)//m
+def group(b, p):
+    return (b-B)//STEP if p < 8 else 0
 
 
 @cache
@@ -55,10 +53,9 @@ def evaluate(exe, p, rows, c):
     text = []
     counts = defaultdict(int)
     for m, b, ell in rows:
-        assert b//ell == p and B <= b < 2*B and (b-1)%m == 0
-        z, f = group(m, b, p)
-        assert 0 <= z < 16 and 1 <= f <= 6
-        key = z*6+f-1
+        assert b//ell == p and B <= b < 2*B and m+1 == b
+        key = group(b, p)
+        assert 0 <= key < 16
         counts[key] += 1
         text.append(f"{m} {b} {key}")
     args = [L, step, p, c, len(rows), max(m for m, _, _ in rows)]
@@ -73,21 +70,6 @@ def evaluate(exe, p, rows, c):
         out[key] = (values[:7], list(zip(*[iter(values[7:])]*4, strict=True)))
     assert counts.keys() == out.keys()
     return out
-
-
-def combine(out, index):
-    """Keep the cofactor gain even when mixing denominators in one test."""
-    stat, slopes = [], []
-    for key, (s, r) in out.items():
-        if key//6 != index:
-            continue
-        factor = root_up(Q(1, key%6+1)) if key%6 else 1
-        stat.append([x if j == 6 else -(-x*factor//1) for j, x in enumerate(s)])
-        slopes.append(r if factor == 1 else
-                      [tuple(-(-x*factor//1) for x in row) for row in r])
-    assert stat and slopes
-    return (tuple(map(max, zip(*stat, strict=True))),
-            [tuple(map(max, zip(*parts, strict=True))) for parts in zip(*slopes, strict=True)])
 
 
 def bounds(p, stat, base):
@@ -135,7 +117,7 @@ def run_length(b, ell):
     while (d := gcd(b, ell)) > 1:
         ell //= d
         size *= d
-    return min(size, 1300)
+    return min(size, 428)
 
 
 def test(p, low, high, count, params, K):
@@ -173,7 +155,7 @@ def settle(p, entries, raw):
     assert len(raw) == len(multipliers)
     blocks = defaultdict(list)
     for m, b, ell in entries:
-        blocks[group(m, b, p)[0]].append((b, ell))
+        blocks[group(b, p)].append((b, ell))
 
     results = []
     for index, pairs in sorted(blocks.items()):
@@ -183,7 +165,7 @@ def settle(p, entries, raw):
         tables = []
         params = None
         for out in raw:
-            stat, values = combine(out, index)
+            stat, values = out[index]
             current = bounds(p, stat, lo)
             if params is not None:
                 assert params == current
@@ -199,7 +181,7 @@ def settle(p, entries, raw):
 def run(data, jobs):
     assert jobs > 0
     assert launch22() == (163, 737, 1310)
-    assert price22() == (139264, Q(".970"), 1300)
+    assert price22() == (139264, Q(".970"), 428)
     assert Q("4.65")*119+Q("2.8")*11 < 680
     assert (Q("1.8")*3*2**25+238)**2*119 < 2**62
     assert (238*550000)**2*119 < 2**62
@@ -209,7 +191,7 @@ def run(data, jobs):
     for item in data:
         m, b, ell = item
         rows[b//ell].append(item)
-    assert set(rows) == set(range(5, 36))
+    assert rows and set(rows) <= set(range(5, 36))
     order = sorted(rows, key=lambda p: -len(rows[p])/p)
     results = []
     with TemporaryDirectory() as work, ThreadPoolExecutor(max_workers=jobs) as pool:

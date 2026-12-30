@@ -26,7 +26,7 @@ int main(int argc,char **argv){
         U m,b,row;
         ck(scanf("%u%u%u",&m,&b,&row)==3);
         ck(m>119 && (m&1) && m<=limit && row<ROWS);
-        ck(BASE/2<=b && b<BASE && !((b-1)%m));
+        ck(BASE/2<=b && b<BASE && m+1==b);
         Mod md=init(m);
         ck(b/md.ell==band);
         Case *r=a+i;
