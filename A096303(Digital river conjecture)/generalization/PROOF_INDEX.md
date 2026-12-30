@@ -301,7 +301,7 @@ Run a linked Python check from its own folder with assertions enabled. For the l
 | Note | Subject | Checks and code |
 |---|---|---|
 | [PrescribedLag](all_bases/notes/rivers/PrescribedLag.md) | Prescribing a time difference at one carry in every base | — |
-| **[FiniteBridge](all_bases/notes/rivers/FiniteBridge.md)** | Joining a finite list by prescribed digit sums and one carry per pair. The step bound is independent of the overshoots | [digit identities and examples](all_bases/notes/rivers/verify_finite_bridge.py) |
+| **[FiniteBridge](all_bases/notes/rivers/FiniteBridge.md)** | Joining a finite list by prescribed digit sums and one carry per pair. The step bound is independent of the overshoots | [Lean theorem](all_bases/lean/Classification/General/BridgeCycle.lean) · [bounded window](all_bases/lean/Classification/General/EarlyRectangle.lean) · [digit identities and examples](all_bases/notes/rivers/verify_finite_bridge.py) |
 | [PhaseBridge](all_bases/notes/rivers/PhaseBridge.md) | Merging every member of a finite early-passage table with independently corrected step counts | [verify_phase_bridge](all_bases/notes/rivers/verify_phase_bridge.py) |
 | [CommonHeight](all_bases/notes/rivers/CommonHeight.md) | Simultaneous programs at many terminal coefficients and fixed height shifts. A necessary count of distinct unlisted offsets at each experiment | [verify_common_height](all_bases/notes/rivers/verify_common_height.py) |
 | [ConsecutivePrograms](all_bases/notes/rivers/ConsecutivePrograms.md) | Independent time corrections on adjacent physical boundaries and on arbitrary finite runs of nested boundaries at fixed outer drifts | [verify_consecutive_programs](all_bases/notes/rivers/verify_consecutive_programs.py) |

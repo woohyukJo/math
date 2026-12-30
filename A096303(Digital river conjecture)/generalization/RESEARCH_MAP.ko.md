@@ -1,10 +1,12 @@
 # 일반 디지털 강 연구 지도
 
-**[모든 정수 진법에서 합류의 필요충분조건을 얻었다.](all_bases/notes/rivers/AllBases.md)** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 시작값과 고정된 음이 아닌 정수 $e$의 크기에는 제한이 없다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 유한 검증을 포함한 손증명 후보이며, 일반 논증의 Lean 형식화는 아직 없다.
+**[모든 정수 진법에서 합류의 필요충분조건을 얻었다.](all_bases/notes/rivers/AllBases.md)** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 시작값과 고정된 음이 아닌 정수 $e$의 크기에는 제한이 없다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 유한 검증을 포함한 손증명 후보이며, [유한 목록을 한 점으로 합치는 정리](all_bases/lean/Classification/General/BridgeCycle.lean)는 일반 진법에서 Lean 형식화를 마쳤다. 실제 궤도가 그 목록에 도달한다는 일반 증명은 진행 중이다.
 
 2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다. 그 위의 비영 순환에는 [하나의 합류 논증](all_bases/notes/rivers/EntranceChain.md)을 쓴다. 마지막 합류 지점부터 거꾸로 읽으면, 그 지점을 피하는 경로에서는 시작 구간을 제외한 각 비교 구간에서 시계를 한 번만 반복할 수 있다. 따라서 반복 직전의 위상 묶음은 두 배 순서로 연속해서 나타난다. 반복 뒤의 묶음에서 출구를 확인하거나 반복 직전 묶음의 빠른 비교를 이용해 이 연속열을 배제한다.
 
 **현재 증명 경로.** [11~256의 통합 판정](all_bases/notes/rivers/FiniteEntrance.md), [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$부터 $2^{22}-1$까지](all_bases/notes/rivers/BandEntrance.md)의 분모별 검사와 [$2^{22}$부터의 공통 시계](all_bases/notes/rivers/MiddleDepth.md)가 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
+
+**마지막 합류 정리의 형식화.** [유한 목록 합류](all_bases/lean/Classification/General/BridgeCycle.lean)는 임의로 지정한 등차수열에서 충분히 높은 배치를 고른다. 같은 순환에 속한 모든 항목이 실제 반복 $N+k_i$번 만에 한 점에 모인다. [고정된 범위로 환원](all_bases/lean/Classification/General/EarlyRectangle.lean)하면 각 경로가 $1\le\tau\le T,\ 0\le w\le W$인 위치 $Y-\tau b^h-1-w$ 중 하나를 지난다는 것만 남는다. $Y+e+A\equiv2\pmod m$이므로 도착 위치의 위상은 자동으로 맞는다. 128진법 이상에서 필요한 [좋은 높이들의 비율](all_bases/notes/rivers/FastPlacement.md)은 아직 별개다.
 
 **첫 Lean 형식화.** [전 진법 검사 목록](all_bases/lean/GeneralCheck.lean)을 기존 1,500건 공리 검사와 분리했다. [배수의 자릿수 합 지정](all_bases/lean/Classification/General/Interpolation.lean), [높이의 합동 조건](all_bases/lean/Classification/General/HeightChoice.lean), [공통 행에서의 합류와 이를 실현하는 실제 반복](all_bases/lean/Classification/General/Increasing.lean)이 Lean 4.19에서 통과했다. 배수 $j$를 처리할 때 $j$보다 앞선 항의 차는 0이고 $j$번째 차는 $b-1$인 두 정수만 만들면 된다. 뒤의 항은 다음 단계에서 조정한다.
 

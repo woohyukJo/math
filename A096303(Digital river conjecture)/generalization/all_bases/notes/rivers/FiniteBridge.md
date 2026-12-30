@@ -1,6 +1,6 @@
 # Joining a finite list by two digit constructions
 
-**Status.** Elementary hand proof. This version of [PhaseBridge](PhaseBridge.md) removes the large-interval theorem [SingleDrift](SingleDrift.md) from the meeting argument. It gives an explicit bound on the extra iteration counts, independent of the depths in the list. [Finite examples](verify_finite_bridge.py) illustrate the digit identities. The proof uses no numerical certificate.
+**Status.** Theorem (1) is proved in [Lean](../../lean/Classification/General/BridgeCycle.lean) for all $b\ge3$. This version of [PhaseBridge](PhaseBridge.md) removes the large-interval theorem [SingleDrift](SingleDrift.md) from the meeting argument. It gives an explicit bound on the extra iteration counts, independent of the depths in the list. [Finite examples](verify_finite_bridge.py) illustrate the digit identities. The proof uses no numerical certificate.
 
 Write $b\ge3$, $D=b-1=2^\alpha m$ with $m$ odd, $s=s_b$, $F(x)=x+s(x)$ and $T_e(x)=F(x)+e$ for a fixed integer $e\ge0$. The phase of a position is $x+e\bmod m$.
 
@@ -256,5 +256,13 @@ $$
 The required class of $U$ reduces to $d-d_0\bmod D$. Let $a\ge2$ satisfy $b^a\equiv1\bmod D L_2$. Use a units digit one and the other $d-d_0-1$ ones at positions $a r+\epsilon_r$ with $r$ distinct positive integers and $\epsilon_r\in\{0,1\}$. This gives residue $d-d_0+D\sum_r\epsilon_r\bmod D L_2$. For $d-d_0>L_2+1$ the choices suffice and the positions can be arbitrarily high. This proves (1). $\square$
 
 The independent freedom in $U$ and $V$ is used in [FastPlacement, Section 3](FastPlacement.md) for the height choice in [VariableHeights](VariableHeights.md). Without a prescribed progression, any sufficiently large $U$ with the stated digit sum and nonzero last digit works, and $V$ only has the two displayed digit conditions. In particular $Dh=U b^\Lambda-(nW'+R)$ with fixed $\Lambda,nW'+R$. This permits exactly the leading-digit placements used there.
+
+### What the formal proof supplies
+
+[The two constructions](../../lean/Classification/General/FiniteBridge.lean) give the exact count (1). The [physical realization](../../lean/Classification/General/Realization.lean) uses the same $T_e$ as the classification statement. The placement provides the local step law on the $b$ consecutive squares of side $P$ ending at $Y$, with coefficients $A+j$ for $0\le j<b$.
+
+[The bounded-window corollary](../../lean/Classification/General/EarlyRectangle.lean) requires only a hit with $1\le\tau\le T$ and $0\le w\le W$ for fixed $T,W$. Indeed, evaluating the drift at $Y-P^2$ gives $Y+e+A\equiv2\pmod m$. Thus the phase of $Y-\tau P-1-w$ is exactly $1-A-\tau-w$ modulo $m$. Filter the rectangle by the desired doubling cycle before choosing $h$. Every hit by a path in that cycle survives the filter. This also handles an empty filtered family.
+
+The corollary gives arbitrarily high placements in any prescribed progression. The proof of actual entry into the window and the density of choices used in [FastPlacement](FastPlacement.md) are separate questions.
 
 **Examples.** Run `python -B verify_finite_bridge.py` here. The script tests (4), the complementary slots with a prescribed baseline, the row assignments up to congruence at row $J$, and (14). It works with the separated low values when the full integers would have enormous digit lengths. All estimates in the theorem are proved above for arbitrary finite lists.

@@ -25,6 +25,7 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 
 - [자릿수 합 지정](Classification/General/Interpolation.lean)은 진법과 서로소가 아닌 배수도 다룬다. [높이 선택](Classification/General/HeightChoice.lean)은 임의의 등차수열에서 쓸 수 있는 높이를 준다.
 - [행 합류](Classification/General/RowMerge.lean)와 [실제 반복](Classification/General/Increasing.lean)은 지정된 위상에 맞춰 이미 배치한 유한 목록의 합류를 보인다.
+- [유한 목록 전체](Classification/General/BridgeCycle.lean)에 대해 모든 $b\ge3$에서 식 (1)의 정확한 반복 횟수와 실제 공통 도착점을 증명했다. [마지막 구간으로의 환원](Classification/General/EarlyRectangle.lean)은 두 궤도 모두 고정된 폭 안에 도달하면 된다는 정리다. `BoundedEntrance`는 미리 정한 등차수열에서 충분히 큰 모든 배치에 대해 도달을 요구한다. 일부 높이만 쓰는 논증에는 별도의 선택 정리가 필요하다.
 - [연속 실패의 배제](Classification/General/Obstruction.lean)는 가능한 마지막 반복을 역순으로 좁혀 간다. [구체적인 1,142개 표](Classification/General/ObstructionData.lean)에서 필요한 유한 부분은 커널로 판정한다. 생성 결과는 `../notes/rivers`에서 `python -B emit_obstructions.py --check --jobs 10`으로 비교한다.
 
 이 단계만으로 모든 진법의 합류 정리가 나오지는 않는다. 특히 `Obstruction.Passage`의 두 조건을 실제 궤도에서 도출해야 한다.
