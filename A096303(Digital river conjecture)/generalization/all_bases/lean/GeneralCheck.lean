@@ -24,6 +24,7 @@ import Classification.General.EarlyTiming
 import Classification.General.SiteMarks
 import Classification.General.Focused
 import Classification.General.BernoulliLines
+import Classification.General.HighLine
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -364,3 +365,17 @@ import Classification.General.BernoulliLines
 #print axioms Classification.General.attained_price
 #print axioms Classification.General.bernoulli_lines
 #print axioms Classification.General.selected_of_lines
+#print axioms Classification.General.Mass.fast_heavy
+#print axioms Classification.General.Mass.fast_loss
+#print axioms Classification.General.Mass.fast_power
+#print axioms Classification.General.Mass.geometric_max
+#print axioms Classification.General.Mass.fast_discount
+#print axioms Classification.General.Mass.fast_jump
+#print axioms Classification.General.FastGood.lost_mass_bound
+#print axioms Classification.General.FastGood.good_mass_strict
+#print axioms Classification.General.FastGood.unit_charge
+#print axioms Classification.General.FastGood.finite_charge
+#print axioms Classification.General.LinePortion.Witness.charge_segment
+#print axioms Classification.General.LinePortion.Realizes.high_line
+#print axioms Classification.General.LinePortion.Realizes.high_twice
+#print axioms Classification.General.LinePortion.Realizes.permitted_of_peak

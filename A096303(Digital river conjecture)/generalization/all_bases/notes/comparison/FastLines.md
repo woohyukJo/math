@@ -39,7 +39,7 @@ $$
 $$
 Here is a finite-constant version of the good-level estimate of [LinearComparison](LinearComparison.md).
 
-Put $B=b^v$, $r=e^{-1/B}$ and $L=\sum_{d=0}^D r^d$. Call a positive integer $y$ good if
+Put $B=b^v$, $r=(B-1)/B$ and $L=\sum_{d=0}^D r^d$. Call a positive integer $y$ good if
 $$
           s(x)\le s(y)+vD+(y-x)/b\qquad(0\le x<y).
 $$
@@ -53,28 +53,33 @@ $$
           =\frac{bD}{L^{v+1}(1-1/L)^2}
           \le\frac{bD}{(b-1/2)(b-3/2)^2}<\frac18 .                 \tag{5}
 $$
-Indeed every fixed suffix has mass fraction at most $L^{-k}$, and only $k<v+h$ can occur. Jensen's inequality gives $L\ge b e^{-D/(2B)}>b-1/2$. The final rational inequality holds at eleven and thereafter, by expanding in $b-11$.
+Indeed every fixed suffix has mass fraction at most $L^{-k}$, and only $k<v+h$ can occur. The inequality $r^i\ge1-i/B$ gives
+$$
+            L\ge b(1-D/(2B))>b-\tfrac12,\qquad
+            L^v\ge B(1-vD/(2B))\ge \tfrac{111}{121}B .
+$$
+Here $vD/B$ is largest at $v=2$ and then at $b=11$, giving $vD/B\le20/121$. The last inequality in (5) follows by expanding in $b-11$.
 
-On a positive jump of length $l$ at clock $t$, all newly passed good levels satisfy
+Suppose $a\le\lfloor B/2\rfloor$ and put $c=\lfloor B/2\rfloor+vD$. On a positive jump of length $g$ at clock $t$, every newly passed good level $y$ satisfies
 $$
-  r^{s(y)}\le r^{s(t)}
-          \exp\big((a+vD-(1-1/b)l)/B\big).
+       s(y)-s(t)\ge k-c,\qquad k=\lceil (1-1/b)g\rceil .
 $$
-Multiply by $l$ and use $\max_{u\ge0}u e^{-u}=1/e$. The charge is at most
+The largest value of $j r^j$ at a nonnegative integer $j$ is $B r^B$, by comparing consecutive terms. For $\delta=B-c$ one has $\delta\ge B/3$ and
 $$
-               r^{s(t)}\,\frac{B}{1-1/b}\,e^{(a+vD)/B-1}.
+ r^{-\delta}\ge 1+\frac{\delta}{B-1}
+             +\frac{\delta(\delta-1)}{2(B-1)^2}\ge\frac{11}{8}.
 $$
-A line of slope $B$ gives a height $BP-o(P)$ by clock $P$ from an $o(P)$ entry. The initial and final intervals omitted have mass $o(L^h)$ by (2) of BernoulliLines or by covering them with two intervals of a power length. The available clocks have total mass at most $L^h$. Consequently
+For the last inequality use $\delta/(B-1)\ge1/3$ and $(\delta-1)/(B-1)\ge1/4$. Hence the total weight charged on this jump is at most
 $$
-              (1-\epsilon)L^v
-                \le\frac{B}{1-1/b}\,e^{(a+vD)/B-1}.
+ r^{s(t)}\,g r^{k-c}
+ \le r^{s(t)}\,\frac{11}{10} B r^\delta
+ \le r^{s(t)}\,\frac45 B
+ \le r^{s(t)}\,\frac{874}{1000} L^v .
 $$
-Taking logarithms and using the Jensen estimate for $L$ gives
-$$
- \frac aB\ge1+\log(1-1/b)+\log(1-\epsilon)-\frac{3vD}{2B}
-         >1-\frac1{10}-\frac17-\frac{30}{121}>\frac12 .
-$$
-Here $vD/b^v$ is largest at $v=2$ and then at $b=11$. This proves (4).
+
+A line of slope $B$ gives a height $BP-o(P)$ by clock $P$ from an $o(P)$ entry. The omitted endpoint intervals have weight $o(L^{h+v})$ by covering them with two aligned intervals of a power length. The clocks have total mass at most $L^h$, so the charge covers at most $874/1000$ of $L^{h+v}$. This contradicts (5), since $7/8=875/1000$.
+
+For exact portions [the Lean proof](../../lean/Classification/General/HighLine.lean) uses a fixed precision at which each omitted endpoint consumes at most $1/4000$ of the total. The [one-step estimate](../../lean/Classification/General/FastPrice.lean), [good levels](../../lean/Classification/General/FastGood.lean) and [full charge](../../lean/Classification/General/FastCharge.lean) all use integers after clearing positive denominators. No finite list of radices or exponents is involved.
 
 ## 2. Supporting the line
 

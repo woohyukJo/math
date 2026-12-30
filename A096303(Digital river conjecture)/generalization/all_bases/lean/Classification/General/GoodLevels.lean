@@ -70,7 +70,7 @@ theorem GoodLevel.prefix (good : GoodLevel b K y) (hb : 2 ≤ b)
     have hcap := digits_power_bound hb hr
     omega
 
-private theorem sum_initial_le (n k c : Nat) :
+theorem sum_initial_le (n k c : Nat) :
     sumLevels (fun i => if i < k then c else 0) n ≤ k * c := by
   suffices sumLevels (fun i => if i < k then c else 0) n = min n k * c by
     rw [this]

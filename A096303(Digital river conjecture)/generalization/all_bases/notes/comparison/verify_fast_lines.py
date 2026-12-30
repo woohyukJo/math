@@ -43,12 +43,16 @@ def support(b, results):
     assert 8*b*D < F(2*b-1, 2)*F(2*b-3, 2)**2
     assert 1-lo+2*b > hi and b*b > 6*hi
     assert 3*D*121 <= 30*b*b
-    assert 1-F(1, 10)-F(1, 7)-F(30, 121) > F(1, 2)
+    assert F(4, 5)*F(121, 111) < F(874, 1000) < F(7, 8)-F(2, 4000)
     assert 1+(D+hi+D-1)//D <= (4 if b < 18 else 3)
     for w in range(2, 12):
         assert 3*b**w-2*(w-1)*b*b >= b*b
         assert b**(w-1) > 6*(w-1)+2
         assert w*D*121 <= 20*b**w
+        B = b**w
+        delta = B - B//2 - w*D
+        assert 3*delta >= B and 4*(delta-1) >= B-1
+        assert 8*(2*(B-1)**2+2*delta*(B-1)+delta*(delta-1)) >= 22*(B-1)**2
         results["support"] += 1
 
 

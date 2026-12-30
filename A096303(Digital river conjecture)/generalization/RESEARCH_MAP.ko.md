@@ -6,6 +6,8 @@
 
 **현재 증명 경로.** [11~256의 통합 판정](all_bases/notes/rivers/FiniteEntrance.md), [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$부터 $2^{22}-1$까지](all_bases/notes/rivers/BandEntrance.md)의 분모별 검사와 [$2^{22}$부터의 공통 시계](all_bases/notes/rivers/MiddleDepth.md)가 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
 
+**큰 기울기의 처리.** [속도 $B=b^v$에 대한 상계](all_bases/notes/comparison/FastLines.md)는 $v\ge2$, $b\ge11$이면 그 직선의 계수가 $B/2$보다 커야 한다는 정리다. [Lean 증명](all_bases/lean/Classification/General/HighLine.lean)에서는 가중치를 $(B-1)/B$로 바꿨다. 좋은 위치의 가중치가 전체의 $7/8$을 넘고 작은 계수에서 지불할 수 있는 합은 $874/1000$ 이하가 된다. 양 끝의 오차를 각각 $1/4000$까지 허용해도 모순이다.
+
 **가중치 증가량을 실제 직선으로 환원했다.** [Lean 정리](all_bases/lean/Classification/General/BernoulliLines.lean)는 $b\ge3$과 유리수 가중치에서 진법 격자의 고정 구간을 다룬다. 실제 첫 도달 기록의 가중치 증가율이 양의 유리수 문턱을 무한히 자주 넘으면 같은 위상 조건에서 문턱 이상의 값을 주는 직선이 실현된다. [실현의 의미](all_bases/lean/Classification/General/LinePortion.lean)는 임의의 정밀도와 임의의 최소 차수를 주어도 그만큼 직선에 가까운 유한한 실제 경로가 존재한다는 것이다. 이제 시간 검사에는 가능한 직선의 계수 상하계가 필요하다.
 
 **미분을 쓰지 않는 증가량 상계.** [가중치 부등식](all_bases/notes/comparison/BernoulliLines.md)의 상한에 가까운 한 구간에서 임의의 부분구간에 대해 생기는 손실은 전체 손실보다 클 수 없다. 이 성질로 확대하면 가중치 좌표의 직선을 얻는다. 여기에서 계수가 최소인 유한 자릿수 지점 $y$를 잡는다. $y+b^{-n}$으로 한 자리만 더했을 때 최종 통과 시각은 자릿수 합이 1만 늘 수 있어 두 시각의 차이는 $b^{-k}$이다. 양쪽 구간의 내부에서 같은 비율만큼 움직이면 누적 가중치의 비율도 같아 원래 좌표에서 기울기 $b^{k-n}$인 직선이 된다. [격자에서의 구간 추출](all_bases/lean/Classification/General/CoarseExtremal.lean)과 [두 지점 논증](all_bases/lean/Classification/General/Rigidity.lean)을 Lean에서 확인했다. 연속 극한으로의 전달은 손증명 단계다.
