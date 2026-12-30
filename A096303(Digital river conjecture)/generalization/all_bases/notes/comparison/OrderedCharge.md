@@ -36,6 +36,8 @@ Consequently (3) is a lower bound for **each** $g_i$ on the rotation orbits of $
 
 When using (2), one retains the order of two successive phases as well as their permitted jumps. A step with large gain in a spatial count may force small gains in later steps, since the new phase and units digit determine which inequalities can follow it.
 
+The [Lean checker](../../lean/Classification/General/OrderedCheck.lean) takes a finite table with a common denominator. Given the row membership and an accepting check, `checked_lower` proves (3) for every realized line of slope $b$ on the row. It covers the actual signed steps and [the loss near carries](../../lean/Classification/General/OrderedLoss.lean). The two estimates for long jumps follow [uniformly from the size hypotheses](../../lean/Classification/General/OrderedWide.lean). A [kernel-checked example](../../lean/Classification/General/OrderedExample.lean) for $b=31$ and representative 10 gives the requested lower bound 5.
+
 ## 2. A spatial weight near carries
 
 For a row $q$ of positions $bq,\ldots,bq+b-1$ put $p_q=r^{s(q)}$ and

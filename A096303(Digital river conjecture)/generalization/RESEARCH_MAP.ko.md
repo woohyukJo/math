@@ -8,6 +8,8 @@
 
 **11–256의 형식화가 한 정리로 모였다.** [조건부 판정](all_bases/lean/Classification/General/EntranceCriterion.lean)에서 미해결 입력은 비교 상계, 실제로 가능한 속도와 표 사이의 대응, 그리고 [네 종류의 국소 진입 조건](all_bases/lean/Classification/General/PhysicalEntrance.lean)이다. 이들이 성립하면 두 출발점에 같은 높이를 고르고, 마지막 반복들을 거꾸로 읽어, 최종 위치에 도달해 합류하는 것까지 Lean으로 증명된다.
 
+**유한 증거에서 무한 궤도까지.** [네 자리 상계 검사](all_bases/lean/Classification/General/PeakCheck.lean)가 통과하면 임의 시작 높이에 대한 선형 상계가 나온다. 네 자리의 위상 분류는 $\gcd(\ell,b^4)$로, 실제 경로의 그룹 수와 다를 수 있다. 194진법에서 대표값 1과 5인 순환은 전자가 16이고 후자가 32다. [속도 하한 검사](all_bases/lean/Classification/General/OrderedCheck.lean)도 유한 부등식에서 실제 기울기 $b$의 직선까지 연결했다.
+
 **네 행의 장벽으로 통합.** [빠른 도달의 공통 증명](all_bases/notes/rivers/FourRowBarrier.md)은 $b\ge11,\ h\ge6$에서 $\min(b-2,\lceil b/2\rceil+8)$ 이상인 계수에 적용된다. 큰 올림에서 장벽이 깨져도 올림 시각에서 세 번 더 진행하면 회복된다. 작은 올림은 마지막 행과 그 직전 행을 모두 비교한다. [Lean 증명](all_bases/lean/Classification/General/BarrierSpeed.lean)에는 진법별 검사가 없다.
 
 **늦은 반복의 상계도 낮은 계수 한 개에서 나온다.** [두 시간 구간만 쓰는 증명](all_bases/notes/rivers/DelayedWord.md)은 늦은 진입 높이가 $F$일 때 $U(F+1)^2$만큼 지연되면 계수 $d$의 모든 경로에서 높이가 $L(F+1)$ 이하임을 보인다. 낮은 계수의 상계를 첫 구간과 이어지는 구간에 한 번씩 쓴 뒤, 두 번째 구간의 마지막 자릿수로 비음수 경로의 지속을 배제한다. [블록에 적용한 결과](all_bases/lean/Classification/General/LastMark.lean)는 $h^3$의 여유로 충분하다. 이 단계에 필요한 선형 상계는 마지막 칸의 투영에서도 쓴다.

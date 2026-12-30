@@ -28,6 +28,9 @@ import Classification.General.HighLine
 import Classification.General.LastMark
 import Classification.General.EntranceCriterion
 import Classification.General.BarrierSpeed
+import Classification.General.PeakElevenRow
+import Classification.General.PeakSkipRotations
+import Classification.General.OrderedExample
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -427,3 +430,31 @@ import Classification.General.BarrierSpeed
 #print axioms Classification.General.Barrier.final_step
 #print axioms Classification.General.Barrier.speed_from_barrier
 #print axioms Classification.General.Barrier.speed
+#print axioms Classification.General.Matched.PeakLift.promote
+#print axioms Classification.General.Matched.SmallPeak.linear
+#print axioms Classification.General.Matched.peak_of_small
+#print axioms Classification.General.PeakWord.Checked.word_peak
+#print axioms Classification.General.PeakWord.Checked.small_peak
+#print axioms Classification.General.PeakWord.Rotations.checked
+#print axioms Classification.General.PeakWord.Rotations.small_peak
+#print axioms Classification.General.PeakWord.Rotations.linear
+#print axioms Classification.General.PeakWord.progression_le
+#print axioms Classification.General.PeakWord.progression_attained
+#print axioms Classification.General.PeakWord.progression_le5
+#print axioms Classification.General.PeakWord.progression_attained5
+#print axioms Classification.General.PeakWord.check_sound
+#print axioms Classification.General.PeakWord.shortTest_sound
+#print axioms Classification.General.PeakWord.SkipChecks.sound
+#print axioms Classification.General.PeakWord.peak_of_rotationCheck
+#print axioms Classification.General.PeakWord.peak_of_skipRotationCheck
+#print axioms Classification.General.PeakWord.eleven_results
+#print axioms Classification.General.PeakWord.eleven_peak_field
+#print axioms Classification.General.OrderedCharge.Certificate.wide
+#print axioms Classification.General.OrderedCharge.Certificate.charge
+#print axioms Classification.General.OrderedCharge.Certificate.portion
+#print axioms Classification.General.OrderedCharge.loss_bound
+#print axioms Classification.General.OrderedCharge.retained_mass
+#print axioms Classification.General.OrderedCharge.Certificate.coefficient
+#print axioms Classification.General.OrderedCharge.check_sound
+#print axioms Classification.General.OrderedCharge.checked_lower
+#print axioms Classification.General.OrderedCharge.Example31.requested

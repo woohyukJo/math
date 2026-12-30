@@ -30,6 +30,10 @@ $$
 $$
 For $m=6$ use $v\ge16$ and $j=13$. In the other case $v>36$ and $b^j\le\max(b^{33},4b^5(vD+1)^2)$, which gives the bounds at 36 and then by the ratio at successive integers. Now apply induction as in RowBarriers, Section 2. There is no crossing during the first $b^j$ clocks, and the excess in each later block from $X'$ has peak at most $2b^m$. In the last $2b^m$ clocks the digit cost is at least $(m+1)D-1$ against an excess digit sum of at most $mD+1$ with coefficient at most one. This restores the incoming bound $X'$ at the next block. All phase translations preserve the cycle. The peak bound $2Y=O_b(1+X)$ proves the claim.
 
+The formal proof uses an [upper-word checker](../../lean/Classification/General/PeakCheck.lean) and a [version that skips certified two-digit cells](../../lean/Classification/General/PeakSkipRotations.lean). In the four-digit test the relevant class has indices modulo $\gcd(\ell,b^4)$, even when a physical group is smaller. At base 194, for example, the rows with representatives 1 and 5 have $\ell=96$ and 32 physical groups but only 16 four-digit classes.
+
+The [large-pivot induction](../../lean/Classification/General/PeakLift.lean) in Lean uses the coarser uniform constant $2b^{21}$. It applies to every lower coefficient as well. For the [base-eleven row](../../lean/Classification/General/PeakElevenRow.lean), kernel reduction gives the four final values $56,60,58,54$ at $a=0$ against the ceiling 60. This verifies the peak condition on that row. The lower comparison needed for passage is a separate test.
+
 ## 2. A periodic lower bound
 
 Put $\Gamma=4D+\lfloor b/3\rfloor$ and
