@@ -75,7 +75,7 @@ $$
 $$
 All increments of $d$ from three on increase the slack. After a hit the coefficient on the excess is $g-p_*-1<c_0$. This proves the same bounded-image conclusion across the enlarged range. The last hit still gives the same $2B$ target on the remaining clocks, since $d$ only makes the available time longer.
 
-We detail the use of these changes in [VariableHeights](VariableHeights.md). The lifting estimate of Section 2 uses the digit weight in (1) and the lower gap, unchanged here. In the inner table placement of Section 3 the increase $\lfloor0.90b\rfloor-j$ at $j\le0.20b$ still exceeds $0.68b+4$. In Section 4 the translated index $g-A-4$ is in the enlarged range. At either of the two observations the small alternative now has upper bound $(J+2+0.20b)Q$ with $J=g-A-1$ or $g-A$. Hence the remaining distance is at least
+We detail the use of these changes in [VariableHeights](VariableHeights.md). The lifting estimate of Section 2 uses the digit weight in (1) and the lower gap, unchanged here. The height selection in Section 3 uses [FastPlacement](FastPlacement.md), independently of the upper gap. In Section 4 the translated index $g-A-4$ is in the enlarged range. At either of the two observations the small alternative now has upper bound $(J+2+0.20b)Q$ with $J=g-A-1$ or $g-A$. Hence the remaining distance is at least
 $$
                         (0.12b+A-c-2)Q ,
 $$

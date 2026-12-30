@@ -1,4 +1,4 @@
-"""Arithmetic for LastReset and VariableHeights.
+"""Arithmetic for LastReset, VariableHeights and FastPlacement.
 
 No full-size physical orbit or asymptotic entrance assumption is tested.
 """
@@ -147,6 +147,45 @@ def placement(b, rng):
     assert 5*t <= b
 
 
+def fast_placement(b, rng):
+    """FastPlacement (3)-(8) on example offsets in separated coordinates."""
+    D = b-1
+    s = lambda x: digits(b, x)
+    n = rng.randint(6, 10)
+    S, Q = b**n, b**(n-1)
+    d = rng.randint(5, 2*b)
+    C = 2-d
+    A = 3*D//4+4
+    d0 = 2-A+14*D
+    theta, rem = divmod(S-D*n-A-D+1-d0, D)
+    assert not rem and theta > 0
+    leading = (b-5)*b*b+b//2
+    q, low = divmod(d0-d-s(leading)-1, D)
+    prefix = leading*b**(q+4)+1+b*low+b*b*(b**q-1)
+    assert prefix%b == 1 and s(prefix) == d0-d
+    before = d+s(prefix-1)+D*theta
+    assert before == S-D*n-A-D
+    assert s(S*S-S*Q) == D
+    # Test the two prefix identities without constructing b**theta.
+    cell = S-D*n-A
+    beta = 40*b  # reciprocal window scale, for the digit identities alone
+    i = rng.randint(2*S//beta+1, 3*S//beta-1)
+    x = rng.randint(3*S//beta+D+1, 4*S//beta)
+    x -= (cell-d+i*S+x)%D  # Z has residue cell-d modulo D
+    assert 3*S <= beta*x <= 4*S
+    tau = rng.randint(1, 24)
+    w = rng.randint(0, S//(16*b*beta))
+    y = i*S+x-1-C-w-s(w)-s(tau)
+    for j in range(tau-1, 0, -1):
+        assert 0 <= y < S*Q
+        assert before+s(S*S-S*Q+y) == cell+s(y)
+        y += cell-d+s(y)-C-s(j-1)
+    assert y//S == i+tau-1 and 2*S <= beta*(y%S) <= 5*S
+    assert (y+cell-pow(2, tau, D)*(1-C-tau-w))%D == 0
+    u = rng.randint(1, 50)
+    assert tau+Q+1-y//S-u == Q+2-i-u
+
+
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions.")
@@ -157,4 +196,5 @@ if __name__ == "__main__":
             nested_chart(b, rng)
             last_word(b, rng)
             placement(b, rng)
+            fast_placement(b, rng)
     print("Rational bounds and 1500 sets of nested charts and placements passed.")

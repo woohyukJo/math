@@ -87,7 +87,7 @@ using two admissible weights and truncating mass at one. This is valid by induct
 
 ## 3. What the last hold leaves in the next block
 
-Choose the placements of [VariableHeights, Sections 2–3 and 6](VariableHeights.md), using $D_0$ in the left allowance. The data give $D_0+N+1<0.139 b$, $g_--C\ge6$ and $2D_0+N+5\le b$. These inequalities provide the size margins in that construction. For the inner placement the forced late hold leaves a small arrival in block two, so only (2) is required to get from there to the inner list. Indeed if the hold is later than $(D_0+3)Q$ by the required margin, the translated coefficient is $c_-\le c$, with the original delayed or subcritical estimate. All other estimates in the choice of a physical height, including avoiding exceptional translates of each of the boundedly many endpoints, are unchanged. In particular we may apply the conclusion for a passing pre-hold orbit to **any** of the finitely many rows below.
+Choose the placements of [VariableHeights, Sections 2–3 and 6](VariableHeights.md), using $D_0$ in the left allowance. The data give $D_0+N+1<0.139 b$, $g_--C\ge6$ and $2D_0+N+5\le b$. These inequalities provide the size margins in that construction. The inner placement is supplied by [FastPlacement](FastPlacement.md) for any fixed finite early list at $C$. All other estimates in the choice of a physical height, including avoiding exceptional translates of each of the boundedly many endpoints, are unchanged. In particular we may apply the conclusion for a passing pre-hold orbit to **any** of the finitely many rows below.
 
 Number physical blocks by $j$, decreasing towards zero. Let $i$ be the orbit after the last hold of a block and set
 $$

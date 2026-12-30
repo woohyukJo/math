@@ -85,36 +85,17 @@ $$
 $$
 For a fixed positive proportion of its elements the early list at $C$ must meet at the prescribed drift $e$ under a placement with local drift $P-Dr-C$ on the preceding block of width $P^2$. The list is finite by LaunchRectangles, Section 3.
 
-We give a modification of [NestedPlacements](NestedPlacements.md). Fix $d>e$ with $d\equiv2-C\bmod D$. Use [FiniteBridge](FiniteBridge.md) at external drift $d$ and coefficient $C$ to merge the same list at an inner boundary $X$, with height $n$ satisfying
+Use [FastPlacement](FastPlacement.md) with this $C$ and
 $$
-             0.65\log_b h\le n\le0.80\log_b h,\qquad
-                         S=b^n,\quad Q_0=S/b .
+  \lambda=k-1+.45/b,\qquad \mu=k-1+.55/b,\qquad
+        \delta=1/3 .
 $$
-Choose its auxiliary drift $d'>d$ with $d'\equiv2-C\bmod D$, sufficiently large but fixed.
-
-There are two independent prefix choices in Section 5 of FiniteBridge. First, its formula (15) is $Dn=U_1 b^\Lambda-E_0$. After choosing the final drift $d''\equiv1\bmod D$ sufficiently large in that construction, the constants $\Lambda,E_0$ are fixed. The integer $U_1$ must have nonzero units digit and digit sum $d''-d'$. This realizes an $n$ in the stated interval for **each** large $h$. Indeed start with $\lfloor0.72 D\log_b h / b^{\Lambda+t}\rfloor b^t$ where $t=\lfloor\log_b(D\log_b h)\rfloor-\Lambda-3$. There are at most four leading digits. Fill in the remaining prescribed sum with fixed low digits including a units digit one. For $d''-d'>4D+1$ this fits for all large $h$. The leading rounding error is at most $0.001D\log_b h$, and the congruence for $Dn$ is automatic. The inequalities $U_1 b^\Lambda=O_b(n)$ and $U_1 b^\Lambda+b^\Lambda<S$ hold.
-
-Second, take the outer boundary of this inner placement to be
+It gives, for each sufficiently large $h$ under consideration,
 $$
-            X=U_2 b^\theta S^2,\qquad D\theta=S-Dn-C+1-d'.
+  \lambda M<Dr<\mu M\quad(r\in I_h),\qquad
+       T=|I_h|\gg_b h^{4/3}.                                       \tag{8}
 $$
-The prefix $U_2$ only needs nonzero units digit and digit sum $d'-d$. Since $\theta+2n=o(h)$, start $U_2$ with $z b^{h-\theta-2n}$ for a fixed terminating base-$b$ number $z$ strictly between $k-1+0.45/b$ and $k-1+0.55/b$. Take $d'-d$ large enough for this digit sum and a nonzero units digit, and add the remaining digit sum in fixed low positions including a units digit one. Thus $X=zM+o_b(B)$. The effective drifts and the inner meetings within the allowed width after $X$ are unchanged.
-
-Put $Z=X-4S^2$. Take $I_h$ defined by
-$$
-                       Z+0.16 S^2\le Dr<Z+0.18 S^2 .               \tag{8}
-$$
-This gives (7) and $T\asymp_b S^2\gg_b h^{1.30}$. Keep the integers with $Dr=Z+iS+x$, $0.02S\le x\le0.04S$. They constitute a positive fraction by counting in each full row with step $D$. For these $r$ choose the physical boundary
-$$
-                Y_0=V b^\lambda P^2,\qquad D\lambda=P-Dr-C+1-d,
-$$
-where $V$ is the repunit of length $d-e$. The following interval of width $b^\lambda P^2$ has drift $d$ in offset coordinates. By the carry calculation (7)–(8) of NestedPlacements, the first offsets beyond $Y_0$ of all the points $Y_0-\tau P-1-w$ in the finite early list are
-$$
-                         Dr+(\tau-1)S+O_b(n) .
-$$
-Indeed the intermediate arguments stay inside $[Z,Z+S^2)$ where the digit sum is $S+O_b(n)$, since there are only boundedly many steps. All offsets lie in rows $i'\in[0.15S,0.19S]$ with low digit block $x'\in[0.01S,0.05S]$ and physical label as prescribed at drift $d$.
-
-They necessarily join the inner table. In the block at $Z$ the depth starts at $S-1-x'$ and the coefficient is $C+3$. Unless already held, at $jQ_0$ for $j=\lceil(i'+\alpha)/Q_0\rceil$ the depth is at least $0.94 S$ by retention. There have been at least $\alpha$ steps, so the phase is stable. Remove $jQ_0$ in time and $\lfloor0.90 b\rfloor Q_0$ in position. Since $j\le0.20b$, the coefficient is at least $g_i+4$ on every possible orbit by (1). The lower test in LastReset, Section 2, applies also at these larger coefficients by the translation in FractionalTracking or NextFastTable. It forces a hold well before the block ends. The hold is later than $(\Delta+3)Q_0+n^3$ by (5), so the translated delayed bound at $c$ of LaunchRectangles, Section 3, gives an acceptable arrival in block two. This argument uses only the late-hold case there, including if $N=1$. Thus the inner list is reached and merges. These meetings fit inside the prescribed width after $Y_0$ since the constructed offsets are $O_b(X)=O_b(r)$. This proves the placement assertion.
+Thus (7) holds since $Dh+k=o(B)$. Its growing rectangle contains the full fixed early list for all sufficiently large $h$. Every retained height therefore has the simultaneous merger, and the retained fraction is bounded below independently of $h$. The only inner comparison needed here is a single speed-$b$ cell. Its coefficient is independent of $C,c_i$ and $g_i$.
 
 ## 4. Where a failed path must hold
 
@@ -162,7 +143,7 @@ Write $w=kM+z$. The ordinary coefficient in these words is
 $$
           Dr-Dh-k+1+A-s(U')=b-k+A+v=g-d,\qquad d=d_*-v .
 $$
-Here $0\le v<b-1$, so $b\nmid U'$. Thus (11) gives precisely [LastReset, (2)](../comparison/LastReset.md) including the clock-zero reset, using $s(U'M-1)=s(U')-1+Dh$ and (7). The phase $w-i'+g-d-1$ agrees with $z-t+A-1$ on the stable cycle. The shift by $U'M-1$ places it on the **preceding** orbit. At the first word $L/2\le w\le kM+2Dh$. For the lower bound use the deficit bound and $r\asymp_b M$. For the upper bound, over the preceding $r$ clocks the costs in (11) are $Dr-O_b(h)$, ending any inherited nonnegative string from height $O_b(r)$ in bounded time. Fresh nonnegative heights immediately fall, and for the last fixed number of inputs the costs are at least $Dr-Dh-O_b(1)$ by complementation. These estimates are uniform over (8).
+Here $0\le v<b-1$, so $b\nmid U'$. Thus (11) gives precisely [LastReset, (2)](../comparison/LastReset.md) including the clock-zero reset, using $s(U'M-1)=s(U')-1+Dh$ and (7). The phase $w-i'+g-d-1$ agrees with $z-t+A-1$ on the stable cycle. The shift by $U'M-1$ places it on the **preceding** orbit. At the first word $L/2\le w\le kM+2Dh$. For the lower bound use the deficit bound and $r\asymp_b M$. For the upper bound, over the preceding $r$ clocks the costs in (11) are $Dr-O_b(h)$, ending any inherited nonnegative string from height $O_b(r)$ in bounded time. Fresh nonnegative heights immediately fall, and for the last fixed number of inputs the costs are at least $Dr-Dh-O_b(1)$ by complementation. These estimates are uniform over the heights in (8).
 
 Consequently for fixed $h$, over all usable $r$ and all the possible failing rows under consideration,
 $$
