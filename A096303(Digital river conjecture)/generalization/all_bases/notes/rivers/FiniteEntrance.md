@@ -89,6 +89,8 @@ This supplies the inputs of Section 1. Every obstruction has been excluded, so [
 
 ## 4. Verification and scope
 
+The [Lean proof](../../lean/Classification/General/Obstruction.lean) identifies (1) with existence of a compatible string. [The generated data](../../lean/Classification/General/ObstructionData.lean) are checked using kernel reduction. This includes coverage of stable nonzero residues, the period and least representative of each cycle, uniqueness of the keys and the first empty column. The physical conclusion in `row_entrance` is conditional on `Passage`. The validity of the input comparison estimates is a separate obligation. Run `python -B emit_obstructions.py --check --jobs 10` to [regenerate and compare the tables](emit_obstructions.py).
+
 Run the following command here with Python 3.10 or later, assertions enabled and a C11 compiler.
 
 ```text

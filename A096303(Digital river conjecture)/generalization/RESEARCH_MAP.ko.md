@@ -6,6 +6,10 @@
 
 **현재 증명 경로.** [11~256의 통합 판정](all_bases/notes/rivers/FiniteEntrance.md), [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$부터 $2^{22}-1$까지](all_bases/notes/rivers/BandEntrance.md)의 분모별 검사와 [$2^{22}$부터의 공통 시계](all_bases/notes/rivers/MiddleDepth.md)가 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
 
+**첫 Lean 형식화.** [전 진법 검사 목록](all_bases/lean/GeneralCheck.lean)을 기존 1,500건 공리 검사와 분리했다. [배수의 자릿수 합 지정](all_bases/lean/Classification/General/Interpolation.lean), [높이의 합동 조건](all_bases/lean/Classification/General/HeightChoice.lean), [공통 행에서의 합류와 이를 실현하는 실제 반복](all_bases/lean/Classification/General/Increasing.lean)이 Lean 4.19에서 통과했다. 배수 $j$를 처리할 때 $j$보다 앞선 항의 차는 0이고 $j$번째 차는 $b-1$인 두 정수만 만들면 된다. 뒤의 항은 다음 단계에서 조정한다.
+
+[11–256의 표](all_bases/lean/Classification/General/ObstructionData.lean)에서는 1,142개 순환의 대표와 주기, 비영 안정 나머지의 포괄성, 3,896개 위상 묶음과 첫 빈 열을 커널로 확인했다. [역방향 귀납 정리](all_bases/lean/Classification/General/Obstruction.lean)는 실제 반복에서 가능한 후보를 뽑고 다음 구간에 전달할 수 있다는 두 가정을 쓴다. 표를 만드는 수학적 상계와 실제 반복에서 두 가정이 성립한다는 증명은 이 결과에 포함되지 않는다. 이 단계에 포함한 정리에는 `native_decide`가 필요하지 않았다.
+
 **11–256을 같은 판정으로 묶었다.** [유한 진입 정리](all_bases/notes/rivers/FiniteEntrance.md)는 1,142개 비영 순환의 3,896개 위상 묶음에서 같은 방법으로 마지막 반복을 거꾸로 읽는다. 블록 $j$의 묶음 $i$에 남은 값을 $B_j(i)$라 하면 다음에 붙일 수 있는 값은
 $$
  B_{j+1}(i)=\{a\in S(i):\ \exists a'\in B_j(i+1),\ a\le a'+1\}

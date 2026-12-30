@@ -19,6 +19,16 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 `../../base05/lean`, `../../base09/lean`, `../../power_family/lean`, `../../zero_cycle/lean`이다.
 소스의 사본이나 별도의 외부 패키지가 필요하지 않다. 각 프로젝트의 빌드 캐시는 Lake가 관리한다.
 
+## 전 진법 공통 증명의 형식화
+
+[일반화 검사](GeneralCheck.lean)는 기존 1,500건 검사와 분리했다. 이 디렉터리에서 `./check-general.ps1`을 실행하면 지정된 모듈만 빌드한 뒤 각 정리의 공리를 확인한다. 기본 Lean 스레드 수는 2이다.
+
+- [자릿수 합 지정](Classification/General/Interpolation.lean)은 진법과 서로소가 아닌 배수도 다룬다. [높이 선택](Classification/General/HeightChoice.lean)은 임의의 등차수열에서 쓸 수 있는 높이를 준다.
+- [행 합류](Classification/General/RowMerge.lean)와 [실제 반복](Classification/General/Increasing.lean)은 지정된 위상에 맞춰 이미 배치한 유한 목록의 합류를 보인다.
+- [연속 실패의 배제](Classification/General/Obstruction.lean)는 가능한 마지막 반복을 역순으로 좁혀 간다. [구체적인 1,142개 표](Classification/General/ObstructionData.lean)에서 필요한 유한 부분은 커널로 판정한다. 생성 결과는 `../notes/rivers`에서 `python -B emit_obstructions.py --check --jobs 10`으로 비교한다.
+
+이 단계만으로 모든 진법의 합류 정리가 나오지는 않는다. 특히 `Obstruction.Passage`의 두 조건을 실제 궤도에서 도출해야 한다.
+
 ## 2진법부터 10진법까지의 전체 판정
 
 [Statement.lean](Classification/Statement.lean)은 자릿수 합, 반복, 합류를 정의한다. 독립적인 자릿수 재귀식과 반복으로 재진술한 [Audit.lean](Audit.lean)과 [공리 보고서](axioms.txt)를 함께 참조한다.

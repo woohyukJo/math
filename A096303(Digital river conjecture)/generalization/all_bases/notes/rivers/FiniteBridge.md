@@ -85,6 +85,18 @@ $$
 $$
 In fact separate the prefix $i-1$ and complement $b^c iU+i-1$ in the $l$ low places. The low $c$ digits of the latter number are precisely $i-1$. Concatenate the positive and complemented integers with enough padding to prevent overlaps in the products through $L$. Include a dummy complementary term with $U=0$. Its length can be increased at will, giving every sufficiently large baseline $v$ divisible by $D$. Finally $Z\equiv s(Z)=v+T_1\equiv0\bmod D$. This proves (2).
 
+### Triangular form used in Lean
+
+The [formal proof](../../lean/Classification/General/Interpolation.lean) needs the identity (4) only for $i\le j$. In particular it is enough to construct $A,B$ with $s(iA)=s(iB)$ for $1\le i<j$ and $s(jA)-s(jB)=D$. Here is a shorter way to deal with a composite base.
+
+Repeatedly strip the gcd with $b$ from $j$ to get $j=kt$, where $(k,b)=1$ and $t\mid b^{r+1}$ for some $r\ge0$. Set
+$$
+             A_1=b^{r+1}/t,\qquad A_0=\gcd(A_1,b^r).
+$$
+For $0\le d\le r$ the divisibility tests $b^d\mid w A_0$ and $b^d\mid w A_1$ agree, since $w A_0=\gcd(w A_1,w b^r)$. For $0<w<t$ both products are below $b^{r+1}$. At $w=t$ the second is $b^{r+1}$ and the first is strictly smaller. Indeed equality would imply $b\mid t$, contrary to $b\nmid j$. Their valuations differ by exactly one. The [arithmetic lemma](../../lean/Classification/General/RadixSplit.lean) chooses the two upper factors $1+kh_a$ modulo $b^{r+2}$, and [the column construction](../../lean/Classification/General/Columns.lean) takes the lower power strictly larger than $jk$.
+
+A signed sum can always be stored as the difference of just two columns. Concatenating two words with sufficient padding adds their columns on all indices through the current bound. At the new index the discrepancy still belongs to $D\mathbb Z$ because the preceding difference at index one does, by the digit congruence. Add the required multiple of the new diagonal column, exchanging its two words for a negative multiplier. At an index divisible by $b$ the previous values already suffice. Finally complement only the second word as above. This proves (2), including that the same pair of words serves every sufficiently large baseline.
+
 ## 3. The decreasing indices
 
 Choose $d_0>e$ with $d_0\equiv2-A\bmod D$. Choose a sufficiently large $R\equiv1-d_0\bmod D$. Its size only has to guarantee nonnegativity in the initial steps below. We use the recurrence
@@ -158,6 +170,8 @@ $$
 Choose $c$ large enough that **all** the computed low values and intermediate low excesses are below $b^c$. Then $y_i=C-1-x_{i,0}\ge0$ gives (7). This finishes the decreasing construction.
 
 ## 4. The increasing indices and the final carry
+
+The [row schedule](../../lean/Classification/General/RowMerge.lean) and [its realization](../../lean/Classification/General/Increasing.lean) are proved in Lean. The latter uses the actual digit sum, step and iterates of the classification statement.
 
 Starting at row $a_i$ with offset $y_i$, prescribe increasing row updates
 $$
