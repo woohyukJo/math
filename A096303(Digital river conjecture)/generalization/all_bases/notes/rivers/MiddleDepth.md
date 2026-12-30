@@ -1,10 +1,14 @@
 # One clock for the intermediate bases
 
-**Status.** Hand proof candidate for $2^{23}\le b<2^{27}$ and periods $\ell\le b/40$, with [fixed rational checks](verify_middle_depth.py). No label, denominator or radix is enumerated. For the other periods [AllPeriods23](AllPeriods23.md) and its cited estimates remain available.
+**Status.** Hand proof candidate with [rational checks](verify_middle_depth.py) and a [long-period estimate](../comparison/LongPeriods.md). The proof does not enumerate ordered phase lists. Its only scan of reduced denominators in the indicated range is for $bf<6400^2$ and $\ell>b/40$, with $f$ defined below. The comparisons have not been formalized in Lean.
 
-**Theorem.** In this range of bases take any nonzero doubling cycle of length $\ell\le b/40$ modulo the odd part of $b-1$. For every fixed integer $e\ge0$, any two nonnegative starts whose shifted residues $x+e,y+e$ belong to this cycle meet under $n\mapsto n+s_b(n)+e$, allowing unequal iteration counts.
+**Theorem.** Let $2^{23}\le b<2^{27}$. At any fixed integer drift $e\ge0$ two nonnegative starts with $x+e,y+e>0$ meet under $n\mapsto n+s_b(n)+e$ if and only if their shifted residues lie on the same doubling cycle modulo the odd part of $b-1$. The iteration counts may differ.
+
+Necessity follows by reducing one step modulo the odd part and cancelling a common power of two. Use [AlignedZero](../../../zero_cycle/notes/AlignedZero.md) on the zero cycle. For a nonzero cycle let $\ell$ be its period, $m$ its reduced denominator and $b=fm+1$. For $\ell>b/40$ use [LongPeriods](../comparison/LongPeriods.md), which uses only the general width test and the convexity argument of Section 3 below from this note. The remainder of the proof treats $\ell\le b/40$ without enumerating radices, denominators or cycles.
 
 The clock length is $b^4$ and the target height is $b^5$ throughout. The comparison argument has two forms, as in [CommonDepth](CommonDepth.md) at depth four. The only change of estimate within the direct comparison is a lower bound on the first fast coefficient.
+
+**Consequence.** The rule $J=\min\{j\ge4:24\cdot3^{j-4}\ge .75(1+\log_2 b)-3\}$ gives the clock $b^J$ and height $b^{J+1}$ on every nonzero cycle from $2^{23}$ onwards. Indeed $J=4$ here and CommonDepth applies from $2^{27}$. For $b\ge40\,960\,000$ even the longest periods use no denominator scan since $bf\ge6400^2$. Fixed numerical bounds, including the frequency estimates, are still needed.
 
 ## 1. Inputs for the entrance argument
 
@@ -184,4 +188,4 @@ This proves convexity of the left side of (7) minus the right side in $\log b$.
 
 Use both endpoints of $[B,16B]$, both ends of the $t$ interval and the successive pairs of endpoints $40,256,1280,\infty$ in $P$. The [rational computation](verify_middle_depth.py) gives a margin greater than $.0003$ in (7) throughout. The strict width implication of AutomaticWeight and [EntranceChain, Section 5](EntranceChain.md) now give the claimed coalescence. $\square$
 
-**Reproduction.** Run `python -B verify_middle_depth.py` in this directory. The 24 tests are for (7). The script also verifies the return counts, the two weight fractions, the bounds for the binary words and the other scalar estimates above.
+**Reproduction.** Run `python -B verify_middle_depth.py` in this directory. The 24 tests are for (7). The script also verifies the return counts, the two weight fractions, the bounds for the binary words and the other scalar estimates above. For longer periods also run `python -B ../comparison/verify_long_periods.py --grid --jobs 10`. The projection bound in Section 3 of [LongPeriods](../comparison/LongPeriods.md) is sufficient on its own for the spectral part when $bf\ge6400^2$.

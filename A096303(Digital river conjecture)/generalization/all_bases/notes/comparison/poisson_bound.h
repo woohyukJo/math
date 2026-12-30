@@ -241,8 +241,8 @@ typedef struct {V eta,mean,delta,smoother;} PoPrice;
 
 /* The same discounted motion estimate is valid down to 2^18. */
 static int po_price(Mod M,U b,U d,PoPrice *out){
-    ck(b>=262144 && b<2*PO_BASE && d>=1 && d<56 && b==M.m*d+1);
-    ck(M.ell*56>b);
+    ck(b>=262144 && b<40960000 && d>=1 && d<56 && b==M.m*d+1);
+    ck((V)M.ell*56>b);
     const V Q=PO_PRICE,pi=3141590,pi_hi=3141600,W=1641100;
     U bin=(U)up((V)4*b,M.ell);
     PoMatrix *mat=po_matrix(bin);

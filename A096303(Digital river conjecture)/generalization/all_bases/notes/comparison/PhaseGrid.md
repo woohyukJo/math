@@ -1,6 +1,6 @@
 # Finite calculation for the phase energy bounds
 
-The [C program](phase_energy.c) computes the grouped Fourier estimates in [PhaseEnergy](PhaseEnergy.md). The [Python program](verify_phase_energy.py) supplies polynomial coefficients, checks the time tails, integrates the motion bounds, and tests the entrance inequality of [AllPeriods23](../rivers/AllPeriods23.md). The calculation ranges over radices. It does not enumerate the inputs, drifts or nonzero labels of the river.
+The [C program](phase_energy.c) uses the [shared kernels](phase_kernels.h) to compute the grouped Fourier estimates in [PhaseEnergy](PhaseEnergy.md). The [Python program](verify_phase_energy.py) supplies polynomial coefficients, checks the time tails, integrates the motion bounds, and tests the entrance inequality of [AllPeriods23](../rivers/AllPeriods23.md). The calculation ranges over radices. It does not enumerate the inputs, drifts or nonzero labels of the river.
 
 Run `python -B verify_phase_energy.py --grid --jobs 12` here. This uses a C11 compiler and independent workers with a temporary executable. A smaller number of workers gives the same result. With only `--audit` the program also builds the executable and tests the orbit construction. With no option it checks the weights, scalar inequalities and tail estimates.
 

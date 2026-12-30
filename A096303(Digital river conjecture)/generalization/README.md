@@ -8,7 +8,9 @@ In [bases 257 through 262,143](all_bases/notes/rivers/MovingRows.md) the same pr
 
 For $b\ge2^{27}$ the [same depth rule](all_bases/notes/rivers/CommonDepth.md) works for every period. A [maximum over divisors](all_bases/notes/comparison/DivisorEnvelope.md) reduces the phase estimates to two fixed Poisson integrals. The calculation is independent of the radix and the cycle. The earlier [direct proof from $2^{32}$](all_bases/notes/rivers/LogarithmicDepth.md) is also available.
 
-For $2^{18}\le b<2^{23}$ the [unified comparison](all_bases/notes/rivers/BandEntrance.md) uses [one scan](all_bases/notes/comparison/BandScan.md) of the odd denominators below $2^{23}$. It checks why the same ordered phase list, when needed, suffices for several bases. For $2^{23}\le b<2^{27}$ a [period bound](all_bases/notes/rivers/MiddleDepth.md) covers $\ell\le b/40$ by convexity in $\log b$. [AllPeriods23](all_bases/notes/rivers/AllPeriods23.md) and its dependencies cover longer periods.
+For $2^{18}\le b<2^{23}$ the [unified comparison](all_bases/notes/rivers/BandEntrance.md) uses [one scan](all_bases/notes/comparison/BandScan.md) of the odd denominators below $2^{23}$. It checks why the same ordered phase list, when needed, suffices for several bases.
+
+From $2^{23}$ the [same depth rule](all_bases/notes/rivers/MiddleDepth.md) applies to every nonzero cycle. For $2^{23}\le b<2^{27}$ the clock length is $b^4$ and the target height is $b^5$. The [long-period calculation](all_bases/notes/comparison/LongPeriods.md) uses only arithmetic on the reduced denominators and a fixed set of frequencies. At $b\ge40\,960\,000$ even the denominator scan disappears.
 
 For [bases 128 through 256](all_bases/notes/rivers/SuffixEntrance.md) one test covers all 742 nonzero cycles. It keeps only the strings of groups still possible on a path missing the final list. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base.
 
