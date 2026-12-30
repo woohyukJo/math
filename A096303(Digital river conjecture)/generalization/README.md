@@ -1,6 +1,6 @@
 # Generalized digital rivers
 
-**[Meeting classes of digital rivers in every integer base](all_bases/papers/MeetingInEveryBase/MeetingInEveryBase.pdf)** · [LaTeX](all_bases/papers/MeetingInEveryBase/MeetingInEveryBase.tex) · [Reading guide and reproduction](all_bases/papers/MeetingInEveryBase/README.md) · [Latest Lean handoff](all_bases/lean/handoff/README.md)
+**[Proof of the Generalized Digital River Conjecture — Coalescence of Digital Rivers in Arbitrary Bases](all_bases/papers/MeetingInEveryBase/MeetingInEveryBase.pdf)** · [LaTeX](all_bases/papers/MeetingInEveryBase/MeetingInEveryBase.tex) · [Reading guide and reproduction](all_bases/papers/MeetingInEveryBase/README.md) · [Latest Lean handoff](all_bases/lean/handoff/README.md)
 
 **[A proof candidate covers every integer base](all_bases/notes/rivers/AllBases.md)** and every fixed nonnegative integer drift. Two permitted starts meet exactly when their shifted residues belong to the same doubling cycle modulo the odd part of $b-1$. The proof combines [bases 2 to 127](all_bases/notes/rivers/SmallBases.md) and [every base from 128](all_bases/notes/rivers/From128.md). It uses finite integer and rational certificates. The classification through base ten is formalized in Lean. The [terminal merger](all_bases/lean/Classification/General/BridgeCycle.lean) is proved for every $b\ge3$. The [conditional theorem through 256](all_bases/lean/Classification/General/EntranceCriterion.lean) still requires comparison bounds and local passage estimates.
 

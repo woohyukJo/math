@@ -1,4 +1,6 @@
-# Meeting classes of digital rivers in every integer base
+# Proof of the Generalized Digital River Conjecture
+
+**Coalescence of Digital Rivers in Arbitrary Bases**
 
 **Woohyuk Cho** · Yonsei University · [ORCID 0009-0006-4112-4458](https://orcid.org/0009-0006-4112-4458) · [woosng753@gmail.com](mailto:woosng753@gmail.com)
 

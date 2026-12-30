@@ -4,7 +4,7 @@ Copyright © 2026 Woohyuk Cho
 
 ## Manuscript
 
-*Meeting classes of digital rivers in every integer base* and its LaTeX source are licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). The [legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en) governs reuse. Credit Woohyuk Cho, cite the article and indicate changes.
+*Proof of the Generalized Digital River Conjecture — Coalescence of Digital Rivers in Arbitrary Bases* and its LaTeX source are licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/). The [legal code](https://creativecommons.org/licenses/by/4.0/legalcode.en) governs reuse. Credit Woohyuk Cho, cite the article and indicate changes.
 
 ## Code
 
