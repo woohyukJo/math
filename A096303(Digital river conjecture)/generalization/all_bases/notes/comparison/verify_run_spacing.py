@@ -5,6 +5,7 @@ from verify_crossing_potential import log_bounds
 
 BASE = 1 << 18
 CAP = 1536
+HIGH_CAP = 1500
 RADII = ((61,287),(63,313),(64,340),(66,370),(70,405))
 
 
@@ -22,9 +23,9 @@ def velocity():
     assert Q(2,3)+Q(6,13)-Q(1,10)>1
     assert Q(5,4)-(1-log_bounds(Q(4,3))[1])*Q(4,3)<Q(".31")
     assert log_bounds(Q(8,3))[1]<1
-    assert log_bounds(Q(5500,6))[1]<7
-    # Potential loss using M <= .31 ell+2, ell<=5461.
-    n=Q(".31")/CAP+Q(25,BASE)
+    assert log_bounds(Q(5600,6))[1]<7
+    # Potential loss using M <= .31 ell+2, ell<=5592.
+    n=Q(".31")/HIGH_CAP+Q(25,BASE)
     rate = 1+Q(1,1)/(Q(".49")*(Q(".49")*BASE-1)*Q(".75"))
     end=1/(Q(".49")*BASE-1)**2/Q(".75")
     top=n*rate+end
@@ -94,7 +95,28 @@ def test():
                         best=min(best,g-n*ln/b)
         print("Dyadic exponent, minimum weight size, fraction",e,q,sig)
     print("Smallest slack in billionths",best*10**9//1)
-    assert best>0
+    assert best>Q(".0002128")
+    # Additional interval at exponent 22. Bound N by the return count
+    # there instead of the whole period, and keep the tangent at 1/16.
+    assert Q(1,16) <= (1-Q(5*CAP,4*2**15))/15
+    assert 2**23//HIGH_CAP <= 5592
+    q,sig=fraction(22)
+    assert (3*23**2+1)//2+22*23 == 1300 < (2**23+CAP-1)//CAP
+    margin=1
+    for b in [2**22,2**23]:
+        for u in [Q(1,CAP),Q(1,HIGH_CAP)]:
+            for h,mx,floor in [(11,Q(".14"),Q(23,24*16)-Q(1,256)),
+                               (8,Q(".181"),Q(".14"))]:
+                for t in [Q(0),floor/(h+1),mx/(h+1)]:
+                    w=Q("4.72")*u+Q(405,2**22)+Q(1520,b)+t
+                    n=max(Q(q),b*w/sig)
+                    g=max(floor,(h+1)*t)-Q("4.19")*u-Q(880,2**22)-Q(195,b)+h*t
+                    ln=log_bounds(1+n)[1]
+                    assert ln+1+Q(1,14)<14
+                    assert Q(14*b,15)/n>max(13,log_bounds(Q(q))[1]+4)
+                    margin=min(margin,g-n*ln/b)
+    assert margin>Q(".0059")
+    print("Extra interval from 1500, slack in millionths",margin*10**6//1)
 
 
 if __name__=="__main__":

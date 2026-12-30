@@ -1,6 +1,6 @@
 # One comparison test from $2^{18}$ to $2^{23}$
 
-**Status.** Hand proof candidate with a [finite integer and rational calculation](../comparison/BandScan.md). A single calculation covers the five dyadic intervals, including all reduced denominators. It does not assume a separate result for the proper divisors of $b-1$.
+**Status.** Hand proof candidate with a [finite integer and rational calculation](../comparison/BandScan.md). One calculation covers all reduced denominators in the five dyadic intervals. The last interval uses no ordered phase lists. It does not assume a separate result for the proper divisors of $b-1$.
 
 **Theorem.** For $2^{18}\le b<2^{23}$ let $m_{\rm odd}$ be the odd part of $b-1$. Fix any integer $e\ge0$. Write $T_e(x)=x+s_b(x)+e$. For nonnegative integers $x,y$ with $x+e,y+e>0$,
 $$
@@ -23,7 +23,7 @@ $$
 $$
 where $G$ is the largest divisor of $\ell$ supported on primes dividing $b$. We have $b-1>60(h+1)^2$.
 
-Use three fractional parts in [DigitProfile](../comparison/DigitProfile.md) and denote the final return cost, rounded height, launch reduction and total transfer tolerance by $a,w,\tau,\eta$. In the direct test the integer height is $b^4$. In a test that first takes a velocity the height is $b^5$. In both cases the clock is one power below the height. Set
+In [DigitProfile](../comparison/DigitProfile.md) normally use three fractional parts. Denote the final return cost, rounded height, launch reduction and total transfer tolerance by $a,w,\tau,\eta$. The three-digit direct test has height $b^4$. Both the four-digit direct test and the test that first takes a velocity have height $b^5$. In every case the clock is one power below the height. Set
 $$
  d_-=\lfloor b(a-w-\tau-\eta)-32\rfloor,\qquad
  d_+=\lceil b(a+\eta)+8\rceil,\qquad C=1-d_- .
@@ -34,14 +34,16 @@ For some $0\le t\le t_*$ the test supplies
 $$
       (C-c+N+3)/b\le W+t,\qquad (g_*-C)/b\ge D(t)                    \tag{1}
 $$
-where $D$ is affine or the maximum of two affine functions. Use [AutomaticWeight](AutomaticWeight.md) with auxiliary scalar 14 and either of the two choices
+where $D$ is affine or the maximum of two affine functions. Use [AutomaticWeight](AutomaticWeight.md) with auxiliary scalar 14 and any of the following choices
 $$
  \begin{aligned}
       q&=B/64,  &\sigma&=.900+.015(h-18),\\
-      q&=B/256, &\sigma&=.810+.030(h-18).
+      q&=B/256, &\sigma&=.810+.030(h-18),\\
+      q&=17B/512, &\sigma&=.930,.945,.956,.964,.970
+                       \quad\text{in increasing order of }h.
  \end{aligned}                                                       \tag{2}
 $$
-In both take $j=\lfloor\sqrt q/2+q/160\rfloor$ and $N_0=\lceil1.5(h+1)^2+22(h+1)\rceil$. The fraction in (3) of AutomaticWeight exceeds the stated $\sigma$ in all ten tests. Put $V(t)=\max(W+t,\sigma q/b)$. Require
+In each case take $j=\lfloor\sqrt q/2+q/160\rfloor$ and $N_0=\lceil1.5(h+1)^2+22(h+1)\rceil$. The fraction in (3) of AutomaticWeight exceeds the stated $\sigma$ in all fifteen tests. Put $V(t)=\max(W+t,\sigma q/b)$. Require
 $$
     17V(t)\le\sigma,\quad
     \log(1+bV(t)/\sigma)\le12.92,\quad
@@ -83,7 +85,7 @@ The [scalar checker](../comparison/verify_interval_band.py) verifies (3) with th
 
 ### Full periods
 
-If $P\ge1536$ apply RunSpacing directly. Otherwise an empirical full-period test is available at $P\ge192$ with $\omega=2.36/P$. The symmetric-shift proof of PathBounds works here since $2.35+1.05/192<2.36$ and the fixed error is less than $.003$. We can use $(\nu,d_*)=(8,.181)$ and
+If $P\ge1536$, or $b\ge2^{22}$ and $P\ge1500$, apply [RunSpacing](../comparison/RunSpacing.md) directly. Otherwise an empirical full-period test is available at $P\ge192$ with $\omega=2.36/P$. The symmetric-shift proof of PathBounds works here since $2.35+1.05/192<2.36$ and the fixed error is less than $.003$. We can use $(\nu,d_*)=(8,.181)$ and
 $$
               L(t)=7/16-d-.55/P-30/b.                              \tag{5}
 $$
@@ -98,6 +100,10 @@ $$
  \end{array}
 $$
 Use the exponent-one part of RunSpacing, (2), and its two contraction estimates. That part gives $g_*/b+q_1-1>d_1-1.83/P-35/b$ without a condition on $v_2$. At $P\ge448$ we still have $\ell<18725$, $A\le .31\ell+25$ for the potential in that proof and $E<.001$. Thus the same loss suffices. The other term follows from (5). Each test uses (3). This permits a full-period proof from one discrepancy estimate on the denominator or on a single orbit.
+
+### Keeping four fractional parts
+
+For $b\ge2^{20}$ and $P<56$ let $p_0$ be the price of [OrbitAverages](../comparison/OrbitAverages.md), including the angular and step allowances in the definition of $p_0$ in Section 3 below. Take the same fast loss $\beta$ as in the affine comparison there. If $p_0+380/b\le.020$, [SlowDigits](../comparison/SlowDigits.md) gives (1) with $W$ and $G$ of (2) there, $N_0=N$, $D(t)=G+15t$ and $t_*=.0015$. The four-digit comparison acts on the full integer path. The three slow staircases are averaged in the reference, leaving the unit staircase unchanged. Test (3) at both ends.
 
 ## 3. First taking a velocity
 
@@ -179,6 +185,10 @@ $$
               k=3\text{ if }e_c\le.018,\quad k=4\text{ otherwise}.
 $$
 The same two radii as in Section 4 of that note give (6). For both uses of the discounted argument take $H_*=3.72$. The signed shift test uses the domain $|A|\le3.18$.
+
+### Resolving the remaining upper pairs
+
+In $2^{22}\le b<2^{23}$ the [joint spectrum](../comparison/JointBand.md) supplies (6) and (1) for every pair of a radix and a reduced denominator still needing a proof. It uses the same two-hit launch of Section 4 with $k=3$, and tests (3) with the last weight in (2). Thus the following transfer also applies to those pairs.
 
 ## 4. Two observations that reduce the transfer error
 

@@ -5,7 +5,7 @@
 #include "poisson_bound.h"
 #include "mean_bound.h"
 
-enum {BAND_BASE=262144, BAND_END=8388608, BAND_CAP=1536};
+enum {BAND_BASE=262144, BAND_TAIL=4194304, BAND_END=8388608, BAND_CAP=1536};
 typedef struct {U r2,r3,tau;} Launch;
 typedef struct {U width,slack[9];} Drop;
 typedef struct {U b,B,e,N,ell;} Band;
@@ -47,9 +47,10 @@ static Band band_data(U b,U ell){
  * At the rounded breakpoint we use the unsupplemented line. */
 static int band_weight(Band v,V W,S G,U nu3,U last,U bend){
     if(G<=0)return 0;
-    for(U a=0;a<2;a++){
-        V sigma=a?810000+30000*v.e:900000+15000*v.e;
-        V q=v.B/(a?256:64);
+    const U wide[5]={930000,945000,956000,964000,970000};
+    for(U a=0;a<3;a++){
+        V sigma=a==2?wide[v.e]:a?810000+30000*v.e:900000+15000*v.e;
+        V q=a==2?17*v.B/512:v.B/(a?256:64);
         V mid=bend?up(3*bend,nu3+3):0;
         int valid=1;
         for(U j=0;j<3;j++){
@@ -154,6 +155,19 @@ static int band_matched(Band v,V d,V cost){
     return 0;
 }
 
+/* SlowDigits (2)-(3): the price of the same discounted comparison
+ * on the entire four-digit reference. */
+static int band_slow(Band v,V price,V fast){
+    const V Q=PO_PRICE;
+    if(v.e<2)return 0;
+    const U gains[3]={1744,1989,2256};
+    V u=gains[v.e-2],eta=price+up(380*Q,v.b);
+    if(eta>20000)return 0;
+    V width=2*eta+up(u*Q,v.B)+up((v.N+100)*Q,v.b);
+    S gap=512000-(S)fast-(S)eta-(S)up((2*u+410)*Q,v.B)-(S)up(122*Q,v.b);
+    return band_weight(v,width,gap,45,1500,0);
+}
+
 /* Return values describe the proof used on one radix-denominator pair.
  * 1 = empirical full period, 2 = aligned empirical velocity,
  * 3 = direct affine velocity, 4 = signed shifts after the spectral bound. */
@@ -170,7 +184,8 @@ static U band_proof(Mod *M,U b,V d){
     PoPrice p;
     if(!po_price(*M,b,f,&p))return 0;
     V fast=cost+po_min(d,up(p.mean,po_floor_root(b)));
-    if(p.eta<=20000 && band_clock(v,3,p.eta,1050000,fast,16300,31408,1870))
+    if(band_slow(v,p.eta,fast) ||
+       (p.eta<=20000 && band_clock(v,3,p.eta,1050000,fast,16300,31408,1870)))
         return 3;
 
     V ip=po_div(M->ell,b);

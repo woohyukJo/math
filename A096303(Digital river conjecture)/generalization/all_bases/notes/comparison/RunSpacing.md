@@ -2,7 +2,7 @@
 
 **Status.** Hand proof candidate with [rational endpoint checks](verify_run_spacing.py). It replaces the short end of the phase calculation in [ThreeLevels](../rivers/ThreeLevels.md). The argument counts fractions near zero and one in a single period. No enumeration of binary words or individual cycles is needed.
 
-**Theorem.** In the range $2^{18}\le b<2^{23}$ take any nonzero label of period $\ell$ and put $P=b/\ell$. If $P\ge1536$, all starts on this label meet at every fixed nonnegative drift in the sense of ThreeLevels.
+**Theorem.** In the range $2^{18}\le b<2^{23}$ take any nonzero label of period $\ell$ and put $P=b/\ell$. If $P\ge1536$, or if $b\ge2^{22}$ and $P\ge1500$, all starts on this label meet at every fixed nonnegative drift in the sense of ThreeLevels.
 
 Use the negative stable lift, $D=b-1$, its fractions $\alpha_i$, and the first sign endpoints $p_1,q_1$ and width $d_1=1+p_1-q_1$ of the empirical field as in that note. Write $m$ for the reduced denominator of the fractions and $g_*$ for the least first coefficient of speed $b$.
 
@@ -63,7 +63,7 @@ $$
 $$
 Indeed $R_i\le y_i-\exp(c(y_i-1.25))$. Its maximum is $1.25-(1+\log c)/c$. Above $y_i=1$ the maximum after adding $y_i-1$ is at most $1.5+(2/c)(\log(2/c)-1)<1.5$. Below one use $R_i\le y_i$.
 
-Now apply Section 3 of CyclicPrefix. In a positive period the total variation of the translate is below $1.5\ell/D$. The magnitude of the slope of its integer maximum lies between $c/(\exp(c)-1)>1/2$ and $c/(1-\exp(-c))<2$. Hence the loss at the separate jump arguments is at most the total variation. The reserve $4/D$ pays more than $2\ell/D$ over a period, a contradiction. The arbitrary-interval reward is therefore at most $.31(\ell-1)$. In Section 3 of LatticeJump take $M=1+\lceil.31(\ell-1)\rceil$ and the same $T$. Since $\ell\le5461$, $A=M+T-1\le.31\ell+25$. Its error satisfies $E/(c(1-E))<.32/P+28/b$. This proves (2).
+Now apply Section 3 of CyclicPrefix. In a positive period the total variation of the translate is below $1.5\ell/D$. The magnitude of the slope of its integer maximum lies between $c/(\exp(c)-1)>1/2$ and $c/(1-\exp(-c))<2$. Hence the loss at the separate jump arguments is at most the total variation. The reserve $4/D$ pays more than $2\ell/D$ over a period, a contradiction. The arbitrary-interval reward is therefore at most $.31(\ell-1)$. In Section 3 of LatticeJump take $M=1+\lceil.31(\ell-1)\rceil$ and the same $T$. Since $\ell\le5592$, $A=M+T-1\le.31\ell+25$. Its error satisfies $E/(c(1-E))<.32/P+28/b$. This proves (2).
 
 ## 3. Coupling the width with the gain
 
@@ -101,4 +101,12 @@ The lower bound (3) of that note exceeds $\sigma$ in each of the five cases. Wit
 $$
              \sigma G\ge V\log(1+V/(\sigma x)).
 $$
-The right side is convex jointly in $V,x$ since it is the perspective of $y\log(1+y/\sigma)$. It increases in $V$. Split the interval of $t$ at $a/(\nu+1)$ and check the two ends and the split point. At each such argument $G$ is affine in $u,x$ and $V$ is a maximum of affine functions. Therefore the four corners of $0\le u\le1/1536$, $1/(2B)\le x\le1/B$ suffice. The remaining restrictions in (1) of AutomaticWeight hold at the same corners by monotonicity or by clearing their positive denominators. The [rational checks](verify_run_spacing.py) give $G-(n/b)\log(1+n)>.0002128$. This completes the proof. $\square$
+The right side is convex jointly in $V,x$ since it is the perspective of $y\log(1+y/\sigma)$. It increases in $V$. Split the interval of $t$ at $a/(\nu+1)$ and check the two ends and the split point. At each such argument $G$ is affine in $u,x$ and $V$ is a maximum of affine functions. Therefore the four corners of $0\le u\le1/1536$, $1/(2B)\le x\le1/B$ suffice. The remaining restrictions in (1) of AutomaticWeight hold at the same corners by monotonicity or by clearing their positive denominators. The [rational checks](verify_run_spacing.py) give $G-(n/b)\log(1+n)>.0002128$. This proves the assertion for $P\ge1536$.
+
+### The last part for $b\ge2^{22}$
+
+For $1500\le P\le1536$ take $v=1/16$. Indeed (1) with $k=15$ gives at least this bound even at $P=1536$. The estimate (2) only needs $v\le1/16$ and $v_2\ge v$. We have $\ell\le5592$ and the same logarithmic bound in the potential. In [CircularReturns](../rivers/CircularReturns.md) the choice $N\le1300$ suffices since $1.5\cdot23^2+22\cdot23<1300$ and $b-1>60\cdot23^2$. Thus use
+$
+                   W=t+4.72u+r_3+1520x
+$
+and the same $G$ with the constant $v$. The old bound $N_0=\lceil2^{23}/1536\rceil$ used in the weight fraction exceeds 1300. The four corners now use $1/1536\le u\le1/1500$ with $B=2^{22}$. The minimum slack exceeds $.0059$. This proves the remaining assertion. $\square$

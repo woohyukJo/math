@@ -186,19 +186,36 @@ typedef struct {
 static void joint_run(U idx,U mode){
     const U lo=idx*WIDTH,hi=lo+WIDTH;
     ck(hi<=BAND_END && (mode==1||mode==2));
-    JointRow all[9]={0};
+    JointRow all[8]={0};
+    V high_counts[7]={0};
     band_input();
     start(hi);
     for(U m=lo+1;m<hi;m+=2){
         if(m<3||m+1>=BAND_END)continue;
         Mod md=init(m);
         U first=1+(U)up(BAND_BASE-1,m)*m;
+        U d=(V)first<(V)BAND_CAP*md.ell?mean_bound(md,band_w,band_real):0;
+        /* Independently exhaust every pair above the cut. This part
+         * never asks for the order of phases along the orbit. */
+        U head=1+(U)up(BAND_TAIL-1,m)*m;
+        for(;head<BAND_END && (V)head<1500ull*md.ell;head+=m){
+            U how=band_proof(&md,head,d);
+            if(!how){
+                ck((V)5*md.ell<=head && (V)head<36ull*md.ell && (head-1)/m<=6);
+                printf("T %u %u %u\n",m,head,md.ell);
+                how=6;
+            }
+            high_counts[how]++;
+        }
+        if(head<BAND_END)high_counts[5]+=1+(BAND_END-1-head)/m;
+        if(first>=BAND_TAIL)continue;
+
+        /* Below the cut use just the least radix that needs the list. */
         U b=first;
         U method=0;
         if((V)b>=(V)BAND_CAP*md.ell)method=5;
         else{
-            U d=mean_bound(md,band_w,band_real);
-            for(;b<BAND_END&&(V)b<(V)BAND_CAP*md.ell;b+=m){
+            for(;b<BAND_TAIL&&(V)b<(V)BAND_CAP*md.ell;b+=m){
                 U how=band_proof(&md,b,d);
                 if(!how){method=0;break;}
                 if(how>method)method=how;
@@ -213,13 +230,13 @@ static void joint_run(U idx,U mode){
         JointRow *r=all+method;
         r->mods++;r->orbits+=t;r->seen+=size;r->volume+=(V)size*md.ell;
         if(mode==2||method<6)continue;
-        ck(b>=first && b<BAND_END && size<BAND_CAP);
+        ck(b>=first && b<BAND_TAIL && size<BAND_CAP);
         ck(representatives(&md,reps,BAND_CAP)==size);
         for(U j=0;j<size;j++){
             U a=reps[j];ck(a>0&&a<m);
             if(method==6){
                 U d=full(m,a,md.ell);
-                for(U c=b;c<BAND_END&&(V)c<(V)BAND_CAP*md.ell;c+=m){
+                for(U c=b;c<BAND_TAIL&&(V)c<(V)BAND_CAP*md.ell;c+=m){
                     if(!band_period(band_data(c,md.ell),d)){
                         printf("S %u %u %u %u %u %u\n",m,b,a,md.ell,d,c);
                         r->extra++;break;
@@ -236,6 +253,9 @@ static void joint_run(U idx,U mode){
         }
     }
     printf("Joint %u\n",idx);
+    printf("High");
+    for(U i=1;i<=6;i++)printf(" %llu",high_counts[i]);
+    printf("\n");
     for(U j=1;j<=7;j++){
         JointRow *r=all+j;
         printf("Band %u %llu %llu %llu %llu %llu %u\n",j,r->mods,r->orbits,

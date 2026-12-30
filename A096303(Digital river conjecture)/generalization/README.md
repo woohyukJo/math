@@ -10,7 +10,7 @@ In [bases 257 through 262,143](all_bases/notes/rivers/MovingRows.md) the same pr
 
 For $b\ge2^{27}$ the [same depth rule](all_bases/notes/rivers/CommonDepth.md) works for every period. A [maximum over divisors](all_bases/notes/comparison/DivisorEnvelope.md) reduces the phase estimates to two fixed Poisson integrals. The calculation is independent of the radix and the cycle. The earlier [direct proof from $2^{32}$](all_bases/notes/rivers/LogarithmicDepth.md) is also available.
 
-For $2^{18}\le b<2^{23}$ the [unified comparison](all_bases/notes/rivers/BandEntrance.md) uses [one scan](all_bases/notes/comparison/BandScan.md) of the odd denominators below $2^{23}$. It checks why the same ordered phase list, when needed, suffices for several bases.
+From $2^{22}=4\,194\,304$ the proof uses no ordered phase lists. The [unified comparison](all_bases/notes/rivers/BandEntrance.md) covers $2^{18}\le b<2^{23}$. In the upper interval the [joint spectrum](all_bases/notes/comparison/JointBand.md) treats all remaining pairs of a radix and a denominator in 45 comparisons. Only the lower interval uses [ordered phase information](all_bases/notes/comparison/BandScan.md).
 
 For $b\ge2^{23}=8\,388\,608$ the [same depth rule](all_bases/notes/rivers/MiddleDepth.md) works for every nonzero cycle without enumerating bases, denominators or phase lists. In $2^{23}\le b<2^{27}$ the height is $b^5$ and the clock length is $b^4$. For the [longest periods](all_bases/notes/comparison/LongPeriods.md), a [time primitive](all_bases/notes/comparison/TemporalPrimitive.md) bounds both ends of a moving integral. A fixed frequency calculation checks 39 intervals of $b/\ell$, where $\ell$ is the period.
 

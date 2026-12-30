@@ -276,13 +276,13 @@ def penalties(x):
     return tuple(int(S*(k*x+phi(t, v, x))) for t, v, k in SLATES)
 
 
-def curve(p, L, raw):
-    _, _, _, u, v, dt, jt = costs(p)
-    assert len(raw) == SIZE
+def curve(p, L, raw, *, bounds=None, step=D):
+    _, _, _, u, v, dt, jt = costs(p) if bounds is None else bounds
+    assert len(raw) == (465*step+99)//100
     table = []
     for i, (r, der, jumps, end) in enumerate(raw):
-        a = Q(i, D)
-        z = Q(i+1, D)*(1+Q(1, L*p))
+        a = Q(i, step)
+        z = Q(i+1, step)*(1+Q(1, L*p))
         den = v/max(NEAR, a)**2
         edge = max(NEAR, a-Q(".5"))
         r += ceil_cost((dt+den)*z+u*max(0, 1-(a/NEAR)**2))
@@ -293,8 +293,8 @@ def curve(p, L, raw):
     return L, table
 
 
-def score(p, tables):
-    d, ds, eps = costs(p)[:3]
+def score(p, tables, *, bounds=None, step=D, base=B):
+    d, ds, eps = (costs(p) if bounds is None else bounds)[:3]
     prices = []
     for i in range(-307, 307, 5):
         l, r = Q(i, 100), Q(min(307, i+5), 100)
@@ -303,7 +303,7 @@ def score(p, tables):
         if Q(".5") < l < Q(".92") <= r:
             l = Q(".92")
         for mo in motions(l, r, d, ds, eps):
-            choices = [estimate(t, mo, d, eps, B, 0, 0, p, D=D, L=L,
+            choices = [estimate(t, mo, d, eps, base, 0, 0, p, D=step, L=L,
                                 slates=SLATES, linear=len(LINEAR), spatial=True)
                        for L, t in tables]
             prices.append(min(choices)[0])

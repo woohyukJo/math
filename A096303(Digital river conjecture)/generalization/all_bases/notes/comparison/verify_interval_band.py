@@ -2,7 +2,8 @@
 
 The plain command checks the scalar estimates. --counts tests which
 denominators are covered before constructing phase sequences. --grid
-also generates and checks the remaining orbits.
+also generates and checks the remaining orbits. --upper proves the interval
+[2**22,2**23) separately without constructing ordered phase lists.
 """
 import argparse
 from collections import Counter
@@ -22,9 +23,11 @@ from verify_ordered_scan import audit, batch
 from verify_crossing_potential import log_bounds
 from verify_run_spacing import test as spacing, RADII
 from verify_poisson_bound import check as poisson
+from verify_slow_digits import check as slow_digits
 from verify_digit_profile import first_hits, activation
 
 ROOT = 2**18
+TAIL = 2**22
 END = 2**23
 PART = 2**14
 UNIT = 10**6
@@ -43,10 +46,13 @@ def logq(x):
     return (Q(exact[0]*10**12//1,10**12), Q(up(exact[1]*10**12),10**12))
 
 
-def price(e,small):
+def price(e,small,wide=False):
     b = 2**e
     q=b//(256 if small else 64)
     sig=Q(810+30*(e-18) if small else 900+15*(e-18),1000)
+    if wide:
+        q=17*b//512
+        sig=Q((930,945,956,964,970)[e-18],1000)
     j=(isqrt(6400*q)+q)//160
     assert 5<=j<=q//20
     n=(3*(e+1)**2+1)//2+22*(e+1)
@@ -140,6 +146,7 @@ def scalar():
     inverse()
     spacing()
     poisson()
+    slow_digits()
     assert 23**2*60 < ROOT-1 and (3*23**2+1)//2+22*23==1300
     assert Q(".05")*46 < 3
     assert Q("2.35")+Q("1.05")/192 < Q("2.36")
@@ -205,6 +212,7 @@ def scalar():
             assert Q(value,b0)+Q(2,b0-1)<Q(limit,b0) and n*100<b0
         assert Q(nr2+2*nr3+52,b0)<Q(1,48)
         price(e,True)
+        price(e,False,wide=True)
         q,sig,n0=price(e,False)
         for d,w,nu,seed in cases:
             for b in (b0,2*b0):
@@ -247,6 +255,8 @@ def relative(paths,cases,raw=None,options=()):
 
 
 def primary(raw,idx,count_only):
+    upper=[]
+    high=None
     records=[]
     failures=[]
     rows=[]
@@ -254,7 +264,15 @@ def primary(raw,idx,count_only):
     for line in raw.splitlines():
         label,*words=line.split()
         a=list(map(int,words))
-        if label==b"Joint":
+        if label==b"T":
+            m,b,l=a
+            assert m//PART==idx and m%2 and 119<m<b and TAIL<=b<END
+            assert (b-1)%m==0 and (b-1)//m<=6 and 5*l<=b<36*l
+            upper.append((m,b,l))
+        elif label==b"High":
+            assert len(a)==6 and min(a)>=0 and high is None
+            high=a
+        elif label==b"Joint":
             assert a==[idx] and part is None
             part=idx
         elif label==b"Band":
@@ -269,7 +287,7 @@ def primary(raw,idx,count_only):
         elif label in (b"R",b"S"):
             m,b,x,l,val,z=a
             assert not count_only and m//PART==idx and m%2 and 3<=m<END-1
-            assert ROOT<=b<END and (b-1)%m==0 and 0<x<m and 1<=l<m
+            assert ROOT<=b<TAIL and (b-1)%m==0 and 0<x<m and 1<=l<m
             assert b<TOP*l and gcd(x,m)==1 and pow(2,l,m)==1
             if label==b"R":
                 assert 320*l>b and (val>15600 or z>3000)
@@ -280,9 +298,13 @@ def primary(raw,idx,count_only):
         else:
             raise AssertionError(line[:100])
     assert len(rows)==7 and part==idx
-    assert sum(r[0] for r in rows)==PART//2-(idx in (0,END//PART-1))
+    lo,hi=idx*PART,(idx+1)*PART
+    expected=sum((END-2)//m-(TAIL-2)//m for m in range(max(lo+1,3),hi,2))
+    assert sum(high)==expected and high[5]==len(upper) and len(upper)==len(set(upper))
+    expected_low=PART//2-(idx in (0,TAIL//PART-1)) if lo<TAIL else 0
+    assert sum(r[0] for r in rows)==expected_low
     assert rows[5][4]==len(failures) and rows[6][4]==len(records)
-    return rows,records,failures
+    return rows,records,failures,high,upper
 
 
 def refine(exe,records,counts):
@@ -313,7 +335,7 @@ def refine(exe,records,counts):
     return records
 
 
-def run(scan,paths,jobs,count_only,save):
+def run(scan,paths,jobs,count_only,save,upper_only=False):
     data=payload()
     if save:
         save.mkdir(parents=True,exist_ok=False)
@@ -321,12 +343,12 @@ def run(scan,paths,jobs,count_only,save):
         raw=subprocess.check_output([scan,str(i),"2" if count_only else "1"],input=data)
         if save:
             (save/f"m{i:03}.txt").write_bytes(raw)
-        rows,records,failures=primary(raw,i,count_only)
+        rows,records,failures,high,upper=primary(raw,i,count_only)
         second=batch(paths,records) if records else b""
         if records and save:
             (save/f"r{i:03}.txt").write_bytes(second)
         todo,counts=relative(paths,records,raw=second)
-        return rows,todo,counts,failures
+        return rows,todo,counts,failures,high,upper
     results=[]
     parts=END//PART
     with ThreadPoolExecutor(max_workers=jobs) as pool:
@@ -341,11 +363,21 @@ def run(scan,paths,jobs,count_only,save):
     for j in range(7):
         row=tuple(sum(r[0][j][i] for r in results) for i in range(5))
         peak=max(r[0][j][5] for r in results)
-        print("Class",j+1,row,"peak",peak,flush=True)
+        print("Lower class",j+1,row,"peak",peak,flush=True)
         aggregate.append(row)
-    assert sum(r[0] for r in aggregate)==END//2-2
-    print("Direct histogram visits",aggregate[5][3],"ordered visits",aggregate[6][3],
+    assert sum(r[0] for r in aggregate)==TAIL//2-2
+    total=tuple(sum(r[4][i] for r in results) for i in range(6))
+    upper=sorted(case for row in results for case in row[5])
+    assert len(upper)==total[5]
+    print("Upper pairs",sum(total),total,flush=True)
+    title="Projected lower histogram visits" if count_only else "Lower histogram visits"
+    print(title,aggregate[5][3],"ordered visits",aggregate[6][3],
           "active phase representatives",aggregate[5][2]+aggregate[6][2],flush=True)
+    if upper_only:
+        from verify_joint_band import run as joint
+        joint(upper,jobs)
+        print("All upper pairs passed without phase lists.",flush=True)
+        return
     if count_only:
         print("Coverage count only. No ordered path or histogram was tested.")
         return
@@ -361,6 +393,9 @@ def run(scan,paths,jobs,count_only,save):
     assert not pending,pending[:10]
     assert not failed,failed[:10]
     assert sum(counts.values())==aggregate[6][-1]
+    print("All lower orbits passed.",flush=True)
+    from verify_joint_band import run as joint
+    joint(upper,jobs)
     print("Every remaining orbit passed.",flush=True)
 
 
@@ -370,6 +405,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--audit",action="store_true")
     modes=parser.add_mutually_exclusive_group()
+    modes.add_argument("--upper",action="store_true")
     modes.add_argument("--counts",action="store_true")
     modes.add_argument("--grid",action="store_true")
     parser.add_argument("--save",type=Path,help="New directory to record the per-part output")
@@ -378,7 +414,7 @@ def main():
     if args.jobs<1:
         parser.error("Choose a positive number of workers.")
     scalar()
-    if not (args.counts or args.audit or args.grid):
+    if not (args.counts or args.audit or args.upper or args.grid):
         return
     with TemporaryDirectory() as temp:
         def compiler(name):
@@ -389,8 +425,8 @@ def main():
         path=compiler("relative_paths")
         if args.audit or args.grid:
             audit(exe,path)
-        if args.counts or args.grid:
-            run(exe,path,args.jobs,args.counts,args.save)
+        if args.counts or args.upper or args.grid:
+            run(exe,path,args.jobs,args.counts or args.upper,args.save,args.upper)
 
 
 if __name__=="__main__":
