@@ -23,6 +23,7 @@ import Classification.General.PositiveLead
 import Classification.General.EarlyTiming
 import Classification.General.SiteMarks
 import Classification.General.Focused
+import Classification.General.BernoulliLines
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -320,3 +321,46 @@ import Classification.General.Focused
 #print axioms Classification.General.Realized.caps
 #print axioms Classification.General.CoarseExtremal.extract_with
 #print axioms Classification.General.Realized.focused
+#print axioms Classification.General.ClockApprox.sparse_clock
+#print axioms Classification.General.ClockApprox.approx
+#print axioms Classification.General.ExtremalCell.Flat.expansion
+#print axioms Classification.General.short_inside
+#print axioms Classification.General.RecordWindow.movement
+#print axioms Classification.General.RecordWindow.eventual_growth
+#print axioms Classification.General.RecordWindow.point_coefficient
+#print axioms Classification.General.RecordWindow.inverse
+#print axioms Classification.General.RecordWindow.law_at_level
+#print axioms Classification.General.RecordWindow.mass_at_grid
+#print axioms Classification.General.RecordWindow.ratio
+#print axioms Classification.General.MassRatioLimit.common_ratio
+#print axioms Classification.General.RelativeLaw.proportional
+#print axioms Classification.General.LevelPair.extract_inverse
+#print axioms Classification.General.LevelPair.AdjacentLaw.pairs
+#print axioms Classification.General.LevelPair.Pair.price
+#print axioms Classification.General.InverseLine.affine
+#print axioms Classification.General.InverseLine.converges
+#print axioms Classification.General.InverseLine.simultaneous
+#print axioms Classification.General.LinePortion.inverse_band
+#print axioms Classification.General.LinePortion.second_coefficient
+#print axioms Classification.General.LinePortion.eventual_inverse_band
+#print axioms Classification.General.LinePortion.interior
+#print axioms Classification.General.LinePortion.power_interior
+#print axioms Classification.General.LinePortion.extract
+#print axioms Classification.General.LinePortion.AlignedBands.realizes_after
+#print axioms Classification.General.LinePortion.Realizes.coefficient_lower
+#print axioms Classification.General.RecordWindow.pair_price
+#print axioms Classification.General.RecordWindow.subsequence_price
+#print axioms Classification.General.LinePrice.price_failure
+#print axioms Classification.General.LinePrice.approximable_of_often_high
+#print axioms Classification.General.extract_windows
+#print axioms Classification.General.SelectedLine.extract
+#print axioms Classification.General.SelectedLine.mesh
+#print axioms Classification.General.SelectedLine.bands
+#print axioms Classification.General.SelectedLine.second
+#print axioms Classification.General.SelectedLine.aligned
+#print axioms Classification.General.SelectedBounds.approximable
+#print axioms Classification.General.SelectedBounds.site
+#print axioms Classification.General.SelectedBounds.early
+#print axioms Classification.General.attained_price
+#print axioms Classification.General.bernoulli_lines
+#print axioms Classification.General.selected_of_lines

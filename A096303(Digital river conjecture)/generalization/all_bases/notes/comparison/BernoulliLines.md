@@ -1,6 +1,6 @@
 # Sharp bounds for record limits from the lines they admit
 
-**Status.** Hand proof candidate at every fixed integer base $b\ge2$. This is a theorem about scaled comparisons. It does not impose a distribution on the starts of physical rivers.
+**Status.** Hand proof candidate at every fixed integer base $b\ge2$. Section 6 states the [Lean theorem](../../lean/Classification/General/BernoulliLines.lean) for exact first passages and rational weights at $b\ge3$. This is a theorem about scaled comparisons. It does not impose a distribution on the starts of physical rivers.
 
 Write $D=b-1$, $s=s_b$, $F(x)=x+s(x)$. With $a$ an integer use either
 $$
@@ -233,3 +233,19 @@ $$
 The same conclusion holds when the attainment is earlier and only the running maximum is retained. Since $\log L/\lambda$ varies continuously from infinity to zero, this gives all the corresponding supporting lines of the lower convex envelope of the points $(v,c_v)$. In particular a corner at $v$ gives a speed bound over the whole path at $c_v$ even when $c_v$ is strictly above the first growing coefficient.
 
 This is a way to use coarse lower bounds on the line coefficients in a sharp inequality for arbitrary portions. The statement alone supplies no estimates for the gaps $c_{v+1}-c_v$ and no finite entrance or phase alignment. The [checks](verify_bernoulli_lines.py) test the weights, the two removals and the change of coefficient in (10).
+
+## 6. The exact first-passage theorem checked in Lean
+
+The [formal statement](../../lean/Classification/General/BernoulliLines.lean) concerns the form of (4) needed for the time tests. Fix $b\ge3$, a signed integer coefficient $a$, a rational $0<r<1$ and any allowed set of normalized phases preserved by time translations through multiples of $b^p$ for all sufficiently large $p$. Use exact portions starting at arbitrary clocks, each stopped at its first hit of $b^H$ by clock $b^H$, where $H$ tends to infinity. Take the running record, extend by constants on both sides and clip at $b^H$. Sample at the endpoints of any fixed interval of terminating fractions of the full time scale.
+
+If the output mass increment exceeds $P/Q$ times the time mass increment for arbitrarily large samples, with $P,Q$ positive integers, then
+$$
+                    P/Q \le L^v r^{c-a}
+$$
+for integers $c,v$ with [actual exact portions realizing the line](../../lean/Classification/General/LinePortion.lean) under the same phase condition. More precisely, for every $k$ with $b^k>2$ and every prescribed lower cutoff on the orders, there are a time order $p$, a spatial order $j$ above that cutoff with $j-p=v$, and a portion at coefficient $c$. In coordinates scaled by $b^p$ and $b^j$, its states differ from the diagonal by at most $3b^{-k}$ on $[b^{-k},1-b^{-k}]$. Its own clipped and extended record differs by at most $4b^{-k}$ throughout $[0,1]$.
+
+The proof uses only integer inequalities. After [extracting the cells](../../lean/Classification/General/Focused.lean), the [last-passage clocks](../../lean/Classification/General/WindowGrowth.lean) of all interior terminating levels have a common subsequence with terminating limits. This uses the negative-coefficient estimate on two adjacent clock cells. If both clock prefixes have too many digit units then growth after the level crossing stays within a fixed multiple of the jump allowance, contradicting the positive mass gain in the second cell.
+
+The [mass equation](../../lean/Classification/General/WindowInverse.lean) follows by bracketing each inverse clock with neighboring cuts. The inner ratio is rational since any one ordered pair of terminating levels determines it. The [two-level argument](../../lean/Classification/General/LevelPair.lean) and [its subdivisions](../../lean/Classification/General/InverseLine.lean) give a line for the inverse on a full cell. To keep margins on both sides, [restrict to its second child](../../lean/Classification/General/SelectedBand.lean). This adds the same digit to the two prefixes. The [interior estimate](../../lean/Classification/General/LineInterior.lean) controls the actual states behind the record, and removing the two prefixes preserves the required phase class. [Restoring their weights](../../lean/Classification/General/WindowPrice.lean) gives the claimed price, including the difference of spatial and time orders.
+
+No compactness or line-price inequality is an input to this first-passage statement. It makes no assertion about differentiability in (3), irrational weights, or the upper inequality rule. The application to a particular group still needs lower bounds on the coefficients of its possible lines.
