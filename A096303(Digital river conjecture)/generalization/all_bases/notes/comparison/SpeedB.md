@@ -18,6 +18,8 @@ Then the deadline improves to **$S/b$**. This includes arbitrary nonnegative mul
 
 In particular, at $c=A+D$ the second part applies for the coefficients $A$ in [PhaseBridgeEntry, Section 3](../rivers/PhaseBridgeEntry.md), since $\delta=1-A$. The two conclusions use different arguments. A fixed lower barrier at the line of slope $b$ leaves a possible bounded error at the last clock. The doubling condition removes it.
 
+[A uniform variant](../rivers/FourRowBarrier.md) proves part 1 for every $b\ge11$ and $h\ge6$, allowing the smaller of this margin and $b-2$. The proof of part 2 here also uses the stronger information in Section 2 about the terminal stretch.
+
 ## 1. A bound for an excursion below a high carry
 
 First we sharpen the small-floor step in the proof of [ExplicitCeilings, Section 1](../rivers/ExplicitCeilings.md). At coefficient $-A_*$ with

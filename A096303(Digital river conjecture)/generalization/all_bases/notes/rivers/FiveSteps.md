@@ -38,6 +38,8 @@ for every such orbit and the common early exit at $A$. In particular the individ
 
 ## 1. The fast passage with a smaller margin
 
+[FourRowBarrier](FourRowBarrier.md) now supplies this crossing with the same width and a common proof for both ranges of the required coefficient. We retain the original argument here.
+
 For $b\ge11$ the first conclusion of [SpeedB](../comparison/SpeedB.md) holds at coefficient $b-2$ or above. We give the argument because the bound in that note would require more than $D+A$ at the smallest bases.
 
 Use nonnegative inputs from clocks zero, one or two, or a fixed later clock with $x_i\ge bi$. Up to the simple target $S=q b^h$, $1\le q<b$, require

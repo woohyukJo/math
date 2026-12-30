@@ -8,6 +8,8 @@
 
 **11–256의 형식화가 한 정리로 모였다.** [조건부 판정](all_bases/lean/Classification/General/EntranceCriterion.lean)에서 미해결 입력은 비교 상계, 실제로 가능한 속도와 표 사이의 대응, 그리고 [네 종류의 국소 진입 조건](all_bases/lean/Classification/General/PhysicalEntrance.lean)이다. 이들이 성립하면 두 출발점에 같은 높이를 고르고, 마지막 반복들을 거꾸로 읽어, 최종 위치에 도달해 합류하는 것까지 Lean으로 증명된다.
 
+**네 행의 장벽으로 통합.** [빠른 도달의 공통 증명](all_bases/notes/rivers/FourRowBarrier.md)은 $b\ge11,\ h\ge6$에서 $\min(b-2,\lceil b/2\rceil+8)$ 이상인 계수에 적용된다. 큰 올림에서 장벽이 깨져도 올림 시각에서 세 번 더 진행하면 회복된다. 작은 올림은 마지막 행과 그 직전 행을 모두 비교한다. [Lean 증명](all_bases/lean/Classification/General/BarrierSpeed.lean)에는 진법별 검사가 없다.
+
 **늦은 반복의 상계도 낮은 계수 한 개에서 나온다.** [두 시간 구간만 쓰는 증명](all_bases/notes/rivers/DelayedWord.md)은 늦은 진입 높이가 $F$일 때 $U(F+1)^2$만큼 지연되면 계수 $d$의 모든 경로에서 높이가 $L(F+1)$ 이하임을 보인다. 낮은 계수의 상계를 첫 구간과 이어지는 구간에 한 번씩 쓴 뒤, 두 번째 구간의 마지막 자릿수로 비음수 경로의 지속을 배제한다. [블록에 적용한 결과](all_bases/lean/Classification/General/LastMark.lean)는 $h^3$의 여유로 충분하다. 이 단계에 필요한 선형 상계는 마지막 칸의 투영에서도 쓴다.
 
 **큰 기울기의 처리.** [속도 $B=b^v$에 대한 상계](all_bases/notes/comparison/FastLines.md)는 $v\ge2$, $b\ge11$이면 그 직선의 계수가 $B/2$보다 커야 한다는 정리다. [Lean 증명](all_bases/lean/Classification/General/HighLine.lean)에서는 가중치를 $(B-1)/B$로 바꿨다. 좋은 위치의 가중치가 전체의 $7/8$을 넘고 작은 계수에서 지불할 수 있는 합은 $874/1000$ 이하가 된다. 양 끝의 오차를 각각 $1/4000$까지 허용해도 모순이다.

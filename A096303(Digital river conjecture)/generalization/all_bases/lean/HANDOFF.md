@@ -43,6 +43,7 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 - [마지막 칸의 추정](Classification/General/MatchedCells.lean)은 묶음마다 낮은 계수 하나에서의 선형 상계와 이른 도달 배제로 충분하다. [초기 시간 검사](Classification/General/EarlyTiming.lean)의 `capture`는 실제 첫 도달의 최대 기록에 대해 필요한 기울기 상계를 받고, 커널이 검증한 0번 블록의 표를 적용한다.
 - [뒤따르는 시간 검사](Classification/General/SiteTiming.lean)는 첫 도달의 최대 기록에 대한 상계를 받아 진입 높이와 마감 시각에 각각 $h^3+1$의 여유를 준다. [실제 반복에의 적용](Classification/General/SiteMarks.lean)은 이른 마지막 반복이 있을 때 그 반복의 유일성과 오른쪽 진입의 배제를 보인다.
 - [묶음의 상계](Classification/General/GroupTiming.lean)를 가정할 때 강화한 속도는 실제 후보가 남은 경우에만 쓴다. [늦은 마지막 반복](Classification/General/LastMark.lean)의 경우 낮은 계수 하나의 선형 상계에서 [두 구간 논증](Classification/General/DelayedWord.lean)을 통해 끝의 높이를 제어한다.
+- [네 행 장벽](Classification/General/BarrierSpeed.lean)의 `Barrier.speed`는 $b\ge11$과 $h\ge6$에서 두 기존 계수 중 작은 쪽으로 목표 $qb^h$에 시각 $qb^{h-1}+1$까지 도달함을 증명했다.
 - [11–256의 조건부 판정](Classification/General/FiniteReduction.lean)은 표마다 `RowSuccess`를 요구한다. 반복이 강제되는 조건과 마지막 반복의 라벨, 이웃 블록 사이의 전달, 블록 1에서 마지막 목록까지의 진입이 남아 있다.
 
 이 단계만으로 모든 진법의 합류 정리가 나오지는 않는다. 특히 `Obstruction.Passage`의 두 조건을 실제 궤도에서 도출해야 한다.

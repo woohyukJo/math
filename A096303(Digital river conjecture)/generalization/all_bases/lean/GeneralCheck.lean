@@ -27,6 +27,7 @@ import Classification.General.BernoulliLines
 import Classification.General.HighLine
 import Classification.General.LastMark
 import Classification.General.EntranceCriterion
+import Classification.General.BarrierSpeed
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -407,3 +408,22 @@ import Classification.General.EntranceCriterion
 #print axioms Classification.General.Physical.Inputs.rows
 #print axioms Classification.General.Physical.Inputs.classify
 #print axioms Classification.General.Physical.Inputs.meet_iff
+#print axioms Classification.General.Reverse.half_power
+#print axioms Classification.General.Reverse.half_ceiling
+#print axioms Classification.General.Reverse.row_ceiling
+#print axioms Classification.General.Reverse.half_pivot
+#print axioms Classification.General.Reverse.rounded_bound
+#print axioms Classification.General.Reverse.carry_bound
+#print axioms Classification.General.Reverse.recovery_charge
+#print axioms Classification.General.Barrier.carry_of_loss
+#print axioms Classification.General.Barrier.preserve_below
+#print axioms Classification.General.Barrier.Carry.target
+#print axioms Classification.General.Barrier.Carry.before
+#print axioms Classification.General.Barrier.Carry.after
+#print axioms Classification.General.Barrier.Repair.control
+#print axioms Classification.General.Barrier.Repair.three
+#print axioms Classification.General.Barrier.Repair.recover
+#print axioms Classification.General.Barrier.advance
+#print axioms Classification.General.Barrier.final_step
+#print axioms Classification.General.Barrier.speed_from_barrier
+#print axioms Classification.General.Barrier.speed
