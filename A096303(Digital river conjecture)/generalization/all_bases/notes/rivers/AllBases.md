@@ -43,7 +43,7 @@ Use the [entrance theorem](EntranceChain.md) on this cycle. At a suitable bounda
 There are two sources for the exclusion. A known exit on the group **after** a repetition can force the path back into an accepted interval. The fast comparison on the group **before** it can do the same at a common choice of height. Sections 4 and 5 of the entrance theorem give the two implications. The supporting estimates are as follows.
 
 * [SmallBases](SmallBases.md) supplies the direct exits on a sufficient set of groups for all 400 nonzero cycles from 11 through 127. [GeneratedCycles](GeneratedCycles.md) obtains the comparison bounds from the radices and the phase order.
-* [From128](From128.md) supplies the speed and time bounds for all larger bases. [SuffixEntrance](SuffixEntrance.md) uses the possible strings themselves for 128 through 256. [MovingRows](MovingRows.md) covers every period in 257 through 262,143 with generated parameters. [ThreeLevels](ThreeLevels.md) starts at $2^{18}$ and includes the unbounded range by its cited estimates.
+* [From128](From128.md) supplies the speed and time bounds for all larger bases. [SuffixEntrance](SuffixEntrance.md) uses the possible strings themselves for 128 through 256. [MovingRows](MovingRows.md) covers every period in 257 through 262,143 with generated parameters. [ThreeLevels](ThreeLevels.md) starts at $2^{18}$. The cited estimates end with [one depth rule](LogarithmicDepth.md) covering $b\ge2^{36}$ without further splits in the radix.
 
 These bounds cover all bases, and the same construction applies to both prescribed starts at their fixed drift. This proves the theorem. $\square$
 

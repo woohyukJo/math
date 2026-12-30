@@ -6,6 +6,10 @@
 
 **현재 증명 경로.** [127 이하](all_bases/notes/rivers/SmallBases.md)의 비교 자료, [128~256](all_bases/notes/rivers/SuffixEntrance.md)의 위상별 시간 상계, [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$ 이상](all_bases/notes/rivers/ThreeLevels.md)의 구간별 추정이 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
 
+**큰 진법의 단일 증명.** [$2^{36}$ 이상](all_bases/notes/rivers/LogarithmicDepth.md)에서는 진법의 크기에 따른 추가 구분과 계수표를 없앴다. 주기가 길면 각 주파수에서 시간 평균을 뺀 뒤 누적한다. [누적값의 제곱평균 제곱근](all_bases/notes/comparison/PrimitiveAverage.md)이 $1/\sqrt{12b}$ 이하이고, 이 상계는 주기 길이와 무관하다. 짧은 주기는 한 주기만큼 좌우로 시계를 옮겨 평균을 낸다. 두 방법으로 얻은 오차를 [같은 정수 점화식](all_bases/notes/rivers/ProfileEntrance.md)에 적용한다.
+
+마지막 폭이 클수록 그 이전 단계들에서 합류에 유리한 방향으로 끝점이 더 많이 이동했어야 한다. 이 두 양을 함께 추적하면 $36\cdot3^{J-4}\ge .8(1+\log_2 b)-3$을 만족하는 최소 정수 $J\ge4$만큼의 자릿수만 남기면 된다. 이 구간에서 위상 목록을 읽거나 진법별 계산을 수행할 필요가 없다. 아래의 종전 상계들은 각 도구가 나온 과정을 보여 준다.
+
 **작은 진법의 계수 자동 생성.** [현재 검사기](all_bases/notes/rivers/verify_generated_cycles.py)는 11~127진법의 비영 순환 400개와 위상 묶음 1,278개를 진법에서 직접 구한다. 이전 다섯 목록은 검사를 재현할 때 비교할 수 있도록 보존한다. [구간 이동](all_bases/notes/rivers/GeneratedCycles.md)을 쓰면 시계와 위치에서 같은 양을 빼고 중간 구간 하나만 검사해 같은 길이의 다른 중간 구간에 적용할 수 있다. 합류를 위한 시간 부등식은 393개 순환에서 단일 가중치로 충분하고, 7개에서 시간을 나누어 검사한다.
 
 **위상 하나의 손실.** [새 귀납법](all_bases/notes/rivers/SinglePhaseLoss.md)은 $b^n$에서 $b^{n+1}$로 갈 때 시작 위상 번호를 $p_{n+1}=p_n-b^n$으로 옮긴다. 이 번호는 같은 묶음 안에 남고, 유한한 위상 중 하나가 무한히 자주 나타난다. 그 위상에서 속도 1로 계속 가는 궤도는 존재할 수 없다. 이 방식으로 한 묶음의 모든 위상에서 같은 유한 손실을 보이는 부담을 덜었다. 29개 묶음에서 이 논증을 사용했다.

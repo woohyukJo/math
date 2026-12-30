@@ -11,7 +11,7 @@ $$
                  \qquad}                                          \tag{1}
 $$
 
-Apply [OrbitComparison](OrbitComparison.md) for $b\ge2^{36}$. This note covers $2^{34}\le b<2^{36}$. In the comparison to a reference trajectory we change the origin of the periodic clock by a small amount. On a short part of each period the two clock digits then differ by nearly one, supplying the velocity gain needed to pay for that period. We also use the area of the penultimate return to bound the number of periods needed for the last passage.
+Apply [LogarithmicDepth](LogarithmicDepth.md) for $b\ge2^{36}$. This note covers $2^{34}\le b<2^{36}$. In the comparison to a reference trajectory we change the origin of the periodic clock by a small amount. On a short part of each period the two clock digits then differ by nearly one, supplying the velocity gain needed to pay for that period. We also use the area of the penultimate return to bound the number of periods needed for the last passage.
 
 ## 1. Cost intervals
 
