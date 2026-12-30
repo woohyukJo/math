@@ -1,8 +1,8 @@
-# One depth rule for all integer bases from $2^{36}$
+# One depth rule for all integer bases from $2^{32}$
 
 **Status.** Hand proof candidate. No list of bases, phases, Fourier bands or depth parameters is required. The proof uses elementary inequalities, a mean-square estimate and the common entrance argument. It is not a Lean formalization.
 
-**Theorem.** For every integer $b\ge 2^{36}$ let $m$ be the odd part of $b-1$ and $T_e(x)=x+s_b(x)+e$, where $e\ge0$ is any fixed integer. For nonnegative integers $x,y$ with $x+e,y+e>0$,
+**Theorem.** For every integer $b\ge 2^{32}$ let $m$ be the odd part of $b-1$ and $T_e(x)=x+s_b(x)+e$, where $e\ge0$ is any fixed integer. For nonnegative integers $x,y$ with $x+e,y+e>0$,
 $$
    (\exists i,j\ge0)\ T_e^i(x)=T_e^j(y)
     \quad\Longleftrightarrow\quad
@@ -19,71 +19,82 @@ The integer $J$ counts the fractional parts retained in a continuous trajectory.
 
 ## 1. Two estimates at the same depth
 
-Let $\ell$ be the length of the phase cycle and $P=b/\ell$. For the chosen field $f$, write $p_1,q_1$ for the sign endpoints of its first rotation, $d_1=1+p_1-q_1$ and $\lambda_f=1-\sup_z(f(z)+z)$. We will use
+Let $\ell$ be the length of the phase cycle and $P=b/\ell$. For the chosen field $f$, write $p_1,q_1$ for the sign endpoints of its first rotation, $d_1=1+p_1-q_1$ and $\lambda_f=1-\sup_z(f(z)+z)$. We will have
 $$
  \begin{aligned}
  0<p_1&\le1/6,\quad q_1>15/16,\quad d_1\le .181,\\
- \Gamma&=\lambda_f+q_1-1,\qquad
- \frac1{2L}\le\Gamma\le 2/3,\qquad
-              \omega=s+2r+U\le .60\,\Gamma/L .                     \tag{1}
+ \Gamma&=\lambda_f+q_1-1\ge 1/(2L),\qquad
+          \omega=s+2r+U,\qquad r=0 .                               \tag{1}
  \end{aligned}
 $$
-The last quantity is the cost of the path estimates for the transfer. In both cases $f(z)+z$ has mean $1/2$ and values in $[0,1]$ including the one-sided limits.
+Here $s,r,U$ are the parameters of the two path estimates for the transfer. Both fields have $f(z)+z$ of mean $1/2$ and values in $[0,1]$ including the one-sided limits.
 
-For the numerical estimates below the depth satisfies
+For numerical estimates use $z=L/33\ge1$. We have
 $$
-        J\le4+4\log(L/37)\le4L/37,\qquad
-        \frac{L^{J+1}}b\le \frac{37^5}{2^{36}}<.00101 .             \tag{2}
+        J\le4+3\log z\le4z,\qquad
+        \mathcal E=\frac{10L^{J-1}}b\le .000084\, z^{-3}.            \tag{2}
 $$
-Indeed the first increase requires $L>48.75$, and the lower endpoints of later increases have successive ratios above two. Substituting the smooth upper bound for $J$, the logarithmic derivative of the numerator in the second inequality is at most $(4\log L+5+4\log(L/37))/L$, decreasing from less than $.53$. The denominator grows at rate $\log 2$.
+Indeed the first increase requires $L>48.75$ and the lower endpoints of later increases have successive ratios above two. Substituting the smooth upper bound for $J$, the logarithmic derivative in $L$ of $L^{J+2}$ is at most $(3\log L+6+3\log z)/L$, decreasing from less than $.51$. The denominator grows at rate $\log 2$.
 
-Put $P_*=2L(J+1.8)$ and $c_0=.14L/\sqrt b$. By (3) of PrimitiveAverage,
-$$
-  \|f_0-f_{\rm u}\|_\infty\le c_0P,\qquad c_0P_*<.009.                \tag{3}
-$$
-Indeed $(2+\log(\pi\sqrt b))/\pi\le.14L$ and $2(.14)L^2(J+1.8)/\sqrt b$ is bounded using (2) by its majorant at $L=37$, below $.0085$.
-
-**Longer periods, $P<P_*$.** Take
-$$
-       H=J+.62,\qquad
-       h=.0032\sqrt{L/37}\,(2^{36}/b)^{1/4},\qquad f=f_h .
-$$
-This is the symmetric convolution in PrimitiveAverage. It has $\|f-f_{\rm u}\|_\infty<.009$ by (3). Both sign endpoints of $Rf$ differ by at most $.009$ from those of $Rf_{\rm u}$ by comparison at translated costs in [RotationIteration](../comparison/RotationIteration.md). For the affine field these are
+Put $P_*=244 z^3$. For the affine field $f_{\rm u}(x)=1/2-x$ the first endpoints are
 $$
       p=\frac{1}{\exp(1)-1}-\frac12,\qquad q=\tfrac12+\log(1.5+p),
-      \quad .0819<p<.082,\quad .9586<q<.959.
+      \quad .0819<p<.082,\quad .9586<q<.959 .
 $$
-Consequently $p_1<.091$, $d_1<.142$, $\lambda_f\ge .491$ and $\Gamma>.440$.
+By comparison at translated costs in [RotationIteration](../comparison/RotationIteration.md), both sign endpoints for any field at distance $\delta$ from $f_{\rm u}$ differ from these by at most $\delta$.
 
-Use (2) of PrimitiveAverage. We have $s=h$, $r\le h/2$ by $H\le4.62L/37$. The endpoint term
-$$
-        \frac{2(2+\log b)(1+\log(1/h))}{\pi^2\sqrt b}
-                    <.00017\,(37/L)
-$$
-follows by evaluating the majorant at $L=37$. In fact $2+\log b\le27L/37$ and $1+\log(1/h)\le6.75L/37$, and $L^3/\sqrt b$ decreases. As $Lh\le37\cdot .0032$,
-$$
-        L\omega\le (2+1/8)Lh+.00017\cdot37<.259<.60\Gamma .
-$$
+### Longer periods
 
-**Shorter periods, $P\ge P_*$.** Take $f=f_0$, $H=J+1.2$. By [EightRotations, Section 1](../comparison/EightRotations.md), [SignedEntrance, (4)](SignedEntrance.md) and [BinaryWidth, (1)](../comparison/BinaryWidth.md), the endpoint bounds hold and
+For $P<P_*$ use [OneMeshAverage](../comparison/OneMeshAverage.md) with
 $$
-  \Gamma\ge\max(1/(2L),\,7/16-c_0P).
+  H=J+.61,\qquad T=(b/2^{32})^{1/4}/\sqrt z,\qquad
+           n=\lfloor T(110-14P/P_*)\rfloor
 $$
-Indeed $1-q_1\le H_0/(1+2H_0)$ for $H_0=\tfrac12\operatorname{avg}\|\alpha_i\|$, and the other estimate uses (3). Use symmetric shifts over a full period as in [PathBounds, Section 1](../comparison/PathBounds.md). Its proof by translation gives, at this value of $H$,
+as the mesh size. Here $T\ge z^2$. To check its (1), set $x=P/P_*$, $y=110-14x$. We have $H\le4.61z$ and $P n/\sqrt b\le244xy/65536$ since $z^{5/2}\le (b/2^{32})^{1/4}$. In particular $2.125 Pn/\sqrt b<1$. Also
 $$
-          s=(H+.01)/(2P),\quad r=0,\quad
-          U=1/(4P)+H/(4P^2),\qquad
-          \omega\le (J+1.8)/(2P).
+       .792 H n^2/\sqrt{3b}+.567 Pn/\sqrt b
+          \le \frac{.792\cdot4.61\,y^2/\sqrt3+.567\cdot244xy}{65536}
+                <\tfrac12 .
 $$
-To compare with $\Gamma$, the minimum of $P\max(1/(2L),7/16-c_0P)$ on $P\ge P_*$ is attained at $P_*$ or at the intersection of the two lines inside the maximum. This follows by concavity up to that intersection and increase thereafter. Thus
-$$
- \frac{L\omega}{\Gamma}\le
- \max\left\{\frac{1}{4(7/16-.009)},
-    \frac{L^2(J+1.8)c_0}{7/16-1/(2L)}\right\}<.60.
-$$
-For the second term use (2) and $L^4/\sqrt b$ decreasing, giving less than $.371$. This proves (1).
+The right side increases up to $x=1$, where it is below $.4991$.
 
-In both estimates $U<.00061$. Also $g+V\rho<.05$ in (2) of ProfileEntrance. Indeed $(J+6)r\le10\cdot .0016$ by (2) and the decrease of $Lh$, and $(2V^2+4V+1)/b<10^{-6}$. We will establish the remaining assumptions of that note.
+Take the field of (2) in that note. Since $1.125+\log n\le5.826z$ and $2+\log b\le24.19z$, it satisfies
+$$
+ \begin{gathered}
+   \|f-f_{\rm u}\|_\infty<.007,\quad \Gamma>.4446,\qquad
+    p_1<.091,\quad d_1<.142,\\
+   s=1/n,\qquad U\le (.00044+.00089/P)/T,\qquad
+       \omega\le .01098/z^2.                                       \tag{3}
+ \end{gathered}
+$$
+For the first bound use $5.826\cdot244/(\pi\,65536)<.007$ and $z^4\le(b/2^{32})^{1/2}$. For the fixed cost use $2\cdot24.19\cdot5.826/(\pi^2\,65536)<.00044$ and $.792\cdot4.61\cdot110/(4\sqrt3\,65536)<.00089$. The powers of $z$ are absorbed since $T^2z=\sqrt b/65536$. Finally $T\omega$ is bounded by $1/(109-14P/P_*)+.00044+.00089/P$, convex in $P$ with both endpoint values below $.01098$.
+
+### Shorter periods
+
+For $P\ge P_*$ take $f=f_0$. By [EightRotations, Section 1](../comparison/EightRotations.md), [SignedEntrance, (4)](SignedEntrance.md) and [BinaryWidth, (1)](../comparison/BinaryWidth.md), the endpoint bounds hold. Indeed $1-q_1\le H_0/(1+2H_0)$ for $H_0=\tfrac12\operatorname{avg}\|\alpha_i\|$. Put
+$$
+ c_0=.09L/\sqrt b,\qquad
+ P_1=(7/16-1/(2L))/c_0,\qquad \delta=\|f_0-f_{\rm u}\|_\infty .
+$$
+Then $c_0P_*\le.01106$, $P_1>P_*$ and
+$$
+         \Gamma\ge\max(1/(2L),\,7/16-c_0P).
+$$
+For the second bound only $P\le P_1$ matters. Use the first estimate in [PrimitiveAverage, (3)](../comparison/PrimitiveAverage.md) with radius $P/(\pi\sqrt b)<1/16$. Paying that radius to remove the convolution gives
+$$
+        \delta\le \frac{P}{\pi\sqrt b}(2+\log(\pi\sqrt b/P))
+                      \le c_0 P\qquad(P_*\le P\le P_1).
+$$
+The last inequality holds at $L=33$, $P=244$, and follows thereafter by $\log b=(L-1)\log 2$.
+
+Take $H=\min(J+1.2,J+.583+2\delta)$. Use symmetric shifts over a full period as in [PathBounds, Section 1](../comparison/PathBounds.md). The proof by translation gives
+$$
+    s=(H+.001)/(2P),\qquad U=1/(4P)+H/(4P^2),\qquad
+                      2\omega\le(H+.512)/P.                         \tag{3a}
+$$
+Here $H/P\le5.2/244$. In particular $\omega<.012/z^2$ and $U<.0011/z^2$.
+
+In both estimates $g+V\rho<.05$ in (2) of ProfileEntrance, since $r=0$, $U\le .00133$ and $(2V^2+4V+1)/b<10^{-6}$. We will establish the remaining assumptions of that note.
 
 ## 2. Producing the successive returns
 
@@ -96,7 +107,7 @@ $$
 $$
 Take the reduction $r_{j+1}=u_{j+1}/b$ to construct the next return and $\tau=u_J/b$ for the last launch. We claim that $n_j$ whole periods suffice to reach the next integer from an integer at cost $a_j-u_j/b$ for $j<J$. All the counts used satisfy $n_j\le3L^j<b/10$ by (2).
 
-At the first level, from height $x$ within a strip, the gain is at least $z/(2+z)$ with $z=x+1/b$ unless the top is reached. This is [AlignedEntrance, Section 2](AlignedEntrance.md), using $f(s+1)=f(s)-1$ and $f(s)\ge0$ for $s<p_1$. Until $z\ge1$ it grows by a factor at least $4/3$. At most $\lceil\log_{4/3} b\rceil+1\le n_1$ periods suffice.
+At the first level, from height $x$ within a strip, the gain is at least $v/(2+v)$ with $v=x+1/b$ unless the top is reached. This is [AlignedEntrance, Section 2](AlignedEntrance.md), using $f(s+1)=f(s)-1$ and $f(s)\ge0$ for $s<p_1$. Until $v\ge1$ it grows by a factor at least $4/3$. At most $\lceil\log_{4/3} b\rceil+1\le n_1$ periods suffice.
 
 For the induction, (5) of DigitProfile applies with $s=u_j/b$ since $n_j+u_j<u_{j+1}$. After that return has been constructed, write $m'$ for the integer part of the starting height in units $1/b$ within a strip of level $j+1$. Use (6) there with
 $$
@@ -126,7 +137,7 @@ $$
  M_1(s)\le 1/2\quad (s\le\max(d_1,.125)),\qquad
  M_1(s)\le 1\quad (s\le.55).
 $$
-Here is the justification for the convolved field. Use the inverse-time argument of Sections 1–2 of that note. Its identities hold since $f(p_1)<1$, $f(z+1)=f(z)-1$, and $\int_0^1 f=0$. In the notation there $f(p_1)<.44$, $K=d_1/(2-f(p_1))<.092$, $\Psi(1)\ge 1/(2+p_1)>.478$. For $s\le\max(d_1,.125)$ we have $2s+K\le .376<.478-.142/2\le\Psi(1+s-d_1)$. For $s=.55$ use $\Psi(1+s-d_1)\ge.478+(.55-.142)/4>.55$. Thus (1) of InverseSeams gives both bounds.
+For the smooth field the same estimate follows directly. Use the inverse-time argument of Sections 1–2 of that note. Its identities hold since $f(p_1)<1$, $f(z+1)=f(z)-1$, and $\int_0^1 f=0$. In the notation there $f(p_1)<.44$, $K=d_1/(2-f(p_1))<.092$, $\Psi(1)\ge 1/(2+p_1)>.478$. For $s\le\max(d_1,.125)$ we have $2s+K\le .376<.478-.142/2\le\Psi(1+s-d_1)$. For $s=.55$ use $\Psi(1+s-d_1)\ge.478+(.55-.142)/4>.55$. Thus (1) of InverseSeams gives both bounds.
 
 At every level $M_j(s)\le7/6+s\le13/6$ for $s\le1$ by the exponential comparison in (3) of DigitProfile, which uses only $f(z)\ge-z$. In the update (11) there, write $F(z)=(G_j(z)-\varepsilon)_+$ with $G_j$ the integral of $1/(1+M_j)$ using the stated step bounds. If $F^n(1)>w_j+s$, then $M_{j+1}(s)\le1/n$. For this use the estimate at a parameter at least $Q_{j+1}+s$ since $Q_{j+1}\le Q_j+w_j$.
 
@@ -148,7 +159,7 @@ $$
        Q_J&\ge q_1-\sum_{j=2}^J r_j-J\varepsilon+(A-1)t .           \tag{5}
  \end{aligned}
 $$
-For $t=0$ the individual loss estimates suffice. Otherwise if $w_{j+1}\ge z+2\varepsilon$ with $z>0$, (4) gives $y_j\ge k_j(z+\varepsilon)$, $w_j\ge k_jz+2\varepsilon$ and $y_j-w_{j+1}\ge(k_j-1)z$. Reading backwards multiplies $t$ successively by the $k_j$, whose product is $A$. The contributions to the endpoint telescope.
+For $t=0$ the individual loss estimates suffice. Otherwise if $w_{j+1}\ge v+2\varepsilon$ with $v>0$, (4) gives $y_j\ge k_j(v+\varepsilon)$, $w_j\ge k_jv+2\varepsilon$ and $y_j-w_{j+1}\ge(k_j-1)v$. Reading backwards multiplies $t$ successively by the $k_j$, whose product is $A$. The contributions to the endpoint telescope.
 
 ## 4. Launch and transfer
 
@@ -157,35 +168,91 @@ $$
            Z(t')\ge 1/b+Y(t'-n_{J-1}/b)
                        \quad(n_{J-1}/b\le t'\le1).
 $$
-This comparison is valid until the upper integer since the unwrapped solution lies below the line $t'$ for $t'<1$. Both fields satisfy $f_-(z)\le-1/(2L)$ at $z>3/4$. For the smoothed field this follows from the affine bound, and for $f_0$ from the frequency of $01$ as in [OneCrossing, Section 1](OneCrossing.md). Each run in the binary word has length below $L$.
+This comparison is valid until the upper integer since the unwrapped solution lies below the line $t'$ for $t'<1$. Both fields satisfy $f_-(z)\le-1/(2L)$ at $z>3/4$. For the smooth field this follows from the affine bound, and for $f_0$ from the frequency of $01$ as in [OneCrossing, Section 1](OneCrossing.md). Each run in the binary word has length below $L$.
 
 In fact $Y(u)>.05/R$ for $.94\le u\le1-L/R$. If $0<Y(u)\le.05/R$, the spatial sum is at most $.05 b/D$, whereas the clock sum is at least $u$. The argument exceeds $3/4$ since $a>-.11$. Thus a small height would fall to zero in at most $.1L/R$. It could never become positive again there. The terminal open time cell has strictly negative upper velocity at zero near the endpoint, since the clock sum tends to $J$ and the left spatial sum at zero is $J-1$. This contradicts nonnegativity of the return. Now $L/R<1/b\le n_{J-1}/b<.01$ proves the required strict bound on $Z$ for $.96\le t'\le1$.
 
-For $Y,Z$ the underlying cost is between $-.11$ and $p_1$. The arguments differ from that cost by at most $J$. For the smoothed field the affine error $.009$ and $p_1<.091$ give $\gamma|1-Y'|,\gamma|1-Z'|\le J+.62$. For the empirical field the bounds $-z\le f(z)\le1-z$ and $p_1\le1/6$ give $J+1.2$. Also $f_-(a-\tau)\ge0$ since $a\le p_1$. All assumptions of ProfileEntrance now hold. In (4) there, $\beta\le2.02\omega+(3L+30)/b<.81/L$ by (1). On the empirical field $\lambda_f\ge1/L-2^{1-\lceil\log_2 D\rceil}$ by BinaryWidth, and on the smoothed field $\lambda_f>.49$. Thus $\lambda_f>\beta$ in both cases.
+For $Y,Z$ the underlying cost is between $-.11$ and $p_1$. The arguments differ from that cost by at most $J$. For the smooth field the affine error $.007$ and $p_1<.091$ give $\gamma|1-Y'|,\gamma|1-Z'|\le J+.61$. For the empirical field use $-x\le f(x)\le1-x$ for the bound $J+1.2$. The affine error $\delta$ and $p_1\le .082+\delta$ give the other bound $J+.583+2\delta$. Also $f_-(a-\tau)\ge0$ since $a\le p_1$. All assumptions of ProfileEntrance now hold. In (4) there, $\beta\le2.02\omega+(3L+30)/b<.025/z^2$. On the empirical field $\lambda_f\ge1/L-2^{1-\lceil\log_2 D\rceil}$ by BinaryWidth, and on the smooth field $\lambda_f>.49$. Thus $\lambda_f>\beta$ in both cases.
 
 ## 5. One scalar weight
 
-Let $c=\min_i c_i$ and $g_*=\min_i g_i$. By [CircularReturns, (2)](CircularReturns.md) the necessary string length can be taken with $N\le3L^2$. Take $C,d_\pm$ from ProfileEntrance. Equations (1) and (5) and the transfer give
+Let $c=\min_i c_i$ and $g_*=\min_i g_i$. By [CircularReturns, (2)](CircularReturns.md) the necessary string length can be taken with $N\le3L^2$. Use $C,d_\pm$ of ProfileEntrance. Since $r=0$ and $U\le.00133$, its (4) gives $\beta\le\omega+1.02U+(3L+30)/b$. Thus
 $$
  \begin{aligned}
-   \frac{C-c+N+3}{b}
-      &\le t+2\omega+\mathcal E
-          \le t+1.222\,\Gamma/L,\\
-   \frac{g_*-C}{b}
-      &\ge \Gamma-3.02\omega-\mathcal E+(A-1)t
-          \ge(1-1.834/L)\Gamma+(A-1)t,\\
-   \mathcal E&=10L^{J-1}/b<.022\,\Gamma/L .                          \tag{6}
+ W&=2\omega+\mathcal E,\qquad
+       (C-c+N+3)/b\le W+t,\\
+ (g_*-C)/b&\ge\Gamma-W-1.02U+(A-1)t.                               \tag{6}
  \end{aligned}
 $$
-Indeed $b(\sum r_j+\tau)\le 4L^{J-1}(1+L/(L-1))$. The remaining errors, including $J\varepsilon$, the two cost roundings, $18V/b$, $(3L+30)/b$ and $(N+3)/b$, total at most $20L^2/b$. The last estimate follows from (2) and $\Gamma\ge1/(2L)$. We have $|d_\pm|<b/3$, $d_+/b<.179$ and $g_i\le\lceil b/2\rceil+8$ by [FastLines](../comparison/FastLines.md). Thus $C\le\lceil b/3\rceil$, $c+D-1\ge\lceil b/2\rceil+8$ and $g_i-c<.68b$.
+Indeed $b(\sum r_j+\tau)\le4L^{J-1}(1+L/(L-1))$. The remaining errors including $J\varepsilon$, both roundings, $18V/b$, $(3L+30)/b$ and $(N+3)/b$ total at most $20L^2/b$. They fit $\mathcal E$ in (2). We have $C\le\lceil b/3\rceil$ and $d_+/b<.179$ by (1)–(4). The bound $g_i\le\lceil b/2\rceil+8$ of [FastLines](../comparison/FastLines.md) gives the size hypotheses $c+D-1\ge\lceil b/2\rceil+8$ and $g_i-c<.68b$.
 
-In [HarmonicEntrance](HarmonicEntrance.md) take $q=10^6$, $j=4096$. Its formula (1) gives $\sigma(q,j)>.89$ already from $H_j\le1+\log j$, $8.31<\log j<8.32$ and $\log(q/j)<5.5$. Choose weight $\exp(-1/n)$ with
+Put
 $$
-                   n=\frac b{.89}(t+1.222\,\Gamma/L).
+       \sigma=.94+1/L,\qquad
+       n_0=b\max\{.6/L^2,W/\sigma\},\qquad n=n_0+bt/\sigma .
 $$
-Then $n\ge10^6$ by (1) and $n/b<.031$ by $t\le.181/36$. Hence $b/n>\log q+4$ and $\log(1+n)\le .694L-4$. Finally
+We will use [AutomaticWeight](AutomaticWeight.md) with weight $\exp(-1/n)$.
+
+### The width fraction
+
+Here $W\le .022044/z^2$. This is immediate in (3). In (3a) use
 $$
-  .694L-4<.89(A-1),\qquad
-       1.222(.694L-4)<.89(L-1.834).
+                2\omega\le(J+1.095)/P+2c_0
+                            <.021/z^2 .                             \tag{7}
 $$
-Use the first inequality on $t$ and the second on $\Gamma/L$. By (6), $n\log(1+n)\le g_*-C$ and $C-c+N+3<\sigma n$. The digit mass at the chosen weight is at most $1+n$, proving the entrance hypotheses. This proves the theorem. $\square$
+For $P>P_1$ the cap $J+1.2$ on $H$ is at most $J+.583+2c_0P$, so (7) remains valid. The numerical bound uses $J\le4z$, $P\ge244z^3$ and $c_0z^2\le .09\cdot33/65536$. Consequently
+$$
+      2^{21}\le n,\quad n_0/b<.0228,\quad n/b<.0283,\qquad
+                      (N+3)/n<.002 .
+$$
+Use the increase of $z^2\sigma$ and $t\le.181/36$ for the two upper bounds.
+
+In (1)–(4) of AutomaticWeight choose
+$$
+             q=2^{21},\qquad j=2^{13},\qquad a'=.70L
+$$
+where $a'$ is its auxiliary scalar $a$. Then $\log(1+n)+1+1/a'<a'$ and $(b/n)a'/(a'+1)>\log q+4>13$. In its (3) and (4) replace $(N_0+3)/q$ by $(N+3)/n$. This retains the exact initial weight $1/n$ in bounding $\lambda(N+3)$ in the last step of Section 2 there. All the other uses of $q\le n$ are unchanged.
+
+Here are elementary checks of the fraction. The harmonic sum satisfies
+$$
+                  \log j+.54<H_j<\log j+.579 .
+$$
+Use the sum through 16 followed by the integral from 17 to $j+1$ for the lower bound, and the sum through eight followed by the integral from $8.5$ to $j+.5$ for the upper bound, using convexity. With $.6931<\log 2<.6932$ the two lines in (2) of AutomaticWeight are bounded below by
+$$
+                 E_0(\mu)\ge .941+.028\mu,\qquad
+                 E_1(\mu)\ge .814+.264\mu .
+$$
+The first two fractions in its (3) exceed $\sigma$. For the last one use the first lower line through $\mu=.55$ and the second thereafter. For either chosen line $E$ it suffices to check
+$$
+       .70L(E-.94)-.70>\sigma(\mu+.002-E).
+$$
+Check the endpoints of each interval by linearity. Use $L\ge33$ on the left and $.94\le\sigma<.971$ on the right, choosing the bound according to the sign. The smallest difference exceeds $.014$. Thus $C-c+N+3\le n\sigma$ suffices for the width condition, and this holds by (6).
+
+### The speed inequality
+
+It remains to prove $n\log(1+n)\le g_*-C$. The increase from $n_0$ costs at most $(bt/\sigma)(.694L-3.2)$ by $n/b<.0283$. This fits $(A-1)bt$ since $A\ge .8L-3$. At $n_0$ use $\log(1+n_0)\le .694L-4.46$. If $n_0=.6b/L^2$ then $W\le.6/L^2$, $U\le W/2$, and
+$$
+      n_0\log(1+n_0)/b+W+1.02U
+                     <.417/L+.906/L^2<1/(2L).
+$$
+
+For the other term set $Q=(.694L-4.46)/\sigma\le19.02 z^{3/2}$. This follows at $z=1$ and the logarithmic derivative with respect to $\log z$ is below $1.3$. It suffices that
+$$
+                        (Q+1)W+1.02U<\Gamma.                         \tag{8}
+$$
+For longer periods the left side is at most $20.02\cdot.022044+1.02\cdot.00133<.443$, so (3) suffices. For shorter periods use (7) and $1.02U<.266/P$. The left side is at most
+$$
+       20.02 z^{3/2}\left(\frac{J+1.095}{P}+2c_0+\mathcal E\right)
+                       +\frac{.266}{P}.
+$$
+This decreases in $P$. Through $P_1$ compare it to $7/16-c_0P$ at the two endpoints, which suffices by convexity. At $P_*$ it is at most
+$$
+       \frac{20.02(5.095+2\cdot .01106)+.266}{244}
+                     +20.02\cdot.000084<.423<7/16-.01106.
+$$
+At $P_1$ it is at most
+$$
+             \left(\frac{20.02\cdot5.97+.266}{9319}
+                        +20.02\cdot.000084\right)/z<1/(2L).
+$$
+Indeed $J+1.095+2c_0P_1\le5.97z$, $P_1\ge9319z^{7/2}$ by its definition, and $\mathcal E\le.000084/z^3$. This endpoint also covers every $P>P_1$. Thus (8) holds, completing the speed inequality and the proof. $\square$

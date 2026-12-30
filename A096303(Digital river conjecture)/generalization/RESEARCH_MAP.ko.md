@@ -6,7 +6,7 @@
 
 **현재 증명 경로.** [127 이하](all_bases/notes/rivers/SmallBases.md)의 비교 자료, [128~256](all_bases/notes/rivers/SuffixEntrance.md)의 위상별 시간 상계, [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$ 이상](all_bases/notes/rivers/ThreeLevels.md)의 구간별 추정이 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
 
-**큰 진법의 단일 증명.** [$2^{36}$ 이상](all_bases/notes/rivers/LogarithmicDepth.md)에서는 진법의 크기에 따른 추가 구분과 계수표를 없앴다. 주기가 길면 각 주파수에서 시간 평균을 뺀 뒤 누적한다. [누적값의 제곱평균 제곱근](all_bases/notes/comparison/PrimitiveAverage.md)이 $1/\sqrt{12b}$ 이하이고, 이 상계는 주기 길이와 무관하다. 짧은 주기는 한 주기만큼 좌우로 시계를 옮겨 평균을 낸다. 두 방법으로 얻은 오차를 [같은 정수 점화식](all_bases/notes/rivers/ProfileEntrance.md)에 적용한다.
+**큰 진법의 단일 증명.** [$2^{32}$ 이상](all_bases/notes/rivers/LogarithmicDepth.md)에서는 진법의 크기에 따른 추가 구분과 계수표를 없앴다. 주기가 길면 각 주파수에서 시간 평균을 뺀 뒤 누적한다. [누적값의 제곱평균 제곱근](all_bases/notes/comparison/PrimitiveAverage.md)이 $1/\sqrt{12b}$ 이하이고, 이 상계는 주기 길이와 무관하다. [삼각다항식 두 개를 서로 반대 방향으로 한 칸씩 옮기면](all_bases/notes/comparison/OneMeshAverage.md) 평균 오차에서 주파수 개수의 로그 인자가 사라진다. 짧은 주기는 한 주기 안에서 시계를 좌우로 옮겨 평균을 낸다. 두 방법으로 얻은 오차를 [같은 정수 점화식](all_bases/notes/rivers/ProfileEntrance.md)에 적용한다.
 
 마지막 폭이 클수록 그 이전 단계들에서 합류에 유리한 방향으로 끝점이 더 많이 이동했어야 한다. 이 두 양을 함께 추적하면 $36\cdot3^{J-4}\ge .8(1+\log_2 b)-3$을 만족하는 최소 정수 $J\ge4$만큼의 자릿수만 남기면 된다. 이 구간에서 위상 목록을 읽거나 진법별 계산을 수행할 필요가 없다. 아래의 종전 상계들은 각 도구가 나온 과정을 보여 준다.
 

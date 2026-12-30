@@ -11,7 +11,7 @@ $$
        \qquad}                                                     \tag{1}
 $$
 
-Use [ShiftedComparison](ShiftedComparison.md) at $b\ge2^{34}$. We prove the assertion for $2^{30}\le b<2^{34}$. The argument below averages the first digit on a moving reference. On long cycles it then feeds the velocity of one rotation into a profile of four further digits. This avoids propagating independent errors through each of those digits. On shorter cycles a weighted count of binary words supplies one of the necessary margins.
+Use [LogarithmicDepth](LogarithmicDepth.md) at $b\ge2^{32}$. The argument here works for $2^{30}\le b<2^{34}$ and is needed only up to $2^{32}$. The argument below averages the first digit on a moving reference. On long cycles it then feeds the velocity of one rotation into a profile of four further digits. This avoids propagating independent errors through each of those digits. On shorter cycles a weighted count of binary words supplies one of the necessary margins.
 
 ## 1. Reduction at a fixed label
 
