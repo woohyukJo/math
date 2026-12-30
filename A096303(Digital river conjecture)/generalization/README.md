@@ -12,7 +12,7 @@ For $b\ge2^{27}$ the [same depth rule](all_bases/notes/rivers/CommonDepth.md) wo
 
 For $2^{18}\le b<2^{23}$ the [unified comparison](all_bases/notes/rivers/BandEntrance.md) uses [one scan](all_bases/notes/comparison/BandScan.md) of the odd denominators below $2^{23}$. It checks why the same ordered phase list, when needed, suffices for several bases.
 
-From $2^{23}$ the [same depth rule](all_bases/notes/rivers/MiddleDepth.md) applies to every nonzero cycle. For $2^{23}\le b<2^{27}$ the clock length is $b^4$ and the target height is $b^5$. The [long-period calculation](all_bases/notes/comparison/LongPeriods.md) uses only arithmetic on the reduced denominators and a fixed set of frequencies. The [primitive of the mean error](all_bases/notes/comparison/LongPeriods.md#4-integrating-the-error-in-the-mean) removes the denominator scan from $2^{24}$ onwards.
+For $b\ge2^{23}=8\,388\,608$ the [same depth rule](all_bases/notes/rivers/MiddleDepth.md) works for every nonzero cycle without enumerating bases, denominators or phase lists. In $2^{23}\le b<2^{27}$ the height is $b^5$ and the clock length is $b^4$. For the [longest periods](all_bases/notes/comparison/LongPeriods.md), a [time primitive](all_bases/notes/comparison/TemporalPrimitive.md) bounds both ends of a moving integral. A fixed frequency calculation checks 39 intervals of $b/\ell$, where $\ell$ is the period.
 
 For [bases 128 through 256](all_bases/notes/rivers/SuffixEntrance.md) one test covers all 742 nonzero cycles. It keeps only the strings of groups still possible on a path missing the final list. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base.
 

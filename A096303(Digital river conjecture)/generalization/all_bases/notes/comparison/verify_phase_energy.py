@@ -134,22 +134,24 @@ def weights():
                   for k,(y,w,z) in enumerate(vals,1))
 
 
-def estimate(table,motion,d,eps,base,reserve,angle,p):
+def estimate(table,motion,d,eps,base,reserve,angle,p,*,
+             D=16,L=16,slates=SLATES,linear=15,spatial=False):
+    """Price a cost cell. The default parameters are those of PhaseGrid."""
     a,b,v,e,y,z,q,style = motion
     lo,hi = a-HALF-d,b+Q("1.5")+d
     mixed = lo<=0<=hi
-    STRETCH=1+Q(1,16*p)
+    STRETCH=1+Q(1,L*p)
     l = 0 if mixed else min(abs(lo),abs(hi))
     h = max(-lo,hi)
-    i0,i1 = int(16*l/STRETCH),int(16*h)
+    i0,i1 = int(D*l/STRETCH),int(D*h)
     assert i1<len(table)
     bands = table[i0:i1+1]
     den = max(t[0] for t in bands)
     fixed = max(t[2] for t in bands)+ceil_cost(Q(".001"))
     jump = den
     if style in (0,3):
-        j0 = 0 if mixed else int(16*(l+HALF)/STRETCH)
-        j1 = int(16*(h-HALF))
+        j0 = 0 if mixed else int(D*(l+HALF)/STRETCH)
+        j1 = int(D*(h-HALF))
         assert 0<=j0<=j1<len(table)
         jump = min(den,max(t[1] for t in table[j0:j1+1]))
     if style==2:
@@ -164,10 +166,10 @@ def estimate(table,motion,d,eps,base,reserve,angle,p):
     v,e,y,z,q = map(ceil_cost,(v,e,y,z,q))
     upper = 100*S
     who = None
-    limit = len(SLATES) if mixed else 15
+    limit = len(slates) if mixed else linear
     rs = map(max,zip(*(row[3][:limit] for row in bands),strict=True))
     for n,r in enumerate(rs):
-        tau,beta,k = SLATES[n]
+        tau,beta,k = slates[n]
         u = int(k*S)+extra+beta*sq
         g = edge+beta*sq
         rate = max(0,r)+rate0+mul(u,v)
@@ -181,7 +183,12 @@ def estimate(table,motion,d,eps,base,reserve,angle,p):
             end += mul(jump,z)+jump+wait
             seam += wait
         piece = 2*rate+seam+tau*S
-        if not tau and q<1480000:
+        # SpatialFeedback needs R < .01 and qR < .012. All its q are >=1.48.
+        allow = q<1480000
+        if spatial and q<2*S:
+            r = isqrt(base)
+            allow |= 100*(rate+seam)<r*S and 250*q*(rate+seam)<3*r*S*S
+        if not tau and allow:
             piece = min(piece,mul(q,rate+seam)+seam)
         value = piece+end
         if value<upper:

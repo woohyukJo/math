@@ -1,187 +1,83 @@
-/* Four-kernel estimates for LongPeriods, with one dyadic interval of moduli. */
-#define CUTB 16777216
-#define BASEB 8388608
+/* The projection estimate of LongPeriods. The input specifies a
+ * rectangle of period ratios and slopes. No orbit is generated. */
+#define PHASE_PRIMITIVE 1
 #define PHASE_VMAX 680
 #include "phase_kernels.h"
-#include "poisson_bound.h"
 
-/* BandEntrance (10) and (11) with common launch counts. */
-static int enter(U b,V price,V C,V fast,V ec,U k){
-    const V Q=PO_PRICE,sig=966000,q=163840;
-    if(C>34*Q||price>17000||ec>46000||fast>150000)return 0;
-    V r2=k==3?163:195, r3=k==3?1007:1160, tau=k==3?1850:2124;
-    V h=po_root(up((k+1)*1870*C*1000,b));
-    V block=18*Q+7*C;
-    V rate=up(up(1870*C*1000,h)+2*block,b);
-    V rho=k*rate,gap=rate+up(3*block+21*Q,b);
-    V eta=price+h+up((V)b*(rho+gap),b-1)+up(2*Q,b);
-    if(h*b<1400*Q||rho>18000||gap>7000||eta>24000)return 0;
-    V W=2*eta+up((tau+1800)*Q,b);
-    V G=516300-fast-ec-eta-up((r2+r3+tau+120)*Q,b);
-    for(V t=0;t<=3600;t+=3600){
-        V a=W+t,p=up(sig*q,b);
-        if(a<p)a=p;
-        if(20*a>=sig)return 0;
-        V logn=po_log(sig+(V)b*a,sig);
-        if(a*logn>=(G+52*t/3)*sig)return 0;
+static U mult[N][N];
+
+static U phi(U x){
+    U res=x;
+    for(U k=2;k*k<=x;k++)if(x%k==0){
+        res-=res/k;
+        while(x%k==0)x/=k;
     }
-    return 1;
+    if(x>1)res-=res/x;
+    return res;
 }
 
-/* Signed whole clocks give a second use of the location estimate. */
-static int deal(Mod md,U b,PoPrice *v){
-    const V Q=PO_PRICE;
-    if(!po_price(md,b,1,v))return 0;
-    V L=md.ell;
-    V fast=13100+up(v->mean,po_floor_root(b));
-    if(enter(b,v->eta,1050000,fast,0,3))return 1;
-    V ip=po_div(L,b);
-    U pos[129]={0};
-    for(U j=0;j<=128;j++){
-        U rem=(V)j*b%L,i=j;
-        while(i&&pos[i-1]>rem){pos[i]=pos[i-1];i--;}
-        pos[i]=rem;
-        if(j&1)continue;
-        V n=j/2,max=L-pos[j];
-        for(i=1;i<=j;i++){
-            U dx=pos[i]-pos[i-1];
-            if(max<dx)max=dx;
+/* Smallest admissible g for each odd part j and order ratio r.
+ * All divisors are <=119, independently of the radix. */
+static void factors(void){
+    for(U j=1;j<N;j+=2)for(U g=1;g<=j;g+=2)if(j%g==0){
+        for(U d=1;d<=g;d+=2)if(g%d==0 && gcdx(d,g/d)==1){
+            U q=d*phi(g/d);
+            for(U r=1;r<=q;r++)if(q%r==0 && !mult[j][r])
+                mult[j][r]=(U)up((V)r*H*H,rad[g]);
         }
-        V a=up((max+40)*Q,2*b);
-        if(v->eta>46000+a)a=v->eta-46000;
-        if(a>17000)continue;
-        V ec=v->eta>a?v->eta-a:0;
-        V C=n?1500000+po_mul(250000+4*v->eta,n*Q+ip):Q+ip+up(22*Q,b);
-        if(C<1160000)C=1160000;
-        if(enter(b,a,C,fast,ec,ec<=18000?3:4))return 2;
-    }
-    return 0;
-}
-
-/* The only moduli left to test have b=m+1 and BASEB<=b<CUTB. */
-static void screen(U first,U end){
-    ck(first<end && end<=CUTB-1 && first>=BASEB-1);
-    start(end);
-    U n[4]={0};
-    for(U m=first|1;m<end;m+=2){
-        Mod md=init(m);
-        U b=m+1;
-        if((V)40*md.ell<=b){n[3]++;continue;}
-        PoPrice v={0};
-        int x=deal(md,b,&v);
-        if(!x)printf("%u\n",m);
-        n[x]++;
-    }
-    printf("total %u %u %u %u\n",n[0],n[1],n[2],n[3]);
-}
-
-enum {GRID=16, ANGLES=75};
-static void write_rows(void){
-    for(U j=0;j<40;j++){
-        Report *w=out+j;
-        if(!w->count)continue;
-        printf("%u %u",j,w->count);
-        for(U k=0;k<7;k++)printf(" %u",w->static_max[k]);
-        for(U i=0;i<ANGLES;i++)
-            for(U t=0;t<4;t++)printf(" %u",w->angle[i].a[t]);
-        printf("\n");
     }
 }
 
-/* Projection bound. The same r applies on both signs and on every
- * power-of-two multiple of one odd part j, across the whole time sum. */
-static void project(U first,U end){
-    ck(1<=first && first<end && end<=40);
-    /* If r is the projected ratio, gcd(k,m) divides j and is >=r. */
-    U weight[N][N]={0};
+/* Both signs and all powers of two have the same order ratio.
+ * Maximize only after summing over all multiples of that ratio. */
+static void project(Raw *dst,U n,U p,U L){
+    V total[4]={0};
     for(U j=1;j<N;j+=2){
-        U g=j;
-        for(U r=j;r>0;r--){
-            if(j%r==0)g=r;
-            weight[j][r]=(U)up((V)r*H*H,rad[g]);
-        }
-    }
-    for(U p=first*GRID;p<end*GRID;p++){
-        Report *w=out+p/GRID;
-        U n=(U)up(680*GRID,p);
-        ck(n<=NV);
-        w->count++;
-        for(U i=0;i<ANGLES;i++){
-            prepare(n,p,GRID,i,GRID);
-            V total[4]={0};
-            for(U j=1;j<N;j+=2){
-                V best[4]={0};
-                for(U r=1;r<=j && r<=n;r++){
-                    V val[4]={0};
-                    for(U v=r;v<=n;v+=r){
-                        Raw *a=kernel+(j-1)*n+v-1;
-                        for(U t=0;t<4;t++)val[t]+=(V)a->a[t]+a[n].a[t];
-                    }
-                    for(U t=0;t<4;t++){
-                        V x=up(val[t]*weight[j][r],H);
-                        if(best[t]<x)best[t]=x;
-                    }
-                }
-                for(U t=0;t<4;t++)total[t]+=best[t];
+        V best[4]={0};
+        for(U r=1;r<=j && r<=n;r++)if(mult[j][r]){
+            V val[4]={0};
+            for(U v=r;v<=n;v+=r){
+                Raw *a=kernel+(j-1)*n+v-1;
+                for(U t=0;t<4;t++)val[t]+=(V)a->a[t]+a[n].a[t];
             }
             for(U t=0;t<4;t++){
-                V h=up(total[t]*(p+1),GRID);
-                ck(h<((V)1<<42));
-                V y=up(h*SCALE,UNIT);
-                ck(y<((V)1<<32));
-                if(w->angle[i].a[t]<y)w->angle[i].a[t]=(U)y;
+                V x=up(val[t]*mult[j][r],H);
+                if(best[t]<x)best[t]=x;
             }
         }
+        for(U t=0;t<4;t++)total[t]+=best[t];
     }
-    write_rows();
-}
-
-/* Grouped bound. Take maxima at the same integer part of b/ell. */
-static void joint(U size,U limit){
-    ck(size && size<=100000 && limit<CUTB);
-    start(limit);
-    Case *a=calloc(size,sizeof(Case));
-    ck(a!=0);
-    for(U i=0;i<size;i++){
-        U m;
-        ck(scanf("%u",&m)==1 && (m&1) && m>2 && m<=limit);
-        U b=m+1;
-        Mod md=init(m);
-        ck(BASEB<=b && b<CUTB && 8*md.ell<b && b<40*md.ell);
-        Case *r=a+i;
-        classify(r,md);
-        U stat[7];
-        mean_norms(r,stat);
-        r->bin=(U)((V)b*GRID/md.ell);
-        r->row=b/md.ell;
-        Report *w=out+r->row;
-        w->count++;
-        for(U j=0;j<7;j++)w->static_max[j]=(U)mx(w->static_max[j],stat[j]);
+    for(U t=0;t<4;t++){
+        V h=up(total[t]*(p+1),L);
+        ck(h<((V)1<<42));
+        V y=up(h*SCALE,UNIT);
+        ck(y<((V)1<<32));
+        if(dst->a[t]<y)dst->a[t]=(U)y;
     }
-    qsort(a,size,sizeof(Case),cmp);
-    for(U i=0,j=0;i<size;i=j){
-        for(j=i+1;j<size && a[i].bin==a[j].bin;j++){}
-        U p=a[i].bin,n=(U)up(680*GRID,p);
-        ck(n<=NV && 8*GRID<=p && p<40*GRID);
-        for(U s=0;s<ANGLES;s++){
-            prepare(n,p,GRID,s,GRID);
-            for(U h=i;h<j;h++)measure(a+h,n,p,GRID,s);
-        }
-    }
-    write_rows();
 }
 
 int main(int argc,char **argv){
-    ck(sizeof(V)==8 && sizeof(U)==4 && sizeof(S)==8);
-    ck(argc==4);
-    U kind=atoi(argv[1]),x=atoi(argv[2]),y=atoi(argv[3]);
-    if(kind==1)screen(x,y);
-    else{
-        C=630000;
-        input();
-        if(kind==2)project(x,y);
-        else if(kind==3)joint(x,y);
-        else ck(0);
+    ck(argc==6);
+    U L=atoi(argv[1]),D=atoi(argv[2]),first=atoi(argv[3]),end=atoi(argv[4]);
+    C=(S)atoi(argv[5])*3000;
+    ck((L==32 || L==48) && (D==64 || D==128));
+    ck(L<=first && first<end && end<=40*L && 19*H/10<=C && C<=27*H/10);
+    U count=up(D*465,100);
+    ck(count<=WIDTH);
+    input();
+    factors();
+    for(U p=first;p<end;p++){
+        U n=(U)up(680*L,p);
+        ck(n<=NV);
+        for(U i=0;i<count;i++){
+            prepare(n,p,L,i,D);
+            project(out[0].angle+i,n,p,L);
+        }
+    }
+    printf("%u %u %u %u %u\n",first,end,L,D,(U)C);
+    for(U i=0;i<count;i++){
+        Raw *w=out[0].angle+i;
+        printf("%u %u %u %u\n",w->a[0],w->a[1],w->a[2],w->a[3]);
     }
     return 0;
 }

@@ -115,7 +115,8 @@ static inline U coeff(V x,int k){
 }
 /* Four kernels R,D,Z,J. The inputs x/den,y/den before rescaling
  * bound k times the common rescaled slope minus the signed frequency. */
-static inline void inc(Raw *v,U k,S x,S y,V p,U den,V u){
+static inline void inc(Raw *v,U k,S x,S y,V p,U den,V u,
+                       V sublo,V subhi,int positive){
     S a=(x<=0 && y>=0)?0:mn(ab(x),ab(y)),b=mx(ab(x),ab(y));
     /* Scale only the upper detuning endpoint by P/P_min. */
     V scale=(V)H*H;
@@ -134,18 +135,37 @@ static inline void inc(Raw *v,U k,S x,S y,V p,U den,V u){
     v->a[0]+=coeff(val,k);
     v->a[1]+=coeff(dp,k);
     v->a[2]+=coeff(up((V)pi2(dif)*H,rad[k]),k);
+#ifdef PHASE_PRIMITIVE
+    /* Subtract the discarded temporal primitive. When x..y crosses
+     * zero, charge both magnitudes on the positive side. */
+    S hi=up((V)kernel_high(a,b)*H,rad[k]);
+    S lo=(V)mn(-point(-a),-point(-b))*H/(rad[k]+1);
+    S end=(!positive && y>0)?hi+(S)subhi:mx(hi-(S)sublo,(S)subhi-lo);
+    ck(0<=end && end<=F);
+    v->a[3]+=coeff(up(2*(V)end*15915495,100000000),k);
+#else
+    (void)sublo;(void)subhi;(void)positive;
     v->a[3]+=coeff(up(2*(V)pi2(kernel_high(a,b))*H,rad[k]),k);
+#endif
 }
 static void prepare(U n,U p,U L,U i,U D){
     memset(kernel,0,sizeof(Raw)*n*N);
     V u=up((V)(i+1)*SCALE*(p+1),D*p);
     ck(u<=5*SCALE);
+    V c1[NV+1]={0},c2[NV+1]={0};
+#ifdef PHASE_PRIMITIVE
+    /* .822 (v/n)^2 <= 1-omega_v <= (v/n)^2, and p/L <= P <= (p+1)/L. */
+    for(U v=1;v<=n;v++){
+        c1[v]=(V)822*F*v*L/(1000ull*n*n*(p+1));
+        c2[v]=up((V)F*v*L,(V)n*n*p);
+    }
+#endif
     for(U j=1;j<N;j+=2)for(U k=j;k<N;k*=2){
         S x=(S)k*i*L;
         for(U v=1;v<=n;v++){
             S b=(S)v*D*p;
-            inc(kernel+(j-1)*n+v-1,k,x-b,x-b+k*L,p,D*L,u);
-            inc(kernel+j*n+v-1,k,x+b,x+b+k*L,p,D*L,u);
+            inc(kernel+(j-1)*n+v-1,k,x-b,x-b+k*L,p,D*L,u,c1[v],c2[v],0);
+            inc(kernel+j*n+v-1,k,x+b,x+b+k*L,p,D*L,u,c1[v],c2[v],1);
         }
     }
 }
