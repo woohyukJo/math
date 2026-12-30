@@ -17,7 +17,7 @@ from tempfile import TemporaryDirectory
 
 from verify_frequency_grid import build, PI
 from verify_reward_shift import average, loss
-from verify_discounted_motion import check as check_discounted
+from verify_poisson_bound import check as check_poisson
 
 B = 2**22
 K = 1024
@@ -88,7 +88,7 @@ def weights():
 
 
 def scalar():
-    check_discounted()
+    check_poisson()
     assert B==2**22 and PUP>PI
     assert 53*10**6<20*B and Q(FIXED,10**6)+Q(21,B)<Q(".004")
     assert 2*B < 2**24 and 24*24*60 < B-1
@@ -183,7 +183,7 @@ def finish(results, paths, mode=0):
         if not mode:
             assert row==expected
     if mode:
-        assert total[0]==251541 and total[3]==1148234119529
+        assert total[0]==1178924 and total[3]==3739092128708
         print("Handled analytically", *total, flush=True)
         print("Remaining input to phase scan",
               *[sum(line[j] for line in PARTS)-total[j] for j in range(4)], flush=True)

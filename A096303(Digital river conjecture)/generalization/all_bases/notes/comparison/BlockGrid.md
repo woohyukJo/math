@@ -2,12 +2,12 @@
 
 **Scope.** This calculation supplies two inputs to [AllPeriods22](../rivers/AllPeriods22.md). Put $B=2^{22}$. For $B\le b<2B$ and every odd $m\mid b-1$ with $4Bm>b^2$, let $\ell=\operatorname{ord}_m(2)$ and $P=b/\ell$. The phase list is $\alpha_i=\{a2^i/m\}$ with any unit $a$ modulo $m$.
 
-* At $P<56$ the displacement estimate uses the rotation of $1/2-z$ and gives $g_*/b>.48$. On the denominators in [DiscountedMotion, (8)](DiscountedMotion.md) use $\eta_2=.01516$ and allowance $1.032$. On the remaining denominators use [CyclicBlocks, (7)](CyclicBlocks.md) with $\eta_2=.01522$ and allowance $1.004$. Both fit the same final budget.
+* At $P<56$ the displacement estimate uses the rotation of $1/2-z$. First use [OrbitAverages](OrbitAverages.md) with the joint energy of the signed frequencies. For the remaining denominators use [CyclicBlocks, (7)](CyclicBlocks.md) with $\eta_2=.01522$, displacement allowance $1.004$ and $g_*/b>.48$.
 * At $56\le P<1200$ the full mean of $F_i(z)=\alpha_i-\lfloor z+\alpha_i\rfloor$ differs from $1/2-z$ by less than the last column of (3) below.
 
 Run [the checker](verify_phase_blocks.py) from this directory with `python -B verify_phase_blocks.py --grid --jobs 12`.
 
-The default long-period scan applies [the scalar estimates](verify_discounted_motion.py) before generating any phase lists. Use `--counts` to count both subsets without evaluating the remaining paths, or `--grid --all-orbits` for the original full scan.
+The default long-period scan applies [the Poisson integral bound](poisson_bound.h) before generating any phase lists. Use `--counts` to count both subsets without evaluating the remaining paths, or `--grid --all-orbits` for the original full scan.
 The C11 compiler builds temporary executables. Reducing the number of workers does not change the results. With only `--means` the checker runs the second scan. With only `--audit` it compares the first scan's arithmetic with sorted lists, recomputes eight path estimates in Python and tests the interval argument on small arrays. With no option it verifies the weights and scalar estimates.
 
 ## 1. Coverage
@@ -19,7 +19,7 @@ $$
 $$
 Apply the strict test and the respective period tests. The order and the doubling orbit identifier in [phase_orbits.h](phase_orbits.h) are computed as in [PhaseGrid, Section 1](PhaseGrid.md), including the proof by projection to the odd prime powers. In particular the procedure uses factorization of the modulus and modular powering.
 
-There are $t=\varphi(m)/\ell$ unit orbits. In Section 2 first check $t\le2$, $2b\ge(t+1)B$ and $1000b\le1009f\varphi(m)$. If all three hold, DiscountedMotion proves the two bounds and no phase sequence is generated. For all other inputs take new representatives in increasing order of positive odd units until $t$ different identifiers are accounted for. Every orbit has an odd representative, by repeated division by two on even representatives. Its reflection is the same orbit exactly when $\ell$ is even and $2^{\ell/2}\equiv-1\bmod m$. Otherwise insert both identifiers and apply the estimate to the pair by reflection. The program checks distinctness before insertion. Here $t<56$.
+There are $t=\varphi(m)/\ell$ unit orbits. In Section 2 first use [OrbitAverages, (7)](OrbitAverages.md), with its cofactor $d=f$ here. For every pair accepted by the integer test all orbits are covered. Otherwise take new representatives in increasing order of positive odd units until $t$ different identifiers are accounted for. Every orbit has an odd representative, by repeated division by two on even representatives. Its reflection is the same orbit exactly when $\ell$ is even and $2^{\ell/2}\equiv-1\bmod m$. Otherwise insert both identifiers and apply the estimate to the pair by reflection. The program checks distinctness before insertion. Here $t<56$.
 
 ## 2. Long periods
 
@@ -57,7 +57,7 @@ $$
 \end{array}
 $$
 
-The default calculation excludes 251,541 pairs by (8) of DiscountedMotion, covering 337,979 cycles and 274,584 representatives. The remaining 1,929,702 pairs give 11,758,005 representatives and 4,919,502,753,356 phase visits in the first pass. Thus 1,148,234,119,529 visits, or 18.92 percent of the original 6,067,736,872,885, are omitted. These are counts of inputs to the first calculation. The refinement count below is unchanged.
+The joint estimate applies to 1,178,924 pairs, covering 3,974,245 cycles or 2,527,658 representatives. The remaining 1,002,319 pairs give 9,504,931 representatives and 2,328,644,744,177 phase visits in the first pass. Thus 3,739,092,128,708 visits, or 61.62 percent of the original 6,067,736,872,885, are omitted. The separate cost of the Poisson integral uses the signed frequencies from 1 through 119 at each eligible denominator. The refinement count is unchanged.
 
 **Refinement.** For all 1,775 representatives failing at least one test, [phase_paths.c](phase_paths.c) uses target length 1640 in place of 6200. With the same $K$, use the actual transitions between the cells of (6) of CyclicBlocks and its two separate recurrences. The phase bins are now exact. The common denominator of cell charges is $2Km$. Round the rate of each sign up in these units before taking the span. The code rounds the largest rate and $M$ upwards to units $1/R$. In the numerator of $U$ it rounds $E+d$ and $LM$ up to integers separately and uses $\lfloor L/2\rfloor+1$ for $L/2$. The largest resulting $\Delta$ and $U$ are bounded by $.011126$ and $.000562$, respectively.
 

@@ -1,5 +1,6 @@
 /* Cyclic blocks for the digital river comparison. C11. */
 #include "phase_orbits.h"
+#include "poisson_bound.h"
 
 enum {B=4194304, BITS=10, K=1<<BITS, R=1<<20,
       MAXN=16384, MAXB=4096, LIMIT=56, CYCLE=15200, FAST=19900, FIX=3000};
@@ -99,10 +100,7 @@ static void scan(U lo,U hi,U mode){
             r->n++;r->orbits+=t;
             ck(!reflect || !(t&1));
             U reps_here=t/(1+reflect);
-            if(mode && t<=2 && (V)2*b>=(V)(t+1)*B &&
-               (V)1000*b<=(V)1009*f*md.phi){
-                /* DiscountedMotion, Section 6. */
-                ck(sieve[m]>=108);
+            if(mode && po_accept(md,b,f)){
                 skipped++;cycles+=t;reps+=reps_here;
                 phases+=(V)md.ell*reps_here;
                 continue;

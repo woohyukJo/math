@@ -203,4 +203,4 @@ $$
    .01516+h_*+\frac b{b-1}(\rho+g_0)+1/b
                  <.01522+5.44/\sqrt b+2600/b .
 $$
-The right side is exactly the cost already allowed in AllPeriods22. Consequently the other parts of that proof are unchanged. The count in [BlockGrid](BlockGrid.md) uses only (8) to decide which denominators to omit.
+The right side is exactly the cost already allowed in AllPeriods22. Consequently the other parts of that proof are unchanged. Condition (8) suffices without classifying any spatial frequencies. The [current calculation](BlockGrid.md) uses the joint bound of [OrbitAverages](OrbitAverages.md) for all denominators.
