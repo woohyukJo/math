@@ -26,6 +26,7 @@ import Classification.General.Focused
 import Classification.General.BernoulliLines
 import Classification.General.HighLine
 import Classification.General.LastMark
+import Classification.General.EntranceCriterion
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -394,3 +395,15 @@ import Classification.General.LastMark
 #print axioms Classification.General.SiteTiming.late_arrival
 #print axioms Classification.General.SiteTiming.onTime_of_miss
 #print axioms Classification.General.GroupTiming.Bounds.late
+#print axioms Classification.General.Physical.Prices.gate
+#print axioms Classification.General.Physical.accept_small
+#print axioms Classification.General.Physical.Exits.after
+#print axioms Classification.General.Physical.Exits.rejected
+#print axioms Classification.General.Physical.Prices.uniform
+#print axioms Classification.General.Physical.Exits.path
+#print axioms Classification.General.ShiftControl.lift
+#print axioms Classification.General.Physical.Together.paths
+#print axioms Classification.General.Physical.Prices.success
+#print axioms Classification.General.Physical.Inputs.rows
+#print axioms Classification.General.Physical.Inputs.classify
+#print axioms Classification.General.Physical.Inputs.meet_iff

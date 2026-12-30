@@ -21,6 +21,8 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 
 ## 전 진법 공통 증명의 형식화
 
+현재 11–256진법의 입구는 [EntranceCriterion.lean](Classification/General/EntranceCriterion.lean)의 `Physical.Inputs.meet_iff`다. 각 순환에서 [비교 상계 및 네 가지 물리적 조건](Classification/General/PhysicalEntrance.lean)을 주면 실제 합류의 필요충분조건을 얻는다. `Physical.Inputs`를 모든 행에서 증명하는 과정이 남아 있다.
+
 [일반화 검사](GeneralCheck.lean)는 기존 1,500건 검사와 분리했다. 이 디렉터리에서 `./check-general.ps1`을 실행하면 지정된 모듈만 빌드한 뒤 각 정리의 공리를 확인한다. 기본 Lean 스레드 수는 2이다.
 
 - [자릿수 합 지정](Classification/General/Interpolation.lean)은 진법과 서로소가 아닌 배수도 다룬다. [높이 선택](Classification/General/HeightChoice.lean)은 임의의 등차수열에서 쓸 수 있는 높이를 준다.
