@@ -10,6 +10,8 @@
 
 **마감 시각의 역산.** [양의 선행 시간](all_bases/notes/comparison/ThirdPassage.md#4-the-lead)을 위해 쓰던 소진법별 검사를 없앴다. $r=\lfloor b/6\rfloor+2$단계를 거꾸로 읽으면 임의의 $b\ge2$에 대해 $a\le\lceil b/3\rceil$에서 마감 시각의 첫 도달은 $a=1$과 초과량 0을 강제한다. 초기값에 $b$를 더해도 목표보다 작아야 한다. 이 예외는 영 위상이다. [Lean 증명](all_bases/lean/Classification/General/InverseHit.lean)도 같은 부등식을 쓴다. 마감 전 도달을 보장하는 별도 하계는 여전히 필요하다.
 
+[한 자리씩 줄이는 정리](all_bases/lean/Classification/General/MatchedCells.lean)에서는 경로가 마지막 칸을 벗어나는 시각과 높이를 추적한다. 앞자리에서 생긴 계수를 조정해, 낮은 계수 하나에서의 선형 상계로 그 아래 모든 계수를 처리했다. [유한 목록으로의 진입](all_bases/lean/Classification/General/EarlyTiming.lean)은 각 묶음에서 이 선형 상계, 필요한 가중치에 대한 증가량 상계와 실제 마지막 블록의 반복 조건으로 환원된다.
+
 **실제 궤도와 시계의 연결.** 블록 $j$의 첫 진입 오차 $u$는 $u+j+2+C\le P+H$를 만족한다. [역방향 비교](all_bases/lean/Classification/General/ReversePivot.lean)로 [음수 깊이의 크기](all_bases/lean/Classification/General/ReverseChart.lean)를 마지막 출력까지 $H+h/k$ 이하로 잡았다. 양의 정수 $k$를 먼저 정한 뒤 충분히 큰 $h$를 택한다. [시계의 반복](all_bases/lean/Classification/General/ChartTrace.lean)은 같은 물리적 칸에 두 번 나타난 사건 중 음수 깊이에서 돌아오는 경우를 제외한다.
 
 **마지막 합류 정리의 형식화.** [유한 목록 합류](all_bases/lean/Classification/General/BridgeCycle.lean)는 임의로 지정한 등차수열에서 충분히 높은 배치를 고른다. 같은 순환에 속한 모든 항목이 실제 반복 $N+k_i$번 만에 한 점에 모인다. [고정된 범위로 환원](all_bases/lean/Classification/General/EarlyRectangle.lean)하면 각 경로가 $1\le\tau\le T,\ 0\le w\le W$인 위치 $Y-\tau b^h-1-w$ 중 하나를 지난다는 것만 남는다. $Y+e+A\equiv2\pmod m$이므로 도착 위치의 위상은 자동으로 맞는다. 128진법 이상에서 필요한 [좋은 높이들의 비율](all_bases/notes/rivers/FastPlacement.md)은 아직 별개다.

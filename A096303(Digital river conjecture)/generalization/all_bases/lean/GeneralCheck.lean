@@ -20,6 +20,7 @@ import Classification.General.CoefficientGrowth
 import Classification.General.NegativeFloor
 import Classification.General.LinearReverse
 import Classification.General.PositiveLead
+import Classification.General.EarlyTiming
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -259,3 +260,20 @@ import Classification.General.PositiveLead
 #print axioms Classification.General.Projection.row_positive_at
 #print axioms Classification.General.Projection.row_window_of_cells
 #print axioms Classification.General.FiniteEntrance.eventual_capture_of_cells
+#print axioms Classification.General.ExactPortion.shift_prefixes
+#print axioms Classification.General.Matched.Control.early_cell
+#print axioms Classification.General.Matched.Control.late_cell
+#print axioms Classification.General.Matched.Control.cell
+#print axioms Classification.General.Matched.Control.to_pivot
+#print axioms Classification.General.Matched.Control.estimate
+#print axioms Classification.General.Matched.eventual_estimate
+#print axioms Classification.General.Matched.linear_of_top
+#print axioms Classification.General.Matched.GroupInputs.of_top
+#print axioms Classification.General.Matched.row_cells
+#print axioms Classification.General.FiniteEntrance.eventual_capture_of_groups
+#print axioms Classification.General.PortionHit.record_segment
+#print axioms Classification.General.EarlyTiming.HitSample.segment
+#print axioms Classification.General.EarlyTiming.Lines.sampled
+#print axioms Classification.General.EarlyTiming.Comparison.uniform
+#print axioms Classification.General.EarlyTiming.group_early
+#print axioms Classification.General.EarlyTiming.capture
