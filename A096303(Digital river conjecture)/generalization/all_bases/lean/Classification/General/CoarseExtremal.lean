@@ -228,31 +228,33 @@ private def reindex (next : Nat → Nat → Pick) : Nat → Pick
 
 /-- A single strictly increasing subsequence. At step k, no cap is used
     on the last k+1 grid levels, even for the selected sample. -/
-theorem extract (deep : Deep G) (caps : FixedCaps G M)
+theorem extract_with {R : Nat → Nat → Prop}
+    (later : ∀ k, ∃ N, ∀ n ≥ N, R k n) (deep : Deep G) (caps : FixedCaps G M)
     (ha : ∀ n, a < (G n).b^level) (above : OftenHigh G P Q level a) :
-    ∃ p, Diagonal G M P Q level a p := by
+    ∃ p, Diagonal G M P Q level a p ∧ ∀ k, R k (p k).sample := by
   have available : ∀ k N, ∃ z : Pick, N ≤ z.sample ∧
       resolution M level k + (k+1) ≤ (G z.sample).H ∧
-      Selected (G z.sample) M P Q level a k z.start z.height := by
+      Selected (G z.sample) M P Q level a k z.start z.height ∧ R k z.sample := by
     intro k N
     obtain ⟨N₀, h₀⟩ := deep (resolution M level k + (k+1))
     obtain ⟨N₁, h₁⟩ := caps (resolution M level k)
-    obtain ⟨n, hn, hi⟩ := above (max N (max N₀ N₁))
+    obtain ⟨N₂,h₂⟩ := later k
+    obtain ⟨n, hn, hi⟩ := above (max (N+N₂) (max N₀ N₁))
     have enough := h₀ n (by omega)
     obtain ⟨s, h, sel⟩ := select_cell (ha n) hi (by omega) (h₁ n (by omega))
-    exact ⟨⟨n, s, h⟩, (by omega : N ≤ n), enough, sel⟩
+    exact ⟨⟨n, s, h⟩, (by omega : N ≤ n), enough, sel, h₂ n (by omega)⟩
   let next := fun k N => Classical.choose (available k N)
   let p := reindex next
   have step : ∀ k, (p k).sample < (p (k+1)).sample := by
     intro k
     exact (Classical.choose_spec (available (k+1) ((p k).sample+1))).1
   have chosen : ∀ k, resolution M level k + (k+1) ≤ (G (p k).sample).H ∧
-      Selected (G (p k).sample) M P Q level a k (p k).start (p k).height := by
+      Selected (G (p k).sample) M P Q level a k (p k).start (p k).height ∧ R k (p k).sample := by
     intro k
     cases k with
     | zero => exact (Classical.choose_spec (available 0 0)).2
     | succ k => exact (Classical.choose_spec (available (k+1) ((p k).sample+1))).2
-  refine ⟨p, ?_, fun k => (chosen k).1, fun k => (chosen k).2⟩
+  refine ⟨p, ⟨?_, fun k => (chosen k).1, fun k => (chosen k).2.1⟩, fun k => (chosen k).2.2⟩
   intro i j lt
   induction j with
   | zero => omega
@@ -260,6 +262,13 @@ theorem extract (deep : Deep G) (caps : FixedCaps G M)
     rcases Nat.lt_or_eq_of_le (Nat.le_of_lt_succ lt) with l | rfl
     · exact Nat.lt_trans (ih l) (step j)
     · exact step i
+
+theorem extract (deep : Deep G) (caps : FixedCaps G M)
+    (ha : ∀ n, a < (G n).b^level) (above : OftenHigh G P Q level a) :
+    ∃ p, Diagonal G M P Q level a p := by
+  obtain ⟨p,diag,_⟩ := extract_with (R := fun _ _ => True)
+    (fun _ => ⟨0,fun _ _ => trivial⟩) deep caps ha above
+  exact ⟨p,diag⟩
 
 theorem Diagonal.growth (seq : Diagonal G M P Q level a p) (k : Nat) :
     k ≤ (p k).sample ∧ level+k ≤ (G (p k).sample).H-(p k).height ∧

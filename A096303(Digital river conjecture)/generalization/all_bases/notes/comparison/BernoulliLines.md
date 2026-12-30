@@ -101,6 +101,27 @@ Use a fixed $m$ with $br^m<1$. Grouping nonnegative coefficients in blocks of le
 
 Approximate an arbitrary clock interval from inside by aligned intervals of one fine mesh. Summing the bounds (5) and passing to the limit proves the asserted Lipschitz property.
 
+### 2.1. A bound directly on the finite records
+
+For rational $r$ and $b\ge3$, the [finite comparison](../../lean/Classification/General/Concentration.lean) supplies both the cap and the subcell before taking a limit. Here are the quantifiers and the counting argument.
+
+Use a record on the integer grid of order $H$, truncated at $b^H$. Fix a time resolution $d$ and use time cells of width $b^h$, $H=d+h$. Decompose one output interval into [maximal aligned cells](../../lean/Classification/General/AlignedCover.lean) of widths $b^k$, $k\le h$. For the spatial cell starting at $y$ and time cell starting at $i b^h$ put
+$$
+       e=s(y)-s(i),\qquad
+       g=\max\left(\left\lfloor e_+/m\right\rfloor,
+                    \left\lfloor(h-k)/l\right\rfloor\right).
+$$
+Choose positive integers $m,l$ with $2br^m\le1$ and $L^l\ge(2b)^2$. There are constants $A_0,A_1$ depending only on $b,r,a$ such that at each fixed $d$, for all sufficiently large $h$,
+
+* at most $A_0 b^g$ cells have a given value $g$,
+* each of them has mass at most $A_1(2b)^{-g}$ times the time-cell mass.
+
+Indeed there are at most $2(b-1)$ cells of each proper order and at most $l(g+1)$ such orders. For the full cells of grade $g$, the [excess over the left endpoint](../../lean/Classification/General/LevelCrossing.lean) has effective coefficient $a+e$. The bound of [LinearComparison](LinearComparison.md#arbitrary-coefficient-loss) puts every such left endpoint within $O_{b,r,a}(b^g)$ whole cells of the end. This gives the count, since $g+1\le b^g$.
+
+The mass ratio is $r^e L^{-(h-k)}$. When $e\ge0$ the discount follows immediately. For negative $e$ the input prefix gives $-e\le (b-1)d$. At fixed $d$ the spare factor $(2b)^{\lfloor(h-k)/l\rfloor}$ absorbs this cost for all sufficiently large $h-k$. The remaining relative depths are bounded in terms of $d$. For all of them $b^k$ eventually exceeds the fixed multiple of $(b-1)H+a_+$ in the [negative-coefficient bound](../../lean/Classification/General/NegativeFloor.lean). Crossing the entire cell forces $a+e$ above the negative cutoff, independently of $d$. This proves the second assertion.
+
+[Summation over the grades](../../lean/Classification/General/GradeSum.lean) gives a ratio at most $2A_0A_1$, with the tail from $g\ge g_0$ smaller by a factor $2^{-g_0}$. When the original ratio exceeds a fixed positive rational, one cell of bounded grade accounts for a fixed positive proportion of the input mass. Its relative depth and effective coefficient are bounded independently of $d$. The [extraction theorem](../../lean/Classification/General/Focused.lean) also arranges for the jump allowance divided by the width of this subcell to tend to zero. It imposes no cap at the last digit of a raw trajectory.
+
 ## 3. Extracting a strictly increasing comparison
 
 Write $g=V\circ f\circ V^{-1}$. Take any interior point of differentiability $z$ with derivative $\rho>0$. Use the aligned intervals $I_n=b^{-n}[i_n,i_n+1]$ containing $V^{-1}(z)$, breaking a tie either way. They eventually lie inside the clock domain. Set $y_n(t)=b^n f(b^{-n}(i_n+t))$. Differentiability at $z$ gives, uniformly on $0\le t\le1$,
@@ -200,7 +221,7 @@ Now use concentration from Section 2 on these cells. The argument following (9) 
 
 **Finite version.** Suppose aligned ratios in a finite tree are bounded by an integer $M$. Starting at any cell of ratio at least $P/Q$, descend at most $d$ generations whenever a descendant exceeds the current ratio by more than $1/E$. There can be fewer than $ME$ such improvements for positive $M,E$. With $(ME+1)d$ generations available one can therefore stop with at least $d$ left. Write $R$ for the ratio at the stopping cell. At every depth through $d$ the upper bound $R+1/E$ holds on the descendants and hence on their unions. Applying it also on the complement bounds the absolute difference between the output increment and $R$ times the input increment by $1/E$ times the parent input mass. The [integer proof](../../lean/Classification/General/ExtremalCell.lean) allows cuts on different meshes. Its [sequence version](../../lean/Classification/General/CoarseExtremal.lean) requires one cap $M$ that holds eventually on each fixed mesh. The cutoff may depend on the mesh. The selected cells shrink while their remaining depths grow. In particular this procedure does not require the cap to hold at the last digit of a discrete path.
 
-[The price formula](../../lean/Classification/General/AlignedPrice.lean) and [the two-level argument](../../lean/Classification/General/Rigidity.lean) are formalized on arbitrary common grids with rational weights. The passage to the increasing translated limit and the derivation of the aligned-cell cap from arbitrary physical trajectories are still outside these Lean results.
+[The price formula](../../lean/Classification/General/AlignedPrice.lean) and [the two-level argument](../../lean/Classification/General/Rigidity.lean) are formalized on arbitrary common grids with rational weights. Section 2.1 gives the cap for the relevant first-hit records. The choice of a line of the required slope and the subsequent estimates are distinct steps.
 
 ## 5. Computing with the bound
 

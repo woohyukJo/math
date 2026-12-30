@@ -22,6 +22,7 @@ import Classification.General.LinearReverse
 import Classification.General.PositiveLead
 import Classification.General.EarlyTiming
 import Classification.General.SiteMarks
+import Classification.General.Focused
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -295,3 +296,27 @@ import Classification.General.SiteMarks
 #print axioms Classification.General.GridContinuity.vanishing_iff
 #print axioms Classification.General.TerminatingLimit.simultaneous
 #print axioms Classification.General.CellPrice.discounted
+#print axioms Classification.General.AlignedCover.cover_spec
+#print axioms Classification.General.AlignedCover.Cover.mass
+#print axioms Classification.General.AlignedCover.Cover.count_sharp
+#print axioms Classification.General.AlignedCover.Cover.end_count
+#print axioms Classification.General.AlignedCover.Cover.band_count
+#print axioms Classification.General.GradeSum.Budget.total
+#print axioms Classification.General.GradeSum.Budget.tail
+#print axioms Classification.General.GradeSum.uniform_extract
+#print axioms Classification.General.digits_add_le
+#print axioms Classification.General.CellSegment.translated
+#print axioms Classification.General.level_bounds
+#print axioms Classification.General.LevelBounds.necessary
+#print axioms Classification.General.LevelBounds.delay
+#print axioms Classification.General.crossing_forces_coefficient
+#print axioms Classification.General.CellPrice.units
+#print axioms Classification.General.CellPrice.component
+#print axioms Classification.General.CellPrice.count
+#print axioms Classification.General.CellPrice.budget
+#print axioms Classification.General.CellPrice.capped
+#print axioms Classification.General.CellPrice.concentrated
+#print axioms Classification.General.PortionHit.crosses
+#print axioms Classification.General.Realized.caps
+#print axioms Classification.General.CoarseExtremal.extract_with
+#print axioms Classification.General.Realized.focused

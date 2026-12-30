@@ -8,6 +8,8 @@
 
 **미분을 쓰지 않는 증가량 상계.** [가중치 부등식](all_bases/notes/comparison/BernoulliLines.md)의 상한에 가까운 한 구간에서 임의의 부분구간에 대해 생기는 손실은 전체 손실보다 클 수 없다. 이 성질로 확대하면 가중치 좌표의 직선을 얻는다. 여기에서 계수가 최소인 유한 자릿수 지점 $y$를 잡는다. $y+b^{-n}$으로 한 자리만 더했을 때 최종 통과 시각은 자릿수 합이 1만 늘 수 있어 두 시각의 차이는 $b^{-k}$이다. 양쪽 구간의 내부에서 같은 비율만큼 움직이면 누적 가중치의 비율도 같아 원래 좌표에서 기울기 $b^{k-n}$인 직선이 된다. [격자에서의 구간 추출](all_bases/lean/Classification/General/CoarseExtremal.lean)과 [두 지점 논증](all_bases/lean/Classification/General/Rigidity.lean)을 Lean에서 확인했다. 연속 극한으로의 전달은 손증명 단계다.
 
+[가중치 비율 상한](all_bases/lean/Classification/General/Concentration.lean)도 실제 첫 도달 기록에서 얻었다. 시간 구간 하나의 상을 진법에 맞춘 위치 구간들로 나눈다. 자릿수 합 차이와 상대 깊이를 함께 세어 등급 $g$에서 구간은 최대 $C_0 b^g$개, 각각의 질량 비율은 최대 $C_1(2b)^{-g}$임을 증명했다. 곱하면 공비 $1/2$의 기하급수 상계가 된다. [선택한 부분수열](all_bases/lean/Classification/General/Focused.lean)에서는 실제 한 걸음의 크기가 안쪽 위치 구간의 폭에 비해 무시할 만큼 작다.
+
 **마감 시각의 역산.** [양의 선행 시간](all_bases/notes/comparison/ThirdPassage.md#4-the-lead)을 위해 쓰던 소진법별 검사를 없앴다. $r=\lfloor b/6\rfloor+2$단계를 거꾸로 읽으면 임의의 $b\ge2$에 대해 $a\le\lceil b/3\rceil$에서 마감 시각의 첫 도달은 $a=1$과 초과량 0을 강제한다. 초기값에 $b$를 더해도 목표보다 작아야 한다. 이 예외는 영 위상이다. [Lean 증명](all_bases/lean/Classification/General/InverseHit.lean)도 같은 부등식을 쓴다. 마감 전 도달을 보장하는 별도 하계는 여전히 필요하다.
 
 [한 자리씩 줄이는 정리](all_bases/lean/Classification/General/MatchedCells.lean)에서는 경로가 마지막 칸을 벗어나는 시각과 높이를 추적한다. 앞자리에서 생긴 계수를 조정해, 낮은 계수 하나에서의 선형 상계로 그 아래 모든 계수를 처리했다. [유한 목록으로의 진입](all_bases/lean/Classification/General/EarlyTiming.lean)은 각 묶음에서 이 선형 상계, 필요한 가중치에 대한 증가량 상계와 실제 마지막 블록의 반복 조건으로 환원된다.
