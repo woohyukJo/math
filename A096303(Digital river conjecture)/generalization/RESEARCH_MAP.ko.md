@@ -6,6 +6,8 @@
 
 **현재 증명 경로.** [11~256의 통합 판정](all_bases/notes/rivers/FiniteEntrance.md), [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$부터 $2^{22}-1$까지](all_bases/notes/rivers/BandEntrance.md)의 분모별 검사와 [$2^{22}$부터의 공통 시계](all_bases/notes/rivers/MiddleDepth.md)가 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
 
+**늦은 반복의 상계도 낮은 계수 한 개에서 나온다.** [두 시간 구간만 쓰는 증명](all_bases/notes/rivers/DelayedWord.md)은 늦은 진입 높이가 $F$일 때 $U(F+1)^2$만큼 지연되면 계수 $d$의 모든 경로에서 높이가 $L(F+1)$ 이하임을 보인다. 낮은 계수의 상계를 첫 구간과 이어지는 구간에 한 번씩 쓴 뒤, 두 번째 구간의 마지막 자릿수로 비음수 경로의 지속을 배제한다. [블록에 적용한 결과](all_bases/lean/Classification/General/LastMark.lean)는 $h^3$의 여유로 충분하다. 이 단계에 필요한 선형 상계는 마지막 칸의 투영에서도 쓴다.
+
 **큰 기울기의 처리.** [속도 $B=b^v$에 대한 상계](all_bases/notes/comparison/FastLines.md)는 $v\ge2$, $b\ge11$이면 그 직선의 계수가 $B/2$보다 커야 한다는 정리다. [Lean 증명](all_bases/lean/Classification/General/HighLine.lean)에서는 가중치를 $(B-1)/B$로 바꿨다. 좋은 위치의 가중치가 전체의 $7/8$을 넘고 작은 계수에서 지불할 수 있는 합은 $874/1000$ 이하가 된다. 양 끝의 오차를 각각 $1/4000$까지 허용해도 모순이다.
 
 **가중치 증가량을 실제 직선으로 환원했다.** [Lean 정리](all_bases/lean/Classification/General/BernoulliLines.lean)는 $b\ge3$과 유리수 가중치에서 진법 격자의 고정 구간을 다룬다. 실제 첫 도달 기록의 가중치 증가율이 양의 유리수 문턱을 무한히 자주 넘으면 같은 위상 조건에서 문턱 이상의 값을 주는 직선이 실현된다. [실현의 의미](all_bases/lean/Classification/General/LinePortion.lean)는 임의의 정밀도와 임의의 최소 차수를 주어도 그만큼 직선에 가까운 유한한 실제 경로가 존재한다는 것이다. 이제 시간 검사에는 가능한 직선의 계수 상하계가 필요하다.

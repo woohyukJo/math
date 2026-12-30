@@ -25,6 +25,7 @@ import Classification.General.SiteMarks
 import Classification.General.Focused
 import Classification.General.BernoulliLines
 import Classification.General.HighLine
+import Classification.General.LastMark
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -379,3 +380,17 @@ import Classification.General.HighLine
 #print axioms Classification.General.LinePortion.Realizes.high_line
 #print axioms Classification.General.LinePortion.Realizes.high_twice
 #print axioms Classification.General.LinePortion.Realizes.permitted_of_peak
+#print axioms Classification.General.GroupTiming.Bounds.early
+#print axioms Classification.General.GroupTiming.Bounds.inputs
+#print axioms Classification.General.GroupTiming.Bounds.capture
+#print axioms Classification.General.GroupTiming.Bounds.delays
+#print axioms Classification.General.GroupTiming.ActiveDelays.initial
+#print axioms Classification.General.Matched.late_word
+#print axioms Classification.General.Matched.closing_cost
+#print axioms Classification.General.Matched.no_full_late_word
+#print axioms Classification.General.Matched.two_words
+#print axioms Classification.General.Matched.quadratic_delay
+#print axioms Classification.General.SiteTiming.LatePeak.exit
+#print axioms Classification.General.SiteTiming.late_arrival
+#print axioms Classification.General.SiteTiming.onTime_of_miss
+#print axioms Classification.General.GroupTiming.Bounds.late
