@@ -13,6 +13,8 @@ $$
 $$
 Indeed the nonzero Fourier coefficients of the centered fractional part have magnitude $1/(2\pi|k|)$. Apply the prefix bound for their phase multipliers with the decreasing weights $k^{-2}$ and use Parseval. The bound includes the unsmoothed empirical field.
 
+[ReflectionEnergy](ReflectionEnergy.md) gives the same mean square estimate and the stronger uniform maximum bound $d\le\Gamma^{2/3}/2$ in the range used here.
+
 ## 1. From the mean square to the largest deviation
 
 For $0<\Gamma\le1/2$ put $x=(\Gamma/2)^{2/3}$. We claim

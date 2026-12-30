@@ -81,6 +81,8 @@ This reference solves the unwrapped equation at parameter $a_{j+1}+(m+q-n)/b$, s
 
 At $j=1$ the start of the counting induction is the one-period lower gain $v/(2+v)$ with $v=\min(r+x,1/3)$, unless an integer is reached. This is [VelocityBounds, Section 1](VelocityBounds.md) with the individual endpoint as in [PeriodBarrier, Section 1](PeriodBarrier.md). These estimates give $N_j$ by iterating the increases in part B. Section 6 gives exact counting conventions.
 
+[ReturnGrowth, Sections 1–2](ReturnGrowth.md) gives a shorter alternative. It estimates the first hitting time at level one by an integral and uses (6) directly in integer units $1/b$ at every later level.
+
 ## 4. Descent, with an error independent of the duration
 
 It remains to bound $h_j$ and ensure the lower cost in (5) stays above $-\lambda$. We work up to index six. Let $M_j(u)$ be a nonnegative nondecreasing upper bound, on $0<u\le1$, for the magnitude of negative velocity at cost $Q_j+u$. The bound $M_j(u)=7/6+u$ is always available since $Q_j\le7/6$ and (3) holds. Use step bounds on a grid of $d$ cells as below and write
