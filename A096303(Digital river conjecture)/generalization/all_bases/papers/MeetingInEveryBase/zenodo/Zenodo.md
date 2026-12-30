@@ -22,6 +22,10 @@ The preprint and its technical supplement belong in one new record. The four pre
 
 ## Description
 
+**[GitHub repository](https://github.com/woohyukJo/math)** · [Lean 4 source](https://github.com/woohyukJo/math/tree/main/A096303%28Digital%20river%20conjecture%29/generalization/all_bases/lean)
+
+We expect to complete the Lean 4 formalization for all integer bases by January 6, 2027.
+
 In base b ≥ 2, a digital river is obtained by repeatedly adding the sum of the base-b digits of the current integer. This preprint presents a proposed computer-assisted proof of a meeting criterion for all integer bases, including the map Tₑ(x) = x + s_b(x) + e with any fixed integer e ≥ 0.
 
 Let m be the odd part of b − 1. For nonnegative integers x and y with x + e > 0 and y + e > 0, the criterion is that x + e and y + e lie on the same cycle of multiplication by two modulo m. The two orbits may reach their common value after different numbers of steps. The classification gives the number and natural densities of the meeting classes and the limiting probability that two independently sampled starts meet.
