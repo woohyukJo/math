@@ -67,7 +67,7 @@ The first calculation is inexpensive for a specified denominator. The second giv
 
 ### The discounted comparison
 
-For $bf<6400^2$ use [OrbitAverages, Sections 1–4](OrbitAverages.md) with cofactor $f$ in place of $d$. The hypotheses on the parameters hold for $P<40$, $\lfloor\sqrt b\rfloor\ge2896$ and $1\le f\le4$. The only uses of the original range in those estimates are $m<b/f$, the time smoothing conditions and the cost and step bounds. In particular $Ph<1/2$ and $2\sigma N\le1/(\pi h)$ for the local parameters of that note. Use its $M$ in (3). Write
+If $bf<2^{24}$ then $f=1$ and $B\le b<2B$. Use [OrbitAverages, Sections 1–4](OrbitAverages.md) with cofactor $f$ in place of $d$. The hypotheses on the parameters hold for $P<40$, $\lfloor\sqrt b\rfloor\ge2896$ and $f=1$. The only uses of the original range in those estimates are $m<b/f$, the time smoothing conditions and the cost and step bounds. In particular $Ph<1/2$ and $2\sigma N\le1/(\pi h)$ for the local parameters of that note. Use its $M$ in (3). Write
 $$
                p_0=\delta+5.1h+h/3+5.1h^2+25/b .
 $$
@@ -85,9 +85,9 @@ Require $\eta_2\le.017$ and use the allowance of (3) there, including its smalle
 On every remaining case we establish (2) for $|A|\le3.07$ with
 $$
    F=R\widetilde f,\qquad
-   \eta_2=.0133+4.5/\sqrt b+260/b,\qquad C_0=1.013 .                \tag{5}
+   \eta_2=\frac1{240}+.00045+\frac{41.5}{\max(4096,\sqrt b)}+\frac{260}b,\qquad C_0=1.013 .                \tag{5}
 $$
-Here $\widetilde f$ is the field called $f$ in [PhaseEnergy, Section 2](PhaseEnergy.md), with polynomial order 120. We will prove
+Here $\widetilde f$ is the modified full mean of Section 4. It uses the polynomials of [PhaseEnergy](PhaseEnergy.md) at order 120 but retains less of the higher spatial frequencies. We will prove
 $$
  \|\widetilde f-f_{\rm u}\|_\infty\le d<.015,\qquad
  \|1+\widetilde f'\|_\infty\le d_s<1,\qquad
@@ -97,9 +97,9 @@ Thus $\widetilde f$ is decreasing, with the unit translation law and zero integr
 
 Use $h_*=2.76/\sqrt b$. We have $D_*<26$, $\rho<.003$ and $g_0<.001$ in BandEntrance. We can therefore take
 $$
-                  \eta=.0133+10.01/\sqrt b+570/b<.017 .
+                  \eta=\eta_2+5.51/\sqrt b+310/b<.017 .
 $$
-In (3) use $M=.021$. Both ends of $[B,16B]$ suffice in (4) by convexity in $\log b$ as proved in [MiddleDepth, Section 3](../rivers/MiddleDepth.md). The speed margin exceeds $.00549$.
+In (3) use $M=.021$. The three points $B,2B,16B$ suffice in (4) by convexity in $\log b$ on either side of $2B$ as proved in [MiddleDepth, Section 3](../rivers/MiddleDepth.md). The speed margin exceeds $.00571$.
 
 ## 3. A projection bound independent of the denominator
 
@@ -116,45 +116,105 @@ $$
 $$
 The absolute value and $r_k$ are unchanged by doubling $k$. The same $r_k$ applies to $-k$.
 
-Use the four kernels $R,D,Z,J$ of (5) in PhaseEnergy, including the same scale $1.80$ and time smoothing radius $1/(3500\pi)$. Write $a_{v,k}$ for the nonnegative weighted kernel at the current slope, including $w_{|k|}$ for $0<|k|<120$. Both time signs are represented by the signed spatial indices at $v>0$. Let $o(k)$ be the odd part of $|k|$. For each of the four sums one has, for any $n$,
+Use the four kernels $R,D,Z,J$ of (5) in PhaseEnergy, using scale $2.10$ and time smoothing radius $1/(3500\pi)$. The tail calculation there still applies since $680-4.65k>2.10\sqrt{k}$ through $k=119$. Write $a_{v,k}$ for the nonnegative weighted kernel at the current slope, including $w_{|k|}$ for $0<|k|<120$. Both time signs are represented by the signed spatial indices at $v>0$. Let $o(k)$ be the odd part of $|k|$. Define $g(j,r)$ as the smallest divisor of $j$ at least $r$. For each of the four sums and any $n$ we have
 $$
  \boxed{\quad
  \frac{\sqrt{bf}}P\sum_{v=1}^n\sum_k a_{v,k}|T_v(k)|
  \ \le\
  \sum_{\substack{j<120\\ j\ {\rm odd},\,j>0}}
-      \max_{1\le r\le j}\sqrt r
+      \max_{1\le r\le j}\frac{r}{\sqrt{g(j,r)}}
         \sum_{\substack{1\le v\le n\\r\mid v}}
                  \ \sum_{o(k)=j} a_{v,k} .\quad}                    \tag{8}
 $$
-For a given $j$, apply (7) with its actual ratio. Since $m$ is odd, $g_k\mid j$. Use $r_k/\sqrt{g_k}\le\sqrt{r_k}$, then maximize. The order of operations is important. All the time frequencies in a summand use **one** ratio. The loss from a large ratio is thus restricted to a sparse set of multiples.
+For a given $j$, apply (7) with its actual ratio. Since $m$ is odd, $g_k\mid j$. In particular $g_k\ge g(j,r_k)$. Use this before maximizing over $r_k$. The order of operations is important. All the time frequencies in a summand use **one** ratio. The loss from a large ratio is thus restricted to a sparse set of multiples.
 
 ### Applying (8)
 
-For $bf\ge6400^2$ multiply the errors by $E=6400$. Take $n$ large enough to include $vP\le680$. The right side of (8) times $P$ bounds the scaled finite sums. For the remaining terms use (6)–(7) of PhaseEnergy, replacing the first line on the right of (7) there by
+For $bf\ge2^{24}$ multiply the errors by $E=\max(4096,\sqrt b)\le\sqrt{bf}$. Take $n$ large enough to include $vP\le680$. The right side of (8) times $P$ bounds the scaled finite sums. For the remaining terms use (6)–(7) of PhaseEnergy, replacing the first line on the right of (7) there by
 $$
                 \frac2\pi\sum_{k=1}^{119}w_k
                            \left(2.14+\frac{P\sqrt k}{680}\right).
 $$
 Indeed on either sign the part with denominator $vP$ is bounded by summing the decreasing function $\min(1,3500^2/x^2)/x$ at spacing $r_kP$ above 680. With (7) above, its integral costs at most $2.14/\sqrt{g_k}$ and its first value at most $P\sqrt k/680$. The remaining reciprocal difference and the derivative tail already use (7) above. In the residual tail retain the absolute slope multiplying the derivative tail.
 
-For the constant time terms take $\Delta=2P/b$. Measuring $E_0$ in units of $1/E$, we obtain in the notation of PhaseEnergy
-$$
- \begin{aligned}
-    d&\le1.8(P/E+\Delta),&
-    d_s&\le158.4 P/E+250\Delta,\\
-    \epsilon&\le11.70 P/E+250\Delta,&
-    E_0&\le .262 P+E\Delta/\pi .
- \end{aligned}                                                       \tag{9}
-$$
-Here $\epsilon$ controls the quadratic norm of $1+\widetilde f'$. Apply [CosetEnergy, (2)](CosetEnergy.md) after subtraction of the uniform transform on all units. Partial summation against the decreasing upper envelopes of $a_k,A_k,d_k$ in PhaseEnergy gives the constants $1.8,158.4,.262$ respectively, using both signs. The envelopes are obtained by taking maxima over suffixes of each positive frequency list. For the quadratic norm use the squared derivative envelope there. The terms with $\Delta$ use the bound on the absolute Ramanujan sums from that proof. In particular $d+1/240+E_0/E$ bounds the original mean error.
-
 ### A sharper evaluation for specified moduli
 
-When $bf<6400^2$ and the discounted tests do not suffice, put $E=\sqrt b$. In place of (8) use the joint norm of [PhaseEnergy, (1)](PhaseEnergy.md) on the actual signed doubling orbits. In the scaled estimate at each $v$ multiply the resulting norm by $P/\sqrt f$. Use the actual norm formulas (2) there with $\xi=P/\sqrt{bf}$. The term $P\tau M(d)$ in its $E_0$ and the first line of the endpoint tail (7) there also gain $1/\sqrt f$. The Ramanujan term stays $E\Delta/\pi$. The universal bounds on the other tails remain valid.
+If $bf<2^{24}$ and the discounted test does not suffice, put $E=\sqrt b$. Here $m=b-1$. For the finite sums use the joint norm of [PhaseEnergy, (1)](PhaseEnergy.md) over the actual signed doubling orbits. Its endpoint tail (7) uses the same orbits. The remaining tails use the same bounds as above. In both calculations
+$$
+                  2896\le E\le\sqrt{bf},\qquad E/b\le1/2048 .
+$$
 
-## 4. Comparing the motion
+## 4. Integrating the error in the mean
 
-Integrate the four kernel bounds in [CoherentSpectrum, Sections 2–4](CoherentSpectrum.md) at scale $E$. We spell out the normalization. The residual, derivative, jump and endpoint terms are all absolute upper sums in these units. In the argument surplus use $\tau/E$ in place of $\tau/\sqrt b$ for the local multiplier parameter $\tau$. The estimates involving $\epsilon$ are unchanged. Add to the time rate the allowance $E_0+12E/b$ for centering at the full mean and for the step interpolation. The normalized quadratic endpoint charge is at most $.001$ by $4.65 E/(3500\pi)^2<.001$ since $E\le6400$. For the unshifted comparison accept only factors strictly below $1.48$, as in [PhaseGrid, Section 4](PhaseGrid.md). Thus the spatial feedback estimate with its extra size conditions is never required.
+The reference velocity depends on a *single* field $\widetilde f$ common to both sides of the comparison. We can reduce the derivative of this field if we include the resulting difference in the oscillatory calculation. A primitive of this difference is much smaller than its supremum. We give the details since this step removes all dependence on individual moduli for $bf\ge2^{24}$.
+
+### The two norms of the error
+
+At $1\le k<120$, put $t=k/120$ and use $A_k,D_k,w_k$ from [WeightedBand, Section 1](WeightedBand.md). The one-sided trigonometric bounds with angular shift $1/240$ give two full phase means with affine part $f_{\rm u}$ and coefficients
+$$
+             T_0(k)\,\frac{\mathrm i A_k\pm D_k}{2\pi k}
+$$
+at positive frequency $k$. Negative frequencies are conjugate. Use instead the reference field with the same affine part and coefficients $\mathrm i T_0(k)B_k/(2\pi k)$, where
+$$
+       B_k=(A_k-2tD_k)_+,\qquad
+              h_k=\frac{\sqrt{D_k^2+(A_k-B_k)^2}}{\pi k}.
+$$
+The weights $w_k$ on **nonzero time frequencies** are unchanged. Denote either full mean minus the new field by $H_0$, and let $\mathcal H$ be its periodic primitive of mean zero. Write $\Delta=2P/b$. The bounds in (6), the quadratic norm of $1+\widetilde f'$ and the two new norms admit the simultaneous estimates below. Write $\epsilon$ for the upper bound on the quadratic norm.
+$$
+ \begin{aligned}
+ d&=1.425(P-1)/E+1.8\Delta,&
+ d_s&=100.3(P-1)/E+250\Delta,\\
+ \epsilon&=9.27(P-1)/E+250\Delta,\\
+ E\|H_0\|_\infty&\le U=.262(P-1)+.37E\Delta,&
+ E\|\mathcal H\|_\infty&\le V=.00093(P-1+E\Delta).
+ \end{aligned}                                                       \tag{9}
+$$
+
+For clarity, subtract the transform on all units from $T_0(k)$ and call the difference $T_0^*(k)$. By [CosetEnergy, (1)–(2)](CosetEnergy.md) its bound uses
+$$
+   \left(1-\frac{\ell}{\varphi(m)}\right)\frac{\sqrt m}{\ell}
+                      \le \frac{P-1}{E}.
+$$
+For a list $a=(a_k)_{1\le k<120}$ of nonnegative weights let $a_k^*=\max_{j\ge k}a_j$. Then
+$$
+ E\sum_k a_k|T_0^*(k)|
+ \le (P-1)\min\left(\sum_k a_k^*,\
+       \sqrt{\left(\sum_k a_k\right)
+                   \max_{d'\ {\rm odd},\ 1\le d'<120}
+                        d'\!\!\sum_{d'\mid k}a_k}\right).
+$$
+The first estimate is partial summation. The second follows from Cauchy–Schwarz with weights $a_k$ and the divisor maximum in (1) of CosetEnergy. The unit transform contributes at most $\Delta\sum_k a_k^*$ before multiplication by $E$, by the Ramanujan sum estimate of PhaseEnergy.
+
+Use the first estimate for $B_k/(\pi k)$ and $2B_k$. For the quadratic norm use Parseval and the squared-coefficient estimate with the decreasing envelope of $2B_k^2$. The three constants are the upper bounds for $\sum(B_k/(\pi k))^*$, $2\sum B_k^*$ and $(2\sum (B_k^*)^2)^{1/2}$. Apply the second estimate to $h_k$ and the first to $h_k/(2\pi k)$. These give (9). In the specified-modulus calculation also use [PhaseEnergy, (2)](PhaseEnergy.md) with the weights $B_k/(\pi k)/2$, $B_k$ and $h_k/2$ in its three signed sums. The bound for the quadratic norm there uses $M_2(B)$ in place of $M_2(A)$. Decrease each of the four bounds on the part off the units by taking the better estimate. In both calculations the original mean error is at most $d+1/240+U/E$ by the two translated polynomial inequalities.
+
+### A single primitive for the zero time frequency
+
+Use the unwrapped argument $\xi$ of [CoherentSpectrum](CoherentSpectrum.md), its slope $u$, and an arbitrary constant angular shift $z=\xi+\theta$. Set
+$$
+          \rho_0=.4,\qquad L_0(u)=\frac{u}{\max(\rho_0^2,u^2)} .
+$$
+On a free arc $u'=a_0(\xi)u$ with $a_0=-\widetilde f'$, and
+$$
+ H_0(z)=
+     \frac{d}{dt}\big(L_0(u)\mathcal H(z)\big)
+      +(1-uL_0(u))H_0(z)-L_0'(u)u'\mathcal H(z).                    \tag{10}
+$$
+This also holds on waits where $u=1,u'=0$, using the actual derivative in (10). At the two knots of $L_0$ use either derivative bound. On a level set of a knot the derivative of the slope vanishes almost everywhere.
+
+Use the following additions to the four scaled kernel sums at absolute slope $x$, with the absolute midpoint slope in the third line
+$$
+ \begin{aligned}
+ D_0(x)&= V/\max(\rho_0,x)^2,\\
+ R_0(x)&= U(1-x^2/\rho_0^2)_+ + xD_0(x),\\
+ Z_0(x)&= V\min(2/\rho_0,\,1/\max(\rho_0,x-1/2)^2),\\
+ J_0(x)&=2V/\max(\rho_0,x).
+ \end{aligned}                                                       \tag{11}
+$$
+Indeed the residual in (10) is bounded in scaled units by $R_0(x)+D_0(x)|1-a_0(\xi)|x$ on free arcs. On a wait the residual vanishes. At a slope jump the primitive is continuous in its spatial argument and the multiplier changes. Its derivative bound gives $D_0$ per unit of variation. A unit jump also permits the bound $Z_0$ by the two endpoint values or the derivative across that interval. The two end contributions cost $J_0$. Thus (10) has exactly the same form of estimates as the time-dependent terms. A uniform loss $U$ per unit of time would ignore the disappearance of its coefficient for $|u|\ge.4$.
+
+## 5. Comparing the motion
+
+Integrate the four kernel bounds in [CoherentSpectrum, Sections 2–4](CoherentSpectrum.md) at scale $E$. We spell out the normalization. The residual, derivative, jump and endpoint terms are all absolute upper sums in these units. In the argument surplus use $\tau/E$ in place of $\tau/\sqrt b$ for the local multiplier parameter $\tau$. The estimates involving $\epsilon$ are unchanged. The terms (11) cover the full mean. Add $12E/b$ to the time rate for step interpolation. The normalized quadratic endpoint charge is at most $.001$ by $4.65 E/(3500\pi)^2<.001$ since $E\le11586$. For the unshifted comparison accept only factors strictly below $1.48$, as in [PhaseGrid, Section 4](PhaseGrid.md). Thus the spatial feedback estimate with its extra size conditions is never required.
 
 The open interval $(.082+d,.92)$ can be omitted by the zero plateau and monotonicity. The remaining directed and mixed motions obey the same rules as PhaseGrid. In particular an interval overlapping the cut at $.92$ may be restricted to the directed part there when the rest is strictly inside the plateau. The output $K$ of this calculation excludes the angular loss from time centering. That loss in the original units is bounded by
 $$
@@ -162,16 +222,16 @@ $$
 $$
 The shift in the polynomial argument is half a mesh interval, or $1/240$, from [WeightedBand, Section 1](WeightedBand.md). Thus the adverse strip argument of PhaseEnergy, Sections 3–5, gives (2) at price
 $$
-                \frac1{240}+\frac K E+.00045+\frac{260}b .         \tag{10}
+                \frac1{240}+\frac K E+.00045+\frac{260}b .         \tag{12}
 $$
 In both evaluations the calculation gives (6), and
 $$
-           K<58\quad(E=6400),\qquad
-           K<29.6\quad(E=\sqrt b\text{ on specified moduli}).
+           K<41.5\quad(bf\ge2^{24}),\qquad
+           K<29\quad(bf<2^{24}\text{ on specified moduli}).
 $$
-In particular $K/E+.00045+260/b<.013$, so the displacement allowance $1.013$ suffices. Formula (10) is bounded by (5). For the universal evaluation use $\sqrt b<11586$ and for the sharper one use $\sqrt b\ge2896$. This completes the mathematical reduction to the calculations below.
+In particular $K/E+.00045+260/b<.013$, so the displacement allowance $1.013$ suffices. Formula (12) is bounded by (5), since $29/2896<41.5/4096$. This completes the mathematical reduction.
 
-## 5. Finite checks and coverage
+## 6. Finite checks and coverage
 
 Run the following command here with assertions enabled and a C11 compiler available. The number of workers does not change the inequalities.
 
@@ -181,28 +241,30 @@ python -B verify_long_periods.py --grid --jobs 10
 
 The [driver](verify_long_periods.py) checks (1) and the launch, weight and transfer conditions separately from the grid. The [integer calculation](long_periods.c) has three parts.
 
-1. **Projection.** In (8) use $p=\lfloor16P\rfloor$, $\kappa=16P/p$. For each $p=16,\ldots,639$ take $n=\lceil680\cdot16/p\rceil$ and all 75 cells of length $1/16$ for $|u|/\kappa$ starting at zero. The last cell extends beyond $4.65$. The [shared kernels](phase_kernels.h) use the intervals of [PhaseGrid, Section 3](PhaseGrid.md). After summing both signs at each odd part take the maximum in (8), using $(\lfloor300000\sqrt r\rfloor+1)/300000$ in place of $\sqrt r$. Charge $(p+1)/16$ in place of $P$.
-2. **Discounted test.** In $bf<6400^2$ necessarily $1\le f\le4$. For each such $f$ the odd $m$ range from $\lceil(B-1)/f\rceil$ through $\lfloor(6400^2-1-f)/f^2\rfloor$. The driver checks the total against these four counts. Compute the order by the [prime-power calculation](phase_orbits.h) and omit $40\ell\le b$, already covered by MiddleDepth. Use the [Poisson integral implementation](poisson_bound.h) of OrbitAverages with the rounding conventions of its Section 6. When computing the cyclic gaps the indices $0,\ldots,2j$ give the same gaps as $-j,\ldots,j$. The integer test of (4) rounds the width and logarithm up and the gap down in millionths. With $V=\max(W+t,q\sigma/b)$ it tests $20V<\sigma$ and $V\log(1+bV/\sigma)<\sigma(G+(52/3)t)$.
-3. **Grouped sums.** For every pair left by the second part the program checks $8<P<40$ and $2\le\varphi(m)/\ell<40$ before using the full signed orbit tables of PhaseGrid. Use the same slope cells, spacing and tails as in part 1, now with the joint sums of Section 3. Within each cofactor and each integer band $i=\lfloor P\rfloor$ the static norms and the kernel bounds are rounded upwards and maximized. The static factors involving $P$ use $i+1$, including the factor $1/\sqrt f$ on the part left after subtraction of the unit mean. The remaining cases are counted separately for each cofactor.
+1. **Projection.** In (8) use $p=\lfloor16P\rfloor$, $\kappa=16P/p$. For each $p=16,\ldots,639$ take $n=\lceil680\cdot16/p\rceil$ and all 75 cells of length $1/16$ for $|u|/\kappa$ starting at zero. The last cell extends beyond $4.65$. The [shared kernels](phase_kernels.h) use the intervals of [PhaseGrid, Section 3](PhaseGrid.md). After summing both signs at each odd part take the maximum in (8), using $r/\sqrt{g(j,r)}$ rounded up on a grid of step $1/300000$ with the square root rounded down on the same grid. Charge $(p+1)/16$ in place of $P$.
+2. **Discounted test.** For $bf<2^{24}$ the only possibility is $m=b-1$. The program takes all odd $B-1\le m<2B-1$ in sixteen equal parts. The driver checks the total in each part. Compute the order by the [prime-power calculation](phase_orbits.h) and omit $40\ell\le b$, already covered by MiddleDepth. Use the [Poisson integral implementation](poisson_bound.h) of OrbitAverages with the rounding conventions of its Section 6. When computing the cyclic gaps the indices $0,\ldots,2j$ give the same gaps as $-j,\ldots,j$. The integer test of (4) rounds the width and logarithm up and the gap down in millionths. With $V=\max(W+t,q\sigma/b)$ it tests $20V<\sigma$ and $V\log(1+bV/\sigma)<\sigma(G+(52/3)t)$.
+3. **Grouped sums.** For every pair left by the second part the program checks $8<P<40$ and $2\le\varphi(m)/\ell<40$ before using the full signed orbit tables of PhaseGrid. Use the same slope cells, spacing and tails as in part 1, now with the joint sums of Section 3. Within each integer band $i=\lfloor P\rfloor$ the static norms and the kernel bounds are rounded upwards and maximized. The static factors involving $P$ use $i+1$.
 
-In both kernel estimates take maxima on the intervals with endpoints $1,12,26,40$, using the actual occupied integer bands. The jump midpoint and the derivative use the enlarged slope range $1\le\kappa\le 1+1/(16P_{\min})$. Use the least occupied integer band index for $P_{\min}$. The [motion calculation](verify_phase_energy.py) uses the same rational upper sums and angular surplus as PhaseGrid at cost intervals of length $.10$ starting at $-3.07$. Here the time-centering angle is charged separately in (10). For the projection the driver adds $12\cdot6400/B$ to the shared rate bound, so the $12E/b$ allowance holds even at $b=B$.
+In both kernel estimates take maxima on the intervals with endpoints $1,6,14,26,40$, using the actual occupied integer bands. The jump midpoint and the derivative use the enlarged slope range $1\le\kappa\le 1+1/(16P_{\min})$. Use the least occupied integer band index for $P_{\min}$. The [motion calculation](verify_phase_energy.py) uses the same rational upper sums and angular surplus as PhaseGrid at cost intervals of length $.10$ starting at $-3.07$. Here the time-centering angle is charged separately in (12). The driver adds $12/2048$ to the shared rate bound. On a slope cell $[a,z]$ enlarged at its upper end it uses $D_0(a),Z_0(a),J_0(a)$ and $U(1-a^2/\rho_0^2)_++zD_0(a)$ in (11).
+
+The trigonometric weights of PhaseGrid provide upper bounds on $A_k$ and $D_k$. To bound $B_k$ from above the driver also uses a lower bound on $\sin(\pi t)$ given by twelve terms of the alternating sine series at $3.14159\min(t,1-t)$. The value is rounded down to ten decimal places. The difference $A_k-B_k$ is bounded above by the smaller of the two upper bounds on $A_k,2tD_k$. These pointwise bounds suffice both for (9) and for the rounded weights of the orbit computation.
 
 ### Integer ranges
 
-The ranges for the kernel calculation in PhaseGrid still apply with the following changes. The largest modulus is below $6400^2<2^{26}$ and the product of the first twelve odd primes remains larger. Products modulo a prime power fit below $2^{52}$ and $40m<2^{32}$. In the projection there can be 680 time columns, but the raw detunings are still below $1300\cdot16^2$ and the enlarged slopes are below five. The column sum over both signs is below $2^{28}$ at scale $2^{25}$. The product before dividing by $300000$ is at most $680\cdot2^{28}\cdot11\cdot300000<2^{64}$. For each odd part there are at most $n/r$ terms. Thus after the ratio maximum the sum over odd parts is at most $n(2^{28}+1000)$, allowing rounding. With $n(p+1)/16<765$ the next upward rounding fits below $2^{42}$. Multiplying by a million is safe and the final conversion to 32 bits is checked. The sharper calculation has $P>8$ and uses the smaller column count of PhaseGrid.
+The ranges for the kernel calculation in PhaseGrid still apply with the following changes. The largest modulus is below $2^{24}$ and the product of the first twelve odd primes remains larger. Products modulo a prime power fit below $2^{48}$ and $40m<2^{32}$. In the projection there can be 680 time columns, but the raw detunings are still below $1300\cdot16^2$ and the enlarged slopes are below five. The column sum over both signs is below $2^{28}$ at scale $2^{25}$. The rounded ratio multiplier is below 11 because $r/\sqrt{g(j,r)}\le\sqrt{119}$ before rounding. The product before dividing by $300000$ is at most $680\cdot2^{28}\cdot11\cdot300000<2^{64}$. For each odd part there are at most $n/r$ terms. Thus after the ratio maximum the sum over odd parts is at most $n(2^{28}+1000)$, allowing rounding. With $n(p+1)/16<765$ the next upward rounding fits below $2^{42}$. Multiplying by a million is safe and the final conversion to 32 bits is checked. The sharper calculation has $P>8$ and uses the smaller column count of PhaseGrid.
 
-In the discounted test $\lfloor\sqrt b\rfloor<6400$, $P<40$. The sums and node matrices retain the bounds of OrbitAverages since the mesh and the list of spatial frequencies are unchanged. Products by $b$ in the signed shifts use 64 bits. For (4) the logarithm routine sees a numerator below $50000\cdot6400^2+10^6<2^{42}$. The other products of the transfer test fit in 64 bits by $C_0\le34$ and the price and shift caps of BandEntrance. The integer square roots in the kernel calculation check their defining inequalities after a floating-point estimate.
+In the discounted test $\lfloor\sqrt b\rfloor<4096$, $P<40$. The sums and node matrices retain the bounds of OrbitAverages since the mesh and the list of spatial frequencies are unchanged. Products by $b$ in the signed shifts use 64 bits. For (4) the logarithm routine sees a numerator below $50000\cdot4096^2+10^6<2^{42}$. The other products of the transfer test fit in 64 bits by $C_0\le34$ and the price and shift caps of BandEntrance. The integer square roots in the kernel calculation check their defining inequalities after a floating-point estimate.
 
 ### Results
 
-For $bf<6400^2$ the scan counts $20\,417\,422$ pairs, of which $8\,542\,947$ are outside the long-period range. Of the remaining $11\,874\,475$, the direct discounted estimate proves (4) for $11\,088\,303$ and the signed shifts for $682\,706$. The joint kernel calculation covers all $103\,466$ others. Their counts at $f=1,2,3,4$ are respectively $91\,056,11\,249,1\,102,59$.
+For $bf<2^{24}$ the scan counts $4\,194\,304$ moduli, of which $1\,609\,283$ have $P\ge40$. Of the remaining $2\,585\,021$, the direct discounted estimate proves (4) for $2\,119\,236$ and the signed shifts for $388\,642$. The joint kernel calculation covers all $77\,143$ others.
 
-The entries below are upper bounds in millionths for $K$ before the separate time-centering angle. The displayed ranges are common to both calculations. The grouped calculation uses only the occupied bands from 9 through 32.
+Here are the upper bounds in millionths for $K$ before the separate time-centering angle. The grouped calculation needs only the occupied bands from 9 through 32.
 $$
- \begin{array}{c|rrr}
-   & [1,12)&[12,26)&[26,40)\\\hline
-   \text{projection}&50702689&53961643&57853242\\
-   \text{grouped}&28880659&28581978&24899484
+ \begin{array}{c|rrrr}
+   & [1,6)&[6,14)&[14,26)&[26,40)\\\hline
+   \text{projection}&41152413&40661095&41316060&41294445\\
+   \text{grouped}&\text{empty}&26877160&24681565&21085427
  \end{array}
 $$
-The largest upper bounds for $d,d_s$ are $.01127,.9924$ and $.01271,.8376$ respectively. The original mean test in (6) passes on all six intervals. This proves (5) on every case requiring the four kernels. Together with the discounted tests and Section 1 this proves the theorem. $\square$
+The largest upper bounds for $d,d_s$ are $.01359,.9574$ and $.01225,.5887$ respectively. The original mean test in (6) passes on all seven nonempty intervals. This proves (5) on every case requiring the four kernels. Together with the discounted tests and Section 1 this proves the theorem. $\square$

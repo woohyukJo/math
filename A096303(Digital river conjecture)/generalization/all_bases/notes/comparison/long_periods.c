@@ -1,5 +1,5 @@
-/* Cheap phase estimates, for P<40 and b f <6400^2. */
-#define CUTB 40960000
+/* Four-kernel estimates for LongPeriods, with one dyadic interval of moduli. */
+#define CUTB 16777216
 #define BASEB 8388608
 #define PHASE_VMAX 680
 #include "phase_kernels.h"
@@ -29,9 +29,9 @@ static int enter(U b,V price,V C,V fast,V ec,U k){
 }
 
 /* Signed whole clocks give a second use of the location estimate. */
-static int deal(Mod md,U b,U f,PoPrice *v){
+static int deal(Mod md,U b,PoPrice *v){
     const V Q=PO_PRICE;
-    if(!po_price(md,b,f,v))return 0;
+    if(!po_price(md,b,1,v))return 0;
     V L=md.ell;
     V fast=13100+up(v->mean,po_floor_root(b));
     if(enter(b,v->eta,1050000,fast,0,3))return 1;
@@ -58,24 +58,19 @@ static int deal(Mod md,U b,U f,PoPrice *v){
     return 0;
 }
 
-/* Scan all pairs with b=f*m+1 and b*f below CUTB. Print the pairs
- * needing an estimate with the four kernels. */
+/* The only moduli left to test have b=m+1 and BASEB<=b<CUTB. */
 static void screen(U first,U end){
-    ck(first<end && end<=CUTB && first>=1);
+    ck(first<end && end<=CUTB-1 && first>=BASEB-1);
     start(end);
     U n[4]={0};
     for(U m=first|1;m<end;m+=2){
-        if(m*4<BASEB-1)continue;
         Mod md=init(m);
-        for(U f=1;f<=4;f++){
-            U b=m*f+1;
-            if(b<BASEB || b*f>=CUTB)continue;
-            if((V)40*md.ell<=b){n[3]++;continue;}
-            PoPrice v={0};
-            int x=deal(md,b,f,&v);
-            if(!x)printf("%u %u\n",m,f);
-            n[x]++;
-        }
+        U b=m+1;
+        if((V)40*md.ell<=b){n[3]++;continue;}
+        PoPrice v={0};
+        int x=deal(md,b,&v);
+        if(!x)printf("%u\n",m);
+        n[x]++;
     }
     printf("total %u %u %u %u\n",n[0],n[1],n[2],n[3]);
 }
@@ -97,6 +92,15 @@ static void write_rows(void){
  * power-of-two multiple of one odd part j, across the whole time sum. */
 static void project(U first,U end){
     ck(1<=first && first<end && end<=40);
+    /* If r is the projected ratio, gcd(k,m) divides j and is >=r. */
+    U weight[N][N]={0};
+    for(U j=1;j<N;j+=2){
+        U g=j;
+        for(U r=j;r>0;r--){
+            if(j%r==0)g=r;
+            weight[j][r]=(U)up((V)r*H*H,rad[g]);
+        }
+    }
     for(U p=first*GRID;p<end*GRID;p++){
         Report *w=out+p/GRID;
         U n=(U)up(680*GRID,p);
@@ -114,7 +118,7 @@ static void project(U first,U end){
                         for(U t=0;t<4;t++)val[t]+=(V)a->a[t]+a[n].a[t];
                     }
                     for(U t=0;t<4;t++){
-                        V x=up(val[t]*(rad[r]+1),H);
+                        V x=up(val[t]*weight[j][r],H);
                         if(best[t]<x)best[t]=x;
                     }
                 }
@@ -132,19 +136,18 @@ static void project(U first,U end){
     write_rows();
 }
 
-/* Grouped bound. The driver partitions by f, then takes maxima over
- * every part at the same f and integer part of b/ell. */
-static void joint(U f,U size,U limit){
-    ck(f>=1 && f<=4 && size && size<=100000 && limit<CUTB);
+/* Grouped bound. Take maxima at the same integer part of b/ell. */
+static void joint(U size,U limit){
+    ck(size && size<=100000 && limit<CUTB);
     start(limit);
     Case *a=calloc(size,sizeof(Case));
     ck(a!=0);
     for(U i=0;i<size;i++){
         U m;
         ck(scanf("%u",&m)==1 && (m&1) && m>2 && m<=limit);
-        U b=m*f+1;
+        U b=m+1;
         Mod md=init(m);
-        ck(BASEB<=b && b*f<CUTB && 8*md.ell<b && b<40*md.ell);
+        ck(BASEB<=b && b<CUTB && 8*md.ell<b && b<40*md.ell);
         Case *r=a+i;
         classify(r,md);
         U stat[7];
@@ -170,14 +173,14 @@ static void joint(U f,U size,U limit){
 
 int main(int argc,char **argv){
     ck(sizeof(V)==8 && sizeof(U)==4 && sizeof(S)==8);
-    ck(argc==4 || argc==5);
+    ck(argc==4);
     U kind=atoi(argv[1]),x=atoi(argv[2]),y=atoi(argv[3]);
-    if(kind==1 && argc==4)screen(x,y);
+    if(kind==1)screen(x,y);
     else{
-        C=540000;
+        C=630000;
         input();
-        if(kind==2 && argc==4)project(x,y);
-        else if(kind==3 && argc==5)joint(x,y,atoi(argv[4]));
+        if(kind==2)project(x,y);
+        else if(kind==3)joint(x,y);
         else ck(0);
     }
     return 0;

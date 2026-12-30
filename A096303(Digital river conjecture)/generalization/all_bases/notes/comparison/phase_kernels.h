@@ -96,7 +96,7 @@ static U mean_norms(Case *a,U *stat){
     stat[6]=a->t;
     return stat[0];
 }
-/* Upper bound for F*max L on [x/H,y/H], with c=1.80. */
+/* Upper bound for F*max L on [x/H,y/H], with C=c*H. */
 static S C;
 static inline S point(S x){
     S t=ab(x);
