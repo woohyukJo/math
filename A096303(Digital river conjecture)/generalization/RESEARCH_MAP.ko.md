@@ -12,6 +12,8 @@
 
 **여러 순환을 같은 높이에서 합치는 과정.** [동시 배치](all_bases/lean/Classification/General/JointRectangle.lean)에서 안쪽 배치에 쓸 정수 두 개의 높은 자리는 따로 정할 수 있다. 한쪽은 크기를 정하고 다른 쪽은 위치를 정한다. 합류시키는 대상은 각 순환 안에서만 고른다. [두 구간을 잇는 정리](all_bases/lean/Classification/General/FastPlacement.lean)는 바깥에서 $\tau$번 진행한 만큼 안쪽 출발 행도 앞서가는 것을 이용해, 합류까지 걸리는 시간의 차이에서 $\tau$를 없앤다. 안쪽에서 정해진 기한 안에 빠져나온다는 가정인 `FastExit`는 남아 있다.
 
+[사용 가능한 높이의 개수](all_bases/lean/Classification/General/HeightRows.lean)는 $B=\lfloor S/K\rfloor$, $R=\lfloor B/(b-1)\rfloor$라 할 때 서로 다른 $BR$개로 잡았다. 전체 구간에는 $4KBR$개 이하가 있다. [이동된 예외 집합을 동시에 피하는 정리](all_bases/lean/Classification/General/SelectedEntrance.lean)는 이런 높이 중 하나를 두 경로에 공통으로 고른다. [블록 사이의 그룹 순서](all_bases/lean/Classification/General/HoldGroups.lean)도 부호 있는 시계의 반복 횟수로부터 증명했다. 예외 집합의 밀도와 조건부 시간 추정의 실제 적용은 증명해야 한다.
+
 **첫 Lean 형식화.** [전 진법 검사 목록](all_bases/lean/GeneralCheck.lean)을 기존 1,500건 공리 검사와 분리했다. [배수의 자릿수 합 지정](all_bases/lean/Classification/General/Interpolation.lean), [높이의 합동 조건](all_bases/lean/Classification/General/HeightChoice.lean), [공통 행에서의 합류와 이를 실현하는 실제 반복](all_bases/lean/Classification/General/Increasing.lean)이 Lean 4.19에서 통과했다. 배수 $j$를 처리할 때 $j$보다 앞선 항의 차는 0이고 $j$번째 차는 $b-1$인 두 정수만 만들면 된다. 뒤의 항은 다음 단계에서 조정한다.
 
 [11–256의 표](all_bases/lean/Classification/General/ObstructionData.lean)에서는 1,142개 순환의 대표와 주기, 비영 안정 나머지의 포괄성, 3,896개 위상 묶음과 첫 빈 열을 커널로 확인했다. [역방향 귀납 정리](all_bases/lean/Classification/General/Obstruction.lean)는 실제 반복에서 가능한 후보를 뽑고 다음 구간에 전달할 수 있다는 두 가정을 쓴다. 표를 만드는 수학적 상계와 실제 반복에서 두 가정이 성립한다는 증명은 이 결과에 포함되지 않는다. 이 단계에 포함한 정리에는 `native_decide`가 필요하지 않았다.

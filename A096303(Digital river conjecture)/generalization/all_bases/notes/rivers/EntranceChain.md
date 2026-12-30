@@ -4,6 +4,8 @@
 
 The idea is to read the physical blocks backwards. A path missing the final list must have a last repetition of the clock in each of the earlier blocks. Starting at the block nearest the list, an upper bound on early progress rules out a second repetition. Consequently the groups before the last repetitions must occur in doubling order. The test on any one block needs to hold only for groups that can start the already required string.
 
+For the rows through base 256 the [formal group calculation](../../lean/Classification/General/HoldGroups.lean) uses the time of the first entrance plus the number of signed holds so far. At a full crossing the ordinary clock contributes $P$, which is divisible by the group count. An early crossing would give a small offset. Consequently, for a bad entrance followed by a unique hold, the two pre-hold groups are consecutive.
+
 ## 1. Comparison data
 
 Fix $b\ge11$, $D=b-1=2^\alpha m$, $m$ odd, $s=s_b$, $F(x)=x+s(x)$ and $T_e=F+e$ with fixed integer $e\ge0$. On a nonzero doubling cycle modulo $m$ take the negative stable lift modulo $D$. Its length is $\ell$. Let $G$ be the largest divisor of $\ell$ supported on primes dividing $b$. The groups are the index classes modulo $G$ in doubling order. A shift by a sufficiently large power of $b$ preserves the group, and a single doubling advances its index by one.

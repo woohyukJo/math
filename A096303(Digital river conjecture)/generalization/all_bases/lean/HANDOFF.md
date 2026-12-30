@@ -32,6 +32,7 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 - [직선의 기울기별 상계](Classification/General/LinePrice.lean)는 정수인 지수와 계수를 허용한다. [오차 여유](Classification/General/MassSlackData.lean)는 정규화한 가중치 단위로 두 번에 걸쳐 각각 $10^{-14}$을 허용한다. [극한에서 유한 부등식으로의 전달](Classification/General/LimitPrice.lean)의 `sampled_row`는 각 구간의 가중치 증가량을 허용되는 직선으로 오차가 사라지도록 제어해야 한다.
 
 - [최초 진입](Classification/General/BoundaryEntry.lean), [부호 있는 시계](Classification/General/ChartTrace.lean), [음수 깊이 상계](Classification/General/ReverseChart.lean)는 한 블록 안에서 실제 궤도와 점화식을 잇는다. 같은 칸에 연속으로 두 번 위치해도 시계가 전진할 수 있으므로 `BlockMark`를 써서 반복을 판정한다.
+- [그룹 계산](Classification/General/HoldGroups.lean)은 먼저 만난 블록의 마지막 반복과 다음 블록의 유일한 반복을 연결한다. [높이 선택](Classification/General/SelectedEntrance.lean)은 국소 통과와 예외 집합에 대한 가정에서 두 궤도에 함께 쓸 높이를 고른다. `RowSuccess.of_progression`은 미리 정한 등차수열을 쓰고, `RowSuccess.of_shifts`는 예외를 제외한 뒤 높이를 고른다.
 - [11–256의 조건부 판정](Classification/General/FiniteReduction.lean)은 표마다 `RowSuccess`를 요구한다. 반복이 강제되는 조건과 마지막 반복의 라벨, 이웃 블록 사이의 전달, 블록 1에서 마지막 목록까지의 진입이 남아 있다.
 
 이 단계만으로 모든 진법의 합류 정리가 나오지는 않는다. 특히 `Obstruction.Passage`의 두 조건을 실제 궤도에서 도출해야 한다.

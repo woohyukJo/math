@@ -11,6 +11,8 @@ import Classification.General.ReverseChart
 import Classification.General.MassSlackRows
 import Classification.General.LinePrice
 import Classification.General.LimitPrice
+import Classification.General.SelectedEntrance
+import Classification.General.HoldGroups
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -175,3 +177,27 @@ import Classification.General.LimitPrice
 #print axioms Classification.General.LinePrice.Sampled.listed
 #print axioms Classification.General.LinePrice.Sampled.no_hit
 #print axioms Classification.General.LinePrice.sampled_row
+#print axioms Classification.General.Obstruction.row_groups
+#print axioms Classification.General.Obstruction.groups_dvd_width
+#print axioms Classification.General.Obstruction.row_period
+#print axioms Classification.General.Obstruction.HasGroup.unique
+#print axioms Classification.General.FiniteEntrance.FirstEntry.normal_at
+#print axioms Classification.General.FiniteEntrance.GroupAt.realized
+#print axioms Classification.General.FiniteEntrance.GroupAt.next
+#print axioms Classification.General.FiniteEntrance.GroupAt.next_of_miss
+#print axioms Classification.General.FiniteEntrance.PhysicalPath.of_group_estimates
+#print axioms Classification.General.HeightRows.Grid.nodup_selected
+#print axioms Classification.General.HeightRows.Grid.fraction
+#print axioms Classification.General.HeightRows.Grid.square_bounds
+#print axioms Classification.General.HeightRows.Grid.avoid_union
+#print axioms Classification.General.HeightRows.interval_growth
+#print axioms Classification.General.HeightRows.SparseAt.progression
+#print axioms Classification.General.HeightRows.UniformNegligible.avoid
+#print axioms Classification.General.HeightRows.avoid_finite_shifts
+#print axioms Classification.General.fixed_window_budget
+#print axioms Classification.General.fast_heights
+#print axioms Classification.General.HeightFamily.meet
+#print axioms Classification.General.ShiftControl.place
+#print axioms Classification.General.ShiftControl.meet
+#print axioms Classification.General.FiniteEntrance.RowPair.nonzero_odd
+#print axioms Classification.General.FiniteEntrance.RowSuccess.of_shifts
