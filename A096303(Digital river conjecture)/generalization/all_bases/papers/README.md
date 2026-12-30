@@ -4,7 +4,7 @@
 
 **[Proof of the Generalized Digital River Conjecture — Coalescence of Digital Rivers in Arbitrary Bases](MeetingInEveryBase/MeetingInEveryBase.pdf)** by Woohyuk Cho. This English preprint presents the general proof candidate for every integer base and every fixed nonnegative drift, including the number and density of the meeting classes. The article, its supporting mathematical notes and the finite calculations form the argument. Appendix D records the limits of the partial Lean formalization.
 
-[LaTeX](MeetingInEveryBase/MeetingInEveryBase.tex) · [Reader's guide](MeetingInEveryBase/README.md) · [Article checks](MeetingInEveryBase/verify_article.py) · [Companion archive builder](MeetingInEveryBase/build_companion.py)
+[LaTeX](MeetingInEveryBase/MeetingInEveryBase.tex) · [Reader's guide](MeetingInEveryBase/README.md) · [Article checks](MeetingInEveryBase/verify_article.py) · [Companion archive builder](MeetingInEveryBase/build_companion.py) · [Zenodo deposit guide](MeetingInEveryBase/zenodo/Zenodo.md)
 
 ## Earlier papers
 
