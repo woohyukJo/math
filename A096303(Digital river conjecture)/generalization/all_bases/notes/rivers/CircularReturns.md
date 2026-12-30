@@ -12,15 +12,15 @@ $$
 $$
 The second inequality includes the closing edge. Also require on each orbit one choice $a=\gamma_i$ or $\gamma_i+1$ allowing a zero lead at every preceding representative $x$ of that orbit, in the necessary sense of [BackwardPhases, (2)](BackwardPhases.md) for $J=\lfloor b/2\rfloor-2$.
 
-**Theorem.** These requirements are incompatible. Consequently, if the coefficient, weight and common passage hypotheses of [RadixBand, Section 1](RadixBand.md) hold with
+**Theorem.** These requirements are incompatible. Consequently, if the coefficient, weight and common passage hypotheses of [RadixBand, Section 1](RadixBand.md) hold with $K=\lfloor R/2\rfloor-1$ and
 $$
         N\ge\begin{cases}
           \min(G,\lceil4.5R^2+3R\lfloor\log_2(2R)\rfloor+14R\rceil)
                                                      & D\le60R^2,\\
-          \min(G,\lceil1.5R^2+22R\rceil)& D>60R^2,
+          \min(G,KR-K(K+1)/2+11R)& D>60R^2,
              \end{cases}                                          \tag{2}
 $$
-then the entire label meets at every drift. There is no individual orbit condition to verify. The same conclusion holds with any hypotheses giving the same run of necessary tests.
+then the entire label meets at every drift. There is no individual orbit condition to verify. The same conclusion holds with any hypotheses giving the same run of necessary tests. For $D>60R^2$ this implies the former sufficient length $\min(G,\lceil1.5R^2+22R\rceil)$. At $R=23$ the new bound needs at most 428 tests, including the closing edge when the whole circle is tested.
 
 ## 1. A start of a zero run
 
@@ -113,12 +113,53 @@ $$
 $$
 There are at most three such strings and the at most four gaps incident to small starts each cost at most $2R$. Including the two ends proves the first bound of (2).
 
-For the shorter bound when $D>60R^2$, at a decrease $d>s$ the lower bound (5) and $z'-z\le2d$ give
-$$
-                      2^s>3D/(16R)>2R.
-$$
-Thus no later decrease is possible on the same string, by (6) and the strict increase across a deletion. The initial nonsmall string therefore costs less than $1.5R^2+R$.
+## 6. The preceding spacing shortens the next string
 
-Just after a small start a nonsmall one has $z\le4R+2$. Indeed the preceding high at the small start has coefficient at least $D/2$, and the next preceding high is at distance at most $2R$ with coefficient at most the new low plus one. If three successive nonsmall starts follow, their values $z,z',z''$ are at most $4R+2,6R+2,8R+2$ by (4). But $D+z'$ and $D+z''$ are then divisible by a common power of two greater than $D/(6R+2)>8R+2$. Hence $z'=z''$, impossible. From the first small start there are thus at most six starts in all. Charging $2R$ per incident gap, including entry to that part, and $6R$ for the two ends gives the second bound in (2). This completes the proof. $\square$
+Assume $D>60R^2$. Then $R\ge14$, since $2^{13}<60\cdot13^2$ and $2^R/R^2$ increases here. We prove the sharper second bound of (2) directly on the tested segment when $N<G$. Its representatives are distinct. In particular this argument uses no closing edge.
+
+Begin at the last zero of the first zero run visible in the segment. This loses fewer than $2R$ positions, counting the possible initial ones. Each later nonsmall start is isolated by (3). Up to the first later small start, record the spacings between the successive last zeros. If $z=D-2x$ at the current last zero and $z'$ at the next, the spacing $d$ satisfies
+$$
+            2\le d\le R,\qquad 2^d z=D+z',\qquad z'\le z+2d .        \tag{7}
+$$
+The first of these zeros need not be isolated. Its outgoing relation uses only that it is the last zero before the ones.
+
+### No decrease and at most one large spacing
+
+Suppose $d,s$ are consecutive spacings with values $z,z',z''$. Then $z''-z'$ is divisible by $2^{\min(d,s)}$. If $d>s$, (5) and $z'-z\le2d$ give
+$$
+           2^s>3D/(16R)>45R/4,\qquad
+                         z'<2D/2^s<32R/3 .
+$$
+Thus $-2^s< -z'<z''-z'\le2R<2^s$, forcing $z''=z'$. This contradicts distinctness. The spacings are nondecreasing.
+
+If $d>\lfloor R/2\rfloor$ and a next spacing $s$ exists, $s\ge d$ and $2d\ge R+1$. Hence $z'<2D/2^s\le2^d$, while $2R<2^d$. The same divisibility forces equality again. Therefore at most the final spacing exceeds $\lfloor R/2\rfloor$.
+
+### Cost of all equal spacings
+
+Take a maximal string of $n$ copies of a spacing $d\le\lfloor R/2\rfloor$. Let $c$ be the preceding spacing, or 1 at the beginning. For the values $z_0,\ldots,z_n$ on this string, the first difference $z_1-z_0$ is divisible by $2^c$, by (7) or simply parity. Each subsequent difference is exactly $2^d$ times the preceding one. Thus
+$$
+        2^{c+(n-1)d}\le |z_n-z_{n-1}|< 2^{R+1-d}.
+$$
+For the upper bound use $z_{n-1}<2D/2^d$ and $z_n-z_{n-1}\le2d<2^{R+1-d}$. Integrality gives the useful estimate
+$$
+                            nd\le R-c .                              \tag{8}
+$$
+There are at most $K$ strings, and their preceding values are strictly increasing from 1. Their total length in positions is at most $KR-K(K+1)/2$. The final possible large spacing costs at most $R$.
+
+### The part beginning with a small start
+
+Every later small start costs at most $2R$ positions from the preceding last zero through the new last zero, since each constant run has length less than $R$. There are at most two such starts by parity and distinctness. A nonsmall start immediately following a small start has $z\le4R+2$. Indeed the high before the small start has coefficient at least $D/2$ and the next such high is at distance at most $2R$ with coefficient at most the new low plus one.
+
+If two successive nonsmall starts follow, their values $z,z'$ are at most $4R+2,6R+2$. There cannot be any further start. Otherwise let $z''$ be its usual value when nonsmall and the negative of its representative when small. In both cases $-3\le z''\le8R+2$, and $D+z''$ is a power of two times $z'$ by (3), using one fewer doubling in the small case. Both $D+z'$ and $D+z''$ are divisible by a common power of two at least
+$$
+                         \frac{D-3}{6R+2}>8R+2 .
+$$
+Since $z'>0$ and $z'\le6R+2$, this forces $z''=z'$, impossible in either case.
+
+There are consequently at most three nonsmall starts after the first small one under consideration, each costing at most $R$ positions. Count the last zero itself and the possible suffix of ones by $R$. Including the initial loss, the optional large spacing and the part with small starts, the total segment length is strictly below
+$$
+            KR-K(K+1)/2+(2+1+4+3+1)R.
+$$
+A segment without a zero is shorter still. This proves (2). $\square$
 
 The use of $b\ge128$ in the arithmetic above is explicit. The [checks](verify_spacing_bounds.py) concern only endpoint inequalities on spacings. No label or base list is checked. The passage and width hypotheses still concern the dynamics, and improving them remains necessary for a general all-base proof.
