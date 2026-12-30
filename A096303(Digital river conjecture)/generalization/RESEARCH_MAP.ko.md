@@ -8,6 +8,8 @@
 
 **11–256의 형식화가 한 정리로 모였다.** [조건부 판정](all_bases/lean/Classification/General/EntranceCriterion.lean)에서 미해결 입력은 비교 상계, 실제로 가능한 속도와 표 사이의 대응, 그리고 [네 종류의 국소 진입 조건](all_bases/lean/Classification/General/PhysicalEntrance.lean)이다. 이들이 성립하면 두 출발점에 같은 높이를 고르고, 마지막 반복들을 거꾸로 읽어, 최종 위치에 도달해 합류하는 것까지 Lean으로 증명된다.
 
+**[Lean 중단 지점과 다음 증명](all_bases/lean/handoff/README.md).** [높이 상계](all_bases/lean/handoff/Peaks.ko.md)는 1,142행 전체, [기울기 $b$의 계수 하한](all_bases/lean/handoff/Speed.ko.md)은 1,097행까지 통과했다. 전체 높이와 속도 1,038행에는 네이티브 계산을 썼다. 나머지 45행은 11~66진법에 있다. [지연 출발](all_bases/lean/handoff/Launch.ko.md)은 조기 도달과 폭을 가정한 채 마지막 정지의 존재까지 증명했다. 잔여 속도, 단위 기울기, 실제 정지의 분류와 마지막 블록 조립은 여전히 열려 있다.
+
 **유한 증거에서 무한 궤도까지.** [네 자리 상계 검사](all_bases/lean/Classification/General/PeakCheck.lean)가 통과하면 임의 시작 높이에 대한 선형 상계가 나온다. 네 자리의 위상 분류는 $\gcd(\ell,b^4)$로, 실제 경로의 그룹 수와 다를 수 있다. 194진법에서 대표값 1과 5인 순환은 전자가 16이고 후자가 32다. [속도 하한 검사](all_bases/lean/Classification/General/OrderedCheck.lean)도 유한 부등식에서 실제 기울기 $b$의 직선까지 연결했다.
 
 **네 행의 장벽으로 통합.** [빠른 도달의 공통 증명](all_bases/notes/rivers/FourRowBarrier.md)은 $b\ge11,\ h\ge6$에서 $\min(b-2,\lceil b/2\rceil+8)$ 이상인 계수에 적용된다. 큰 올림에서 장벽이 깨져도 올림 시각에서 세 번 더 진행하면 회복된다. 작은 올림은 마지막 행과 그 직전 행을 모두 비교한다. [Lean 증명](all_bases/lean/Classification/General/BarrierSpeed.lean)에는 진법별 검사가 없다.

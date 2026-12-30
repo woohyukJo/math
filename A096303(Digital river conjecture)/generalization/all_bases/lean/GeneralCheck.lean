@@ -31,6 +31,11 @@ import Classification.General.BarrierSpeed
 import Classification.General.PeakElevenRow
 import Classification.General.PeakSkipRotations
 import Classification.General.OrderedExample
+import Classification.General.OrderedRoster
+import Classification.General.PeakBatch
+import Classification.General.DelayReach
+import Classification.General.BlockPath
+import Classification.General.BlockLoss
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -458,3 +463,32 @@ import Classification.General.OrderedExample
 #print axioms Classification.General.OrderedCharge.check_sound
 #print axioms Classification.General.OrderedCharge.checked_lower
 #print axioms Classification.General.OrderedCharge.Example31.requested
+#print axioms Classification.General.OrderedCharge.Batch.directJobs_verified
+#print axioms Classification.General.OrderedCharge.Batch.direct_aligned
+#print axioms Classification.General.OrderedCharge.Batch.large_aligned
+#print axioms Classification.General.OrderedCharge.Batch.direct_count
+#print axioms Classification.General.OrderedCharge.Batch.large_count
+#print axioms Classification.General.OrderedCharge.Batch.remaining_count
+#print axioms Classification.General.OrderedCharge.Batch.remaining_keys
+#print axioms Classification.General.OrderedCharge.Batch.missing_maximum
+#print axioms Classification.General.OrderedCharge.Batch.needed_count
+#print axioms Classification.General.OrderedCharge.Batch.kernel_speed
+#print axioms Classification.General.OrderedCharge.Batch.kernel_of_keys
+#print axioms Classification.General.OrderedCharge.Batch.outside
+#print axioms Classification.General.OrderedCharge.Batch.combine
+#print axioms Classification.General.PeakBatch.roster
+#print axioms Classification.General.PeakBatch.roster_counts
+#print axioms Classification.General.PeakBatch.all_peaks_of_checked
+#print axioms Classification.General.PeakBatch.peaks_by_key
+#print axioms Classification.General.Block.Graph.charge
+#print axioms Classification.General.Block.Graph.path
+#print axioms Classification.General.Block.mass_bound
+#print axioms Classification.General.Physical.exits_left
+#print axioms Classification.General.Physical.eventual_reach
+#print axioms Classification.General.Launch.Early.delay_plan
+#print axioms Classification.General.Launch.DelayPlan.short
+#print axioms Classification.General.Launch.DelayPlan.top
+#print axioms Classification.General.Launch.DelayPlan.forces_at_cut
+#print axioms Classification.General.FiniteEntrance.FirstEntry.free_tail
+#print axioms Classification.General.FiniteEntrance.FirstEntry.zero_fresh
+#print axioms Classification.General.Launch.Kit.propagate
