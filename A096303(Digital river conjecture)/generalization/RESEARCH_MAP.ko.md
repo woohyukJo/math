@@ -6,6 +6,8 @@
 
 **현재 증명 경로.** [11~256의 통합 판정](all_bases/notes/rivers/FiniteEntrance.md), [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$부터 $2^{22}-1$까지](all_bases/notes/rivers/BandEntrance.md)의 분모별 검사와 [$2^{22}$부터의 공통 시계](all_bases/notes/rivers/MiddleDepth.md)가 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
 
+**실제 궤도와 시계의 연결.** 블록 $j$의 첫 진입 오차 $u$는 $u+j+2+C\le P+H$를 만족한다. [역방향 비교](all_bases/lean/Classification/General/ReversePivot.lean)로 [음수 깊이의 크기](all_bases/lean/Classification/General/ReverseChart.lean)를 마지막 출력까지 $H+h/k$ 이하로 잡았다. 양의 정수 $k$를 먼저 정한 뒤 충분히 큰 $h$를 택한다. [시계의 반복](all_bases/lean/Classification/General/ChartTrace.lean)은 같은 물리적 칸에 두 번 나타난 사건 중 음수 깊이에서 돌아오는 경우를 제외한다.
+
 **마지막 합류 정리의 형식화.** [유한 목록 합류](all_bases/lean/Classification/General/BridgeCycle.lean)는 임의로 지정한 등차수열에서 충분히 높은 배치를 고른다. 같은 순환에 속한 모든 항목이 실제 반복 $N+k_i$번 만에 한 점에 모인다. [고정된 범위로 환원](all_bases/lean/Classification/General/EarlyRectangle.lean)하면 각 경로가 $1\le\tau\le T,\ 0\le w\le W$인 위치 $Y-\tau b^h-1-w$ 중 하나를 지난다는 것만 남는다. $Y+e+A\equiv2\pmod m$이므로 도착 위치의 위상은 자동으로 맞는다. 128진법 이상에서 필요한 [좋은 높이들의 비율](all_bases/notes/rivers/FastPlacement.md)은 아직 별개다.
 
 **여러 순환을 같은 높이에서 합치는 과정.** [동시 배치](all_bases/lean/Classification/General/JointRectangle.lean)에서 안쪽 배치에 쓸 정수 두 개의 높은 자리는 따로 정할 수 있다. 한쪽은 크기를 정하고 다른 쪽은 위치를 정한다. 합류시키는 대상은 각 순환 안에서만 고른다. [두 구간을 잇는 정리](all_bases/lean/Classification/General/FastPlacement.lean)는 바깥에서 $\tau$번 진행한 만큼 안쪽 출발 행도 앞서가는 것을 이용해, 합류까지 걸리는 시간의 차이에서 $\tau$를 없앤다. 안쪽에서 정해진 기한 안에 빠져나온다는 가정인 `FastExit`는 남아 있다.

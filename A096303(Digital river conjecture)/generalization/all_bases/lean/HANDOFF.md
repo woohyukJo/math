@@ -30,6 +30,9 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 - [연속 실패의 배제](Classification/General/Obstruction.lean)는 가능한 마지막 반복을 역순으로 좁혀 간다. [구체적인 1,142개 표](Classification/General/ObstructionData.lean)에서 필요한 유한 부분은 커널로 판정한다.
 - [시간 부등식](Classification/General/MassData.lean)은 가중치 한 개를 쓰는 4,389건, 470개 구간으로 나눈 나머지 9건, 별도의 보조 상계 702건을 검증한다. [각 표에 필요한 검사와의 대응](Classification/General/RequestsData.lean)은 부호를 유지한 채 계수와 시간 범위를 대조한다. [정확한 개수](Classification/General/RequestsCounts.lean)도 커널에서 판정한다. `../notes/rivers`에서 `python -B emit_requests.py --all --check --jobs 7`을 실행하면 원 계산을 한 번 거쳐 세 종류의 입력 파일을 함께 비교한다.
 
+- [최초 진입](Classification/General/BoundaryEntry.lean), [부호 있는 시계](Classification/General/ChartTrace.lean), [음수 깊이 상계](Classification/General/ReverseChart.lean)는 한 블록 안에서 실제 궤도와 점화식을 잇는다. 같은 칸에 연속으로 두 번 위치해도 시계가 전진할 수 있으므로 `BlockMark`를 써서 반복을 판정한다.
+- [11–256의 조건부 판정](Classification/General/FiniteReduction.lean)은 표마다 `RowSuccess`를 요구한다. 반복이 강제되는 조건과 마지막 반복의 라벨, 이웃 블록 사이의 전달, 블록 1에서 마지막 목록까지의 진입이 남아 있다.
+
 이 단계만으로 모든 진법의 합류 정리가 나오지는 않는다. 특히 `Obstruction.Passage`의 두 조건을 실제 궤도에서 도출해야 한다.
 
 ## 2진법부터 10진법까지의 전체 판정

@@ -7,9 +7,10 @@ import Classification.General.JointRectangle
 import Classification.General.FastCell
 import Classification.General.OuterTransfer
 import Classification.General.FastPlacement
+import Classification.General.ReverseChart
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
-   of the computational certificates and of the original classification audit. -/
+   of the original classification audit. -/
 #print axioms Classification.General.digits_prefix
 #print axioms Classification.General.digits_complement
 #print axioms Classification.General.split_radix
@@ -118,3 +119,36 @@ import Classification.General.FastPlacement
 #print axioms Classification.General.FastPlacement.finish
 #print axioms Classification.General.FastPlacement.pair_timed
 #print axioms Classification.General.FastPlacement.meet_of_hits
+#print axioms Classification.General.FiniteEntrance.last_marked
+#print axioms Classification.General.FiniteEntrance.PhysicalPath.of_estimates
+#print axioms Classification.General.FiniteEntrance.PhysicalPath.hit
+#print axioms Classification.General.FiniteEntrance.RowSuccess.of_progression
+#print axioms Classification.General.FiniteEntrance.row_after_eight
+#print axioms Classification.General.finite_exact_cycles
+#print axioms Classification.General.finite_meet_iff
+#print axioms Classification.General.FiniteEntrance.FirstEntry.offset_le
+#print axioms Classification.General.FiniteEntrance.FirstEntry.accepted_iff
+#print axioms Classification.General.BridgeBoundary.first_entry
+#print axioms Classification.General.BridgeBoundary.entry_phase
+#print axioms Classification.General.FiniteEntrance.row_preceding
+#print axioms Classification.General.FiniteEntrance.row_entries
+#print axioms Classification.General.Chart.step_position
+#print axioms Classification.General.Chart.reset
+#print axioms Classification.General.Chart.local_phase
+#print axioms Classification.General.Chart.normal_advance
+#print axioms Classification.General.Chart.run_normal
+#print axioms Classification.General.Chart.holdAt_iff
+#print axioms Classification.General.Chart.terminal_position
+#print axioms Classification.General.FiniteEntrance.blockMark_raw
+#print axioms Classification.General.FiniteEntrance.FirstEntry.mark_iff
+#print axioms Classification.General.FiniteEntrance.FirstEntry.after_last
+#print axioms Classification.General.Reverse.raise_coefficient
+#print axioms Classification.General.Reverse.bounded
+#print axioms Classification.General.Reverse.Bounded.pivot
+#print axioms Classification.General.Reverse.affine_tight
+#print axioms Classification.General.Reverse.relative_bound
+#print axioms Classification.General.Chart.trace_of_reverse
+#print axioms Classification.General.BridgeBoundary.trace_from_entry
+#print axioms Classification.General.BridgeBoundary.block_trace
+#print axioms Classification.General.BlockTrace.exit_cases
+#print axioms Classification.General.eventual_tight_block_traces

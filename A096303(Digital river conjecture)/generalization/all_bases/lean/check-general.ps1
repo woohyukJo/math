@@ -22,7 +22,10 @@ try {
     $report = @(lake env lean GeneralCheck.lean)
     if ($LASTEXITCODE) { throw ($report -join [Environment]::NewLine) }
     $seen = [System.Collections.Generic.HashSet[string]]::new([System.StringComparer]::Ordinal)
-    foreach ($line in $report) {
+    # Lean wraps a dependency list after commas for long declaration names.
+    # Join only indented continuations of those lists. Diagnostics stay separate.
+    $logical = ($report -join "`n") -creplace ",`n[ `t]+", ", "
+    foreach ($line in ($logical -split "`n")) {
         if ($line -cnotmatch "^'([^']+)' (does not depend on any axioms|depends on axioms: \[(propext|Classical\.choice|Quot\.sound)(, (propext|Classical\.choice|Quot\.sound))*\])$") {
             throw $line
         }

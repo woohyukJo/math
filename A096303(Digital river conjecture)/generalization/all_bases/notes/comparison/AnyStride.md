@@ -19,6 +19,8 @@ For $q\mid b$, (2) sharpens the bound in [FiniteExit](../common/FiniteExit.md) f
 
 There are three stages to the proof. We first establish a weaker reverse bound. That bound gives a uniform lower estimate on an increasing clock with a large fixed coefficient. Complementing the state converts the lower estimate into a more efficient induction for (1).
 
+The [Lean proof for stride one](../../lean/Classification/General/Reverse.lean) establishes finiteness directly for segments with arbitrary lower endpoints. [The pivot argument](../../lean/Classification/General/ReversePivot.lean) gives the relative bound $R_a(H)<H+\lfloor H/k\rfloor$ for every fixed positive integer $k$ and sufficiently large $H$. This is the precision needed for the signed chart. The explicit rate in (2) and the other strides are outside that formal statement.
+
 ## 1. A preliminary estimate
 
 For depth $j$ use the entire decreasing list of one residue modulo $q$ in $[0,b^j)$. Any word in (1) is a segment of one such list. Since the update is nondecreasing in $X$ and the floor is $H$, it suffices to bound these whole lists. Dividing a list of depth $j+1$ into intervals $[d b^j,(d+1)b^j)$ gives lists of depth $j$ with possibly different residues. On each of them the coefficient becomes $a-d$.
