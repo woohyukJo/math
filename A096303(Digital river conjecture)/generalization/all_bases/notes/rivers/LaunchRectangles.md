@@ -86,7 +86,7 @@ Two other facts will be useful.
 
 ## 3. Admissible entrances and the last hold
 
-Use [PhaseBridge](PhaseBridge.md) at coefficient $C$, on an arithmetic progression of heights realizing $Q_0$. Put $P=b^h$, $H=Dh$. With (1), Sections 2 and 4 of WeightedBridge apply at $C$. In fact $U\ge\Delta+2$, $W\ge1$, and we have the following stronger exclusion. For each $1\le j\le N+1$, at coefficient $C+j$ from height at most $WQ+o(P)$ at any clock, a nonnegative portion cannot reach $P$ by clock
+Use [FiniteBridge](FiniteBridge.md) at coefficient $C$, on an arithmetic progression of heights realizing $Q_0$. Put $P=b^h$, $H=Dh$. With (1), Sections 2 and 4 of WeightedBridge apply at $C$. In fact $U\ge\Delta+2$, $W\ge1$, and we have the following stronger exclusion. For each $1\le j\le N+1$, at coefficient $C+j$ from height at most $WQ+o(P)$ at any clock, a nonnegative portion cannot reach $P$ by clock
 $$
                          (\Delta+j)Q+h^3 .                           \tag{8}
 $$

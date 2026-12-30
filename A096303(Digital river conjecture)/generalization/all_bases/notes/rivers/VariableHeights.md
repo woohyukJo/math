@@ -85,14 +85,14 @@ $$
 $$
 For a fixed positive proportion of its elements the early list at $C$ must meet at the prescribed drift $e$ under a placement with local drift $P-Dr-C$ on the preceding block of width $P^2$. The list is finite by LaunchRectangles, Section 3.
 
-We give a modification of [NestedPlacements](NestedPlacements.md). Fix $d>e$ with $d\equiv2-C\bmod D$. Use [PhaseBridge](PhaseBridge.md) at external drift $d$ and coefficient $C$ to merge the same list at an inner boundary $X$, with height $n$ satisfying
+We give a modification of [NestedPlacements](NestedPlacements.md). Fix $d>e$ with $d\equiv2-C\bmod D$. Use [FiniteBridge](FiniteBridge.md) at external drift $d$ and coefficient $C$ to merge the same list at an inner boundary $X$, with height $n$ satisfying
 $$
              0.65\log_b h\le n\le0.80\log_b h,\qquad
                          S=b^n,\quad Q_0=S/b .
 $$
 Choose its auxiliary drift $d'>d$ with $d'\equiv2-C\bmod D$, sufficiently large but fixed.
 
-There are two independent prefix choices in Section 4 of PhaseBridge. First, its formula (7) is $Dn=U_1 b^\Lambda-E_0$. After fixing the final drift $d''\equiv1\bmod D$ sufficiently large, the constants $\Lambda,E_0$ are fixed. The integer $U_1$ must have nonzero units digit and digit sum $d''-d'$. This realizes an $n$ in the stated interval for **each** large $h$. Indeed start with $\lfloor0.72 D\log_b h / b^{\Lambda+t}\rfloor b^t$ where $t=\lfloor\log_b(D\log_b h)\rfloor-\Lambda-3$. There are at most four leading digits. Fill in the remaining prescribed sum with fixed low digits including a units digit one. For $d''-d'>4D+1$ this fits for all large $h$. The leading rounding error is at most $0.001D\log_b h$, and the congruence for $Dn$ is automatic. The inequalities $U_1 b^\Lambda=O_b(n)$ and $U_1 b^\Lambda+b^\Lambda<S$ hold.
+There are two independent prefix choices in Section 5 of FiniteBridge. First, its formula (15) is $Dn=U_1 b^\Lambda-E_0$. After choosing the final drift $d''\equiv1\bmod D$ sufficiently large in that construction, the constants $\Lambda,E_0$ are fixed. The integer $U_1$ must have nonzero units digit and digit sum $d''-d'$. This realizes an $n$ in the stated interval for **each** large $h$. Indeed start with $\lfloor0.72 D\log_b h / b^{\Lambda+t}\rfloor b^t$ where $t=\lfloor\log_b(D\log_b h)\rfloor-\Lambda-3$. There are at most four leading digits. Fill in the remaining prescribed sum with fixed low digits including a units digit one. For $d''-d'>4D+1$ this fits for all large $h$. The leading rounding error is at most $0.001D\log_b h$, and the congruence for $Dn$ is automatic. The inequalities $U_1 b^\Lambda=O_b(n)$ and $U_1 b^\Lambda+b^\Lambda<S$ hold.
 
 Second, take the outer boundary of this inner placement to be
 $$

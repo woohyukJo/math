@@ -21,7 +21,7 @@ $$
 $$
 on nonnegative inputs, until the output reaches $P$. This takes an extra step at the same clock and changes the normalized phase by doubling. On the intervals between these repetitions, matched clock and position prefixes leave the same comparison at a translated coefficient.
 
-The proof brings both physical paths to a finite list of early passages in the same block, at arbitrarily large powers. The numbers of iterations are then adjusted by [PhaseBridge](PhaseBridge.md), which joins every member of the list. Three estimates suffice for this construction.
+The proof brings both physical paths to a finite list of early passages in the same block, at arbitrarily large powers. The numbers of iterations are then adjusted by [FiniteBridge](FiniteBridge.md), which joins every member of the list. Three estimates suffice for this construction.
 
 * A bound on peaks at low coefficients controls the possible time of the last repetition.
 * A lower comparison gives passage at a common coefficient. At a consecutive set of rotations it may also specify where passage first becomes possible.

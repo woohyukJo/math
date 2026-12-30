@@ -1,6 +1,6 @@
 # Which entries suffice for the finite passage construction?
 
-Use the symbols of [PhaseBridge](PhaseBridge.md), in particular $P=b^h$, $H=Dh$ and the outer cut $Y$. Its preceding block has effective drift $d_-=P-H-A$. We give conditions under which the unbounded part of the unit-clock problem reduces to bringing the orbits into two ranges of offsets in that block. The terminal step uses **every** admissible first-passage pair in a fixed rectangle. Computing the occurring pairs or proving uniqueness for each phase is unnecessary.
+Use the symbols of [FiniteBridge](FiniteBridge.md), in particular $P=b^h$, $H=Dh$ and the outer cut $Y$. Its preceding block has effective drift $d_-=P-H-A$. We give conditions under which the unbounded part of the unit-clock problem reduces to bringing the orbits into two ranges of offsets in that block. The terminal step uses **every** admissible first-passage pair in a fixed rectangle. Computing the occurring pairs or proving uniqueness for each phase is unnecessary.
 
 ## 1. Comparison assumptions
 
@@ -44,7 +44,7 @@ $$
 $$
 This gives the inductive bound and at $u=r$ contradicts integrality. The exclusion needs no phase test for $A\ge2$. Outside (2), failure of all finite inverse branches of (3) at any one fixed depth also suffices.
 
-The distinction matters for the construction. A deadline hit is the point $Y-1-w$. Its next step lands at $Y+P+H-1-A-F(w)$, a whole row beyond the small offsets used in PhaseBridge. A lead of **one** is covered there with no extra condition.
+The distinction matters for the construction. A deadline hit is the point $Y-1-w$. Its next step lands at $Y+P+H-1-A-F(w)$, a whole row beyond the small offsets used in FiniteBridge. A lead of **one** is covered there with no extra condition.
 
 ## 3. Why both properties hold in sufficiently large bases
 
@@ -70,7 +70,7 @@ $$
 $$
 The error in this condition is uniform over the starts in question. Alternatively the upper endpoint may be $P+H+C$ for a fixed $C$.
 
-**Proposition.** For arbitrarily large choices of $h,Y$ in PhaseBridge, every pair of starts on $\mathcal R$ arriving in (4) meets under $T_e$. The same result holds on any prescribed arithmetic progression of heights. Thus it suffices for the conjectured single class to bring each prescribed finite collection of earlier orbits into (4) at a common such placement. For example, a uniform entry proof for all sufficiently large heights of one progression and the fixed last prefixes of PhaseBridge suffices.
+**Proposition.** For arbitrarily large choices of $h,Y$ in FiniteBridge, every pair of starts on $\mathcal R$ arriving in (4) meets under $T_e$. The same result holds on any prescribed arithmetic progression of heights. Thus it suffices for the conjectured single class to bring each prescribed finite collection of earlier orbits into (4) at a common such placement. For example, a uniform entry proof for all sufficiently large heights of one progression and the fixed last prefixes of FiniteBridge suffices.
 
 **Proof.** On entering at offset $z$ write $z=P-1-x$ at clock zero. In general the local position is $(i+1)P-1-x$. At $x\ge0$ use (1) while $x<P$. If a tentative output is $P+w$ at clock $i+1$, the same physical point may be written at clock $i$ with depth $w$. This is a row repetition. On $x<0$ the next depth at $i+1$ is
 $$
@@ -86,7 +86,7 @@ $$
 $$
 The first negative output is a repetition with reset depth $-1-z_{i+1}$ at clock $i$. If still nonnegative, the outputs at the first two steps are at most $H+O(\log h)$ and $O(\log h)$ respectively. Hence a repetition occurs at index zero, one or two. Its depth is $O(h)$, and in the last case it is $H-O(\log h)$. The exit assumption applies at that index with the same treatment of a short loss. We obtain a further hit from a polynomial floor.
 
-In both cases take the rectangle of Section 1 for a common polynomial large enough for these entries. Before the desired hit the comparisons use only inputs below clock $P$ and remain inside the physical block. Indeed the early exceptions have bounded clocks and polynomial depths, and on the final nonnegative portion the local position is at most $(i+1)P-1<P^2$. The hit has $\tau\ge1$ and bounded $w$, so is also inside the block. The physical point is one of those in (1) of PhaseBridge. Use the construction there for **all** pairs of this rectangle on the given label. Its choice is independent of which pairs actually occur and of the times of the incoming trajectories. This proves the proposition. $\square$
+In both cases take the rectangle of Section 1 for a common polynomial large enough for these entries. Before the desired hit the comparisons use only inputs below clock $P$ and remain inside the physical block. Indeed the early exceptions have bounded clocks and polynomial depths, and on the final nonnegative portion the local position is at most $(i+1)P-1<P^2$. The hit has $\tau\ge1$ and bounded $w$, so is also inside the block. The physical point is one of those in (1) of FiniteBridge. Use the construction there for **all** pairs of this rectangle on the given label. Its choice is independent of which pairs actually occur and of the times of the incoming trajectories. This proves the proposition. $\square$
 
 If $\mathcal P$ is smaller, the same proof works for those entrances whose phase in (1) is in $\mathcal P$ on the initial polynomial portion in the second range, or after the first repetition in the first range. Multiple sets with the same $A$ may be combined by taking the union of their rectangles.
 

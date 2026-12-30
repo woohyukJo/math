@@ -22,7 +22,7 @@ Fix $d>e$ with $d\equiv 2-A\bmod D$. Use the coefficient $C$, the lower threshol
 $$
                       (\Delta+5)/b<\eta,\qquad 2/b<\eta .
 $$
-Apply [PhaseBridge](PhaseBridge.md) at **external drift $d$** with coefficient $C$ to the finite rectangle of early records (4) of RaisedCoefficient on this label. Use unbounded inner heights $p$ and set
+Apply [FiniteBridge](FiniteBridge.md) at **external drift $d$** with coefficient $C$ to the finite rectangle of early records (4) of RaisedCoefficient on this label. Use unbounded inner heights $p$ and set
 $$
                  L=b^p,\quad Q=L/b,\quad K=Dp .
 $$
@@ -31,7 +31,7 @@ $$
             X=U b^\theta L^2,\qquad
                  D\theta=L-K-C+1-d'                                \tag{2}
 $$
-with fixed auxiliary drift $d'>d$ and $U$ the repunit of length $d'-d$. Indeed this is the outer prefix in Section 4 of PhaseBridge applied at the present scale. The auxiliary drift after that boundary is fixed in Section 3 there. In particular $\log_b X\sim L/D$ at the fixed base. No coverage of arbitrary starts at height $p$ is being used.
+with fixed auxiliary drift $d'>d$ and $U$ the repunit of length $d'-d$. Indeed this is the outer prefix in Section 5 of FiniteBridge applied at the present scale. The auxiliary drift after that boundary is fixed in Section 3 there, with the repunit choice for the outer prefix in Section 5. In particular $\log_b X\sim L/D$ at the fixed base. No coverage of arbitrary starts at height $p$ is being used.
 
 In the block beginning at $Z=X-4L^2$ the effective coefficient is $C+3$, so the local drift is $L-K-C-3$. We claim that all the points of the label at drift $d$ of the form
 $$
@@ -80,7 +80,7 @@ $$
 $$
 Constants here may depend on the fixed list. Thus it belongs to (3) with row $i+\tau-1$ and with the required margin in the last digit interval by (6). This is true even for unequal leads. The residue of the offset plus $d$ is the correct physical phase since $Y+e\equiv d\bmod D$.
 
-All these offsets therefore meet by the construction at $X$. The local drift $d$ after $Y$ is available throughout $[0,b^\lambda P^2)$ in offset coordinates. The inner meetings fit in this interval. For example the proof of PhaseBridge reaches offsets less than $2L$ beyond $X$ for the sufficiently large inner heights used there, by (7) in that note and its last row bound. Alternatively its constructed meeting positions are $O_b(X)$, whereas $X=O_b(h)$ here. Thus no switch of the physical map has been assumed. This proves (1). $\square$
+All these offsets therefore meet by the construction at $X$. The local drift $d$ after $Y$ is available throughout $[0,b^\lambda P^2)$ in offset coordinates. The inner meetings fit in this interval. Indeed (15) of FiniteBridge and its upper bound on the final offsets place the meeting below $X+L$ at every sufficiently large inner height. We have $X=O_b(h)$ here. Thus no switch of the physical map has been assumed. This proves (1). $\square$
 
 ## 3. A necessary lower bound at the selected orders
 

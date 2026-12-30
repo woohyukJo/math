@@ -4,6 +4,8 @@
 
 The [common entrance argument](all_bases/notes/rivers/EntranceChain.md) reads the last blocks of a hypothetical pair of disjoint rivers backwards. Once a clock has repeated, the next group of phases is determined. A bound on early progress forces successive repetitions into consecutive groups. The estimates exclude that string.
 
+For the [last finite list](all_bases/notes/rivers/FiniteBridge.md), the extra step counts depend on the leads and the doubling cycle and can be bounded independently of the overshoots. Two explicit digit constructions place the offsets in one residue class modulo $b-1$ and then join them by successive carries.
+
 In [bases 257 through 262,143](all_bases/notes/rivers/MovingRows.md) the same procedure applies to all 19,550,118 nonzero cycles, including periods two through ten. The phase estimates settle 18,940,120 cycles. Two finite comparison words handle the remaining 609,998. The [checker](all_bases/notes/rivers/verify_matched_rows.py) generates its own comparison parameters. A [formula using two straight lines](all_bases/notes/rivers/AutomaticWeight.md) replaces a table of weight bounds. For [larger bases](all_bases/notes/rivers/BandEntrance.md) the comparison estimates cover intervals of radices.
 
 For $b\ge2^{27}$ the [same depth rule](all_bases/notes/rivers/CommonDepth.md) works for every period. A [maximum over divisors](all_bases/notes/comparison/DivisorEnvelope.md) reduces the phase estimates to two fixed Poisson integrals. The calculation is independent of the radix and the cycle. The earlier [direct proof from $2^{32}$](all_bases/notes/rivers/LogarithmicDepth.md) is also available.

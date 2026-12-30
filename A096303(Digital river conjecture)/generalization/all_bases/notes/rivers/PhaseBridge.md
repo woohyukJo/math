@@ -1,5 +1,7 @@
 # Merging any finite list of early first passages
 
+The [finite construction](FiniteBridge.md) now gives the same placement with an explicit step count independent of the depths. The proof below also illustrates the use of a drift designed for a whole interval.
+
 Write $b\ge4$, $D=b-1=2^\alpha m$ with $m$ odd, $s=s_b$, $F(x)=x+s(x)$ and $T_e(x)=F(x)+e$ for a fixed integer $e\ge0$. The **phase** of a physical position $x$ is $x+e\bmod m$ and its **label** is the doubling cycle of that phase. Fix one nonzero label $\mathcal R$ of length $\ell$.
 
 This note gives an unequal-time ending for any finite first-passage table on the unit clock, provided that every passage is at least one clock early. No prescribed differences between the leads are needed. The construction also works when $\gcd(b,\ell)=1$. It uses the actual position inside a row to choose which trajectory gets an extra digit sum, so the restriction in [PhaseSymmetry](../common/PhaseSymmetry.md) does not apply.
