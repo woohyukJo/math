@@ -4,7 +4,11 @@
 
 2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다. 그 위의 비영 순환에는 [하나의 합류 논증](all_bases/notes/rivers/EntranceChain.md)을 쓴다. 마지막 합류 지점부터 거꾸로 읽으면, 그 지점을 피하는 경로에서는 시작 구간을 제외한 각 비교 구간에서 시계를 한 번만 반복할 수 있다. 따라서 반복 직전의 위상 묶음은 두 배 순서로 연속해서 나타난다. 반복 뒤의 묶음에서 출구를 확인하거나 반복 직전 묶음의 빠른 비교를 이용해 이 연속열을 배제한다.
 
-**현재 증명 경로.** [127 이하](all_bases/notes/rivers/SmallBases.md)의 비교 자료, [128~256](all_bases/notes/rivers/SuffixEntrance.md)의 위상별 시간 상계, [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$부터 $2^{23}-1$까지](all_bases/notes/rivers/BandEntrance.md)의 분모별 검사와 [그 위의 추정](all_bases/notes/rivers/AllPeriods23.md)이 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
+**현재 증명 경로.** [127 이하](all_bases/notes/rivers/SmallBases.md)의 비교 자료, [128~256](all_bases/notes/rivers/SuffixEntrance.md)의 위상별 시간 상계, [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$부터 $2^{23}-1$까지](all_bases/notes/rivers/BandEntrance.md)의 분모별 검사와 그 위의 비교 부등식이 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
+
+**네 구간에서 같은 시계를 쓰는 방법.** [$2^{23}\le b<2^{27}$에서 $\ell\le b/40$인 순환](all_bases/notes/rivers/MiddleDepth.md)은 분모나 위상을 열거하지 않고 처리한다. $P=b/\ell$라 두면 $P\ge1280$에서 길이 27인 이진 단어의 개수로 $\lambda\ge1/36+84/P$를 얻는다. 여기서 $\lambda$는 위상들을 원 위의 한 점까지 앞으로 옮기는 거리의 최소 평균이다. 이 하한과 한 주기 평균을 이용하면 이 범위의 모든 주기에 같은 시계 $b^4$와 높이 $b^5$를 쓸 수 있다.
+
+마지막 속도 조건은 $\log b$에 대해 볼록한 함수의 상계로 바뀐다. 따라서 $2^{23},2^{27}$에서만 확인하면 내부가 따라온다. [유리수 검사](all_bases/notes/rivers/verify_middle_depth.py)는 속도 부등식의 꼭짓점 24개와 별도의 귀환 횟수 및 상수 부등식을 확인한다. $\ell>b/40$인 구간에는 여전히 [기존 긴 주기 증명](all_bases/notes/rivers/AllPeriods23.md)을 쓴다.
 
 **다섯 구간을 합친 검사.** [$2^{18}\le b<2^{23}$의 통합 증명](all_bases/notes/rivers/BandEntrance.md)에서는 같은 기약분모가 여러 진법에 나타날 때, 먼저 각 진법에서 그 분모의 모든 순환에 공통인 상계를 시도한다. 그래도 필요한 위상 순서는 처음으로 공통 상계가 부족한 진법에서만 읽는다. 진법이 더 커지면 한 걸음에 허용되는 이동량과 양 끝의 오차가 작아지므로 같은 순서로 이후 진법까지 처리할 수 있다.
 
