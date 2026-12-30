@@ -46,7 +46,7 @@ $$
 $$
 The maximum is finite and is the best constant simultaneously over all $a$, all permitted records and all time intervals, after the factor $e^{\lambda a}$ is removed. A line realizes it. The upper and exact rules need not have the same set of lines.
 
-The affine intervals in [CriticalSpeed, Section 3](CriticalSpeed.md) need only be dense in the regions of increase. Merely summing their increments would require a full-measure assertion, particularly delicate since (2) is singular for $\lambda>0$. We first prove absolute continuity **in the new coordinate**, then extract a line at a positive derivative. In particular (4) has no error term, no asymptotic lower bound on the base and no restriction on $\lambda>0$.
+The last passage theorem of [CriticalSpeed, Section 2](CriticalSpeed.md) controls the digit sums of inverse images. After rescaling an interval of near-maximal mass ratio, just two terminating levels suffice to determine a line. For (4) alone, Section 4.1 avoids differentiation and integration. In particular (4) has no error term, no asymptotic lower bound on the base and no restriction on $\lambda>0$.
 
 ## 2. A uniform bound on the weighted ratios
 
@@ -76,21 +76,28 @@ $$
 $$
 where $S$ is digit sum after clearing the denominator by a power of $b$. Indeed the last time of this level lies strictly inside the clock interval. Its digit sum is at least $s(i)$ in the original normalized coordinates. The level's digit sum is $s(j)+S(w)$. Apply the last passage theorem of CriticalSpeed, Section 2. Alternatively, cross the level in a finer time cell inside $I$ and use the same prefix calculation as in that proof.
 
-By (6) the number of cells having $c_j=c$ is at most $C_b(1+c_+)+2$, since their different integers $j$ are all within this distance from $y(1)$. This bounds the sum of the terms with $c_j>K$ in (5) by a quantity tending uniformly to zero as $K\to\infty$.
+Decompose the entire output interval, up to endpoints, into maximal aligned intervals of length at most one. Write one of these as $[w,w+b^{-l}]$, $l\ge0$, and set $c_w=a+S(w)-s(i)$. Its contribution to (5) is $L^{-l}r^{c_w}$. The level $w+b^{-l-1}$ is strictly inside and has digit sum $S(w)+1$, so (7) gives
+$$
+                         c_w\ge c_--1.
+$$
+The count of proper subintervals at each order $l\ge1$ is at most $2b$. Their parents extend beyond the output interval and hence touch one of its two endpoints. Thus the total contribution at orders $l\ge d$, $d\ge1$, is at most
+$$
+                    2b r^{c_--1}\frac{L^{-d}}{1-L^{-1}} .            \tag{8}
+$$
 
-For a cell with $c_j<c_-$ decompose $J_j$ up to endpoints into maximal aligned intervals of lengths $b^{-l}$, $l\ge0$. There are at most $2b$ per order, since the parent of a maximal proper interval must meet an endpoint of $J_j$. If such an interval has left endpoint $w$, then
-$$
-                      S(w)\ge c_--c_j-1 .
-$$
-Indeed $w+b^{-l-1}$ is strictly inside and has digit sum $S(w)+1$. In particular $Dl\ge c_--c_j-1$. Using (2),
-$$
-   e^{-\lambda c_j}\mu(J_j)
-       \le 2b e^{-\lambda(c_--1)}
-           \sum_{l\ge(c_--c_j-1)/D} L^{-l} .                       \tag{8}
-$$
-Together with (6) this makes the tail with $c_j<-K$ uniformly small as well, even for large $\lambda$.
+For $l=0$ and $c_w=c$, (6) gives at most $C_b(1+c_+)+2$ possible integer left endpoints, all within this distance of the right end. The resulting sum over $c\ge c_--1$ converges. This proves the uniform bound.
 
-Thus (5) is bounded by a constant depending only on the fixed data and $\lambda$. We have also proved **concentration on bounded coefficients**. For any $\eta>0$, if (5) is at least $\eta$, some cell with $|c_j|\le K_\eta$ contributes at least $\eta'>0$, with $\eta',K_\eta$ independent of the chosen interval and path.
+We also obtain **concentration on bounded coefficients**. Suppose (5) is at least $\eta>0$. Discard orders $l\ge d$ for which (8) is less than $\eta/4$. At the remaining orders the total from $c_w>K$ can be made less than $\eta/4$, by the same convergent series at order zero and by the bounded number of proper cells. A bounded number of intervals of bounded order and coefficient remain. One of them contributes a fixed positive amount. The unit cell containing it has index $j=\lfloor w\rfloor$ with
+$$
+                    c_w-Dl\le c_j\le c_w .
+$$
+This proves concentration and even gives an entire spatial subcell of bounded order.
+
+For $b\ge3$ the linear dependence on $c_j$ in (6) can be weakened. For each integer $m\ge1$, [an integer comparison](LinearComparison.md#arbitrary-coefficient-loss) gives
+$$
+         y(1)-j\le C_{b,m}\, b^{\lfloor (c_j)_+/m\rfloor}.
+$$
+Use a fixed $m$ with $br^m<1$. Grouping nonnegative coefficients in blocks of length $m$ then gives a geometric series with ratio $br^m$ in the preceding count. Thus the growth estimate at a fixed auxiliary weight, chosen close enough to one, already suffices. The same observation gives finiteness above every positive price threshold in Section 4, by taking $Lr^m<1$ and applying the estimate to $b^v$.
 
 Approximate an arbitrary clock interval from inside by aligned intervals of one fine mesh. Summing the bounds (5) and passing to the limit proves the asserted Lipschitz property.
 
@@ -123,13 +130,27 @@ Use those extra margins to start the translated path a little before $K$. Its ow
 
 ## 4. From an interval of increase to a line
 
-By CriticalSpeed, Section 3, in any open subinterval of the interior of $K$ there is an open interval on which
+Use (10) directly. Write $g$ for the inverse of $Y$ on the interior of its range on $K$. At every terminating level $y$ there, the last passage theorem of [CriticalSpeed, Section 2](CriticalSpeed.md) gives a terminating $g(y)$ and a common integer lower bound for
 $$
-                  Y(u+t)=y+b^v t
+                  c(y)=c+S(y)-S(g(y)).
 $$
-for an integer $v$, with $u,y$ terminating and the interval taken to the right of $u$. The proof there gives terminating origins from the last times of terminating levels. We can also choose a terminating interior clock on its affine interval because its intercept is terminating.
+Here $S$ is the digit sum after clearing a power of the base. The inverse is unambiguous because $Y$ is strictly increasing on a slightly larger interval. Take a terminating $y$ minimizing $c(y)$ in this range and put $u=g(y)$.
 
-Subtract both prefixes on this line as in CriticalSpeed, Section 4. This gives
+Choose $n$ sufficiently large that $y+b^{-n}$ is still in the range and the addition occurs beyond the last digit of $y$. By continuity of $g$ the positive increment $w=g(y+b^{-n})-u$ is small enough that $u+w$ also has no carry into the digits of $u$. Both endpoints are terminating. Minimality gives
+$$
+            0\le c(y+b^{-n})-c(y)=1-S(w).
+$$
+Thus $S(w)=1$, so $w=b^{-k}$ for some $k$. In particular we can use one aligned cell on each axis. On their full lengths (10) reads
+$$
+       r^{S(y)}L^{-n}=\rho r^{a-c}\,r^{S(u)}L^{-k}.
+$$
+At every fraction $0\le t\le1$ of these lengths the respective mass increments are the same two quantities multiplied by $V(t)$. Strict increase of $V$ gives
+$$
+              Y(u+b^{-k}t)=y+b^{-n}t\qquad(0\le t\le1).
+$$
+Thus one further terminating level after a minimizing one determines the whole line segment. The [integer rigidity lemma](../../lean/Classification/General/Rigidity.lean) proves this implication on every common grid. This argument uses no density assertion for the affine pieces.
+
+Put $v=k-n$. Subtract both prefixes on this line as in CriticalSpeed, Section 4. This gives
 $$
                     (c',v)\in\mathcal L,\qquad c'=c+S(y)-S(u).
 $$
@@ -147,6 +168,39 @@ $$
 proving (3). In fact this proves the assertion at **every** interior point of differentiability with positive derivative.
 
 The set of lines is nonempty by CriticalSpeed, Sections 1 and 4. Each pair satisfies $c'\ge c_-$ and $b^v\le C_b(1+(c')_+)$ by LinearComparison. The expression $L^v e^{-\lambda c'}$ therefore has only finitely many possible pairs above any fixed positive lower bound. Its maximum exists. A real Lipschitz function is the integral of its almost everywhere derivative up to an additive constant. Integrating (3) proves (4), and using $[0,1]$ on a maximizing line proves sharpness. $\square$
+
+### 4.1. The increment bound without differentiation
+
+For the entrance estimates one needs only (4). There is an elementary proof with a stronger local conclusion. Fix **one** record limit $f$ and any nondegenerate compact time interval $J$ in its domain. Define
+$$
+ R_J=\sup_{I=[u,v]\subseteq J}
+       \frac{V(f(v))-V(f(u))}{V(v)-V(u)},
+$$
+where $I$ ranges only over aligned cells. If $f$ is nonconstant on $J$, then
+$$
+      R_J=r^{c'-a}L^w\quad\text{for some }(c',w)\in\mathcal L .       \tag{10a}
+$$
+In particular the least Lipschitz constant in mass coordinates on each such interval is itself a line price.
+
+**Proof.** The uniform bound in Section 2 makes $R_J$ finite. By adding inequalities on a single fine mesh and approximating endpoints from inside, the same bound $R_J$ holds for all subintervals. Hence $R_J>0$ when $f$ is nonconstant.
+
+Write $I=b^{-n}[i,i+1]$, $t_I(s)=b^{-n}(i+s)$ and put
+$$
+    W_I(s)=
+    \frac{V(f(t_I(s)))-V(f(t_I(0)))}{V(t_I(1))-V(t_I(0))}.
+$$
+On $[0,1]$ the difference $R_J V-W_I$ is nondecreasing. Indeed the input fraction between any two parameters $s,t$ in the cell is exactly $V(t)-V(s)$. The full difference starts at zero and ends at $R_J-W_I(1)$. Consequently
+$$
+  0\le R_J\big(V(t)-V(s)\big)-\big(W_I(t)-W_I(s)\big)
+       \le R_J-W_I(1) \qquad (0\le s\le t\le1).                    \tag{10b}
+$$
+Choose cells with $W_I(1)\to R_J$. Then $W_I\to R_J V$ uniformly. This is exactly (9), with $\rho=R_J$, by the scaling law for $V$. The cells need not have a common point. Even a constant sequence of maximizing cells is allowed, since the finer approximation of each record in Section 3 can be taken at arbitrarily large order.
+
+Now use concentration from Section 2 on these cells. The argument following (9) uses only the uniform approximation and $\rho>0$. It produces a strictly increasing translated limit on a fixed subinterval. Section 4 extracts a line there, giving (10a). Bounding $R_J$ by the maximum line price proves (4). $\square$
+
+**Finite version.** Suppose aligned ratios in a finite tree are bounded by an integer $M$. Starting at any cell of ratio at least $P/Q$, descend at most $d$ generations whenever a descendant exceeds the current ratio by more than $1/E$. There can be fewer than $ME$ such improvements for positive $M,E$. With $(ME+1)d$ generations available one can therefore stop with at least $d$ left. Write $R$ for the ratio at the stopping cell. At every depth through $d$ the upper bound $R+1/E$ holds on the descendants and hence on their unions. Applying it also on the complement bounds the absolute difference between the output increment and $R$ times the input increment by $1/E$ times the parent input mass. The [integer proof](../../lean/Classification/General/ExtremalCell.lean) allows cuts on different meshes. Its [sequence version](../../lean/Classification/General/CoarseExtremal.lean) requires one cap $M$ that holds eventually on each fixed mesh. The cutoff may depend on the mesh. The selected cells shrink while their remaining depths grow. In particular this procedure does not require the cap to hold at the last digit of a discrete path.
+
+[The price formula](../../lean/Classification/General/AlignedPrice.lean) and [the two-level argument](../../lean/Classification/General/Rigidity.lean) are formalized on arbitrary common grids with rational weights. The passage to the increasing translated limit and the derivation of the aligned-cell cap from arbitrary physical trajectories are still outside these Lean results.
 
 ## 5. Computing with the bound
 

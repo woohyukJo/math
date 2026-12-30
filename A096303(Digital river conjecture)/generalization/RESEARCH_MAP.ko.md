@@ -6,6 +6,8 @@
 
 **현재 증명 경로.** [11~256의 통합 판정](all_bases/notes/rivers/FiniteEntrance.md), [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$부터 $2^{22}-1$까지](all_bases/notes/rivers/BandEntrance.md)의 분모별 검사와 [$2^{22}$부터의 공통 시계](all_bases/notes/rivers/MiddleDepth.md)가 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
 
+**미분을 쓰지 않는 증가량 상계.** [가중치 부등식](all_bases/notes/comparison/BernoulliLines.md)의 상한에 가까운 한 구간에서 임의의 부분구간에 대해 생기는 손실은 전체 손실보다 클 수 없다. 이 성질로 확대하면 가중치 좌표의 직선을 얻는다. 여기에서 계수가 최소인 유한 자릿수 지점 $y$를 잡는다. $y+b^{-n}$으로 한 자리만 더했을 때 최종 통과 시각은 자릿수 합이 1만 늘 수 있어 두 시각의 차이는 $b^{-k}$이다. 양쪽 구간의 내부에서 같은 비율만큼 움직이면 누적 가중치의 비율도 같아 원래 좌표에서 기울기 $b^{k-n}$인 직선이 된다. [격자에서의 구간 추출](all_bases/lean/Classification/General/CoarseExtremal.lean)과 [두 지점 논증](all_bases/lean/Classification/General/Rigidity.lean)을 Lean에서 확인했다. 연속 극한으로의 전달은 손증명 단계다.
+
 **실제 궤도와 시계의 연결.** 블록 $j$의 첫 진입 오차 $u$는 $u+j+2+C\le P+H$를 만족한다. [역방향 비교](all_bases/lean/Classification/General/ReversePivot.lean)로 [음수 깊이의 크기](all_bases/lean/Classification/General/ReverseChart.lean)를 마지막 출력까지 $H+h/k$ 이하로 잡았다. 양의 정수 $k$를 먼저 정한 뒤 충분히 큰 $h$를 택한다. [시계의 반복](all_bases/lean/Classification/General/ChartTrace.lean)은 같은 물리적 칸에 두 번 나타난 사건 중 음수 깊이에서 돌아오는 경우를 제외한다.
 
 **마지막 합류 정리의 형식화.** [유한 목록 합류](all_bases/lean/Classification/General/BridgeCycle.lean)는 임의로 지정한 등차수열에서 충분히 높은 배치를 고른다. 같은 순환에 속한 모든 항목이 실제 반복 $N+k_i$번 만에 한 점에 모인다. [고정된 범위로 환원](all_bases/lean/Classification/General/EarlyRectangle.lean)하면 각 경로가 $1\le\tau\le T,\ 0\le w\le W$인 위치 $Y-\tau b^h-1-w$ 중 하나를 지난다는 것만 남는다. $Y+e+A\equiv2\pmod m$이므로 도착 위치의 위상은 자동으로 맞는다. 128진법 이상에서 필요한 [좋은 높이들의 비율](all_bases/notes/rivers/FastPlacement.md)은 아직 별개다.

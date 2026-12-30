@@ -40,6 +40,8 @@ On each block the induction hypothesis gives peak $3bB$ for this excess provided
 
 The definition of $\mathcal C$ is a growth condition at finite horizons. It does not require that any one path survive indefinitely.
 
+For unit stride and $b\ge3$, [the Lean proof](../../lean/Classification/General/NegativeFloor.lean) uses a different first block. Let $L=b^r$ be the least power at least $H$ for $H>0$. By the [fixed-coefficient bound](../../lean/Classification/General/LinearComparison.lean) at zero, an initial block of length $L$ has peak at most $2C_bL$. Choose fixed $c$ with $b^c>2C_b$ and pivot $P=b^{r+c}$. The remaining blocks have local excess coefficient at most $a$ as above. The induction now gives a bound $(b^{c+1}+1)H$ for all sufficiently negative $a$, with no logarithmic choice of the first block.
+
 ## 2. A rule for every finite digit string
 
 For a nonnegative number $y\in\mathbb Z[1/b]$ put

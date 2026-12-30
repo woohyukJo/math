@@ -13,6 +13,12 @@ import Classification.General.LinePrice
 import Classification.General.LimitPrice
 import Classification.General.SelectedEntrance
 import Classification.General.HoldGroups
+import Classification.General.Rigidity
+import Classification.General.LinearComparison
+import Classification.General.CoarseExtremal
+import Classification.General.CoefficientGrowth
+import Classification.General.NegativeFloor
+import Classification.General.LinearReverse
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -201,3 +207,34 @@ import Classification.General.HoldGroups
 #print axioms Classification.General.ShiftControl.meet
 #print axioms Classification.General.FiniteEntrance.RowPair.nonzero_odd
 #print axioms Classification.General.FiniteEntrance.RowSuccess.of_shifts
+#print axioms Classification.General.Mass.levelMass_total
+#print axioms Classification.General.Mass.levelMass_cumulative
+#print axioms Classification.General.Mass.good_mass_lower
+#print axioms Classification.General.Mass.jump_charge
+#print axioms Classification.General.Mass.path_charge
+#print axioms Classification.General.Mass.linear_comparison_of_price
+#print axioms Classification.General.Mass.unit_stride_linear
+#print axioms Classification.General.Mass.linear_forward
+#print axioms Classification.General.ExtremalCell.find_from
+#print axioms Classification.General.ExtremalCell.Flat.between
+#print axioms Classification.General.ExtremalCell.Flat.mixed
+#print axioms Classification.General.ExtremalCell.find_bernoulli
+#print axioms Classification.General.CoarseExtremal.LevelCaps.fixed
+#print axioms Classification.General.CoarseExtremal.Records.diagonal
+#print axioms Classification.General.CoarseExtremal.Records.total
+#print axioms Classification.General.CoarseExtremal.Diagonal.linear
+#print axioms Classification.General.CoarseExtremal.Diagonal.strict
+#print axioms Classification.General.AlignedPrice.cumulative_prefix
+#print axioms Classification.General.AlignedPrice.exact_price
+#print axioms Classification.General.AlignedPrice.proportional_le
+#print axioms Classification.General.Rigidity.matching_length
+#print axioms Classification.General.Rigidity.equal_fractions
+#print axioms Classification.General.Rigidity.two_levels
+#print axioms Classification.General.Rigidity.line_and_price
+#print axioms Classification.General.Mass.comparison_price_grouped
+#print axioms Classification.General.Mass.coefficient_growth
+#print axioms Classification.General.Mass.coefficient_discount
+#print axioms Classification.General.Mass.discounted_growth
+#print axioms Classification.General.negative_floor
+#print axioms Classification.General.Reverse.segment_linear
+#print axioms Classification.General.Reverse.Segment.linear_of_price

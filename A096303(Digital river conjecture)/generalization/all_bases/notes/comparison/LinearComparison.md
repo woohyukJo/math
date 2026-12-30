@@ -54,6 +54,16 @@ $$
 $$
 We may take just the run reaching $M$ because it starts at most at $H$. The cases $M\le1$ or $n=0$ are immediate. This already proves the required linear estimate for any fixed coefficient. We next refine it when the coefficient or the ratio $H/n$ is large.
 
+### Arbitrary coefficient loss
+
+Here is a useful version of (6) for unit stride and $b\ge3$. For every positive integer $m$ one has
+$$
+      M\le C_{b,m}\, b^{\lfloor a_+/m\rfloor}(H+n).
+$$
+Choose the auxiliary weight $z=2m/(2m+1)$. The first three digit weights sum to at least two, and $z^{-m}\le2$ by Bernoulli's inequality applied to $(1-1/(2m+1))^m$. In the charging argument above, raising the coefficient by $m$ multiplies the estimate on the charged mass by at most two. This costs at most one more digit in the comparison power. Absorb the initial overhead and the last incomplete group into $C_{b,m}$. The [full integer proof](../../lean/Classification/General/CoefficientGrowth.lean) uses [the good-level estimate](../../lean/Classification/General/GoodLevels.lean), [the charge for one jump](../../lean/Classification/General/JumpMass.lean) and [the unit-stride bound](../../lean/Classification/General/LinearComparison.lean).
+
+In particular, for any later weight $0<r<1$, choose $m$ with $2br^m\le1$. For nonnegative $a$ this gives $2^{\lfloor a/m\rfloor}r^a M\le C_{b,m}(H+n)$. This suffices for the high-coefficient tail of [BernoulliLines](BernoulliLines.md). The proof does not require the sharper dependence on $a$ of (2).
+
 ## 2. Weights of intervals at a small parameter
 
 Now take $a$ large and positive, $\lambda=1/a$. Constants in the remaining proof may depend only on $b,q$. In particular $1-\sigma=O_b(1/a)$ and $\sigma\ge1/2$ for large $a$. For any integer interval of length $T\ge1$ we have
