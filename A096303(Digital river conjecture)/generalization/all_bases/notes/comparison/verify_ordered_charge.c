@@ -120,7 +120,7 @@ static int best(int ordered,int *bp,int *bm){
 }
 /* Columns b, least phase, period, loose bound, ordered bound, then
    p and M for each of the two choices. */
-/* Read b,x,p,h for "selected" and b,x for "auto". */
+/* Read b,x,p,h for "selected" and b,x for "auto" or "details". */
 static void read_cycle(int x){
     require(11<=b&&b<=BMAX&&1<=x&&x<b-1);
     base_init();
@@ -131,12 +131,13 @@ static void read_cycle(int x){
     }while(d!=x);
 }
 int main(int argc,char **argv){
- if(argc==2&&argv[1][0]=='a'){
+ if(argc==2&&(argv[1][0]=='a'||argv[1][0]=='d')){
     int x,p,h;
     while(scanf("%d%d",&b,&x)==2){
         read_cycle(x);
         int g=best(1,&p,&h);
-        printf("%d %d %d %d\n",b,x,len,g);
+        if(argv[1][0]=='d')printf("%d %d %d %d %d %d\n",b,x,len,g,p,h);
+        else printf("%d %d %d %d\n",b,x,len,g);
     }
     return 0;
  }

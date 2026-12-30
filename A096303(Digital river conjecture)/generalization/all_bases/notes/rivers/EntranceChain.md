@@ -114,7 +114,7 @@ $$
                       (n-a_i+d_i)Q-3H/2 .                          \tag{7}
 $$
 
-In the ordinary application take $d_i=a_i=c_i$ and $w_i=1$. The second assertion then follows from the endpoint alternative of WeightedBridge, Section 3, since $g_i>c_i$. A hit before the deadline leaves only $H+o(h)$ possible deficit by the reverse waiting estimate. Another allowed choice has $d_i=C-1$, $a_i=C$ and $w_i=3$ when the first supported unit line is at $C$. Under the hypotheses of [UnitWeights](../comparison/UnitWeights.md) with $W_0=3$, its (8) has high outcome $nQ-h^4$, which suffices for (7). This is the input from [MissedCell](MissedCell.md).
+In the ordinary application take $d_i=a_i=c_i$ and $w_i=1$. The second assertion then follows from the endpoint alternative of WeightedBridge, Section 3, since $g_i>c_i$. A hit before the deadline leaves only $H+o(h)$ possible deficit by the reverse waiting estimate. Another allowed choice has $d_i=C-1$, $a_i=C$ and $w_i=3$ when the first supported unit line is at $C$. Under the hypotheses of [UnitWeights](../comparison/UnitWeights.md) with $W_0=3$, its (8) has high outcome $nQ-h^4$, which suffices for (7). This is the input from [SinglePhaseLoss](SinglePhaseLoss.md).
 
 Use $w_{j,i}=w_i$. In this application take $i\notin S_j$ exactly when $k=i+1$ is marked and
 $$
@@ -169,7 +169,7 @@ $$
 $$
 The checker tries the largest multiple of $10^{-4}$ below one satisfying the first inequality, by bisection. Monotonicity is needed only for $L_z z^{p_*}$. If (9) does not hold, the same increment estimate is applied on consecutive subintervals as in [NeighborFloors](NeighborFloors.md), taking the smallest of the resulting upper heights after each cell. The two tests at $C$ and $C+J-1$ in Sections 2 and 4 suffice because both the allowed coefficient and the time to be excluded increase with $j$.
 
-For the application, [the driver](verify_entrance_chain.py) reads the comparison data from the five lists in [SmallBases](SmallBases.md). It checks the group counts independently of the listed lengths, determines $J$ by (6) and (8), and checks the two time exclusions for each group. This replaces the separate physical entrance arguments for the small bases. The verification of the input bounds on the comparison itself still uses the linked certificates. It is important to retain the order in the second time test. Its coefficient bound concerns the incoming comparison, while the deadline is set by the group after the hold.
+The [combined driver](verify_generated_cycles.py) derives the comparison data in [GeneratedCycles](GeneratedCycles.md), computes $J$ by (6) and (8), and uses [the chain test](verify_entrance_chain.py) for the two exclusions on each group. The order in the second test is essential. Its coefficient bound belongs to the incoming group and its deadline to the group after the hold.
 
 
-For the 400 labels the test uses 1,278 groups. In 370 labels a single mass interval suffices at every test. For 28 others the mesh order never exceeds three and the remaining two use order four. The value $J=2$ suffices on 16 labels. No individual choice of $J$, of a terminal block type or of the height of a physical placement is stored.
+On 400 labels the procedure tests 1,278 groups. All exclusions use a single mass interval on 393 labels. Five require meshes of order three and two require order four. The choice $J=2$ suffices on 18 labels. The standalone chain test can also reproduce the earlier distribution from the five lists in [SmallBases, Section 3](SmallBases.md).

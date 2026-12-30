@@ -37,6 +37,7 @@ typedef struct{I x;int ok;} Result;
 
 
 static I hit_clock;
+static int negative;
 
 /* A cell of b^2 inputs. The high time digits are fixed. */
 static inline Result cell(I x,I t,int mode,int adj,int H){
@@ -51,6 +52,7 @@ static inline Result cell(I x,I t,int mode,int adj,int H){
        I z=minimum(t+i+allow,M-H0);
        if(t+i<=delay)z=0;
        if(hbase+v>z)v=(int)(z-hbase)-euclid(z-hbase-v);
+       if(hbase+v<0)negative=1;
        if(hbase+v<=-B)return (Result){0,0};
     }else{
        if(hbase+v>=B){hit_clock=t+i;return (Result){hbase+v,1};}
@@ -308,14 +310,18 @@ static int recovery(int A,int depth,int longer){
     return 1;
 }
 
+#include "three_cells.h"
+
 /* Role 0 certifies the floor, returning 2 for the exact initial images.
  * Role 1 checks a signed word.  Roles 2 and 3 check the recovery
  * below b^3 and b^4 respectively. Role 4 uses the longer clock window
  * of CenteredCells with orders starting at 16. Role 5 checks one
  * starting phase on an extended upper word of length b^5. Role 6
  * has a final column giving the largest coefficient also certified. */
-int main(void){
+int main(int argc,char **argv){
     ck(sizeof(int)==4&&sizeof(I)==8);
+    if(argc==2&&argv[1][0]=='g')return generate_words();
+    ck(argc==1);
     for(;;){
         int base,start,l,role,id,A,stop,e,j,until;
         int ct=scanf("%d%d%d%d%d%d%d%d%d",&base,&start,&l,&role,&id,&A,&stop,&e,&j);

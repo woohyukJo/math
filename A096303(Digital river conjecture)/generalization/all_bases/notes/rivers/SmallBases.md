@@ -27,7 +27,23 @@ The proof brings both physical paths to a finite list of early passages in the s
 * A lower comparison gives passage at a common coefficient. At a consecutive set of rotations it may also specify where passage first becomes possible.
 * A bound on the coefficient of the line of slope $b$ gives an upper bound on early progress via [BernoulliLines](../comparison/BernoulliLines.md). This limits which repetitions can obstruct entry to the last block.
 
-The [entrance theorem](EntranceChain.md) gives the same implication from the comparison data for all 400 labels. A repetition moves the path to the next group, so the coefficient available after it determines how large an incoming interval the preceding block can accept. The [chain test](verify_entrance_chain.py) checks this cyclic condition and the required bounds on the clock. The following five lists supply the input data. Heights of physical starts and the size of the fixed drift are unrestricted in every list.
+The [entrance theorem](EntranceChain.md) gives the implication from these estimates to actual meetings. At a repeated clock the normalized phase advances to the next group. Reading successive blocks backwards forces a run of consecutive groups avoiding every certified entrance. The [generated comparison data](GeneratedCycles.md) rule out such a run on each label.
+
+## 2. Exhaustion and verification
+
+Multiplication by $2^\alpha$ identifies the doubling cycles modulo $m$ with those on the stable subgroup modulo $D$. It commutes with doubling and takes the least representative of a cycle to its least stable representative. Negation permutes these cycles. Enumerating the cycles in the two representations thus gives the same 400 nonzero cycles and 5,186 nonzero residues. The [driver](verify_generated_cycles.py) checks both enumerations and generates a proof for each group. This proves sufficiency over the entire interval. $\square$
+
+Run the current proof from this directory with Python 3.10 or later, assertions enabled and a C11 compiler.
+
+```text
+python -B verify_generated_cycles.py --jobs 12
+```
+
+The driver derives the inputs to the two time exclusions of EntranceChain. A translation of the interior cell of a signed word handles all intermediate clock digits. In the [single-phase argument](SinglePhaseLoss.md) one finite loss moves around a group as the power grows. Both reductions apply to assertions about arbitrarily large starting points and every fixed nonnegative drift.
+
+## 3. Earlier certificates
+
+The following disjoint lists give an independent way of obtaining comparison bounds for the same entrance theorem. They are retained to reproduce the earlier calculations.
 
 | Source | Nonzero cycles | Specific argument |
 |---|---:|---|
@@ -37,17 +53,4 @@ The [entrance theorem](EntranceChain.md) gives the same implication from the com
 | [CenteredCells](CenteredCells.md) | 15 | Inverse images across a carry and the terminal step for alternating thresholds |
 | [MissedCell](MissedCell.md) | 1 | A finite loss of one cell propagates to all larger orders, which excludes unit speed at the lower coefficient |
 
-## 2. Exhaustion and verification
-
-Multiplication by $2^\alpha$ identifies the doubling cycles modulo $m$ with those on the stable subgroup modulo $D$. It commutes with doubling and takes the least representative of a cycle to its least stable representative. Negation permutes these cycles. Thus it suffices to enumerate the cycles on $1,\ldots,m-1$ in each base and use the representatives multiplied by $2^\alpha$ as the keys of the five lists.
-
-[The inventory](verify_small_bases.py) enumerates 400 cycles containing 5,186 nonzero residues in total. Every key occurs once. The five results therefore exhaust the stated range. $\square$
-
-Run the inventory from this directory with Python 3.10 or later and assertions enabled. The second command also runs the certificate checks with a C11 compiler. The worker count can be reduced.
-
-```text
-python -B verify_small_bases.py
-python -B verify_small_bases.py --all --jobs 12
-```
-
-These numerical tests concern finite comparison words, image sets, and inequalities. The proofs in the cited notes pass from those tests to trajectories of arbitrary length.
+Run the [earlier inventory](verify_small_bases.py) with `python -B verify_small_bases.py`. Adding `--all --jobs 12` also replays its finite certificates.

@@ -8,7 +8,7 @@ In [bases 257 through 262,143](all_bases/notes/rivers/MovingRows.md) the same pr
 
 For [bases 128 through 256](all_bases/notes/rivers/SuffixEntrance.md) one test covers all 742 nonzero cycles. It keeps only the strings of groups still possible on a path missing the final list. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base.
 
-The [small-base inventory](all_bases/notes/rivers/verify_small_bases.py) checks that the five lists cover all 400 nonzero cycles from 11 to 127 exactly once. The [direct exit test](all_bases/notes/rivers/EntranceChain.md) uses the five sets of comparison data. [OrbitWindows](all_bases/notes/rivers/OrbitWindows.md) follows the early reachable states for an extra digit when necessary and uses one lower word per group. [CenteredCells](all_bases/notes/rivers/CenteredCells.md) takes inverse images on both sides of an arbitrarily high carry. [MissedCell](all_bases/notes/rivers/MissedCell.md) propagates a deficit at one power to all larger powers.
+For [bases 11 through 127](all_bases/notes/rivers/SmallBases.md), the [generator](all_bases/notes/rivers/verify_generated_cycles.py) derives all 400 nonzero cycles and the bounds for their 1,278 phase groups. [One interior cell](all_bases/notes/rivers/GeneratedCycles.md) handles every intermediate clock digit. A [loss on one phase](all_bases/notes/rivers/SinglePhaseLoss.md) excludes a unit line on the whole group.
 
 Preprints on Zenodo: [bases $2^\alpha+1$](https://doi.org/10.5281/zenodo.25529970) · [bases 4, 6, 7 and 8](https://doi.org/10.5281/zenodo.25530759) · [base ten](https://doi.org/10.5281/zenodo.25549638) · [base two](https://doi.org/10.5281/zenodo.25450294)
 

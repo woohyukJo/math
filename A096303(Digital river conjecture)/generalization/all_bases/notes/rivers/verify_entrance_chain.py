@@ -6,7 +6,6 @@ from fractions import Fraction as Q
 from functools import cache
 from math import gcd
 
-import verify_small_bases as inventory
 from verify_short_carry import DEPTH, Grid, cycles
 
 
@@ -18,6 +17,7 @@ def full_part(ell, b):
 
 
 def profiles():
+    import verify_small_bases as inventory
     # b, d0, C, lower floors, early at these floors, speed bounds,
     # low endpoint widths. The width 3 uses a supported line at C.
     for b, x, a in inventory.verify_short_carry.CASES:
@@ -81,7 +81,7 @@ def test(b, p, u, v, w):
     raise AssertionError((b, p, u, v, w))
 
 
-def chain(b, x, C, lower, exact, speeds, widths):
+def requirements(b, x, C, lower, exact, speeds, widths):
     G = full_part(dict(cycles(b))[x], b)
     assert G == len(lower) == len(exact) == len(speeds) == len(widths)
     fast = min(b-2, (b+1)//2+8)
@@ -107,17 +107,23 @@ def chain(b, x, C, lower, exact, speeds, widths):
     J = next(h for h in range(2, G+3) if works(h))
     assert J+C-bottom+2 <= b
     assert min(length(j, i) for j in range(1, J) for i in range(G)) >= 1
-    orders = []
+    checks = []
     for i in range(G):
         a, p = lower[i], speeds[i]-lower[i]
-        orders.append(test(b, p, C-a, C+2-a, 1))
-        orders.append(test(b, p, C+J-1-a, C+J-1-lower[(i+1) % G], widths[i]))
-    return J, max(orders)
+        checks.append((b, p, C-a, C+2-a, 1))
+        checks.append((b, p, C+J-1-a, C+J-1-lower[(i+1) % G], widths[i]))
+    return J, checks
+
+
+def chain(b, x, C, lower, exact, speeds, widths):
+    J, checks = requirements(b, x, C, lower, exact, speeds, widths)
+    return J, max(test(*args) for args in checks)
 
 
 def main():
     if not __debug__:
         raise RuntimeError("Enable assertions.")
+    import verify_small_bases as inventory
     inventory.inventory()
     rows = list(profiles())
     expected = {(b, x) for b in range(inventory.LO, inventory.HI+1)
