@@ -1,6 +1,6 @@
 # The meeting criterion for digital rivers in every integer base
 
-**Status.** Proof candidate. This article states the result and assembles its proof from the linked arguments. The proof uses finite certificates for inequalities and comparison recurrences. The classification through base ten is formalized in Lean. The arguments at higher bases have not been formalized or independently refereed.
+**Status.** Proof candidate. The [English article](../../papers/MeetingInEveryBase/MeetingInEveryBase.pdf) and [its source](../../papers/MeetingInEveryBase/MeetingInEveryBase.tex) give a unified exposition with a versioned mathematical supplement. This shorter note traces the argument through the working files. Lean verifies the classification through base ten, the zero cycle in every base, and several general ingredients. The [current handoff](../../lean/handoff/README.md) records the remaining formal obligations. The full argument depends on finite computations and has not been independently refereed.
 
 ## 1. Statement
 

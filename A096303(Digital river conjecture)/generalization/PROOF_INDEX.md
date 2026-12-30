@@ -4,6 +4,8 @@
 
 ## Reading paths
 
+Start with [the all-base article](all_bases/papers/MeetingInEveryBase/MeetingInEveryBase.pdf) or its [source](all_bases/papers/MeetingInEveryBase/MeetingInEveryBase.tex). Appendix D links the exact versions of the supporting proofs. See also the [reader's guide](all_bases/papers/MeetingInEveryBase/README.md), [article checks](all_bases/papers/MeetingInEveryBase/verify_article.py) and [companion builder](all_bases/papers/MeetingInEveryBase/build_companion.py).
+
 | Scope | Start here | Destination |
 |---|---|---|
 | **[All integer bases](all_bases/notes/rivers/AllBases.md)** | [One entrance theorem](all_bases/notes/rivers/EntranceChain.md) · [11 through 256](all_bases/notes/rivers/FiniteEntrance.md) · [From 128](all_bases/notes/rivers/From128.md) | [Arithmetic and class counts](all_bases/notes/rivers/AllBases.md#4-consequences) |

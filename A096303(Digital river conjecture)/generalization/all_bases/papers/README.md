@@ -1,5 +1,13 @@
 # General digital river papers
 
+## All integer bases
+
+**[Meeting classes of digital rivers in every integer base](MeetingInEveryBase/MeetingInEveryBase.pdf)** by Woohyuk Cho. This English preprint presents the general proof candidate for every integer base and every fixed nonnegative drift, including the number and density of the meeting classes. The article, its supporting mathematical notes and the finite calculations form the argument. Appendix D records the limits of the partial Lean formalization.
+
+[LaTeX](MeetingInEveryBase/MeetingInEveryBase.tex) · [Reader's guide](MeetingInEveryBase/README.md) · [Article checks](MeetingInEveryBase/verify_article.py) · [Companion archive builder](MeetingInEveryBase/build_companion.py)
+
+## Earlier papers
+
 [Results and current status](../../README.md) · [Research notes](../../PROOF_INDEX.md)
 
 These manuscripts record the results at the time of writing. Each computation below uses Python 3.10 or later with assertions enabled. Run the commands in the folder of the linked script.

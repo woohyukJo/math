@@ -1,0 +1,3311 @@
+% English research manuscript. Source and text licensed under CC BY 4.0.
+% Run tectonic MeetingInEveryBase.tex or run pdfLaTeX twice.
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=26mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,graphicx,fancyhdr}
+\definecolor{ink}{HTML}{142F43}
+\definecolor{link}{HTML}{00695F}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+pdfauthor={Woohyuk Cho},pdftitle={Meeting classes of digital rivers in every integer base},
+pdfsubject={Number theory, digit sums and orbit coalescence},
+pdfkeywords={digital rivers, sum of digits, carries, doubling cycles, Lean 4}]{hyperref}
+\urlstyle{same}
+\setlength{\belowcaptionskip}{5pt}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{1.6pt plus .5pt}
+\setlength{\emergencystretch}{2.2em}
+\setcounter{tocdepth}{1}
+\setcounter{secnumdepth}{2}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\scshape\color{ink}Meeting classes of digital rivers}
+\fancyhead[R]{\small\color{ink}Woohyuk Cho}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{mainthm}{Main theorem}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{inputresult}[theorem]{Supporting result}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\ds}{s_b}
+\newcommand{\meet}{\mathrel{\sim_{b,e}}}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\phase}{\mathcal P}
+\newcommand{\lineset}{\mathcal L}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\id}{\mathbb{I}}
+\newcommand{\tail}[1]{\mathcal O_e(#1)}
+\newcommand{\rev}{ac85c3327db67b8e487bab84660099260d3f369d}
+\newcommand{\repo}{https://github.com/woohyukJo/math}
+\newcommand{\source}{\repo/blob/\rev/A096303(Digital\%20river\%20conjecture)/generalization}
+\newcommand{\river}[1]{\href{\source/all_bases/notes/rivers/#1.md}{\textsf{#1}}}
+\newcommand{\comp}[1]{\href{\source/all_bases/notes/comparison/#1.md}{\textsf{#1}}}
+\newcommand{\formal}[1]{\href{\source/all_bases/lean/Classification/General/#1.lean}{\textsf{#1}}}
+\newcommand{\zeroarg}{\href{\source/zero_cycle/notes/AlignedZero.md}{\textsf{AlignedZero}}}
+\newcommand{\topic}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\proofdate}{30 December 2026}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\color{link}RESEARCH PREPRINT\hfill\proofdate}\par
+\vspace{1mm}
+{\color{link}\hrule height .8pt}
+\vspace{6mm}
+\begin{center}
+{\fontsize{22}{26}\selectfont\bfseries\color{ink}
+Meeting classes of digital rivers\\[2pt]in every integer base\par}
+\vspace{3mm}
+{\large Woohyuk Cho\par}
+{\small Yonsei University\enspace$\cdot$\enspace
+\href{https://orcid.org/0009-0006-4112-4458}{ORCID 0009-0006-4112-4458}\enspace$\cdot$\enspace
+\href{mailto:woosng753@gmail.com}{woosng753@gmail.com}\par}
+\end{center}
+\vspace{2mm}
+
+\noindent\textbf{Abstract.}
+A digital river repeatedly adds the digit sum of its current term.
+We allow a fixed nonnegative drift at each step. We present a proposed
+computer-assisted proof that a single congruence classifies the common
+tails of these sequences in every integer base. The number of classes is independent
+of the drift. The proof separates two questions. Which positions near a
+large carry can a river reach? How can a finite collection of these
+positions be made to meet? For the first question we compare passage
+times in a digit-weighted coordinate. For the second we prescribe the
+digit sums of finitely many multiples of one integer.
+
+\medskip
+\noindent
+Let $\ds$ denote the sum of the base-$b$ digits, with $\ds(0)=0$.
+Write $T_e(x)=x+\ds(x)+e$ and $x\meet y$ if the two forward orbits
+intersect. They may take different numbers of steps.
+
+\begin{mainthm}
+Let $b\ge2$ and $e\ge0$ be integers, and write $b-1=2^\alpha m$ with
+$m$ odd. For $x,y\in\N=\{0,1,\ldots\}$ with $x+e,y+e>0$,
+\[
+ \boxed{\quad x\meet y\quad\Longleftrightarrow\quad
+      x+e\equiv 2^k(y+e)\pmod m\ \text{for some }0\le k<m .\quad}
+\]
+The number of meeting classes is
+$\displaystyle\sum_{q\mid m}\varphi(q)/\ord_q(2)$, with
+$\ord_1(2)=1$.
+\end{mainthm}
+
+\topic{The invariant and the proof}
+Every step doubles $x+e$ modulo $b-1$. We choose a large boundary
+at which finitely many nearby positions have a common continuation.
+A path missing these positions must repeat a local clock in each of
+several adjacent blocks. The time estimates force a unique repetition
+in the intervening blocks. Reading backwards, we obtain a sequence
+of phases in doubling order that the comparison estimates exclude.
+
+\topic{An example}
+In base ten the doubling cycles modulo nine are
+\[
+ (0),\qquad (3,6),\qquad (1,2,4,8,7,5).
+\]
+At drift zero the rivers from $1$ and $5$ first meet at
+$T_0^{57}(1)=T_0^{52}(5)=620$. At drift one the starts $0$ and $4$
+have those same shifted residues. They first meet at
+$T_1^{45}(0)=T_1^{40}(4)=520$. The invariant determines whether the
+paths meet, even when it gives little indication of where.
+
+\vfill
+\noindent\rule{\linewidth}{.35pt}\par
+{\small
+\noindent\textbf{Scope.} This preprint presents a proof candidate with
+supporting arguments and finite computations. Appendix~\ref{sec:audit}
+identifies the mathematical inputs, the checks performed in Lean and
+the remaining dependencies on computation. A complete Lean proof for
+all bases is still open.\par
+\smallskip
+\noindent\textbf{MSC 2020.} 11A63, 11B37, 68V20.
+\quad\textbf{Keywords.} Digit sums, orbit intersection, carries.\par
+\noindent Research assisted by AI, as detailed at the end of the paper.
+\hfill\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\clearpage
+
+\tableofcontents
+
+\section{The problem and its arithmetic}\label{sec:arithmetic}
+
+The 1999 British Informatics Olympiad asked students to follow a
+decimal digital river to one of the rivers beginning at $1,3,9$
+\cite{bio}. The assertion that one of the three will be reached is
+the mathematical problem behind the algorithm. In March 2021,
+butter-imbiber proposed a criterion in every integer base in the
+comments to a MathOverflow question \cite{mo}. In our notation the
+proposal was
+\[
+ x\sim_{b,0}y
+ \quad\Longleftrightarrow\quad
+ 2^u x\equiv 2^v y\pmod{b-1}\quad\text{for some }u,v\in\N .
+\]
+The main theorem gives this criterion in its shifted form. The
+condition $x+e>0$ excludes only $e=x=0$. If that point is admitted it
+forms a class by itself.
+
+The binary and decimal problems also occur in the OEIS
+\cite{oeis}. A related question asks how many inputs can have the
+same image in a \emph{single} step. Alekseyev and Sloane
+\cite{junction} study the smallest integers with prescribed numbers
+of such preimages. Repeated application of the map presents a different
+difficulty. A carry can change the order of two trajectories. In base
+ten, for instance, $T_0(99)=117$ whereas $T_0(100)=101$.
+
+Wong's constriction argument and Alekseyev's subsequent computation
+\cite{wong,alek} show how ten local positions can control the decimal
+problem through $10^{11111}$. One lesson of that calculation is useful
+here. On a block with fixed high digits the low digits follow a river
+with an added constant. For an unbounded theorem we must also control
+the new constant and the behavior at the far end of the block.
+
+\topic{Earlier results used here}
+The binary case and several families of bases were treated in
+\cite{binary,power,finite,decimal}. We use the combined proof for
+$2\le b\le10$ and a theorem on the zero residue for arbitrary $b$.
+We give the nonzero-cycle argument from $b=11$ onward. The proofs of
+the longer quantitative estimates and the programs certifying finite
+inequalities are part of the technical supplement~\cite{supp}.
+Supporting results are identified separately in the text so that the
+logical dependence on these estimates is explicit. A reference such
+as \river{FiniteBridge} names a section of the supplement by its
+short source name.
+
+\subsection{Phases, labels and the stable subgroup}
+
+Put $D=b-1=2^\alpha m$, with $m$ odd. Write $s=\ds$, $F(x)=x+s(x)$
+and $\tail{x}=\{T_e^j(x):j\ge0\}$. All permitted orbits are strictly
+increasing. Two intersecting orbits have identical tails after the
+intersection. In particular, meeting is an equivalence relation.
+
+\begin{lemma}\label{lem:arith}
+The residue of $T_e^j(x)+e$ modulo $D$ is $2^j(x+e)$.
+Consider the following three equivalent conditions.
+\begin{enumerate}
+\item the forward doubling orbits of $x+e,y+e$ intersect modulo $D$,
+\item the two residues lie on the same doubling cycle modulo $m$,
+\item $x+e\equiv2^k(y+e)\pmod m$ for some $0\le k<m$.
+\end{enumerate}
+Meeting implies all three conditions.
+\end{lemma}
+
+\begin{proof}
+The identity $s(n)\equiv n\pmod D$ gives
+\begin{equation}\label{eq:doubling}
+       T_e(n)+e\equiv 2(n+e)\pmod D .
+\end{equation}
+Iterate to obtain the formula and necessity. Since $2$ is a unit
+modulo $m$, every orbit there is periodic, of length at most $m$.
+This proves the implications from the first condition to the second
+and from the second to the third. In the third condition multiply by
+$2^\alpha$ to recover the first.
+\end{proof}
+
+We call a cycle modulo $m$ a \emph{label}. After $\alpha$ steps the
+phase modulo $D$ lies in the subgroup of multiples of $2^\alpha$.
+Reduction modulo $m$ is an isomorphism from this subgroup onto
+$\Z/m\Z$. In particular two starts of the same label may be advanced
+separately until their full phases agree in the subgroup. This costs at
+most $\alpha+m$ steps on either path.
+
+\begin{inputresult}\label{sup:small}
+For $2\le b\le10$ the conditions of Lemma~\ref{lem:arith} imply meeting.
+For every $b\ge2$ all permitted starts with $x+e\equiv0\pmod m$ meet.
+\end{inputresult}
+
+The first assertion is the combined theorem in
+\cite{binary,power,finite,decimal,supp}. For the second, advance
+$\alpha$ times and apply the aligned-zero theorem of
+\zeroarg\ to the two resulting multiples of $D$ after shifting by $e$.
+The precise Lean statements are listed in Appendix~\ref{sec:audit}.
+It remains to consider $b\ge11$ and a fixed nonzero label.
+
+\subsection{How the proof is organized}
+
+We choose a large power $P$ of the base. In a specially placed block
+of length $P^2$ the river advances by approximately $P$ at each step.
+At the end of the last block we want it to pass through a point
+\begin{equation}\label{eq:window}
+                   Y-\tau P-1-w,\qquad 1\le\tau\le T,\quad 0\le w\le W,
+\end{equation}
+where $T,W$ are fixed as $P$ grows. The position $Y$ is chosen after
+these bounds have been obtained.
+
+Sections~\ref{sec:clock}--\ref{sec:bridge} describe the geometry and
+give the theorem that joins every finite list of these points on the
+same label. Section~\ref{sec:comparison} gives the comparison of
+growth with time. Section~\ref{sec:entrance} turns it into a
+test on a finite succession of blocks. The choice of a single height
+for two paths is treated in Section~\ref{sec:selection}.
+Sections~\ref{sec:ranges}--\ref{sec:large} verify the hypotheses by
+ranges of $b$ and complete the proof. Section~\ref{sec:consequences}
+counts the classes and gives their densities. The appendices contain details of the digit
+construction, the two uniform growth arguments and the verification
+record.
+
+\section{The signed clock at a large carry}\label{sec:clock}
+
+Let $P=b^h$, $Q=b^{h-1}$, $R=b^{h-2}$ and $H=Dh$, with $h\ge2$.
+Unless a base range is being estimated, all constants may depend on
+the base, the chosen cycle and the fixed comparison coefficients.
+We use the elementary identities
+\begin{align}
+ s(ub^k+v)&=s(u)+s(v) &&(0\le v<b^k),\label{eq:prefix}\\
+ s(b^k-1-v)&=Dk-s(v) &&(0\le v<b^k),\label{eq:complement}\\
+ s(u-1)&=s(u)-1+D\nu_b(u) &&(u>0).\label{eq:borrow}
+\end{align}
+Here $\nu_b(u)$ is the number of trailing zero digits. It counts powers
+of the entire base, even for a composite base. We will also use
+$s(u+v)\le s(u)+s(v)$, obtained by accounting for each carry.
+
+\subsection{A chain of adjacent blocks}
+
+Fix an integer $C$. Choose $d_{\rm R}>e$ with $d_{\rm R}+C\equiv2\pmod D$ and
+choose $V$ with $s(V)=d_{\rm R}-e$ and $b\nmid V$. At a sufficiently large
+height $h$, set
+\begin{equation}\label{eq:outer}
+       D\theta=P-H-C+1-d_{\rm R},\qquad Y=Vb^\theta P^2 .
+\end{equation}
+The exponent $\theta$ is a positive integer. Number the blocks in
+reverse order, so that the path visits them from right to left in the
+index $j$, but from left to right on the number line.
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(147,22)
+\color{ink}
+\put(1,10){\vector(1,0){145}}
+\multiput(5,8)(33,0){5}{\line(0,1){4}}
+\put(5,13){\makebox(33,5){$j=3$}}
+\put(38,13){\makebox(33,5){$j=2$}}
+\put(71,13){\makebox(33,5){$j=1$}}
+\put(104,13){\makebox(33,5){$j=0$}}
+\put(4,2){\makebox(34,5){$P-H-C-3$}}
+\put(38,2){\makebox(33,5){$P-H-C-2$}}
+\put(71,2){\makebox(33,5){$P-H-C-1$}}
+\put(104,2){\makebox(33,5){$P-H-C$}}
+\color{link}
+\linethickness{.7mm}
+\put(128,10){\line(1,0){9}}
+\put(134,13){\makebox(8,5){$Y$}}
+\end{picture}
+
+{\small Four consecutive blocks of width $P^2$, with their local drifts.
+The marked end of block zero contains the window~\eqref{eq:window}.}
+\end{center}
+
+\begin{lemma}\label{lem:drift}
+Put $L_j=Y-(j+1)P^2$. For $0\le j<b$ and $0\le z<P^2$,
+\[
+       T_e(L_j+z)=L_j+T_{P-H-C-j}(z).
+\]
+For $0\le z<P$, one has $T_e(Y+z)=Y+T_{d_{\rm R}}(z)$.
+\end{lemma}
+\begin{proof}
+The high part of each input in block $j$ is $Vb^\theta-1-j$. Its digit sum is
+$s(V)-1+D\theta-j$, by \eqref{eq:borrow} and \eqref{eq:complement}.
+Add $e$ and use \eqref{eq:outer}. The prefix on the right has digit
+sum $s(V)$.
+\end{proof}
+
+Every permitted orbit tends to infinity. A fixed start first enters
+block $j$, for $j+2\le b$, at an offset $u$ satisfying
+\begin{equation}\label{eq:first}
+             u+j+2+C\le P+H.
+\end{equation}
+Indeed the digit length below $Y$ is $O(P)$ by \eqref{eq:outer}.
+No step skips the entire preceding block for large $h$. In that
+block a step has size at most $P-H-C-j-1+2H$, and the last input is
+at most $L_j-1$. This proves \eqref{eq:first}. The same argument
+works for both prescribed starts, with the same height.
+Here $V$ is fixed or of bounded length. Large \emph{inner} prefixes
+used later do not change this condition on the outer prefix.
+
+\subsection{Ordinary steps and holds}
+
+In a block with coefficient $a=C+j$, write the local position as
+\begin{equation}\label{eq:chart}
+                      z=(t+1)P-1-w.
+\end{equation}
+At entry take $t=0$, $w=P-1-u$. The integer $w$ is a signed depth.
+For $0\le w<P$ compute the tentative depth
+\begin{equation}\label{eq:ordinary}
+                w^*=F(w)+a-s(t).
+\end{equation}
+If $w^*<P$, replace $(t,w)$ by $(t+1,w^*)$. If $w^*\ge P$,
+replace it by $(t,w^*-P)$. We call the latter step a \emph{hold}.
+Its new depth is at most $H+|a|$. For $w=-1-y<0$, the rule is
+\begin{equation}\label{eq:negative}
+          (t,w)\longmapsto(t+1,-1-y^*),\qquad
+          y^*=y+s(y)+s(t+1)-H-a .
+\end{equation}
+These formulae follow by substituting \eqref{eq:chart} in
+Lemma~\ref{lem:drift}. For a negative input the local position is
+$(t+1)P+y$, so the digit sum of the prefix is $s(t+1)$.
+
+\begin{lemma}\label{lem:reverse}
+Throughout a block the magnitude of a negative depth is at most
+$H+o(h)$, uniformly over the entries in \eqref{eq:first}.
+The exit into the next block has either clock $P$ and offset
+$P-1-w_P$, or clock $P-1$ and offset less than $H+o(h)$.
+\end{lemma}
+\begin{proof}
+Before the final input of the block, $s(t+1)=H-s(P-2-t)$.
+Thus $y$ obeys a reverse comparison with coefficient $-a$ and
+decreasing clock $P-2-t$. Its entry is bounded by $H+O(1)$
+both initially and just after a sign change in \eqref{eq:ordinary}.
+Appendix~\ref{app:uniform} proves that a reverse comparison from
+a large floor $F_0$ stays below $F_0+o(F_0)$ at any fixed coefficient.
+This validates the digit range $y<P$ by first crossing. The two exit
+possibilities follow from \eqref{eq:chart}. An input at clock $P-1$
+with negative depth would already be outside the block.
+\end{proof}
+
+The sign convention matters. With $b=3$, $P=9$, $a=0$, the local
+drift is $5$. The move from $9$ to $15$ stays in the same physical
+cell of width nine. Its signed clock advances from $0$ to $1$ and the
+depth changes from $-1$ to $2$. Counting this as a hold would change
+the phase calculation.
+
+\subsection{The order of the phase groups}\label{sec:phase}
+
+Lift the nonzero label to the stable subgroup modulo $D$ and
+negate it. Denote this cycle by $\phase=(\xi_i)_{i\bmod\ell}$,
+with $\xi_{i+1}\equiv2\xi_i\pmod D$. We take $0<\xi_i<D$ and write
+\[
+       \ell=Gv,\qquad G\mid b^\infty,\qquad \gcd(v,b)=1 .
+\]
+The notation $G\mid b^\infty$ means that $G$ divides a power of
+$b$. These two conditions determine $G$. A \emph{group} consists of
+the indices in one residue class modulo $G$.
+
+For a point at global position $n=L_j+z$,
+\[
+               w-t+a-1\equiv -(n+e)\pmod D .
+\]
+Indeed $L_j+e\equiv P-H-a\equiv1-a$ and $P\equiv1$.
+All the starts have stabilized well before the blocks under
+consideration. Normalize the phase by writing
+\begin{equation}\label{eq:phase}
+            w-t+a-1\equiv 2^t \xi_i\pmod D .
+\end{equation}
+Doubling permutes the stable subgroup, so $i$ is well defined
+modulo $\ell$, even when $D$ is even. By \eqref{eq:doubling},
+advancing the clock leaves $i$ unchanged. A hold increases $i$
+by one. At a full crossing the new normalized index differs from
+the old one by $P$, because the clock is reset from $P$ to zero.
+For all sufficiently large $h$ this preserves the group.
+
+In particular, between the last hold of a block and the first hold of
+the next block, a full crossing advances the \emph{pre-hold} group
+by exactly one. If the crossing occurs one clock early,
+Lemma~\ref{lem:reverse} gives a small offset directly. These are the
+two alternatives used in the backward induction.
+
+\section{Joining a finite list}\label{sec:bridge}
+
+The following theorem is independent of the estimates used to
+reach the list. Its strength is that the iteration counts are fixed
+before the height is chosen.
+
+\begin{theorem}[Finite merger]\label{thm:bridge}
+Let $b\ge3$, $C\in\Z$ and $e\ge0$. Take $M$ pairs
+$(\tau_i,w_i)$ with $\tau_i\ge1$, $w_i\ge0$. Suppose the residues
+\[
+                  \zeta_i=1-C-\tau_i-w_i\pmod m
+\]
+belong to one doubling cycle of length $\ell$. Choose a target
+$\eta$ on this cycle and the least positive $k_i$ with
+$2^{k_i}\zeta_i=\eta\bmod m$. Take $q$ with
+$b^q\ge\max_i\tau_i+4M+4$ and put
+\begin{align*}
+ K&=\ell+2,\qquad J_*=(q+1)K+\alpha+4M+4,\\
+ N&=b^{q+1}+2J_*-K.
+\end{align*}
+In every prescribed arithmetic progression of heights there are
+arbitrarily large $h$ with a boundary $Y$ as in \eqref{eq:outer} and
+an integer $0\le z<P$ such that
+\begin{equation}\label{eq:bridge}
+       T_e^{N+k_i}(Y-\tau_iP-1-w_i)=Y+z\quad(1\le i\le M).
+\end{equation}
+Repeated entries are allowed. For an empty list we may add one
+admissible dummy pair.
+\end{theorem}
+
+\begin{proof}[Proof outline]
+Two digit constructions are used. The first sends the inputs through
+decreasing auxiliary indices to rows $K-k_i$ of a new array. The
+second sends those rows to row $2J_*$, joining two offsets at a time.
+The extra $k_i$ steps align the phases. To see why a single carry can
+then join two unequal offsets, let their difference be $\Delta>0$
+with $D\mid\Delta$. Put
+\[
+       \lambda=\frac{\Delta+1+s(\Delta-1)}{D},\qquad U=\gamma b^\lambda,
+       \quad \gamma>0,\quad b\nmid\gamma .
+\]
+The numerator is divisible by $D$, and $b^\lambda>\Delta$. By
+\eqref{eq:borrow},
+\begin{equation}\label{eq:pair}
+        F(U+\Delta-1)-F(U-1)
+        =\Delta+s(\Delta-1)+1-D\lambda=0 .
+\end{equation}
+For example, in base ten, $\Delta=9$ gives $\lambda=2$ and
+$F(99)=F(108)=117$. The challenge is to realize the required
+translations simultaneously by ordinary digit addition.
+Appendix~\ref{app:bridge} supplies the interpolation and the physical
+realization, including the order of all choices.
+\end{proof}
+
+\begin{corollary}[Choice before arrival]\label{cor:rectangle}
+Fix bounds $T,W$ in \eqref{eq:window} and a label. One can choose
+arbitrarily large placements in a prescribed progression at which
+\emph{every} path of that label meeting the window has a common
+continuation.
+\end{corollary}
+\begin{proof}
+Since $Y+e+C\equiv d_{\rm R}+C\equiv2\pmod m$, the shifted residue at
+$Y-\tau P-1-w$ is $1-C-\tau-w$. Filter the rectangle in
+\eqref{eq:window} by this label and apply Theorem~\ref{thm:bridge}.
+Every actual hit by a path of the label survives the filter.
+\end{proof}
+
+One may also choose a common placement for several labels, with a
+separate destination for each. Choose $\eta$ separately on each cycle
+and take $K=2+\max\ell$. The construction in the appendix assigns
+identical corrections to identical residues. At the common row,
+perform \eqref{eq:pair} only on offsets of the same label. A
+deterministic update preserves every equality already obtained.
+We use this simultaneous form in Section~\ref{sec:selection}.
+
+\section{Measuring the time of a passage}\label{sec:comparison}
+
+On a portion containing no sign change or hold we use the comparison
+\begin{equation}\label{eq:comparison}
+ x_{t+1}=x_t+s(x_t)+a-s(t),\qquad
+ x_t-t+a-1\equiv2^t p\pmod D,
+\end{equation}
+with $a\in\Z$ and $p=\xi_i$ for an index $i$ in the specified group. We stop a nonnegative
+portion at a negative output. The starting clock is arbitrary. If
+$t=T+u$ and $x_t=Y_0+v$, with the high and low digits separated in
+both coordinates, the new coefficient is
+\begin{equation}\label{eq:remove}
+                   a'=a+s(Y_0)-s(T).
+\end{equation}
+The new phase is $2^T p$. In particular a time prefix divisible by a
+sufficiently large power of $b$ preserves the group. Equal prefixes
+preserve the coefficient as well.
+
+\begin{definition}\label{def:line}
+A group admits the line $(c,v)$ if at coefficient $c$ its permitted
+portions can approximate a line of slope $b^v$ from zero on the
+scale of the clock. More precisely, take orders $p,j\to\infty$ with
+$j-p=v$. Divide time by $b^p$ and height by $b^j$. There must be
+portions whose entry tends to $(0,0)$, whose endpoint tends to
+$(1,1)$ and on which the states differ uniformly from the diagonal
+by a quantity tending to zero.
+\end{definition}
+
+A useful equivalent convention for the estimates is to take the
+running maximum, keeping it constant before entry and after stopping.
+For the exact rule, any drop on a bounded rescaled time interval is
+$o(b^p)$ by the reverse comparison and complementation
+(\comp{CriticalSpeed}, \S1). In the argument below the extracted
+portions satisfy the assertion about the states themselves.
+
+\subsection{The increment inequality}
+
+For a rational $0<z<1$ write
+\[
+        L_z=\sum_{d=0}^{b-1}z^d,\qquad
+        \mu_z([j b^{-h},(j+1)b^{-h}])=L_z^{-h}z^{s(j)}
+        \quad (0\le j<b^h).
+\]
+The values are consistent under subdivision, and the maximum mass of
+a cell at depth $h$ is $L_z^{-h}$. Thus $V_z(t)=\mu_z([0,t])$ is
+continuous and strictly increasing on $[0,1]$. This change of coordinate
+makes removing a digit prefix a multiplication by a constant.
+
+\begin{theorem}[Weighted passage]\label{thm:mass}
+Fix $b\ge3$, a coefficient $a$ and a group as above. Consider exact
+portions of~\eqref{eq:comparison} first hitting $P=b^h$ by clock
+$P$, with $h\to\infty$. Let $f_h$ be their running maxima, with
+both coordinates divided by $P$, capped at one and extended by
+constants. For fixed terminating base-$b$ fractions $u<v$ in $[0,1]$,
+suppose that for infinitely many of these portions
+\[
+    V_z(f_h(v))-V_z(f_h(u))>\lambda\big(V_z(v)-V_z(u)\big)
+\]
+with $\lambda$ a positive rational. Then some admitted line $(c,j)$
+on the same group satisfies
+\begin{equation}\label{eq:line}
+                         \lambda\le z^{c-a}L_z^j .
+\end{equation}
+\end{theorem}
+
+A proof is given in Appendix~\ref{app:mass}. Notice that a different
+line may give the estimate on each subinterval. The theorem says
+nothing about how often any particular initial phase occurs. Its
+hypothesis is a weighted gain on actual trajectories. In particular
+one cannot replace the ordered phases by independent random digits.
+
+\subsection{A common time test}\label{sec:test}
+
+Let $d$ be a lower bound on the coefficients of all admitted lines in
+one group. A sufficient condition is that every exact portion at every
+coefficient below $d$ has peak at most $K(x_{\rm in}+1)$, with one
+constant $K$. Let $a_0$ be a lower bound for the unit slope and $F_1$
+a lower bound for slope $b$. Use
+\[
+  d\le a_0\le t_0\le C\le\ce{b/3},\qquad
+  p=F_1-t_0,\quad h_0=t_0-d,\quad u=A-d .
+\]
+Here $A\ge t_0$ is the comparison coefficient at the site being tested.
+
+\begin{proposition}\label{prop:test}
+Take integer parameters with $b\ge11$, $p\ge0$, $0<v<b$ and $0\le w<b-h_0$.
+For a rational $z\in(0,1)$ suppose that
+\begin{align}
+ L_z z^{h_0}&\ge1,\qquad
+ L_z z^p\le1,\qquad
+ L_z z^{\fl{b^2/2}-\ce{b/3}-p}\le1,                   \label{eq:weight}\\
+ z^{-u}(1-z^v)+z^{b-h_0}&<z^w .                       \label{eq:oneweight}
+\end{align}
+Then a nonnegative portion at coefficient $A$, from height at most
+$(a_0-d+w)Q+o(P)$ at any entry clock, cannot hit $P$ by clock
+$vQ+o(P)$ for arbitrarily large $h$.
+\end{proposition}
+\begin{proof}
+The coefficient of a line of slope $b^j$ for $j\ge2$ is greater
+than $b^j/2$ by Lemma~\ref{lem:highline} below. For $j<0$ use
+$c\ge d$ and the first inequality in~\eqref{eq:weight}. For $j=0$
+use $c\ge a_0$. For $j=1$ use $c\ge F_1\ge a_0+p$. At $j=2$
+the extra exponent beyond $a_0+p$ is at least
+$\fl{b^2/2}-\ce{b/3}-p$, and each further increase in the lower
+bound is at least as large. Thus every line satisfies
+\begin{equation}\label{eq:envelope}
+        z^{c-A}L_z^j\le z^{a_0-A}\max(1,L_z z^p)=z^{a_0-A}.
+\end{equation}
+For a sequence of early hits as in the statement, apply
+Theorem~\ref{thm:mass} from time zero to a terminating fraction just
+above $v/b$ and then decrease that fraction to $v/b$. Since
+$V_z(k/b)=(1-z^k)/(1-z^b)$, the necessary inequality is
+\[
+ z^{a_0-d+w}-z^b \le z^{a_0-A}(1-z^v).
+\]
+Multiplication by $z^{d-a_0}$ and $a_0-d\le h_0$ contradict
+\eqref{eq:oneweight}.
+\end{proof}
+
+\topic{Changing the weight on a subdivision}
+When $h_0=0$ we may drop $L_z z^p\le1$ if we keep the maximum
+in~\eqref{eq:envelope}. Set
+$B_z=z^{-u}\max(1,L_z z^p)$. A certificate consists of points
+\[
+ (s_0,y_0)=(0,w/b),\quad (s_1,y_1),\ldots,(s_r,y_r),
+ \qquad s_r=v/b,\qquad y_r<1 ,
+\]
+with increasing times, nondecreasing heights and a rational weight
+$z_i$ for each interval. The tests are
+\begin{equation}\label{eq:partition}
+ B_{z_i}\big(V_{z_i}(s_i)-V_{z_i}(s_{i-1})\big)
+ < V_{z_i}(y_i)-V_{z_i}(y_{i-1}) .
+\end{equation}
+Apply the weighted inequality successively to conclude that at each
+cut the limiting upper height is at most $y_i$. Strictness on the
+last interval allows the deadline to move slightly to the right.
+The cuts of Section~\ref{sec:finite} lie on a grid of depth eight.
+All the mass comparisons there are integer comparisons after
+multiplication by the denominators.
+
+\topic{Why the group matters}
+A single group may have a better lower bound on its first coefficient
+of slope $b$ than the union of all groups. In the backward argument we
+can improve the lower bound further, but only after the actual
+coefficient has been shown to belong to a smaller set. Using this
+improvement on every group without checking membership would be
+unjustified.
+
+\section{Entrance and the last hold}\label{sec:entrance}
+
+Choose $J\ge2$ and consider blocks $J,J-1,\ldots,0$. An entrance to
+block $j$ is the first position at or above $L_j$. We first give the
+conditions on a successful arrival. We then show that failure in
+successive blocks would force a forbidden string of phases.
+
+
+\subsection{The comparison data}
+
+The \emph{early exit condition} at $a$ means the following for
+some fixed integers $I\ge2$ and $M_0$. For every sufficiently large
+$h$, from clocks zero and one an admissible nonnegative input below
+$P$ hits $P$ by clock $P$ or gives a negative output before clock $I$.
+From any clock through $I$ and any admissible input between $M_0$ and
+$P-1$, it hits $P$ by clock $P$ without first becoming negative.
+
+We use a common coefficient $C$ with the early exit condition on
+every group. For each group $i$ take a floor $d_i\le C$ such that
+the peak at $d_i-1$ is bounded by a constant times the entry height
+plus one. This implies the same estimate at every smaller coefficient.
+In fact one can add a time prefix of the required digit sum, divisible
+by a sufficiently high power of $b$, and rotate the starting phase
+back in its group. Formula~\eqref{eq:remove} then identifies the
+original path with a portion at $d_i-1$.
+
+Write $d=\min_i d_i$ and $B=\min(b-2,\ce{b/2}+8)$. Our inputs satisfy
+\begin{equation}\label{eq:shape}
+  -b/4\le d,\quad C\le\ce{b/3},\quad b+d-2\ge B,\quad
+                J+C-d+2\le b.
+\end{equation}
+A floor can be weakened to the common $d$ on any block. Denote the
+floor used for the group after a hold in block $j$ by $d'_{j,i}$,
+where $i$ is the group \emph{before} that hold.
+
+For $1\le j<J$ the accepted offsets in group $i$ have the form
+\begin{equation}\label{eq:accept}
+ u\le l_{j,i}Q+\tfrac32 H
+ \qquad\text{or}\qquad
+             u+1+W_{j,i}Q+K_0 h\ge P .
+\end{equation}
+The constant $K_0$ is fixed sufficiently large. All actual offsets
+satisfy \eqref{eq:first}. In particular, $W_{j,i}=0$ still allows a
+right entrance of depth $O_b(h)$.
+
+We take $l_{j,i}=\min(b-1,b+C+j-B)$ for $j\ge2$.
+To obtain $l_{1,i}$ start with this same expression at $j=1$.
+Let $\epsilon_i=1$ if early exit at $C-1$ is supplied in group $i$,
+and zero otherwise. If $\epsilon_{i+2}=0$, replace $l_{1,i}$ by
+$\min(l_{1,i},1+\epsilon_{i+1})$. The widths on the right depend on
+the comparison estimates. Choose $K_0$ after all constants in the
+late and terminal bounds are fixed, uniformly over the finite set
+of groups and blocks. Only the bound $l_{1,i}\ge1$ and, for
+$j\ge2$, the bounds $l_{j,i}\ge j+1$ and $C+j+b-l_{j,i}\ge B$
+are needed in the backward step.
+
+\begin{lemma}[Late entries]\label{lem:delay}
+Suppose the peak below coefficient $a\le D$ is bounded by $K(X+1)$
+from every initial height $X$ in the chosen group. There are constants
+$U,L$ such that every nonnegative portion at coefficient $a$ starting
+at height at most $F_0$ and clock at least $U(F_0+1)^2$ has height
+at most $L(F_0+1)$ throughout.
+\end{lemma}
+\begin{proof}
+Take $K\ge1$, $L=K^2+K+1$, and choose $q_0$ with $G\mid b^{q_0}$.
+Take $q$ such that
+\[
+ b^{q-1}\le L(F_0+1)+b^{q_0}<b^q,\qquad W_*=b^{2q+1}.
+\]
+Then $q>q_0$ and $W_*\le b^3(L+b^{q_0})^2(F_0+1)^2$.
+Use $U=b^3(L+b^{q_0})^2$. On each block of $W_*$ clocks remove its
+nonzero time prefix. The local coefficient falls by at least one.
+The first partial block gives the bound $K(F_0+1)$, the next the
+bound $K(K(F_0+1)+1)<b^q$.
+In the last $b^q$ steps of the second block the clock costs at least
+$1+D(q+1)$, including the nonzero prefix. The digit sum of the state is
+at most $Dq$. Each step would decrease the state by at least one, so
+the second block cannot be completed. This proves the claim, including
+all intermediate states.
+\end{proof}
+
+\subsection{A bounded list of terminal positions}\label{sec:projection}
+
+Call a hold \emph{fresh} if its final uninterrupted nonnegative
+portion starts at height at most $h^2$. This includes every second or
+later hold of a block for large $h$, since a reset and a passage from
+negative to nonnegative depth both give $O_b(h)$.
+
+\begin{lemma}[Positive lead]\label{lem:positive}
+Let $P=b^h$. A nonnegative exact portion at coefficient
+$a\le\ce{b/3}$ starting at clock $t_0<P$ with $x_{t_0}+b<P$ can
+first hit $P$ at clock $P$ only if $a=1$ and $x_P=P$.
+In particular this cannot occur on a nonzero stable phase.
+\end{lemma}
+\begin{proof}
+Suppose $x_P=P+w$. Write $v_j=P-1-x_{P-j}$ and
+$r=\fl{b/6}+2$. Then $v_0=-1-w$ and $v_j\ge0$ for every available
+$j>0$. Complementing the state and clock for $j<r\le b$ gives
+\[
+                v_{j+1}+s(v_{j+1})=v_j+a+j .
+\]
+Consequently $w+1\le a$. If $a\ge2$, we have
+$2a+2r\le b+5$ and $2a-2<4(\fl{b/6}+1)\le2^r$.
+Induction now gives, for every available $j\le r$,
+\[
+                  v_j<b,\qquad 2^j(j+a-2-v_j)=a-1+w>0 .
+\]
+Indeed $v_j+a+j\le2a+2j-3\le b$, so $v_{j+1}<b$ and the next
+equation is linear. If fewer than $r$ steps are available, the initial
+deficit is below $b$, contradicting the entry bound. Otherwise
+$2^r\le a-1+w\le2a-2$, also impossible. Thus $a=1,w=0$, giving
+zero in \eqref{eq:phase}.
+\end{proof}
+
+\begin{lemma}[Projection]\label{lem:project}
+Suppose that on group $i$ no portion at $C$ from height
+$Q+o(P)$ or less can hit $P$ by $(C+2-d_i)Q+o(P)$, also when the
+same comparison is made at smaller powers. Assume this for every
+group. Then every fresh hold in block zero occurs at a point
+of~\eqref{eq:window} with fixed $T,W$ independent of $h$.
+\end{lemma}
+\begin{proof}
+Consider a first hit at output clock $P-\tau$ with value $P+w$.
+At the hold the retained clock is $P-\tau-1$, so the physical position
+is exactly \eqref{eq:window}. Lemma~\ref{lem:positive} gives $\tau>0$.
+
+We check that at all sufficiently large orders the same pair
+$(\tau,w)$ occurs at order $h-1$, from entry at most $(h-1)^2$.
+Partition time into cells of length $Q$ and consider the corresponding
+position thresholds $iQ$. Here the cell index $i$ is independent of
+the phase group. Write $d_*$ for the floor of the group being followed.
+Within time cell $i$ subtract $iQ$ from both coordinates while the
+state lies in $[iQ,(i+1)Q)$. Each new crossing of $iQ$ has excess
+$O_b(h)$, since the inputs are below $P$. At the left edge of a cell
+the same estimate is inherited, as we verify next. A portion first
+starting in the cell either begins below the pivot or, for the first
+cell, at height at most $h^2$.
+
+Applied at scale $Q$, the hypothesis prevents the next pivot from
+being reached by local clock $(C+2-d_*)R$. On a later cell of length
+$R$ with time prefix $iQ+lR$, removing the position prefix $(i+1)Q$
+gives coefficient $C+1-l\le d_*-1$. The linear peak bound applies
+until a putative first excess $Q$, and rules it out. There are at most
+$b$ such subcells. Repeated use of the bound leaves an $O_b(h)$ excess
+over $(i+1)Q$ at the right endpoint. These removals preserve the group
+because $G\mid R$ for large $h$. This proves the inherited bound and
+prevents the target $P$ from being reached through clock $(b-1)Q$.
+
+Take the last uninterrupted portion above or at $(b-1)Q$ in the last
+cell. Its starting excess is $O_b(h)$, hence at most $(h-1)^2$.
+Removing the equal prefixes $(b-1)Q$ gives a first hit of $Q$ at clock
+$Q-\tau$ with exactly the old overshoot $w$. This proves the projection.
+Iterate down to one fixed sufficiently large order. At that order
+both the possible clocks and the sizes of crossing jumps are bounded.
+Only finitely many pairs can occur.
+\end{proof}
+
+\subsection{The obstruction test}
+
+Put $\beta_2=1$ and $\beta_j=j$ for $j\ge3$. For each group $i$ give
+a set $S_2(i)$ of positive integers and another set $S(i)$ for use
+in all higher blocks. The integers can record a candidate for the
+first coefficient with speed $b$. When no numerical restriction is
+needed, use the single value $b$. Form the sets
+\begin{align}
+ B_2(i)&=S_2(i),\nonumber\\
+ B_{j+1}(i)&=\{a\in S(i):\ \exists a'\in B_j(i+1),\
+                                 a\le a'+1\}.\label{eq:prune}
+\end{align}
+Here and below group indices are cyclic.
+
+\begin{theorem}[Backward entrance]\label{thm:entrance}
+Fix the two starts. Use a common placement at which the terminal
+window of Lemma~\ref{lem:project} merges on their label. Assume the
+following conditions at all sufficiently large such placements under
+consideration.
+\begin{enumerate}
+\item An accepted arrival in block one gives a fresh hold in block zero.
+\item If the next arrival, in block $j-1$, is rejected, there is a
+hold in block $j$ after clock $\beta_j Q$. A left arrival in block
+$j<J$ as in \eqref{eq:accept} forces a hold before input clock $Q$
+when $j\ge2$.
+\item If that last hold has pre-hold group $i$ and input clock in
+\begin{equation}\label{eq:strip}
+       \beta_jQ<t_*\le(C+j-d'_{j,i})Q+h^3 ,
+\end{equation}
+it carries a value in $S_2(i)$ for $j=2$ or $S(i)$ for $j\ge3$.
+For adjacent failures with the later physical hold unique in its
+block, the earlier value is at most the later value plus one.
+\item If $2\le j<J$ and the value survives in $B_j(i)$, a
+nonnegative portion at coefficient $C+j$ on group $i$, from height
+at most $W_{j,i}Q+o(P)$, cannot hit $P$ by output clock
+$(C+j-d'_{j,i})Q+h^3+1$.
+\end{enumerate}
+If $B_J(i)$ is empty for every $i$, the starts meet. More generally
+it suffices to exclude any actual string of length $J-1$ with the
+stated properties.
+\end{theorem}
+
+\begin{proof}
+Suppose the two paths do not meet. At least one misses the terminal
+window. Its arrival in block one must be rejected. We work backwards
+along this path. If entry to $j-1$ is rejected, let $t_*$ be the
+input clock of the last hold in block $j$. It is greater than
+$\beta_j Q$.
+
+If $t_*>(C+j-d'_{j,i})Q+h^3$, subtract
+$(C+j-d'_{j,i})Q$ from time on the last nonnegative portion after
+the hold. This leaves coefficient $d'_{j,i}$ since the original clock
+is below $bQ$. The entry is $O_b(h)$ and the translated clock exceeds
+$h^3$. Lemma~\ref{lem:delay} bounds the final depth by $O_b(h)$.
+A final negative depth gives an offset at most $P+H+o(h)$ on the right,
+and an early crossing gives a small offset on the left. All these
+arrivals are accepted, a contradiction. Thus~\eqref{eq:strip} holds.
+
+The value in block two belongs to $B_2(i)$. Inductively assume
+that the last hold in block $j$ has value in $B_j(i)$. If $j=J$,
+the forbidden string is complete. Otherwise the fourth condition
+excludes any earlier hold in this block. Such a hold would have left
+a reset of size $O_b(h)$, and the final nonnegative portion producing
+the last hold would be an excluded hit. The same argument excludes
+a preceding negative input. Thus the group at entry was $i$, and a
+right arrival is impossible by the same time bound. A left arrival
+would have forced a hold before $Q$, contradicting uniqueness.
+Consequently entry to block $j$ was rejected as well.
+
+The next hold found in this backward direction is in block $j+1$.
+The intervening crossing was full, since a small left arrival would
+have been accepted. By Section~\ref{sec:phase} its pre-hold group is
+the predecessor of $i$. Its value belongs to the next set in
+\eqref{eq:prune} by the third condition. This continues the induction
+and proves the theorem.
+\end{proof}
+
+\subsection{Obtaining the local implications}
+
+For clarity we give the dynamical argument that underlies the first
+two conditions. The comparison estimates specific to a base enter in
+the common early exit, the optional early exits one unit lower, the
+right widths and the test of the last hold in~\eqref{eq:strip}.
+
+\topic{The first hold from the left}
+For $u\le lQ+3H/2$ with $1\le l\le l_{j,i}$, the starting
+depth is at least $P-lQ-1-3H/2$. The pivot $P-lQ$ has leading
+digit $b-l$, so its nonnegative excess has coefficient
+$C+j+b-l\ge B$ until the first hit of $P$. If the state begins
+below the pivot, write it as $P-lQ-1-v$. Its digit sum is
+$b-l-1+D(h-1)-s(v)$. As long as the deficit lasts, each of the
+first two steps reduces it by $H-O_b(\log h)$. Thus the excess
+is nonnegative by clock two. By the four-row barrier of
+Lemma~\ref{lem:barrier} it reaches $lQ$ by output clock
+$lR+1$. The hold has input clock at most $lR<Q$.
+
+\topic{Launch and wait}
+Suppose that the ordinary rule at $a$ satisfies early exit and
+$a+D\ge B$. Starting at an aligned cut with a small deficit, one
+can launch to the next cut, then wait for the clock to catch up.
+We state the two forms needed here. The coefficients and conditions
+are local to the group followed after a reset.
+\begin{enumerate}
+\item In a block with coefficient $a+j$, if there is no hold after
+$jQ$, the final depth is at least $P-jQ-3H/2$ unless the exit is
+one clock early.
+\item With coefficient $a+\kappa$ for $\kappa=1$ or $2$, suppose that
+the portion is present from $\kappa R$ with no later hold. Then
+\begin{equation}\label{eq:delay}
+ w_P\ge P-O_b(1),\qquad
+ w_{P-Q}\ge P-Q-1-\fl{5D(h-1)/4}.
+\end{equation}
+The first conclusion allows a one-clock-early exit as before.
+The second applies as well to a portion ending at $P-Q$.
+\end{enumerate}
+
+Here are details of the shift in the second assertion. They also
+explain the simpler first assertion. Let $U$ be a large power of $b$,
+and use the shifted clock $t=i-\kappa U$. At an aligned cut $Z$
+divisible by $U$, subtract $Z$ in both shifted time and depth.
+The ordinary coefficient becomes
+\[
+        a+\kappa+s(Z)-s(Z+\kappa U).
+\]
+It equals $a$ or exceeds it by a positive multiple of $D$. In the
+first case use early exit, and in the second use the four-row barrier.
+At a positive cut of order $k=\nu_b(Z)$ the admissible deficit
+$Z-1-w$ is at most $5Dk/4$. Complementation below $Z$ repairs it
+in two steps, because each step while negative in local coordinates
+gains $Dk-O_b(\log k)$. At zero the signed rule
+\eqref{eq:negative} does the same with $k=h$. The result is a
+nonnegative input at clock zero or one, or a large positive input at
+clock two. A short negative output from the first alternative has
+bounded magnitude and gives a large input by clock $I$. Thus the next
+cut is attained by its shifted clock.
+
+During a wait at level $Z$ the reverse rule for its deficit has
+coefficient at most $-a$ and clock $Z-1-t$. If a fall below $Z$
+starts above a higher carry, replace $Z$ by the first boundary at the
+highest differing digit of the state and clock. This only raises the
+watched level and its order. At order $k$ the new deficit is at most
+$Dk+O_b(1)$ and remains within $5Dk/4$ by the reverse bound.
+Consequently every subsequent aligned clock $E$ has a watched level
+$Z\ge E$, $Z<P$, with $w\ge Z-1-\fl{5D\nu_b(Z)/4}$.
+The exact carry calculation is in \river{PhaseBridgeDelay}, \S3.
+For the first assertion take just the shift $jQ$ and mesh $Q$.
+Every positive watched level below $P$ has order $h-1$ on this mesh.
+
+For \eqref{eq:delay} start with $U=R$. At physical clock
+\[
+                I_U=b(R+R/b+\cdots+U)
+\]
+the pivot $I_U-\kappa U$ has order $\nu_b(U)$ and the coefficient is
+$a+D$. A watched level higher than $I_U$ is far enough away to
+absorb its own deficit. Indeed if its order is $k$ then
+$(b-1)(Z-I_U)\ge(b-2)b^k$, by the trailing digits of $I_U$.
+The level $I_U$ itself has allowance smaller than $U$.
+Use the fast crossing to reach $I_U$ by physical clock
+$I_U+\kappa U/b+1$. This works for $\kappa=2$ as well because
+the low nonzero digit of the pivot is $b-\kappa$ and the target
+width is $\kappa U$. Change the shift to $\kappa U/b$. An on-time hit
+allows a wait as above. A hit on the extra step starts the next cell
+at local clock one with nonnegative excess, which is precisely one
+of the allowed starts.
+
+Stop at a sufficiently large \emph{fixed} power $U$. All changes
+occur before $P-Q$. At physical clock $P$ the possible watched levels
+belong to $[P-\kappa U,P)$ and have bounded order. At $P-Q$ only the
+level $P-Q$ itself can contribute an unbounded deficit. Higher levels
+pay for their own deficits, and the lower levels within $\kappa U$ have
+bounded order. This proves \eqref{eq:delay}. See also
+\river{WeightedBridge}, \S4, and \river{CenteredCells}, \S6.1.
+
+\topic{Forcing a hold}
+In block $j\ge3$ the first assertion with $a=C$ gives an accepted
+arrival if there is no hold after $jQ$, since $l_{j-1,i}\ge j$.
+For $j=2$, in the absence of a hold after $Q$, remove $Q$ in time.
+The coefficient is $C+1$. Use the short endpoint in
+\eqref{eq:delay} to get an offset at most $Q+3H/2$ into block one.
+This is accepted on every group. These arguments give condition 2 of
+Theorem~\ref{thm:entrance}.
+
+\topic{The last two blocks}
+In block zero an offset at most $2H$ gives a hold by input clock two.
+Indeed before the first hold the offset relative to $iP$ obeys
+$z_{i+1}=F(z_i)+s(i)-H-C$. The first two outputs, if still
+nonnegative, are at most $H+O_b(\log h)$ and $O_b(\log h)$.
+A negative output gives a hold. Its reset is $O_b(h)$ and, if the
+hold is at clock two, is $H-O_b(\log h)$. The common early exit,
+with the sign repair just proved, now forces a fresh hold.
+An offset on the right with $u+1+h^2\ge P$ gives a fresh hold
+directly by the same argument.
+
+One more left entrance to block zero is available if the group
+following its first hold admits early exit at $C-1$. From
+$u\le Q+3H/2$ there is a hold by input clock $R$.
+Without a further hold, apply \eqref{eq:delay} at $a=C-1$ to
+clock $P-Q$. Removing $P-Q$ in both coordinates leaves coefficient
+$C$ with exactly the deficit allowance for one more launch.
+That launch would reach $P$, a contradiction. A second hold is fresh.
+
+In block one assume the time exclusion in condition 4 also holds
+at $j=1$ for every group. A hold from a right entrance, or a
+second hold from either side, must then be late. Applied at the last
+hold, Lemma~\ref{lem:delay} gives an ordinary entrance to block zero.
+With no hold from the right, use the full endpoint of
+\eqref{eq:delay} at $a=C$. A left entrance in group $i$ has a first
+hold by $l_{1,i}R$. If this is the only hold and
+$l_{1,i}\le1+\epsilon_{i+1}$, apply \eqref{eq:delay} with
+$a=C-\epsilon_{i+1}$ and $\kappa=1+\epsilon_{i+1}$. Otherwise
+$\epsilon_{i+2}=1$. Remove $Q$ in time after the hold and apply
+the first assertion. The resulting offset is at most $Q+3H/2$,
+which is precisely the additional left entrance just proved.
+This gives condition 1.
+
+\subsection{A direct test after a hold}\label{sec:post}
+For some groups $k$ we know early exit at $a_k\in[d_k,C]$ and
+the following alternative. At coefficient $a_k$ a nonnegative portion
+from height $O_b(h)$ present through $nQ$, $2\le n<b$, ends
+at height at most $w_kQ+O_b(h)$ or at least
+\[
+                    (n-a_k+d_k)Q-3H/2.
+\]
+For a last hold in block $j$ entering that group put $q=j+C-a_k$.
+If the hold occurs by clock $qQ$, translate by $qQ$ and use early
+exit at $a_k$. This gives offset at most $qQ+H+o(h)$. Otherwise
+apply the alternative to the final
+nonnegative portion with $n=b-q$. Its two outcomes are respectively
+a right arrival or an offset at most $(j+C-d_k)Q+3H/2$.
+Consequently the last hold cannot be an obstruction when
+$j+C-d_k\le l_{j-1,k}$. This is the post-hold test used at small bases.
+
+\section{Choosing one height for two paths}\label{sec:selection}
+
+The direct test in Section~\ref{sec:post} uses a property of the group
+\emph{after} the hold. A different argument is available if we know
+how rapidly paths on the group \emph{before} the hold can cross a
+cell. There is a quantifier issue. A useful estimate on the following
+group has a sparse exceptional set of starting heights. We must avoid
+these exceptions while keeping a common placement for the merger. We
+also do not yet know which path misses the window, or where its last
+hold occurs.
+
+Throughout this section $b\ge128$. The outer exponent previously
+called $h$ will be denoted by $r$, so $P=b^r$, $Q=P/b$, $R=Q/b$
+and $H=Dr$. We reserve $h$ for a much smaller auxiliary exponent.
+
+\subsection{A positive proportion of suitable placements}
+
+\begin{inputresult}[One fast cell]\label{sup:fastcell}
+At some fixed coefficient $A$ there are constants $\epsilon>0$ and
+$U,V$ with the following property for all sufficiently large $n$.
+Put $S=b^n$, $q=S/b$, $d_{\rm cell}=S-Dn-A$. At this drift, from
+\[
+       iS+x,\qquad 1\le i\le\epsilon S,\quad 0\le x\le\epsilon S,
+\]
+on any nonzero label, there is a hit of $(q-u)S-1-v$ in exactly
+$q+1-i-u$ steps, with $1\le u\le U$, $0\le v\le V$. The portion
+stays in $[0,qS)$.
+\end{inputresult}
+
+The estimate follows from \river{BandRows}, \S\S2 and 4, with the
+coefficient of \comp{FastBand}. In the signed clock the starting
+pair is $(i-1,-1-x)$ and the tentative first hitting clock is $q-u$.
+This explains the step count, including the extra one. Only one
+such coefficient is required at each base.
+
+\begin{proposition}\label{prop:select}
+Fix $C,e$ and the bounds $T,W$ in \eqref{eq:window}. For any
+$0<\lambda<\mu$ and all sufficiently large $h$ there is an interval
+$\mathcal I_h$ of consecutive integers $r$ such that
+\begin{equation}\label{eq:many}
+ \lambda b^h<Dr<\mu b^h,\qquad |\mathcal I_h|\gg_b h^{4/3}.
+\end{equation}
+For a positive proportion of its elements there is a placement
+\eqref{eq:outer} merging the window separately on every nonzero
+label. The proportion is bounded away from zero as $h\to\infty$.
+\end{proposition}
+\begin{proof}
+Choose $d>e$ with $d+C\equiv2\pmod D$ and a terminating fraction
+$\xi=j/b^a$ strictly between $\lambda$ and $\mu$. Apply the
+simultaneous form of Theorem~\ref{thm:bridge} at external drift $d$,
+coefficient $A+D$ and bounds $U,V$. Write $X$ for its boundary.
+The last interval of length $qS$ in this inner square has drift
+$d_{\rm cell}$, since $S^2-qS=DqS$ contributes digit $D$.
+Set $Z=X-qS$. By Supporting result~\ref{sup:fastcell}, the points
+$Z+iS+x$ in the indicated rows meet, separately on each label, in
+\begin{equation}\label{eq:rowcount}
+                      q+1-i-u+N+k
+\end{equation}
+steps. Here $N$ is fixed by the inner list and $k$ is its phase
+correction. All these meetings occur below $X+S$.
+
+Two choices in Appendix~\ref{app:bridge} allow us to prescribe
+\[
+                 h^{2/3}\le S\le h^{5/6},\qquad X\sim\xi b^h .
+\]
+For the first, $Dn=U_1 b^\Lambda-E_0$ with $\Lambda,E_0$ fixed,
+and $U_1$ has a prescribed digit sum, as large as needed, and
+nonzero units digit. To see the freedom quantitatively, put
+$L=\log_b h$, take $a_1$ fixed with $b^{-a_1}<1/48$, and let
+\[
+ t=\fl{\log_b(DL)}-\Lambda-a_1,\qquad
+ U_1=\fl{\frac{3DL}{4b^{\Lambda+t}}}b^t+u_1 .
+\]
+The leading part uses at most $a_1+1$ digits. Supply the remaining
+sum in bounded low positions including a units digit one. The error
+in $Dn$ relative to $3DL/4$ is at most $DL/48+O(1)$.
+For the second choice use the prefix
+$X=U_2 b^{\theta'}S^2$, $D\theta'=S-Dn-(A+D)+1-d_{\rm R}'$, where
+$d_{\rm R}'-d>s(j)$ was fixed before $U_1$. Since $\theta'+2n=o(h)$,
+start $U_2$ with $j b^{h-a-\theta'-2n}$ and supply the remaining
+digit sum $d_{\rm R}'-d-s(j)$ in bounded low positions.
+
+Choose $0<\beta<\min(\epsilon/10,1/(20b))$. Take the integer
+interval and the subset defined respectively by
+\begin{align*}
+         Z+2\beta S^2&\le Dr<Z+3\beta S^2,\\
+                 Dr&=Z+iS+x,\qquad 3\beta S\le x\le4\beta S .
+\end{align*}
+There are $\beta S+O(1)$ full rows, each retaining
+$\beta S/D+O(1)$ integers. The retained proportion tends to $\beta$
+and \eqref{eq:many} follows. For each retained $r$ take
+\eqref{eq:outer} at $d_{\rm R}=d$, with a fixed outer prefix.
+
+From an outer point $Y-\tau P-1-w$ the first step gives
+$Y-(\tau-1)P+z$, with
+\[
+        z=Dr-1-C-F(w)-s(\tau).
+\]
+At row $l=\tau-1,\ldots,1$ the offset changes by
+$z\mapsto F(z)-C-s(l-1)$. In $[Z,X)$ we have
+$s(z)+d=S-Dn-A+s(z-Z)$. The accumulated error in the predicted
+offset $Dr+(\tau-1)S$ is therefore at most
+\[
+        1+|C|+2w+\tau+(\tau-1)(2D+1)n<\beta S
+\]
+for large $h$, uniformly over the fixed list. This bound holds for
+every partial sum and thus validates the range inductively. The point
+at step $\tau$ is $Y+Z+(i+\tau-1)S+x'$ with
+$2\beta S\le x'\le5\beta S$. Its shifted label is unchanged, since
+$Y+e\equiv d$ and $Z+d\equiv d_{\rm cell}\pmod D$. The inner
+calculation stays in the part of drift $d$ beyond $Y$, since
+$X+S=O_b(r)$. In \eqref{eq:rowcount} the substitution of the new
+row cancels the original lead exactly,
+\[
+           \tau+q+1-(i+\tau-1)-u+N+k=q+2-i+N+k-u .
+\]
+This proves the assertion. The same construction with growing bounds
+is given in \river{FastPlacement}.
+\end{proof}
+
+\subsection{The last reset}
+
+For a phase group $i$, let $c_i$ be the least integer coefficient at
+which the peak bound linear in the entry height plus one fails. Write
+$a_i,g_i$ for the first coefficients admitting lines of slopes $1,b$.
+The estimates used below supply their existence and the bounds
+$d_i\le c_i\le a_i\le C$. Write $c=\min c_i$.
+We say that $i$ \emph{passes} if at $g_i$, from every sufficiently
+large clock-zero height on this group, each target $lV$ with
+$1\le l<b$ and $V$ a sufficiently large power of $b$ is attained
+or exceeded by clock $(l+1)V/b$ without prior loss of sign.
+The two cutoffs are uniform in the other variable.
+
+Consider a last hold in block $j\ge3$ on a passing group $i$ and put
+$k=i+1$, $q_0=j+C-a_k$. Once $t_*\ge q_0 Q$, remove $q_0Q$
+in time. The terminal estimates at $a_k$ in \comp{UnitWeights}, \S4,
+and their width refinements apply. In the remaining case write
+\begin{equation}\label{eq:earlycase}
+ jQ<t_*<q_0Q,\qquad t_*=s_0Q+\tau,\qquad
+ A'=C+j-s_0=a_k+m'+1 .
+\end{equation}
+Here $0\le m'<C-c$. We record the two inputs from the local
+comparison theory, in the form needed for the choice of height.
+
+\begin{inputresult}[Translations and exceptional starts]\label{sup:translate}
+Use the support, gap and observation estimates of
+\river{VariableHeights}, \S\S1--5, or their specified refinements
+in \river{SuffixEntrance} and \river{WiderGap}. Let $M=b^h$,
+$B'=M/b$, $K'=b-4$ and take the unbounded sequence of orders
+of \comp{LastReset}, (3). Suppose
+\[
+ M-0.8B'\ \le\ L=Dh+K'+K'M-Dr\ \le\ M-0.3B' .
+\]
+In case~\eqref{eq:earlycase}, the height at clock $(s_0+1)Q$ belongs
+to a set of translates
+\begin{equation}\label{eq:translation}
+                v'=Dr+F(W')-Dh-K'-K'M+A',
+                \qquad 0.2B'<v'<bM .
+\end{equation}
+The possible $W'$ belong to a set of bounded cardinality depending
+on $h$ and the fixed comparison data, chosen before $r$.
+
+At coefficient $a_k+m'$ on group $k$, on every sequence of starting
+intervals $I$ of length $t\to\infty$ with
+$\log(2+\max I)=o(t)$, all but $o(t)$ eligible clock-zero inputs
+$v'\in I$ remain nonnegative and satisfy
+\begin{equation}\label{eq:lift}
+       x(lV)\ge(l-m')V-O_b(n^4)
+       \quad(m'<l\le b,\quad V=b^n\ge C_1(1+v')).
+\end{equation}
+The estimate is simultaneous over the indicated powers.
+\end{inputresult}
+
+Here are the ingredients of the first assertion. The two observations
+of \river{VariableHeights}, \S4, are at $s_0Q$ and
+$(s_0+1)Q-R$. They test the portions above the respective prefixes
+$(g_i-A'-1)Q$ and $(g_i-A')Q$. Removing the time prefixes
+$(s_0-1)Q$ and $s_0Q$ gives coefficient $g_i$ in both tests.
+Fast passage forces an earlier hit in the large alternative.
+The small alternative and the bound on the gain in the remaining
+time imply
+\[
+                   (A'-c+1)R<\tau<Q-R .
+\]
+In the version with gap $g_i-c\le0.60b$ the extra height allowance
+in each observation, beyond the prefix, is $(2+0.30b)Q$.
+For the larger gap $0.68b$ at $b\ge10000$,
+\river{WiderGap}, \S\S1--3, reduces $0.30$ to $0.20$.
+One must change the estimate together with the gap.
+
+Write $z$ for the depth from clock origin $s_0Q$, after the hold.
+As long as the depth is nonnegative, removal of $(A'-c+1)R$ in
+time bounds its peak at coefficient $c-1$. Each negative depth is
+bounded in magnitude by $Dr+o_b(r)$. In the last
+$g_i-A'-1$ words of length $M$ on clock $t+1$ through $Q-1$, put
+$w=K'M+z$. In a word starting at $t+1=U'M$ with
+$U'=b^{r-1-h}-1-v$, the ordinary coefficient becomes
+\[
+ Dr-Dh-K'+1+A'-s(U')=b-K'+A'+v .
+\]
+When $w\ge K'M$ the rule is the negative rule of
+\eqref{eq:negative}, with the special borrow at the first step of
+the word. These are precisely the words of \comp{LastReset}, (2).
+The bounded set theorem there gives
+$W'=K'M+z(Q-1)$ with $M-o_b(M)\le W'<K'M$.
+The last input has negative depth and $s(Q)=1$. Its update gives
+$z(Q)=F(W')-L+A'$, proving the formula in \eqref{eq:translation}.
+The second assertion uses the local exceptional set estimate of
+\comp{LocalLaunches} and the prefix argument of \comp{PowerLift}.
+The uniformity in the moving interval is essential.
+
+\begin{corollary}\label{cor:select}
+Under these comparison estimates one can choose a single placement
+merging the terminal window and such that \eqref{eq:earlycase}
+always gives left arrival with offset at most
+$(j+C-d_k)Q+O_b(r^4)$ for either prescribed path.
+\end{corollary}
+\begin{proof}
+In Proposition~\ref{prop:select} take
+$\lambda=K'-1+0.45/b$ and $\mu=K'-1+0.55/b$.
+The required interval for $L$ follows since $Dh+K'=o(B')$.
+Each translate in \eqref{eq:translation} runs through a progression
+of step $D$ inside an interval of length $O_b(|\mathcal I_h|)$ and
+logarithmic endpoint $O_b(h)=o(|\mathcal I_h|)$. Each exceptional
+set removes $o(|\mathcal I_h|)$ choices of $r$. The union over
+$W'$, the groups, coefficients and blocks still has this size.
+A positive proportion of merging choices was available.
+Choose one of the remaining heights before testing either path.
+
+At the cut the group is $k$ and the coefficient is $A'-1$.
+Apply \eqref{eq:lift} with $V=Q$ and $l=b-s_0-1>m'$.
+The final depth is at least $(b-j-C+a_k)Q-O_b(r^4)$.
+This proves the bound on the offset. The applications have
+$l_{j-1,k}\ge j+C-d_k+1$, which absorbs the polynomial error.
+\end{proof}
+
+\subsection{What an obstruction implies about the preceding phase}
+
+Thus a rejected arrival in the ranges using the pre-hold test
+requires a failed passage on group $i$. The inverse comparison
+of \river{BackwardPhases}, \S1, gives a hit at $g_i$. A phase
+$x$ in the \emph{preceding} group $i-1$ with
+$g_i+1\le x<(D+g_i-1)/2$ would force passage by
+\river{FixedBaseWindows}. Consequently, with $L_-$ the greatest
+phase below $D/2$ on the cycle, necessary conditions are
+\begin{equation}\label{eq:gap}
+ \begin{gathered}
+  6\le g_i\le L_-+2,\qquad
+  x\le g_i\ \text{or}\ 2x-D+1\ge g_i
+                         \quad(x\text{ in group }i-1),\\
+                         g_i\le g_{i+1}+1
+                    \quad\text{on consecutive failures}.
+ \end{gathered}
+\end{equation}
+For the lower bound use \comp{PhaseCharge} and for the upper and
+adjacent bounds use \comp{AdjacentFast}, \S\S1--2.
+Indeed if $g_i\ge g_{i+1}+2$, the hit at $g_{i+1}\le L_-$
+transfers to passage at $g_i$. This is the adjacent inequality
+in Theorem~\ref{thm:entrance}. On a whole cycle the closing edge
+is available if the argument uses actual failures everywhere.
+A table of possible values alone need not have that property.
+\section{Finite tests for the comparison estimates}\label{sec:ranges}
+
+For the rest of the proof the base and the nonzero stable cycle vary.
+We specify how each range supplies the hypotheses of
+Theorem~\ref{thm:entrance}. The wider ranges use estimates on entire
+families of comparisons. The sizes of the finite calculations below
+refer to those estimates. No finite bound on the starting values of
+the rivers is imposed.
+
+\subsection{The inverse test and a bound for the length of a run}
+
+For the pre-hold test there is a further restriction, besides
+\eqref{eq:gap}. Write $\sigma$ for doubling and $f$ for any phase in
+group $i-1$. Failure in group $i$ requires a \emph{single} choice of
+$a\in\{g_i,g_i+1\}$ allowing every such $f$ as the phase on the last
+input of a first hit of $bT$ at clock $T=b^h$, for arbitrarily large
+$h$. This is the two-coefficient lemma of \river{BackwardPhases},
+\S1. In particular it is necessary, at every fixed horizon $n$, that
+the following equations have solutions $v_l\ge0$ for each $f$,
+\begin{align}
+ v_l&\equiv a-1+l-\sigma^{-l}f\pmod D,\qquad F(v_0)\le D+a-1,
+                                                        \nonumber\\
+ F(v_l)&=v_{l-1}+D+a+s(l)\qquad(1\le l\le n).\label{eq:inverse}
+\end{align}
+Indeed put $v_l=bT-1-x_{T-1-l}$ and use \eqref{eq:complement}
+at the orders $h+1,h$. All the inputs are in the ordinary rule
+for fixed $n$ and large $h$. There are finitely many possibilities
+since $F(v)\ge v$. Loss of every possible predecessor rejects the
+coefficient. An implementation that runs out of space on a branch
+must retain it as possible.
+
+\begin{inputresult}[Length of a failed run]\label{sup:circle}
+Let $R_0=\ce{\log_2 D}$ and $K=\fl{R_0/2}-1$. Under the failed
+passage conditions, a full circle of $G$ failures is impossible.
+For $D>60R_0^2$ one may also exclude a run of length
+\begin{equation}\label{eq:run}
+          K R_0-K(K+1)/2+11R_0 .
+\end{equation}
+\end{inputresult}
+
+The proof is \river{CircularReturns}, in particular \S6. It reads
+the binary expansion of $x/D$ in doubling order. A constant run of
+$R_0$ bits would force the distance from zero or one to be less than
+$1/D$. The shorter bound \eqref{eq:run} uses the losses in successive
+runs together with the adjacent inequality. The full-circle statement
+additionally uses \eqref{eq:inverse} through
+$\fl{b/2}-2$ and the edge back to the first group.
+We will specify which calculations actually invoke this statement.
+
+\subsection{One finite computation for bases 11 through 256}\label{sec:finite}
+
+Enumerate the nonzero multiples of $2^\alpha$ modulo $D$. Follow
+doubling from the least unused one until it returns. The resulting
+row is indexed by $b$ and this least representative. Its columns
+are the $G$ phase groups. For each row form the sets
+\eqref{eq:prune} and take the first empty column of the recursion,
+that is, the first $J$ for which every $B_J(i)$ is empty.
+
+Here and in the next paragraphs an upper word or a lower word means
+a finite sequence of integer comparison steps bounding a trajectory
+from the indicated side. The input inequalities for these words are
+proved in the cited parts of the supplement. We give the precise
+interface with the entrance theorem since the order of the group
+indices changes there.
+
+\topic{Passage after a hold, $11\le b\le127$}
+The calculation of \river{GeneratedCycles}, \S\S2--5, supplies
+$C$, individual floors $d_i$, lower bounds for $g_i$, and marks
+on the groups admitting the alternative of Section~\ref{sec:post}.
+Its signed word has length $b^4$, split at multiples of $b^3$.
+For the peak test at coefficient $a'=d_i-1$ a verified upper word
+has peak below $b^5-D$. The lifting argument in \river{ShortCarry}
+transfers this to all larger orders. When signed passage holds at the
+floor, mark the group with right width one. In the case of common
+exit at $C$ and all floors $C-1$, the loss test of
+\river{SinglePhaseLoss} can instead certify a mark of width three.
+The short inverse calculation of \river{CenteredCells} supplies
+the remaining required early exits. For the speed lower bounds
+use \comp{OrderedCharge} and the additional finite inequalities
+of \comp{BlockPotentials}.
+
+In $S_2(i)$ and $S(i)$ the only possible value is the dummy $b$.
+Delete it if group $i+1$ is marked and
+\begin{equation}\label{eq:post}
+                   j+C-d_{i+1}\le l_{j-1,i+1}.
+\end{equation}
+For $j\ge3$ the inequality holds at every mark by
+\eqref{eq:shape}. For $j=2$ it uses the actual first width.
+This verifies the third condition of Theorem~\ref{thm:entrance}.
+For Proposition~\ref{prop:test} take $a_0=t_0=d_i$ and use $d_i$
+as the floor on the input side, $d_{i+1}$ on the output side.
+
+\topic{Passage before a hold, $128\le b\le256$}
+Use the comparisons of \river{RadixBand} and \river{SuffixEntrance},
+\S\S1--3. They give common early exit and bounds
+\[
+ d=\min_i d_i,\quad d_i\le c_i\le a_i\le a_+\le C,\quad
+                  g\le g_i\le d+0.60b .
+\]
+The support test for existence of the $a_i$ is
+\eqref{eq:oneweight} with $t_0=C$, $F_1=g$, $A=C+2$,
+$v=C+2-d$ and $w=2$, together with \eqref{eq:weight}.
+Use $S_2(i)=\{b\}$. In all higher blocks a rejection requires
+failure of the pre-hold passage by Corollary~\ref{cor:select} and
+the terminal alternative at $a_{i+1}$. Take as $S(i)$ the full
+set of surviving speed coefficients, using \eqref{eq:inverse}
+through $80b$ on the preceding group. The adjacent test is
+\eqref{eq:gap}. There is no need to close the circle in this range.
+
+For blocks zero through two use the common floor $d$ on both sides
+and $F_1=g$. In a surviving group of block $3\le j<J$ use
+\[
+          d_i,\quad d_{i+1},\qquad
+                   F_1=\max\{g,\min B_j(i)\}.
+\]
+Set $a_0=a_i$, $t_0=a_+$. The right width in the time test is
+$a_i-d_i+2$ when using the individual floors. At $j=J-1\ge3$
+we may use $a_i-d_i$. The only use of this narrower acceptance is
+the test in block $J$. For a passing pre-hold group there, the two
+observations either give left arrival or leave polynomial height at
+a coefficient at most $a_i-1$. The resulting right width is
+$a_i-c_i$ by \river{FullBand}, \S3. A failing group would complete
+the excluded string. This justifies the change only at this site.
+
+\topic{The shared numerical test}
+At block zero test $A=C$, $v=C+2-d_{\rm in}$, $w=1$.
+For $1\le j<J$ use $A=C+j$ and $v=C+j-d_{\rm out}$, where
+$d_{\rm in},d_{\rm out}$ are the specified input and output floors.
+The additional width $w$ is the prescribed right width minus
+$a_0-d_{\rm in}$. In the second construction use $w=2$ in blocks
+one and two. Test every group for $j=0,1$ and only nonempty
+$B_j(i)$ thereafter. The strict inequalities cover the polynomial
+errors in the hitting times. The first test gives
+Lemma~\ref{lem:project}, the second supplies the last two blocks,
+and the remaining ones give condition 4 of
+Theorem~\ref{thm:entrance}.
+
+\begin{table}[htbp]
+\centering
+\caption{The finite entrance calculation. The last column is a subset
+of the fourth. Rows with the same numerical test share its witness.}
+\label{tab:small}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Bases & Cycles & Groups & Time tests & From $j\ge3$\\
+\midrule
+$11$--$127$ & 400 & 1,278 & 3,621 & 142\\
+$128$--$256$ & 742 & 2,618 & 9,396 & 1,542\\
+\midrule
+Total & 1,142 & 3,896 & 13,017 & 1,684\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\topic{A row in which the numerical values matter}
+For $b=154$ the negative stable lift with least representative $57$
+is
+\[
+                 (57,114,75,150,147,141,129,105)\pmod{153}.
+\]
+Here $G=\ell=8$. Number the groups from zero. With
+$U=\{53,54\}$, $V=\{76,77\}$ and $W=\{75,76,77\}$, this row in
+\formal{ObstructionData} has $S_2(i)=\{154\}$ for every $i$ and
+\[
+             (S(0),\ldots,S(7))=(U,V,\varnothing,W,
+                                           \varnothing,V,V,V).
+\]
+At block three every displayed set survives unchanged.
+Although groups seven and zero are both possible, the transition
+from seven to zero would require a value at least $76$ to be at
+most $54+1$. Thus seven disappears at block four.
+The sets of indices with nonempty $B_j(i)$ are
+\[
+ \begin{array}{c|cccc}
+ j&3&4&5&6\\
+ \hline
+ i&0,1,3,5,6,7&0,5,6&5&\varnothing .
+ \end{array}
+\]
+In particular $J=6$. A test retaining only the presence of a
+candidate would have missed the obstruction at the cyclic edge.
+
+The finite check of \river{FiniteEntrance}, \S4, gives
+Table~\ref{tab:small}. For $J=2,\ldots,10$ the numbers of cycles are
+respectively $18,906,98,44,34,18,14,1,9$. Among the 4,398 distinct
+time tests, 4,389 use one weight. The other nine use a total of
+470 intervals in \eqref{eq:partition}. The generated tables also
+check the size restrictions and the keys of all the nonzero cycles.
+Theorem~\ref{thm:entrance} therefore proves sufficiency in this range.
+
+\subsection{A width inequality for the larger bases}\label{sec:width}
+
+Write $g_*=\min_i g_i$. Let $N$ be an excluded run length for the
+failed pre-hold tests, so that $J=N+2$. Use $c=\min_i c_i$ or a
+proved lower bound for it, and put $\Delta=C-c$ and
+$U=\Delta+N+3$. The next implication eliminates the individual
+checks of \eqref{eq:oneweight} at larger bases.
+
+\begin{inputresult}[Width and speed]\label{sup:weight}
+Assume common early exit at $C\le\ce{b/3}$,
+$c+b-2\ge\ce{b/2}+8$ and $0\le\max_i g_i-c\le\beta b$, with
+$\beta=0.60$ below $10000$ and $0.68$ thereafter. Use a run length
+$N$ excluded as above. Suppose
+\begin{equation}\label{eq:speed}
+                       n\log(1+n)\le g_*-C .
+\end{equation}
+Either of the following sets of additional conditions suffices for
+the time and width requirements of Theorem~\ref{thm:entrance}
+with the pre-hold argument.
+\begin{enumerate}
+\item $5\le n\le b/7$, $\max_i g_i-c\le0.60b$ and
+$\Delta+N+1\le0.692n-1$, in the regime of \river{WordEntrance}, \S2.
+\item $U\le\sigma n$ with the auxiliary bounds for $\sigma$ and
+$n$ of \river{AutomaticWeight}, \S1, or
+\river{HarmonicEntrance}, \S1.
+\end{enumerate}
+\end{inputresult}
+
+For the first assertion put $z=\exp(-1/n)$.
+The integral test gives $L_z\le1+n$ and hence
+$L_z z^{g_*-C}\le1$. With $U_0=\Delta+N+1$ one has
+\[
+ z^{-U_0}+z^{b-\Delta}\le e^{0.692-1/n}(1+e^{-7})
+                    <2e^{-1/n}\le1+z^2 .
+\]
+This is the broad width test of \river{RadixBand}. In the second
+assertion the same choice of exponent bounds the speed term.
+The proof of \river{AutomaticWeight} estimates the successive time
+increments with different digit weights. It takes the larger of two
+affine lower bounds in an auxiliary variable $\mu\in[0,1]$.
+The minimum of the resulting fractional linear expression is
+controlled at $0,1$ and the crossing of the two lines.
+The numerical values of $\sigma$ below are used only with the
+corresponding size and logarithm bounds. Exponential weights in these
+strict estimates can be replaced by nearby rationals for the passage
+test. The supplement also proves the real-weight version directly.
+\section{From digit words to estimates for whole cycles}\label{sec:profiles}
+
+There are two ways to obtain the common exit and the coefficient
+bounds for Section~\ref{sec:width}. A short sequence of exact
+integer updates resolves awkward groups at moderate bases. A
+comparison with a real differential equation works on whole families
+as the base increases. We describe the estimates and the finite
+checks used in each case. The detailed transfer estimates, including
+their integer rounding conventions, belong to the supplement.
+
+\subsection{Two finite words}
+
+Fix $b\ge257$. In this subsection let $M=b^2$ and put
+\begin{equation}\label{eq:word}
+  A(x)=x+s(x\bmod M)+\fl{x/M},\quad
+  x_{t+1}=A(x_t)+1-\delta-s(t),\quad
+  x_t-t-\delta\equiv \xi_{p+t}\pmod D .
+\end{equation}
+Here $p$ selects the initial phase. The remainder is in $[0,M)$ even
+for negative $x$. One has
+$A(x+jM)=A(x)+j(M+1)$ and $A(x+D)\ge A(x)$.
+For the second assertion add $b-1$ to the last two digits.
+The digit sum increases by $D$ before allowing for at most two
+carries. The high quotient in $A$ absorbs the last carry.
+Consequently it is legitimate to clip inputs on their own
+progression modulo $D$.
+
+\begin{inputresult}[Two words, \river{RowBarriers}, \S1]\label{sup:words}
+Take integers $d_-,d_+,k_-,k_+,J',K'$ with
+\begin{gather*}
+ 0\le k_\pm\le b/16,\qquad k_++1\le d_+\le b/6,\qquad
+                      -b/6\le d_-<d_+,\\
+ J'\ge3,\quad 3\le K'\le J'+1,\quad J'+k_-\le b/8,\quad
+                         d_-+J'+k_-\le b/6.
+\end{gather*}
+Let $\mathcal S_k=\{ib+v:i,v\in\N,\ i+v\le k\}$.
+Require the sets of tested rotations $P_\pm$ to satisfy
+$P_++\mathcal S_{k_+}=P_--\mathcal S_{k_-}=\Z/\ell\Z$.
+In the following tests a floor or ceiling is rounded down to the
+last point of the input progression. Both words have $M$ updates.
+\begin{enumerate}
+\item At $\delta=d_+-k_+$ start at the floor $5D$. Impose this
+floor in clock rows $0,\ldots,k_+$ of length $b$, then $4D$.
+Require nonnegative inputs and outputs below $b^3-k_+$ and final
+output at most $4D-k_+$.
+\item At $\delta=d_-+J'+k_-$ start at the last admissible point at
+most $-3D$ and impose ceiling $(K'-1)M-1$. The inputs $Y_t$ and last
+output $Y_M$ must satisfy
+\[
+ \begin{array}{ll}
+ Y_t\ge-M/2 & (0\le t\le M),\\
+ Y_t\ge M+D & (M-(J'+k_-)b-1\le t\le M-J'b),\\
+ Y_t\ge D & (M-k_-b\le t\le M).
+ \end{array}
+\]
+\item At $\delta=d_-$ add $D$ to the update. From the first
+admissible height at least $-K'M$ for each phase, reach
+$-3D/2$ or higher by clock $J'b$ without input below $-b^3$.
+This follows from the size assumptions if $K'<J'$.
+\end{enumerate}
+Then there is common early exit at $C=1-d_-$, and
+$2-d_+\le c_i\le C$ on every group.
+\end{inputresult}
+
+The two terminal intervals play distinct roles. The higher one
+allows for shifting the phase within the budget $\mathcal S_{k_-}$.
+The final one allows a new comparison to begin after a carry.
+The proof in \river{RowBarriers}, \S\S2--5, propagates these tests
+over arbitrarily many higher digits. Thus a word of length $b^2$
+can certify a statement about inputs much larger than $b^2$.
+
+\subsection{Profiles and the cost of one further digit}
+
+Let $\alpha_i=\xi_i/D\in(0,1)$, now indexed by the full period.
+For a real variable $z$ define
+\[
+ f_0(z)=\frac1\ell\sum_i\big(\alpha_i-\fl{z+\alpha_i}\big),
+ \qquad f_{\rm u}(z)=\tfrac12-z,\qquad
+ \lambda=\min_y\frac1\ell\sum_i\{y-\alpha_i\}.
+\]
+Braces denote fractional parts. For example, if
+$\beta_1<\cdots<\beta_\ell$ are the sorted fractions and $o$ of them
+are above $1/2$, then
+\begin{equation}\label{eq:lambda}
+                 \lambda=\min_i\{\beta_i+1-(i+o)/\ell\}.
+\end{equation}
+The sum of the $\alpha_i$ is $o$ by summing
+$\alpha_{i+1}=2\alpha_i-\fl{2\alpha_i}$. Between two successive
+jumps the mean in the definition of $\lambda$ increases with slope
+one, so its minimum occurs at one of the $\beta_i$.
+
+A profile retains the higher digits of both position and time.
+For $j\ge1$ set
+\[
+ S_j(t)=\sum_{l=0}^{j-1}\{b^l t\},\qquad
+ C_j(t)=t+\sum_{l=1}^{j-1}\{b^l t\}.
+\]
+For $L=S_j$ or $C_j$ and cost $a$ use the differential inequalities
+\begin{equation}\label{eq:profile}
+ f(a+L(t)-L(y))\le y'\le f_-(a+L(t)-L_-(y))
+                      \quad\text{almost everywhere}.
+\end{equation}
+The subscript $-$ denotes the left limit. The field $f$ is either
+$f_0$, its affine comparison $f_{\rm u}$ with a certified error, or
+a velocity obtained first on the finest time scale. This convention
+at discontinuities allows a path to stay at a digit boundary. If two
+costs differ strictly, paths in the appropriate initial order stay
+ordered. Indeed on an adverse gap of size less than the cost separation
+divided by $1+b+\cdots+b^{j-1}$, the spatial jumps can only improve
+the ordering of derivatives. Integrating on such a gap precludes
+a first reversal.
+
+With $C_{j+1}$, passage to the coordinates $bt,by$ leaves the
+$S_j$ equation with varying cost $a+t-y$. This exact identity
+makes it possible to retain many digits and still have a recursion
+in $j$. We use unwrapped returns $Y_j(0)=Y_j(1)=0$ at costs $a_j$
+with $0\le Y_j(t)\le t$. In this subsection $a_j$ is a profile cost,
+independent of the earlier group notation. Let $w_1=\max Y_1$,
+$w_j=\ce{b\max Y_j}/b$ for $j\ge2$, and put $Q_j=1+a_j-w_j$.
+Translating a profile by $1-w_j$ gives a periodic upper comparison at
+cost $Q_j$, since the added multiple of $1/b$ leaves the other
+fractional parts unchanged. On the first level only the first part is
+present, so no rounding is needed.
+
+\begin{inputresult}[Return estimates]\label{sup:profile}
+Use the return and launch conditions of \comp{DigitProfile},
+\S\S3--5, with the bounds on the descending velocities in
+\comp{RoundedDescent}. For the levels used below they give
+\begin{equation}\label{eq:return}
+ \begin{gathered}
+  y_j=1+a_{j+1}-Q_j,\qquad -r_{j+1}\le y_j\le w_j,\\
+  Q_{j+1}-Q_j=y_j-w_{j+1},\qquad
+  w_{j+1}\le (y_j)_+/k_j+\varepsilon .
+ \end{gathered}
+\end{equation}
+Here $r_{j+1}$ is an allowed reduction in cost for a launch,
+$1/(k_j-1)$ bounds the descending speed through the relevant width,
+and $\varepsilon$ pays for rounding and the transfer between cells.
+The hypotheses on these constants are checked for each of the
+ranges below.
+\end{inputresult}
+
+\begin{lemma}[Width pays for endpoint motion]\label{lem:couple}
+Assume \eqref{eq:return} through level $s$, with $k_j\ge2$.
+Put $A'=\prod_{j<s}k_j$ and $t=(w_s-2\varepsilon)_+$. Then
+\begin{equation}\label{eq:coupled}
+ 0\le t\le w_1/A',\qquad
+ Q_s\ge Q_1-\sum_{j=2}^s r_j-(s-1)\varepsilon+(A'-1)t .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Each step loses at most $r_{j+1}+\varepsilon$. This gives the result
+for $t=0$. If $w_{j+1}\ge v+2\varepsilon$ with $v>0$, then
+$w_j\ge y_j\ge k_j(v+\varepsilon)$ and
+$y_j-w_{j+1}\ge(k_j-1)v$ by \eqref{eq:return}.
+Proceed backwards with $v=t$ and multiply it at each step by
+$k_j$. The gains telescope to $(A'-1)t$.
+\end{proof}
+
+This dependence is the reason one can control both the size of the
+entrance and the time allowed for it. Bounding $w_s$ from above and
+$Q_s$ from below independently would discard the last term of
+\eqref{eq:coupled}.
+
+\subsection{The passage back to the integer recurrence}\label{sec:transfer}
+
+We make explicit where the order of phases enters the argument.
+The error made by using $f_0$ in place of the successive individual
+fields must be controlled on moving arguments. Even an exact histogram
+over a whole period need not control a short moving argument. For the
+three retained digits in \river{MovingRows} the angular argument, up
+to translation, is
+\[
+              \xi=A+(1+b^{-1}+b^{-2})(t'-Y(t')).
+\]
+Bounding the variation of $t-\xi$ can cost less than bounding that of
+$\xi$. The finite calculation uses a grid moving with $t$, and
+separate estimates for the two signs of the error.
+
+For example, in units $b^2$ of height and $b$ of time, suppose the
+bounds in \river{MovingRows}, \S4, have cost shift $s_0$, rate $r_0$
+and constant term $U_0$. Put
+\[
+ \rho_0=r_0+7/b,\qquad g_0=U_0+\rho_0+12/b,\qquad
+ \eta=s_0+2r_0+U_0+34/b .
+\]
+Compare at times $t'=t\mp\rho_0$. In an adverse gap between $11/b$
+and $g_0$, the integer argument and the profile have their spatial
+floors in the required order. The maximum integer update and the
+displacement of the optimizing input cost at most $6b$ and $4D+1$
+respectively, whose sum is below $11b$. Restoring the time staircase
+saves one interval of length $\rho_0$ per unit time. On an interval
+of duration $T'$ the adverse growth is therefore at most
+\[
+              (r_0+7/b)T'+U_0-\rho_0(T'-1)=U_0+\rho_0 .
+\]
+It cannot cross the gap. The calculation for a partial interval and
+the choice of $\eta$ are given in \river{MovingRows}, \S5, using
+\comp{PathBounds}.
+
+With the two resulting costs $\eta_\pm$, the three-level transfer
+uses
+\begin{equation}\label{eq:integer3}
+ d_+=\ce{b(a_3+\eta_+)+8},\quad
+ d_-=\fl{b(a_3-w_3-r_3-\eta_-)-20},\quad C=1-d_- .
+\end{equation}
+The return above the orbit controls the peak, the complemented return
+controls the deficit, and a translated launch gives the lower
+comparison in each successive position cell. For the higher levels
+of \river{BandEntrance} and \river{CommonDepth}, with common cost
+error $\eta$ and launch reduction $\tau$, the corresponding formula is
+\begin{equation}\label{eq:integer}
+ d_+=\ce{b(a_s+\eta)+8},\quad
+ d_-=\fl{b(a_s-w_s-\tau-\eta)-32},\quad C=1-d_- .
+\end{equation}
+In both cases the conclusion is
+$2-d_+\le c_i\le C$ and common early exit at $C$.
+The transfer at a fixed order and the induction to unbounded orders
+are separate parts of this implication. The latter uses the bounds
+at aligned endpoints and the recovery of a deficit after a carry,
+as proved in \river{ProfileEntrance}, \S\S3--4.
+
+\subsection{The finite calculation from 257 to 262143}\label{sec:rows}
+
+Use the bounds of \river{MovingRows}, \S1, with $g\le g_*$
+and $g_i\le L_-+3$. The first bound uses the full-period and moving
+estimates of \river{WordEntrance} with the optional strengthening
+of \comp{OrderedCharge}. To obtain an excluded run length,
+intersect $[g,L_-+2]$ with the restrictions of \eqref{eq:gap} on
+each preceding group. For $2x\le D+3$ a value at least six must
+be at least $x$. Otherwise $x>L_-+2$ and the value must be
+at most $2x-D+1$. For a proposed string take the least allowed first
+value, then at each step the greater of its lower endpoint and the
+preceding value minus one. Any admissible string dominates these
+choices by induction. Exceeding the upper endpoint proves
+impossibility. The calculation finds $N\le\min(G,49)$, using
+Supporting result~\ref{sup:circle} when a whole circle is needed.
+When $G>49$ the test at length 49 is performed at every possible
+initial index unless a shorter bound has already been obtained.
+
+The profile calculation, used from $2^{14}$, has three levels.
+Write $w\ge w_1$ for the supplied upper bound. The two factors of
+Lemma~\ref{lem:couple} are $3$ and $(\nu+1)/3$, with $\nu=11$
+if $w\le0.14$ and $\nu=8$ otherwise. Take
+$\varepsilon=17/b$. With the outward rounding of
+\river{MovingRows}, (11), this gives constants $G_0,W_0,T_0$
+and a common unknown $t\in[0,T_0]$ for which
+\[
+            g_*-C\ge G_0+\nu t,\qquad
+            C-c+N+3\le W_0+t,\qquad T_0=\ce{bw/(\nu+1)} .
+\]
+Here $t$ has been multiplied by $b$ relative to \eqref{eq:coupled}.
+Select two positive integers $n_0,n_1$ with
+$n_i\log(1+n_i)\le G_0+i\nu T_0$ and $W_0+iT_0\le\sigma n_i$,
+$i=0,1$, with the common size conditions on the weight. By convexity
+of $n\log(1+n)$, linear interpolation in $t$ works throughout.
+Thus Supporting result~\ref{sup:weight} applies. If the profile test
+does not supply the inputs, use the two words of Supporting
+result~\ref{sup:words} and the same width criterion.
+
+\begin{table}[htbp]
+\centering
+\caption{Nonzero cycles classified by the first successful comparison.
+The additional search is included in the word count.}
+\label{tab:rows}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Bases & Profiles & Two words & Additional search\\
+\midrule
+257--16,383       & 0 & 402,120 & 566\\
+16,384--32,767    & 502,159 & 160,671 & 32\\
+32,768--65,535    & 1,698,333 & 46,809 & 41\\
+65,536--131,071   & 4,595,064 & 396 & 2\\
+131,072--262,143  & 12,144,564 & 2 & 0\\
+\midrule
+Total & 18,940,120 & 609,998 & 641\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:rows} gives the exhaustion in \river{MovingRows},
+\S8. The counts in 5,568 partitions were compared with the divisor
+formula proved in Section~\ref{sec:consequences}. The 19,550,118
+cycles include all short periods. No cycle remains in this interval.
+\section{Reduced denominators and the unbounded range}\label{sec:large}
+
+For a nonzero label write the phases in lowest terms as
+$\alpha_i=\{2^i a/q\}$, with $(a,q)=1$. The denominator $q>1$ is
+odd and divides $m$. Put
+\[
+     f=D/q,\qquad \ell=\ord_q(2),\qquad \rho=b/\ell .
+\]
+At fixed $q$ the phase fractions and their order are independent
+of $f$. This allows a single estimate to serve several bases. We
+use $\rho$ to separate the ranges in which whole-period averaging
+is effective from those which require control of shorter intervals.
+
+\subsection{The lower denominator calculation}
+
+For $2^{18}\le b<2^{22}$ the pairs to consider are exactly
+\begin{equation}\label{eq:denrange}
+ \begin{split}
+  3\le q<2^{22}-1,\qquad q\text{ odd},\qquad b=1+fq,\\
+  \ce{(2^{18}-1)/q}\le f\le\fl{(2^{22}-2)/q}.
+ \end{split}
+\end{equation}
+A denominator has $\varphi(q)/\ell$ orbits of units.
+The number of representatives up to reflection is half this
+number precisely when $-1$ does not belong to the subgroup generated
+by two. The use of the reflected orbit requires bounds in both
+directions, as in \comp{OrderedGrid}, \S1.
+
+In a band $B=2^h\le b<2B$ put $R_0=h+1$ and use
+Supporting result~\ref{sup:circle}. The estimates of
+\river{BandEntrance}, \S1, have the form
+\[
+      (C-c+N+3)/b\le W+t,\qquad (g_*-C)/b\ge D_0(t)
+\]
+for $t$ in a closed interval. Here $D_0$ is affine or a maximum of
+two affine functions. Put $V(t)=\max(W+t,\sigma q_0/b)$, where
+$q_0$ is the auxiliary lower bound on $n$ in the weight test.
+For the three choices in \river{BandEntrance}, (2), the tests are
+\begin{equation}\label{eq:band}
+       17V\le\sigma,\qquad
+       \log(1+bV/\sigma)\le12.92,\qquad
+       V\log(1+bV/\sigma)<\sigma D_0(t).
+\end{equation}
+These imply the required conditions with $n=bV/\sigma$.
+Convexity on each affine piece reduces the last check to the two
+endpoints and any interior change of slope of $D_0$.
+
+At each denominator start with the least admissible $b$. The
+period estimate of \comp{RunSpacing} applies when $\rho\ge1536$.
+For $b\ge2^{21}$, $\rho\ge48$ also suffices by the next subsection.
+Either restriction continues to hold as $b$ increases. The remaining
+tests first use full periods, a velocity for the empirical field,
+the affine comparison, or estimates for signed shifts. Each successful
+test here covers all numerators. If $b_*$ is the first base not
+covered, use the actual period at that base. For $b_*/\ell\ge320$
+a histogram with 128 bins improves the discrepancy bound. Otherwise
+apply the moving estimate and, where needed, keep the empirical
+field. The same ordered estimates apply at larger admissible bases
+because the allowed change per step and the time error decrease.
+The complete tests and rounding rules are \comp{BandScan}, \S\S1--3.
+
+\begin{table}[htbp]
+\centering
+\caption{The lower interval in \eqref{eq:denrange}. Each denominator
+is counted once. The last two rows need ordered phases.}
+\label{tab:den}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Last estimate & Denominators & Orbits before reflection\\
+\midrule
+Full period & 64,591 & 16,044,730\\
+Matched empirical velocity & 149,507 & 10,450,815\\
+Affine field & 335,260 & 969,377\\
+Signed shifts & 377,100 & 5,695,098\\
+Period bound from the outset & 365,207 & 247,017,638\\
+\midrule
+Histogram & 35,340 & 18,514,183\\
+Moving path & 770,145 & 11,117,598\\
+\midrule
+Total & 2,097,150 & 309,809,439\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:den} accounts for every odd denominator in
+\eqref{eq:denrange}. Of these, 1,291,665 require no generation of
+phases. Both columns count once per denominator, even when there are
+several admissible bases. After reflection there are 163,728,823 representatives.
+The exhaustive computation includes the repeated subdivisions for the last 1,167 moving representatives.
+
+\subsection{Clock length \texorpdfstring{$b^4$}{b to the fourth power}}
+
+For $2^{21}\le b<2^{27}$ the estimates of \river{MiddleDepth}
+apply when $\rho\ge48$, and from $2^{22}$ they apply for
+$\rho\ge40$. They use height $b^5$, clock length $b^4$. For
+completeness we explain how the continuous ranges reduce to 17
+endpoint checks. The final speed inequality has the form
+\begin{equation}\label{eq:middle}
+       \frac nb\log(1+n)<G_0+\nu t,\qquad
+       n=\max(q_0,b(W+t)/\sigma).
+\end{equation}
+The three pairs $(q_0,\sigma)$ are $(48000,0.955)$,
+$(14000,0.939)$ and $(4608,0.914)$. In all cases $n/b<0.04$
+and $\sigma\nu>1+\log(1+0.04\cdot2^{27})$, so $t=0$ suffices.
+For fixed $b$ multiply by $\rho$. A term $\rho F(a+c/\rho)$
+has second derivative $c^2 F''(a+c/\rho)/\rho^3$ and is convex
+for $F(v)=v\log(1+bv/\sigma)$. The subtracted discrepancy terms
+have the same convexity after multiplication. The last range uses
+the reciprocal parameter of \river{MiddleDepth}, \S3, including zero.
+
+For fixed $\rho$ write $y=\log b$ and
+$U=a+c e^{-y/2}+d e^{-y}$ with nonnegative coefficients.
+Then $\phi=\log(1+e^yU/\sigma)$ is convex, $0\le\phi'\le1$,
+$\phi>4$ and $U''\ge-U'/2$. Thus
+$(U\phi)''\ge(-U')(\phi/2-2)\ge0$.
+The competing bound from $q_0$ is convex as well.
+The stated endpoint tests with the scalar estimates in
+\river{MiddleDepth} therefore cover the entire indicated region.
+
+For $2^{22}\le b<2^{27}$ and $\rho<40$ use \comp{LongPeriods}
+if $bf\ge2^{23}$. To see the uniformity put $\kappa=1$ from
+$2^{23}$ onward and $\kappa=2$ below it. Then $f\ge\kappa$,
+$q<b/\kappa$ and $\sqrt{\kappa b}\ge\sqrt{2^{23}}$.
+The first velocity estimate uses a primitive at the two ends
+of the time integral, followed by a primitive in the spatial variable
+on arcs of nonzero speed. The projected frequency estimates of
+\comp{LongPeriods}, \S\S3--6, give 39 fixed bands. The smallest
+slack in the frequency comparison there is $0.029821$ on
+$32\le\rho<33$. These are fixed checks of bounds on intervals.
+
+If $bf<2^{23}$, then $f=1$ since $b\ge2^{22}$.
+Thus $q=b-1$ is odd and $b$ is even. Of the $2,097,152$ possible
+full denominators, $772,724$ already satisfy $\rho\ge40$.
+For the remaining $1,324,428$, the counts in \comp{BandScan}, \S4,
+are
+\[
+  13,170+951,433+281,430+78,395=1,324,428 .
+\]
+In order, the estimates are the matched empirical velocity, the
+affine field, signed shifts and the joint spectrum of
+\comp{JointBand}. In the last case 45 groups of denominators suffice.
+This exhausts the range through $2^{27}-1$. No ordered list of phases
+is generated from $2^{22}$ onward. No denominator enumeration is used
+from $2^{23}$ onward.
+
+\subsection{A single depth for all sufficiently large bases}\label{sec:tail}
+
+We give the last inequalities for the infinite range. The significant
+point is that the depth depends on $b$ alone. The depth does not
+have to be found by trying all the possible periods. Put
+\begin{equation}\label{eq:depth}
+ \begin{gathered}
+   B=2^{27},\quad b\ge B,\quad L=1+\log_2 b,\quad z=L/28,\\
+   j_*=\min\{j\ge4:24\cdot3^{j-4}\ge0.75L-3\},\qquad
+   A=24\cdot3^{j_*-4}.
+ \end{gathered}
+\end{equation}
+Use clock $b^{j_*}$ and height $b^{j_*+1}$. When
+$\rho\le262z^4$ take one velocity first and retain $j_*-1$ levels.
+Otherwise retain all $j_*$ levels directly. The factors $k_j$
+in Lemma~\ref{lem:couple} are $4,6$ followed by threes in the
+first case, and $3,3,4$ followed by threes in the second. Their
+products are $A$ and $3A/2$. The depth rule grows only when
+the gain in \eqref{eq:coupled} is about to become too small for
+the logarithm in \eqref{eq:speed}.
+
+Here are the bounds that enter the calculation. For $\rho\le6100z^4$
+the mean discrepancy is at most
+\begin{equation}\label{eq:db}
+ d_b(\rho)=\frac{\rho}{\pi\sqrt b}
+       \big(\log(\sqrt b/\rho)+1.845\big)+2\rho/b .
+\end{equation}
+This is the coset estimate \comp{CosetEnergy}, (3).
+For $1\le x\le6100$ and $0\le s\le4$ we can bound $d_b(xz^s)$ by
+\[
+ d(x)=\frac{x}{11585\pi}\big(\log(11585/x)+1.845\big)+2x/B ,
+\]
+since $z^4\le\sqrt{b/B}$. By \comp{PrimitiveReward} and
+\comp{RewardShift}, respectively,
+\begin{equation}\label{eq:speedgap}
+ \frac{g_*}{b}>\lambda-0.0045,\qquad
+ \frac{g_*}{b}>\lambda-\frac{0.60}{\rho}-\frac{2L+20}{b}
+                         \quad(\rho\ge262z^4).
+\end{equation}
+
+\begin{inputresult}[Bounds at the common depth]\label{sup:depth}
+Under \eqref{eq:depth}, the velocity, return and integer transfer
+estimates of \river{CommonDepth}, \S\S2--4, give
+\eqref{eq:integer} and $d_+/b<0.179$, $C\le\ce{b/3}$. With
+$N\le3L^2$ from Supporting result~\ref{sup:circle}, put
+$U=C-c+N+3$. There is a $t$ as in Lemma~\ref{lem:couple}
+with $U/b\le W+t$ and the following speed bounds.
+\begin{enumerate}
+\item For $\rho\le262z^4$ take the respective rows of
+\[
+ \begin{array}{c|ccc}
+   & Wz^{3/2} & \eta z^{3/2}\ \text{at most} & e_c\ \text{at most}\\
+ \hline
+ \rho\le45z^{3/2} &0.0304&0.01510&0.002\\
+ 45z^{3/2}<\rho\le262z^4&0.0236&0.01172&0.046
+ \end{array}
+\]
+where $e_c$ is the central velocity error. One has $t\le0.062/A$
+and
+\begin{align}
+ (g_*-C)/b\ \ge\
+   &0.5163-d_b(\rho)-e_c-0.0045-\eta \nonumber\\
+   &\hspace{11mm}{}-0.00012/z^4+(A-1)t .\label{eq:rot}
+\end{align}
+\item For $\rho>262z^4$ set $x=\min(\rho/z^4,6100)$ and
+$W=(5.73/x+0.00022)/z^3$. Then $t\le0.181/(3A/2)$ and
+\begin{equation}\label{eq:dir}
+ (g_*-C)/b\ge\Gamma-(3.465/x+0.00043)/z^3+(3A/2-1)t .
+\end{equation}
+Here $\Gamma=\lambda+Q_1-1\ge1/(2L)$. If $\rho\le6100z^4$,
+also $\Gamma\ge7/16-d(x)$.
+\end{enumerate}
+\end{inputresult}
+
+For precision, the first case uses the two fixed integral bounds
+of \comp{DivisorEnvelope} to control the velocity. The second uses
+the $1/\rho$ error for a full period, and the first return bounds
+of \comp{BinaryWidth} and \comp{EightRotations}. In both cases
+$\varepsilon=(2j_*+20)/b$ in \eqref{eq:return}. The total cost
+of the two transfers appears in $W$, whereas the lower comparison
+alone enters the right side of \eqref{eq:rot} or \eqref{eq:dir}.
+In particular the coefficient of $t$ is exactly the gain from
+Lemma~\ref{lem:couple}.
+
+\begin{proposition}\label{prop:tail}
+The hypotheses of Supporting result~\ref{sup:weight} hold for every
+$b\ge2^{27}$ and every nonzero label.
+\end{proposition}
+\begin{proof}
+The size and gap conditions follow from $c\ge2-d_+$ and
+$g_i\le\ce{b/2}+8$ by \comp{FastLines}.
+Take $n=b(W+t)/\sigma$. In the first case take
+$\sigma=0.94+1/L$, in the second $\sigma=0.88$.
+The width estimates of \river{CommonDepth}, \S5, use respectively
+\river{AutomaticWeight} with auxiliary integers $2^{21},8192$
+and scalar $0.70L$, and \river{HarmonicEntrance} with $10000,123$.
+The allowed fractions there are at least these choices of $\sigma$.
+Thus $U\le n\sigma$ and $n/b<0.036$.
+
+It remains to check \eqref{eq:speed}. The derivative of
+$(n/b)\log(1+n)$ with respect to $t$ is less than
+$(0.694L-3)/\sigma$. In the first case
+$(A-1)\sigma\ge(0.75L-4)\sigma>0.694L-3$.
+In the second,
+$(3A/2-1)\sigma\ge(1.125L-5.5)\sigma>0.694L-3$.
+Thus it is enough to check $t=0$.
+
+In \eqref{eq:rot} one has $d_b(\rho)<0.0092$ or $0.0406$,
+respectively. Since $W/\sigma<0.0324$,
+$\log(1+bW/\sigma)<0.694L-4.1$.
+The upper bound $W(0.694L-4.1)/\sigma$ is largest at $L=28$,
+by differentiation. The respective margins exceed $0.0076$ and
+$0.0425$.
+
+In \eqref{eq:dir} let $w(x)=(5.73/x+0.00022)/0.88$.
+We have
+$\log(1+bw(x)/z^3)\le z^2\log(1+B w(x))$,
+since $2\log(1+Bw(6100))>28\log2$ and $z\ge1$.
+It suffices to prove
+\begin{equation}\label{eq:end}
+ w(x)\log(1+Bw(x))+3.465/x+0.00043<z\Gamma .
+\end{equation}
+For $\rho\le6100z^4$ the right side is at least $7/16-d(x)$.
+Move $d(x)$ to the left and multiply by $x$. Convexity as in
+\eqref{eq:middle}, including that of $xd(x)$, leaves only the two
+endpoints. At $262$ and $6100$ the left side of \eqref{eq:end}
+is below $0.390951$ and $0.016917$, respectively. Both pass.
+Beyond that interval the latter bound is below
+$1/56\le z\Gamma$. This proves \eqref{eq:speed}.
+\end{proof}
+
+\begin{proof}[Proof of the meeting equivalence]
+Lemma~\ref{lem:arith} gives necessity. For sufficiency first apply
+Supporting result~\ref{sup:small}. On every remaining label the
+calculation in Section~\ref{sec:finite}, the two alternatives of
+Section~\ref{sec:rows}, the denominator and endpoint estimates above,
+and Proposition~\ref{prop:tail} together cover every $b\ge11$.
+Each supplies the comparison data for Theorem~\ref{thm:entrance}.
+For the direct test use Corollary~\ref{cor:rectangle} and for the
+pre-hold test use Corollary~\ref{cor:select}. At the resulting common
+placement the backward induction rules out a missed window.
+Equation~\eqref{eq:bridge} gives a common value for the two paths.
+\end{proof}
+\section{Counting the common tails}\label{sec:consequences}
+
+The class count uses only elementary arithmetic once sufficiency
+is known. In particular it gives a separate check on the number of
+cycles that a computation must process.
+
+\begin{corollary}\label{cor:count}
+The number of meeting classes $C_b$ and the limiting probability
+$\pi_b$ that two independent uniformly chosen permitted starts in
+$[0,X]$ meet are
+\begin{equation}\label{eq:count}
+       C_b=\sum_{q\mid m}\frac{\varphi(q)}{\ord_q(2)},\qquad
+       \pi_b=\frac{1}{m^2}\sum_{q\mid m}\varphi(q)\ord_q(2) .
+\end{equation}
+Both are independent of $e$. There is just one class if and only
+if $b=2^\alpha+1$.
+\end{corollary}
+
+\begin{proof}
+An element of additive order $q$ in $\Z/m\Z$ has doubling period
+$\ord_q(2)$. Indeed it returns after $j$ steps exactly when
+$q\mid2^j-1$. There are $\varphi(q)$ such elements. This proves
+the first formula since every residue occurs among the permitted
+$x+e$. It also finishes the class-count assertion of the main theorem.
+A cycle of length $\ell$ describes $\ell$ residue classes of $x$,
+hence has density $\ell/m$. Summing the squares of these densities
+gives the second formula. When $m>1$ the zero and nonzero cycles
+are distinct. When $m=1$ the only summand is one.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}rrlrr@{}}
+\toprule
+$b$ & $m$ & Lengths of the cycles & $C_b$ & $\pi_b$\\
+\midrule
+2 & 1 & 1 & 1 & 1\\
+7 & 3 & 1, 2 & 2 & $5/9$\\
+8 & 7 & 1, 3, 3 & 3 & $19/49$\\
+10 & 9 & 1, 2, 6 & 3 & $41/81$\\
+12 & 11 & 1, 10 & 2 & $101/121$\\
+16 & 15 & 1, 2, 4, 4, 4 & 5 & $53/225$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The decimal classification is equivalently equality of
+$\gcd(x+e,9)$ and $\gcd(y+e,9)$. A greatest common divisor is
+insufficient in base eight. The units modulo seven split into
+$(1,2,4)$ and $(3,6,5)$. At zero drift, $1$ and $3$ therefore
+do not meet, although each is prime to seven.
+
+\begin{corollary}
+Every finite subset of a class has a common visited value.
+A function from permitted starts to any set is invariant under
+$T_e$ if and only if it factors through the label of $x+e$.
+If $T_e^i(x)=T_e^j(y)$ the lag $j-i$ is unique, and it satisfies
+\[
+                   x+e\equiv2^{j-i}(y+e)\pmod m ,
+\]
+where a negative power uses the inverse of two.
+\end{corollary}
+\begin{proof}
+A common tail of finitely many paths meets every additional path
+in the class. Induction proves the first assertion. An invariant
+function is constant on every pair with a common tail, and the label
+is itself invariant. Strict increase makes both occurrence times
+unique at each common value. Every later common value increases
+both times by the same amount. Finally apply \eqref{eq:doubling}.
+\end{proof}
+
+The congruence recovers the lag only modulo the period of the label.
+For instance, following a single path for a full period preserves
+its shifted residue modulo $m$ while changing its lag from the
+initial point by that period.
+\appendix
+\section{Digit interpolation and the finite merger}\label{app:bridge}
+
+We prove Theorem~\ref{thm:bridge}. To distinguish the prescribed
+coefficient from an auxiliary digit block, write $A=C$ for the
+coefficient of that theorem throughout this appendix. Put
+\[
+ a_i=K-k_i,\qquad Q=b^q,\qquad n=bQ-1,\qquad J=J_* .
+\]
+Thus $2\le a_i<K$, $N=n+1+2J-K$. There are two auxiliary arrays.
+The first runs down from index $n$ to zero, and the second runs up
+from different starting rows $a_i$ to $2J$. We shall specify the
+low digits of the first array before the high digits of either array.
+This order of construction is what permits the same translation to
+act on every entry at a given step.
+
+\subsection{Prescribing the digit sums of multiples}
+
+Write $\id$ for an indicator and put $x^\circ=x/b^{\nu_b(x)}$ for $x>0$.
+
+\begin{lemma}[Interpolation]\label{lem:interp}
+Let $T_i\in D\Z$ for $1\le i\le L$ satisfy $T_i=T_{i^\circ}$.
+For every sufficiently large multiple $v$ of $D$ there exists
+$Z>0$ divisible by $D$ with
+\begin{equation}\label{eq:interp}
+                         s(iZ)=v+T_i\qquad(1\le i\le L).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix $1\le j\le L$ with $b\nmid j$. Choose $2^r>L$, $r\ge1$, and set
+\[
+ t=\gcd(j,b^r),\quad k=j/t,\quad t'=t/\gcd(t,b),\quad
+                 A_1=b^r/t,\qquad A_0=b^{r-1}/t'.
+\]
+Here $(k,b)=1$ because all prime exponents in $j$ are less than $r$.
+Also $t'\mid b^{r-1}$. We claim that for every $w>0$,
+\begin{equation}\label{eq:nu}
+       \nu_b(w A_1)-\nu_b(w A_0)=\id_{\{t\mid w^\circ\}} .
+\end{equation}
+Remove the common power of $b$ from $w$ and put $z=w^\circ$.
+For $0\le l<r$,
+\[
+ b^l\mid z A_1\iff t\mid z b^{r-l}
+ \iff t'\mid z b^{r-1-l}\iff b^l\mid z A_0 .
+\]
+Since $b\nmid z$, the two valuations on $zA_1,zA_0$ are at most
+$r,r-1$, respectively. Only the test at $l=r$ remains.
+
+Put $B_0=b^{2r}$, $u=\fl{(B_0-1)/k}$. Choose $h_a\ge0$ with
+$1+kh_a\equiv A_a\bmod b^{2r+1}$ for $a=0,1$ and define
+\[
+           \Delta_i(h)=s(i(u+1+h B_0))-s(i(u+h B_0)).
+\]
+For $k\nmid i$ the quotients of $iu,i(u+1)$ upon division by $B_0$
+coincide, since $iB_0/k$ has distance at least $B_0/k>i$ from
+the nearest multiple of $B_0$. Thus $\Delta_i(h)$ is independent
+of $h$. For $i=kw$ the quotients are $w-1,w$. The low digits
+contribute a quantity independent of $h$ and the upper ones contribute
+$1-D\nu_b(w(1+kh))$. At $h_0,h_1$ these valuations equal the ones at
+$wA_0,wA_1$, since $0<wA_a<b^{2r+1}$. Using \eqref{eq:nu} and
+$(kw)^\circ=kw^\circ$, we get
+\begin{equation}\label{eq:indicator}
+      \Delta_i(h_0)-\Delta_i(h_1)=D\,\id_{\{j\mid i^\circ\}} .
+\end{equation}
+
+On the indices not divisible by $b$ the indicators in
+\eqref{eq:indicator} form a triangular integer matrix with diagonal
+one. Thus signed sums of terms $s(iU)$ realize all the required
+$T_i$. The remaining indices follow by removing powers of $b$.
+To realize a negative term choose $b^c>L$ and $l$ sufficiently large.
+Then
+\[
+                   s(i(b^l-1-b^c U))=Dl-s(iU).
+\]
+Indeed separate the prefix $i-1$ and complement $b^c iU+i-1$ in
+the $l$ low places. The low $c$ digits of this last number represent
+$i-1$. Concatenate the positive and complemented integers, leaving
+enough zero digits between them to prevent overlaps in their products
+through $L$. Include a dummy complement with $U=0$. Increasing its
+length gives every sufficiently large baseline $v\in D\Z$.
+The resulting integer $Z$ satisfies
+$Z\equiv s(Z)=v+T_1\equiv0\pmod D$.
+\end{proof}
+\subsection{The decreasing indices}
+
+Choose $d_{\rm R}>e$ with $d_{\rm R}\equiv2-A\bmod D$. Choose a sufficiently large
+$R\equiv1-d_{\rm R}\bmod D$. Its size only has to guarantee nonnegativity in the
+initial steps below. We use the recurrence
+\begin{equation}\label{eq:down}
+ \begin{aligned}
+ r_{i,n}&=R+A+F(w_i)+s(\tau_i),\\
+ r_{i,j-1}&=F(r_{i,j})+T_j+c_{i,j},\qquad u=\tau_i-1-(n-j),\\
+ c_{i,j}&=\begin{cases}d_{\rm R}+A+s(u-1)&u\ge1,\\0&u\le0.\end{cases}
+ \end{aligned}
+\end{equation}
+Only inputs $j\ge1$ must be nonnegative. The common additions $T_j$ will be
+multiples of $D$ with $T_j=T_{j^\circ}$. Once $u\le0$,
+\begin{equation}\label{eq:res}
+                   r_{i,j}\equiv-2^{n-j+1}\zeta_i\pmod m .
+\end{equation}
+Indeed initially the right side needs the extra term $-(\tau_i-1)$. While
+$u\ge1$, the correction is $u+1\bmod D$, so the extra term $-u$ becomes
+$-(u-1)$. After that it is zero. The same final congruence applies at $j=0$.
+
+We seek \emph{fixed} integers $y_i\ge0$ for which
+\begin{equation}\label{eq:downend}
+                    r_{i,0}=-a_i W-1-y_i .
+\end{equation}
+In this appendix $W$ denotes the spacing between rows. It will be chosen later.
+We describe the construction symbolically using three large quantities
+\begin{equation}\label{eq:fields}
+ C=D b^c,\qquad v=D b^p,\qquad W=Z b^l,\quad
+      D\mid Z,\quad s(uZ)=v\quad (1\le u\le(q+1)K).
+\end{equation}
+The low digits, then $c$, then $p$, then $Z,l$ are chosen in that order. In
+particular there will be no dependence of $y_i$ on $p,Z,l$. The identity behind
+the construction is
+\begin{equation}\label{eq:digs}
+        s(uW+zv+tC+x)=v+s(zD)+s(tD)+s(x)
+\end{equation}
+for $1\le u\le(q+1)K$, $z,t,x\ge0$, provided $x<b^c$, $tD<b^{p-c}$ and
+$zD<b^{l-p}$. We may increase $l$ further whenever a strict separation from the
+next field is needed.
+
+\topic{Assigning the rows}
+
+Use zero translations for the first $\max_i\tau_i$ steps. Below them and
+strictly above $Q+1$ reserve $M$ disjoint pairs of consecutive indices $j,j-1$
+with neither divisible by $b$. Every four consecutive indices contain such a
+pair and our choice of $Q$ provides the space. All reserved indices are free in
+\eqref{eq:interp} since multiplying any by $b$ would exceed $n$.
+
+Initially every member is unassigned. At ordinary indices in this part use
+$T_j=0$. At a reserved pair with unassigned members let $a$ be the minimum of
+their values $F(r_{i,j})$. All minimizers have the same $k_i$ by \eqref{eq:res}
+and the invertibility of two modulo $m$. Call that integer $k$. Choose
+$1\le\gamma\le D$ with $\gamma\equiv a+1\bmod D$. Use
+\begin{equation}\label{eq:assign}
+  \begin{gathered}
+  D\lambda=kW+(n-j+2)v+B_*,\qquad U=\gamma b^\lambda,\\
+                T_j=U-1-a,\quad T_{j-1}=\gamma-U .
+ \end{gathered}
+\end{equation}
+Here $B_*$ is a positive multiple of $D$ specified below. Both translations are
+multiples of $D$. At these inputs $c_{i,j}=c_{i,j-1}=0$. The minimizing group
+is assigned by going first to $U-1$ and then to
+\[
+             F(U-1)+\gamma-U=kW+(n-j+2)v+B_*+2\gamma-2.
+\]
+Every other entry goes first to $U+z$ with $z=F(r_{i,j})-a-1\ge0$. On the next
+step it goes to $F(z)+2\gamma$ because $z<b^\lambda$. This last inequality
+holds for all sufficiently large $l$ since $z$ is at most a fixed multiple of
+$W$ and $\lambda\ge W/D$.
+
+To justify the choice of $B_*$, compute the \emph{unassigned} members alone.
+Their ordinary steps use $F$, and their nonwinning pair steps use
+$F(z)+2\gamma$, all independent of \eqref{eq:fields} and $B_*$. At each used
+pair at least one member leaves this list. Choose $B_*$ strictly larger than
+the sum of $a+1$ over all used pairs. Every assigned member at an ordinary
+input or at the beginning of a pair has the form
+\begin{equation}\label{eq:assigned}
+                    k_i W+(n-j)v+x,\qquad x\ge0 .
+\end{equation}
+The new low value on assignment is $B_*+2\gamma-2$. At a zero translation it is
+$F(x)+s((n-j)D)$ by \eqref{eq:digs}. At a pair used by someone else, the
+intermediate excess $z$ above $U$ has form
+\[
+         k_i W+(n-j+1)v+z_0,\qquad z_0=F(x)+s((n-j)D)-a-1 .
+\]
+Thus the next low value is $F(z_0)+s((n-j+1)D)+2\gamma$. Each such pair can
+lower the low value by at most $a+1$. Our choice of $B_*$ makes $z_0$
+nonnegative at every use. This proves \eqref{eq:assigned} and computes every
+low value without knowing $W$ or $v$. Unused pairs after the list is empty take
+two ordinary steps.
+
+\topic{Removing the common high digits}
+
+Let $E=KW+n v+C$. At $j=Q+1$ put $T_j=qE$. For $1\le j\le Q$ put $T_j=-E$ at
+$j=1,b,\ldots,b^q$ and zero elsewhere. These choices satisfy the repetition
+constraint. Starting at $j=Q+1$ the inputs have form
+\[
+                  r_{i,j}=k_i W+(n-j)v+tE+x_{i,j},
+\]
+where $t$ starts at zero, becomes $q$ and decreases by one at each subtraction.
+It is nonnegative at every input, including $j=1$. The coefficient of $W$ lies
+between 1 and $(q+1)K$. By \eqref{eq:digs} the update on the low values is
+simply
+\begin{equation}\label{eq:low}
+         x_{i,j-1}=F(x_{i,j})+s((n-j+tn)D)+s(tD).
+\end{equation}
+After the last subtraction $t=-1$, so
+\[
+          r_{i,0}=(k_i-K)W-C+x_{i,0}.
+\]
+Choose $c$ large enough that \emph{all} the computed low values and
+intermediate low excesses are below $b^c$. Then $y_i=C-1-x_{i,0}\ge0$ gives
+\eqref{eq:downend}. This finishes the decreasing construction.
+
+\subsection{The increasing indices and the final carry}
+
+Starting at row $a_i$ with offset $y_i$, prescribe increasing row updates
+\begin{equation}\label{eq:rowup}
+                         y\longmapsto F(y)+1+L_j
+                     \quad(a_i\le j<2J),
+\end{equation}
+where $L_j\in D\mathbb Z_{\ge0}$. Use $L_j=0$ through $J-1$. By
+\eqref{eq:res}--\eqref{eq:downend},
+\[
+                    y_i+1\equiv2^{n+1}\zeta_i\pmod m .
+\]
+At each step $y+1$ doubles modulo $D$. Thus at row $J$ the shifted residues
+modulo $m$ all equal $2^{n+1+J-K}\eta$. They are also all divisible by
+$2^\alpha$ since $J-a_i\ge\alpha$. The offsets at this row agree modulo $D$.
+
+\topic{One carry joins a pair}
+At a free row $j\ge J$ put $x=F(y)+1$ for each current offset. If these values
+are not already all equal, choose $x,x+\Delta$ among them with $\Delta>0$. Then
+$D\mid\Delta$. Put
+\[
+                  \lambda=\frac{\Delta+1+s(\Delta-1)}D .
+\]
+This is an integer by the digit congruence. Also $\lambda>\Delta/D$ and
+$b^\lambda>\Delta$, by $(1+D)^\lambda\ge1+D\lambda$. Choose $\gamma>0$ not
+divisible by $b$, with $\gamma\equiv x+1\bmod D$ and $U=\gamma b^\lambda>x$.
+Such $\gamma$ are arbitrarily large since $(D,b)=1$. Take $L_j=U-1-x$. The two
+new offsets are $U-1,U+\Delta-1$. They coalesce on the next step because
+\begin{equation}\label{eq:pairend}
+     F(U+\Delta-1)-F(U-1)=\Delta+s(\Delta-1)+1-D\lambda=0 .
+\end{equation}
+Every other offset stays nonnegative, and no equality already obtained is lost.
+If the values $F(y)+1$ were all equal, use zero. Repeating the procedure in
+disjoint four-step intervals at rows $J$ through $2J-1$ suffices. Choose $j$
+not divisible by $b$ and with its next step in that interval. All other
+translations are zero. Each chosen $j$ satisfies $bj>2J$, so no repetition of a
+nonzero translation is required. There are at least $M$ such intervals.
+
+Now realize these choices by \eqref{eq:interp} on $1\le j\le2J$, setting also
+$L_{2J}=0$. Choose its baseline $v=D b^p$ sufficiently large for the middle
+digit in \eqref{eq:digs}. This gives $Z$ with $s(jZ)=v+L_j$, including
+\eqref{eq:fields} since $(q+1)K<J$. Choose $l$ sufficiently large for the
+remaining separations in \eqref{eq:digs}--\eqref{eq:assigned}, and for all the
+offsets in \eqref{eq:rowup} to be below $b^l$. With $W=Z b^l$ and
+\[
+                              d=W-v+1
+\]
+we have $d\equiv1\bmod D$ and may make $d$ arbitrarily large. One actual
+iteration at drift $d$ gives
+\[
+         T_d(jW+y)=(j+1)W+F(y)+1+L_j .
+\]
+This realizes \eqref{eq:rowup}. In particular the points $a_iW+y_i$ meet at row
+$2J$, using precisely $2J-a_i$ more steps each. The dependence of
+\eqref{eq:assign} on $W$ causes no cycle of choices. Only the unassigned
+computations and \eqref{eq:assigned}--\eqref{eq:low} were used to obtain the
+initial offsets for \eqref{eq:rowup}. The translations $T_j$ are now fixed
+integers.
+
+\subsection{Realization at the external drift}
+
+Use \eqref{eq:interp} a second time, with $T_1,\ldots,T_n$, obtaining $Z',v'$.
+Choose $l'$ sufficiently large and set
+\begin{equation}\label{eq:order}
+ \begin{gathered}
+ W'=Z'b^{l'},\qquad
+              \Lambda=(W'+v'-d+1)/D,\qquad X=U b^\Lambda,\\
+ H=X-n W'-R,\quad h=H/D .
+ \end{gathered}
+\end{equation}
+Here $U$ has nonzero units digit and $s(U)=d-d_{\rm R}$. We choose $d>d_{\rm R}$ as large
+as needed in the preceding construction. The congruences of $R,d,W',v'$ make
+$\Lambda,h$ integral. Take $b^{l'}$ above every input in \eqref{eq:down},
+including the large intermediate values at the used pairs. Make $b^\Lambda$
+larger than $nW'+R+b^{l'}$ and all positions in the increasing construction.
+These choices are possible since $\Lambda$ grows at least as a fixed positive
+multiple of $b^{l'}$ for large $l'$. They are independent of $U$.
+
+For sufficiently large $U$ put $P=b^h$ and
+\[
+  D\theta=P-H-A+1-d_{\rm R},\qquad
+             Y=V b^\theta P^2,\qquad s(V)=d_{\rm R}-e,\quad b\nmid V .
+\]
+The exponent $\theta$ is a positive integer. Since
+$s(Vb^\theta-1)=s(V)-1+D\theta$, the required effective drift before $Y$ holds.
+On offsets above $Y$ of size below $P$ the drift is $d_{\rm R}$, and on offsets from
+$Y+X$ through $b^\Lambda-1$ beyond it the drift is $d$. We have $X+b^\Lambda<P$
+for sufficiently large $U$.
+
+At the listed position the first physical step gives $Y-(\tau_i-1)P+y$, where
+\[
+             y=H-1-A-F(w_i)-s(\tau_i),\qquad
+                    X-1-y=nW'+r_{i,n}.
+\]
+Indeed the local input in the last block has digit sum $2H-s(\tau_i)-s(w_i)$.
+At the next inputs the position has the form
+\[
+ Y-\max(u,0)P+y,\qquad p_0=X-1-y=jW'+r_{i,j},
+               \qquad u=\tau_i-1-(n-j).
+\]
+For $j\ge1$, $0\le p_0<b^\Lambda$ and $0\le y<X$. Hence
+\[
+        s(y)=d-d_{\rm R}-1+D\Lambda-s(p_0),\qquad
+                       s(p_0)=v'+T_j+s(r_{i,j}).
+\]
+When $u\ge1$ the step gives $y'=F(y)-A-s(u-1)$ by complementing the leading
+part below $Y$. Once $u\le0$ it gives $y'=F(y)+d_{\rm R}$. In both cases
+\[
+       X-1-y'=F(p_0)-(d+D\Lambda-1)+c_{i,j}
+                        =(j-1)W'+r_{i,j-1}.
+\]
+This proves \eqref{eq:down} at the actual positions. At $j=0$ the position is
+$Y+X-1-r_{i,0}=Y+X+a_iW+y_i$. The next steps are exactly \eqref{eq:rowup}.
+Their total number from the original point is
+\[
+                 1+n+2J-a_i=N+k_i ,
+\]
+as required. All parameters of the two digit constructions may be fixed before
+taking $U$ large.
+
+\topic{Height and prefix choices}
+
+To impose $h\equiv h_0\bmod L$ factor $L=L_1L_2$ with $L_1$ supported on primes
+dividing $b$ and $(L_2,b)=1$. At the start choose $R\equiv-Dh_0\bmod L_1$ in
+addition to its congruence modulo $D$. This is possible since $(D,L_1)=1$.
+Require $L_1\mid b^{l'}$ and $L_1\mid b^\Lambda$ in \eqref{eq:order}. The
+condition modulo $L_2$ is then
+\[
+                 U b^\Lambda\equiv nW'+R+Dh_0\pmod{D L_2}.
+\]
+The required class of $U$ reduces to $d-d_{\rm R}\bmod D$. Let $a\ge2$ satisfy
+$b^a\equiv1\bmod D L_2$. Use a units digit one and the other $d-d_{\rm R}-1$ ones at
+positions $a r+\epsilon_r$ with $r$ distinct positive integers and
+$\epsilon_r\in\{0,1\}$. This gives residue $d-d_{\rm R}+D\sum_r\epsilon_r\bmod D
+L_2$. For $d-d_{\rm R}>L_2+1$ the choices suffice and the positions can be
+arbitrarily high. This proves \eqref{eq:bridge}.\hfill$\square$
+
+With no progression imposed, any sufficiently large $U$ with the
+specified digit sum and nonzero units digit works. The prefix $V$
+is subject only to $s(V)=d_{\rm R}-e$ and $b\nmid V$. In particular the
+constants $\Lambda,nW'+R$ in $Dh=U b^\Lambda-(nW'+R)$ may be
+fixed before increasing $U$. These are the two independent choices
+used in Proposition~\ref{prop:select}.
+\section{Reverse bounds and fast motion}\label{app:uniform}
+
+This appendix gives the three estimates used in the signed
+coordinates and in the time test. The reverse bound is qualitative.
+The other two bounds hold with explicit constants down to $b=11$.
+
+\subsection{Decreasing clocks}
+
+Let $G(v)=\max_{0\le y\le v}F(y)$. For integers $H\ge1$ and $a$
+let $R_a(H)$ be the supremum of the heights obtained from $H$ by
+\begin{equation}\label{eq:rev}
+               X'=\max\{H,G(X)+a-s(t)\}
+\end{equation}
+on arbitrary finite decreasing lists of consecutive nonnegative
+clocks. This also bounds every comparison that may restart at
+any height in $[0,H]$, or use any $0\le y\le X$ for the update.
+
+\begin{lemma}\label{lem:reverse2}
+At each fixed base $b\ge3$ and coefficient,
+$R_a(H)=H+o(H)$ as $H\to\infty$.
+\end{lemma}
+\begin{proof}
+It suffices to bound the whole lists $b^j-1,\ldots,0$, by
+monotonicity in the initial height and the floor $H$.
+Split a list at depth $j+1$ into $b$ lists of depth $j$ in
+decreasing order of the leading digit $d$. Their coefficients
+are $a-d$.
+
+Suppose $R_{a-1}(H)<b^l$, $l\ge1$, and write $A=\max(a,0)$.
+Take $n=2l+\ce{A/D}+2$. At depth $j\ge n$ the first $b^l$
+clocks have cost at least $D(j-l)$ by complementation. An input
+below $b^l$ decreases by at least one until it reaches the floor.
+It stays there during the rest of these steps. Consequently every
+input from $H$ through $b^l-1$ has the same continuation.
+At depths through $n$ the peak is below $b^{2n}$ by first crossing,
+since $H+(2Dn+A)b^n<b^{2n}$ for $b\ge3$ and the above $n$.
+At greater depths all nonfinal sublists preserve the strict bound
+$b^l$ by the initial decrease and the estimate at $a-1$.
+On the last sublist use that same decrease followed by the induction
+on depth at $a$. Thus
+\begin{equation}\label{eq:raise}
+                 R_{a-1}(H)<b^l\ \Longrightarrow\ R_a(H)<b^{2n}.
+\end{equation}
+
+Put $l_0=\ce{\log_b(H+1)}$. At coefficient $-Dl_0$ the floor is
+invariant. Iterating \eqref{eq:raise} up to any fixed coefficient
+gives $\log_b(R_a(H)+1)\le b^{O_{b,a}(l_0)}$. This crude bound
+can be improved twice. At a positive pivot $P$ the excess has
+coefficient at most $a+s(P)$, by subadditivity, so
+\begin{equation}\label{eq:pivot}
+ R_a(H)\le P+R_{a+s(P)}
+             \big(\max(1,H-P,G(P-1)+a-P)\big).
+\end{equation}
+Use $P=b^{l_0}$, then use the same rule at the new floor.
+The successive floors are $O_{b,a}(1+l_0)$ and
+$O_{b,a}(1+\log(1+l_0))$. At the latter floor the crude estimate
+gives a base-$b$ logarithm polynomial in $\log(2+l_0)$, hence
+$o(l_0)$. This proves $R_a(H)=O_{b,a}(H)$.
+
+Finally fix $j$ and round $H$ up to a multiple $P$ of $b^{l_0-j}$
+for $l_0>j$. We have $P-H\le b^{1-j}H$ and $s(P)\le D(j+1)$.
+The new floor is $O_{b,a}(l_0)$ so the linear estimate applies
+to the excess in \eqref{eq:pivot}. Divide by $H$ and let first
+$H$, then $j$, tend to infinity. This proves the lemma.
+The argument is the unit-stride case of \comp{AnyStride}, \S1.
+\end{proof}
+
+\subsection{A barrier four rows below the running clock}
+
+The following quantitative version of the pivot argument is used
+at every base $b\ge11$. Write
+\[
+      B_0=\min(b-2,\ce{b/2}+8),\qquad A=\fl{b/2}+3 .
+\]
+
+\begin{lemma}\label{lem:ceiling}
+For $b\ge11$ one has $R_{-A}(H)<3bH$ for $H\ge1$.
+If $B\ge B_0$, $k\ge6$, $K=Dk$, put
+\[
+ C_k=\begin{cases}
+ K,&6\le k\le11,\\
+ 2K+\max(4D,\fl{K/4}),& k\ge12 .
+ \end{cases}
+\]
+Then $R_{-D-B}(K)\le C_k$ and
+\begin{equation}\label{eq:recover}
+             C_k+3(s(v)+3)<3(K+B)\qquad(0\le v\le C_k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Call $v$ a ceiling of cost $a$ if $G(v)\le v+a$.
+If $Dp\le v+a+2$, then $b^p+v$ is a ceiling of cost $a+1$.
+Below the pivot use $G(b^p-1)\le b^p-1+Dp$, and above it use
+$s(b^p+y)\le1+s(y)$. The number $v=2b+D+2-A$ is a ceiling of
+cost $A-2$. Indeed $F(z)\le2b+D$ below $2b$, and for
+$2b\le z\le v$ the digit sum is at most $D+4-A\le A-2$.
+
+For $p=0$, $p=1$, $2\le p\le3$ and $4\le p<32$, respectively, use
+\[
+                   1,\quad v,\quad b^p+v,\quad b^p+b^3+v .
+\]
+These are ceilings of cost at most $A$ in $[b^p,3b^p)$, by
+$3D\le v+A$ and $31D<b^3$. This starts an induction for
+$R_{-A}(b^p)<3b^p$. For $p\ge32$ put $l=\fl{p/8}$. Since
+$8l+8\le b^{l-1}$, we have $Dp\le b^l$.
+The induction hypothesis gives $R_{-A}(Dp)<3b^l<b^{l+1}$.
+By \eqref{eq:raise},
+\[
+                   R_{1-A}(Dp)<b^{4(l+1)+4}\le b^p .
+\]
+Every crossing of $b^p$ enters with excess at most $Dp$.
+Apply \eqref{eq:pivot} to finish the induction, then round $H$
+up to a power.
+
+For $k\le b$ and $2k\le b+c+3$ one has
+$G(Dk)\le Dk+D+c$ for $c\ge0$. In the last row the digit sum is
+at most $D$. In all earlier rows use $y\le b(k-1)-1$ and
+$s(y)\le k-2+D$. Take $c=B\ge9$ for $6\le k\le11$.
+
+For larger $k$ let $b^p\le K<b^{p+1}$. Round $K$ up to the
+nearest multiple of $b^p$ if the multiplier is at most $\ce{b/2}$,
+and to $b^{p+1}$ otherwise. The result $Y$ satisfies
+$K\le Y\le2K$ and $s(Y)\le\ce{b/2}$. A fresh excess above $Y$
+is at most $D(p+1)$, and its coefficient is at most $-D$.
+For $p\le3$ use the ceiling $4D$ of cost $D$.
+For $p\ge4$ the first bound gives an excess below
+$3bD(p+1)\le b^p/4$, since $12(p+1)\le b^{p-2}$.
+This proves the asserted bound on the peak.
+
+For \eqref{eq:recover} use $s(v)\le2D$ for $6\le k\le11$.
+For $k\ge12$ put $m'=\fl{k/4}$. Since
+$3k\le12m'+9\le b^{m'-1}$ we have $C_k\le3K<b^{m'}$ and
+$4s(v)\le K$. Use $4D\le K/4+D$ and $3(B-3)>D$.
+\end{proof}
+
+\begin{lemma}[Four-row barrier]\label{lem:barrier}
+Let $b\ge11$, $h\ge6$, $1\le q<b$, $S=qb^h$ and $B\ge B_0$.
+Start from any nonnegative integer at clock $0,1$ or $2$.
+Under $x_{i+1}\ge F(x_i)+B-s(i)$ the first hit of $[S,\infty)$
+occurs by clock $S/b+1$ without an earlier negative output.
+\end{lemma}
+\begin{proof}
+Set $\delta=\max(0,b-B)$ and $\rho=4+\delta$. Initially
+\begin{equation}\label{eq:barrier}
+                       x_i+4b\ge bi+\rho .
+\end{equation}
+When $x_i<bi$ write $x_i=b(i-j)+z$, $1\le j\le4$, $0\le z<b$.
+By subadditivity,
+$x_{i+1}-b(i+1)\ge-bj+2z-\delta-j$.
+For $j=4$ use $z\ge\rho$, otherwise $b\ge2\delta+7$.
+Thus \eqref{eq:barrier} persists. It prevents a negative output
+from clock four onward, and $B\ge9$ suffices earlier.
+
+Suppose $x_i\ge bi$ but \eqref{eq:barrier} fails at the next clock.
+Then $\fl{x_i/b}>i$. At the highest place $k-1$ where these integers
+differ, let $T=p b^{k-1}$ be the first multiple of $b^{k-1}$ above
+$i$. Thus $b\nmid p$, $bT\le x_i$, $s(x_i)\ge s(p)$ and, with
+$u=T-i$,
+\[
+          s(i)=s(p)-1+D(k-1)-s(u-1).
+\]
+Consequently $x_{i+1}\ge bT+1+B-D(k-1)$.
+Comparison with the loss of \eqref{eq:barrier} gives $k\ge6$,
+$x_{i+1}<bT$ and $bT-1-x_{i+1}<K=Dk$. As $bT<S$, we have
+$k\le h$ and $T+b^{k-1}\le S/b$.
+
+Until the return to $bT$ use $v=bT-1-x$. At clock $T-u$, $u\ge1$,
+complementation gives $v'\le F(v)-D-B-s(u-1)$.
+Lemma~\ref{lem:ceiling} bounds $v$ through clock $T$.
+At $T+j$ for $0\le j\le2$ the inequality is
+$v'\le F(v)-K+1-B+j$. By \eqref{eq:recover} the decrease exceeds
+$C_k/3$ as long as the deficit remains nonnegative. Thus the return
+is by $T+3$. These inequalities hold by first crossing, since
+$C_k<b^k\le bT$. There is no negative output and the return restores
+\eqref{eq:barrier}, since $\rho\le b$.
+
+Resume at each restored point. If $S$ has not yet been reached,
+\eqref{eq:barrier} holds at $i=S/b$. Put $x_i=S-1-v$ with
+$0\le v<4b<b^2$. Then $s(x_i)=q-1+Dh-s(v)$ and $s(i)=q$.
+The gain is at least $Dh-2D+B-1>4b$, as required.
+\end{proof}
+
+\subsection{Excluding high slopes}
+
+\begin{lemma}\label{lem:highline}
+For $b\ge11$ every admitted line $(a,v)$ with $v\ge2$ satisfies
+$a>b^v/2$, even with no restriction on its phase.
+\end{lemma}
+\begin{proof}
+Let $B=b^v$, $z=(B-1)/B$ and $L=L_z$.
+Call a positive level $y$ good if
+\[
+                  s(x)\le s(y)+vD+(y-x)/b\qquad(0\le x<y).
+\]
+At a violation let $k$ be the highest differing place, with units
+numbered zero. Then $s(x)-s(y)\le Dk-1$ and $y\bmod b^k<y-x$,
+so $k>v$ and $y\bmod b^k<bD(k-v)$.
+In $[0,BP)$, $P=b^h$, give level $y$ weight $z^{s(y)}$,
+including zero as a good level. A fixed suffix of length $k$
+has mass fraction at most $L^{-k}$. Hence the bad fraction is
+at most
+\begin{equation}\label{eq:badmass}
+ \sum_{k>v} bD(k-v)L^{-k}
+ =\frac{bD}{L^{v+1}(1-1/L)^2}
+ \le \frac{bD}{(b-1/2)(b-3/2)^2}<\frac18 .
+\end{equation}
+Indeed $z^i\ge1-i/B$, so
+$L\ge b(1-D/(2B))>b-1/2$ and
+$L^v\ge B(1-vD/(2B))\ge111B/121$.
+Here $vD/B$ is at most $20/121$, attained at $v=2$, $b=11$.
+The last inequality of \eqref{eq:badmass} follows on expanding
+in $b-11$.
+
+Suppose $a\le\fl{B/2}$ and put $c=\fl{B/2}+vD$.
+For a positive jump of length $g$ at clock $t$, each newly passed
+good level $y$ has $s(y)-s(t)\ge k-c$, where
+$k=\ce{(1-1/b)g}$. The maximum of $jz^j$ over nonnegative
+integers $j$ is $Bz^B$ by comparison of consecutive terms.
+For $\delta=B-c\ge B/3$ we have
+\[
+ z^{-\delta}\ge1+\frac{\delta}{B-1}
+     +\frac{\delta(\delta-1)}{2(B-1)^2}\ge\frac{11}{8}.
+\]
+Use $\delta/(B-1)\ge1/3$ and $(\delta-1)/(B-1)\ge1/4$.
+The weight charged on the jump is therefore at most
+\[
+ z^{s(t)}g z^{k-c}
+ \le z^{s(t)}\frac{11}{10}Bz^\delta
+ \le z^{s(t)}\frac45B
+ \le z^{s(t)}\frac{874}{1000}L^v .
+\]
+A line of slope $B$ reaches $BP-o(P)$ by clock $P$ from an
+$o(P)$ entry, by truncating the approximating portions if needed.
+The omitted endpoint intervals have weight $o(L^{h+v})$ since each
+fits in an end cell of power length $o(P)$.
+The clocks have total mass at most $L^h$. The charge can therefore
+cover at most $874/1000$ of $L^{h+v}$, whereas the good fraction
+exceeds $7/8=875/1000$. This contradiction proves the lemma.
+\end{proof}
+
+The two explicit estimates in this appendix are also available as
+\formal{BarrierSpeed} and \formal{HighLine}. The first controls
+large positive coefficients even just after a carry. The second
+removes the need for a separate numerical test for each higher
+slope in \eqref{eq:envelope}.
+\section{Why a weighted gain forces a line}\label{app:mass}
+
+We prove Theorem~\ref{thm:mass}. The argument uses only the exact
+rule and the gain on one interval. In particular it avoids any
+assumption of differentiability of a limiting path. We first obtain
+a mass bound on each fixed mesh of the original discrete records.
+This will give both compactness and the subinterval needed for
+the extraction.
+
+\subsection{Two elementary growth bounds}
+
+For a segment of $n$ consecutive clocks allow
+$x'\le F(x)+c-s(t)$ on nonnegative states and restarts at height
+at most $H$. There is no phase restriction in the next lemma.
+
+\begin{lemma}\label{lem:growth}
+For every $\theta>0$ the peak $M$ of such a segment satisfies
+\begin{equation}\label{eq:soft}
+              M\le C_{b,\theta}(H+1+\exp(\theta c_+)n).
+\end{equation}
+There is also an integer $c_-<0$, depending only on $b$, such that
+for $c<c_-$ and $H\ge1$ the peak is at most $3bH$, independently
+of $n$.
+\end{lemma}
+\begin{proof}
+Take a small $\gamma>0$, weights $w(y)=e^{-\gamma s(y)}$,
+$L'=\sum_{i=0}^D e^{-\gamma i}$ and $\sigma=\log_b L'$.
+Choose $\gamma/\sigma<\theta$. An interval of $n\ge1$ integers has
+weight $O_{b,\gamma}(n^\sigma)$ by covering it with two aligned
+blocks of the least power length at least $n$.
+
+Call a positive level $y$ good if
+$s(x)\le s(y)+DK+(y-x)/2$ for every $0\le x<y$.
+At a violation the highest differing digit is at a place $k>K$,
+and $y\bmod b^k<2Dk$. By the suffix count of
+Lemma~\ref{lem:highline}, the bad weight fraction in any initial
+interval of power length is at most
+$\sum_{k>K}2Dk/(L')^k<1/4$ for $K$ sufficiently large.
+Choose $b^p\le M<b^{p+1}$, with $M\ge1$.
+If the weight through $H$ exceeds $(L')^p/4$, then $M=O(H+1)$.
+Otherwise at least half the weight below $b^p$ belongs to good
+levels above $H$. Each is crossed on the run attaining $M$.
+On a jump from $x$ through $y=x+j$, $j>0$,
+\[
+             w(y)\le w(t)e^{\gamma(DK+c)}e^{-\gamma j/2}.
+\]
+Sum first over $j$, then over the clocks. This gives
+$(L')^p\ll e^{\gamma c}n^\sigma$, proving \eqref{eq:soft}.
+This version of \comp{LinearComparison}, \S1, lets the exponent
+$\theta$ be as small as needed.
+
+For the second assertion assume $c\le0$ and induct on $H$.
+For large $H$ take $P=b^k$ the least power at least $2H$,
+$B=Dk+1$ and $L_0=b^{\ce{3\log_b B}}$.
+Then $3bB\le bH$ and $H+(L_0+1)Dk<P$.
+No trajectory can reach $P$ during the initial clocks $t<L_0$.
+In a later block $jL_0\le t<(j+1)L_0$, $j\ge1$, the excess over
+$P$ has upper coefficient $c+1-s(j)\le c$. A fresh crossing has
+excess at most $B$ by the digit bound below $P$.
+The induction hypothesis bounds the excess by $3bB$ within a
+block entered with excess at most $B$, or with no excess.
+
+In the last $3bB+2$ steps of a complete block the clock cost is
+at least $D\log_b L_0-D\log_b B-O_b(1)$ by complementation.
+This exceeds every digit sum up to $3bB$ for large $H$. Thus any
+inherited excess ends or decreases to at most $B$, and a fresh
+one also ends the block at most at $B$. This starts the next block.
+A path starting inside a block initially lies below $P$.
+The peak bound $P+3bB\le3bH$ follows. The finitely many small
+$H$ are covered by choosing $c_-$ so negative that
+$F(x)+c\le x$ up to their common cutoff. This proves the lemma.
+\end{proof}
+
+\subsection{Uniform control on fixed meshes}
+
+Write $V=V_z$, $L=L_z$, and $P=b^H$. On the integer grid let
+$R_H(t)$ be the clipped running maximum up to clock $t$, using
+the constant extensions in Theorem~\ref{thm:mass}.
+A cell of order $k$ consists of $b^k$ consecutive units starting
+at a multiple of $b^k$. Its mass, measured in units of $L^{-H}$,
+is $L^k z^{s(y)}$ if its left endpoint is $y$. This is just
+\eqref{eq:prefix} applied to the sum of the weights.
+
+Fix a time resolution $d$, write $h=H-d$ and $Q=b^h$, and take the
+clock cell from $iQ$ to $(i+1)Q$. Decompose the interval of output
+levels
+$[R_H(iQ),R_H((i+1)Q)]$ into maximal aligned cells of lengths
+$b^k\le Q$, with disjoint interiors. There are at most $2(b-1)$
+cells of each order $k<h$, because each parent must straddle
+one endpoint. For a cell with left endpoint $y$ put
+\begin{equation}\label{eq:costcell}
+        l=h-k,\qquad e'=s(y)-s(i),\qquad c=a+e'.
+\end{equation}
+Its mass divided by the input mass is $z^{e'}L^{-l}$.
+
+\begin{lemma}\label{lem:cap}
+There is a common upper bound for the mass ratio of a time cell,
+valid at each fixed $d$ for all sufficiently large $H$.
+Moreover, given any $\epsilon>0$, if the ratio exceeds $\epsilon$,
+one output cell contributes at least $\epsilon'>0$ to it and has
+$l$ and $|c|$ bounded. These constants depend only on $b,z,a,\epsilon$.
+The cutoff for $H$ may depend on $d$.
+\end{lemma}
+\begin{proof}
+To cross an output cell, take the portion ending at its right
+endpoint or above and starting at the last crossing of $y$ from
+below, or at the left time cut if already there. Its initial excess
+is at most $DH+|a|+1$, including entry from below on a single
+step. Indeed the initial record is at most $y$ and all actual inputs
+before the first hit are below $P$. Throughout the portion with
+nonnegative excess remove $iQ$ in time and $y$ in space.
+Subadditivity gives the upper inequality at coefficient $c$, even
+if the spatial excess later exceeds the cell length.
+
+When $l$ is bounded and $H$ sufficiently large, the required rise
+$b^{h-l}$ is larger than $3b(DH+|a|+1)$. Thus $c\ge c_-$ by
+Lemma~\ref{lem:growth}. For $l=0$ use also the portion attaining the
+last record of the clock cell, with its own last crossing of $y$.
+By \eqref{eq:soft} this last record is within
+$O_{b,\theta,a}(\exp(\theta c_+)Q)$ of $y$. Hence the number of
+full cells with a given $c$ is at most a constant times
+$\exp(\theta c_+)$. Choose $0<\theta<-\log z$. The sum of their
+mass ratios is bounded by a convergent series
+$\sum_{c\ge c_-}O(\exp(\theta c_+)z^{c-a})$.
+
+For smaller cells we have $e'\ge-Dd$. Choose $l_0(d)$ so large
+that $z^{-Dd}\le L^{l/2}$ for $l\ge l_0(d)$. These cells have
+ratio at most $L^{-l/2}$. For the finitely many smaller relative
+depths we may assume $c\ge c_-$ by increasing the cutoff on $H$
+at this $d$. Thus for all $l>0$ the sum at depth $l$ is bounded
+by
+\[
+                   2(b-1)\max(1,z^{c_--a})L^{-l/2} .
+\]
+This proves the common cap. Choose a depth cutoff independent of
+$d$ so the remaining tail costs less than $\epsilon/4$. For the
+retained depths ensure $c\ge c_-$ by increasing $H$ again.
+Discarding $c$ above a fixed threshold costs at most another
+$\epsilon/4$, by the convergent series for $l=0$ and the cell
+count at each positive $l$. The bounded number of remaining cells
+must include one with the stated contribution.
+\end{proof}
+
+Take the subsequence of strict gains in the theorem.
+A diagonal subsequence of the records divided by $P$ converges on
+all terminating clock fractions. The cap of Lemma~\ref{lem:cap} on
+each fixed mesh passes to these limits. Summing on a common
+refinement shows that the limit in mass coordinates is Lipschitz
+there, and so extends continuously. Call the limit in the original
+coordinates $f$. Monotonicity of the records and continuity of $f$
+give uniform convergence, by bracketing between the points of any
+sufficiently fine fixed mesh.
+
+The actual states on their domains have the same limit. For this
+step we use exactness. Until the first hit, the complementary state
+$P-1-x$ obeys the reverse rule at coefficient $-a$ and clock
+$P-1-t$. From a state attaining a previous maximum start the reverse
+bound with floor $\max(P-1-x,\ce{\sqrt P})$.
+Lemma~\ref{lem:reverse2} bounds every subsequent drop by $o(P)$,
+uniformly in that previous maximum. The final overshoot is $O_b(H+|a|)$.
+Thus actual states can be used wherever the limiting record is
+strictly increasing, away from a possible constant extension.
+
+\subsection{Extracting an interval of strict increase}
+
+On the given time interval $[u,v]$ let $\rho$ be the supremum of
+\[
+              \frac{V(f(t_2))-V(f(t_1))}{V(t_2)-V(t_1)}
+\]
+over all aligned cells $[t_1,t_2]\subseteq[u,v]$.
+By refinement and continuity the same upper bound holds on every
+subinterval. In particular $\infty>\rho\ge\lambda>0$.
+If $I=b^{-d}[i,i+1]$ and $t_I(s)=b^{-d}(i+s)$, define
+\[
+ W_I(s)=\frac{V(f(t_I(s)))-V(f(t_I(0)))}
+                 {V(t_I(1))-V(t_I(0))}.
+\]
+The function $\rho V-W_I$ is nondecreasing on $[0,1]$, because the
+mass fraction of the input between parameters $s,t$ is exactly
+$V(t)-V(s)$. It starts at zero and ends at $\rho-W_I(1)$.
+Choose cells $I_\nu$ with $W_{I_\nu}(1)\to\rho$.
+Then $W_{I_\nu}\to\rho V$ uniformly. Even a constant sequence of
+maximizing cells is allowed.
+
+For each such fixed cell take one sufficiently large original
+sample, increasing its order $H$ along the sequence. The normalized
+record gains on the cells still converge uniformly to $\rho V$.
+By Lemma~\ref{lem:cap} choose an output cell of positive relative
+mass bounded away from zero. On a subsequence its relative depth
+$l$ and coefficient $c=a+s(y)-s(i)$ are fixed. Choose each sample
+large enough that $Q=b^{H-d}\to\infty$ and the uniform error between
+records and states, divided by $Q$ in integer units, tends to zero.
+This is possible by first fixing the time cell and then increasing
+$H$.
+
+The lower and upper ends of the chosen output cell, measured in
+mass from the initial output and divided by the input mass, have
+subsequential limits separated by a positive distance.
+Take a closed interval $K\subset(0,1)$ of positive length whose
+image under $\rho V$ lies strictly between these limits.
+On $K$ and a small enlargement, the actual states are in the selected
+output cell for all sufficiently large samples. The entry and end
+of the actual trajectory cannot cut through this interval because
+the extensions are constant. Remove $iQ$ in time and $y$ in space.
+The digit separations are exact, the new coefficient is $c$, and the
+group is preserved since $G\mid Q$ eventually.
+
+Scale both translated coordinates by $Q$. In height the selected
+cell has width $b^{-l}$. The translation and scaling of digit mass
+give uniform convergence to a strictly increasing function $Y$ on
+$K$, with
+\begin{equation}\label{eq:rigid}
+    0<Y<b^{-l},\qquad V(Y(s))=d_0+\rho z^{a-c}V(s) .
+\end{equation}
+Indeed the mass of the portion of that spatial cell through height
+$Y$ in these coordinates, divided by the input mass, is
+$z^{c-a}L^{-l}V(b^lY)=z^{c-a}V(Y)$.
+The constant $d_0$ accounts for the left edge of the output cell.
+
+\subsection{Two terminating levels suffice}
+
+For a terminating fraction $y$ write $S(y)=s(b^k y)$ with any
+sufficiently large $k$. Let $g$ be the inverse of $Y$ in the
+interior of its range. If $y$ terminates, then
+\begin{equation}\label{eq:last}
+                  g(y)\ \text{terminates},\qquad
+                  c+S(y)-S(g(y))\ge c_- .
+\end{equation}
+To see this, fix a large $k$ with $b^k y$ integral. Start at
+$u_0=g(y)$ and stay for a short positive time in the same clock
+cell with prefix $\fl{b^k u_0}$. Stop before the height reaches the
+next spatial boundary. The strictly larger ending height is attained
+from an excess $o(Q)$ over $yQ$ after taking the last crossing if
+needed. Subtract these two prefixes. The new coefficient
+$c+S(y)-s(\fl{b^k u_0})$ must be at least $c_-$ by
+Lemma~\ref{lem:growth}, since the final excess is a positive
+fraction of $Q$ at this fixed $k$. The digit sums of successive
+truncations of $u_0$ are nondecreasing and bounded. They eventually
+stop increasing, proving \eqref{eq:last}.
+
+By \eqref{eq:last} we may choose a terminating $y$ minimizing
+$c+S(y)-S(g(y))$. Put $u_0=g(y)$.
+Take $n$ large enough that $y+b^{-n}$ lies in the same interior and
+the addition is past the last digit of $y$. The increment
+$w=g(y+b^{-n})-u_0$ is positive and terminating. By continuity make
+it small enough that $u_0+w$ has no carry into the digits of $u_0$.
+Minimality gives $0\le1-S(w)$, so $w=b^{-k}$ for some $k$.
+Using \eqref{eq:rigid} on these two aligned cells gives
+\begin{equation}\label{eq:massmatch}
+       z^{S(y)}L^{-n}=\rho z^{a-c}z^{S(u_0)}L^{-k}.
+\end{equation}
+At any common fraction $t\in[0,1]$ of their lengths both mass
+increments are multiplied by $V(t)$. Strict increase of $V$ now
+forces
+\[
+                 Y(u_0+b^{-k}t)=y+b^{-n}t\qquad(0\le t\le1).
+\]
+
+Remove the two new prefixes from the actual portions on each fixed
+interior subinterval of this line. Let the omitted end lengths tend
+to zero sufficiently slowly as the orders increase. The time and
+height orders are $\log_b Q-k$ and $\log_b Q-n$, the phase group
+is preserved, and the new coefficient is $c'=c+S(y)-S(u_0)$.
+Thus $(c',k-n)$ is admitted in the sense of Definition~\ref{def:line}.
+Equation~\eqref{eq:massmatch} says
+$\lambda\le\rho=z^{c'-a}L^{k-n}$, proving \eqref{eq:line}.
+\hfill$\square$
+
+The proof above uses compactness of real-valued records.
+The corresponding formal theorem \formal{BernoulliLines} uses
+finite meshes and rational mass inequalities throughout. On any
+fixed number of subsequent levels one descends to a subcell with
+nearly maximal ratio. The common cap bounds the number of increases
+of a fixed positive size. This is the finite replacement for choosing
+the sequence $I_\nu$ above.
+\section{Supporting proofs and verification record}\label{sec:audit}
+
+\subsection{How to read the supplement}
+
+The proof includes the mathematical notes and finite computations in
+\cite{supp}. The short names in the PDF link to the precise versions
+used here. In an offline copy they are file names with extension
+\texttt{.md} in the directories \texttt{all\_bases/notes/rivers}
+and \texttt{all\_bases/notes/comparison}, relative to
+\texttt{generalization}. The supplement preserves additional results
+and alternative arguments. The following are the entry points for
+the proof in this article.
+
+\begin{center}
+\small
+\begin{tabular}{@{}p{.285\linewidth}p{.67\linewidth}@{}}
+\toprule
+Input & Proofs and calculations\\
+\midrule
+Initial cases &
+\zeroarg, \cite{binary,power,finite,decimal} and the combined
+theorem through base ten.\\[3pt]
+Clock and entry &
+\river{EntranceChain}, \river{PhaseBridgeDelay},
+\river{WeightedBridge}, \river{CenteredCells}.
+Appendices~\ref{app:bridge}--\ref{app:mass} supply the merger,
+barrier and weighted estimates.\\[3pt]
+Before the hold &
+\river{BandRows}, \river{FastPlacement},
+\river{VariableHeights}, \comp{LastReset},
+\comp{LocalLaunches}, \comp{PowerLift}.\\[3pt]
+Obstruction &
+\river{BackwardPhases}, \river{CircularReturns},
+\comp{AdjacentFast} and \river{FixedBaseWindows}.\\[3pt]
+$11\le b\le256$ &
+\river{GeneratedCycles}, \river{SuffixEntrance},
+\river{FiniteEntrance}.\\[3pt]
+$257\le b<2^{18}$ &
+\river{RowBarriers}, \river{WordEntrance},
+\river{MatchedRows}, \river{MovingRows}.\\[3pt]
+Profile transfer &
+\comp{DigitProfile}, \comp{RoundedDescent},
+\river{ProfileEntrance}, \river{AutomaticWeight}.\\[3pt]
+$2^{18}\le b<2^{27}$ &
+\river{BandEntrance}, \comp{OrderedGrid},
+\river{MiddleDepth}, \comp{LongPeriods}, \comp{JointBand},
+\comp{BandScan}.\\[3pt]
+$b\ge2^{27}$ &
+\comp{DivisorEnvelope}, \comp{CosetEnergy},
+\river{CommonDepth}.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Finite calculations}
+
+The counts in Tables~\ref{tab:small}--\ref{tab:den} come from the
+computations recorded in the supplement. The following commands
+reproduce the proof calculations. They use Python 3.10 or later
+with assertions enabled and a C11 compiler. The examples specify
+four workers for the large scans. The number of workers is a
+resource choice. Run the first group in
+\texttt{generalization/all\_bases/notes/rivers}.
+\begin{verbatim}
+python -B verify_finite_entrance.py --jobs 4
+python -B verify_matched_rows.py --all-periods --grid --jobs 4
+python -B verify_common_depth.py
+\end{verbatim}
+In the adjacent \texttt{comparison} directory run
+\begin{verbatim}
+python -B verify_interval_band.py --grid --jobs 4
+python -B verify_divisor_envelope.py
+\end{verbatim}
+
+For a short independent check, run \texttt{python -B verify\_article.py}
+beside this paper. It verifies the examples on page one, regenerates
+the stable cycles through base 256 and recomputes the eliminations in
+\eqref{eq:prune} from the supplied sets. It also checks the reported
+subtotals. The optional flag \texttt{--inventory} recomputes the cycle
+counts in Table~\ref{tab:rows}, the denominator and orbit totals in
+Table~\ref{tab:den} and the split at $\rho=40$ using orders modulo
+prime powers. It does not generate the sets or replay the large
+comparison scans.
+
+The first driver above regenerates the two sets of inputs for
+Section~\ref{sec:finite}. The second generates each nonzero cycle
+and compares the inventory against \eqref{eq:count} with the zero
+cycle removed. The interval calculation partitions the denominators
+into 512 parts and includes the upper range with the fixed frequency
+checks. Replacing the full interval run by its upper-only option
+would omit the proof for $2^{18}\le b<2^{22}$. The two remaining
+scripts check scalar inequalities and two integrals at 280 grid
+locations each. Neither enumerates the infinite range of bases.
+
+The large computations evaluate sufficient inequalities with the
+integer and rational error allowances specified in the cited notes.
+For example, selection of a rational digit weight can use a search.
+The proof uses the inequalities at the selected rational value.
+Likewise, in the inverse test an incomplete search branch cannot
+certify exclusion. The proofs of the transfer from these finite
+inequalities to arbitrary orders are mathematical inputs separate
+from the truth of the individual inequalities. The record for the
+large scans depends on the implementations, including their integer
+range and rounding checks. It does not constitute a machine-checked
+equivalence between the mathematical descriptions and the C programs.
+
+\subsection{Scope of Lean verification}
+
+The project uses Lean 4.19.0 and the core library \cite{lean}.
+In the namespace \texttt{Classification} the theorems
+\href{\source/all_bases/lean/Classification/ThroughTen.lean}{\texttt{throughTen}}
+and \href{\source/all_bases/lean/Classification/Basin.lean}{\texttt{oddClass}}
+prove Supporting result~\ref{sup:small}. For the general argument
+we use the following results in the subordinate namespace
+\texttt{General}.
+\begin{itemize}
+\item \texttt{finite\_bridge} in \formal{BridgeCycle} proves
+Theorem~\ref{thm:bridge}, including the progression of possible
+orders, the step counts and the common value.
+\item \texttt{bernoulli\_lines} in \formal{BernoulliLines} gives
+the first-passage implication of Theorem~\ref{thm:mass} at rational
+weights. \formal{HighLine} and \formal{BarrierSpeed} include the
+respective explicit slope and passage bounds.
+\item \formal{ObstructionData}, \formal{RequestsCounts} and
+\formal{MassData} check the 1,142 rows, the 13,017 time requests
+and their 4,398 distinct inequalities. There are 702 additional
+distinct support tests, used by 742 rows.
+\item \texttt{Physical.Inputs.meet\_iff} in
+\formal{EntranceCriterion} is conditional. Its hypotheses include
+the coefficient bounds and actual entrance properties for the rows.
+\formal{DelayReach} supplies the required existence of a late hold
+assuming common early exit and the specified width bounds.
+\end{itemize}
+
+The script \texttt{check-general.ps1} verifies that the 453 selected
+declarations use no axioms outside \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. We audit the native calculations separately. The next table
+reports two bounds for the same 1,142 rows of Table~\ref{tab:small}.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Bound & Rows covered & Groups covered & Rows outstanding\\
+\midrule
+Peak at the lower coefficient & 1,142 & 3,896 & 0\\
+Coefficient of slope $b$ & 1,097 & 3,774 & 45\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the peak bound the 60 arithmetic batches in
+\texttt{Classification.Native.PeakData} supply the Boolean premise
+of \formal{PeakBatch}. For the speed bound 59 rows are checked by
+kernel reduction and 1,038 additional rows use
+\texttt{Classification.Native.OrderedData}. The latter and the full
+peak calculation use \texttt{native\_decide}. In this Lean version
+the reported extra axiom is \texttt{Lean.ofReduceBool}. They
+therefore rely on evaluation by the compiled implementation of Lean \cite{trust}.
+The mathematical reductions can be inspected without importing
+the native modules.
+
+For a targeted audit in PowerShell, from
+\texttt{generalization/all\_bases/lean}, use
+\begin{verbatim}
+./check-general.ps1 -Threads 2
+./check-ordered.ps1 -Threads 2
+./check-peaks.ps1 -Resume -Jobs 4 -ReserveGiB 8
+\end{verbatim}
+The last command checks the saved batch results against the inputs
+or computes missing batches. It requires Python, \texttt{uv} and the project toolchain. The full project and these targeted audits are distinct.
+
+The remaining speed rows comprise 122 groups in bases 11 through 66.
+Further work is required to verify the unit-speed bounds, the relation
+between actual failures and the tables, and the last-block entrance
+arguments. The higher-base estimates and scans have no complete
+Lean formalization. In particular the tables above are not a Lean
+proof of the main theorem.
+
+\section*{Data, authorship and reuse}
+\addcontentsline{toc}{section}{Data, authorship and reuse}
+
+\noindent The mathematical supplement and implementations are
+available at the fixed revision in \cite{supp}. This manuscript
+and its \LaTeX\ source are licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+The accompanying code is released under the
+\href{\source/all_bases/companion/LICENSE}{MIT License}.
+
+\medskip
+\noindent\textbf{AI assistance.}
+OpenAI's Codex was used extensively in developing the mathematical
+arguments, writing and running verification programs, formalizing
+parts of the proof in Lean and preparing this manuscript.
+Anthropic's Claude and Google's Gemini were also used in the Lean
+formalization. The scope of the machine checks is specified above.
+{\raggedright\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3.5pt plus .5pt}
+\addcontentsline{toc}{section}{References}
+
+\bibitem{bio}
+British Informatics Olympiad,
+\href{https://www.olympiad.org.uk/papers/1999/bio/bio99ex.pdf}
+{\emph{Digital rivers}}, Round One, Question~1 (1999).
+
+\bibitem{mo}
+butter-imbiber, \href{https://mathoverflow.net/questions/385747/convergence-of-rivers-of-numbers}
+{\emph{Convergence of rivers of numbers}}, MathOverflow question
+385747 (2021). See the author's two comments on the general base
+criterion dated 7 March 2021.
+
+\bibitem{oeis}
+OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer
+Sequences}, entries
+\href{https://oeis.org/A096303}{A096303},
+\href{https://oeis.org/A230107}{A230107} and
+\href{https://oeis.org/A230299}{A230299}.
+
+\bibitem{junction}
+M.~A. Alekseyev and N.~J.~A. Sloane, On Kaprekar's junction numbers,
+\emph{Journal of Combinatorics and Number Theory} \textbf{12}
+(2022), no.~3, 115--155.
+\href{https://arxiv.org/abs/2112.14365v2}{arXiv:2112.14365v2}.
+
+\bibitem{wong}
+W. Wong, \href{https://mathoverflow.net/questions/385747/convergence-of-rivers-of-numbers}
+{Answer to \emph{Convergence of rivers of numbers}}, MathOverflow,
+29 October 2026. See the discussion of constriction points.
+
+\bibitem{alek}
+M. Alekseyev, \href{https://mathoverflow.net/questions/385747/convergence-of-rivers-of-numbers}
+{Answer to \emph{Convergence of rivers of numbers}}, MathOverflow,
+30 October 2026, with addendum.
+
+\bibitem{binary}
+W. Cho, \emph{Coalescence of binary digital rivers}, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25450294}{doi:10.5281/zenodo.25450294}.
+
+\bibitem{power}
+W. Cho, \emph{Digital rivers one above a power of two}, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25529970}{doi:10.5281/zenodo.25529970}.
+
+\bibitem{finite}
+W. Cho, \emph{Digital rivers in bases four, six, seven and eight},
+Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25530759}{doi:10.5281/zenodo.25530759}.
+
+\bibitem{decimal}
+W. Cho, \emph{Exactly three digital rivers in base ten}, Zenodo (2026).
+\href{https://doi.org/10.5281/zenodo.25549638}{doi:10.5281/zenodo.25549638}.
+
+\bibitem{supp}
+W. Cho, \emph{Generalized digital rivers}, mathematical supplement,
+finite verification programs and Lean sources (2026).
+\href{\source/PROOF_INDEX.md}{Proof index} and
+\href{\repo/tree/\rev}{repository snapshot}, revision
+\href{\repo/commit/\rev}{\texttt{\rev}}.
+
+\bibitem{lean}
+L. de Moura and S. Ullrich, The Lean 4 theorem prover and
+programming language, in \emph{Automated Deduction, CADE 28},
+Lecture Notes in Computer Science \textbf{12699},
+Springer (2021), 625--635.
+\href{https://doi.org/10.1007/978-3-030-79876-5_37}
+{doi:10.1007/978-3-030-79876-5\_37}.
+
+\bibitem{trust}
+The Lean Developers,
+\href{https://lean-lang.org/doc/reference/latest/ValidatingProofs/}
+{\emph{Validating a Lean proof}}, The Lean Language Reference,
+including the historical notes on native evaluation.
+
+\end{thebibliography}
+}
+\end{document}

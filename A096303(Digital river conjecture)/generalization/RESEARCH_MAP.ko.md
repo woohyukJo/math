@@ -1,5 +1,9 @@
 # 일반 디지털 강 연구 지도
 
+**[전 진법 영문 논문](all_bases/papers/MeetingInEveryBase/MeetingInEveryBase.pdf)** · [원본](all_bases/papers/MeetingInEveryBase/MeetingInEveryBase.tex) · [검산](all_bases/papers/MeetingInEveryBase/verify_article.py) · [Lean 인계](all_bases/lean/handoff/README.md)
+
+첫 쪽에 명제와 합류 원리를 요약했다. 2~6절은 자릿수와 시계를 통해 실제 궤도를 유한 목록에 넣고 합치는 공통 논증이다. 7~9절은 진법별로 필요한 추정을 공급하고 10절은 합류류 개수와 밀도를 계산한다. 부록 A~C는 유한 목록 합류, 역방향 상계와 빠른 통과, 가중치와 직선의 연결을 증명한다. 부록 D에서 보조 논증의 출처와 유한 검사의 신뢰 범위를 확인할 수 있다.
+
 **[모든 정수 진법에서 합류의 필요충분조건을 얻었다.](all_bases/notes/rivers/AllBases.md)** $m$을 $b-1$의 홀수 부분이라 하면 $x+e$와 $y+e$가 법 $m$에서 같은 두 배 순환에 속할 때, 그리고 그때에만 두 궤도가 합류한다. 시작값과 고정된 음이 아닌 정수 $e$의 크기에는 제한이 없다. 두 궤도는 서로 다른 횟수만큼 진행해도 된다. 유한 검증을 포함한 손증명 후보이며, [유한 목록을 한 점으로 합치는 정리](all_bases/lean/Classification/General/BridgeCycle.lean)는 일반 진법에서 Lean 형식화를 마쳤다. 실제 궤도가 그 목록에 도달한다는 일반 증명은 진행 중이다.
 
 2진법부터 10진법까지는 모든 고정 이동량에서 합류 판정을 Lean으로 증명했다. 그 위의 비영 순환에는 [하나의 합류 논증](all_bases/notes/rivers/EntranceChain.md)을 쓴다. 마지막 합류 지점부터 거꾸로 읽으면, 그 지점을 피하는 경로에서는 시작 구간을 제외한 각 비교 구간에서 시계를 한 번만 반복할 수 있다. 따라서 반복 직전의 위상 묶음은 두 배 순서로 연속해서 나타난다. 반복 뒤의 묶음에서 출구를 확인하거나 반복 직전 묶음의 빠른 비교를 이용해 이 연속열을 배제한다.
