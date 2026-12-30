@@ -76,6 +76,7 @@ def long_periods():
     assert FAST==19900
     # Transfer and two hits valid at this base, with d=0.
     r = profile()
+    assert radius(4)==Q(".000370")
     transfer()
     assert r==Q(".000322") and Q(".0163")>3*r+Q(52,B)
     assert Q(".082")+1-Q(".118")<1

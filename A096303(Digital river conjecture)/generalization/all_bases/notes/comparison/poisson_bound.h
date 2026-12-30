@@ -192,8 +192,54 @@ static PoBounds po_aggregate(PoClasses *o,PoMatrix *mat){
 
 static V po_min(V a,V b){return a<b?a:b;}
 
-/* All outer bounds in millionths. A return of zero simply leaves the pair
- * to the original ordered phase test. */
+
+/* SignedClockShifts. A shift with j whole clocks costs only the last
+ * partial clock in the argument. The displacement charge includes j. */
+static int po_match_trial(U b,U ell,V price0,V fast){
+    /* centered j = -n,...,n have the same cyclic gaps as 0,...,2n */
+    const V Q=PO_PRICE;
+    V ip=po_div(ell,b);
+    U positions[129]={0};
+    for(U k=0;k<=128;k++){
+        U x=k*b%ell, i=k;
+        while(i>0&&positions[i-1]>x){positions[i]=positions[i-1];i--;}
+        positions[i]=x;
+        if(k&1)continue;
+        U n=k/2;
+        V largest=ell-positions[k];
+        for(i=1;i<=k;i++)
+            if(largest<positions[i]-positions[i-1])largest=positions[i]-positions[i-1];
+        V p2=up((largest+40)*Q,2*b);
+        if(price0>46000+p2)p2=price0-46000;
+        if(p2>17000)continue;
+        V ec=price0>p2?price0-p2:0;
+        V C=1500000+po_mul(250000+4*price0,n*Q+ip);
+        if(n==0)C=Q+ip+up(22*Q,b);
+        if(C<1160000)C=1160000;
+        V D=224*Q+15*C;
+        V m=ec<=18000?3:4,rc=m==3?322:370;
+        /* Balance the reflected window and its rate. */
+        V h=po_root(up((m+1)*1862*C*1000,b));
+        if(h*b<4*1500*Q)h=up(6000*Q,b);
+        V rate=up(up(1862*C*Q,1000*h)+2*D,b);
+        V rho=m*rate,gap=rate+up(3*D+21*Q,b);
+        if(rho>16000||gap>6000)continue;
+        V eta=p2+h+up(b*(rho+gap),b-1)+up(2*Q,b);
+        if(eta>20500)continue;
+        V width=rc+2*eta+up(1500*Q,b);
+        V price=up(96300*Q,b);
+        if(width<price)width=price;
+        V G=516300-fast-ec-3*rc-eta-up(120*Q,b);
+        if(20*(width+3600)>963000)continue;
+        V logn=po_log(963000+(V)b*width,963000);
+        if(G*963000>width*logn)return 1;
+    }
+    return 0;
+}
+
+/* Outer bounds in millionths. A positive return selects the direct
+ * comparison (1) or signed clock shifts (2). Zero leaves the pair
+ * to the ordered phase test. */
 static int po_accept(Mod M,U b,U d){
     ck(b>=PO_BASE&&b<2*PO_BASE && d>=1&&d<=3 && b==M.m*d+1);
     ck(M.ell*56>b);
@@ -227,7 +273,7 @@ static int po_accept(Mod M,U b,U d){
     V radius=up(Q,6*R);
     V smoother=up(radius,3)+po_mul(5100000,po_mul(radius,radius));
     V eta2=delta+po_mul(5100000,radius)+smoother+up(25*Q,b);
-    if(eta2>17000 || 2*delta+smoother+up(13*Q,b)>35000)return 0;
+    if(eta2>62000)return 0;
 
     /* Fast coefficient by the fixed radius in PrimitiveReward. */
     V gap=up(507ull*PO_BASE,d*b);
@@ -237,14 +283,17 @@ static int po_accept(Mod M,U b,U d){
     V fast=5000+gap+po_mul(2010000,X)+7+up(mean,R);
     if(fast>80000)return 0;
     /* The same affine return, followed by the two weight tests. */
+    if(eta2>17000 || 2*delta+smoother+up(13*Q,b)>35000)goto match;
     V eta=eta2+up(5500000,R)+up(2600*Q,b);
-    if(eta>20500)return 0;
+    if(eta>20500)goto match;
     V width=322+2*eta+up(1500*Q,b);
     V price=up(96300*Q,b);
     if(width<price)width=price;
     V G=516300-fast-3*322-eta-up(120*Q,b);
-    if(20*(width+3600)>963000)return 0;
+    if(20*(width+3600)>963000)goto match;
     V logn=po_log(963000+(V)b*width,963000);
-    return G*963000>width*logn;
+    if(G*963000>width*logn)return 1;
+match:
+    return 2*po_match_trial(b,M.ell,eta2,fast);
 }
 #endif

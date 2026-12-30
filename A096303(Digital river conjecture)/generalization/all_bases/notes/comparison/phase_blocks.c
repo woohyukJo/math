@@ -86,8 +86,8 @@ static void scan(U lo,U hi,U mode){
     Row info[4]={0};
     for(U f=1;f<4;f++){
         Row *r=info+f;
-        U skipped=0,cycles=0,reps=0;
-        V phases=0;
+        U skipped=0,cycles=0,reps=0,matched=0;
+        V phases=0,matched_phases=0;
         for(U m=((lo+f-2)/f)|1;m<=(hi-2)/f;m+=2){
             U b=f*m+1;
             ck(lo<=b&&b<hi);
@@ -100,7 +100,9 @@ static void scan(U lo,U hi,U mode){
             r->n++;r->orbits+=t;
             ck(!reflect || !(t&1));
             U reps_here=t/(1+reflect);
-            if(mode && po_accept(md,b,f)){
+            int method=mode?po_accept(md,b,f):0;
+            if(method){
+                if(method==2){matched++;matched_phases+=(V)md.ell*reps_here;}
                 skipped++;cycles+=t;reps+=reps_here;
                 phases+=(V)md.ell*reps_here;
                 continue;
@@ -138,7 +140,7 @@ static void scan(U lo,U hi,U mode){
         printf("%u %u %u %u %llu",f,r->n,r->orbits,r->seen,r->vol);
         printf(" %u",r->next);
         printf(" %u %u %u",r->maxfee,r->maxend,r->maxfast);
-        if(mode)printf(" %u %u %u %llu",skipped,cycles,reps,phases);
+        if(mode)printf(" %u %u %u %llu %u %llu",skipped,cycles,reps,phases,matched,matched_phases);
         printf("\n");
     }
 }

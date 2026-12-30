@@ -156,8 +156,9 @@ def read_primary(raw,i):
         else:
             f,n,t,r,vol,count,fee,end,fast,*saved = map(int,s.split())
             if not saved:
-                saved = [0]*4
-            skipped, cycles, reps, phases = saved
+                saved = [0]*6
+            skipped, cycles, reps, phases, matched, by_shift = saved
+            assert 0<=matched<=skipped and 0<=by_shift<=phases
             assert 0<=skipped<=reps<=cycles<=2*reps and phases>=reps
             r+=reps
             vol+=phases
@@ -171,20 +172,22 @@ def read_primary(raw,i):
 
 def finish(results, paths, mode=0):
     cases = []
-    total=[0]*4
+    total=[0]*6
     for i,expected in enumerate(PARTS):
         row = tuple(sum(rows[i][j] for rows,_ in results) for j in range(5))
         print("cofactor",i+1,"pairs, cycles, representatives, phases, refinements",row,flush=True)
         assert row[:4]==expected[:4] and row[4]<=expected[4]
-        saved = [sum(rows[i][j] for rows,_ in results) for j in range(5,9)]
+        saved = [sum(rows[i][j] for rows,_ in results) for j in range(5,11)]
         if mode:
-            print("  by analytic bounds", *saved, flush=True)
+            print("  by bounds, then shift subset", *saved, flush=True)
         total=[x+y for x,y in zip(total,saved)]
         if not mode:
             assert row==expected
     if mode:
-        assert total[0]==1178924 and total[3]==3739092128708
-        print("Handled analytically", *total, flush=True)
+        assert total[0]==1941654 and total[3]==5480898634766
+        assert total[4:]==[762730,1741806506058]
+        print("Handled by frequency bounds", *total[:4], flush=True)
+        print("Of these by signed shifts (pairs and visits)", *total[4:], flush=True)
         print("Remaining input to phase scan",
               *[sum(line[j] for line in PARTS)-total[j] for j in range(4)], flush=True)
     if mode==2:

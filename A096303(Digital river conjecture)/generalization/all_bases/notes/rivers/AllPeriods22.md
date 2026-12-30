@@ -52,7 +52,7 @@ The last two rows use [HarmonicEntrance](HarmonicEntrance.md) as in ReducedDenom
 
 ## 2. Long periods, $P<56$
 
-Take $G_1=R(1/2-z)$ and $|A|\le3.07$. Apply [OrbitAverages](../comparison/OrbitAverages.md) to each denominator. When the test there succeeds it supplies (1)–(2) using the return estimates of this section and its own displacement and speed bounds. For the remaining denominators use [CyclicBlocks, (7)](../comparison/CyclicBlocks.md) with allowance $1.004$, $\eta_2=.01522$ and $g_*/b>.48$ by BlockGrid. Both arguments use the same affine field on every rotation of the label.
+Take $G_1=R(1/2-z)$ and $|A|\le3.07$. Apply [OrbitAverages](../comparison/OrbitAverages.md) to each denominator. When the test there succeeds it supplies (1)–(2) using the return estimates of this section and its own displacement and speed bounds. When that test is insufficient, [SignedClockShifts](SignedClockShifts.md) also uses the same estimates to locate a simultaneous velocity between two translates of $G_1$. For the remaining denominators use [CyclicBlocks, (7)](../comparison/CyclicBlocks.md) with allowance $1.004$, $\eta_2=.01522$ and $g_*/b>.48$ by BlockGrid. In each case the velocity is common to every rotation on the label.
 
 For the first two sign intervals use Section 2 of [OuterPeriods](OuterPeriods.md) with uniform error zero. In particular
 $$

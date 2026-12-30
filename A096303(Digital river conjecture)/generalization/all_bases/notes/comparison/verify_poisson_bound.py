@@ -10,7 +10,61 @@ H = Q("3.57")
 PI, HI = Q("3.14159"), Q("3.14160")
 
 
+def signed_shifts():
+    # Enlarging the slope from 3.57 to 3.75 in the Poisson density.
+    u=Q(".18")/Q("1.5")
+    assert 1+u+u*u < Q("1.07")**2
+    assert Q("3.75")/Q("3.57") < Q("1.07")
+    assert Q("5.4")/Q("5.1") < Q("1.07")
+    limit=Q(".062")
+    h=Q(1,6*2048)
+    smoother=h/3+Q("5.4")*h*h
+    assert Q("1.07")*limit < Q(".067")
+    assert Q("3.181")+Q(".067") < Q("3.25")
+    assert Q("4.75")+Q(".067")+Q(".5")+Q(8,B) < Q("5.4")
+    assert 2*Q(".067")+smoother+Q(13,B)<Q(".16")
+    # Tangent to the logarithmic mean at 1/14.
+    lo,hi=log_bounds(Q(15))
+    assert 1/lo-Q(14,15)/hi**2 < Q(".25")
+    assert Q("2.14")*Q(196,15)/lo**2 < 4
+    for z in (Q(0),limit):
+        k=Q(".25")+4*z
+        a=Q("2.14")*z
+        val=1+3*a-k*(1+log_bounds((1+a)/k)[0])
+        assert val+2*smoother+Q(48,B) < Q(".5")
+    # Radii of the affine rotation and location of its replacement.
+    lo=Q(".581")-log_bounds(Q("1.581"))[1]
+    hi=Q(".582")-log_bounds(Q("1.582"))[0]
+    l=1+1/Q(".582")
+    def radius(n):
+        return max(1/(l**n-1),(1-lo)/(Q("1.581")*l**(n-1)-1))
+    eg=Q(".067")
+    for k,ec in [(3,Q(".018")),(4,Q(".046"))]:
+        assert radius(k)<Q(".1") and radius(k)+radius(2*k)+2*ec < lo
+        assert Q(".5")-2*eg>Q(1,k)
+        assert (hi+2*ec)*(1+2*eg)/4 < Q(".066")
+    p=Q(".031408")+Q(".046")
+    assert p<Q(".078") and Q(".5")+p+eg<Q(".85")
+    assert Q(".0163")-Q(".046")-3*Q(".000370")-Q(52,B)>Q("-.031")
+    assert Q("3.078")+Q(".016")+Q(3,B)<Q("3.18")
+    assert Q("3.078")+Q(".5")+eg < Q("3.65")
+    assert Q("3.65")*B/(B-1)<Q("3.72")
+    assert Q("3.72")*3000/(2*2997) < Q("1.862")
+    assert p+Q(".0205")+Q(20,B)<Q(".18")
+    assert 128*(2*B-1)<2**31 and 1862*34*10**12<2**56
+    # The circular gaps are unchanged by centering the whole clocks.
+    for b in range(3,50):
+        for ell in range(2,b):
+            for n in (0,1,2,5):
+                pts=sorted((j*b)%ell for j in range(2*n+1))
+                gap=max(y-x for x,y in zip(pts,pts[1:]+[ell]))
+                shifts={(i*b+j)%ell for i in range(-n,n+1) for j in range(gap)}
+                assert len(shifts)==ell
+    print("End displacements, signed shifts, drop and transfer bounds passed.",flush=True)
+
+
 def check():
+    signed_shifts()
     reward()
     assert SIGMA == Q(150, 100) and H == Q(357, 100)
     assert Q("1.011")/PI < Q(29, 90)

@@ -8,6 +8,8 @@ In [bases 257 through 262,143](all_bases/notes/rivers/MovingRows.md) the same pr
 
 For $b\ge2^{32}$ the [same analytic argument](all_bases/notes/rivers/LogarithmicDepth.md) works without a radix table. A [mean-square estimate](all_bases/notes/comparison/PrimitiveAverage.md) and [one shift of the sawtooth bounds](all_bases/notes/comparison/OneMeshAverage.md) control moving phase averages on long cycles. Short cycles use a symmetric shift over one period. The [integer comparison](all_bases/notes/rivers/ProfileEntrance.md) keeps $O(\log\log b)$ digits.
 
+In $2^{22}\le b<2^{23}$, a [Poisson integral](all_bases/notes/comparison/OrbitAverages.md) and [clock shifts in both directions](all_bases/notes/rivers/SignedClockShifts.md) allow the [long-period calculation](all_bases/notes/comparison/BlockGrid.md) to omit 90.33 percent of its original first-pass phase visits.
+
 For [bases 128 through 256](all_bases/notes/rivers/SuffixEntrance.md) one test covers all 742 nonzero cycles. It keeps only the strings of groups still possible on a path missing the final list. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base.
 
 For [bases 11 through 127](all_bases/notes/rivers/SmallBases.md), the [generator](all_bases/notes/rivers/verify_generated_cycles.py) derives all 400 nonzero cycles and the bounds for their 1,278 phase groups. [One interior cell](all_bases/notes/rivers/GeneratedCycles.md) handles every intermediate clock digit. A [loss on one phase](all_bases/notes/rivers/SinglePhaseLoss.md) excludes a unit line on the whole group.
