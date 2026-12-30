@@ -2,6 +2,8 @@
 
 **Status.** Hand proof candidate with integer and rational checks. One criterion covers all 742 nonzero cycles in bases 128 through 256. The gain comes from retaining the order of the groups and testing an upper bound on each group only where the group can occur. Each time exclusion uses a single weight. The [checker](verify_suffix_entrance.py) derives the seven additional group floors from the inequalities.
 
+[FiniteEntrance](FiniteEntrance.md) uses these data in one test from 11 through 256. Keeping the full sets of coefficients reduces the 1,574 tests on possible strings here to 1,542 and removes the need to check a closing edge.
+
 **Theorem.** For $128\le b\le256$, let $m$ be the odd part of $b-1$ and put $T_e(x)=x+s_b(x)+e$ with $e$ a fixed nonnegative integer. For every $x,y\ge0$ with $x+e,y+e>0$,
 $$
       (\exists i,j\ge0)\ T_e^i(x)=T_e^j(y)

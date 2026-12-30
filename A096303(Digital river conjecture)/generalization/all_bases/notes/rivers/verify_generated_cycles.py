@@ -260,7 +260,7 @@ def sufficient(b, x, data, g):
     return all(direct(*test) for test in checks)
 
 
-def time_bounds(exe, jobs, table, data, prices):
+def speed_bounds(exe, jobs, table, data, prices):
     tasks = []
     for (b, x), (n, G) in table.items():
         if b <= 22:
@@ -278,37 +278,35 @@ def time_bounds(exe, jobs, table, data, prices):
         additional[b, x, mode] = max(
             g for g in range(1, b+1)
             if (1-err)*value*r**(g-1) > UNIT*length**(k-1))
-    counts, orders = Counter(), Counter()
+    results = {}
     for (b, x), (C, low, exact, widths) in data.items():
         candidates = prices.get((b, x), (1, 0, 0))
         g = max(candidates[0], additional.get((b, x, 0), 1))
         speeds = [max(g, additional.get((b, x, 2+i), 1)) for i in range(len(low))]
         if 3 in widths:
             assert supports_gap(b, min(speeds)-C)
-        J, level = chain(b, x, C, low, exact, speeds, widths)
+        results[b, x] = (C, low, exact, speeds, widths)
+    print("Additional speed graphs", len(tasks), flush=True)
+    return results
+
+
+def time_bounds(data):
+    counts, orders = Counter(), Counter()
+    for (b, x), row in data.items():
+        J, level = chain(b, x, *row)
         counts[J] += 1
         orders[level] += 1
-    print("Additional speed graphs", len(tasks), flush=True)
     print("First blocks", sorted(counts.items()), flush=True)
     print("Mass mesh orders (1 for scalar)", sorted(orders.items()), flush=True)
 
 
-def main():
-    if not __debug__:
-        raise RuntimeError("Enable assertions.")
-    cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--jobs", type=int, default=min(12, os.cpu_count() or 1))
-    cli.add_argument("--lo", type=int, default=11)
-    cli.add_argument("--hi", type=int, default=127)
-    args = cli.parse_args()
-    jobs = args.jobs
-    if jobs < 1 or not 11 <= args.lo <= args.hi <= 127:
-        cli.error("Use a positive worker count and a range in 11 through 127.")
-    table = inventory(args.lo, args.hi)
-    print("Range, cycles, groups", args.lo, args.hi, len(table),
+def generate(lo, hi, jobs):
+    assert 11 <= lo <= hi <= 127 and jobs > 0
+    table = inventory(lo, hi)
+    print("Range, cycles, groups", lo, hi, len(table),
           sum(x[1] for x in table.values()), flush=True)
     if not table:
-        return
+        return {}
 
     sources = dict(graph="block_potentials.c", order="verify_ordered_charge.c",
                    word="../rivers/orbit_words.c", upper="../rivers/group_floors.c",
@@ -325,8 +323,23 @@ def main():
         losses = loss_tests(exes["loss"], table, jobs, floors, words, prices)
         data, tests = classify(table, floors, words, losses)
         check_centers(exes, jobs, tests, reverse)
-        time_bounds(exes["graph"], jobs, table, data, prices)
-        print("All generated cycles in the requested range passed.", flush=True)
+        return speed_bounds(exes["graph"], jobs, table, data, prices)
+
+
+def main():
+    if not __debug__:
+        raise RuntimeError("Enable assertions.")
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--jobs", type=int, default=min(12, os.cpu_count() or 1))
+    cli.add_argument("--lo", type=int, default=11)
+    cli.add_argument("--hi", type=int, default=127)
+    args = cli.parse_args()
+    jobs = args.jobs
+    if jobs < 1 or not 11 <= args.lo <= args.hi <= 127:
+        cli.error("Use a positive worker count and a range in 11 through 127.")
+    data = generate(args.lo, args.hi, jobs)
+    time_bounds(data)
+    print("All generated cycles in the requested range passed.", flush=True)
 
 
 if __name__ == "__main__":

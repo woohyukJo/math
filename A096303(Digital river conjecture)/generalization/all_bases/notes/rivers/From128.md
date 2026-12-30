@@ -30,7 +30,7 @@ The input consists of a common early exit, bounds for peak growth and speed, and
 
 | Range | Comparison estimates |
 |---|---|
-| $128\le b\le256$ | [SuffixEntrance](SuffixEntrance.md) tests 742 nonzero cycles. Only groups that can begin the remaining string need the corresponding time exclusion. The comparison uses one weight per test. |
+| $128\le b\le256$ | [FiniteEntrance](FiniteEntrance.md) treats these 742 cycles together with all 400 cycles from 11 through 127. The fast-passage estimates use [SuffixEntrance](SuffixEntrance.md). |
 | $257\le b<2^{18}$ | [MovingRows](MovingRows.md) treats all 19,550,118 nonzero cycles with the same tests for every period. The comparison can use a continuous profile or two discrete words. The [width formula](AutomaticWeight.md) computes the admissible weight from two affine bounds. |
 | $b\ge2^{18}$ | [BandEntrance](BandEntrance.md) covers $2^{18}\le b<2^{22}$ by one comparison calculation, using the 17 endpoint bounds of [MiddleDepth](MiddleDepth.md) when $b\ge2^{21}$ and $\ell\le b/48$. For $2^{22}\le b<2^{27}$ use [MiddleDepth](MiddleDepth.md) with [LongPeriods](../comparison/LongPeriods.md) at the same clock $b^4$. From $2^{27}$, [CommonDepth](CommonDepth.md) gives a single analytic choice of depth for all larger bases. |
 
@@ -41,7 +41,7 @@ The ranges are consecutive. They give coalescence on the prescribed cycle for ar
 Run the following in this directory with assertions enabled, Python 3.10 or later and a C11 compiler.
 
 ```text
-python -B verify_suffix_entrance.py
+python -B verify_finite_entrance.py --jobs 11
 python -B verify_matched_rows.py --all-periods --grid --jobs 12
 python -B ../comparison/verify_interval_band.py --grid --jobs 11
 ```

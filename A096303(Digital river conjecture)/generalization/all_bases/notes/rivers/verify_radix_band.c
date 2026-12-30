@@ -87,7 +87,12 @@ static int longest(int h,int stop) {
     }
     return best;
 }
-int main(void) {
+/* With one option, return all coefficients at the longest horizon.
+ * The caller determines which strings are possible. */
+int main(int argc, char **argv) {
+ int sets=argc==2;
+ require(argc==1 || (sets && argv[1][0]=='s' && argv[1][1]=='e'
+                     && argv[1][2]=='t' && argv[1][3]=='s' && argv[1][4]==0));
  int least;
  while(scanf("%d %d %d %d %d",&b,&least,&period,&G,&floor_g)==5) {
     require(128<=b && b<=MAX_B && 1<=G && G<=period && period<b && period%G==0);
@@ -105,6 +110,22 @@ int main(void) {
        int d=phase[i],j=i%G;
        if(d<=low+2&&d>floor_a[j])floor_a[j]=d;
        if(d>low+2&&2*d-D+1<ceiling_a[j])ceiling_a[j]=2*d-D+1;
+    }
+    if(sets){
+        int h=80*b;
+        require(h<b*b);
+        for(int i=0;i<period;i++)for(int a=floor_g;a<=low+3;a++)saved[i][a]=-1;
+        printf("%d %d %d %d %d",b,least,period,G,h);
+        for(int i=0;i<G;i++){
+            int values[MAX_B],n=0;
+            for(int a=floor_a[i];a<=ceiling_a[i];a++)
+                if(pass(i,a,h)||pass(i,a+1,h))values[n++]=a;
+            printf(" %d",n);
+            for(int j=0;j<n;j++)printf(" %d",values[j]);
+        }
+        printf("\n");
+        fflush(0);
+        continue;
     }
     int js[]={0,b/2-2,3*b,10*b,40*b,80*b};
     int best=2*G, hor=0;

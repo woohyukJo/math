@@ -14,9 +14,9 @@ From $2^{22}=4\,194\,304$ the proof needs no ordered phase lists. Every nonzero 
 
 For longer periods the [two primitive estimates](all_bases/notes/comparison/LongPeriods.md) apply whenever $b\ge2^{23}$ or the reduced denominator is a proper divisor of $b-1$. The [remaining calculation](all_bases/notes/comparison/BandScan.md) covers even bases below $2^{23}$ with full denominator and $b/\ell<40$. The [joint spectrum](all_bases/notes/comparison/JointBand.md) handles its last 78,395 cases in 45 comparisons. The same driver checks [smaller bases from $2^{18}$](all_bases/notes/rivers/BandEntrance.md), where some ordered phase lists are still needed.
 
-For [bases 128 through 256](all_bases/notes/rivers/SuffixEntrance.md) one test covers all 742 nonzero cycles. It keeps only the strings of groups still possible on a path missing the final list. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base.
+For [bases 11 through 256](all_bases/notes/rivers/FiniteEntrance.md) one recursion handles 1,142 nonzero cycles and one digit-mass estimate checks their time bounds. The [combined driver](all_bases/notes/rivers/verify_finite_entrance.py) generates the comparison data from both ranges. The [zero label](zero_cycle/notes/AlignedZero.md) has a separate argument valid at every base.
 
-For [bases 11 through 127](all_bases/notes/rivers/SmallBases.md), the [generator](all_bases/notes/rivers/verify_generated_cycles.py) derives all 400 nonzero cycles and the bounds for their 1,278 phase groups. [One interior cell](all_bases/notes/rivers/GeneratedCycles.md) handles every intermediate clock digit. A [loss on one phase](all_bases/notes/rivers/SinglePhaseLoss.md) excludes a unit line on the whole group.
+Through base 127 the [input estimates](all_bases/notes/rivers/GeneratedCycles.md) use passage on the group after a clock repetition. From 128 through 256 [the other estimates](all_bases/notes/rivers/SuffixEntrance.md) use passage on the group before the repetition. In both cases the same recursion gives an empty set of obstructions by block ten.
 
 Preprints on Zenodo: [bases $2^\alpha+1$](https://doi.org/10.5281/zenodo.25529970) · [bases 4, 6, 7 and 8](https://doi.org/10.5281/zenodo.25530759) · [base ten](https://doi.org/10.5281/zenodo.25549638) · [base two](https://doi.org/10.5281/zenodo.25450294)
 

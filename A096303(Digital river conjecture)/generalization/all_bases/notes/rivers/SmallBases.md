@@ -2,6 +2,8 @@
 
 **Status.** Hand proof candidate with finite integer and rational certificates for bases 11 through 127. The combined theorem through base 10 is formalized in Lean. The argument below for higher bases has not been formalized.
 
+The [combined proof for bases 11 through 256](FiniteEntrance.md) uses these same input estimates through 127. Its common recursion carries the possible speed coefficients on the next groups.
+
 Let $2\le b\le127$, let $s_b$ denote the sum of the base-$b$ digits, and write $b-1=2^\alpha m$ with $m$ odd. Fix any integer $e\ge0$ and set $T_e(n)=n+s_b(n)+e$.
 
 **Theorem.** For $x,y\ge0$ with $x+e,y+e>0$,
