@@ -1,7 +1,7 @@
 /* Moving comparisons with the actual full-period distribution. */
 #include "orbit_products.h"
 
-enum {MAXK=2048,MAXT=10000, B0=262144, END=4194304};
+enum {MAXK=2048,MAXT=10000, B0=262144, END=8388608};
 typedef struct {U fee,fixed,r0,mean;} Score;
 static int zer[MAXK],cm[MAXK],cp[MAXK];
 static U cnt[MAXK];

@@ -5,7 +5,7 @@ from verify_crossing_potential import log_bounds
 
 BASE = 1 << 18
 CAP = 1536
-RADII = ((61,287),(63,313),(64,340),(66,370))
+RADII = ((61,287),(63,313),(64,340),(66,370),(70,405))
 
 
 def velocity():
@@ -22,8 +22,8 @@ def velocity():
     assert Q(2,3)+Q(6,13)-Q(1,10)>1
     assert Q(5,4)-(1-log_bounds(Q(4,3))[1])*Q(4,3)<Q(".31")
     assert log_bounds(Q(8,3))[1]<1
-    assert log_bounds(Q(2750,6))[1]<7
-    # Potential loss using M <= .31 ell+2, ell<=2730.
+    assert log_bounds(Q(5500,6))[1]<7
+    # Potential loss using M <= .31 ell+2, ell<=5461.
     n=Q(".31")/CAP+Q(25,BASE)
     rate = 1+Q(1,1)/(Q(".49")*(Q(".49")*BASE-1)*Q(".75"))
     end=1/(Q(".49")*BASE-1)**2/Q(".75")
@@ -36,10 +36,10 @@ def velocity():
 
 
 def bits():
-    for lo,hi,k in [(1536,2048,15),(2048,8448,16)]:
+    for lo,hi,k in [(1536,4096,15),(4096,17664,17)]:
         for p in [lo,hi]:
             assert (1-Q(5*p,4*2**k))/k>=Q(1,24)+Q(32,p)
-    assert Q(1,24)+Q(32,8448)==Q(1,22)
+    assert Q(1,24)+Q(32,17664)==Q(1,23)
     assert Q(1,24)+Q(32,CAP)==Q(1,16)
     x=Q(1)
     for _ in range(3):
@@ -49,11 +49,11 @@ def bits():
 
 def fraction(e):
     b=1<<e
-    q=b//256
+    q=min(15000,b//256)
     j=(isqrt(6400*q)+q)//160
     assert 5<=j<=q//20
     n0=(2*b+CAP-1)//CAP
-    sig=Q(85+2*(e-18),100)
+    sig=min(Q('.922'),Q(85+2*(e-18),100))
     H=sum(Q(1,i) for i in range(1,j+1))
     a=1+log_bounds(Q(j))[0]+Q(".98")/q-Q(j,q)*(4+log_bounds(Q(q,j))[1])
     assert sig<1-Q(2,q) and sig<(Q(".38")-Q(10,q))*(1+H)/Q("1.388")-Q(2*j,q)

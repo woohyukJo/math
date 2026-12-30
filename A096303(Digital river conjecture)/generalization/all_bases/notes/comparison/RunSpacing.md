@@ -2,7 +2,7 @@
 
 **Status.** Hand proof candidate with [rational endpoint checks](verify_run_spacing.py). It replaces the short end of the phase calculation in [ThreeLevels](../rivers/ThreeLevels.md). The argument counts fractions near zero and one in a single period. No enumeration of binary words or individual cycles is needed.
 
-**Theorem.** In the range $2^{18}\le b<2^{22}$ take any nonzero label of period $\ell$ and put $P=b/\ell$. If $P\ge1536$, all starts on this label meet at every fixed nonnegative drift in the sense of ThreeLevels.
+**Theorem.** In the range $2^{18}\le b<2^{23}$ take any nonzero label of period $\ell$ and put $P=b/\ell$. If $P\ge1536$, all starts on this label meet at every fixed nonnegative drift in the sense of ThreeLevels.
 
 Use the negative stable lift, $D=b-1$, its fractions $\alpha_i$, and the first sign endpoints $p_1,q_1$ and width $d_1=1+p_1-q_1$ of the empirical field as in that note. Write $m$ for the reduced denominator of the fractions and $g_*$ for the least first coefficient of speed $b$.
 
@@ -18,11 +18,11 @@ $$
 $$
 The discarded positions in the first run start at least $k+2$ zeros. In the second they start at least $k$ ones. They therefore give distinct fractions in $(0,2^{-k-2})$ and $(1-2^{-k},1)$, respectively. Their numerators are distinct integers on a grid of denominator $m$. Counting the grid points proves (1).
 
-In our range $v_2\ge1/22$ since each constant run has length at most 21. Put
+In our range $v_2\ge1/23$ since each constant run has length at most 22. Indeed a one-pair block with one zero has length at most 23, and one with two or more zeros has length at most 44. Put
 $$
                     v=1/24+32/P .
 $$
-Then $v\le1/16$ and $v_2\ge v$. In (1) use $m/\ell\le P$ and $k=15$ for $1536\le P\le2048$, $k=16$ for $2048\le P\le8448$. The proposed lower bound follows at the endpoints and between them by convexity of $1/P$. Above 8448 use $1/22$.
+Then $v\le1/16$ and $v_2\ge v$. In (1) use $m/\ell\le P$ and $k=15$ for $1536\le P\le4096$, $k=17$ for $4096\le P\le17664$. The proposed lower bound follows at the endpoints and between them by convexity of $1/P$. Above 17664 use $1/23$.
 
 ## 2. A lower bound at exponent $3/4$
 
@@ -63,11 +63,11 @@ $$
 $$
 Indeed $R_i\le y_i-\exp(c(y_i-1.25))$. Its maximum is $1.25-(1+\log c)/c$. Above $y_i=1$ the maximum after adding $y_i-1$ is at most $1.5+(2/c)(\log(2/c)-1)<1.5$. Below one use $R_i\le y_i$.
 
-Now apply Section 3 of CyclicPrefix. In a positive period the total variation of the translate is below $1.5\ell/D$. The magnitude of the slope of its integer maximum lies between $c/(\exp(c)-1)>1/2$ and $c/(1-\exp(-c))<2$. Hence the loss at the separate jump arguments is at most the total variation. The reserve $4/D$ pays more than $2\ell/D$ over a period, a contradiction. The arbitrary-interval reward is therefore at most $.31(\ell-1)$. In Section 3 of LatticeJump take $M=1+\lceil.31(\ell-1)\rceil$ and the same $T$. Since $\ell\le2730$, $A=M+T-1\le.31\ell+25$. Its error satisfies $E/(c(1-E))<.32/P+28/b$. This proves (2).
+Now apply Section 3 of CyclicPrefix. In a positive period the total variation of the translate is below $1.5\ell/D$. The magnitude of the slope of its integer maximum lies between $c/(\exp(c)-1)>1/2$ and $c/(1-\exp(-c))<2$. Hence the loss at the separate jump arguments is at most the total variation. The reserve $4/D$ pays more than $2\ell/D$ over a period, a contradiction. The arbitrary-interval reward is therefore at most $.31(\ell-1)$. In Section 3 of LatticeJump take $M=1+\lceil.31(\ell-1)\rceil$ and the same $T$. Since $\ell\le5461$, $A=M+T-1\le.31\ell+25$. Its error satisfies $E/(c(1-E))<.32/P+28/b$. This proves (2).
 
 ## 3. Coupling the width with the gain
 
-Use the full-period argument of [ThreeLevels, Sections 2–4](../rivers/ThreeLevels.md) at $P$ itself. It applies for every $P\ge320$. At $2^h=B\le b<2B$ keep the same reductions $r_2,r_3$ and $\eta=2.36/P+60/b$.
+Use the full-period argument of [ThreeLevels, Sections 2–4](../rivers/ThreeLevels.md) at $P$ itself. It applies for every $P\ge320$. At $2^h=B\le b<2B$ keep the same reductions $r_2,r_3$, using $Br_2=70$, $Br_3=405$ at $h=22$ as in [BandEntrance](../rivers/BandEntrance.md), and $\eta=2.36/P+60/b$.
 
 If $d_1\le.14$, use the strengthened coupling factor $\nu=11$ in (2) of ThreeLevels. Indeed with the three cells of [InverseSeams](InverseSeams.md) the third iterate from one of
 $$
@@ -94,10 +94,10 @@ Here $C_*,c$ are its early and least finite-peak coefficients. Use $N\le\ell$ in
 
 In [AutomaticWeight](../rivers/AutomaticWeight.md) take the auxiliary parameter 14 and
 $$
-  q=B/256,\quad j=\lfloor\sqrt q/2+q/160\rfloor,\qquad
-  \sigma=.85+.02(h-18),\quad N_0=\lceil 2B/1536\rceil .
+  q=\min(15000,B/256),\quad j=\lfloor\sqrt q/2+q/160\rfloor,\qquad
+  \sigma=\min(.922,.85+.02(h-18)),\quad N_0=\lceil 2B/1536\rceil .
 $$
-The lower bound (3) of that note exceeds $\sigma$ in each of the four cases. With $V=\max(W,\sigma qx)$ take $n=V/(\sigma x)$. The width condition follows. For speed we require
+The lower bound (3) of that note exceeds $\sigma$ in each of the five cases. With $V=\max(W,\sigma qx)$ take $n=V/(\sigma x)$. The width condition follows. For speed we require
 $$
              \sigma G\ge V\log(1+V/(\sigma x)).
 $$

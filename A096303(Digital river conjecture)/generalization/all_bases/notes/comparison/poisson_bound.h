@@ -237,11 +237,11 @@ static int po_match_trial(U b,U ell,V price0,V fast){
     return 0;
 }
 
-/* Outer bounds in millionths. A positive return selects the direct
- * comparison (1) or signed clock shifts (2). Zero leaves the pair
- * to the ordered phase test. */
-static int po_accept(Mod M,U b,U d){
-    ck(b>=PO_BASE&&b<2*PO_BASE && d>=1&&d<=3 && b==M.m*d+1);
+typedef struct {V eta,mean,delta,smoother;} PoPrice;
+
+/* The same discounted motion estimate is valid down to 2^18. */
+static int po_price(Mod M,U b,U d,PoPrice *out){
+    ck(b>=262144 && b<2*PO_BASE && d>=1 && d<56 && b==M.m*d+1);
     ck(M.ell*56>b);
     const V Q=PO_PRICE,pi=3141590,pi_hi=3141600,W=1641100;
     U bin=(U)up((V)4*b,M.ell);
@@ -274,6 +274,22 @@ static int po_accept(Mod M,U b,U d){
     V smoother=up(radius,3)+po_mul(5100000,po_mul(radius,radius));
     V eta2=delta+po_mul(5100000,radius)+smoother+up(25*Q,b);
     if(eta2>62000)return 0;
+
+    *out=(PoPrice){eta2,mean,delta,smoother};
+    return 1;
+}
+
+/* Outer bounds in millionths. A positive return selects the direct
+ * comparison (1) or signed clock shifts (2). Zero leaves the pair
+ * to the ordered phase test. */
+static int po_accept(Mod M,U b,U d){
+    ck(b>=PO_BASE&&b<2*PO_BASE && d>=1&&d<=3 && b==M.m*d+1);
+    PoPrice cost;
+    if(!po_price(M,b,d,&cost))return 0;
+    const V Q=PO_PRICE,pi=3141590;
+    V eta2=cost.eta,mean=cost.mean,delta=cost.delta,smoother=cost.smoother;
+    V P=po_div(b,M.ell),ip=po_div(M.ell,b),R=po_floor_root(b);
+    V inv=po_sqrt(up(Q,d));
 
     /* Fast coefficient by the fixed radius in PrimitiveReward. */
     V gap=up(507ull*PO_BASE,d*b);

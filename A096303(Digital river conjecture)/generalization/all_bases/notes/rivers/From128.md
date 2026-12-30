@@ -32,7 +32,7 @@ The input consists of a common early exit, bounds for peak growth and speed, and
 |---|---|
 | $128\le b\le256$ | [SuffixEntrance](SuffixEntrance.md) tests 742 nonzero cycles. Only groups that can begin the remaining string need the corresponding time exclusion. The comparison uses one weight per test. |
 | $257\le b<2^{18}$ | [MovingRows](MovingRows.md) treats all 19,550,118 nonzero cycles with the same tests for every period. The comparison can use a continuous profile or two discrete words. The [width formula](AutomaticWeight.md) computes the admissible weight from two affine bounds. |
-| $b\ge2^{18}$ | [ThreeLevels](ThreeLevels.md) proves the result up to $2^{22}$ and invokes [AllPeriods22](AllPeriods22.md) for the subsequent estimates. From $2^{27}$, [CommonDepth](CommonDepth.md) gives a single analytic choice of depth for all larger bases. |
+| $b\ge2^{18}$ | [BandEntrance](BandEntrance.md) covers $2^{18}\le b<2^{23}$ by one comparison calculation. [AllPeriods23](AllPeriods23.md) supplies the subsequent estimates. From $2^{27}$, [CommonDepth](CommonDepth.md) gives a single analytic choice of depth for all larger bases. |
 
 The ranges are consecutive. They give coalescence on the prescribed cycle for arbitrary allowed starts and the given fixed drift. $\square$
 
@@ -43,8 +43,9 @@ Run the following in this directory with assertions enabled, Python 3.10 or late
 ```text
 python -B verify_suffix_entrance.py
 python -B verify_matched_rows.py --all-periods --grid --jobs 12
+python -B ../comparison/verify_interval_band.py --grid --jobs 11
 ```
 
-The first command computes the comparison data and checks all relevant strings. The second generates the cycles, checks their number independently and verifies the comparisons over the middle interval. The proof of arbitrarily high carries and physical placements is in the hand argument. For the remaining range use the [reproduction instructions in ThreeLevels](ThreeLevels.md) and the results cited there.
+The first command computes the comparison data and checks all relevant strings. The second generates the cycles, checks their number independently and verifies the comparisons over the middle interval. The third scans the reduced denominators in [BandScan](../comparison/BandScan.md). The proof of arbitrarily high carries and physical placements is in the hand argument. For the remaining range use the [reproduction instructions in AllPeriods23](AllPeriods23.md) and the results cited there.
 
 The earlier division at $2^{16}$ can be reproduced separately with [MatchedRows](MatchedRows.md) and [LightLaunch](LightLaunch.md). The earlier treatment of the first interval is [FullBand](FullBand.md). For smaller bases see [SmallBases](SmallBases.md).

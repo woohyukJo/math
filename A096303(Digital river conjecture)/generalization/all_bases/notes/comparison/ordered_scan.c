@@ -6,7 +6,7 @@
 enum {B=262144, END=4194304, WIDTH=16384, MAXK=512, MAXT=2304, CAP=6000};
 static U hist[MAXK],reps[CAP];
 static int p[2][MAXK+2],n[2][MAXK+2];
-static int top[MAXT][2],bot[MAXT][2];
+static S top[MAXT][2],bot[MAXT][2];
 static inline int ma(int a,int b){return a>b?a:b;}
 static inline int mi(int a,int b){return a<b?a:b;}
 static inline int adjacent(const int *v){return ma(v[0],ma(v[1],v[2]));}
@@ -17,7 +17,7 @@ typedef struct {U fee,fixed;} Score;
 static inline Score moving(U m,U b,U a,U l,U bits){
     U K=1u<<bits;
     ck(bits==8 || bits==9);
-    ck((V)m*K<=(1u<<30));
+    ck((V)l*K<=(1ull<<31));
     U target=5*b/(18*K);
     U count=(l+target-1)/target;
     U s=l/count,r=l%count,L=s+(r!=0);
@@ -39,7 +39,7 @@ static inline Score moving(U m,U b,U a,U l,U bits){
         ck(u==0);
         int mid=cell[K/2];
         A-=mid;
-        int tp=-2000000000,bp=2000000000,tn=tp,bn=bp,da=0,db=0;
+        int tp=-2147483647,bp=2147483647,tn=tp,bn=bp,da=0,db=0;
         for(U k=0;k<K;k++){
             da=ma(da,cell[k]);db=mi(db,cell[k]);
             po[k]=adjacent(pp+k)+cell[k];
@@ -47,7 +47,8 @@ static inline Score moving(U m,U b,U a,U l,U bits){
             tp=ma(tp,po[k]);bp=mi(bp,po[k]);tn=ma(tn,no[k]);bn=mi(bn,no[k]);
         }
         peak=ma(peak,ma(da-mid,mid-db));
-        top[j][0]=tp+A;bot[j][0]=bp+A;top[j][1]=tn-A;bot[j][1]=bn-A;
+        top[j][0]=(S)tp+A;bot[j][0]=(S)bp+A;
+        top[j][1]=(S)tn-A;bot[j][1]=(S)bn-A;
     }
     ck(x==a);
     S r0=0,E=0;
@@ -173,6 +174,75 @@ static void audit(void){
     printf("checked %u representatives\n",trials);
 }
 
+
+/* Common coverage of [2^18,2^23). The second argument is 1 for the
+ * comparison and 2 for the cost count with no ordered lists. */
+#include "band_bound.h"
+typedef struct {
+    V mods,orbits,seen,volume,extra;
+    U height;
+} JointRow;
+
+static void joint_run(U idx,U mode){
+    const U lo=idx*WIDTH,hi=lo+WIDTH;
+    ck(hi<=BAND_END && (mode==1||mode==2));
+    JointRow all[9]={0};
+    band_input();
+    start(hi);
+    for(U m=lo+1;m<hi;m+=2){
+        if(m<3||m+1>=BAND_END)continue;
+        Mod md=init(m);
+        U first=1+(U)up(BAND_BASE-1,m)*m;
+        U b=first;
+        U method=0;
+        if((V)b>=(V)BAND_CAP*md.ell)method=5;
+        else{
+            U d=mean_bound(md,band_w,band_real);
+            for(;b<BAND_END&&(V)b<(V)BAND_CAP*md.ell;b+=m){
+                U how=band_proof(&md,b,d);
+                if(!how){method=0;break;}
+                if(how>method)method=how;
+            }
+            if(!method)method=320*md.ell<=b?6:7;
+        }
+        ck(method>=1 && method<=7);
+        U t=md.phi/md.ell;
+        U fac=(md.ell%2==0&&power(2,md.ell/2,m)==m-1)?1:2;
+        ck(t%fac==0);
+        U size=t/fac;
+        JointRow *r=all+method;
+        r->mods++;r->orbits+=t;r->seen+=size;r->volume+=(V)size*md.ell;
+        if(mode==2||method<6)continue;
+        ck(b>=first && b<BAND_END && size<BAND_CAP);
+        ck(representatives(&md,reps,BAND_CAP)==size);
+        for(U j=0;j<size;j++){
+            U a=reps[j];ck(a>0&&a<m);
+            if(method==6){
+                U d=full(m,a,md.ell);
+                for(U c=b;c<BAND_END&&(V)c<(V)BAND_CAP*md.ell;c+=m){
+                    if(!band_period(band_data(c,md.ell),d)){
+                        printf("S %u %u %u %u %u %u\n",m,b,a,md.ell,d,c);
+                        r->extra++;break;
+                    }
+                }
+                if(d>r->height)r->height=d;
+            }else{
+                Score c=moving(m,b,a,md.ell,b<524288?9:8);
+                if(c.fee>15600||c.fixed>3000){
+                    printf("R %u %u %u %u %u %u\n",m,b,a,md.ell,c.fee,c.fixed);
+                    r->extra++;
+                }else if(c.fee>r->height)r->height=c.fee;
+            }
+        }
+    }
+    printf("Joint %u\n",idx);
+    for(U j=1;j<=7;j++){
+        JointRow *r=all+j;
+        printf("Band %u %llu %llu %llu %llu %llu %u\n",j,r->mods,r->orbits,
+               r->seen,r->volume,r->extra,r->height);
+    }
+}
+
 int main(int argc,char **argv){
     ck(sizeof(U)==4&&sizeof(int)==4&&sizeof(V)==8&&sizeof(S)==8);
     if(argc==1){audit();return 0;}
@@ -181,6 +251,12 @@ int main(int argc,char **argv){
         ck(2<m&&m<b&&b<=END&&B<=b&&a>0&&a<m&&l>0&&l<=m);
         Score s=b<524288?moving(m,b,a,l,9):moving(m,b,a,l,8);
         printf("%u %u %u\n",s.fee,s.fixed,full(m,a,l));
+        return 0;
+    }
+    if(argc==3){
+        U part=atoi(argv[1]),mode=atoi(argv[2]);
+        ck(part<BAND_END/WIDTH);
+        joint_run(part,mode);
         return 0;
     }
     ck(argc==2);
