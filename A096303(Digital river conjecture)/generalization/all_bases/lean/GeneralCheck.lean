@@ -21,6 +21,7 @@ import Classification.General.NegativeFloor
 import Classification.General.LinearReverse
 import Classification.General.PositiveLead
 import Classification.General.EarlyTiming
+import Classification.General.SiteMarks
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -277,3 +278,20 @@ import Classification.General.EarlyTiming
 #print axioms Classification.General.EarlyTiming.Comparison.uniform
 #print axioms Classification.General.EarlyTiming.group_early
 #print axioms Classification.General.EarlyTiming.capture
+#print axioms Classification.General.PortionHit.near_deadline
+#print axioms Classification.General.SiteTiming.clamp_line
+#print axioms Classification.General.SiteTiming.clamp_cuts
+#print axioms Classification.General.SiteTiming.no_approach
+#print axioms Classification.General.SiteTiming.Comparison.separated
+#print axioms Classification.General.SiteTiming.Comparison.delay
+#print axioms Classification.General.SiteTiming.coordinates
+#print axioms Classification.General.SiteTiming.simultaneous
+#print axioms Classification.General.SiteTiming.cubic_delays
+#print axioms Classification.General.SiteTiming.timing_consequence
+#print axioms Classification.General.SiteTiming.Delays.consequence
+#print axioms Classification.General.FiniteEntrance.PhysicalPath.of_site_estimates
+#print axioms Classification.General.GridContinuity.forward
+#print axioms Classification.General.GridContinuity.backward
+#print axioms Classification.General.GridContinuity.vanishing_iff
+#print axioms Classification.General.TerminatingLimit.simultaneous
+#print axioms Classification.General.CellPrice.discounted

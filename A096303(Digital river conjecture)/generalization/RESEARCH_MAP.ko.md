@@ -12,6 +12,8 @@
 
 [한 자리씩 줄이는 정리](all_bases/lean/Classification/General/MatchedCells.lean)에서는 경로가 마지막 칸을 벗어나는 시각과 높이를 추적한다. 앞자리에서 생긴 계수를 조정해, 낮은 계수 하나에서의 선형 상계로 그 아래 모든 계수를 처리했다. [유한 목록으로의 진입](all_bases/lean/Classification/General/EarlyTiming.lean)은 각 묶음에서 이 선형 상계, 필요한 가중치에 대한 증가량 상계와 실제 마지막 블록의 반복 조건으로 환원된다.
 
+[남은 후보에 대한 시간 검사](all_bases/lean/Classification/General/SiteTiming.lean)를 초기 구간 밖에도 연결했다. 같은 표 안의 유한한 조건들에 공통으로 충분히 큰 높이를 고른다. [실제 마지막 반복에 대한 결론](all_bases/lean/Classification/General/SiteMarks.lean)은 해당 반복보다 먼저 일어난 반복과 음수 깊이로부터의 재출발을 배제한다. 마지막 반복이 이 검사 범위 안에 든다는 증명은 별도다.
+
 **실제 궤도와 시계의 연결.** 블록 $j$의 첫 진입 오차 $u$는 $u+j+2+C\le P+H$를 만족한다. [역방향 비교](all_bases/lean/Classification/General/ReversePivot.lean)로 [음수 깊이의 크기](all_bases/lean/Classification/General/ReverseChart.lean)를 마지막 출력까지 $H+h/k$ 이하로 잡았다. 양의 정수 $k$를 먼저 정한 뒤 충분히 큰 $h$를 택한다. [시계의 반복](all_bases/lean/Classification/General/ChartTrace.lean)은 같은 물리적 칸에 두 번 나타난 사건 중 음수 깊이에서 돌아오는 경우를 제외한다.
 
 **마지막 합류 정리의 형식화.** [유한 목록 합류](all_bases/lean/Classification/General/BridgeCycle.lean)는 임의로 지정한 등차수열에서 충분히 높은 배치를 고른다. 같은 순환에 속한 모든 항목이 실제 반복 $N+k_i$번 만에 한 점에 모인다. [고정된 범위로 환원](all_bases/lean/Classification/General/EarlyRectangle.lean)하면 각 경로가 $1\le\tau\le T,\ 0\le w\le W$인 위치 $Y-\tau b^h-1-w$ 중 하나를 지난다는 것만 남는다. $Y+e+A\equiv2\pmod m$이므로 도착 위치의 위상은 자동으로 맞는다. 128진법 이상에서 필요한 [좋은 높이들의 비율](all_bases/notes/rivers/FastPlacement.md)은 아직 별개다.
