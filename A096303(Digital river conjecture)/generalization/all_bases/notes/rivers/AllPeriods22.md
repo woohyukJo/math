@@ -52,7 +52,7 @@ The last two rows use [HarmonicEntrance](HarmonicEntrance.md) as in ReducedDenom
 
 ## 2. Long periods, $P<56$
 
-Use [CyclicBlocks, (7)](../comparison/CyclicBlocks.md) with $G_1=R(1/2-z)$, displacement allowance $1.004$ and $\eta_2=.01522$. By BlockGrid this holds on $|A|\le3.07$ and $g_*/b>.48$. The same affine field works on every rotation of the label.
+Take $G_1=R(1/2-z)$ and $|A|\le3.07$. For the denominators in [DiscountedMotion, (8)](../comparison/DiscountedMotion.md) use the displacement estimate of that note with allowance $1.032$ and $\eta_2=.01516$. For the other denominators use [CyclicBlocks, (7)](../comparison/CyclicBlocks.md) with allowance $1.004$ and $\eta_2=.01522$, by BlockGrid. Both arguments give $g_*/b>.48$ and use the same affine field on every rotation of the label.
 
 For the first two sign intervals use Section 2 of [OuterPeriods](OuterPeriods.md) with uniform error zero. In particular
 $$
@@ -72,7 +72,7 @@ $$
        R_*=(1.013\cdot3.62/(2h)+460)/b,\qquad
                          \rho=3R_*,\qquad g_0=R_*+711/b .
 $$
-Our displacement allowance fits the $1.012$ used before taking this rate. The domain of the arguments and the line at $a_3-r-1$ follow with the smaller $p_2$ and zero affine error. Thus evaluate
+The block calculation fits the allowance $1.012$ used before taking this rate. For the analytic estimate replace $1.013$ by $1.034$ in $R_*$ as in Section 6 of DiscountedMotion. The saving in $\eta_2$ covers this change. The domain of the arguments and the line at $a_3-r-1$ follow with the smaller $p_2$ and zero affine error. Thus evaluate
 $$
  \eta=.01522+5.44/\sqrt b+2600/b,\qquad
  G=.4963-3r-\eta-120/B,\qquad W=r+2\eta+1500/B .

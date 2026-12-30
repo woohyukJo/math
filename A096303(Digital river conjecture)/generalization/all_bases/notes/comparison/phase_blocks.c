@@ -78,11 +78,15 @@ static Charges charge(U m,U b,U start,U ell,U length){
 static int pass(Charges c){return c.fee<=CYCLE&&c.fixed<=FIX;}
 
 typedef struct{V vol; U n,orbits,seen,next,maxfee,maxend,maxfast;} Row;
-static void scan(U lo,U hi){
+/* mode 0 keeps the original calculation, 1 applies the analytic test,
+ * and 2 counts both sets without reading any phase sequence. */
+static void scan(U lo,U hi,U mode){
     start(hi);
     Row info[4]={0};
     for(U f=1;f<4;f++){
         Row *r=info+f;
+        U skipped=0,cycles=0,reps=0;
+        V phases=0;
         for(U m=((lo+f-2)/f)|1;m<=(hi-2)/f;m+=2){
             U b=f*m+1;
             ck(lo<=b&&b<hi);
@@ -93,6 +97,20 @@ static void scan(U lo,U hi){
             ck(t>=1&&t<LIMIT&&t*md.ell==md.phi);
             U reflect=md.ell%2||power(2,md.ell/2,m)!=m-1;
             r->n++;r->orbits+=t;
+            ck(!reflect || !(t&1));
+            U reps_here=t/(1+reflect);
+            if(mode && t<=2 && (V)2*b>=(V)(t+1)*B &&
+               (V)1000*b<=(V)1009*f*md.phi){
+                /* DiscountedMotion, Section 6. */
+                ck(sieve[m]>=108);
+                skipped++;cycles+=t;reps+=reps_here;
+                phases+=(V)md.ell*reps_here;
+                continue;
+            }
+            if(mode==2){
+                r->seen+=reps_here;r->vol+=(V)md.ell*reps_here;
+                continue;
+            }
             U codes[LIMIT],seen=0;
             for(U a=1;seen<t;a+=2){
                 ck(a<m);
@@ -121,7 +139,9 @@ static void scan(U lo,U hi){
         }
         printf("%u %u %u %u %llu",f,r->n,r->orbits,r->seen,r->vol);
         printf(" %u",r->next);
-        printf(" %u %u %u\n",r->maxfee,r->maxend,r->maxfast);
+        printf(" %u %u %u",r->maxfee,r->maxend,r->maxfast);
+        if(mode)printf(" %u %u %u %llu",skipped,cycles,reps,phases);
+        printf("\n");
     }
 }
 
@@ -168,9 +188,10 @@ int main(int argc,char **argv){
         printf("%u %u %u\n",c.fee,c.fixed,c.fast);
         return 0;
     }
-    ck(argc==2);
+    ck(argc==2||argc==3);
+    U mode=argc==2?0:atoi(argv[2]);ck(mode<=2);
     U part=atoi(argv[1]);ck(part<128);
     U lo=B+part*(B/128);
-    scan(lo,lo+B/128);
+    scan(lo,lo+B/128,mode);
     return 0;
 }

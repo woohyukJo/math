@@ -1,6 +1,8 @@
 """BlockGrid, including full-orbit arithmetic for 2**22 <= b < 2**23.
 Use --grid for both C scans, --means for only the shorter static scan
 and --audit for comparisons with direct enumeration on test inputs.
+Use --counts to count the analytic savings without testing the remaining
+paths. Add --all-orbits to --grid to reproduce the original scan.
 """
 import argparse
 from concurrent.futures import as_completed, ThreadPoolExecutor
@@ -15,6 +17,7 @@ from tempfile import TemporaryDirectory
 
 from verify_frequency_grid import build, PI
 from verify_reward_shift import average, loss
+from verify_discounted_motion import check as check_discounted
 
 B = 2**22
 K = 1024
@@ -85,6 +88,7 @@ def weights():
 
 
 def scalar():
+    check_discounted()
     assert B==2**22 and PUP>PI
     assert 53*10**6<20*B and Q(FIXED,10**6)+Q(21,B)<Q(".004")
     assert 2*B < 2**24 and 24*24*60 < B-1
@@ -150,24 +154,46 @@ def read_primary(raw,i):
             assert fee>FEE or end>FIXED or fast>FAST
             cases.append(case)
         else:
-            f,n,t,r,vol,count,fee,end,fast = map(int,s.split())
+            f,n,t,r,vol,count,fee,end,fast,*saved = map(int,s.split())
+            if not saved:
+                saved = [0]*4
+            skipped, cycles, reps, phases = saved
+            assert 0<=skipped<=reps<=cycles<=2*reps and phases>=reps
+            r+=reps
+            vol+=phases
             assert f==len(rows)+1 and 0<=r<=t<=2*r and n<=r and count<=r
             assert n<=(hi-lo+2*f-1)//(2*f) and vol>=r
             assert count==sum(1 for b,m,*_ in cases if m*f+1==b)
-            rows.append((n,t,r,vol,count))
+            rows.append((n,t,r,vol,count,*saved))
     assert len(rows)==3
     return rows,cases
 
 
-def finish(results, paths):
+def finish(results, paths, mode=0):
     cases = []
+    total=[0]*4
     for i,expected in enumerate(PARTS):
         row = tuple(sum(rows[i][j] for rows,_ in results) for j in range(5))
         print("cofactor",i+1,"pairs, cycles, representatives, phases, refinements",row,flush=True)
-        assert row==expected
+        assert row[:4]==expected[:4] and row[4]<=expected[4]
+        saved = [sum(rows[i][j] for rows,_ in results) for j in range(5,9)]
+        if mode:
+            print("  by analytic bounds", *saved, flush=True)
+        total=[x+y for x,y in zip(total,saved)]
+        if not mode:
+            assert row==expected
+    if mode:
+        assert total[0]==251541 and total[3]==1148234119529
+        print("Handled analytically", *total, flush=True)
+        print("Remaining input to phase scan",
+              *[sum(line[j] for line in PARTS)-total[j] for j in range(4)], flush=True)
+    if mode==2:
+        assert not any(cases for _,cases in results)
+        print("Counts only. The remaining comparison paths were not checked.")
+        return
     for _,lines in results:
         cases.extend(lines)
-    assert len(cases)==1775 and len(set(t[:3] for t in cases))==len(cases)
+    assert len(cases)<=1775 and len(set(t[:3] for t in cases))==len(cases)
     hi_fee = hi_fixed = hi_d = extra = 0
     for case,(fee,fixed,mean) in zip(cases,second(paths,cases),strict=True):
         b,m,a,l,_,_,fast = case
@@ -179,12 +205,14 @@ def finish(results, paths):
             hi_d=max(hi_d,mean)
             extra+=1
     print("Refined fee and fixed error",hi_fee,hi_fixed,"full fast tests",extra,hi_d)
-    assert (hi_fee,hi_fixed,extra,hi_d)==(11126,562,24,1090)
+    if not mode:
+        assert (hi_fee,hi_fixed,extra,hi_d)==(11126,562,24,1090)
+    print("All remaining comparisons passed. Refinements",len(cases),flush=True)
 
 
-def scan(exe, paths, jobs):
+def scan(exe, paths, jobs, mode=0):
     def part(i):
-        return read_primary(subprocess.check_output([exe,str(i)]),i)
+        return read_primary(subprocess.check_output([exe,str(i),str(mode)]),i)
     results = []
     with ThreadPoolExecutor(max_workers=jobs) as pool:
         work = [pool.submit(part,i) for i in range(128)]
@@ -192,7 +220,7 @@ def scan(exe, paths, jobs):
             results.append(w.result())
             if i%8==0:
                 print(i,"of 128 parts finished",flush=True)
-    finish(results,paths)
+    finish(results,paths,mode)
 
 def reference(b,m,a,l):
     # Split by integer division, then optimize each sign separately.
@@ -282,26 +310,35 @@ def main():
     parser.add_argument("--audit",action="store_true")
     parser.add_argument("--means",action="store_true")
     parser.add_argument("--grid",action="store_true")
+    parser.add_argument("--counts",action="store_true")
+    parser.add_argument("--all-orbits",action="store_true")
     parser.add_argument("--jobs",type=int,default=min(os.cpu_count() or 1,12))
     args=parser.parse_args()
     if args.jobs<1:
         parser.error("Choose at least one worker.")
+    if args.all_orbits and not args.grid:
+        parser.error("--all-orbits requires --grid")
+    if args.counts and args.grid:
+        parser.error("--grid already includes counts")
     scalar()
-    if not (args.audit or args.means or args.grid):
+    if not (args.audit or args.means or args.grid or args.counts):
         return
     with TemporaryDirectory() as temp:
         def compiler(name):
             file=Path(temp)/(name+(".exe" if os.name=="nt" else ""))
             build(file,name+".c")
             return file
-        if args.audit or args.grid:
+        if args.audit or args.grid or args.counts:
             exe=compiler("phase_blocks")
+        if args.audit or args.grid:
             paths=compiler("phase_paths")
             audit(exe,paths)
         if args.means or args.grid:
             means(compiler("phase_means"),args.jobs)
+        if args.counts:
+            scan(exe,None,args.jobs,2)
         if args.grid:
-            scan(exe,paths,args.jobs)
+            scan(exe,paths,args.jobs,0 if args.all_orbits else 1)
 
 
 if __name__=="__main__":
