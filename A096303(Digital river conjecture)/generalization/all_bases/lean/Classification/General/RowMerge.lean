@@ -135,17 +135,19 @@ private theorem free_row (hb : 2 ≤ b) (J m : Nat) :
     omega
   exact ⟨m, Nat.le_refl _, by omega, hd⟩
 
-/-- Merge a family to a fixed reference offset, taking one free row and
-its successor from each disjoint block of four. -/
-private theorem merge_to (hb : 2 ≤ b) (J z : Nat) {M : Nat} (y : Fin M → Nat)
-    (hy : ∀ i, y i % (b-1) = z % (b-1)) :
+/-- Merge each input with its own congruent reference, taking one free row
+and its successor from each disjoint block of four. All pairs use the
+same translations, even when different pairs have different residues. -/
+theorem merge_pairs (hb : 2 ≤ b) (J : Nat) {M : Nat} (y z : Fin M → Nat)
+    (hy : ∀ i, y i % (b-1) = z i % (b-1)) :
     ∃ L : Nat → Nat, (∀ j, b-1 ∣ L j) ∧
       (∀ j, (j < J ∨ J+4*M ≤ j ∨ b ∣ j) → L j = 0) ∧
-      (∀ i, rowRun b L J (y i) (4*M) = rowRun b L J z (4*M)) := by
+      (∀ i, rowRun b L J (y i) (4*M) = rowRun b L J (z i) (4*M)) := by
   induction M with
   | zero => exact ⟨fun _ => 0, fun _ => Nat.dvd_zero _, fun _ _ => rfl, fun i => Fin.elim0 i⟩
   | succ M ih =>
-    obtain ⟨L, hdiv, hsupp, hmerged⟩ := ih (fun i => y i.succ) (fun i => hy i.succ)
+    obtain ⟨L, hdiv, hsupp, hmerged⟩ :=
+      ih (fun i => y i.succ) (fun i => z i.succ) (fun i => hy i.succ)
     obtain ⟨n, hn, hend, hfree⟩ := free_row hb J (4*M)
     have hm := step_one_congr hb (rowRun_mod_congr hb L J n (hy 0))
     obtain ⟨l, hl, hjoin⟩ := single_carry hb hm
@@ -193,7 +195,7 @@ theorem exists_row_merge (hb : 3 ≤ b) {M J : Nat} (hJ : 4*M ≤ J) (y : Fin M 
     have := i.isLt
     omega
   obtain ⟨z, hz⟩ := hz
-  obtain ⟨L, hd, hs, hm⟩ := merge_to (by omega : 2 ≤ b) J z y hz
+  obtain ⟨L, hd, hs, hm⟩ := merge_pairs (by omega : 2 ≤ b) J y (fun _ => z) hz
   refine ⟨L, hd, fun j hj => hs j (by omega), ?_⟩
   intro i k
   exact rowRun_eq_of_le hJ ((hm i).trans (hm k).symm)

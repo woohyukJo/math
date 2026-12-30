@@ -24,11 +24,18 @@ private theorem cast_dvd {u v : Nat} (e : u%m = v%m) :
   apply Int.dvd_of_emod_eq_zero
   rw [← Int.emod_eq_emod_iff_emod_sub_eq_zero, ← Int.ofNat_emod, ← Int.ofNat_emod, e]
 
+structure FreeSquare (b e n X : Nat) (A : Int) : Prop where
+  room : b^(n+n) ≤ X
+  drift : ∃ d : Nat, (d : Int) = ↑(b^n : Nat) - ↑((b-1)*n) - A ∧
+    ∀ y : Nat, y < b^(n+n) →
+      step b e (X-b^(n+n)+y) = X-b^(n+n)+step b d y
+
 /-- The congruence follows from the drift at a single point Y-P². -/
-theorem BridgeBoundary.residue (B : BridgeBoundary b e d0 h Y A)
-    (hb : 2 ≤ b) (hd : m ∣ b-1) (room : b^(h+h) ≤ Y) :
+theorem FreeSquare.residue (B : FreeSquare b e h Y A)
+    (hb : 2 ≤ b) (hd : m ∣ b-1) :
     (m : Int) ∣ (Y : Int)+e+A-2 := by
-  obtain ⟨c,hc,drift⟩ := B.drifts 0 (by omega)
+  have room := B.room
+  obtain ⟨c,hc,drift⟩ := B.drift
   have at0 := drift 0 (Nat.pow_pos (by omega))
   simp only [Nat.one_mul, Nat.zero_add, Nat.add_zero, step, digits_zero] at at0
   have here : c%m = ((Y-b^(h+h))+e)%m := by
@@ -44,11 +51,12 @@ theorem BridgeBoundary.residue (B : BridgeBoundary b e d0 h Y A)
   rw [diff]
   exact Int.dvd_sub (Int.dvd_add (Int.dvd_add low pp) p) dh
 
-theorem BridgeBoundary.entry (B : BridgeBoundary b e d0 h Y A)
-    (hb : 2 ≤ b) (hd : m ∣ b-1) (hm : 0 < m) (room : b^(h+h) ≤ Y)
+theorem FreeSquare.entry (B : FreeSquare b e h Y A)
+    (hb : 2 ≤ b) (hd : m ∣ b-1) (hm : 0 < m)
     (ht : τ < b^h) (hw : w < b^h) :
     (Y-τ*b^h-1-w+e)%m = entryPhase m A τ w %m := by
-  have l := B.residue hb hd room
+  have room := B.room
+  have l := B.residue hb hd
   have c := cast_dvd (show (τ*b^h)%m = τ%m by
     rw [← Nat.mul_mod_mod, radix_pow_mod hb hd, Nat.mul_mod_mod, Nat.mul_one])
   have z := Int.dvd_of_emod_eq_zero (Int.emod_eq_emod_iff_emod_sub_eq_zero.mp
@@ -63,6 +71,22 @@ theorem BridgeBoundary.entry (B : BridgeBoundary b e d0 h Y A)
       ((entryPhase m A τ w : Int)+τ+w+A-1) := by omega
   rw [he]
   exact Int.emod_eq_zero_of_dvd (Int.dvd_sub (Int.dvd_sub l c) z)
+
+theorem BridgeBoundary.square (B : BridgeBoundary b e d0 h Y A)
+    (hb : 2 ≤ b) (room : b^(h+h) ≤ Y) : FreeSquare b e h Y A := by
+  obtain ⟨d,hc,move⟩ := B.drifts 0 (by omega)
+  exact ⟨room,d,by simpa using hc,by simpa using move⟩
+
+theorem BridgeBoundary.residue (B : BridgeBoundary b e d0 h Y A)
+    (hb : 2 ≤ b) (hd : m ∣ b-1) (room : b^(h+h) ≤ Y) :
+    (m : Int) ∣ (Y : Int)+e+A-2 :=
+  (B.square hb room).residue hb hd
+
+theorem BridgeBoundary.entry (B : BridgeBoundary b e d0 h Y A)
+    (hb : 2 ≤ b) (hd : m ∣ b-1) (hm : 0 < m) (room : b^(h+h) ≤ Y)
+    (ht : τ < b^h) (hw : w < b^h) :
+    (Y-τ*b^h-1-w+e)%m = entryPhase m A τ w %m :=
+  (B.square hb room).entry hb hd hm ht hw
 
 /-- The family depends only on the rectangle, coefficient and orbit, and
 is independent of the level, boundary, drift and two starting points. -/

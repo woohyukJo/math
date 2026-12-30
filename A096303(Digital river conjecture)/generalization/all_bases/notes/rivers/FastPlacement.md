@@ -130,4 +130,10 @@ The outer lead has cancelled. The two terms $k,u$ range over fixed finite sets. 
 **Scope.** The row windows do not assert that every earlier river visits one of them. In the entrance argument the point of (7) is to vary a single height over a set of positive relative size, long enough to avoid all exceptional launches for the two paths simultaneously.
 
 
+### Formal scope
+
+[The joint bridge](../../lean/Classification/General/JointBridge.lean) treats all cycles at once. At row $J$ it pairs each entry with its own least nonnegative residue modulo $D$. Thus the reference values agree within a label. The two independent prefix choices are proved with [integer powers](../../lean/Classification/General/PrefixWindow.lean). For any integers $0<l<r\le q$ and $b^t\le h<b^{t+1}$, [the rectangle theorem](../../lean/Classification/General/JointRectangle.lean) selects $lt<qn<rt$ and places $X$ just above $j b^{h-a}$ with error less than $b^{h-a-L}$ for any fixed $L$.
+
+[The inner translation](../../lean/Classification/General/FastCell.lean) proves (5) from the local exit (4). [The outer transfer](../../lean/Classification/General/OuterTransfer.lean) and [the two placements together](../../lean/Classification/General/FastPlacement.lean) give (8). The theorem `FastPlacement.pair_timed` includes the correction terms and the actual endpoint. Its hypothesis `FastExit` still requires a proof of the local dynamical estimate for the chosen coefficient.
+
 **Reproduction.** The [coordinate examples](verify_last_reset.py) test the two digit complements, the prefix of the last subinterval, the residue and the cancellation in (8). They do not determine the width $\epsilon_b$. For the fast input use [the arithmetic of FastBand](../comparison/verify_fast_band.py) from base 128 and [the small-base certificate](../comparison/verify_short_band.py) below it.

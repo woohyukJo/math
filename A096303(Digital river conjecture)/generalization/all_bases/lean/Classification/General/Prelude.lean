@@ -187,7 +187,7 @@ theorem odd_pow_two_cancel {m t x y : Nat} (hm : m % 2 = 1)
       rw [Nat.pow_succ, Nat.mul_comm ((m+1)^t), Nat.mul_assoc, Nat.succ_mul, Nat.mul_add_mod, ih]
   rw [← inv x, h, inv]
 
-private theorem lead_residue_eq {m x y p q : Nat} (hm : 0 < m)
+theorem lead_residue_eq {m x y p q : Nat} (hm : 0 < m)
     (hx : (x+p) % m = 0) (hy : (y+q) % m = 0) (he : x % m = y % m) :
     p % m = q % m := by
   have h : (x+p) % m = (x+q) % m := by
@@ -200,6 +200,16 @@ private theorem lead_residue_eq {m x y p q : Nat} (hm : 0 < m)
     rw [Nat.add_mod_mod, ← Nat.add_assoc, ← Nat.mod_add_mod, hu, Nat.zero_add]
   rw [← inv p, h, inv]
 
+/-- Equal source and destination residues give the same correction. -/
+theorem LeastKey.eq_of_mod {m η θ ζ ξ k r : Nat}
+    (hk : LeastKey m η ζ k) (hr : LeastKey m θ ξ r)
+    (hζ : ζ % m = ξ % m) (hη : η % m = θ % m) : k = r := by
+  have same (u : Nat) : 2^u*ζ % m = 2^u*ξ % m := by
+    rw [← Nat.mul_mod_mod, hζ, Nat.mul_mod_mod]
+  exact Nat.le_antisymm
+    (hk.least _ hr.pos ((same _).trans (hr.hit.trans hη.symm)))
+    (hr.least _ hk.pos ((same _).symm.trans (hk.hit.trans hη)))
+
 /-- Compare just two unassigned members without any assumption on
 members that have already been assigned a row. -/
 theorem eq_key_pair {m t η x y ζ ξ k r : Nat} (hm : m % 2 = 1)
@@ -207,11 +217,7 @@ theorem eq_key_pair {m t η x y ζ ξ k r : Nat} (hm : m % 2 = 1)
     (hx : (x + 2^t*ζ) % m = 0) (hy : (y + 2^t*ξ) % m = 0)
     (he : x % m = y % m) : k = r := by
   have hζ := odd_pow_two_cancel hm (lead_residue_eq (by omega) hx hy he)
-  have same (u : Nat) : 2^u*ζ % m = 2^u*ξ % m := by
-    rw [← Nat.mul_mod_mod, hζ, Nat.mul_mod_mod]
-  exact Nat.le_antisymm
-    (hk.least _ hr.pos ((same _).trans hr.hit))
-    (hr.least _ hk.pos ((same _).symm.trans hk.hit))
+  exact hk.eq_of_mod hr hζ rfl
 
 /-- The phase invariant recovers the key from an offset residue at any
 fixed time. This uses no bound on the chosen keys or on the elapsed time. -/

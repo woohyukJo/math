@@ -145,6 +145,38 @@ structure BridgeBoundary (b e d0 h Y : Nat) (A : Int) : Prop where
   jump : ∀ x : Nat, x < Y →
     digits b x + e ≤ b ^ h + (b - 1) * h + (b - 1) * d0 + A.natAbs + 1
 
+/-- With a fixed outer drift, every sufficiently large height admits
+a boundary with the entire chain and the bound on preceding jumps. -/
+theorem BridgeBoundary.choose (hb : 2 ≤ b) (hd : e < d0)
+    (ok : ((d0 : Int)+A)%↑(b-1 : Nat) = (2 : Int)%↑(b-1 : Nat))
+    (h : Nat) (large : d0 + A.toNat < h) :
+    ∃ Y, b*b^(h+h) ≤ Y ∧ BridgeBoundary b e d0 h Y A ∧
+      LeftBlock b e (b^h) Y ((b-1)*h) A ∧
+      ∀ z : Nat, z < b^h → step b e (Y+z) = Y+step b d0 z := by
+  obtain ⟨V, hV, hn, hv, hsmall⟩ := choose_block_prefix_small hb hd
+  obtain ⟨θ, hθ, hpad⟩ := choose_block_padding hb ok h large
+  let Y := V * b ^ θ * b ^ (h+h)
+  have hY : b * b ^ (h+h) ≤ Y := by
+    have hle : b ≤ b ^ θ := by
+      simpa using Nat.pow_le_pow_right (by omega : 0 < b) (show 1 ≤ θ from hθ)
+    exact Nat.mul_le_mul_right _ (Nat.le_trans hle (Nat.le_mul_of_pos_left _ hV))
+  have right (z : Nat) (hz : z < b ^ h) : step b e (Y + z) = Y + step b d0 z := by
+    have hle : b ^ h ≤ b ^ (h+h+θ) := Nat.pow_le_pow_right (by omega) (by omega)
+    exact right_block_step hb hv (Nat.lt_of_lt_of_le hz hle)
+  refine ⟨Y, hY, ?_, left_block hb hV hn hv hθ hpad, right⟩
+  · refine ⟨⟨V, θ, hV, hn, hv, hθ, rfl, hpad⟩,
+      fun _ hj => left_block_at hb hV hn hv hθ hpad hj,
+      fun _ hj => square_block_step hb hV hn hv hθ hpad hj, ?_⟩
+    intro x hxy
+    have hsize : Y < b ^ (d0 + θ + (h+h)) := by
+      rw [Nat.pow_add b (d0 + θ), Nat.pow_add b d0]
+      exact Nat.mul_lt_mul_of_pos_right
+        (Nat.mul_lt_mul_of_pos_right hsmall (Nat.pow_pos (by omega))) (Nat.pow_pos (by omega))
+    have hcap := digits_power_bound hb (Nat.lt_trans hxy hsize)
+    rw [Nat.mul_add, Nat.mul_add, Nat.mul_add] at hcap
+    have hA : -A ≤ (A.natAbs : Int) := by simpa using (Int.le_natAbs (a := -A))
+    omega
+
 /-- Fix the second multiplier and all field lengths before requesting the
 final height. The same lengths work for arbitrarily large height cutoffs. -/
 theorem PlacementSeed.prepare (S : PlacementSeed b e m h0 d0 R A) (n d : Nat)
@@ -160,7 +192,6 @@ theorem PlacementSeed.prepare (S : PlacementSeed b e m h0 d0 R A) (n d : Nat)
   obtain ⟨Λ, W, v, Z, l, hl, hΛ, hE, hrad, hdiv, hW, hbal, hgap, hs⟩ :=
     placement_fields S.base n hd T mult same N E0
   have hc := S.compatible large hd (Nat.dvd_mul_left_of_dvd hdiv n)
-  obtain ⟨V, hV, hn, hv, hsmall⟩ := choose_block_prefix_small hb S.after
   obtain ⟨t, bound⟩ := affine_pow hb (b - 1) (n * W + R + b ^ Λ)
   refine ⟨Λ, W, v, Z, l, hl, hΛ, ?_⟩
   intro H0
@@ -176,30 +207,9 @@ theorem PlacementSeed.prepare (S : PlacementSeed b e m h0 d0 R A) (n d : Nat)
   have hroom : U * b ^ Λ + b ^ Λ < b ^ h := by
     have := bound h (by omega)
     omega
-  obtain ⟨θ, hθ, hpad⟩ := choose_block_padding hb S.padding h (by omega)
-  let Y := V * b ^ θ * b ^ (h+h)
-  have hY : b * b ^ (h+h) ≤ Y := by
-    have hle : b ≤ b ^ θ := by
-      simpa using Nat.pow_le_pow_right (by omega : 0 < b) (show 1 ≤ θ from hθ)
-    exact Nat.mul_le_mul_right _ (Nat.le_trans hle (Nat.le_mul_of_pos_left _ hV))
-  have right (z : Nat) (hz : z < b ^ h) : step b e (Y + z) = Y + step b d0 z := by
-    have hle : b ^ h ≤ b ^ (h+h+θ) := Nat.pow_le_pow_right (by omega) (by omega)
-    exact right_block_step hb hv (Nat.lt_of_lt_of_le hz hle)
-  refine ⟨h, Y, U, U * b ^ Λ, by omega, hm, hY, ?_, ?_⟩
-  · exact ⟨hb, left_block hb hV hn hv hθ hpad, right, rfl, hU, hunit, hdrift, hx,
-      hbal, hW, hroom, hgap, hs⟩
-  · refine ⟨⟨V, θ, hV, hn, hv, hθ, rfl, hpad⟩,
-      fun _ hj => left_block_at hb hV hn hv hθ hpad hj,
-      fun _ hj => square_block_step hb hV hn hv hθ hpad hj, ?_⟩
-    intro x hxy
-    have hsize : Y < b ^ (d0 + θ + (h+h)) := by
-      rw [Nat.pow_add b (d0 + θ), Nat.pow_add b d0]
-      exact Nat.mul_lt_mul_of_pos_right
-        (Nat.mul_lt_mul_of_pos_right hsmall (Nat.pow_pos (by omega))) (Nat.pow_pos (by omega))
-    have hcap := digits_power_bound hb (Nat.lt_trans hxy hsize)
-    rw [Nat.mul_add, Nat.mul_add, Nat.mul_add] at hcap
-    have hA : -A ≤ (A.natAbs : Int) := by simpa using (Int.le_natAbs (a := -A))
-    omega
+  obtain ⟨Y,hY,boundary,left,right⟩ := BridgeBoundary.choose hb S.after S.padding h (by omega)
+  exact ⟨h,Y,U,U*b^Λ,by omega,hm,hY,
+    ⟨hb,left,right,rfl,hU,hunit,hdrift,hx,hbal,hW,hroom,hgap,hs⟩,boundary⟩
 
 /-- External placement with one common cutoff for height and both field
 lengths. Use `placement_seed` and `PlacementSeed.prepare` separately to keep

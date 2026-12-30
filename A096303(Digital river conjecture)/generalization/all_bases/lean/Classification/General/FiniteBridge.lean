@@ -1,3 +1,4 @@
+import Classification.General.JointIncreasing
 import Classification.General.Assignment
 import Classification.General.Joining
 import Classification.General.Placement
@@ -24,11 +25,13 @@ structure Ready (b d0 R n K m L c : Nat) (A : Int)
     ∃ (T : Nat → Int) (r : Fin M → Nat → Int), Translations b n T ∧
       ∀ i, DecreasingCertificate b d0 R (τ i) (w i) n (a i) W (y i) A (r i) T
 
-theorem ready_decreasing (S : PlacementSeed b e u h0 d0 R A) (hd : m ∣ b-1)
+theorem ready_compatible (S : PlacementSeed b e u h0 d0 R A) (hd : m ∣ b-1)
     (hm : m%2 = 1) (hQ : Q = b^q) (hn : n = b*Q-1) (room : 4*M+4 ≤ Q)
     (ht : ∀ i, 1 ≤ τ i ∧ τ i+4*M+4 ≤ Q)
     (hζ : ∀ i, ((ζ i : Int)+τ i+w i+A) % ↑m = (1 : Int) % ↑m)
-    (keys : ∀ i, LeastKey m η (ζ i) (k i)) (hK : ∀ i, k i < K) :
+    (pos : ∀ i, 1 ≤ k i)
+    (coherent : ∀ i j, ζ i % m = ζ j % m → k i = k j)
+    (hK : ∀ i, k i < K) :
     ∃ (y : Fin M → Nat) (L c : Nat),
       Ready b d0 R n K m L c A τ w (fun i => K-k i) y ζ := by
   have hb := S.base
@@ -46,10 +49,11 @@ theorem ready_decreasing (S : PlacementSeed b e u h0 d0 R A) (hd : m ∣ b-1)
   have phases (i) : (x i + 2^(n-j+1)*ζ i)%m = 0 :=
     lead_phase_int hb2 hd (ht i).1 ha0 hc0 S.residue_int S.padding (hζ i) (ht' i).2
   have same : ∀ i r, x i % m = x r % m → k i = k r :=
-    fun _ _ e => eq_key hm keys phases e
-  have hk (i) : 1 ≤ k i ∧ k i < K := ⟨(keys i).pos, hK i⟩
+    fun i j e => coherent i j (odd_pow_two_cancel hm
+      (lead_residue_eq (by omega) (phases i) (phases j) e))
+  have hk (i) : 1 ≤ k i ∧ k i < K := ⟨pos i, hK i⟩
   obtain ⟨out, L0, free⟩ := assign_rows (l:=Q+1) hb hd hm
-    (fun i => ⟨(keys i).pos, Nat.le_of_lt (hK i)⟩) same (by unfold j; omega) hj
+    (fun i => ⟨pos i, Nat.le_of_lt (hK i)⟩) same (by unfold j; omega) hj
   obtain ⟨z, L1, hz, peel⟩ := peel_exists hb hQ (Nat.le_trans lower hj) k out hk
   let L := L0+L1
   let C := (b-1)*b^L
@@ -74,6 +78,16 @@ theorem ready_decreasing (S : PlacementSeed b e u h0 d0 R A) (hd : m ∣ b-1)
   exact ⟨y,L,L,hL,fun i => (cert i).phase hb2 hd prelim.multiple
     ha0 hc0 S.residue_int S.padding (hζ i) hT.1, realize⟩
 
+theorem ready_decreasing (S : PlacementSeed b e u h0 d0 R A) (hd : m ∣ b-1)
+    (hm : m%2 = 1) (hQ : Q = b^q) (hn : n = b*Q-1) (room : 4*M+4 ≤ Q)
+    (ht : ∀ i, 1 ≤ τ i ∧ τ i+4*M+4 ≤ Q)
+    (hζ : ∀ i, ((ζ i : Int)+τ i+w i+A) % ↑m = (1 : Int) % ↑m)
+    (keys : ∀ i, LeastKey m η (ζ i) (k i)) (hK : ∀ i, k i < K) :
+    ∃ (y : Fin M → Nat) (L c : Nat),
+      Ready b d0 R n K m L c A τ w (fun i => K-k i) y ζ := by
+  refine ready_compatible S hd hm hQ hn room ht hζ (fun i => (keys i).pos) ?_ hK
+  exact fun i j e => (keys i).eq_of_mod (keys j) e rfl
+
 theorem bounded_inputs (r : Fin M → Nat → Int) (n : Nat) :
     ∃ N, ∀ i j, j ≤ n → (r i j).toNat ≤ N := by
   obtain ⟨u,h⟩ := fin_bound (fun i : Fin (n+1) => (List.ofFn (fun k => (r k i.val).toNat)).sum)
@@ -93,27 +107,40 @@ theorem bounded_inputs (r : Fin M → Nat → Int) (n : Nat) :
     have := ih mem
     omega
 
-/-- Realize both digit constructions on every sufficiently late progression
-chosen in advance. The width of the final translated point is below b^h. -/
-theorem Ready.place {c L : Nat} {a y : Fin M → Nat}
+/-- The prescribed rows are complete before either prefix is selected.
+The same certificate therefore works at different external heights. -/
+structure Packed (b d0 R n J K d limit : Nat) (A : Int) {M : Nat}
+    (τ w k χ : Fin M → Nat) (T : Nat → Int) : Prop where
+  small : ∀ i, χ i ≤ limit
+  run : ∀ {e P Y H Λ U X W v Z l : Nat}, limit < l → limit < Λ →
+    BridgePlacement b e P Y H d0 d Λ U X W v R n Z l A T →
+    ∀ i, τ i < P → w i < P →
+      term b e (Y - τ i*P - 1 - w i) (n+1+2*J-K+k i) = Y+X+χ i
+
+/-- Fix every field that precedes the last interpolation. Different
+target residues may be assigned to different labels. -/
+theorem Ready.pack {c L : Nat} {a y : Fin M → Nat}
     (prepared : Ready b d0 R n K m L c A τ w a y ζ)
     (S : PlacementSeed b e u h0 d0 R A)
     (hD : b-1 = 2^α*m) (hm : m%2 = 1) (hJ : 4*M ≤ J) (hkJ : K+α ≤ J)
     (hq : n = b^(q+1)-1) (maxK : (q+1)*K < J)
     (ha : ∀ i, 0 < a i ∧ a i+k i = K)
-    (hk : ∀ i, 2^(k i)*ζ i % m = η % m) :
-    ∀ H0, ∃ h Y z : Nat, H0 < h ∧ h%u = h0%u ∧
-      b*b^(h+h) ≤ Y ∧ BridgeBoundary b e d0 h Y A ∧ z < b^h ∧
-      (∀ i, τ i < b^h ∧ w i < b^h) ∧
-      ∀ i, term b e (Y - τ i*b^h - 1 - w i) (n+1+2*J-K+k i) = Y+z := by
+    (target : Fin M → Nat) (hk : ∀ i, 2^(k i)*ζ i % m = target i % m)
+    (spare : Nat) :
+    ∃ (d limit : Nat) (T : Nat → Int) (χ : Fin M → Nat),
+      d0+u+1+spare ≤ d ∧ d%(b-1)=1 ∧ Translations b n T ∧
+      (∀ i j, target i % m = target j % m → χ i = χ j) ∧
+      Packed b d0 R n J K d limit A τ w k χ T := by
   have hb : 2 ≤ b := Nat.le_trans (by decide : 2 ≤ 3) S.base
-  obtain ⟨z, v0, choose⟩ := increasing_of_cycle S.base hD hm hJ hkJ a y k ζ ha prepared.phases hk
+  obtain ⟨z, v0, same, choose⟩ :=
+    joint_increasing_of_cycle S.base hD hm hJ hkJ a y k ζ target ha prepared.phases hk
+  obtain ⟨z0, bz⟩ := fin_bound z
   obtain ⟨p0, grow⟩ := layout_ready (n:=n) (K:=K) hb prepared.low
   let p := p0+v0
   let v := (b-1)*b^p
-  obtain ⟨Z,block⟩ := increasing_power (p:=p) hb choose (Nat.le_add_left _ _)
+  obtain ⟨Z,block⟩ := joint_increasing_power (p:=p) hb choose (Nat.le_add_left _ _)
   obtain ⟨l0, pad⟩ := grow p (Nat.le_add_right _ _)
-  let l := l0+v+z+d0+u
+  let l := l0+v+z0+d0+u+spare
   let W := Z*b^l
   have layout : Layout b n K L ((b-1)*b^c) v W :=
     pad l (by unfold l; omega) Z block.pos block.multiple
@@ -129,17 +156,52 @@ theorem Ready.place {c L : Nat} {a y : Fin M → Nat}
         exact block.initial i hi (Nat.lt_of_le_of_lt (Nat.le_trans hi' le) maxK))
   have lhigh := pow_grows hb l
   obtain ⟨d,large,_,hd,merge⟩ := block.meet l
-    (by unfold l at *; omega) (by change v ≤ l; unfold l; omega)
-  have span : d0+u+1 ≤ d := by unfold l at large; omega
+    (fun i => Nat.lt_of_le_of_lt (bz i) (by unfold l at *; omega))
+    (by change v ≤ l; unfold l; omega)
+  have span : d0+u+1+spare ≤ d := by unfold l at large; omega
   obtain ⟨T,r,hT,cert⟩ := prepared.realize v W layout
   obtain ⟨N,ub⟩ := bounded_inputs r n
-  let limit := N + (2*J*W + z)
-  obtain ⟨Λ, W', v', Z', l', hL, hΛ, place⟩ := S.prepare n d span hd T hT.1 hT.2 limit
-  have small (i j) (_ : 1 ≤ j) (h : j ≤ n) : (r i j).toNat < b^l' := by
+  let χ := fun i => 2*J*W+z i
+  let limit := N + (2*J*W + z0)
+  have cap (i) : χ i ≤ limit := by
+    have := bz i
+    unfold χ limit
+    omega
+  refine ⟨d,limit,T,χ,span,hd,hT,fun i j eq => congrArg (2*J*W+·) (same i j eq),
+    cap,?_⟩
+  intro e' P Y H Λ U X W' v' Z' l' hL hΛ actual i ht hw
+  have small (j) (_ : 1 ≤ j) (h : j ≤ n) : (r i j).toNat < b^l' := by
     apply Nat.lt_trans _ (pow_grows hb l')
     exact Nat.lt_of_le_of_lt (Nat.le_trans (ub i j h) (Nat.le_add_right _ _)) hL
-  have bot := Nat.lt_of_le_of_lt (Nat.le_add_left (2*J*W+z) N) hΛ
-  have top : 2*J*W+z < b^Λ := Nat.lt_trans bot (pow_grows hb Λ)
+  have top : χ i < b^Λ := Nat.lt_trans (Nat.lt_of_le_of_lt (cap i) hΛ) (pow_grows hb Λ)
+  have htime : n+1+2*J-K+k i = n+1+(2*J-a i) := by have := ha i; omega
+  have bound : term b d (a i*W+y i) (2*J-a i) < b^Λ := by rw [merge i]; exact top
+  rw [htime, realize_bridge actual (cert i) small ht hw bound, merge i]
+
+/-- Realize both digit constructions on every sufficiently late progression
+chosen in advance. The width of the final translated point is below b^h. -/
+theorem Ready.place {c L : Nat} {a y : Fin M → Nat}
+    (prepared : Ready b d0 R n K m L c A τ w a y ζ)
+    (S : PlacementSeed b e u h0 d0 R A)
+    (hD : b-1 = 2^α*m) (hm : m%2 = 1) (hJ : 4*M ≤ J) (hkJ : K+α ≤ J)
+    (hq : n = b^(q+1)-1) (maxK : (q+1)*K < J)
+    (ha : ∀ i, 0 < a i ∧ a i+k i = K)
+    (hk : ∀ i, 2^(k i)*ζ i % m = η % m) :
+    ∀ H0, ∃ h Y z : Nat, H0 < h ∧ h%u = h0%u ∧
+      b*b^(h+h) ≤ Y ∧ BridgeBoundary b e d0 h Y A ∧ z < b^h ∧
+      (∀ i, τ i < b^h ∧ w i < b^h) ∧
+      ∀ i, term b e (Y - τ i*b^h - 1 - w i) (n+1+2*J-K+k i) = Y+z := by
+  have hb : 2 ≤ b := Nat.le_trans (by decide : 2 ≤ 3) S.base
+  obtain ⟨d,limit,T,χ,large,hd,hT,same,pack⟩ :=
+    prepared.pack S hD hm hJ hkJ hq maxK ha (fun _ => η) hk 0
+  have common : ∃ z : Nat, z ≤ limit ∧ ∀ i, χ i = z := by
+    by_cases hp : 0 < M
+    · let r : Fin M := ⟨0,hp⟩
+      exact ⟨χ r,pack.small r,fun i => same i r rfl⟩
+    exact ⟨0,Nat.zero_le _,fun i => by have := i.isLt; omega⟩
+  obtain ⟨z,hz,all⟩ := common
+  obtain ⟨Λ, W', v', Z', l', hL, hΛ, place⟩ := S.prepare n d large hd T hT.1 hT.2 limit
+  have top : z < b^Λ := Nat.lt_trans (Nat.lt_of_le_of_lt hz hΛ) (pow_grows hb Λ)
   obtain ⟨t0,ht⟩ := fin_bound τ
   obtain ⟨w0,hw⟩ := fin_bound w
   intro H0
@@ -148,12 +210,10 @@ theorem Ready.place {c L : Nat} {a y : Fin M → Nat}
   have ht' (i) : τ i < b^h := Nat.lt_of_le_of_lt (ht i) (by omega)
   have hw' (i) : w i < b^h := Nat.lt_of_le_of_lt (hw i) (by omega)
   have hroom := actual.room
-  refine ⟨h,Y,X+(2*J*W+z),by omega,hmod,hY,edge,?_,fun i => ⟨ht' i, hw' i⟩,?_⟩
+  refine ⟨h,Y,X+z,by omega,hmod,hY,edge,?_,fun i => ⟨ht' i, hw' i⟩,?_⟩
   · omega
   intro i
-  rw [← Nat.add_assoc]
-  exact realize_bridge_table actual cert small ht' hw' (by omega : K ≤ 2*J)
-    (fun r => (ha r).2) merge top i
+  rw [pack.run hL hΛ actual i (ht' i) (hw' i), all i, Nat.add_assoc]
 
 /-- Terminal coalescence for a prescribed doubling target. The placement
 can be taken arbitrarily far out on any specified progression of heights.

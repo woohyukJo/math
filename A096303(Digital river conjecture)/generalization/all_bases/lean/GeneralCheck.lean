@@ -3,6 +3,10 @@ import Classification.General.HeightChoice
 import Classification.General.ObstructionData
 import Classification.General.EarlyRectangle
 import Classification.General.RequestsCounts
+import Classification.General.JointRectangle
+import Classification.General.FastCell
+import Classification.General.OuterTransfer
+import Classification.General.FastPlacement
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the computational certificates and of the original classification audit. -/
@@ -83,3 +87,34 @@ import Classification.General.RequestsCounts
 #print axioms Classification.General.Requests.site_count
 #print axioms Classification.General.Requests.later_site_count
 #print axioms Classification.General.Requests.guard_count
+#print axioms Classification.General.merge_pairs
+#print axioms Classification.General.joint_row_merge
+#print axioms Classification.General.joint_increasing_of_cycle
+#print axioms Classification.General.LeastKey.eq_of_mod
+#print axioms Classification.General.ready_compatible
+#print axioms Classification.General.Ready.pack
+#print axioms Classification.General.placement_seed_large
+#print axioms Classification.General.PlacementSeed.prepare_free
+#print axioms Classification.General.scaled_power_window
+#print axioms Classification.General.leading_prefix
+#print axioms Classification.General.prefix_window
+#print axioms Classification.General.prefix_margin
+#print axioms Classification.General.paired_prefix_window
+#print axioms Classification.General.joint_keys
+#print axioms Classification.General.joint_bridge
+#print axioms Classification.General.joint_rectangle
+#print axioms Classification.General.FreeSquare.residue
+#print axioms Classification.General.FreeSquare.entry
+#print axioms Classification.General.FreeSquare.last_cell
+#print axioms Classification.General.FastCell.digit_cost
+#print axioms Classification.General.FastCell.phase
+#print axioms Classification.General.CellExit.translate
+#print axioms Classification.General.AllLabels.join_cell
+#print axioms Classification.General.outer_transfer
+#print axioms Classification.General.outer_transfer_phase
+#print axioms Classification.General.outer_transfer_label
+#print axioms Classification.General.BridgeBoundary.choose
+#print axioms Classification.General.FastPlacement.arrive
+#print axioms Classification.General.FastPlacement.finish
+#print axioms Classification.General.FastPlacement.pair_timed
+#print axioms Classification.General.FastPlacement.meet_of_hits
