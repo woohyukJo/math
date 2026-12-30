@@ -109,7 +109,6 @@ def check_radix(b, counts):
     else:
         assert 25*D < B
         bound(b, c-3, 2*D, B, counts)
-    assert 2*c+2*(2*c-2).bit_length() <= b+5, (b, "zero lead")
     counts["radices"] += 1
 
 

@@ -19,6 +19,7 @@ import Classification.General.CoarseExtremal
 import Classification.General.CoefficientGrowth
 import Classification.General.NegativeFloor
 import Classification.General.LinearReverse
+import Classification.General.PositiveLead
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -238,3 +239,23 @@ import Classification.General.LinearReverse
 #print axioms Classification.General.negative_floor
 #print axioms Classification.General.Reverse.segment_linear
 #print axioms Classification.General.Reverse.Segment.linear_of_price
+#print axioms Classification.General.ExactPortion.growth
+#print axioms Classification.General.ExactPortion.matched
+#print axioms Classification.General.PortionHit.project
+#print axioms Classification.General.Projection.Nested.bounds
+#print axioms Classification.General.Projection.Nested.window
+#print axioms Classification.General.Projection.square_window
+#print axioms Classification.General.Projection.closed_groups
+#print axioms Classification.General.Chart.PositiveTail.first_hit
+#print axioms Classification.General.Chart.Trace.early_of_hold
+#print axioms Classification.General.FiniteEntrance.FirstEntry.fresh_of_right
+#print axioms Classification.General.FiniteEntrance.BlockMark.fresh_of_previous
+#print axioms Classification.General.InverseHit.inverse_step
+#print axioms Classification.General.InverseHit.margin
+#print axioms Classification.General.InverseHit.inverse_identity
+#print axioms Classification.General.InverseHit.deadline
+#print axioms Classification.General.PortionHit.positive_of_nonzero
+#print axioms Classification.General.Projection.positive_at
+#print axioms Classification.General.Projection.row_positive_at
+#print axioms Classification.General.Projection.row_window_of_cells
+#print axioms Classification.General.FiniteEntrance.eventual_capture_of_cells

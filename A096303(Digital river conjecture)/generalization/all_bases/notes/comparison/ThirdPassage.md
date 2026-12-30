@@ -108,6 +108,26 @@ In the last three cases these lower bounds on the decrease also ensure their res
 
 ## 4. The lead
 
-Use the inverse calculation (8) of TwoDigitPassage. For $b\ge64$, $A\le\lfloor7b/16\rfloor$. Below this range the certificate includes $2A+2r_0\le b+5$ for the least $r_0$ with $2^{r_0}>2A-2$. Thus the same proof excludes the first hit at the deadline at every $a\le A$ on a nonzero label, once there are enough clocks for these last updates. $\square$
+This part is uniform and admits an [integer proof in Lean](../../lean/Classification/General/InverseHit.lean). For every $b\ge2$, let $P=b^h$ and consider a first hit at the deadline of the exact nonnegative comparison with coefficient $a\le\lceil b/3\rceil$. Suppose the entry at clock $t_0<P$ satisfies $x(t_0)+b<P$. Then necessarily $a=1$ and the overshoot is zero.
+
+Indeed write $x(P)=P+w$, $v_j=P-1-x(P-j)$ and $r=\lfloor b/6\rfloor+2$. Then $v_0=-1-w$ and $v_j\ge0$ for available $j>0$. Complementing the state and clock for $j<r\le b$ gives
+$$
+             v_{j+1}+s(v_{j+1})=v_j+a+j.
+$$
+In particular $w+1\le a$. Assume $a\ge2$. We have
+$$
+       2a+2r\le b+5,\qquad
+       2a-2<4(\lfloor b/6\rfloor+1)\le 2^r.
+$$
+The first inequality follows by bounding the integer left side by $b+16/3$ and the second uses $2^k\ge k+1$.
+
+For every available $j\le r$,
+$$
+       v_j<b,\qquad
+       2^j(j+a-2-v_j)=a-1+w>0 .
+$$
+At $j=0$ this is immediate. If $j<r$ and one more step is available, then $v_j+a+j\le2a+2j-3\le b$. Hence $v_{j+1}<b$, since $b+s(b)=b+1$, and $2v_{j+1}=v_j+a+j$. This proves the identity by induction. If fewer than $r$ steps are available, the entry has deficit below $b$, contradicting its size. Otherwise $2^r\le a-1+w\le2a-2$, again impossible.
+
+Thus $a=1,w=0$. At the deadline $x(P)-P+a-1=0$, excluding a nonzero stable label. The [positive-lead theorem](../../lean/Classification/General/PositiveLead.lean) applies in particular at every $b\ge3,h\ge2$ for entries at most $h^2$, since $h^2+b<b^h$. The more general entry bound above covers any fixed polynomial for all sufficiently large $h$. $\square$
 
 The numerical coefficient in this note is deliberately separated from the coefficient in [AllLargeBases](../rivers/AllLargeBases.md). A large coefficient can make a passage occur much earlier than the desired bounded rectangle of hits. Passage and a positive lead alone do not control that other end of the lead range.

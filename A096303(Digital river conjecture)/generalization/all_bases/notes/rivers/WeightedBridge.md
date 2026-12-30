@@ -66,6 +66,8 @@ $$
 Multiplication by $1-r^b$ contradicts the strict part of (3). The same exclusion holds at $C$, on any spatial power in place of $P$. No period averaging enters this estimate.
 
 **A finite early table.** All first hits at $C$ by clock $P$, from any polynomial height in $h$ at any clock, have uniformly bounded lead and overshoot. Indeed use cells of length $Q$ and pivots $iQ$ at $iQ$. On any nonnegative portion above the pivot before the next one, the two prefixes remove exactly, preserving (1). By (5) on this smaller power the next pivot cannot be reached by local clock $(\Delta+2)R$. Above that next pivot on each later $R$-cell the exact coefficient on the excess is at most
+
+[The projection proof](../../lean/Classification/General/Projection.lean) shows that subtracting the two matched prefixes preserves the lead and overshoot exactly. If the last-cell entry estimate holds and the hit occurs strictly beyond the last cell's left endpoint at every order above $N$, it suffices to bound the pair at order $N$. The [physical capture argument](../../lean/Classification/General/ProjectionTrace.lean) uses a fresh signed hold, and [the inverse calculation](../comparison/ThirdPassage.md#4-the-lead) supplies positivity of the lead. The two comparison estimates remain inputs to this reduction.
 $$
                           C+1-(\Delta+2)=c-1 .
 $$
