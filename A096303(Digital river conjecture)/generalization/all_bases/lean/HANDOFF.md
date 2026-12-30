@@ -29,6 +29,7 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 - [여러 순환의 동시 배치](Classification/General/JointRectangle.lean)는 미리 정한 유한 목록에 대해 안쪽 구간의 크기와 위치를 독립적으로 정한다. [두 구간의 연결](Classification/General/FastPlacement.lean)에서 `pair_timed`는 `FastExit`를 가정하고 손증명의 식 (8)을 도출한다. 이 가정은 빠른 구간에 들어간 궤도가 정해진 범위의 위치로 나온다는 뜻이다.
 - [연속 실패의 배제](Classification/General/Obstruction.lean)는 가능한 마지막 반복을 역순으로 좁혀 간다. [구체적인 1,142개 표](Classification/General/ObstructionData.lean)에서 필요한 유한 부분은 커널로 판정한다.
 - [시간 부등식](Classification/General/MassData.lean)은 가중치 한 개를 쓰는 4,389건, 470개 구간으로 나눈 나머지 9건, 별도의 보조 상계 702건을 검증한다. [각 표에 필요한 검사와의 대응](Classification/General/RequestsData.lean)은 부호를 유지한 채 계수와 시간 범위를 대조한다. [정확한 개수](Classification/General/RequestsCounts.lean)도 커널에서 판정한다. `../notes/rivers`에서 `python -B emit_requests.py --all --check --jobs 7`을 실행하면 원 계산을 한 번 거쳐 세 종류의 입력 파일을 함께 비교한다.
+- [직선의 기울기별 상계](Classification/General/LinePrice.lean)는 정수인 지수와 계수를 허용한다. [오차 여유](Classification/General/MassSlackData.lean)는 정규화한 가중치 단위로 두 번에 걸쳐 각각 $10^{-14}$을 허용한다. [극한에서 유한 부등식으로의 전달](Classification/General/LimitPrice.lean)의 `sampled_row`는 각 구간의 가중치 증가량을 허용되는 직선으로 오차가 사라지도록 제어해야 한다.
 
 - [최초 진입](Classification/General/BoundaryEntry.lean), [부호 있는 시계](Classification/General/ChartTrace.lean), [음수 깊이 상계](Classification/General/ReverseChart.lean)는 한 블록 안에서 실제 궤도와 점화식을 잇는다. 같은 칸에 연속으로 두 번 위치해도 시계가 전진할 수 있으므로 `BlockMark`를 써서 반복을 판정한다.
 - [11–256의 조건부 판정](Classification/General/FiniteReduction.lean)은 표마다 `RowSuccess`를 요구한다. 반복이 강제되는 조건과 마지막 반복의 라벨, 이웃 블록 사이의 전달, 블록 1에서 마지막 목록까지의 진입이 남아 있다.

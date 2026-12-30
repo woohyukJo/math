@@ -18,6 +18,8 @@
 
 [시간 부등식](all_bases/lean/Classification/General/MassData.lean)과 [표 안에서의 쓰임](all_bases/lean/Classification/General/RequestsData.lean)도 커널로 확인했다. 13,017건 중 블록 3 이후에 필요한 것은 1,684건이다. 각 항목에서 부호 있는 매개변수를 계산하고, 해당하는 부등식을 확인한 뒤 높이와 시간의 자릿수 가중치를 비교한다. 실제 최대 기록의 증가량이 그 가중치 상계를 지킨다는 것은 별도로 증명해야 한다.
 
+[직선에 대한 정수 부등식](all_bases/lean/Classification/General/LinePrice.lean)과 [오차를 포함한 결론](all_bases/lean/Classification/General/LimitPrice.lean)도 증명했다. 각 구간에서 사용할 직선은 다를 수 있다. 초기 위치와 증가량에서 생기는 오차가 정규화한 가중치 기준으로 각각 $10^{-14}$ 이하가 되면 충분하다. 이는 임계값에 정확히 걸리는 구간이 없다는 정수 검증 결과다.
+
 **11–256을 같은 판정으로 묶었다.** [유한 진입 정리](all_bases/notes/rivers/FiniteEntrance.md)는 1,142개 비영 순환의 3,896개 위상 묶음에서 같은 방법으로 마지막 반복을 거꾸로 읽는다. 블록 $j$의 묶음 $i$에 남은 값을 $B_j(i)$라 하면 다음에 붙일 수 있는 값은
 $$
  B_{j+1}(i)=\{a\in S(i):\ \exists a'\in B_j(i+1),\ a\le a'+1\}

@@ -8,6 +8,9 @@ import Classification.General.FastCell
 import Classification.General.OuterTransfer
 import Classification.General.FastPlacement
 import Classification.General.ReverseChart
+import Classification.General.MassSlackRows
+import Classification.General.LinePrice
+import Classification.General.LimitPrice
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -152,3 +155,23 @@ import Classification.General.ReverseChart
 #print axioms Classification.General.BridgeBoundary.block_trace
 #print axioms Classification.General.BlockTrace.exit_cases
 #print axioms Classification.General.eventual_tight_block_traces
+#print axioms Classification.General.Mass.Slack.scalar_margins
+#print axioms Classification.General.Mass.Slack.support_margins
+#print axioms Classification.General.Mass.Slack.interval_margins
+#print axioms Classification.General.Mass.Slack.Vanishing.near
+#print axioms Classification.General.Mass.Slack.Near.entry
+#print axioms Classification.General.Mass.Slack.Approximation.no_hit
+#print axioms Classification.General.Mass.Slack.Listed.no_hit
+#print axioms Classification.General.Requests.row_margins
+#print axioms Classification.General.Requests.Covered.simultaneous
+#print axioms Classification.General.LinePrice.line_bound
+#print axioms Classification.General.LinePrice.scalar_budget
+#print axioms Classification.General.LinePrice.step_budget
+#print axioms Classification.General.LinePrice.follows
+#print axioms Classification.General.LinePrice.no_hit
+#print axioms Classification.General.LinePrice.Rate.Allows.transfer
+#print axioms Classification.General.LinePrice.Approximable.single
+#print axioms Classification.General.LinePrice.Approximable.increment
+#print axioms Classification.General.LinePrice.Sampled.listed
+#print axioms Classification.General.LinePrice.Sampled.no_hit
+#print axioms Classification.General.LinePrice.sampled_row
