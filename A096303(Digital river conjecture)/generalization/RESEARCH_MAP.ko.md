@@ -6,9 +6,13 @@
 
 **현재 증명 경로.** [127 이하](all_bases/notes/rivers/SmallBases.md)의 비교 자료, [128~256](all_bases/notes/rivers/SuffixEntrance.md)의 위상별 시간 상계, [257~262,143](all_bases/notes/rivers/MovingRows.md)의 통합 검사, [$2^{18}$ 이상](all_bases/notes/rivers/ThreeLevels.md)의 구간별 추정이 같은 합류 논증에 필요한 조건을 공급한다. 아래에는 이전 단계에서 쓰던 방법도 연구 순서대로 남긴다.
 
-**큰 진법의 단일 증명.** [$2^{32}$ 이상](all_bases/notes/rivers/LogarithmicDepth.md)에서는 진법의 크기에 따른 추가 구분과 계수표를 없앴다. 주기가 길면 각 주파수에서 시간 평균을 뺀 뒤 누적한다. [누적값의 제곱평균 제곱근](all_bases/notes/comparison/PrimitiveAverage.md)이 $1/\sqrt{12b}$ 이하이고, 이 상계는 주기 길이와 무관하다. [삼각다항식 두 개를 서로 반대 방향으로 한 칸씩 옮기면](all_bases/notes/comparison/OneMeshAverage.md) 평균 오차에서 주파수 개수의 로그 인자가 사라진다. 짧은 주기는 한 주기 안에서 시계를 좌우로 옮겨 평균을 낸다. 두 방법으로 얻은 오차를 [같은 정수 점화식](all_bases/notes/rivers/ProfileEntrance.md)에 적용한다.
+**큰 진법의 공통 증명.** [$b\ge2^{27}$](all_bases/notes/rivers/CommonDepth.md)에서는 $L=1+\log_2 b$로 두고 $24\cdot3^{J-4}\ge .75L-3$인 최소 정수 $J\ge4$를 택한다. 모든 순환에서 시계 한 바퀴는 $b^J$걸음이고 목표 높이는 $b^{J+1}$이다. 주기가 길면 가장 낮은 한 자리를 먼저 평균 내고 나머지 $J-1$자리를 비교한다. 짧으면 $J$자리를 함께 비교한다. 마지막 구간이 넓을수록 앞선 단계의 끝점이 합류에 유리한 방향으로 더 많이 움직였다는 사실이 공통 공식의 핵심이다.
 
-마지막 폭이 클수록 그 이전 단계들에서 합류에 유리한 방향으로 끝점이 더 많이 이동했어야 한다. 이 두 양을 함께 추적하면 $36\cdot3^{J-4}\ge .8(1+\log_2 b)-3$을 만족하는 최소 정수 $J\ge4$만큼의 자릿수만 남기면 된다. 이 구간에서 위상 목록을 읽거나 진법별 계산을 수행할 필요가 없다. 아래의 종전 상계들은 각 도구가 나온 과정을 보여 준다.
+진법별 계산을 없애기 위해 고정된 시간 주파수에서 공간 주파수의 푸리에 계수 제곱합을 [약수에 대한 최댓값](all_bases/notes/comparison/DivisorEnvelope.md)으로 제한한다. 각 분모의 약수 대신 모든 홀수를 허용해도 상계가 충분하다. 남는 수치 입력은 [고정된 적분 두 개](all_bases/notes/comparison/verify_divisor_envelope.py)와 [끝점 부등식](all_bases/notes/rivers/verify_common_depth.py)이다. 두 적분은 각 280개 지점에서 유리수로 상계를 구한다. 더 큰 진법과 더 높은 차수는 이 두 값에서 직접 추정한다.
+
+**직접 평균을 쓰는 이전 증명.** [$2^{32}$ 이상](all_bases/notes/rivers/LogarithmicDepth.md)에서는 진법의 크기에 따른 추가 구분과 계수표를 없앴다. 주기가 길면 각 주파수에서 시간 평균을 뺀 뒤 누적한다. [누적값의 제곱평균 제곱근](all_bases/notes/comparison/PrimitiveAverage.md)이 $1/\sqrt{12b}$ 이하이고, 이 상계는 주기 길이와 무관하다. [삼각다항식 두 개를 서로 반대 방향으로 한 칸씩 옮기면](all_bases/notes/comparison/OneMeshAverage.md) 평균 오차에서 주파수 개수의 로그 인자가 사라진다. 짧은 주기는 한 주기 안에서 시계를 좌우로 옮겨 평균을 낸다. 두 방법으로 얻은 오차를 [같은 정수 점화식](all_bases/notes/rivers/ProfileEntrance.md)에 적용한다.
+
+이전 증명에서는 $36\cdot3^{J-4}\ge .8(1+\log_2 b)-3$을 만족하는 최소 정수 $J\ge4$만큼의 자릿수만 남기면 된다. 이 구간에서 위상 목록을 읽거나 진법별 계산을 수행할 필요가 없다. 아래의 종전 상계들은 각 도구가 나온 과정을 보여 준다.
 
 **주기 전체를 생략하는 조건.** $2^{22}\le b<2^{23}$의 긴 주기 계산에서 기약분모를 $m$, $b=dm+1$, 순환 길이를 $\ell$, 가역 잉여류의 순환 개수를 $t_0=\varphi(m)/\ell$이라 하자. [시간에 가중치를 준 첫 추정](all_bases/notes/comparison/DiscountedMotion.md)은 $t_0\le2$, $2b\ge(t_0+1)2^{22}$, $1000b\le1009d\varphi(m)$이면 그 분모의 모든 순환을 한꺼번에 처리한다. 경로의 오차를 앞으로 적분하되 시간이 지날수록 가중치를 $e^{-s}$로 줄인다. 보정된 경로가 만족하는 미분식 덕분에 적분의 끝점이 하나만 남고, 경로가 얼마나 빠르게 변하는지도 같은 적분으로 제어된다.
 

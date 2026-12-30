@@ -32,7 +32,7 @@ The input consists of a common early exit, bounds for peak growth and speed, and
 |---|---|
 | $128\le b\le256$ | [SuffixEntrance](SuffixEntrance.md) tests 742 nonzero cycles. Only groups that can begin the remaining string need the corresponding time exclusion. The comparison uses one weight per test. |
 | $257\le b<2^{18}$ | [MovingRows](MovingRows.md) treats all 19,550,118 nonzero cycles with the same tests for every period. The comparison can use a continuous profile or two discrete words. The [width formula](AutomaticWeight.md) computes the admissible weight from two affine bounds. |
-| $b\ge2^{18}$ | [ThreeLevels](ThreeLevels.md) proves the result up to $2^{22}$ and invokes [AllPeriods22](AllPeriods22.md) for the subsequent estimates. From $2^{32}$, [LogarithmicDepth](LogarithmicDepth.md) gives a single analytic choice of depth for all larger bases. |
+| $b\ge2^{18}$ | [ThreeLevels](ThreeLevels.md) proves the result up to $2^{22}$ and invokes [AllPeriods22](AllPeriods22.md) for the subsequent estimates. From $2^{27}$, [CommonDepth](CommonDepth.md) gives a single analytic choice of depth for all larger bases. |
 
 The ranges are consecutive. They give coalescence on the prescribed cycle for arbitrary allowed starts and the given fixed drift. $\square$
 

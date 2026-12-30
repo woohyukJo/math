@@ -9,7 +9,7 @@ $$
           x+e\equiv2^l(y+e)\pmod m\ \text{for some }l\ge0 .\quad}    \tag{1}
 $$
 
-Use [OneCrossing](OneCrossing.md) at $b\ge2^{27}$. We work throughout with
+Use [CommonDepth](CommonDepth.md) at $b\ge2^{27}$. We work throughout with
 $$
                      B_0=2^{26}\le b<2B_0 .
 $$
