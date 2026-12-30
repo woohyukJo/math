@@ -89,7 +89,13 @@ This supplies the inputs of Section 1. Every obstruction has been excluded, so [
 
 ## 4. Verification and scope
 
-The [Lean proof](../../lean/Classification/General/Obstruction.lean) identifies (1) with existence of a compatible string. [The generated data](../../lean/Classification/General/ObstructionData.lean) are checked using kernel reduction. This includes coverage of stable nonzero residues, the period and least representative of each cycle, uniqueness of the keys and the first empty column. The physical conclusion in `row_entrance` is conditional on `Passage`. The validity of the input comparison estimates is a separate obligation. Run `python -B emit_obstructions.py --check --jobs 10` to [regenerate and compare the tables](emit_obstructions.py).
+The [Lean proof](../../lean/Classification/General/Obstruction.lean) identifies (1) with existence of a compatible string. [The generated data](../../lean/Classification/General/ObstructionData.lean) are checked using kernel reduction. This includes coverage of stable nonzero residues, the period and least representative of each cycle, uniqueness of the keys and the first empty column. The physical conclusion in `row_entrance` is conditional on `Passage`. The validity of the input comparison estimates is a separate obligation.
+
+The [integer mass checks](../../lean/Classification/General/MassData.lean) establish (3) and the successive inequalities (4). Their [soundness proof](../../lean/Classification/General/MassIntervals.lean) compares cumulative masses at any common refinement of the grid. The theorem `timing_no_hit` assumes the indicated bounds on record increments. These are the inputs from Section 2 and have yet to be derived for actual trajectories in Lean.
+
+[The assignment of tests](../../lean/Classification/General/RequestsData.lean) is also checked. The kernel computes which groups require a test after pruning, checks the exact signed parameters before conversion to natural numbers, and matches all 13,017 occurrences with a certified request. The 742 rows with a common upper bound on the unit coefficient require 702 distinct additional guard tests. Every table calculation in these modules uses kernel reduction.
+
+To regenerate and compare the [obstruction tables](emit_obstructions.py), [mass certificates](emit_mass.py) and [assignment](emit_requests.py) in a single run, use `python -B emit_requests.py --all --check --jobs 7`. The generators supply candidate data. Lean checks the stored integers without invoking Python or C.
 
 Run the following command here with Python 3.10 or later, assertions enabled and a C11 compiler.
 

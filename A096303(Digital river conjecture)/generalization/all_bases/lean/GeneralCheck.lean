@@ -2,6 +2,7 @@ import Classification.General.Increasing
 import Classification.General.HeightChoice
 import Classification.General.ObstructionData
 import Classification.General.EarlyRectangle
+import Classification.General.RequestsCounts
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the computational certificates and of the original classification audit. -/
@@ -56,3 +57,29 @@ import Classification.General.EarlyRectangle
 #print axioms Classification.General.early_rectangle
 #print axioms Classification.General.BoundedEntrance.meet
 #print axioms Classification.General.exact_of_entrance
+#print axioms Classification.General.Mass.scalar_sound
+#print axioms Classification.General.Mass.cumulative_strict
+#print axioms Classification.General.Mass.cumulative_refine
+#print axioms Classification.General.Mass.Scalar.refined_gap
+#print axioms Classification.General.Mass.interval_sound
+#print axioms Classification.General.Mass.interval_no_hit
+#print axioms Classification.General.Mass.certified_no_hit
+#print axioms Classification.General.Mass.scalarCases_checked
+#print axioms Classification.General.Mass.supportCases_checked
+#print axioms Classification.General.Mass.intervalCases_checked
+#print axioms Classification.General.Mass.cut_count
+#print axioms Classification.General.Mass.timing_count
+#print axioms Classification.General.Mass.timing_distinct
+#print axioms Classification.General.Mass.timing_certified
+#print axioms Classification.General.Mass.timing_no_hit
+#print axioms Classification.General.Requests.sites_iff
+#print axioms Classification.General.Requests.check_sound
+#print axioms Classification.General.Requests.records_checked
+#print axioms Classification.General.Requests.records_rows
+#print axioms Classification.General.Requests.row_covered
+#print axioms Classification.General.Requests.estimate_covered
+#print axioms Classification.General.Requests.Required.survivor
+#print axioms Classification.General.Requests.row_requests
+#print axioms Classification.General.Requests.site_count
+#print axioms Classification.General.Requests.later_site_count
+#print axioms Classification.General.Requests.guard_count
