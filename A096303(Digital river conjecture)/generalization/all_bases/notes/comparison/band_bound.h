@@ -76,11 +76,12 @@ static int band_weight(Band v,V W,S G,U nu3,U last,U bend){
 static int band_period(Band v,V d){
     const V Q=PO_PRICE;
     if(192*v.ell>v.b || d>=437500)return 0;
-    const U r2[5]={61,63,64,66,70},r3[5]={287,313,340,370,405};
+    const U r2[5]={26,27,28,29,70},r3[5]={184,200,218,235,405};
+    V scale=v.e==4?v.B:v.b; /* ReturnGrowth uses 1/b below 2^22. */
     V b=v.b;
     V eta=up(2360000ull*v.ell+60*Q,b);
-    V W=up(Q*r3[v.e],v.B)+2*eta+up(Q*(v.N+100),b);
-    V loss=eta+up(Q*(r2[v.e]+2*r3[v.e]),v.B)+up(100*Q,b);
+    V W=up(Q*r3[v.e],scale)+2*eta+up(Q*(v.N+100),b);
+    V loss=eta+up(Q*(r2[v.e]+2*r3[v.e]),scale)+up(100*Q,b);
     V base=437500-d;
     S G=(S)base-(S)loss-(S)up(550000ull*v.ell+30*Q,b);
     if(band_weight(v,W,G,24,20112,0))return 1;
@@ -161,11 +162,12 @@ static int band_matched(Band v,V d,V cost){
 static int band_slow(Band v,V price,V fast){
     const V Q=PO_PRICE;
     if(v.e<2)return 0;
-    const U gains[3]={1744,1989,2256};
+    const U gains[3]={1200,1357,2256};
+    V scale=v.e==4?v.B:v.b;
     V u=gains[v.e-2],eta=price+up(380*Q,v.b);
     if(eta>20000)return 0;
-    V width=2*eta+up(u*Q,v.B)+up((v.N+100)*Q,v.b);
-    S gap=512000-(S)fast-(S)eta-(S)up((2*u+410)*Q,v.B)-(S)up(122*Q,v.b);
+    V width=2*eta+up(u*Q,scale)+up((v.N+100)*Q,v.b);
+    S gap=512000-(S)fast-(S)eta-(S)up((2*u+410)*Q,scale)-(S)up(122*Q,v.b);
     return band_weight(v,width,gap,45,1500,0);
 }
 

@@ -24,6 +24,7 @@ from verify_crossing_potential import log_bounds
 from verify_run_spacing import test as spacing, RADII
 from verify_poisson_bound import check as poisson
 from verify_slow_digits import check as slow_digits
+from verify_return_growth import direct as direct_counts, launch as growth_launch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]/"rivers"))
 from verify_spacing_bounds import short_bound
@@ -80,35 +81,15 @@ def price(e,small,wide=False):
 
 
 def launch(e,k):
-    """Bounds in counts of 1/b, valid simultaneously on [B,2B)."""
-    B=2**e
-    d=k+2
-    u=32*d
-    radii=[]
-    for j in range(e+1):
-        s=1<<j
-        a,b=s,B
-        count=0
-        while a<b:
-            a*=d+1
-            b*=d
-            count+=1
-        radii.append((s,count+d))
-    assert radii[0][1]+1+2 < u
-    m=n=0
-    while m<2*B:
-        low=max(m+1,B)
-        gain=0
-        for s,t in radii:
-            if s>=m+u:
-                break
-            steps=t+min(d,(2*d*s+low-1)//low)
-            gain=max(gain,min(low-1,m+u-s-1)//steps)
-        assert gain>0
-        m+=gain
-        n+=1
-    assert 2*n<B//10
-    return u+3,u+n+4,u+2*n+4
+    # The earlier upper bounds are retained at e>=22, k=3 for the
+    # fixed grids shared with LongPeriods and JointBand.
+    trial=growth_launch(e,k)
+    assert 0<trial[0]<trial[1]<trial[2]<2500
+    if k==3 and 22<=e<=26:
+        old=(163,737,1310) if e==22 else (163,1007,1850)
+        assert all(a<=b for a,b in zip(trial,old,strict=True))
+        return old
+    return trial
 
 
 def drops(i):
@@ -149,6 +130,10 @@ def scalar():
     spacing()
     poisson()
     slow_digits()
+    assert [direct_counts(e) for e in range(18,22)] == [
+        (26,184,927),(27,200,1057),(28,218,1200),(29,235,1357)]
+    assert max(direct_counts(e)[-1]*500 for e in (20,21)) < (1<<20)
+    assert 405+2*1357+50 < (1<<20)//250
     assert 23**2*60 < ROOT-1 and short_bound(23)==428
     assert Q(".05")*46 < 3
     assert Q("2.35")+Q("1.05")/192 < Q("2.36")

@@ -1,6 +1,6 @@
 # Joint frequency estimates up to the first interval without denominators
 
-**Status.** Hand argument with fixed integer and rational checks for the last part of [BandScan](BandScan.md). In $2^{22}\le b<2^{23}$ this calculation treats the remaining 78,399 pairs of a radix and a reduced denominator. No ordered list of phases is generated. An arithmetic identifier of a doubling orbit suffices at each of the 119 positive spatial frequencies and their negatives.
+**Status.** Hand argument with fixed integer and rational checks for the last part of [BandScan](BandScan.md). In $2^{22}\le b<2^{23}$ this calculation treats the remaining 78,395 pairs of a radix and a reduced denominator. No ordered list of phases is generated. An arithmetic identifier of a doubling orbit suffices at each of the 119 positive spatial frequencies and their negatives.
 
 For this calculation alone, including the initial denominator tests, run
 
@@ -88,4 +88,4 @@ Use the [shared kernels](phase_kernels.h) with the endpoint subtraction of [Temp
 
 There are at most $\lceil680/5\rceil=136$ time columns. The raw detuning product is bounded by $1300\cdot128^2\cdot300000^2<2^{63}$. For the squared sums use at most 119 times the square of the entire column. That square is below $(2^{28})^2$ in the kernel calculation and $(238\cdot550000)^2$ for each static norm. The products fit below $2^{62}$. Summing the upward integer roots and restoring the period factor costs less than $136\cdot41\cdot2^{31}<2^{44}$ by the root bound alone. More precisely $n(a+1)/L<765$ for $n=\lceil680L/a\rceil$ at the lower mesh index $a$. Thus the result is below $2^{42}$ before multiplication by one million. The code checks this and the final conversion to 32 bits. The rational driver checks (3) and (4) separately from these integer bounds.
 
-The 78,399 pairs give 45 nonempty comparisons. The maximum charge $K$ is $25.004797$, the largest $d$ is $.01698$ and the largest $d_s$ is $.9266$. The smallest margin in the last inequality of (4) exceeds $.005237$, on the collection at $p=5$ with $4\,200\,612\le b\le4\,328\,186$. Thus the upper interval needs no ordered phase comparison. $\square$
+The 78,395 pairs give 45 nonempty comparisons. The maximum charge $K$ is $25.004797$, the largest $d$ is $.01698$ and the largest $d_s$ is $.9266$. The smallest margin in the last inequality of (4) exceeds $.005237$, on the collection at $p=5$ with $4\,200\,612\le b\le4\,328\,186$. Thus the upper interval needs no ordered phase comparison. $\square$

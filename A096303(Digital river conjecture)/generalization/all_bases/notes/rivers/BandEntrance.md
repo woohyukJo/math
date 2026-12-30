@@ -1,6 +1,6 @@
 # One comparison test from $2^{18}$ to $2^{23}$
 
-**Status.** Hand proof candidate with a [finite integer and rational calculation](../comparison/BandScan.md). In the last dyadic interval, [MiddleDepth](MiddleDepth.md) supplies the cases with $P\ge40$ and [LongPeriods](../comparison/LongPeriods.md) the longer periods on every proper divisor. The comparison tests below prove the rest without generating an ordered phase list in that interval.
+**Status.** Hand proof candidate with a [finite integer and rational calculation](../comparison/BandScan.md). In the last dyadic interval, [MiddleDepth](MiddleDepth.md) supplies the cases with $P\ge40$ and [LongPeriods](../comparison/LongPeriods.md) the longer periods on every proper divisor. At $2^{21}\le b<2^{22}$ the same MiddleDepth argument covers $P\ge48$. The comparison tests below prove the rest without generating an ordered phase list in that interval.
 
 **Theorem.** For $2^{18}\le b<2^{23}$ let $m_{\rm odd}$ be the odd part of $b-1$. Fix any integer $e\ge0$. Write $T_e(x)=x+s_b(x)+e$. For nonnegative integers $x,y$ with $x+e,y+e>0$,
 $$
@@ -15,7 +15,7 @@ $$
 $$
 Here $m>1$ is odd and $\ell=\operatorname{ord}_m(2)$. A comparison applying to a given $m$ and all numerators automatically covers every lift of that denominator. Write $f_0(x)=\operatorname{avg}_i(\alpha_i-\lfloor x+\alpha_i\rfloor)$, $f_{\rm u}(x)=1/2-x$ and $d=\|f_0-f_{\rm u}\|_\infty$. We use the first velocity $G_{\rm u}=Rf_{\rm u}$ of [RotationIteration](../comparison/RotationIteration.md).
 
-For $h=22$, use the following tests only at $f=1$ and $P<40$. Sections 1–4 provide the local comparisons used by the other notes independently of this division into intervals.
+For $h=22$, use the following tests only at $f=1$ and $P<40$. For $h=21$ use them only at $P<48$. Sections 1–4 provide the local comparisons used by the other notes independently of this division into intervals.
 
 ## 1. What all the tests prove
 
@@ -64,7 +64,11 @@ $$
  B r_3&287&313&340&370&405
  \end{array}
 $$
-The one-hit tests at depth $h-5$ with 32 subdivisions verify them, including the $2/(b-1)$ reserve. Here $\tau=r_3$. The binary word may now have 23-bit prefixes. The frequency of $01$ is at least $1/46$, so the reserve $.05\cdot46<3$ still works. The inequality $\lambda+q_1-1\ge1/48$ for the empirical field uses [BinaryWidth](../comparison/BinaryWidth.md) with at most 23 bits. The upper and reverse inductions at all orders in Section 4 of ThreeLevels are unchanged.
+The one-hit tests at depth $h-5$ with 32 subdivisions verify them, including the $2/(b-1)$ reserve. Here $\tau=r_3$. For the full-period test at $18\le h\le21$ the program uses the smaller numerators
+$
+            b(r_2,r_3)=(26,184),(27,200),(28,218),(29,235)
+$
+respectively, supplied directly by [ReturnGrowth, (4)–(5)](../comparison/ReturnGrowth.md). The table above is sufficient for the moving-path estimates. The binary word may now have 23-bit prefixes. The frequency of $01$ is at least $1/46$, so the reserve $.05\cdot46<3$ still works. The inequality $\lambda+q_1-1\ge1/48$ for the empirical field uses [BinaryWidth](../comparison/BinaryWidth.md) with at most 23 bits. The upper and reverse inductions at all orders in Section 4 of ThreeLevels are unchanged.
 
 Let $\omega$ be the path price in [PathBounds](../comparison/PathBounds.md) and take $\eta=\omega+60/b$. Write $L(t)$ for a lower bound on $g_*/b+q_1-1$. With $q_1$ the first upper endpoint, the width and endpoint comparison of ThreeLevels gives
 $$
@@ -199,24 +203,16 @@ We finish the test starting from (6). Use the construction of [SignedClockShifts
 
 ### Count the integer height already earned
 
-Here is a single rule for all the ascent counts. Write $D=k+2$ locally, and $u=32D$. Use (5) of DigitProfile with reduction $(u+3)/b$ to construct the second return. For a parameter reduction $s/b$ from the first return cost, $s$ a positive integer, a first hit from zero needs at most
-$$
-  T(s,m)=\min\{j\ge0:s(1+1/D)^j\ge B\}
-            +D+\min\left(D,\left\lceil\frac{2Ds}{\max(B,m+1)}\right\rceil\right)
-                                                                    \tag{9}
-$$
-periods whenever $b>m$. Indeed the gain multiplies the shifted height by at least $1+1/D$ until it reaches $1/2$. The shifted height $B/b$ would already suffice. At most $\min(1,1/2+s/b)$ height remains, with gain at least $1/(2D)$ thereafter. Use $s=1,m=0$ in the first construction, where $1+T(1,0)<u$.
+Use [ReturnGrowth](../comparison/ReturnGrowth.md) with drop $1/k$ on the first velocity. In units of $1/b$ let $A_1,A_2$ denote the two tables of periods produced by its (4)–(5). The first argument of a table is the reduction numerator $s$. Use
+$
+ \begin{aligned}
+ b r_2 &= \min_s(s+A_1(s)+4),\\
+ b r_3 &= \min_s(s+A_2(s)+4),\\
+ b\tau &= \min_s(s+2A_2(s)+4) .                                    \tag{9}
+ \end{aligned}
+$
+Each minimum uses only positive powers of two and one, through $B$, for which a bound is available. The check gives $2A_2(s)<b/10$ at the last choice. At $h=22,k=3$ we may keep the larger previous triple $(163,737,1310)$ to share constants with the frequency tests. This works since (9) gives $(60,493,872)$ and all the original clearance conditions use the larger triple. At $23\le h\le26$ the same comparison gives upper bounds $(163,1007,1850)$ as needed in LongPeriods.
 
-For a second-level launch at reduction $u/b$, start a lower count $m=0$ in units $1/b$. Increase it by the largest of
-$$
-        \left\lfloor\frac{\min(u+m-s-1,\ \max(B,m+1)-1)}{T(s,m)}
-                                                       \right\rfloor
-$$
-over powers of two $1\le s\le B$ with $s<u+m$, stopping at $m\ge2B$. Indeed until a hit the true count is at least $m$ and $b\ge\max(B,m+1)$. Thus each positive increment satisfies both strict tests of [DigitProfile, (6)](../comparison/DigitProfile.md). The cap in the numerator grows with the proved height, so the true radix need not be fixed within the interval. Call the resulting number of periods $T_2$. We have $2T_2<b/10$. Use the reductions
-$$
-     r_2=(u+3)/b,\qquad r_3=(u+T_2+4)/b,\qquad
-                          \tau=(u+2T_2+4)/b .
-$$
 One hit gives the third return, two give the final launch $Z(v)\ge2/b$ on $1/10\le v\le1$.
 
 The inverse-time estimate in [CoupledRange, Section 3.2](CoupledRange.md) applies with the same four cells by (6) and the intercept bound $.5+p+d+y<.85$, using $d=0,y\le.067$ for the affine location. Thus

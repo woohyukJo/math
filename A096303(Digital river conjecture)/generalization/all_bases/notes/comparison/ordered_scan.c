@@ -183,6 +183,11 @@ typedef struct {
     U height;
 } JointRow;
 
+/* For a given modulus the analytic coverage is an upper interval. */
+static int period_cover(U b,U ell){
+    return (V)b>=(V)BAND_CAP*ell || (b>=2097152 && (V)b>=48ull*ell);
+}
+
 static void joint_run(U idx,U mode){
     const U lo=idx*WIDTH,hi=lo+WIDTH;
     ck(hi<=BAND_END && 1<=mode && mode<=3);
@@ -210,13 +215,13 @@ static void joint_run(U idx,U mode){
         if(mode==3)continue;
 
         U first=1+(U)up(BAND_BASE-1,m)*m;
-        U d=(V)first<(V)BAND_CAP*md.ell?mean_bound(md,band_w,band_real):0;
+        U d=period_cover(first,md.ell)?0:mean_bound(md,band_w,band_real);
         /* Below the cut use just the least radix that needs the list. */
         U b=first;
         U method=0;
-        if((V)b>=(V)BAND_CAP*md.ell)method=5;
+        if(period_cover(b,md.ell))method=5;
         else{
-            for(;b<BAND_TAIL&&(V)b<(V)BAND_CAP*md.ell;b+=m){
+            for(;b<BAND_TAIL&&!period_cover(b,md.ell);b+=m){
                 U how=band_proof(&md,b,d);
                 if(!how){method=0;break;}
                 if(how>method)method=how;
@@ -237,7 +242,7 @@ static void joint_run(U idx,U mode){
             U a=reps[j];ck(a>0&&a<m);
             if(method==6){
                 U d=full(m,a,md.ell);
-                for(U c=b;c<BAND_TAIL&&(V)c<(V)BAND_CAP*md.ell;c+=m){
+                for(U c=b;c<BAND_TAIL&&!period_cover(c,md.ell);c+=m){
                     if(!band_period(band_data(c,md.ell),d)){
                         printf("S %u %u %u %u %u %u\n",m,b,a,md.ell,d,c);
                         r->extra++;break;
