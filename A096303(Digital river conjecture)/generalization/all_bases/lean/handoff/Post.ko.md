@@ -33,6 +33,8 @@
 
 [기초 정리](../Classification/General/DigitBand.lean)는 두 고정된 시각 사이의 베르누이 질량으로 첫 도달을 배제한다. [두 가중치](../Classification/General/WidePrice.lean)의 정수 부등식은 43~127진법에서 커널로 검사했다. [표와의 연결](../Classification/General/WideRoster.lean)의 `wide_facts`에 따라 29건 모두 이 범위에 있고, 기울기 $b$의 계수는 $C+5$ 이상이다. `WideUnits.cuts`는 낮은 계수 $C-1$에서 기울기 1인 직선을 배제하면 두 부등식이 적용됨을 보인다. 이 배제 자체는 증명하지 않았다.
 
+[지연 상계](../../notes/rivers/WideDelay.md)의 [Lean 귀납](../Classification/General/WideDelay.lean)은 두 부등식에서 임의의 늦은 시작점에 대한 높이 상계를 얻는다. 시각 $b^{k+1}$까지의 높이는 $2b^k$ 미만이다. 지연 조건은 초기 높이 $F$에 대해 시작 시각이 $U(F+1)^2$ 이상인 것이다.
+
 ## 실행
 
 `generalization/all_bases/lean`에서 다음을 실행한다.

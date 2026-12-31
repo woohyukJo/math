@@ -49,6 +49,10 @@ import Classification.General.BlockCover
 import Classification.General.DigitBand
 import Classification.General.WidePrice
 import Classification.General.WideRoster
+import Classification.General.WideMove
+import Classification.General.WideHalf
+import Classification.General.WideStep
+import Classification.General.WideDelay
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -611,3 +615,14 @@ import Classification.General.WideRoster
 #print axioms Classification.General.Physical.Post.wide_checked
 #print axioms Classification.General.Physical.Post.wide_facts
 #print axioms Classification.General.Physical.Post.WideUnits.cuts
+#print axioms Classification.General.WidePrice.crossing
+#print axioms Classification.General.WidePrice.strip
+#print axioms Classification.General.WidePrice.add_head
+#print axioms Classification.General.WidePrice.late
+#print axioms Classification.General.WidePrice.after_delay
+#print axioms Classification.General.WidePrice.first_half
+#print axioms Classification.General.WidePrice.no_late_cross
+#print axioms Classification.General.WidePrice.step
+#print axioms Classification.General.WidePrice.steps
+#print axioms Classification.General.WidePrice.iterate
+#print axioms Classification.General.WidePrice.delayed
