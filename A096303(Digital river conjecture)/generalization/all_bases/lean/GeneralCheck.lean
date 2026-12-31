@@ -44,6 +44,7 @@ import Classification.General.DirectRoute
 import Classification.General.LowerTiming
 import Classification.General.CutGap
 import Classification.General.MissCover
+import Classification.General.StartCriterion
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -561,3 +562,17 @@ import Classification.General.MissCover
 #print axioms Classification.General.CutGap.translate
 #print axioms Classification.General.CutGap.below
 #print axioms Classification.General.CutGap.disappear
+#print axioms Classification.General.CutGap.Lane.no_cross
+#print axioms Classification.General.CutGap.Lane.project
+#print axioms Classification.General.CutGap.Lane.previous_miss
+#print axioms Classification.General.CutGap.Stage.at_pivot
+#print axioms Classification.General.CutGap.Stage.predecessor
+#print axioms Classification.General.CutGap.Stage.inherit_gap
+#print axioms Classification.General.CutGap.no_exceptions
+#print axioms Classification.General.CutGap.Lane.follow
+#print axioms Classification.General.CutGap.Stage.first_cut
+#print axioms Classification.General.CutGap.Stage.terminal
+#print axioms Classification.General.CutGap.split_ordinary
+#print axioms Classification.General.Physical.Post.Starts.comparisons
+#print axioms Classification.General.Physical.Post.Starts.success
+#print axioms Classification.General.Physical.Post.meet_of_starts

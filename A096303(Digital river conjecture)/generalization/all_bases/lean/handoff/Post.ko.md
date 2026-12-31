@@ -1,12 +1,12 @@
 # 11~127진법의 정지 이후 판정
 
-[DirectRoute](../Classification/General/DirectRoute.lean)의 `Physical.Post.meet_iff`는 11~127진법에서 임의의 음이 아닌 이동량에 대한 합류 판정을 준다. **조건부** 정리다. 입력에는 실제 두 강의 움직임에 대한 가정이 없다. 다음 세 가지는 기울기별 가격과 정지 직후의 점화식에 관한 가정이다.
+[StartCriterion](../Classification/General/StartCriterion.lean)의 `Physical.Post.meet_of_starts`는 11~127진법에서 임의의 음이 아닌 이동량에 대한 합류 판정을 준다. **조건부** 정리다. 입력에는 실제 두 강의 움직임에 대한 가정이 없다. 다음 세 가지는 기울기별 가격과 정지 직후의 점화식에 관한 가정이다.
 
 | 입력 | 의미 | 검증 상태 |
 |---|---|---|
 | `PeakBatch.Peaks` | 표의 하한보다 한 단위 아래에서 시작 높이에 선형인 상계 | [높이 검사](Peaks.ko.md)의 네이티브 집계로 전체 충족 |
 | `OrderedCharge.Batch.Speeds` | 기울기 $b$인 직선의 계수 하한 | [속도 검사](Speed.ko.md) 뒤 11~66진법 45행·122그룹이 남음 |
-| [`Physical.Post.Comparisons`](../Classification/General/DirectLaunch.lean) | 공통 조기 도달, 더 낮은 계수에서의 해당 군 조기 도달, 두 끝점 중 하나에 도달한다는 성질 | 비교 점화식에서 공급해야 함 |
+| [`Physical.Post.Starts`, `WideEnds`](../Classification/General/StartCriterion.lean) | 공통 조기 도달과 낮은 계수에서의 조기 도달, 폭 3일 때의 두 끝점 중 하나에 도달한다는 성질 | 비교 점화식에서 공급해야 함 |
 
 ## 실제 궤도에서 비교 점화식으로
 
@@ -25,6 +25,10 @@
 - 폭 3인 29건은 $a=C=d+1,\ell=1$이다. 조기 도달은 공통 가정에서 나오며 큰 쪽 끝점에 한 칸의 여유가 있다.
 - 블록 1의 왼쪽 폭이 커져야 하는 경우를 전수 검사했다. 한 군 또는 두 군 뒤에서 $C-1$을 지원하는 증명이 위의 요청에 이미 포함되어 있다. 별도 조기 도달 표는 필요 없다.
 
+## 폭 1의 끝점 가정 제거
+
+[영문 증명](../../notes/rivers/TerminalGap.md)과 [Lean 정리](../Classification/General/OrdinaryExit.lean)는 폭 1인 1,094건의 끝점 대안을 조기 도달과 기존의 두 상계에서 유도한다. [계수 이동](../Classification/General/LowerTiming.lean)을 통해 0번 블록의 기존 시간 검사를 함께 쓴다. 충분히 큰 차수에서 아슬아슬하게 놓친 부족량이 존재한다면 같은 차수의 마지막 두 칸에서 각각 한 단계 낮은 후보가 나온다. [유한 덮개](../Classification/General/MissCover.lean)로 이 두 관계가 양립할 수 없음을 보였다. 원래의 `Comparisons`에서 새 정리를 통해 자동으로 공급하는 필드는 `ordinary`다.
+
 ## 실행
 
 `generalization/all_bases/lean`에서 다음을 실행한다.
@@ -36,4 +40,4 @@
 
 두 번째 명령은 기존 두 네이티브 집계 파일을 읽는다. 새 환경에서는 `./check-post.ps1 -Threads 2 -Refresh`로 두 입력부터 확인한다. 이 옵션은 캐시가 없다면 무거운 계산을 시작한다.
 
-[네이티브 결합](../Classification/Native/Post.lean)의 `Classification.Native.Post.meet_iff_from67`은 67~127진법에서 그 진법의 `Comparisons`만을 요구한다. `Classification.Native.Post.meet_iff`는 더 작은 진법에서도 해당 진법의 잔여 행만 추가로 요구한다. 두 정리에는 `Lean.ofReduceBool`이 포함된다. 이 파일에서 추가로 `native_decide`를 실행하지는 않는다.
+[네이티브 결합](../Classification/Native/Post.lean)의 `Classification.Native.Post.meet_of_starts_from67`은 67~127진법에서 그 진법의 `Starts`, `WideEnds`만을 요구한다. `Classification.Native.Post.meet_of_starts`는 더 작은 진법에서도 해당 진법의 잔여 행만 추가로 요구한다. 두 정리에는 `Lean.ofReduceBool`이 포함된다. 이 파일에서 추가로 `native_decide`를 실행하지는 않는다.

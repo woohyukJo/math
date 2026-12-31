@@ -1,4 +1,4 @@
-import Classification.General.DirectRoute
+import Classification.General.StartCriterion
 import Classification.Native.PeakData
 import Classification.Native.OrderedData
 
@@ -44,5 +44,20 @@ theorem meet_iff_from67 (hb : 67 ≤ b) (upper : b ≤ 127)
     (hx : Permitted e x) (hy : Permitted e y) :
     Meet b e x y ↔ ∃ n, (x+e)%m = 2^n*(y+e)%m :=
   meet_iff (by omega) upper factor odd C (remaining_of_large hb) hx hy
+
+/-- The 1,094 width-one alternatives are supplied by the kernel.
+The remaining endpoint hypotheses concern the 29 width-three groups. -/
+theorem meet_of_starts (hb : 11 ≤ b) (upper : b ≤ 127)
+    (factor : b-1=2^α*m) (odd : m%2=1) (S : ForBase b Starts)
+    (wide : ForBase b WideEnds) (rest : Remaining b)
+    (hx : Permitted e x) (hy : Permitted e y) :
+    Meet b e x y ↔ ∃ n, (x+e)%m = 2^n*(y+e)%m :=
+  General.Physical.Post.meet_of_starts hb upper factor odd S wide (peaks b) (speeds rest) hx hy
+
+theorem meet_of_starts_from67 (hb : 67 ≤ b) (upper : b ≤ 127)
+    (factor : b-1=2^α*m) (odd : m%2=1) (S : ForBase b Starts)
+    (wide : ForBase b WideEnds) (hx : Permitted e x) (hy : Permitted e y) :
+    Meet b e x y ↔ ∃ n, (x+e)%m = 2^n*(y+e)%m :=
+  meet_of_starts (by omega) upper factor odd S wide (remaining_of_large hb) hx hy
 
 end Classification.Native.Post

@@ -20,7 +20,7 @@ try {
             throw "Build $inputModule first or run check-post.ps1 -Refresh"
         }
     }
-    lake build +Classification.General.DirectRoute
+    lake build +Classification.General.StartCriterion
     if ($LASTEXITCODE) { throw 'Post-hold reduction build failed' }
     $out = '.lake/build/lib/lean/Classification/Native/Post.olean'
     lake env lean -o $out Classification/Native/Post.lean
@@ -34,6 +34,10 @@ try {
         'Classification.Native.Post.speeds' = $true
         'Classification.Native.Post.meet_iff' = $true
         'Classification.Native.Post.meet_iff_from67' = $true
+        'Classification.General.CutGap.split_ordinary' = $false
+        'Classification.General.Physical.Post.meet_of_starts' = $false
+        'Classification.Native.Post.meet_of_starts' = $true
+        'Classification.Native.Post.meet_of_starts_from67' = $true
     }
     $audit = @('import Classification.Native.Post')
     $audit += @($expected.Keys | Sort-Object | ForEach-Object { "#print axioms $_" })
