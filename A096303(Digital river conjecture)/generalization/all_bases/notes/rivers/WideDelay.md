@@ -86,3 +86,23 @@ in $[T,bT]$, the choice $U\ge b^2$ ensures $F\le T/b$.
 Otherwise apply the bound at the preceding power and use the output
 as the next input. [The induction](../../lean/Classification/General/WideDelay.lean)
 does not require a clock boundary at entry.
+
+## Use at the penultimate and first cuts
+
+The [common descent](../../lean/Classification/General/OrdinaryExit.lean)
+allows an excess bound $Wb^k+L(F+1)$ up to clock $b^{k+1}$, with
+$0\le W\le2$. At the penultimate cut there is only one cell $Q=b^k$
+of time left. The bound on the excess is therefore
+$Wb^{k-1}+O(k)$, strictly less than $Q$ even after adding the cubic
+deficit allowance. This is the only change needed in the predecessor
+argument of [TerminalGap](TerminalGap.md). At the first cut the extra
+term can reach $WQ$.
+
+For the wide groups we can take $W=2$ and $L=0$. With common early
+exit and the unit-line exclusion above, [wide_split](../../lean/Classification/General/WideExit.lean)
+gives the sharper alternative
+$$
+ x(nQ)\le3Q \quad\text{or}\quad x(nQ)\ge nQ-3(b-1)(k+1)/2.
+$$
+The large alternative needs no extra cell of slack. The comparison
+does not by itself establish early exit or exclude a unit line.

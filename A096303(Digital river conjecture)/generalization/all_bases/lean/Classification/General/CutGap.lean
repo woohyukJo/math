@@ -121,15 +121,28 @@ theorem jump (seg : BeforeTop b a (b^h) lo hi x) (hb : 2 ≤ b) (large : a.toNat
     rw [show j+1-t = (j-t)+1 by omega,Nat.succ_mul]
     omega
 
+/-- A delayed excess gets W whole cells at the scale of its time
+horizon, in addition to the linear allowance. W=0 gives Delay. -/
+def Pace (b : Nat) (a : Int) (allow : Int → Prop) (U L W : Nat) : Prop :=
+  ∀ {p : Int} {k F lo hi : Nat} {x : Nat → Nat},
+    U*(F+1)^2 ≤ lo → lo ≤ hi → hi ≤ b^(k+1) → x lo ≤ F →
+    ExactPortion b a lo hi x → allow p → PortionPhase b a lo hi x p →
+      x hi ≤ W*b^k+L*(F+1)
+
+theorem Delay.pace (late : Delay b a allow U L) : Pace b a allow U L 0 := by
+  intro p k F lo hi x wait le _ init seg ok phase
+  simpa only [Nat.zero_mul,Nat.zero_add] using late wait le init seg ok phase
+
 /-- The large-gap implication applies to every permitted portion,
 including one whose first input is strictly after the cut. -/
-theorem below (hb : 2 ≤ b) (hh : 1 ≤ h) (large : a.toNat ≤ h)
-    (late : Delay b a allow U L) (rot : Rotates (b^(h-1)) allow)
+theorem below_pace {W k : Nat} (hb : 2 ≤ b) (hh : 1 ≤ h) (large : a.toNat ≤ h)
+    (late : Pace b a allow U L W) (rot : Rotates (b^(h-1)) allow)
     (seg : BeforeTop b a (b^h) lo hi x) (ok : allow p) (phase : PortionPhase b a lo hi x p)
     (order : lo ≤ hi) (endtime : hi ≤ b^h)
+    (span : hi-q*b^(h-1) ≤ b^(k+1))
     (first : q*b^(h-1) ≤ hi)
     (behind : x (max lo (q*b^(h-1))) + gap b U h < q*b^(h-1)) :
-    x hi ≤ q*b^(h-1)+L*(b*h+1) := by
+    x hi ≤ q*b^(h-1)+(W*b^k+L*(b*h+1)) := by
   let T := q*b^(h-1)
   let s := max lo T
   change x s + gap b U h < T at behind
@@ -156,11 +169,26 @@ theorem below (hb : 2 ≤ b) (hh : 1 ≤ h) (large : a.toNat ≤ h)
     have tag := (phase.restrict (Nat.le_trans ls l) (Nat.le_refl _)).matched
       (Nat.le_trans start l) first above
     have init : cut T x (i-T) ≤ b*h := by rw [cut,Nat.add_sub_of_le (by omega : T ≤ i)]; omega
-    have est := late wait (by omega : i-T ≤ hi-T) init path
+    have est := late wait (by omega : i-T ≤ hi-T) span init path
       (rot T (Nat.dvd_mul_left _ _) p ok) tag
     rw [cut,Nat.add_sub_of_le (by exact first : T ≤ hi)] at est
     change _ ≤ T+_
     omega
   exact Nat.le_trans (Nat.le_of_not_ge hit) (Nat.le_add_right _ _)
+
+/-- The large-gap implication applies to every permitted portion,
+including one whose first input is strictly after the cut. -/
+theorem below (hb : 2 ≤ b) (hh : 1 ≤ h) (large : a.toNat ≤ h)
+    (late : Delay b a allow U L) (rot : Rotates (b^(h-1)) allow)
+    (seg : BeforeTop b a (b^h) lo hi x) (ok : allow p) (phase : PortionPhase b a lo hi x p)
+    (order : lo ≤ hi) (endtime : hi ≤ b^h)
+    (first : q*b^(h-1) ≤ hi)
+    (behind : x (max lo (q*b^(h-1))) + gap b U h < q*b^(h-1)) :
+    x hi ≤ q*b^(h-1)+L*(b*h+1) := by
+  have span : hi-q*b^(h-1) ≤ b^(h-1+1) := by
+    rw [Nat.sub_add_cancel hh]
+    omega
+  simpa only [Nat.zero_mul,Nat.zero_add] using
+    below_pace hb hh large late.pace rot seg ok phase order endtime span first behind
 
 end Classification.General.CutGap

@@ -23,7 +23,7 @@ try {
     if (!$Parts) {
         if ($Refresh) { ./check-post.ps1 -Refresh } else { ./check-post.ps1 }
     }
-    lake build +Classification.General.BlockSearch:dynlib +Classification.General.BlockCover
+    lake build +Classification.General.BlockSearch:dynlib +Classification.General.BlockCover +Classification.General.WideExit
     if ($LASTEXITCODE) { throw 'Block graph definitions or soundness proof failed' }
     $arguments = @('--jobs', "$Jobs", '--resume')
     if ($Parts) { $arguments += @('--parts', $Parts) }
@@ -57,6 +57,11 @@ try {
         'Classification.Native.Block.speed_by_key' = $true
         'Classification.Native.Post.all_remaining' = $true
         'Classification.Native.Post.through127' = $true
+        'Classification.General.CutGap.split_pace' = $false
+        'Classification.General.Physical.Post.wide_split' = $false
+        'Classification.General.Physical.Post.meet_of_units' = $false
+        'Classification.Native.Post.via_units' = $true
+        'Classification.Native.Post.through42' = $true
     }
     foreach ($index in 0..11) {
         $expected[('Classification.Native.Block.ok{0:d2}' -f $index)] = $true

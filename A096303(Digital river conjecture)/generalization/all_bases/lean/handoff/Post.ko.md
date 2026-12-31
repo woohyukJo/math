@@ -35,6 +35,12 @@
 
 [지연 상계](../../notes/rivers/WideDelay.md)의 [Lean 귀납](../Classification/General/WideDelay.lean)은 두 부등식에서 임의의 늦은 시작점에 대한 높이 상계를 얻는다. 시각 $b^{k+1}$까지의 높이는 $2b^k$ 미만이다. 지연 조건은 초기 높이 $F$에 대해 시작 시각이 $U(F+1)^2$ 이상인 것이다.
 
+## 두 폭의 통합
+
+[공통 하강](../Classification/General/OrdinaryExit.lean)의 `split_pace`는 마지막 구간에 남는 시간이 $b^{k+1}$ 이하일 때, 지연 상계에 $Wb^k$를 추가하는 것을 허용한다. $W=0$은 기존 증명이고 $W=2$가 폭 3이다. [폭 3의 적용](../Classification/General/WideExit.lean)에서는 큰 쪽 끝점의 여유를 한 칸에서 0으로 줄여도 된다. 작은 쪽도 선형 오차 없이 $3Q$ 이하이다.
+
+`Classification.Native.Post.via_units`의 남은 비교 가정은 `Starts`와 `WideUnits`다. 후자는 29건에서 낮은 계수의 기울기 1 직선이 없다는 명제다. 11~42진법의 `through42`에는 `Starts`만 남는다. [한 위상 손실 논증](../../notes/rivers/SinglePhaseLoss.md)과 연결할 때 Lean의 `Realizes`가 유한 구간의 근사로 정의된다는 점에 유의한다.
+
 ## 실행
 
 `generalization/all_bases/lean`에서 다음을 실행한다.

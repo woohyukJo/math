@@ -53,6 +53,7 @@ import Classification.General.WideMove
 import Classification.General.WideHalf
 import Classification.General.WideStep
 import Classification.General.WideDelay
+import Classification.General.WideExit
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -626,3 +627,11 @@ import Classification.General.WideDelay
 #print axioms Classification.General.WidePrice.steps
 #print axioms Classification.General.WidePrice.iterate
 #print axioms Classification.General.WidePrice.delayed
+#print axioms Classification.General.CutGap.Delay.pace
+#print axioms Classification.General.CutGap.below_pace
+#print axioms Classification.General.CutGap.pivot_room
+#print axioms Classification.General.CutGap.split_pace
+#print axioms Classification.General.Physical.Post.wide_split
+#print axioms Classification.General.Physical.Post.WideUnits.ends
+#print axioms Classification.General.Physical.Post.meet_of_units
+#print axioms Classification.General.Physical.Post.no_wide

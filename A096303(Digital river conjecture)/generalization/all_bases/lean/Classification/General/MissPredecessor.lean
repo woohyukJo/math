@@ -12,7 +12,7 @@ namespace Classification.General.CutGap
 
 open Projection Matched Launch
 
-variable {b k n U L K I M y v lo : Nat} {a p : Int} {x : Nat → Nat}
+variable {b k n U L K I M y v lo : Nat} {W : Nat} {a d p : Int} {x : Nat → Nat}
   {allow : Int → Prop}
 
 def threshold (b k : Nat) := 1 + 5*((b-1)*k)/4
@@ -55,17 +55,18 @@ def nextGap (b k : Nat) (a : Int) (v : Nat) :=
   b^(k+1)-continueAt b (pivot b k) a (pivot b k-v) (b^k)
 
 /-- All comparisons used to go from order k+1 back to order k. -/
-structure Stage (b U L K I M : Nat) (a : Int) (allow : Int → Prop) (k : Nat) : Prop where
+structure Stage (b U L K I M W : Nat) (a d : Int) (allow : Int → Prop) (k : Nat) : Prop where
   high : 1 ≤ k
   coeff : a.toNat ≤ k+1
   space : Space b U L (k+1)
   kit : Kit b k I M a allow
-  control : Control b (k-1) K a a allow
-  delay : Delay b a allow U L
+  control : Control b (k-1) K a d allow
+  delay : Pace b a allow U L W
+  reserve : W*b^(k-1)+L*(b*(k+1)+1)+gap b U (k+1+2) < b^k
 
 namespace Stage
 
-variable (st : Stage b U L K I M a allow k)
+variable (st : Stage b U L K I M W a d allow k)
 include st
 
 /-- A near miss of the full power forces entry before the penultimate
@@ -81,10 +82,15 @@ theorem at_pivot (path : Lane b (k+1) a allow lo (b^(k+1)) x p)
   have before : pivot b k ≤ x (max lo (pivot b k)) + gap b U (k+1) := by
     apply Nat.le_of_not_gt
     intro far
-    have low := below (by omega : 2 ≤ b) (Nat.succ_pos k) st.coeff st.delay
+    have span : b^(k+1)-(b-1)*b^k ≤ b^(k-1+1) := by
+      rw [Nat.sub_add_cancel st.high]
+      change _-pivot b k ≤ _
+      omega
+    have low := below_pace (by omega : 2 ≤ b) (Nat.succ_pos k) st.coeff st.delay
       st.kit.rotates path.top path.ok path.phase path.order (Nat.le_refl _)
-      (q:=b-1) (by change pivot b k ≤ _; omega) far
-    change x (b^(k+1)) ≤ pivot b k+L*(b*(k+1)+1) at low
+      (q:=b-1) span (by change pivot b k ≤ _; omega) far
+    change x (b^(k+1)) ≤ pivot b k+(W*b^(k-1)+L*(b*(k+1)+1)) at low
+    have := st.reserve
     omega
   by_cases start : lo ≤ pivot b k
   · rw [Nat.max_eq_right start] at before
