@@ -29,6 +29,10 @@
 
 [영문 증명](../../notes/rivers/TerminalGap.md)과 [Lean 정리](../Classification/General/OrdinaryExit.lean)는 폭 1인 1,094건의 끝점 대안을 조기 도달과 기존의 두 상계에서 유도한다. [계수 이동](../Classification/General/LowerTiming.lean)을 통해 0번 블록의 기존 시간 검사를 함께 쓴다. 충분히 큰 차수에서 아슬아슬하게 놓친 부족량이 존재한다면 같은 차수의 마지막 두 칸에서 각각 한 단계 낮은 후보가 나온다. [유한 덮개](../Classification/General/MissCover.lean)로 이 두 관계가 양립할 수 없음을 보였다. 원래의 `Comparisons`에서 새 정리를 통해 자동으로 공급하는 필드는 `ordinary`다.
 
+## 폭 3의 질량 부등식
+
+[기초 정리](../Classification/General/DigitBand.lean)는 두 고정된 시각 사이의 베르누이 질량으로 첫 도달을 배제한다. [두 가중치](../Classification/General/WidePrice.lean)의 정수 부등식은 43~127진법에서 커널로 검사했다. [표와의 연결](../Classification/General/WideRoster.lean)의 `wide_facts`에 따라 29건 모두 이 범위에 있고, 기울기 $b$의 계수는 $C+5$ 이상이다. `WideUnits.cuts`는 낮은 계수 $C-1$에서 기울기 1인 직선을 배제하면 두 부등식이 적용됨을 보인다. 이 배제 자체는 증명하지 않았다.
+
 ## 실행
 
 `generalization/all_bases/lean`에서 다음을 실행한다.

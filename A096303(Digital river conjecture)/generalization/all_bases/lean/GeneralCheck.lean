@@ -46,6 +46,9 @@ import Classification.General.CutGap
 import Classification.General.MissCover
 import Classification.General.StartCriterion
 import Classification.General.BlockCover
+import Classification.General.DigitBand
+import Classification.General.WidePrice
+import Classification.General.WideRoster
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -597,3 +600,14 @@ import Classification.General.BlockCover
 #print axioms Classification.General.Block.Jobs.find_job
 #print axioms Classification.General.Block.Jobs.of_checked
 #print axioms Classification.General.Block.Jobs.combine_all
+#print axioms Classification.General.DigitBand.affine_small
+#print axioms Classification.General.DigitBand.eventual
+#print axioms Classification.General.WidePrice.prices
+#print axioms Classification.General.WidePrice.tests
+#print axioms Classification.General.WidePrice.shift
+#print axioms Classification.General.WidePrice.left_price
+#print axioms Classification.General.WidePrice.right_price
+#print axioms Classification.General.WidePrice.eventually
+#print axioms Classification.General.Physical.Post.wide_checked
+#print axioms Classification.General.Physical.Post.wide_facts
+#print axioms Classification.General.Physical.Post.WideUnits.cuts
