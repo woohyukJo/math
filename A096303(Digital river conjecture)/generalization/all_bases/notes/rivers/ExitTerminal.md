@@ -53,6 +53,14 @@ The cut values are proposals. The Lean checks verify the phase
 congruences, the deficit recurrence and the strict hit tests. They do
 not certify the earlier cells of the proposed words.
 
+[The offset audit](../../lean/Classification/General/ExitLayout.lean) verifies the
+two list lengths, their index ranges, the offset bounds and all the
+congruences in equation (2) of GeneratedCycles by kernel reduction.
+In 32 words the spacings $G$ and $\gcd(\ell,Q)$ differ. The 5,185
+initial offsets correspond to 5,281 interior offsets. Advancing the
+phase by $Q$ preserves the interior class modulo its own spacing,
+and every terminal phase selects a valid interior entry.
+
 | Request | Total | Signed terminal check | Centered comparison |
 |---|---:|---:|---:|
 | Common coefficient | 1,278 | 1,263 | 15 |

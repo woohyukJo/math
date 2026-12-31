@@ -22,7 +22,7 @@ $P=b^h$, $Q=b^3$로 둔다. 실제 계수와 기준 계수의 차이를 $\eta=A-
 
 나머지 목표는 허용된 작은 초기값에서 이른 음수 출력이 나오거나, 시각 $s=P-Q$까지 비음수 경로가 유지되면서 $x(s)+\eta\ge s+Z_k$가 성립함을 보이는 것이다. $k$는 초기 위상에 $s$를 더해 주기로 나눈 나머지다. 생성 파일의 `entry`와 `middle`에는 후보값이 들어 있다. 이 값에 이르는 앞부분의 부등식은 아직 증명하지 않았다.
 
-다음 수학 단계는 [세 셀의 부호 비교](../../notes/rivers/GeneratedCycles.md)와 [높은 올림에서의 회복](../../notes/rivers/OrbitWindows.md)이다. `entry`는 그룹 수 $G$를 간격으로 읽고 `middle`은 $\gcd(\ell,Q)$를 간격으로 읽는다. 새 검사에서도 이 두 간격과 위상 표기의 일치를 증명해야 한다. 나머지 20건은 [CenteredCells](../../notes/rivers/CenteredCells.md)의 역방향 판정을 통해 같은 `ByClock` 결론을 얻는 경로다.
+다음 수학 단계는 [세 셀의 부호 비교](../../notes/rivers/GeneratedCycles.md)와 [높은 올림에서의 회복](../../notes/rivers/OrbitWindows.md)이다. `entry`는 그룹 수 $G$를 간격으로 읽고 `middle`은 $\gcd(\ell,Q)$를 간격으로 읽는다. [위상 배열 검사](../Classification/General/ExitLayout.lean)에서 기준값의 범위, 합동식, 두 간격과 모든 인덱스를 커널로 확인했다. 두 간격이 서로 다른 표가 32개라서 시작값은 5,185개, 내부값은 5,281개다. `middle_next`와 `terminal_index`를 다음 단계에서 재사용할 수 있다. 나머지 20건은 [CenteredCells](../../notes/rivers/CenteredCells.md)의 역방향 판정을 통해 같은 `ByClock` 결론을 얻는 경로다.
 
 ## 재현
 

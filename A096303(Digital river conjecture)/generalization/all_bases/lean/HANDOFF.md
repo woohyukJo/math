@@ -23,7 +23,7 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 
 **[최신 인계와 재개 순서](handoff/README.md)** · [높이 상계](handoff/Peaks.ko.md) · [속도 하한](handoff/Speed.ko.md) · [지연 출발](handoff/Launch.ko.md)
 
-11–256진법의 1,142행, 3,896그룹에서 높이 상계와 기울기 $b$의 계수 하한을 모두 확인했다. 높이 상계 전체와 계수 하한 중 1,083행은 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 695개 선언과 아래 기존 보고서에는 이 의존성이 없다.
+11–256진법의 1,142행, 3,896그룹에서 높이 상계와 기울기 $b$의 계수 하한을 모두 확인했다. 높이 상계 전체와 계수 하한 중 1,083행은 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 703개 선언과 아래 기존 보고서에는 이 의존성이 없다.
 
 [11~127진법의 조건부 판정](handoff/Early.ko.md)은 [최종 집계](Classification/Native/ExitData.lean)의 `Classification.Native.Exit.exact_cycles`다. [두 폭의 끝점](handoff/Post.ko.md)과 폭 3의 29개 초기 손실까지 검증했다. 조기 도달 요청 1,683건 중 1,663건은 마지막 셀 이전의 비교가 남고, 20건은 별도 역방향 비교가 남는다. `./check-exits.ps1 -Jobs 3 -Refresh`로 앞 단계부터 확인한다.
 

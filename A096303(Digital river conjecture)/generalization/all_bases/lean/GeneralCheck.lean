@@ -100,6 +100,7 @@ import Classification.General.ExitInputs
 import Classification.General.ExitRequests
 import Classification.General.ExitCriterion
 import Classification.General.ExitPartition
+import Classification.General.ExitLayout
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -798,3 +799,11 @@ import Classification.General.ExitPartition
 #print axioms Classification.General.ExitEval.divide_sound
 #print axioms Classification.General.ExitEval.partition_ok
 #print axioms Classification.General.ExitEval.keys
+#print axioms Classification.General.ExitEval.layouts
+#print axioms Classification.General.ExitEval.offset_counts
+#print axioms Classification.General.ExitEval.shape_ok
+#print axioms Classification.General.ExitEval.offsets_ok
+#print axioms Classification.General.ExitEval.initial_bounds
+#print axioms Classification.General.ExitEval.middle_bounds
+#print axioms Classification.General.ExitEval.middle_next
+#print axioms Classification.General.ExitEval.terminal_index
