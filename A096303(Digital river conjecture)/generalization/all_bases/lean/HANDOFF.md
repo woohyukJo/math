@@ -23,7 +23,7 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 
 **[최신 인계와 재개 순서](handoff/README.md)** · [높이 상계](handoff/Peaks.ko.md) · [속도 하한](handoff/Speed.ko.md) · [지연 출발](handoff/Launch.ko.md)
 
-11–256진법의 1,142행, 3,896그룹에서 높이 상계와 기울기 $b$의 계수 하한을 모두 확인했다. 높이 상계 전체와 계수 하한 중 1,083행은 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 615개 선언과 아래 기존 보고서에는 이 의존성이 없다.
+11–256진법의 1,142행, 3,896그룹에서 높이 상계와 기울기 $b$의 계수 하한을 모두 확인했다. 높이 상계 전체와 계수 하한 중 1,083행은 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 637개 선언과 아래 기존 보고서에는 이 의존성이 없다.
 
 [11~127진법의 조건부 판정](handoff/Post.ko.md)은 실제 궤도 가정을 비교 점화식에 대한 조건으로 줄였다. [최종 수치 집계](Classification/Native/BlockPost.lean)의 `Classification.Native.Post.via_units`는 `Starts`와 `WideUnits`를 가정한다. 11~42진법에서는 `through42`로 `Starts`만 남는다. `./check-blocks.ps1`이 두 수치 집계를 결합하고 공리 목록을 검사한다. 캐시가 없는 환경의 재현 방법은 [속도 인계](handoff/Speed.ko.md)를 참조한다.
 

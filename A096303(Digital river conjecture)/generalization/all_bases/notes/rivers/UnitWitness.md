@@ -122,3 +122,31 @@ $$
 Since $L>b/2$ and the retained mass is strictly greater than $1-E$,
 the initial mass and the entire time budget are insufficient. This
 only controls the time of the first possible crossing.
+
+## A numerical threshold for propagation
+
+The earlier existential argument can be sharpened. For $n\ge17$ put
+$w=\lfloor(n-17)/4\rfloor$, $e=7+w$ and $j=2e+1$. Use clock blocks of
+length $B=b^j$. [Two size estimates](../../lean/Classification/General/UnitDepth.lean)
+give $2b(n+1)B<P$ and a peak below $b^e$ for every coefficient below $d$
+and initial excess at most $nD$. For the latter, use the six-digit
+bounded-start bound for $w<18$ and the linear constant $2b^{21}$
+otherwise. The [last $b^e$ inputs](../../lean/Classification/General/UnitWindow.lean)
+of a complete local block restore the entering allowance by digit
+complementation.
+
+Above $P$, after the first deadline the clock prefixes in units
+of $B$ have digit sum at least two. Above $2P$ the deficit at time
+$2P$ precludes a crossing for $B$ inputs, after which those prefixes
+have digit sum at least three. In either case the cost of removing
+the spatial pivot and the clock prefix is at most $d-1$.
+[The block induction](../../lean/Classification/General/UnitAcross.lean)
+permits arbitrarily many fresh crossings. This proves both outside
+interval estimates from order 17 on.
+
+For $7\le n\le16$ take $B=b^4$, a restart allowance of $16D$ and a
+boundary allowance of $17D$. The [short window](../../lean/Classification/General/UnitSeven.lean)
+must give a peak below $b^7$ and return to the boundary allowance.
+At cost at most $d-2D$ it must return to the restart allowance.
+The last clock prefix before $P$ costs $(n-4)D$, enough for this stronger
+conclusion. This leaves a common four-digit test and the order-seven seed.

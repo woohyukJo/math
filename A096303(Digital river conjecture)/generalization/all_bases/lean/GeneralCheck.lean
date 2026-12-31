@@ -67,6 +67,12 @@ import Classification.General.UnitPrice
 import Classification.General.UnitTravel
 import Classification.General.UnitMargin
 import Classification.General.UnitDeadline
+import Classification.General.UnitDepth
+import Classification.General.UnitWindow
+import Classification.General.UnitAcross
+import Classification.General.UnitPrefixes
+import Classification.General.UnitScale
+import Classification.General.UnitSeven
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -685,3 +691,25 @@ import Classification.General.UnitDeadline
 #print axioms Classification.General.UnitPrice.initial_fit
 #print axioms Classification.General.UnitPrice.deadline
 #print axioms Classification.General.UnitPrice.requested
+#print axioms Classification.General.PeakBatch.details
+#print axioms Classification.General.UnitTurn.depth_clock
+#print axioms Classification.General.UnitTurn.depth_peak
+#print axioms Classification.General.UnitTurn.dissipate
+#print axioms Classification.General.UnitTurn.long_window
+#print axioms Classification.General.UnitTurn.long_scale
+#print axioms Classification.General.UnitTurn.Scale.stretch
+#print axioms Classification.General.UnitTurn.Scale.across
+#print axioms Classification.General.UnitTurn.Scale.first_paid
+#print axioms Classification.General.UnitTurn.Scale.second_paid
+#print axioms Classification.General.UnitTurn.Scale.first_end
+#print axioms Classification.General.UnitTurn.Scale.front
+#print axioms Classification.General.UnitTurn.Scale.back
+#print axioms Classification.General.UnitTurn.Scale.transfer
+#print axioms Classification.General.UnitTurn.transfer_from17
+#print axioms Classification.General.UnitTurn.short_scale
+#print axioms Classification.General.UnitTurn.aligned_all
+#print axioms Classification.General.UnitTurn.marked_div
+#print axioms Classification.General.UnitTurn.small_peak
+#print axioms Classification.General.UnitTurn.from17
+#print axioms Classification.General.UnitTurn.from7
+#print axioms Classification.General.UnitTurn.propagate7

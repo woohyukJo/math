@@ -3,6 +3,7 @@ import Classification.General.WideExit
 import Classification.General.LossCriterion
 import Classification.General.UnitCriterion
 import Classification.General.UnitDeadline
+import Classification.General.UnitSeven
 import Classification.Native.BlockData
 
 /-! The two numerical fields of GroupTiming.Bounds are now available
@@ -55,5 +56,20 @@ theorem deadlines {r : Obstruction.Row} {D : Requests.Data} {i : Nat}
     (width : Physical.postWidth D (next r i) = 3) :
     UnitPrice.Deadlines r (D.C-1) (next r i) :=
   UnitPrice.requested Classification.Native.OrderedCharge.largeJobs_verified mem hi use width
+
+theorem from17 {r : Obstruction.Row} {D : Requests.Data} {i n : Nat}
+    (mem : (r,D) ∈ rows) (hi : i < r.groups) (use : needed r i = true)
+    (width : Physical.postWidth D (next r i) = 3) (large : 17 ≤ n) :
+    UnitTurn.Transfer r.b (D.C-1) (Matched.Group r (next r i)) n
+      (UnitPrice.cap r.b n) (UnitPrice.cap r.b (n+1)) :=
+  UnitTurn.from17 Peak.checked mem hi use width (deadlines mem hi use width) large
+
+theorem from7 {r : Obstruction.Row} {D : Requests.Data} {i : Nat}
+    (mem : (r,D) ∈ rows) (hi : i < r.groups) (use : needed r i = true)
+    (width : Physical.postWidth D (next r i) = 3)
+    (short : UnitTurn.Short r.b (D.C-1) (Matched.Group r (next r i)))
+    (seed : UnitTurn.Seed r (D.C-1) (next r i)) :
+    UnitTurn.Losses r (D.C-1) (next r i) :=
+  UnitTurn.propagate7 Peak.checked mem hi use width (deadlines mem hi use width) short seed
 
 end Classification.Native.Post

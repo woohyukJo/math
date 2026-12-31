@@ -51,6 +51,8 @@
 
 `Native.Post.deadlines`는 폭 3의 29건에서 $n\ge7$인 모든 차수에 대해 초기 높이가 $(b-1)\max(16,n+1)$ 이하이면 $P/b+P/b^2$까지 $P=b^n$에 도달하지 못함을 증명한다. [검사 자료](../Classification/General/UnitPrice.lean)는 기존 일의 자리 증서와 43·46진법의 보조 증서 두 개다. 이 결과는 첫 도달 시각의 하한이며 이후에 생기는 초과량과 초기 손실을 따로 다뤄야 한다.
 
+[전파 조건의 명시적 분할](../Classification/General/UnitSeven.lean)에서 `Native.Post.from17`은 29건 모두에 대해 17차부터 전파를 검사했다. [블록 크기](../Classification/General/UnitDepth.lean)를 차수에 맞춰 늘리면 이미 확인한 높이 자료를 다시 쓸 수 있다. 7~16차에는 재출발 상한 $16(b-1)$, 경계 상한 $17(b-1)$인 동일한 네 자리 조건 `Short`가 충분하다. `Native.Post.from7`은 `Short`와 7차의 초기 손실 `Seed`로부터 모든 큰 차수의 손실을 유도한다.
+
 ## 실행
 
 `generalization/all_bases/lean`에서 다음을 실행한다.

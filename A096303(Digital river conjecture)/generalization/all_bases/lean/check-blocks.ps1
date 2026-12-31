@@ -23,7 +23,7 @@ try {
     if (!$Parts) {
         if ($Refresh) { ./check-post.ps1 -Refresh } else { ./check-post.ps1 }
     }
-    lake build +Classification.General.BlockSearch:dynlib +Classification.General.BlockCover +Classification.General.WideExit +Classification.General.UnitCriterion +Classification.General.LossCriterion +Classification.General.UnitDeadline
+    lake build +Classification.General.BlockSearch:dynlib +Classification.General.BlockCover +Classification.General.WideExit +Classification.General.UnitCriterion +Classification.General.LossCriterion +Classification.General.UnitDeadline +Classification.General.UnitSeven
     if ($LASTEXITCODE) { throw 'Block graph definitions or soundness proof failed' }
     $arguments = @('--jobs', "$Jobs", '--resume')
     if ($Parts) { $arguments += @('--parts', $Parts) }
@@ -57,6 +57,10 @@ try {
         'Classification.Native.Block.speed_by_key' = $true
         'Classification.Native.Post.all_remaining' = $true
         'Classification.Native.Post.through127' = $true
+        'Classification.General.UnitTurn.propagate7' = $false
+        'Classification.General.UnitTurn.from17' = $false
+        'Classification.Native.Post.from7' = $true
+        'Classification.Native.Post.from17' = $true
         'Classification.General.UnitPrice.extra_ok' = $false
         'Classification.General.UnitPrice.requested' = $false
         'Classification.Native.Post.deadlines' = $true

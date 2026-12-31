@@ -47,12 +47,18 @@ theorem reference_eq (c : Reference) : c.check = referenceTests c.b c.a c.ref :=
 theorem rotations_eq (c : Reference) (e : Entry) (g : Nat) :
     rotations c e g = skipRotations c.b e.x e.ell g c.a c.ref := rfl
 
+/-- Both estimates follow from exactly the same finite words. The
+bounded-start statement is stronger for small initial heights. -/
+structure Detail (r : Obstruction.Row) (d : Requests.Data) (i : Nat) : Prop where
+  small : SmallPeak r.b (GroupTiming.localFloor d i-1) (Group r i)
+  high : PeakAt r.b (GroupTiming.localFloor d i-1) (2*r.b^21) (Group r i)
+
 private theorem for_group (hr : r ∈ Obstruction.rows)
     (hx : e.x = r.x) (hℓ : e.ell = r.ell)
     (tested : refs.all Reference.check = true)
     (runs : e.refs.zipIdx.all (slot refs e) = true)
     (fit : fitsGroup r d refs e i = true) :
-    PeakAt r.b (GroupTiming.localFloor d i-1) (2*r.b^21) (Group r i) := by
+    Detail r d i := by
   unfold fitsGroup at fit
   cases idx : e.refs[i % fourGroups r]? with
   | none => simp [idx] at fit
@@ -75,12 +81,15 @@ private theorem for_group (hr : r ∈ Obstruction.rows)
       have lift : Rotations r i c.a := by
         intro k hk same
         exact words k hk (by rw [Nat.mod_mod]; exact same)
+      constructor
+      · intro c p lo hi x cost span seg allow phase init
+        exact lift.small_peak hr ha (Int.le_trans cost le) span seg allow phase init
       intro p lo hi x span seg allow phase
       exact lift.linear hr ha le span seg allow phase
 
-theorem of_aligned {rs : List Record} (ok : aligned rs ps = true)
+theorem details {rs : List Record} (ok : aligned rs ps = true)
     (checked : ps.all Part.test = true) (hr : r ∈ Obstruction.rows) (mem : (r,d) ∈ rs) :
-    Peaks r d := by
+    ∀ i < r.groups, Detail r d i := by
   simp only [aligned, Bool.and_eq_true, decide_eq_true_eq] at ok
   have hit : (r,d) ∈ (rs.zip (jobs ps)).map Prod.fst := by
     rwa [List.map_fst_zip (Nat.le_of_eq ok.1)]
@@ -93,8 +102,12 @@ theorem of_aligned {rs : List Record} (ok : aligned rs ps = true)
   simp only [fits, Bool.and_eq_true, decide_eq_true_eq] at fit
   obtain ⟨tested, entries⟩ := Bool.and_eq_true_iff.mp (List.all_eq_true.mp checked part hp)
   intro i hi
-  exact ⟨_, for_group hr fit.1.1 fit.1.2.1 tested (List.all_eq_true.mp entries entry he)
-    (List.all_eq_true.mp fit.2 i (List.mem_range.mpr hi))⟩
+  exact for_group hr fit.1.1 fit.1.2.1 tested (List.all_eq_true.mp entries entry he)
+    (List.all_eq_true.mp fit.2 i (List.mem_range.mpr hi))
+
+theorem of_aligned {rs : List Record} (ok : aligned rs ps = true)
+    (checked : ps.all Part.test = true) (hr : r ∈ Obstruction.rows) (mem : (r,d) ∈ rs) :
+    Peaks r d := fun i hi => ⟨_,(details ok checked hr mem i hi).high⟩
 
 theorem roster : aligned Requests.records parts = true := by decide +kernel
 
