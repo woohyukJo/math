@@ -36,7 +36,7 @@ def PeakAt (b : Nat) (a : Int) (K : Nat) (allow : Int → Prop) : Prop :=
     ExactPortion b a lo hi x → allow p → PortionPhase b a lo hi x p →
       x hi ≤ K*(x lo+1)
 
-private theorem rotate_back (hr : row ∈ Obstruction.rows) {p : Int} (ok : Group row g p)
+theorem rotate_back (hr : row ∈ Obstruction.rows) {p : Int} (ok : Group row g p)
     {T : Nat} (hd : row.groups ∣ T) :
     ∃ q : Int, Group row g q ∧ ((2 : Int)^T*q) % ↑(row.b-1) = p % ↑(row.b-1) := by
   obtain ⟨k, hk, rfl⟩ := ok
@@ -55,16 +55,16 @@ private theorem rotate_back (hr : row ∈ Obstruction.rows) {p : Int} (ok : Grou
   rwa [Int.ofNat_emod, Int.ofNat_emod, Nat.pow_add, Nat.mul_assoc, Int.ofNat_mul (2^T),
       Int.natCast_pow, Int.ofNat_two] at cast
 
-private theorem delay {b T n lo hi : Nat} {a p q : Int} {x : Nat → Nat} (hb : 2 ≤ b)
+theorem delay_by {b T lo hi : Nat} {a p q : Int} {x : Nat → Nat} (hb : 2 ≤ b)
     (seg : ExactPortion b a lo hi x) (phase : PortionPhase b a lo hi x p)
-    (span : hi ≤ b^n) (hd : b^n ∣ T)
+    (add : ∀ t, T+lo ≤ t → t < T+hi → digits b t = digits b T + digits b (t-T))
     (rot : ((2 : Int)^T*q) % ↑(b-1) = p % ↑(b-1)) :
     ExactPortion b (a+digits b T) (T+lo) (T+hi) (fun t => x (t-T)) ∧
     PortionPhase b (a+digits b T) (T+lo) (T+hi) (fun t => x (t-T)) q := by
   constructor
   · intro t hl hu
     have prev := seg (t-T) (by omega) (by omega)
-    have clock := digits_remove hb hd (by omega : T ≤ t) (by omega)
+    have clock := add t hl hu
     unfold Chart.positive at prev ⊢
     dsimp only
     rw [show t+1-T = t-T+1 by omega]
@@ -85,6 +85,15 @@ private theorem delay {b T n lo hi : Nat} {a p q : Int} {x : Nat → Nat} (hb : 
     rw [same, prev]
     dsimp only
     rw [power, Int.mul_assoc, Int.mul_emod, ← rot, ← Int.mul_emod]
+
+private theorem delay {b T n lo hi : Nat} {a p q : Int} {x : Nat → Nat} (hb : 2 ≤ b)
+    (seg : ExactPortion b a lo hi x) (phase : PortionPhase b a lo hi x p)
+    (span : hi ≤ b^n) (hd : b^n ∣ T)
+    (rot : ((2 : Int)^T*q) % ↑(b-1) = p % ↑(b-1)) :
+    ExactPortion b (a+digits b T) (T+lo) (T+hi) (fun t => x (t-T)) ∧
+    PortionPhase b (a+digits b T) (T+lo) (T+hi) (fun t => x (t-T)) q :=
+  delay_by hb seg phase
+    (fun t l r => digits_remove hb hd (by omega : T ≤ t) (by omega)) rot
 
 /-- The exact linear bound at d-1 alone suffices on a group. Prefix
 the clock by a multiple of b^(hi+8) with the required digit sum.

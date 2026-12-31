@@ -41,6 +41,9 @@ import Classification.General.HoldTest
 import Classification.General.LateTail
 import Classification.General.OutputTests
 import Classification.General.DirectRoute
+import Classification.General.LowerTiming
+import Classification.General.CutGap
+import Classification.General.MissCover
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -546,3 +549,15 @@ import Classification.General.DirectRoute
 #print axioms Classification.General.Physical.Post.Comparisons.success
 #print axioms Classification.General.Physical.Post.reduction
 #print axioms Classification.General.Physical.Post.meet_iff
+#print axioms Classification.General.BeforeTop.excess_start
+#print axioms Classification.General.PortionHit.beforeTop
+#print axioms Classification.General.Matched.Control.grid
+#print axioms Classification.General.Matched.rotate_back
+#print axioms Classification.General.Matched.delay_by
+#print axioms Classification.General.Matched.Early.decrease
+#print axioms Classification.General.Physical.Post.controls
+#print axioms Classification.General.CutGap.eventually_space
+#print axioms Classification.General.CutGap.delay
+#print axioms Classification.General.CutGap.translate
+#print axioms Classification.General.CutGap.below
+#print axioms Classification.General.CutGap.disappear

@@ -82,9 +82,19 @@ theorem ExactPortion.shift_prefixes (seg : ExactPortion b A lo hi x) (hb : 2 ≤
   rw [Chart.positive, coefficient, drop, drop, show T+(r+1) = T+r+1 by omega]
   omega
 
-/-- Restrict a hit to the final nonnegative excess above an arbitrary
+/-- A portion whose inputs are below a level. Its last output can
+be below the level too. This lets the same cell analysis treat hits
+and misses. -/
+structure BeforeTop (b : Nat) (A : Int) (P lo hi : Nat) (x : Nat → Nat) : Prop where
+  portion : ExactPortion b A lo hi x
+  below : ∀ t, lo ≤ t → t < hi → x t < P
+
+theorem PortionHit.beforeTop {P : Nat} (hit : PortionHit b A P lo hi x τ w) :
+    BeforeTop b A P lo hi x := ⟨hit.portion,hit.below⟩
+
+/-- Restrict a portion to the final nonnegative excess above an arbitrary
 pivot Y. A crossing from below costs at most one digit increment. -/
-theorem PortionHit.excess_start (hit : PortionHit b A (b^h) lo hi x τ w)
+theorem BeforeTop.excess_start (hit : BeforeTop b A (b^h) lo hi x)
     (hb : 2 ≤ b) (hl : lo ≤ s) (hs : s ≤ t) (ht : t ≤ hi)
     (init : x s ≤ Y+E) (jump : (b-1)*h+A.toNat ≤ E) (endpt : Y ≤ x t) :
     ∃ u, s ≤ u ∧ u ≤ t ∧ x u ≤ Y+E ∧ ∀ j, u ≤ j → j ≤ t → Y ≤ x j := by
@@ -111,5 +121,13 @@ theorem PortionHit.excess_start (hit : PortionHit b A (b^h) lo hi x τ w)
     by_cases e : j = t+1
     · rwa [e]
     exact above j hj (by omega)
+
+/-- Restrict a hit to the final nonnegative excess above an arbitrary
+pivot Y. A crossing from below costs at most one digit increment. -/
+theorem PortionHit.excess_start (hit : PortionHit b A (b^h) lo hi x τ w)
+    (hb : 2 ≤ b) (hl : lo ≤ s) (hs : s ≤ t) (ht : t ≤ hi)
+    (init : x s ≤ Y+E) (jump : (b-1)*h+A.toNat ≤ E) (endpt : Y ≤ x t) :
+    ∃ u, s ≤ u ∧ u ≤ t ∧ x u ≤ Y+E ∧ ∀ j, u ≤ j → j ≤ t → Y ≤ x j :=
+  hit.beforeTop.excess_start hb hl hs ht init jump endpt
 
 end Classification.General

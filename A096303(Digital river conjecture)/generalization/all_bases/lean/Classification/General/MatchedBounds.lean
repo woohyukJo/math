@@ -74,7 +74,7 @@ theorem Control.room (cfg : Control b r K A d allow) : square (r+1) < b^(r+1) :=
 /-- Before the cutoff, a first crossing of the next pivot would be a
 forbidden hit by the translated nonnegative portion. -/
 theorem Control.early_cell (cfg : Control b r K A d allow)
-    (hit : PortionHit b A (b^(r+2)) lo hi x τ w) (ok : allow p) (hp : PortionPhase b A lo hi x p)
+    (hit : BeforeTop b A (b^(r+2)) lo hi x) (ok : allow p) (hp : PortionPhase b A lo hi x p)
     (hL : L = i*b^(r+1)) (init : x (max lo L) ≤ L + square (r+2))
     (hl : max lo L ≤ t) (ht : t ≤ hi) (cell : t ≤ L+b^(r+1))
     (early : t ≤ L+(A+2-d).toNat*b^r) :
@@ -119,7 +119,7 @@ theorem Control.early_cell (cfg : Control b r K A d allow)
 /-- A complete or truncated later R-cell propagates a bounded entry.
 An earlier small state may cross Y afresh any number of times. -/
 theorem Control.late_cell (cfg : Control b r K A d allow)
-    (hit : PortionHit b A (b^(r+2)) lo hi x τ w) (ok : allow p) (hp : PortionPhase b A lo hi x p)
+    (hit : BeforeTop b A (b^(r+2)) lo hi x) (ok : allow p) (hp : PortionPhase b A lo hi x p)
     (time : b^r ∣ T) (space : b^(r+1) ∣ Y) (cost : coefficient b A T Y ≤ d-1)
     (init : x (max lo T) ≤ Y+M) (gain : (b-1)*(r+2)+A.toNat ≤ M)
     (next : K*(M+1) ≤ B) (fit : B < b^(r+1))

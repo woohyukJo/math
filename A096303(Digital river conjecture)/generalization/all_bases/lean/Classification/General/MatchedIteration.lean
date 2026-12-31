@@ -29,7 +29,7 @@ private theorem square_mono (r : Nat) : square (r+1) ≤ square (r+2) :=
 /-- Advance the inherited estimate by one whole Q-cell. The previous
 estimate is needed only on clocks that actually occur in the portion. -/
 theorem Control.cell (cfg : Control b r K A d allow)
-    (hit : PortionHit b A (b^(r+2)) lo hi x τ w) (ok : allow p) (hp : PortionPhase b A lo hi x p)
+    (hit : BeforeTop b A (b^(r+2)) lo hi x) (ok : allow p) (hp : PortionPhase b A lo hi x p)
     (hL : L = i*b^(r+1)) (index : i+1 < b) (init : x lo ≤ square (r+2))
     (prev : ∀ t, lo ≤ t → t ≤ hi → t ≤ L → x t ≤ L+square (r+2)) :
     ∀ t, lo ≤ t → t ≤ hi → t ≤ L+b^(r+1) → x t ≤ L+b^(r+1)+square (r+1) := by
@@ -89,16 +89,15 @@ theorem Control.cell (cfg : Control b r K A d allow)
   have full := loop b (Nat.le_refl _) t hl ht (by rwa [width])
   exact Nat.le_trans full (Nat.add_le_add_left cfg.reserve _)
 
-/-- Uniform inherited bounds, including the final output if the hit
-were to occur before the last cell. This rules out such a hit. -/
-theorem Control.to_pivot (cfg : Control b r K A d allow)
-    (hit : PortionHit b A (b^(r+2)) lo hi x τ w) (ok : allow p) (hp : PortionPhase b A lo hi x p)
+/-- A common upper bound at each inner pivot. In particular the
+bound at a positive pivot already fits the smaller order. -/
+theorem Control.grid (cfg : Control b r K A d allow)
+    (hit : BeforeTop b A (b^(r+2)) lo hi x) (ok : allow p) (hp : PortionPhase b A lo hi x p)
     (init : x lo ≤ square (r+2)) :
-    pivot b (r+1) < hi ∧
-    (lo < pivot b (r+1) → x (pivot b (r+1)) ≤ pivot b (r+1)+square (r+1)) := by
-  have all (i : Nat) (hindex : i < b) :
+    ∀ i, i < b →
       ∀ t, lo ≤ t → t ≤ hi → t ≤ i*b^(r+1) →
         x t ≤ i*b^(r+1)+square (r+2) ∧ (0 < i → x t ≤ i*b^(r+1)+square (r+1)) := by
+    intro i hindex
     induction i with
     | zero =>
       intro t ht _ hend
@@ -114,6 +113,15 @@ theorem Control.to_pivot (cfg : Control b r K A d allow)
       have := bound t hl ht hend
       have := square_mono r
       omega
+
+/-- Uniform inherited bounds, including the final output if the hit
+were to occur before the last cell. This rules out such a hit. -/
+theorem Control.to_pivot (cfg : Control b r K A d allow)
+    (hit : PortionHit b A (b^(r+2)) lo hi x τ w) (ok : allow p) (hp : PortionPhase b A lo hi x p)
+    (init : x lo ≤ square (r+2)) :
+    pivot b (r+1) < hi ∧
+    (lo < pivot b (r+1) → x (pivot b (r+1)) ≤ pivot b (r+1)+square (r+1)) := by
+  have all := cfg.grid hit.beforeTop ok hp init
   have hb := cfg.base
   have last (t : Nat) (hl : lo ≤ t) (ht : t ≤ hi) (stop : t ≤ pivot b (r+1)) :
       x t ≤ pivot b (r+1)+square (r+1) :=
