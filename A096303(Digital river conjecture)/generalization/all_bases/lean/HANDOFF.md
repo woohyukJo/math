@@ -23,7 +23,9 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 
 **[최신 인계와 재개 순서](handoff/README.md)** · [높이 상계](handoff/Peaks.ko.md) · [속도 하한](handoff/Speed.ko.md) · [지연 출발](handoff/Launch.ko.md)
 
-11–256의 높이 상계는 1,142행 전체에서, 속도 하한은 1,097행에서 확인했다. 높이 상계의 전체 검사와 속도 하한 1,038행의 수치 검사는 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 476개 선언과 아래 기존 보고서에는 이 의존성이 없다. 수치 검사와 공리 목록은 별도 명령 `./check-ordered.ps1`, `./check-peaks.ps1 -Resume`으로 확인한다.
+11–256의 높이 상계는 1,142행 전체에서, 속도 하한은 1,097행에서 확인했다. 높이 상계의 전체 검사와 속도 하한 1,038행의 수치 검사는 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 502개 선언과 아래 기존 보고서에는 이 의존성이 없다. 수치 검사와 공리 목록은 별도 명령 `./check-ordered.ps1`, `./check-peaks.ps1 -Resume`으로 확인한다.
+
+[11~127진법의 조건부 판정](handoff/Post.ko.md)은 실제 궤도 가정을 비교 점화식에 대한 조건으로 줄였다. `./check-post.ps1`은 [커널 정리](Classification/General/DirectRoute.lean)와 [네이티브 집계가 연결된 정리](Classification/Native/Post.lean)의 공리 차이를 검사한다.
 
 현재 11–256진법의 입구는 [HoldTest.lean](Classification/General/HoldTest.lean)의 `Physical.ReducedInputs.meet_iff`다. [기존 판정](Classification/General/EntranceCriterion.lean)의 네 가지 실제 진입 조건 중 세 개를 [출발 조건](Classification/General/LastWidths.lean)과 시간 상계에서 유도했다. 각 순환에 `Prices`, `Launches`, `PlacementTests`를 공급하는 작업은 남아 있다.
 

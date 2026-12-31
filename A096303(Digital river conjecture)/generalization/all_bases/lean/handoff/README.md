@@ -8,6 +8,8 @@
 | [속도 하한](Speed.ko.md) | [`OrderedCharge.covered`](../Classification/Native/OrderedData.lean)가 1,097행, 3,774그룹의 기울기 $b$ 하한을 준다. 67진법부터 256진법까지는 전 행이 여기에 속한다. | [잔여 목록](../Classification/General/OrderedRoster.lean)의 45행, 122그룹에서 `Speeds`를 얻어 `OrderedCharge.reduction`에 전달한다. |
 | [지연 출발과 진입](Launch.ko.md) | [`Physical.exits_finalBlock`](../Classification/General/FinalBlock.lean)을 포함하여 `reach`, `left`, `finalBlock` 세 필드를 비교 가정에서 증명했다. | [`Physical.HoldTest`](../Classification/General/HoldTest.lean)와 행별 비교 가정을 공급한다. |
 
+[11~127의 정지 이후 판정](Post.ko.md)은 아래 공통 조건을 개별 진법의 비교 점화식 조건으로 줄였다. 67~127은 두 네이티브 집계를 가정 없이 불러오면 추가 속도 증명이 필요 없다. 조기 도달과 끝점에 관한 입력은 별도다.
+
 ## 최종 정리까지의 의존 관계
 
 [진입 정리](../Classification/General/EntranceCriterion.lean)의 `Physical.Inputs.meet_iff`는 `Inputs b m e`를 **가정**한다. [조건을 줄인 판정](../Classification/General/HoldTest.lean)의 `Physical.ReducedInputs.meet_iff`에 다음 자료를 전달한다.
@@ -35,6 +37,6 @@
 ./check-peaks.ps1 -Resume -Jobs 4 -ReserveGiB 8
 ```
 
-- 일반 증명 476개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
+- 일반 증명 502개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
 - 속도 하한의 59행은 커널 계산, 1,038행은 `native_decide`를 쓴다. 높이 상계의 전체 집계도 `native_decide`에 의존한다. 이 경로에서는 `Lean.ofReduceBool`을 추가로 신뢰한다. 순수 커널 검사는 `Classification.General` 아래에 분리했다.
 - 수치 범위는 각 보조정리의 적용 범위다. 전체 추측의 Lean 완성률로 환산할 수 없다.

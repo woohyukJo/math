@@ -40,6 +40,7 @@ import Classification.General.ZeroAfter
 import Classification.General.HoldTest
 import Classification.General.LateTail
 import Classification.General.OutputTests
+import Classification.General.DirectRoute
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -531,3 +532,17 @@ import Classification.General.OutputTests
 #print axioms Classification.General.Physical.OutputReady.arrival
 #print axioms Classification.General.Physical.OutputTests.filter
 #print axioms Classification.General.Physical.OutputTests.placements
+#print axioms Classification.General.Launch.Early.restrict
+#print axioms Classification.General.Physical.Post.checked
+#print axioms Classification.General.Physical.Post.counts
+#print axioms Classification.General.Physical.Post.short_or_lower
+#print axioms Classification.General.Physical.Post.width_options
+#print axioms Classification.General.Physical.Post.Comparisons.launches
+#print axioms Classification.General.Physical.Post.Comparisons.marked
+#print axioms Classification.General.Physical.Post.enough_left
+#print axioms Classification.General.Physical.Post.Comparisons.outputs
+#print axioms Classification.General.Physical.Post.bounds
+#print axioms Classification.General.Physical.Post.prices
+#print axioms Classification.General.Physical.Post.Comparisons.success
+#print axioms Classification.General.Physical.Post.reduction
+#print axioms Classification.General.Physical.Post.meet_iff

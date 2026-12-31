@@ -1,0 +1,39 @@
+# 11~127진법의 정지 이후 판정
+
+[DirectRoute](../Classification/General/DirectRoute.lean)의 `Physical.Post.meet_iff`는 11~127진법에서 임의의 음이 아닌 이동량에 대한 합류 판정을 준다. **조건부** 정리다. 입력에는 실제 두 강의 움직임에 대한 가정이 없다. 다음 세 가지는 기울기별 가격과 정지 직후의 점화식에 관한 가정이다.
+
+| 입력 | 의미 | 검증 상태 |
+|---|---|---|
+| `PeakBatch.Peaks` | 표의 하한보다 한 단위 아래에서 시작 높이에 선형인 상계 | [높이 검사](Peaks.ko.md)의 네이티브 집계로 전체 충족 |
+| `OrderedCharge.Batch.Speeds` | 기울기 $b$인 직선의 계수 하한 | [속도 검사](Speed.ko.md) 뒤 11~66진법 45행·122그룹이 남음 |
+| [`Physical.Post.Comparisons`](../Classification/General/DirectLaunch.lean) | 공통 조기 도달, 더 낮은 계수에서의 해당 군 조기 도달, 두 끝점 중 하나에 도달한다는 성질 | 비교 점화식에서 공급해야 함 |
+
+## 실제 궤도에서 비교 점화식으로
+
+[HoldTest](../Classification/General/HoldTest.lean)의 마지막 조건을 정지 다음 군의 정보만으로 처리한다. 입력 시계와 상태의 상위 자릿수를 옮기면 계수가 정확히 $a$가 되도록 $q=C+j-a$를 잡는다. $P=b^h$, $Q=b^{h-1}$이다.
+
+1. 마지막 정지가 시각 $qQ$ 이전 또는 그 시각에 일어나면 [조기 출발](../Classification/General/SimpleLaunch.lean)의 `Kit.endpoint`를 쓴다.
+2. 더 늦은 경우 [`SiteTiming.arrival_of_end`](../Classification/General/LateTail.lean)가 마지막 비음수 구간을 옮긴다. 시작점은 정지 직후 또는 마지막 음수 입력 바로 뒤다. 조기 출발과 이 경우에 같은 $q$를 쓴다.
+3. [`SplitAt`](../Classification/General/PostHold.lean)은 실제 강의 출발점과 무관하다. 높이 $bh$ 이하에서 양의 시각에 들어온 비음수 비교 구간이 $nQ$까지 $P$ 아래에 있으면, 끝값은 $wQ+Kh$ 이하이거나 $nQ-\ell Q-3(b-1)h/2$ 이상이어야 한다. 여기서 $n=b-q$, $\ell=a-d$이며 $d$는 해당 군의 하한이다.
+4. [OutputTests](../Classification/General/OutputTests.lean)는 두 결론을 다음 블록의 오른쪽과 왼쪽 진입으로 변환한다. 양쪽 시작점에 대해 모든 충분히 큰 높이가 되므로 공차 1의 등차수열을 쓴다.
+
+## 정확히 필요한 비교
+
+[DirectRoster](../Classification/General/DirectRoster.lean)의 `checked`와 `counts`는 공리 없이 계산된다. 400개 순환의 1,278그룹 중 블록 2 또는 실제로 존재하는 상위 블록에서 더미 라벨 $b$가 삭제된 경우만 검사한다. 그룹 번호는 **정지 전** 번호이고 아래 가정은 그 후속 군에 적용한다.
+
+- 폭 1인 1,094건은 $a=d,\ell=0$이다. 689건은 $d=C$라 공통 조기 도달로 충분하다. 나머지 405건은 각 군에서 더 낮은 계수의 조기 도달도 필요하다.
+- 폭 3인 29건은 $a=C=d+1,\ell=1$이다. 조기 도달은 공통 가정에서 나오며 큰 쪽 끝점에 한 칸의 여유가 있다.
+- 블록 1의 왼쪽 폭이 커져야 하는 경우를 전수 검사했다. 한 군 또는 두 군 뒤에서 $C-1$을 지원하는 증명이 위의 요청에 이미 포함되어 있다. 별도 조기 도달 표는 필요 없다.
+
+## 실행
+
+`generalization/all_bases/lean`에서 다음을 실행한다.
+
+```powershell
+./check-general.ps1 -Threads 2
+./check-post.ps1 -Threads 2
+```
+
+두 번째 명령은 기존 두 네이티브 집계 파일을 읽는다. 새 환경에서는 `./check-post.ps1 -Threads 2 -Refresh`로 두 입력부터 확인한다. 이 옵션은 캐시가 없다면 무거운 계산을 시작한다.
+
+[네이티브 결합](../Classification/Native/Post.lean)의 `Classification.Native.Post.meet_iff_from67`은 67~127진법에서 그 진법의 `Comparisons`만을 요구한다. `Classification.Native.Post.meet_iff`는 더 작은 진법에서도 해당 진법의 잔여 행만 추가로 요구한다. 두 정리에는 `Lean.ofReduceBool`이 포함된다. 이 파일에서 추가로 `native_decide`를 실행하지는 않는다.
