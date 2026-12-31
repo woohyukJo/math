@@ -47,6 +47,10 @@
 
 [손실 전파](../Classification/General/UnitPropagate.lean)의 `eventually_persistent`는 충분히 큰 차수에서 손실 위상이 한 번 나타나면 그 뒤 모든 차수에서 나타남을 보인다. 따라서 `Native.Post.via_often`은 임의로 큰 차수에서의 손실만 가정한다. [초기값에서 출발하는 별도 귀납](../Classification/General/LossCriterion.lean)의 `from_seed`는 7차부터 적용하려면 첫 구간과 마지막 구간의 전파 조건을 7차부터 모두 요구한다. 위 정리는 7차가 충분히 크다고 보장하지 않는다.
 
+## 7차부터의 수치화
+
+`Native.Post.deadlines`는 폭 3의 29건에서 $n\ge7$인 모든 차수에 대해 초기 높이가 $(b-1)\max(16,n+1)$ 이하이면 $P/b+P/b^2$까지 $P=b^n$에 도달하지 못함을 증명한다. [검사 자료](../Classification/General/UnitPrice.lean)는 기존 일의 자리 증서와 43·46진법의 보조 증서 두 개다. 이 결과는 첫 도달 시각의 하한이며 이후에 생기는 초과량과 초기 손실을 따로 다뤄야 한다.
+
 ## 실행
 
 `generalization/all_bases/lean`에서 다음을 실행한다.

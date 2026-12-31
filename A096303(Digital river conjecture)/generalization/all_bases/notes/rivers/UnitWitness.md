@@ -98,3 +98,27 @@ The threshold supplied by this proof is not numerically specified.
 permits a varying entry allowance $F_n\ge nD$. To start at order seven
 one must supply all the intervening transfer estimates as well as the
 initial test. The large-order result alone does not do so.
+
+## An explicit deadline from order seven
+
+For $P=b^n$ and $R=P/b$, the [deadline theorem](../../lean/Classification/General/UnitDeadline.lean)
+excludes a first hit of $P$ by clock $R+R/b$ for $n\ge7$ from height
+at most $(b-1)\max(16,n+1)$. This applies to all the marked groups.
+For 27 requests we use the existing [ordered certificates](../comparison/OrderedCharge.md).
+For the other two, the full slope-$b$ request had required a space
+block. The present weaker estimate only needs [two short tables](../../lean/Classification/General/UnitPrice.lean)
+at $(b,x)=(43,14),(46,15)$. Both tables are checked by kernel reduction.
+
+Write $z=(b-1)/b$, $L=\sum_{i=0}^{b-1}z^i$ and let $p$ be the
+certified price parameter. In units of the mass of $R$ rows the start
+mass is at most $L^{-2}$. The [extra clock cell](../../lean/Classification/General/UnitTravel.lean)
+after $R$ has normalized mass at most $L^{-1}$ by removing $R$
+from the clock and discarding one unit of discount. With $j=p-d$,
+$A$ the adjusted shift bound, and $E=(Ab+4(A+1))/b^2$, the
+[margin calculation](../../lean/Classification/General/UnitMargin.lean) uses
+$$
+ (1+2/b)z^j+E+4/b^2\le1.
+$$
+Since $L>b/2$ and the retained mass is strictly greater than $1-E$,
+the initial mass and the entire time budget are insufficient. This
+only controls the time of the first possible crossing.

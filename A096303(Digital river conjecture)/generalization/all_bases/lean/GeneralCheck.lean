@@ -63,6 +63,10 @@ import Classification.General.UnitAdvance
 import Classification.General.UnitFirst
 import Classification.General.UnitPropagate
 import Classification.General.LossCriterion
+import Classification.General.UnitPrice
+import Classification.General.UnitTravel
+import Classification.General.UnitMargin
+import Classification.General.UnitDeadline
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -669,3 +673,15 @@ import Classification.General.LossCriterion
 #print axioms Classification.General.UnitTurn.from_seed
 #print axioms Classification.General.Physical.Post.OftenLost.losses
 #print axioms Classification.General.Physical.Post.meet_of_often
+#print axioms Classification.General.UnitPrice.extra_ok
+#print axioms Classification.General.UnitPrice.checked
+#print axioms Classification.General.UnitPrice.cover
+#print axioms Classification.General.UnitPrice.step
+#print axioms Classification.General.UnitPrice.budget
+#print axioms Classification.General.UnitPrice.travel
+#print axioms Classification.General.UnitPrice.retained
+#print axioms Classification.General.UnitPrice.budget_gap
+#print axioms Classification.General.UnitPrice.unpayable
+#print axioms Classification.General.UnitPrice.initial_fit
+#print axioms Classification.General.UnitPrice.deadline
+#print axioms Classification.General.UnitPrice.requested
