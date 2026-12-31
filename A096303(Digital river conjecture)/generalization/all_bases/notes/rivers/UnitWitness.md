@@ -67,3 +67,34 @@ $x(Y+P)\le Y+P/2$. This contradicts $x(Y+P)>Y+P-R$.
 uses the estimates at one scale at a time. [Its application](../../lean/Classification/General/UnitCriterion.lean)
 only needs the single losing phase in each of the 29 marked groups.
 It does not certify that those losses actually occur.
+
+## Propagation at large orders
+
+There is also a converse to the quantifier change in the claim.
+[The propagation theorem](../../lean/Classification/General/UnitPropagate.lean)
+proves that above an existential threshold, a loss at a single order
+forces a loss at every later order. Thus losses at arbitrarily large
+orders suffice. In more detail, suppose phase $q$ loses at order $n$.
+Choose a phase $p$ in the group with $2^{b^n}p\equiv q\bmod D$.
+Write $P=b^n$ and $R=P/b$.
+
+1. [Up to clock $P$](../../lean/Classification/General/UnitFirst.lean),
+   the existing early bound forbids a hit of $P$ by $2R$. On a later
+   nonnegative excess remove $2R$ from time and $P$ from space. The
+   coefficient drops to $d-1$. The peak and final digit argument
+   above gives $x(P)\le P+nD$ when present, and the path stays below
+   $2P$ up to that clock.
+2. [On the middle cell](../../lean/Classification/General/UnitAdvance.lean)
+   remove $P$ from both coordinates. The local phase is $q$. Each
+   fresh entry supplies excess at most $nD$. By hypothesis the path
+   stays below $2P$ and $2x(2P)\le3P$ when present.
+3. At the second cut the deficit is at least $P/2$. This dominates the
+   cubic delay allowance. Apply [the large-gap estimate](../../lean/Classification/General/CutGap.lean)
+   at $d$ with pivot $2P$ to get a peak of at most $2P+O_b(n)$ thereafter.
+   A later original entry uses the same argument at its own starting time.
+
+The threshold supplied by this proof is not numerically specified.
+[The separate seed theorem](../../lean/Classification/General/LossCriterion.lean)
+permits a varying entry allowance $F_n\ge nD$. To start at order seven
+one must supply all the intervening transfer estimates as well as the
+initial test. The large-order result alone does not do so.

@@ -59,6 +59,10 @@ import Classification.General.UnitTail
 import Classification.General.UnitCell
 import Classification.General.UnitWitness
 import Classification.General.UnitCriterion
+import Classification.General.UnitAdvance
+import Classification.General.UnitFirst
+import Classification.General.UnitPropagate
+import Classification.General.LossCriterion
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -653,3 +657,15 @@ import Classification.General.UnitCriterion
 #print axioms Classification.General.UnitTurn.exclude
 #print axioms Classification.General.Physical.Post.WideLosses.units
 #print axioms Classification.General.Physical.Post.meet_of_losses
+#print axioms Classification.General.UnitTurn.Transfer.central
+#print axioms Classification.General.UnitTurn.Transfer.advance
+#print axioms Classification.General.UnitTurn.first_bound
+#print axioms Classification.General.UnitTurn.first
+#print axioms Classification.General.UnitTurn.final_interval
+#print axioms Classification.General.UnitTurn.eventually_transfer
+#print axioms Classification.General.UnitTurn.persist
+#print axioms Classification.General.UnitTurn.eventually_persistent
+#print axioms Classification.General.UnitTurn.cofinal_iff
+#print axioms Classification.General.UnitTurn.from_seed
+#print axioms Classification.General.Physical.Post.OftenLost.losses
+#print axioms Classification.General.Physical.Post.meet_of_often

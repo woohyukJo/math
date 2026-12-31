@@ -45,6 +45,8 @@
 
 [네 자리 정밀도의 논증](../../notes/rivers/UnitWitness.md)으로 [한 위상 손실에서 직선 배제까지](../Classification/General/UnitWitness.lean)를 증명했다. 엄격하게 선택된 기울기나 무한 궤도에 관한 정리를 거치지 않는다. `Classification.Native.Post.via_losses`는 `Starts`와 [WideLosses](../Classification/General/UnitCriterion.lean)를 가정한다. 후자는 각 표시 군에서 모든 충분히 큰 차수마다 단 하나의 위상이 목표를 놓치고, 마감에 남아 있으면 높이가 목표의 절반 이하라는 조건이다. 위상은 차수마다 달라도 된다. 이 손실의 발생은 별도 증명 대상이다.
 
+[손실 전파](../Classification/General/UnitPropagate.lean)의 `eventually_persistent`는 충분히 큰 차수에서 손실 위상이 한 번 나타나면 그 뒤 모든 차수에서 나타남을 보인다. 따라서 `Native.Post.via_often`은 임의로 큰 차수에서의 손실만 가정한다. [초기값에서 출발하는 별도 귀납](../Classification/General/LossCriterion.lean)의 `from_seed`는 7차부터 적용하려면 첫 구간과 마지막 구간의 전파 조건을 7차부터 모두 요구한다. 위 정리는 7차가 충분히 크다고 보장하지 않는다.
+
 ## 실행
 
 `generalization/all_bases/lean`에서 다음을 실행한다.

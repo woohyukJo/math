@@ -1,5 +1,6 @@
 import Classification.Native.Post
 import Classification.General.WideExit
+import Classification.General.LossCriterion
 import Classification.General.UnitCriterion
 import Classification.Native.BlockData
 
@@ -39,6 +40,13 @@ theorem via_losses (hb : 11 ≤ b) (upper : b ≤ 127)
     (data : ForBase b WideLosses) (hx : Permitted e x) (hy : Permitted e y) :
     Meet b e x y ↔ ∃ n, (x+e)%m = 2^n*(y+e)%m :=
   General.Physical.Post.meet_of_losses hb upper factor odd S data (peaks b)
+    (speeds (all_remaining b)) hx hy
+
+theorem via_often (hb : 11 ≤ b) (upper : b ≤ 127)
+    (factor : b-1=2^α*m) (odd : m%2=1) (S : ForBase b Starts)
+    (data : ForBase b OftenLost) (hx : Permitted e x) (hy : Permitted e y) :
+    Meet b e x y ↔ ∃ n, (x+e)%m = 2^n*(y+e)%m :=
+  General.Physical.Post.meet_of_often hb upper factor odd S data (peaks b)
     (speeds (all_remaining b)) hx hy
 
 end Classification.Native.Post
