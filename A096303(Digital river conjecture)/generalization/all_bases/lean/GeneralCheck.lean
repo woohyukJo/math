@@ -45,6 +45,7 @@ import Classification.General.LowerTiming
 import Classification.General.CutGap
 import Classification.General.MissCover
 import Classification.General.StartCriterion
+import Classification.General.BlockCover
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -576,3 +577,23 @@ import Classification.General.StartCriterion
 #print axioms Classification.General.Physical.Post.Starts.comparisons
 #print axioms Classification.General.Physical.Post.Starts.success
 #print axioms Classification.General.Physical.Post.meet_of_starts
+#print axioms Classification.General.Block.prefix_le
+#print axioms Classification.General.Block.suffix_le
+#print axioms Classification.General.Block.Graph.window
+#print axioms Classification.General.Block.gap_conflict
+#print axioms Classification.General.Block.witness_blocks
+#print axioms Classification.General.Block.Graph.coefficient
+#print axioms Classification.General.Block.Eval.ordered_sound
+#print axioms Classification.General.Block.Eval.free
+#print axioms Classification.General.Block.Eval.walk_sound
+#print axioms Classification.General.Block.Eval.first_index
+#print axioms Classification.General.Block.Eval.edges_sound
+#print axioms Classification.General.Block.finite_graph
+#print axioms Classification.General.Block.jumps_of_fixed
+#print axioms Classification.General.Block.checked_speed
+#print axioms Classification.General.Block.Jobs.count
+#print axioms Classification.General.Block.Jobs.scalar_checks
+#print axioms Classification.General.Block.Jobs.groups_checked
+#print axioms Classification.General.Block.Jobs.find_job
+#print axioms Classification.General.Block.Jobs.of_checked
+#print axioms Classification.General.Block.Jobs.combine_all
