@@ -1,5 +1,5 @@
-"""Run forward graphs, four-digit windows or order-seven seeds, with optional reuse by fingerprint.
-Use check-blocks.ps1, check-units.ps1 or check-seeds.ps1 to build the required libraries.
+"""Run graphs, windows, seeds or terminal cell checks, with optional reuse by fingerprint.
+The corresponding PowerShell scripts build the Lean libraries.
 """
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
@@ -28,10 +28,15 @@ def record(log, s):
 
 
 def run(options):
-    prefix = "Seed" if options.seeds else "Unit" if options.units else "Block"
+    prefix = ("Exit" if options.terminals else "Seed" if options.seeds else
+              "Unit" if options.units else "Block")
     report = ROOT / ".lake/build" / (prefix.lower() + "-check")
     log_path = report / "progress.log"
-    if options.seeds:
+    if options.terminals:
+        engines = ("PeakUpper", "PeakMachine", "PeakCheck", "ExitEval", "ExitTable")
+        inputs = "ExitInputs"
+        modules = (*engines, inputs, "PeakSkip")
+    elif options.seeds:
         engines = (*UNIT_LIBS, "SeedEval")
         inputs = "SeedInputs"
         modules = (*engines, inputs, "PeakSkip", "UnitInputs")
@@ -120,6 +125,7 @@ if __name__ == "__main__":
     kind = parser.add_mutually_exclusive_group()
     kind.add_argument("--units", action="store_true")
     kind.add_argument("--seeds", action="store_true")
+    kind.add_argument("--terminals", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--parts")

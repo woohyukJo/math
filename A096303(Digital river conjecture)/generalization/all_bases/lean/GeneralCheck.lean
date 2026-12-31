@@ -90,6 +90,16 @@ import Classification.General.SeedLate
 import Classification.General.SeedFinish
 import Classification.General.SeedReject
 import Classification.General.SeedCover
+import Classification.General.ExitEval
+import Classification.General.ExitTable
+import Classification.General.ExitDeficit
+import Classification.General.ExitTerminal
+import Classification.General.ExitEntry
+import Classification.General.ExitApply
+import Classification.General.ExitInputs
+import Classification.General.ExitRequests
+import Classification.General.ExitCriterion
+import Classification.General.ExitPartition
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -764,3 +774,27 @@ import Classification.General.SeedCover
 #print axioms Classification.General.SeedEval.count
 #print axioms Classification.General.SeedEval.prepare
 #print axioms Classification.General.SeedEval.seed
+#print axioms Classification.General.ExitEval.progression
+#print axioms Classification.General.ExitEval.max_dvd
+#print axioms Classification.General.ExitEval.lifted
+#print axioms Classification.General.ExitEval.update
+#print axioms Classification.General.ExitEval.actual
+#print axioms Classification.General.ExitEval.final_step
+#print axioms Classification.General.ExitEval.impossible
+#print axioms Classification.General.ExitEval.selected
+#print axioms Classification.General.ExitEval.aligned_at
+#print axioms Classification.General.ExitEval.phase_at
+#print axioms Classification.General.ExitEval.finish
+#print axioms Classification.General.ExitEval.wins_decrease
+#print axioms Classification.General.ExitEval.inputs
+#print axioms Classification.General.ExitEval.Prefix.early
+#print axioms Classification.General.ExitEval.sizes
+#print axioms Classification.General.ExitEval.special_mem
+#print axioms Classification.General.ExitEval.Request.Input.by_clock
+#print axioms Classification.General.ExitEval.raise_height
+#print axioms Classification.General.ExitEval.bound_groups
+#print axioms Classification.General.ExitEval.all_phases
+#print axioms Classification.General.ExitEval.Inputs.starts
+#print axioms Classification.General.ExitEval.divide_sound
+#print axioms Classification.General.ExitEval.partition_ok
+#print axioms Classification.General.ExitEval.keys

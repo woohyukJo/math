@@ -46,7 +46,7 @@ $$
 1. [유한 검사기의 건전성](../Classification/General/BlockCheck.lean)은 임의의 표에 대한 순서 조건과 간선 부등식에서 `Graph`를 얻는다. [후보 생성](../Classification/General/BlockSearch.lean)이 잘못된 표를 내도 검사를 통과해야만 사용할 수 있다.
 2. [적용 범위](../Classification/General/BlockCover.lean)의 `scalar_checks`와 `groups_checked`는 큰 점프 조건, 계수 여유, 진법과 대표값, 그룹별 위상 제약을 커널에서 확인한다. 60개 그래프가 45행 122그룹의 모든 요청을 덮는다.
 3. [보조 배열](../Classification/Native/BlockArrays.lean) 및 12개 묶음의 순서·간선 검사는 `native_decide`를 쓴다. C 프로그램은 매개변수 탐색에만 쓰이며 합류 정리는 그 실행 결과를 공리로 받지 않는다.
-4. [최종 결합](../Classification/Native/BlockPost.lean)은 11~127진법의 높이와 속도 자료를 모두 공급한다. 조기 도달과 폭 3의 끝점 가정은 [별도 과제](Post.ko.md)다.
+4. [최종 결합](../Classification/Native/BlockPost.lean)은 11~127진법의 높이와 속도 자료를 모두 공급한다. [폭 3의 끝점](Post.ko.md)은 이후 단계에서 조기 도달과 검사된 자료로부터 유도했다. [조기 도달](Early.ko.md)이 남아 있다.
 
 ## 재검사 명령
 
