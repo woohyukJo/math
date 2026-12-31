@@ -8,7 +8,7 @@
 | [속도 하한](Speed.ko.md) | [`Block.all_speeds`](../Classification/Native/BlockData.lean)가 1,142행, 3,896그룹의 기울기 $b$ 하한을 준다. 일의 자리 검사 1,097행과 공간 블록 검사 45행을 합쳤다. | `GroupTiming.Bounds.slope_b`에는 `Block.speed_by_key`를 쓴다. |
 | [지연 출발과 진입](Launch.ko.md) | [`Physical.exits_finalBlock`](../Classification/General/FinalBlock.lean)을 포함하여 `reach`, `left`, `finalBlock` 세 필드를 비교 가정에서 증명했다. | [`Physical.HoldTest`](../Classification/General/HoldTest.lean)와 행별 비교 가정을 공급한다. |
 
-[11~127의 정지 이후 판정](Post.ko.md)은 아래 공통 조건을 개별 진법의 비교 점화식 조건으로 줄였다. [`Native.Post.through127`](../Classification/Native/BlockPost.lean)은 이 범위의 높이와 속도 가정을 모두 제거했다. [폭 1 끝점 판정](../../notes/rivers/TerminalGap.md)을 별도 가정에서 제거했다. [폭 3의 끝점](../Classification/General/WideExit.lean)도 29건의 직선 배제 조건으로 줄였다. `Native.Post.via_units`에는 조기 도달과 이 배제만 남는다. 11~42진법에는 조기 도달만 필요하다.
+[11~127의 정지 이후 판정](Post.ko.md)은 아래 공통 조건을 개별 진법의 비교 점화식 조건으로 줄였다. [`Native.Post.through127`](../Classification/Native/BlockPost.lean)은 이 범위의 높이와 속도 가정을 모두 제거했다. [폭 1 끝점 판정](../../notes/rivers/TerminalGap.md)을 별도 가정에서 제거했다. [폭 3의 끝점](../Classification/General/WideExit.lean)도 29건의 직선 배제 조건으로 줄였다. `Native.Post.via_units`에는 조기 도달과 이 배제만 남는다. 11~42진법에는 조기 도달만 필요하다. [한 위상 손실](../../notes/rivers/UnitWitness.md)을 쓰는 `via_losses`도 있다.
 
 ## 최종 정리까지의 의존 관계
 
@@ -38,6 +38,6 @@
 ./check-blocks.ps1 -Jobs 3
 ```
 
-- 일반 증명 578개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
+- 일반 증명 591개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
 - 속도 하한의 59행은 커널 계산, 나머지 1,083행은 `native_decide`를 쓴다. 높이 상계의 전체 집계도 `native_decide`에 의존한다. 이 경로에서는 `Lean.ofReduceBool`을 추가로 신뢰한다. 순수 커널 검사는 `Classification.General` 아래에 분리했다.
 - 수치 범위는 각 보조정리의 적용 범위다. 전체 추측의 Lean 완성률로 환산할 수 없다.

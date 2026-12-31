@@ -54,6 +54,11 @@ import Classification.General.WideHalf
 import Classification.General.WideStep
 import Classification.General.WideDelay
 import Classification.General.WideExit
+import Classification.General.UnitTurn
+import Classification.General.UnitTail
+import Classification.General.UnitCell
+import Classification.General.UnitWitness
+import Classification.General.UnitCriterion
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -635,3 +640,16 @@ import Classification.General.WideExit
 #print axioms Classification.General.Physical.Post.WideUnits.ends
 #print axioms Classification.General.Physical.Post.meet_of_units
 #print axioms Classification.General.Physical.Post.no_wide
+#print axioms Classification.General.UnitTurn.checked
+#print axioms Classification.General.UnitTurn.ceiling
+#print axioms Classification.General.UnitTurn.mult
+#print axioms Classification.General.UnitTurn.select_phase
+#print axioms Classification.General.UnitTurn.prebound
+#print axioms Classification.General.UnitTurn.settle
+#print axioms Classification.General.UnitTurn.reset
+#print axioms Classification.General.UnitTurn.inherited
+#print axioms Classification.General.UnitTurn.loss_cell
+#print axioms Classification.General.UnitTurn.no_witness
+#print axioms Classification.General.UnitTurn.exclude
+#print axioms Classification.General.Physical.Post.WideLosses.units
+#print axioms Classification.General.Physical.Post.meet_of_losses

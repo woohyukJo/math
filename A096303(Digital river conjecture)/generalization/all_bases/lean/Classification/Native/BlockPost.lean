@@ -1,5 +1,6 @@
 import Classification.Native.Post
 import Classification.General.WideExit
+import Classification.General.UnitCriterion
 import Classification.Native.BlockData
 
 /-! The two numerical fields of GroupTiming.Bounds are now available
@@ -32,5 +33,12 @@ theorem through42 (hb : 11 ≤ b) (upper : b ≤ 42)
     (hx : Permitted e x) (hy : Permitted e y) :
     Meet b e x y ↔ ∃ n, (x+e)%m = 2^n*(y+e)%m :=
   via_units hb (by omega) factor odd S (no_wide (by omega)) hx hy
+
+theorem via_losses (hb : 11 ≤ b) (upper : b ≤ 127)
+    (factor : b-1=2^α*m) (odd : m%2=1) (S : ForBase b Starts)
+    (data : ForBase b WideLosses) (hx : Permitted e x) (hy : Permitted e y) :
+    Meet b e x y ↔ ∃ n, (x+e)%m = 2^n*(y+e)%m :=
+  General.Physical.Post.meet_of_losses hb upper factor odd S data (peaks b)
+    (speeds (all_remaining b)) hx hy
 
 end Classification.Native.Post

@@ -41,6 +41,10 @@
 
 `Classification.Native.Post.via_units`의 남은 비교 가정은 `Starts`와 `WideUnits`다. 후자는 29건에서 낮은 계수의 기울기 1 직선이 없다는 명제다. 11~42진법의 `through42`에는 `Starts`만 남는다. [한 위상 손실 논증](../../notes/rivers/SinglePhaseLoss.md)과 연결할 때 Lean의 `Realizes`가 유한 구간의 근사로 정의된다는 점에 유의한다.
 
+## 한 위상의 손실로 충분한 이유
+
+[네 자리 정밀도의 논증](../../notes/rivers/UnitWitness.md)으로 [한 위상 손실에서 직선 배제까지](../Classification/General/UnitWitness.lean)를 증명했다. 엄격하게 선택된 기울기나 무한 궤도에 관한 정리를 거치지 않는다. `Classification.Native.Post.via_losses`는 `Starts`와 [WideLosses](../Classification/General/UnitCriterion.lean)를 가정한다. 후자는 각 표시 군에서 모든 충분히 큰 차수마다 단 하나의 위상이 목표를 놓치고, 마감에 남아 있으면 높이가 목표의 절반 이하라는 조건이다. 위상은 차수마다 달라도 된다. 이 손실의 발생은 별도 증명 대상이다.
+
 ## 실행
 
 `generalization/all_bases/lean`에서 다음을 실행한다.
