@@ -37,6 +37,7 @@ import Classification.General.DelayReach
 import Classification.General.BlockPath
 import Classification.General.BlockLoss
 import Classification.General.ZeroAfter
+import Classification.General.HoldTest
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -500,3 +501,19 @@ import Classification.General.ZeroAfter
 #print axioms Classification.General.FiniteEntrance.FirstEntry.after_one
 #print axioms Classification.General.FiniteEntrance.FirstEntry.narrow_fresh
 #print axioms Classification.General.FiniteEntrance.FirstEntry.extra_fresh
+#print axioms Classification.General.Physical.lower_margin
+#print axioms Classification.General.Physical.Launches.eventual
+#print axioms Classification.General.Physical.Launches.of_one
+#print axioms Classification.General.FiniteEntrance.GroupAt.arrival_next
+#print axioms Classification.General.Physical.LastPair.after_R
+#print axioms Classification.General.Physical.LastPair.on_time
+#print axioms Classification.General.Physical.LastPair.single
+#print axioms Classification.General.Physical.LastPair.clock_window
+#print axioms Classification.General.Physical.LastPair.impossible
+#print axioms Classification.General.Physical.exits_finalBlock
+#print axioms Classification.General.Physical.HoldTest.exits
+#print axioms Classification.General.Physical.PairTest.together
+#print axioms Classification.General.Physical.PlacementTests.exits
+#print axioms Classification.General.Physical.PlacementTests.success
+#print axioms Classification.General.Physical.ReducedInputs.inputs
+#print axioms Classification.General.Physical.ReducedInputs.meet_iff

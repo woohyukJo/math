@@ -44,19 +44,25 @@ def Together (F : Data r D) (e x y k N h Y : Nat) : Prop :=
 
 /-- The progression can be chosen separately for each pair. Both
 paths then face the same placements. -/
-def Direct (F : Data r D) (e : Nat) : Prop :=
+def OnProgression (r : Obstruction.Row) (C : Int) (e : Nat)
+    (goal : Nat → Nat → Nat → Nat → Nat → Nat → Prop) : Prop :=
   ∀ x y, RowPair r e x y → ∀ k < r.ell,
     (2^k*r.x+(x+e))%(r.b-1) = 0 → ∀ N₀, ∃ N ≥ N₀, ∃ u h₀, 0 < u ∧
       ∀ d, e < d → ∃ H, ∀ h Y, H < h → h%u = h₀%u →
-        BridgeBoundary r.b e d h Y D.C → Together F e x y k N h Y
+        BridgeBoundary r.b e d h Y C → goal x y k N h Y
 
 /-- The second route specifies the finite array of shifted exceptional
 sets before selecting a common height from the local fast passage. -/
-def Shifted (F : Data r D) (e m : Nat) : Prop :=
+def OnShifts (r : Obstruction.Row) (C : Int) (e m : Nat)
+    (goal : Nat → Nat → Nat → Nat → Nat → Nat → Prop) : Prop :=
   ∃ (A : Int) (T W K : Nat), 6*r.b ≤ K ∧ LocalExitLaw r.b m T W K A ∧
     ∀ x y, RowPair r e x y → ∀ k < r.ell,
       (2^k*r.x+(x+e))%(r.b-1) = 0 → ∀ N₀, ∃ N ≥ N₀,
-        ShiftControl r.b e K D.C (Together F e x y k N)
+        ShiftControl r.b e K C (goal x y k N)
+
+def Direct (F : Data r D) (e : Nat) := OnProgression r D.C e (Together F e)
+
+def Shifted (F : Data r D) (e m : Nat) := OnShifts r D.C e m (Together F e)
 
 theorem Together.paths {T W d0 : Nat} (out : Together F e x y k N h Y)
     (hr : r ∈ Obstruction.rows) (covered : Requests.Covered r D)

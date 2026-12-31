@@ -2,7 +2,7 @@
 
 ## 완료 범위
 
-`Classification.General.Physical.eventual_reach`까지 검증했다. 주어진 행과 공통 조기 도달 조건에서 충분히 큰 높이를 택하면, 앞 블록의 진입 검사에 실패한 경로는 현재 블록에서 절단 시각 뒤에 정지한다. 결론은 `Physical.Exits.reach` 필드와 같다. `Exits` 전체나 분류 정리의 무조건 증명은 아직 아니다.
+첫 단계에서 `Classification.General.Physical.eventual_reach`까지 검증했다. 주어진 행과 공통 조기 도달 조건에서 충분히 큰 높이를 택하면, 앞 블록의 진입 검사에 실패한 경로는 현재 블록에서 절단 시각 뒤에 정지한다. 결론은 `Physical.Exits.reach` 필드와 같다. `Exits` 전체나 분류 정리의 무조건 증명은 아직 아니다.
 
 아래 파일은 모두 `Classification/General/`에 있다. 정리명에서 공통 접두사 `Classification.General.`은 생략했다.
 
@@ -52,6 +52,16 @@ open Classification.General Launch Physical
 
 세 모듈에 경고가 없었고 위 공리 검사는 모두 `propext`, `Classical.choice`, `Quot.sound`만 보고했다. 전체 빌드와 커밋은 하지 않았다.
 
+## 후속 증명 · 마지막 두 블록
+
+[FinalBlock.lean](../Classification/General/FinalBlock.lean)의 `Physical.exits_finalBlock`은 1번 블록의 허용 진입에서 0번 블록의 `FreshMark`를 얻는다. 입력은 실제 배치와 시작점 조건, `Uniform` 및 [LaunchAt](../Classification/General/LastWidths.lean)이다. `Uniform`은 `Prices.uniform`, `LaunchAt`은 `Launches.eventual`이 충분히 큰 높이에서 공급한다. 여기서부터는 `./check-general.ps1 -Threads 2`로 함께 검사한다.
+
+- [좁은 왼쪽 진입](../Classification/General/LeftLaunch.lean)은 기존 피벗 계산에 폭 0을 넣는다. 실제로 필요한 오프셋이 $3H/2$ 이하이므로 첫 정지는 시계 0 또는 1에서 발생한다. $2H$까지 보았던 손증명의 시계 2 예외를 따로 다룰 필요가 없다.
+- [정지 뒤 한 칸 어긋난 시계](../Classification/General/ZeroAfter.lean)에서 `FirstEntry.after_one`은 다음 정지가 없다면 시계를 끝까지 연장할 수 있음을 보인다. 한 번 정지한 뒤에는 물리적 반복 번호가 $P$여도 시계는 $P-1$일 수 있다. [FreeTail](../Classification/General/FreeTail.lean)의 `mark_of_clock_hold`는 시계로 판정해 이 마지막 입력도 놓치지 않는다.
+- `FirstEntry.narrow_fresh`는 공통 조기 도달로 두 번째 정지를 얻는다. `FirstEntry.extra_fresh`는 오프셋 $Q+3H/2$까지 허용하되 첫 정지 다음 군에서 $C-1$의 조기 도달을 사용한다. 시계 $P-Q$에서 계수 $C$로 돌아온다.
+- [FinalArrival](../Classification/General/FinalArrival.lean)은 두 번째 정지에 실패한다면 1번 블록의 마지막 정지가 시계 $R$ 뒤에 있고 마감 안에 들어와야 함을 보인다. 행의 시간 부등식이 이 정지의 유일성과 오른쪽 진입 배제를 준다. `GroupAt.arrival_next`는 다음 블록의 정지 횟수와 무관하게 다음 진입 군을 식별한다.
+- 마지막으로 왼쪽 폭이 1 이하면 시계가 $R$을 넘지 못한다. 폭이 2 이하이고 다음 군이 낮은 계수를 지원하면 지연 두 칸으로 충분하다. 그 밖의 경우 두 번째 후속 군의 낮은 계수와 0번 블록의 추가 왼쪽 진입을 이용한다.
+
 ## 다음 작업
 
-사용자 요청에 따라 `Physical.Exits.finalBlock` 조립은 시작하지 않고 멈췄다. 재개 시 `EntranceChain.md` §3의 1번 블록을 왼쪽과 오른쪽 진입, 정지 횟수로 나누고 `FirstEntry.free_tail` 또는 `GroupAt.free_tail`을 적용한다. 0번 블록의 오른쪽 진입에는 `FirstEntry.zero_fresh`를, 추가 왼쪽 진입에는 `CenteredCells.md` §6.1의 낮은 군에서 `DelayPlan.forces_at_cut`을 검토한다. 후자는 큰 군으로 위상 허용 범위를 넓힐 수 있고 마지막 구간의 공통 계수 `Kit`이 있을 때 쓸 수 있다. `Exits.filter`와 행별 입력 검증도 이 작업의 범위 밖이다.
+[HoldTest.lean](../Classification/General/HoldTest.lean)에서 `HoldTest.exits`가 네 필드를 조립한다. 실제 배치에서 남은 조건은 `filter` 하나다. 11~127의 경우 손증명 [EntranceChain §4](../../notes/rivers/EntranceChain.md)의 정지 이후 군에서 끝점이 양쪽 중 하나라는 성질을, 128~256에서는 §5의 정지 이전 군에서 빠른 통과가 실패한다는 성질을 사용해야 한다. 공통 조기 도달, 행별 폭과 필요한 낮은 계수, 계수 하한과 라벨 조건도 별도로 공급해야 한다.

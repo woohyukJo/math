@@ -21,11 +21,11 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 
 ## 전 진법 공통 증명의 형식화
 
-**[2026-12-30 인계와 재개 순서](handoff/README.md)** · [높이 상계](handoff/Peaks.ko.md) · [속도 하한](handoff/Speed.ko.md) · [지연 출발](handoff/Launch.ko.md)
+**[최신 인계와 재개 순서](handoff/README.md)** · [높이 상계](handoff/Peaks.ko.md) · [속도 하한](handoff/Speed.ko.md) · [지연 출발](handoff/Launch.ko.md)
 
-11–256의 높이 상계는 1,142행 전체에서, 속도 하한은 1,097행에서 확인했다. 높이 상계의 전체 검사와 속도 하한 1,038행의 수치 검사는 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 453개 선언과 아래 기존 보고서에는 이 의존성이 없다. 수치 검사와 공리 목록은 별도 명령 `./check-ordered.ps1`, `./check-peaks.ps1 -Resume`으로 확인한다.
+11–256의 높이 상계는 1,142행 전체에서, 속도 하한은 1,097행에서 확인했다. 높이 상계의 전체 검사와 속도 하한 1,038행의 수치 검사는 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 476개 선언과 아래 기존 보고서에는 이 의존성이 없다. 수치 검사와 공리 목록은 별도 명령 `./check-ordered.ps1`, `./check-peaks.ps1 -Resume`으로 확인한다.
 
-현재 11–256진법의 입구는 [EntranceCriterion.lean](Classification/General/EntranceCriterion.lean)의 `Physical.Inputs.meet_iff`다. 각 순환에서 [비교 상계 및 네 가지 물리적 조건](Classification/General/PhysicalEntrance.lean)을 주면 실제 합류의 필요충분조건을 얻는다. `Physical.Inputs`를 모든 행에서 증명하는 과정이 남아 있다.
+현재 11–256진법의 입구는 [HoldTest.lean](Classification/General/HoldTest.lean)의 `Physical.ReducedInputs.meet_iff`다. [기존 판정](Classification/General/EntranceCriterion.lean)의 네 가지 실제 진입 조건 중 세 개를 [출발 조건](Classification/General/LastWidths.lean)과 시간 상계에서 유도했다. 각 순환에 `Prices`, `Launches`, `PlacementTests`를 공급하는 작업은 남아 있다.
 
 [일반화 검사](GeneralCheck.lean)는 기존 1,500건 검사와 분리했다. 이 디렉터리에서 `./check-general.ps1`을 실행하면 지정된 모듈만 빌드한 뒤 각 정리의 공리를 확인한다. 기본 Lean 스레드 수는 2이다.
 
@@ -49,7 +49,7 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 - [묶음의 상계](Classification/General/GroupTiming.lean)를 가정할 때 강화한 속도는 실제 후보가 남은 경우에만 쓴다. [늦은 마지막 반복](Classification/General/LastMark.lean)의 경우 낮은 계수 하나의 선형 상계에서 [두 구간 논증](Classification/General/DelayedWord.lean)을 통해 끝의 높이를 제어한다.
 - [유한 상계 검사](Classification/General/PeakRotations.lean)와 [두 자리 구간 생략](Classification/General/PeakSkipRotations.lean)은 무한한 시작 위치에 대한 선형 상계를 도출한다. [11진법의 적용](Classification/General/PeakElevenRow.lean)은 커널 계산으로 끝난다. [순서에 따른 속도 검사](Classification/General/OrderedCheck.lean)에서 [31진법 한 행](Classification/General/OrderedExample.lean)의 하한 5를 확인했다.
 - [네 행 장벽](Classification/General/BarrierSpeed.lean)의 `Barrier.speed`는 $b\ge11$과 $h\ge6$에서 두 기존 계수 중 작은 쪽으로 목표 $qb^h$에 시각 $qb^{h-1}+1$까지 도달함을 증명했다.
-- [11–256의 조건부 판정](Classification/General/FiniteReduction.lean)은 표마다 `RowSuccess`를 요구한다. [왼쪽 진입](Classification/General/LeftLaunch.lean)과 [마지막 정지의 존재](Classification/General/DelayReach.lean)는 각각 폭 상한, 공통 조기 도달과 폭 하한을 가정한다. 이 가정들의 검증, 실제 정지의 라벨과 이웃 블록 사이의 전달, 1번 블록에서 마지막 목록까지의 진입이 남았다.
+- [11–256의 조건부 판정](Classification/General/FiniteReduction.lean)은 표마다 `RowSuccess`를 요구한다. [왼쪽 진입](Classification/General/LeftLaunch.lean)과 [마지막 정지의 존재](Classification/General/DelayReach.lean)는 각각 폭 상한, 공통 조기 도달과 폭 하한을 가정한다. [마지막 블록](Classification/General/FinalBlock.lean)은 실제로 허용되는 진입에서 `FreshMark`를 얻는다. [증명과 남은 입력](handoff/Launch.ko.md)을 참조한다.
 
 이 단계만으로 모든 진법의 합류 정리가 나오지는 않는다. 특히 `Obstruction.Passage`의 두 조건을 실제 궤도에서 도출해야 한다.
 
