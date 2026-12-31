@@ -135,14 +135,19 @@ namespace SiteTiming
 
 open FiniteEntrance
 
-/-- Only the final translated clock and the post-hold group enter this
-    hypothesis. The input is an exact nonnegative portion at coefficient
-    a, with entry after h³ from floor F. All values still lie below P. -/
-def LatePeak (r : Obstruction.Row) (g : Nat) (a : Int) (h F T R : Nat) : Prop :=
-  ∀ {p : Int} {lo : Nat} {f : Nat → Nat}, h^3 < lo → lo ≤ r.b^h-T →
+/-- A test on the final nonnegative part of a physical block.
+The time origin is shifted by T. The lag and the condition on the
+terminal height can be chosen independently. -/
+def EndLaw (r : Obstruction.Row) (g : Nat) (a : Int) (h F T lag : Nat)
+    (result : Nat → Prop) : Prop :=
+  ∀ {p : Int} {lo : Nat} {f : Nat → Nat}, lag < lo → lo ≤ r.b^h-T →
     f lo ≤ F → ExactPortion r.b a lo (r.b^h-T) f →
     Matched.Group r g p → PortionPhase r.b a lo (r.b^h-T) f p →
-    (∀ t, lo ≤ t → t ≤ r.b^h-T → f t < r.b^h) → f (r.b^h-T) ≤ R
+    (∀ t, lo ≤ t → t ≤ r.b^h-T → f t < r.b^h) → result (f (r.b^h-T))
+
+/-- The cubic late-entry test is the special case of a one-sided bound. -/
+def LatePeak (r : Obstruction.Row) (g : Nat) (a : Int) (h F T R : Nat) : Prop :=
+  EndLaw r g a h F T (h^3) (fun y => y ≤ R)
 
 def resetHeight (r : Obstruction.Row) (D : Requests.Data) (j h : Nat) :=
   (r.b-1)*h + (D.C+j).natAbs
@@ -169,12 +174,13 @@ theorem late_of_subcritical {d : Int} (below : a ≤ d-1)
   intro p lo f _ le init path ok phase _
   exact Nat.le_trans (peak below le path ok phase) (Nat.mul_le_mul_left _ (Nat.succ_le_succ init))
 
-theorem LatePeak.translated (peak : LatePeak r g a h F (q*r.b^(h-1)) R)
+theorem EndLaw.translated {lag : Nat} {result : Nat → Prop}
+    (peak : EndLaw r g a h F (q*r.b^(h-1)) lag result)
     (hr : r ∈ Obstruction.rows) (hh : 9 ≤ h) (hq : q < r.b) (coef : A-q = a)
-    (late : q*r.b^(h-1)+h^3 < lo) (le : lo ≤ r.b^h) (init : f lo ≤ F)
+    (late : q*r.b^(h-1)+lag < lo) (le : lo ≤ r.b^h) (init : f lo ≤ F)
     (seg : ExactPortion r.b A lo (r.b^h) f) (ok : Matched.Group r g p)
     (phase : PortionPhase r.b A lo (r.b^h) f p)
-    (below : ∀ t, lo ≤ t → t ≤ r.b^h → f t < r.b^h) : f (r.b^h) ≤ R := by
+    (below : ∀ t, lo ≤ t → t ≤ r.b^h → f t < r.b^h) : result (f (r.b^h)) := by
   have := (Obstruction.row_radix hr).1
   have hb : 2 ≤ r.b := by omega
   have start : q*r.b^(h-1) ≤ lo := by omega
@@ -191,16 +197,17 @@ theorem LatePeak.translated (peak : LatePeak r g a h F (q*r.b^(h-1)) R)
     exact below _ (by omega) (by omega))
   rwa [Matched.drop_eval _ _ (Nat.le_trans start le), Nat.sub_zero] at low
 
-theorem LatePeak.exit (peak : LatePeak r g a h F (q*r.b^(h-1)) R)
+theorem EndLaw.exit {lag : Nat} {result : Nat → Prop}
+    (peak : EndLaw r g a h F (q*r.b^(h-1)) lag result)
     (hr : r ∈ Obstruction.rows) (hh : 9 ≤ h) (coef : A-q = a)
     (tail : Chart.PositiveTail r.b (r.b^h) ((r.b-1)*h) A s l n)
-    (late : q*r.b^(h-1)+h^3 < (Chart.run r.b (r.b^h) ((r.b-1)*h) A s l).clock)
+    (late : q*r.b^(h-1)+lag < (Chart.run r.b (r.b^h) ((r.b-1)*h) A s l).clock)
     (last : (Chart.run r.b (r.b^h) ((r.b-1)*h) A s n).clock = r.b^h)
     (init : (Chart.run r.b (r.b^h) ((r.b-1)*h) A s l).depth.toNat ≤ F)
     (ok : Matched.Group r g p)
     (normal : Chart.Normal r.b A (Chart.run r.b (r.b^h) ((r.b-1)*h) A s l) p)
     (upper : ∀ i, (Chart.run r.b (r.b^h) ((r.b-1)*h) A s i).depth < ↑(r.b^h : Nat)) :
-    (Chart.run r.b (r.b^h) ((r.b-1)*h) A s n).depth.toNat ≤ R := by
+    result (Chart.run r.b (r.b^h) ((r.b-1)*h) A s n).depth.toNat := by
   have := (Obstruction.row_radix hr).1
   have hb : 2 ≤ r.b := by omega
   have le := Chart.run_clock_mono r.b (r.b^h) ((r.b-1)*h) A s tail.le
@@ -225,6 +232,28 @@ theorem LatePeak.exit (peak : LatePeak r g a h F (q*r.b^(h-1)) R)
     omega
   · rw [tail.input (Nat.le_refl _) tail.le]
     exact init
+
+theorem LatePeak.translated (peak : LatePeak r g a h F (q*r.b^(h-1)) R)
+    (hr : r ∈ Obstruction.rows) (hh : 9 ≤ h) (hq : q < r.b) (coef : A-q = a)
+    (late : q*r.b^(h-1)+h^3 < lo) (le : lo ≤ r.b^h) (init : f lo ≤ F)
+    (seg : ExactPortion r.b A lo (r.b^h) f) (ok : Matched.Group r g p)
+    (phase : PortionPhase r.b A lo (r.b^h) f p)
+    (below : ∀ t, lo ≤ t → t ≤ r.b^h → f t < r.b^h) : f (r.b^h) ≤ R :=
+  EndLaw.translated (lag:=h^3) (result:=fun y => y ≤ R) peak hr hh hq coef
+    late le init seg ok phase below
+
+theorem LatePeak.exit (peak : LatePeak r g a h F (q*r.b^(h-1)) R)
+    (hr : r ∈ Obstruction.rows) (hh : 9 ≤ h) (coef : A-q = a)
+    (tail : Chart.PositiveTail r.b (r.b^h) ((r.b-1)*h) A s l n)
+    (late : q*r.b^(h-1)+h^3 < (Chart.run r.b (r.b^h) ((r.b-1)*h) A s l).clock)
+    (last : (Chart.run r.b (r.b^h) ((r.b-1)*h) A s n).clock = r.b^h)
+    (init : (Chart.run r.b (r.b^h) ((r.b-1)*h) A s l).depth.toNat ≤ F)
+    (ok : Matched.Group r g p)
+    (normal : Chart.Normal r.b A (Chart.run r.b (r.b^h) ((r.b-1)*h) A s l) p)
+    (upper : ∀ i, (Chart.run r.b (r.b^h) ((r.b-1)*h) A s i).depth < ↑(r.b^h : Nat)) :
+    (Chart.run r.b (r.b^h) ((r.b-1)*h) A s n).depth.toNat ≤ R :=
+  EndLaw.exit (lag:=h^3) (result:=fun y => y ≤ R) peak hr hh coef
+    tail late last init ok normal upper
 
 variable {i j e d0 Y x k stamp t u t' u' B : Nat}
 
@@ -256,19 +285,22 @@ theorem time_sub (hr : r ∈ Obstruction.rows) (covered : Requests.Covered r D) 
   unfold time
   omega
 
-/-- A late last hold has a small arrival on the left, or reaches the
-    right endpoint within the exact late-growth allowance R. -/
-theorem late_arrival (hr : r ∈ Obstruction.rows) (covered : Requests.Covered r D)
+/-- Transfer any terminal estimate at the coefficient after removing
+q time cells. A negative final depth costs no upper allowance. -/
+theorem arrival_of_end {lag : Nat} {result : Nat → Prop}
+    (hr : r ∈ Obstruction.rows)
+    (coef : D.C+↑(j+1 : Nat)-q = a)
     (edge : BridgeBoundary r.b e d0 h Y D.C) (hh : 9 ≤ h) (hj : j+2 ≤ r.b)
     (phase : (2^k*r.x+(x+e)) % (r.b-1) = 0)
     (E : FirstEntry r.b e h Y x (j+1) D.C t u)
     (tr : BlockTrace r.b e h Y x j t u t' u' B D.C) (room : B ≤ r.b^h)
     (last : LastMarked (BlockMark r.b e h Y x D.C) (j+1) stamp)
     (tag : GroupAt r e h Y x k D.C (j+1) stamp i)
-    (peak : LateAt r D (j+1) i h R)
-    (late : time r D (j+1) i*r.b^(h-1)+h^3 <
+    (peak : EndLaw r (Obstruction.nextGroup r.table i) a h
+      (resetHeight r D (j+1) h) (q*r.b^(h-1)) lag result)
+    (late : q*r.b^(h-1)+lag <
       (stateAt r.b h D.C (j+1) u (stamp-(t+1))).clock) :
-    u' < B ∨ r.b^h ≤ u'+1+R := by
+    u' < B ∨ r.b^h ≤ u'+1 ∨ ∃ y, r.b^h = u'+1+y ∧ result y := by
   have := (Obstruction.row_radix hr).1
   have hb : 3 ≤ r.b := by omega
   have inside : j+1 < r.b := hj
@@ -299,16 +331,39 @@ theorem late_arrival (hr : r ∈ Obstruction.rows) (covered : Requests.Covered r
       have norm := E.normal_at edge hb inside phase s
       have upper := S.run_upper (s := Chart.enter (r.b^h) u)
         (by simp only [Chart.enter]; omega)
-      unfold LateAt at peak
-      have bound := peak.exit hr hh (time_sub hr covered) tail stillLate endClock first ok norm upper
-      rw [endDepth] at bound
-      simp only [Chart.enter] at bound
+      have bound := peak.exit hr hh coef tail stillLate endClock first ok norm upper
+      right
+      refine ⟨_,?_,bound⟩
+      unfold stateAt at low
+      rw [endDepth] at low ⊢
+      simp only [Chart.enter] at low ⊢
       omega
-    · unfold stateAt at low
+    · left
+      unfold stateAt at low
       rw [endDepth] at low
       simp only [Chart.enter] at low
       omega
   · exact Or.inl early
+
+/-- A late last hold has a small arrival on the left, or reaches the
+    right endpoint within the exact late-growth allowance R. -/
+theorem late_arrival (hr : r ∈ Obstruction.rows) (covered : Requests.Covered r D)
+    (edge : BridgeBoundary r.b e d0 h Y D.C) (hh : 9 ≤ h) (hj : j+2 ≤ r.b)
+    (phase : (2^k*r.x+(x+e)) % (r.b-1) = 0)
+    (E : FirstEntry r.b e h Y x (j+1) D.C t u)
+    (tr : BlockTrace r.b e h Y x j t u t' u' B D.C) (room : B ≤ r.b^h)
+    (last : LastMarked (BlockMark r.b e h Y x D.C) (j+1) stamp)
+    (tag : GroupAt r e h Y x k D.C (j+1) stamp i)
+    (peak : LateAt r D (j+1) i h R)
+    (late : time r D (j+1) i*r.b^(h-1)+h^3 <
+      (stateAt r.b h D.C (j+1) u (stamp-(t+1))).clock) :
+    u' < B ∨ r.b^h ≤ u'+1+R := by
+  rcases arrival_of_end (q:=time r D (j+1) i) (lag:=h^3) (result:=fun y => y ≤ R)
+      hr (time_sub hr covered) edge hh hj phase E tr room last tag peak late with
+    tiny | above | ⟨y,eq,le⟩
+  · exact .inl tiny
+  · exact .inr (by omega)
+  · exact .inr (by omega)
 
 /-- A linear entry floor b*h covers every reset in this row once h
     dominates the coefficient. This specializes the delay assumption

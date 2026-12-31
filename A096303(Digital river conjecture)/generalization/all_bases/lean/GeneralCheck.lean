@@ -38,6 +38,8 @@ import Classification.General.BlockPath
 import Classification.General.BlockLoss
 import Classification.General.ZeroAfter
 import Classification.General.HoldTest
+import Classification.General.LateTail
+import Classification.General.OutputTests
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -517,3 +519,15 @@ import Classification.General.HoldTest
 #print axioms Classification.General.Physical.PlacementTests.success
 #print axioms Classification.General.Physical.ReducedInputs.inputs
 #print axioms Classification.General.Physical.ReducedInputs.meet_iff
+#print axioms Classification.General.SiteTiming.EndLaw.translated
+#print axioms Classification.General.SiteTiming.EndLaw.exit
+#print axioms Classification.General.SiteTiming.arrival_of_end
+#print axioms Classification.General.Physical.SplitAt.transfer
+#print axioms Classification.General.Physical.Terminal.sides
+#print axioms Classification.General.Physical.entry_after_hold
+#print axioms Classification.General.Physical.MarkedExit.ready
+#print axioms Classification.General.Physical.all_outputs
+#print axioms Classification.General.Physical.post_room
+#print axioms Classification.General.Physical.OutputReady.arrival
+#print axioms Classification.General.Physical.OutputTests.filter
+#print axioms Classification.General.Physical.OutputTests.placements
