@@ -5,7 +5,7 @@
 | 입력 | 의미 | 검증 상태 |
 |---|---|---|
 | `PeakBatch.Peaks` | 표의 하한보다 한 단위 아래에서 시작 높이에 선형인 상계 | [높이 검사](Peaks.ko.md)의 네이티브 집계로 전체 충족 |
-| `OrderedCharge.Batch.Speeds` | 기울기 $b$인 직선의 계수 하한 | [속도 검사](Speed.ko.md) 뒤 11~66진법 45행·122그룹이 남음 |
+| `OrderedCharge.Batch.Speeds` | 기울기 $b$인 직선의 계수 하한 | [속도 검사](Speed.ko.md)의 두 표를 합쳐 전체 충족 |
 | [`Physical.Post.Starts`, `WideEnds`](../Classification/General/StartCriterion.lean) | 공통 조기 도달과 낮은 계수에서의 조기 도달, 폭 3일 때의 두 끝점 중 하나에 도달한다는 성질 | 비교 점화식에서 공급해야 함 |
 
 ## 실제 궤도에서 비교 점화식으로
@@ -35,9 +35,9 @@
 
 ```powershell
 ./check-general.ps1 -Threads 2
-./check-post.ps1 -Threads 2
+./check-blocks.ps1 -Jobs 3
 ```
 
-두 번째 명령은 기존 두 네이티브 집계 파일을 읽는다. 새 환경에서는 `./check-post.ps1 -Threads 2 -Refresh`로 두 입력부터 확인한다. 이 옵션은 캐시가 없다면 무거운 계산을 시작한다.
+두 번째 명령은 기존 두 네이티브 집계와 공간 블록 검사를 합친다. 새 환경에서는 `./check-blocks.ps1 -Jobs 3 -Refresh`로 입력부터 확인한다. 캐시가 없다면 먼저 대규모 계산을 실행한다.
 
-[네이티브 결합](../Classification/Native/Post.lean)의 `Classification.Native.Post.meet_of_starts_from67`은 67~127진법에서 그 진법의 `Starts`, `WideEnds`만을 요구한다. `Classification.Native.Post.meet_of_starts`는 더 작은 진법에서도 해당 진법의 잔여 행만 추가로 요구한다. 두 정리에는 `Lean.ofReduceBool`이 포함된다. 이 파일에서 추가로 `native_decide`를 실행하지는 않는다.
+[네이티브 결합](../Classification/Native/BlockPost.lean)의 `Classification.Native.Post.through127`은 11~127진법에서 그 진법의 `Starts`, `WideEnds`만을 비교 가정으로 요구한다. 이 정리에는 `Lean.ofReduceBool`이 포함된다.

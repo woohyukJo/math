@@ -113,3 +113,20 @@ Use a graph with nodes $(x,i)$, with the tests of Section 1 as weighted edges. T
 The last scan checks the candidate independently of the method of finding it. It tests (3) by a running maximum over earlier positions, including every phase. It checks all initial zeros, all remaining edges at slot zero and all the required suffixes. Each payment uses a lower rounding to units of $10^{-8}$, starting from one and multiplying by $D/b$ or $b/D$ with integer division at every step. The positive cutoff for $\delta$ uses the first negative exponent whose rounded value reaches the cap. At a still larger payment the edge is automatic. Targets are bounded by $C$, and the final scan permits no decrease of a proposed node price or terminal value.
 
 The cap is at most $10^{15}$ in scaled units. A multiplication before division is bounded by $128\cdot10^{15}$, and a running sum is stopped on first reaching the cap. All of this fits signed 64-bit integers. Array bounds on $P$, $P\ell$, the power table and the digit sums are checked or follow from $b\le127$, $k\le5$. The driver evaluates the geometric sums and comparison with the cap by rational arithmetic. For (8) it uses the common denominator $b^{3b}$ for all the individual digit weights needed.
+
+## Lean verification of the forward bound
+
+For the forward direction only, [the checker](../../lean/Classification/General/BlockCheck.lean)
+separates the search for a potential from its mathematical use. Its input
+includes a candidate height array. It verifies the free jumps and the
+local inequalities before applying the bound to an exact path. The
+proof absorbs the two endpoint errors in a strict price margin.
+
+[The roster](../../lean/Classification/General/BlockCover.lean) checks
+by kernel reduction that 60 jobs cover every group requested by the
+45 rows left after the one-digit test. A group-specific job can serve
+only its designated phase class. The arithmetic on the large arrays
+uses `native_decide`. [The aggregate theorem](../../lean/Classification/Native/BlockData.lean)
+therefore depends on `Lean.ofReduceBool`. It supplies the coefficient
+bound for slope $b$ in all 1,142 rows of the finite table. This is one
+input to the coalescence argument.

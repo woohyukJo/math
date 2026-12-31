@@ -1,0 +1,105 @@
+"""Run the forward graph computations. Use --resume for verified earlier batches.
+Build the two evaluator libraries and the input module with check-blocks.ps1.
+"""
+from argparse import ArgumentParser
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+ROOT = Path(__file__).resolve().parents[2] / "lean"
+GENERAL = ROOT / "Classification/General"
+NATIVE = ROOT / "Classification/Native"
+LIB = ROOT / ".lake/build/lib/lean"
+OUT = LIB / "Classification/Native"
+REPORT = ROOT / ".lake/build/block-check"
+LOG = REPORT / "progress.log"
+MODULES = ("BlockEval", "BlockSearch", "BlockJobs")
+
+
+def note(s):
+    text = datetime.now(timezone.utc).isoformat(timespec="seconds") + " " + s
+    print(text, flush=True)
+    with LOG.open("a", encoding="utf-8") as f:
+        f.write(text + "\n")
+
+
+def run(options):
+    jobs = (GENERAL / "BlockJobs.lean").read_text(encoding="utf-8")
+    parts = re.findall(r"def part(\d+) : List Job", jobs)
+    if not parts or len(set(parts)) != len(parts):
+        raise ValueError("Missing or duplicate part names.")
+    if options.parts:
+        wanted = {f"{int(q):02}" for q in options.parts.split(",")}
+        if not wanted.issubset(parts):
+            raise ValueError("Unknown part")
+        parts = [p for p in parts if p in wanted]
+    if options.status:
+        print("\n".join(LOG.read_text(encoding="utf-8").splitlines()[-18:]) if
+              LOG.exists() else "No block checks recorded.")
+        return
+    env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=str(LIB))
+    env["PATH"] = str(LIB) + os.pathsep + env["PATH"]
+    libs = []
+    if os.name == "nt":
+        libs = [LIB / f"Classification_General_{m}.dll" for m in MODULES[:2]]
+    stamp = sha256(subprocess.check_output(["lean", "--version"], cwd=ROOT))
+    for name in MODULES:
+        stamp.update((GENERAL / f"{name}.lean").read_bytes())
+        stamp.update((LIB / f"Classification/General/{name}.olean").read_bytes())
+    for lib in libs:
+        stamp.update(lib.read_bytes())
+    REPORT.mkdir(exist_ok=True, parents=True)
+    OUT.mkdir(exist_ok=True, parents=True)
+
+    def one(j):
+        label = f"BlockPart{j}"
+        src = NATIVE / f"{label}.lean"
+        out = OUT / f"{label}.olean"
+        status = REPORT / f"{label}.json"
+        diagnostic = REPORT / f"{label}.log"
+        dig = stamp.copy()
+        dig.update(src.read_bytes())
+        digest = dig.hexdigest()
+        if options.resume and out.exists() and status.exists():
+            prev = json.loads(status.read_text(encoding="utf-8"))
+            if prev["input"] == digest and prev["output"] == sha256(out.read_bytes()).hexdigest():
+                note(label + " reused")
+                return True
+        start = datetime.now(timezone.utc)
+        cmd = ["lean", *[f"--load-dynlib={path}" for path in libs],
+               "-o", str(out), str(src)]
+        with diagnostic.open("wb") as log:
+            with subprocess.Popen(cmd, cwd=ROOT, env=env, stdout=log,
+                                  stderr=subprocess.STDOUT,
+                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)) as proc:
+                note(f"{label} started, pid {proc.pid}")
+                rc = proc.wait()
+        secs = (datetime.now(timezone.utc)-start).total_seconds()
+        if rc or diagnostic.stat().st_size or not out.exists():
+            note(f"{label} failed after {secs:.2f}s, exit {rc}, inspect {diagnostic.name}")
+            return False
+        saved = dict(input=digest, output=sha256(out.read_bytes()).hexdigest(), seconds=secs)
+        status.write_text(json.dumps(saved), encoding="utf-8")
+        note(f"{label} ok {secs:.2f}s")
+        return True
+
+    note(f"Requested {len(parts)} parts with {options.jobs} workers.")
+    with ThreadPoolExecutor(max_workers=options.jobs) as pool:
+        results = list(pool.map(one, parts))
+    note(f"{sum(results)}/{len(results)} passed or reused.")
+    if not all(results):
+        raise SystemExit("One or more forward graph checks failed.")
+
+
+if __name__ == "__main__":
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--status", action="store_true")
+    parser.add_argument("--parts")
+    run(parser.parse_args())

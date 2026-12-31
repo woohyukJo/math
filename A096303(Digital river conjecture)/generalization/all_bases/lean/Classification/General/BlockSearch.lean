@@ -37,9 +37,10 @@ def offer (Q : Heap) (v value : Nat) : Heap := Id.run do
     i := i/2
   return ⟨d,pos.setIfInBounds v i,heap.setIfInBounds i v,size⟩
 
-def pop (Q : Heap) : Heap := Id.run do
+/-- Passing the root explicitly ensures that its read precedes mutation.
+Otherwise a retained reference can force a full heap copy on each pop. -/
+@[noinline] def pop (Q : Heap) (v : Nat) : Heap := Id.run do
   let ⟨d,p,h,n⟩ := Q
-  let v := h[1]?.getD 0
   let y := h[n]?.getD 0
   let price := d[y]?.getD 0
   let mut i := 1
@@ -87,7 +88,7 @@ def propose (J : Job) (t : Tables) : Array Nat := Id.run do
     if st.size == 0 then break
     let v := st.heap[1]?.getD 0
     let value := st.dist[v]?.getD J.C
-    st := pop st
+    st := pop st v
     let x := v/J.ell
     st := targets J t st x (v%J.ell) 0 value
     if tail+jump ≤ x then
