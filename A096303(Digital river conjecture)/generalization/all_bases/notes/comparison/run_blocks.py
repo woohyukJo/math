@@ -1,5 +1,5 @@
-"""Run the forward graph computations. Use --resume for verified earlier batches.
-Build the two evaluator libraries and the input module with check-blocks.ps1.
+"""Run forward graphs or four-digit windows, with optional reuse by fingerprint.
+Use check-blocks.ps1 or check-units.ps1 to build the required libraries.
 """
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
@@ -16,52 +16,61 @@ GENERAL = ROOT / "Classification/General"
 NATIVE = ROOT / "Classification/Native"
 LIB = ROOT / ".lake/build/lib/lean"
 OUT = LIB / "Classification/Native"
-REPORT = ROOT / ".lake/build/block-check"
-LOG = REPORT / "progress.log"
-MODULES = ("BlockEval", "BlockSearch", "BlockJobs")
+BLOCK_LIBS = ("BlockEval", "BlockSearch")
+UNIT_LIBS = ("PeakUpper", "PeakMachine", "PeakCheck", "PeakSkipChain", "PeakSkipRun", "UnitEval")
 
 
-def note(s):
+def record(log, s):
     text = datetime.now(timezone.utc).isoformat(timespec="seconds") + " " + s
     print(text, flush=True)
-    with LOG.open("a", encoding="utf-8") as f:
+    with log.open("a", encoding="utf-8") as f:
         f.write(text + "\n")
 
 
 def run(options):
-    jobs = (GENERAL / "BlockJobs.lean").read_text(encoding="utf-8")
+    prefix = "Unit" if options.units else "Block"
+    report = ROOT / ".lake/build" / (prefix.lower() + "-check")
+    log_path = report / "progress.log"
+    engines = UNIT_LIBS if options.units else BLOCK_LIBS
+    inputs = "UnitInputs" if options.units else "BlockJobs"
+    modules = (*engines, inputs, "PeakSkip") if options.units else (*engines, inputs)
+
+    def note(s):
+        record(log_path, s)
+
+    jobs = (GENERAL / f"{inputs}.lean").read_text(encoding="utf-8")
     parts = re.findall(r"def part(\d+) : List Job", jobs)
     if not parts or len(set(parts)) != len(parts):
         raise ValueError("Missing or duplicate part names.")
     if options.parts:
-        wanted = {f"{int(q):02}" for q in options.parts.split(",")}
+        wanted = {str(int(q)).zfill(len(parts[0])) for q in options.parts.split(",")}
         if not wanted.issubset(parts):
             raise ValueError("Unknown part")
         parts = [p for p in parts if p in wanted]
     if options.status:
-        print("\n".join(LOG.read_text(encoding="utf-8").splitlines()[-18:]) if
-              LOG.exists() else "No block checks recorded.")
+        print("\n".join(log_path.read_text(encoding="utf-8").splitlines()[-18:]) if
+              log_path.exists() else "No block checks recorded.")
         return
     env = dict(os.environ, LEAN_NUM_THREADS="1", LEAN_PATH=str(LIB))
     env["PATH"] = str(LIB) + os.pathsep + env["PATH"]
     libs = []
     if os.name == "nt":
-        libs = [LIB / f"Classification_General_{m}.dll" for m in MODULES[:2]]
+        libs = [LIB / f"Classification_General_{m}.dll" for m in engines]
     stamp = sha256(subprocess.check_output(["lean", "--version"], cwd=ROOT))
-    for name in MODULES:
+    for name in modules:
         stamp.update((GENERAL / f"{name}.lean").read_bytes())
         stamp.update((LIB / f"Classification/General/{name}.olean").read_bytes())
     for lib in libs:
         stamp.update(lib.read_bytes())
-    REPORT.mkdir(exist_ok=True, parents=True)
+    report.mkdir(exist_ok=True, parents=True)
     OUT.mkdir(exist_ok=True, parents=True)
 
     def one(j):
-        label = f"BlockPart{j}"
+        label = f"{prefix}Part{j}"
         src = NATIVE / f"{label}.lean"
         out = OUT / f"{label}.olean"
-        status = REPORT / f"{label}.json"
-        diagnostic = REPORT / f"{label}.log"
+        status = report / f"{label}.json"
+        diagnostic = report / f"{label}.log"
         dig = stamp.copy()
         dig.update(src.read_bytes())
         digest = dig.hexdigest()
@@ -93,12 +102,13 @@ def run(options):
         results = list(pool.map(one, parts))
     note(f"{sum(results)}/{len(results)} passed or reused.")
     if not all(results):
-        raise SystemExit("One or more forward graph checks failed.")
+        raise SystemExit(f"One or more {prefix} checks failed.")
 
 
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
+    parser.add_argument("--units", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--parts")

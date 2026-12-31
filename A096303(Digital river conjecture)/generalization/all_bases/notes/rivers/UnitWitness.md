@@ -150,3 +150,11 @@ must give a peak below $b^7$ and return to the boundary allowance.
 At cost at most $d-2D$ it must return to the restart allowance.
 The last clock prefix before $P$ costs $(n-4)D$, enough for this stronger
 conclusion. This leaves a common four-digit test and the order-seven seed.
+
+[The window checker](../../lean/Classification/General/UnitCover.lean)
+now verifies the former test on all 29 groups. It uses two-digit
+cells, checking the reference comparison at every residue. The
+remaining cells use the actual phase. The three arithmetic batches
+use `native_decide`. [The combined theorem](../../lean/Classification/Native/UnitData.lean)
+therefore depends on `Lean.ofReduceBool`. Its loss transfer holds
+at every order from seven. The order-seven seed is a separate test.

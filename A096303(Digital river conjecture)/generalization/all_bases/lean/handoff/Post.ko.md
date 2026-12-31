@@ -53,7 +53,13 @@
 
 [전파 조건의 명시적 분할](../Classification/General/UnitSeven.lean)에서 `Native.Post.from17`은 29건 모두에 대해 17차부터 전파를 검사했다. [블록 크기](../Classification/General/UnitDepth.lean)를 차수에 맞춰 늘리면 이미 확인한 높이 자료를 다시 쓸 수 있다. 7~16차에는 재출발 상한 $16(b-1)$, 경계 상한 $17(b-1)$인 동일한 네 자리 조건 `Short`가 충분하다. `Native.Post.from7`은 `Short`와 7차의 초기 손실 `Seed`로부터 모든 큰 차수의 손실을 유도한다.
 
+## 네 자리 창의 검증
+
+[검사기](../Classification/General/UnitEval.lean)는 두 자리 구간을 직접 따라가거나 모든 나머지에서 확인한 공통 조건을 쓴다. [건전성](../Classification/General/UnitCover.lean)은 29개 그룹의 모든 위상, 중간 재출발, 하위 계수, 마지막 구간에서 필요한 더 강한 복귀를 포함한다. [결합 정리](../Classification/Native/UnitData.lean)의 `transfer7`은 7차부터 추가 조건 없이 전파를 준다. `via_seeds`에는 `Starts`와 29개 초기 손실 `WideSeeds`만 남는다. 7차에 필요한 손실은 위상 하나에서 초기 높이 $16(b-1)$ 이하인 모든 진입이 목표 $b^7$에 도달하지 못하고 마감까지 남아 있으면 높이가 $b^7/2$ 이하라는 조건이다.
+
 ## 실행
+
+`./check-units.ps1 -Jobs 3`은 네 자리 검사 세 묶음과 결합 정리의 공리를 검사한다. 이전 집계가 없는 환경은 `-Refresh`를 추가한다. `-Status`로 진행 내역을 볼 수 있다. 이전 단계의 독립 검사 명령은 아래와 같다.
 
 `generalization/all_bases/lean`에서 다음을 실행한다.
 

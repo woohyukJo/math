@@ -73,6 +73,13 @@ import Classification.General.UnitAcross
 import Classification.General.UnitPrefixes
 import Classification.General.UnitScale
 import Classification.General.UnitSeven
+import Classification.General.UnitEval
+import Classification.General.UnitInputs
+import Classification.General.UnitCompare
+import Classification.General.UnitSkip
+import Classification.General.UnitChain
+import Classification.General.UnitCover
+import Classification.General.SeedCriterion
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -713,3 +720,19 @@ import Classification.General.UnitSeven
 #print axioms Classification.General.UnitTurn.from17
 #print axioms Classification.General.UnitTurn.from7
 #print axioms Classification.General.UnitTurn.propagate7
+#print axioms Classification.General.UnitEval.head
+#print axioms Classification.General.UnitEval.invariant
+#print axioms Classification.General.UnitEval.cheap_run
+#print axioms Classification.General.UnitEval.cell_bound
+#print axioms Classification.General.UnitEval.reference_run
+#print axioms Classification.General.UnitEval.one
+#print axioms Classification.General.UnitEval.run
+#print axioms Classification.General.UnitEval.piece
+#print axioms Classification.General.UnitEval.through
+#print axioms Classification.General.UnitEval.result
+#print axioms Classification.General.UnitEval.covers
+#print axioms Classification.General.UnitEval.count
+#print axioms Classification.General.UnitEval.window
+#print axioms Classification.General.UnitEval.short
+#print axioms Classification.General.Physical.Post.WideSeeds.losses
+#print axioms Classification.General.Physical.Post.meet_of_seeds
