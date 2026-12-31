@@ -1,5 +1,5 @@
-"""Run forward graphs or four-digit windows, with optional reuse by fingerprint.
-Use check-blocks.ps1 or check-units.ps1 to build the required libraries.
+"""Run forward graphs, four-digit windows or order-seven seeds, with optional reuse by fingerprint.
+Use check-blocks.ps1, check-units.ps1 or check-seeds.ps1 to build the required libraries.
 """
 from argparse import ArgumentParser
 from concurrent.futures import ThreadPoolExecutor
@@ -28,18 +28,27 @@ def record(log, s):
 
 
 def run(options):
-    prefix = "Unit" if options.units else "Block"
+    prefix = "Seed" if options.seeds else "Unit" if options.units else "Block"
     report = ROOT / ".lake/build" / (prefix.lower() + "-check")
     log_path = report / "progress.log"
-    engines = UNIT_LIBS if options.units else BLOCK_LIBS
-    inputs = "UnitInputs" if options.units else "BlockJobs"
-    modules = (*engines, inputs, "PeakSkip") if options.units else (*engines, inputs)
+    if options.seeds:
+        engines = (*UNIT_LIBS, "SeedEval")
+        inputs = "SeedInputs"
+        modules = (*engines, inputs, "PeakSkip", "UnitInputs")
+    elif options.units:
+        engines = UNIT_LIBS
+        inputs = "UnitInputs"
+        modules = (*engines, inputs, "PeakSkip")
+    else:
+        engines = BLOCK_LIBS
+        inputs = "BlockJobs"
+        modules = (*engines, inputs)
 
     def note(s):
         record(log_path, s)
 
     jobs = (GENERAL / f"{inputs}.lean").read_text(encoding="utf-8")
-    parts = re.findall(r"def part(\d+) : List Job", jobs)
+    parts = re.findall(r"def part(\d+) : List (?:Job|Case)", jobs)
     if not parts or len(set(parts)) != len(parts):
         raise ValueError("Missing or duplicate part names.")
     if options.parts:
@@ -108,7 +117,9 @@ def run(options):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--jobs", type=int, choices=range(1, 5), default=2)
-    parser.add_argument("--units", action="store_true")
+    kind = parser.add_mutually_exclusive_group()
+    kind.add_argument("--units", action="store_true")
+    kind.add_argument("--seeds", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--parts")

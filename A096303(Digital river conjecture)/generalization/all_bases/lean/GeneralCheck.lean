@@ -80,6 +80,16 @@ import Classification.General.UnitSkip
 import Classification.General.UnitChain
 import Classification.General.UnitCover
 import Classification.General.SeedCriterion
+import Classification.General.SeedEval
+import Classification.General.SeedInputs
+import Classification.General.SeedLong
+import Classification.General.LongCell
+import Classification.General.SeedFront
+import Classification.General.SeedScan
+import Classification.General.SeedLate
+import Classification.General.SeedFinish
+import Classification.General.SeedReject
+import Classification.General.SeedCover
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -736,3 +746,21 @@ import Classification.General.SeedCriterion
 #print axioms Classification.General.UnitEval.short
 #print axioms Classification.General.Physical.Post.WideSeeds.losses
 #print axioms Classification.General.Physical.Post.meet_of_seeds
+#print axioms Classification.General.SeedEval.restart
+#print axioms Classification.General.SeedEval.forward_mem
+#print axioms Classification.General.SeedEval.scan_sound
+#print axioms Classification.General.SeedEval.front
+#print axioms Classification.General.SeedEval.trace_sound
+#print axioms Classification.General.SeedEval.blocks
+#print axioms Classification.General.SeedEval.late
+#print axioms Classification.General.SeedEval.Long.delta
+#print axioms Classification.General.SeedEval.Long.cell_exact
+#print axioms Classification.General.SeedEval.Long.track_exact
+#print axioms Classification.General.SeedEval.Long.long
+#print axioms Classification.General.SeedEval.pivot
+#print axioms Classification.General.SeedEval.long_end
+#print axioms Classification.General.SeedEval.reject
+#print axioms Classification.General.SeedEval.checked_rows
+#print axioms Classification.General.SeedEval.count
+#print axioms Classification.General.SeedEval.prepare
+#print axioms Classification.General.SeedEval.seed

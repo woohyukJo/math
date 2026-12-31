@@ -158,3 +158,50 @@ remaining cells use the actual phase. The three arithmetic batches
 use `native_decide`. [The combined theorem](../../lean/Classification/Native/UnitData.lean)
 therefore depends on `Lean.ofReduceBool`. Its loss transfer holds
 at every order from seven. The order-seven seed is a separate test.
+
+## Verification of the order-seven seeds
+
+For each marked group take the phase in [the input roster](../../lean/Classification/General/SeedInputs.lean).
+The [alignment theorem](../../lean/Classification/General/SeedCover.lean)
+checks its group and coefficient and the exact match with the previously
+verified four-digit word. The argument uses $H=16D$, $V=17D$,
+$Q=b^3$, $M=b^4$, and the reference coefficient $a_0$ of that word.
+
+In base 108, phases 2 and 3 give direct upper comparisons at $d$
+starting at clock zero. For the other 27 requests use two suffix
+comparisons at $d$, beginning at $(d-a_0)b^2$ and at $Q$. Each admits
+height $V$ at its starting boundary and restarts up to $H$. All later
+$M$-blocks have a nonzero time prefix, so the coefficient upon removal
+is at most $d-1$. [The resulting bound](../../lean/Classification/General/SeedLate.lean)
+is strictly below $b^5$, independently of the final time.
+
+Until the earlier suffix begins, retain the images of the largest
+three admissible restart heights at each clock. Indeed, every restart
+is below $b^2$ and the jump is at most $2D+1$. A fourth candidate
+is at least $3D$ below the top and cannot leave the restart region.
+[The exact scan](../../lean/Classification/General/SeedFront.lean)
+also advances all previous heights above $H$, merging equal heights.
+Once the suffix applies, new restarts and returns to $H$ are already
+covered. At $Q$ every remaining value is either at most $V$ or the
+single proposed survivor. In 26 cases the direct trace from that
+survivor returns to the restart region within the five-digit bound.
+
+In base 127 choose phase 3. The proposed survivor is $2\,030\,022$.
+For clocks $qQ+i$ write the state as $(q-1)Q+z$. On $0\le z<3Q$
+the high-digit changes are determined by
+$$
+  s(q-1)-s(q),\qquad s(q+1)-s(q).
+$$
+The middle spatial cell has zero change. Thus the input $z$ and these
+two differences determine a complete local computation. The
+[32 local maps](../../lean/Classification/General/SeedLong.lean)
+are checked on all their inputs and [the chain](../../lean/Classification/General/LongCell.lean)
+is checked for $1\le q\le Q$. At clock $Q^2+Q$ the state is at most
+$Q^2+H$. On the last nonnegative excess subtract $Q^2$ from both
+coordinates. A fresh crossing costs at most $6D+1$. The shifted
+suffix comparison at $Q$ now gives the required bound.
+
+[The combined result](../../lean/Classification/Native/SeedData.lean)
+establishes the marked unit-line exclusions for all 29 groups. Large
+finite checks use `native_decide`. For bases 11 through 127 the
+remaining comparison input is `Starts`, the early exits.

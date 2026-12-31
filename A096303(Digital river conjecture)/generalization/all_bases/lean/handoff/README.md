@@ -8,7 +8,7 @@
 | [속도 하한](Speed.ko.md) | [`Block.all_speeds`](../Classification/Native/BlockData.lean)가 1,142행, 3,896그룹의 기울기 $b$ 하한을 준다. 일의 자리 검사 1,097행과 공간 블록 검사 45행을 합쳤다. | `GroupTiming.Bounds.slope_b`에는 `Block.speed_by_key`를 쓴다. |
 | [지연 출발과 진입](Launch.ko.md) | [`Physical.exits_finalBlock`](../Classification/General/FinalBlock.lean)을 포함하여 `reach`, `left`, `finalBlock` 세 필드를 비교 가정에서 증명했다. | [`Physical.HoldTest`](../Classification/General/HoldTest.lean)와 행별 비교 가정을 공급한다. |
 
-[11~127의 정지 이후 판정](Post.ko.md)은 아래 공통 조건을 개별 진법의 비교 점화식 조건으로 줄였다. [`Native.Post.through127`](../Classification/Native/BlockPost.lean)은 이 범위의 높이와 속도 가정을 모두 제거했다. [폭 1 끝점 판정](../../notes/rivers/TerminalGap.md)을 별도 가정에서 제거했다. [폭 3의 끝점](../Classification/General/WideExit.lean)도 29건의 직선 배제 조건으로 줄였다. `Native.Post.via_units`에는 조기 도달과 이 배제만 남는다. 11~42진법에는 조기 도달만 필요하다. [한 위상 손실](../../notes/rivers/UnitWitness.md)을 쓰는 `via_losses`도 있다. 일정 차수 이후의 무한 조건은 [7차 초기 손실](../Classification/General/SeedCriterion.lean)로 줄였다. `./check-units.ps1 -Jobs 3`에서 `Native.Post.via_seeds`를 확인한다.
+[11~127의 정지 이후 판정](Post.ko.md)에서 필요한 두 폭의 끝점 대안이 [공통 하강](../Classification/General/OrdinaryExit.lean)으로 통합됐다. [7차 초기 손실](../Classification/Native/SeedData.lean)까지 29개 그룹에서 모두 확인했다. `Native.Post.via_starts`에서 남은 비교 가정은 조기 도달뿐이다.
 
 ## 최종 정리까지의 의존 관계
 
@@ -23,12 +23,12 @@
 ## 재개 순서
 
 - 진입 쪽은 [남은 정지 판정](../Classification/General/HoldTest.lean)과 [너비의 조건](../Classification/General/LastWidths.lean)을 본다. 두 경로의 출발 조건과 다음 증명은 [마지막 두 블록](Launch.ko.md)에 있다.
-- 11~127에서는 [조기 도달과 폭 3의 기울기 1 직선 배제](Post.ko.md)만 남는다. 속도 하한은 11~256 모두 재사용할 수 있다.
+- 11~127에서는 [조기 도달](../Classification/General/StartCriterion.lean)을 공급한다. 손증명의 해당 부분은 [GeneratedCycles §§2–3](../../notes/rivers/GeneratedCycles.md)이다. 그 밖의 진법과 128~256의 별도 진입 조건은 아래 검사에 포함되지 않는다.
 - 높이 쪽은 재생성할 필요가 없다. 같은 소스와 캐시가 있으면 아래 `-Resume`으로 묶음별 검증값을 확인하고 집계만 다시 할 수 있다. 입력이나 검사기가 바뀌면 필요한 부분을 다시 계산한다.
 
 ## 검사와 신뢰 범위
 
-작업 폴더는 `generalization/all_bases/lean`이다. 아래 각 명령은 독립적으로 쓴다. 전체 프로젝트를 다시 빌드할 필요가 없다.
+작업 폴더는 `generalization/all_bases/lean`이다. 아래는 기존 집계와 캐시가 있는 환경의 개별 명령이다. 새 환경에서는 `./check-seeds.ps1 -Jobs 3 -Refresh`로 앞 단계부터 빌드한다. 전체 프로젝트를 다시 빌드할 필요가 없다.
 
 ```powershell
 ./check-general.ps1 -Threads 2
@@ -36,8 +36,10 @@
 ./check-peaks.ps1 -Status
 ./check-peaks.ps1 -Resume -Jobs 4 -ReserveGiB 8
 ./check-blocks.ps1 -Jobs 3
+./check-units.ps1 -Jobs 3
+./check-seeds.ps1 -Jobs 3
 ```
 
-- 일반 증명 653개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
-- 속도 하한의 59행은 커널 계산, 나머지 1,083행은 `native_decide`를 쓴다. 높이 상계의 전체 집계도 `native_decide`에 의존한다. 이 경로에서는 `Lean.ofReduceBool`을 추가로 신뢰한다. 순수 커널 검사는 `Classification.General` 아래에 분리했다.
+- 일반 증명 671개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
+- 속도 하한의 59행은 커널 계산, 나머지 1,083행은 `native_decide`를 쓴다. 높이 상계의 전체 집계, 네 자리 창과 7차 초기 손실도 `native_decide`에 의존한다. 이 경로에서는 `Lean.ofReduceBool`을 추가로 신뢰한다. 순수 커널 검사는 `Classification.General` 아래에 분리했다.
 - 수치 범위는 각 보조정리의 적용 범위다. 전체 추측의 Lean 완성률로 환산할 수 없다.

@@ -1,12 +1,14 @@
 # 11~127진법의 정지 이후 판정
 
+**현재 결론**은 [SeedData](../Classification/Native/SeedData.lean)의 `Classification.Native.Post.via_starts`다. 비교 가정은 `ForBase b Starts` 하나다. 400개 순환의 공통 조기 도달과 아래 405개 요청의 낮은 계수 조기 도달을 공급해야 한다. 아래 표와 각 단계의 입력은 중간 정리의 가정이다.
+
 [StartCriterion](../Classification/General/StartCriterion.lean)의 `Physical.Post.meet_of_starts`는 11~127진법에서 임의의 음이 아닌 이동량에 대한 합류 판정을 준다. **조건부** 정리다. 입력에는 실제 두 강의 움직임에 대한 가정이 없다. 다음 세 가지는 기울기별 가격과 정지 직후의 점화식에 관한 가정이다.
 
 | 입력 | 의미 | 검증 상태 |
 |---|---|---|
 | `PeakBatch.Peaks` | 표의 하한보다 한 단위 아래에서 시작 높이에 선형인 상계 | [높이 검사](Peaks.ko.md)의 네이티브 집계로 전체 충족 |
 | `OrderedCharge.Batch.Speeds` | 기울기 $b$인 직선의 계수 하한 | [속도 검사](Speed.ko.md)의 두 표를 합쳐 전체 충족 |
-| [`Physical.Post.Starts`, `WideEnds`](../Classification/General/StartCriterion.lean) | 공통 조기 도달과 낮은 계수에서의 조기 도달, 폭 3일 때의 두 끝점 중 하나에 도달한다는 성질 | 비교 점화식에서 공급해야 함 |
+| [`Physical.Post.Starts`, `WideEnds`](../Classification/General/StartCriterion.lean) | 공통 조기 도달과 낮은 계수에서의 조기 도달, 폭 3일 때의 두 끝점 중 하나에 도달한다는 성질 | `Starts`가 남고 `WideEnds`는 조기 도달과 검증된 수치 자료에서 도출 |
 
 ## 실제 궤도에서 비교 점화식으로
 
@@ -31,7 +33,7 @@
 
 ## 폭 3의 질량 부등식
 
-[기초 정리](../Classification/General/DigitBand.lean)는 두 고정된 시각 사이의 베르누이 질량으로 첫 도달을 배제한다. [두 가중치](../Classification/General/WidePrice.lean)의 정수 부등식은 43~127진법에서 커널로 검사했다. [표와의 연결](../Classification/General/WideRoster.lean)의 `wide_facts`에 따라 29건 모두 이 범위에 있고, 기울기 $b$의 계수는 $C+5$ 이상이다. `WideUnits.cuts`는 낮은 계수 $C-1$에서 기울기 1인 직선을 배제하면 두 부등식이 적용됨을 보인다. 이 배제 자체는 증명하지 않았다.
+[기초 정리](../Classification/General/DigitBand.lean)는 두 고정된 시각 사이의 베르누이 질량으로 첫 도달을 배제한다. [두 가중치](../Classification/General/WidePrice.lean)의 정수 부등식은 43~127진법에서 커널로 검사했다. [표와의 연결](../Classification/General/WideRoster.lean)의 `wide_facts`에 따라 29건 모두 이 범위에 있고, 기울기 $b$의 계수는 $C+5$ 이상이다. `WideUnits.cuts`는 낮은 계수 $C-1$에서 기울기 1인 직선을 배제하면 두 부등식이 적용됨을 보인다. 이 배제는 아래 7차 손실로부터 도출했다.
 
 [지연 상계](../../notes/rivers/WideDelay.md)의 [Lean 귀납](../Classification/General/WideDelay.lean)은 두 부등식에서 임의의 늦은 시작점에 대한 높이 상계를 얻는다. 시각 $b^{k+1}$까지의 높이는 $2b^k$ 미만이다. 지연 조건은 초기 높이 $F$에 대해 시작 시각이 $U(F+1)^2$ 이상인 것이다.
 
@@ -43,7 +45,7 @@
 
 ## 한 위상의 손실로 충분한 이유
 
-[네 자리 정밀도의 논증](../../notes/rivers/UnitWitness.md)으로 [한 위상 손실에서 직선 배제까지](../Classification/General/UnitWitness.lean)를 증명했다. 엄격하게 선택된 기울기나 무한 궤도에 관한 정리를 거치지 않는다. `Classification.Native.Post.via_losses`는 `Starts`와 [WideLosses](../Classification/General/UnitCriterion.lean)를 가정한다. 후자는 각 표시 군에서 모든 충분히 큰 차수마다 단 하나의 위상이 목표를 놓치고, 마감에 남아 있으면 높이가 목표의 절반 이하라는 조건이다. 위상은 차수마다 달라도 된다. 이 손실의 발생은 별도 증명 대상이다.
+[네 자리 정밀도의 논증](../../notes/rivers/UnitWitness.md)으로 [한 위상 손실에서 직선 배제까지](../Classification/General/UnitWitness.lean)를 증명했다. 엄격하게 선택된 기울기나 무한 궤도에 관한 정리를 거치지 않는다. `Classification.Native.Post.via_losses`는 `Starts`와 [WideLosses](../Classification/General/UnitCriterion.lean)를 가정한다. 후자는 각 표시 군에서 모든 충분히 큰 차수마다 단 하나의 위상이 목표를 놓치고, 마감에 남아 있으면 높이가 목표의 절반 이하라는 조건이다. 위상은 차수마다 달라도 된다. 이 손실은 아래 7차 검사와 전파로 얻는다.
 
 [손실 전파](../Classification/General/UnitPropagate.lean)의 `eventually_persistent`는 충분히 큰 차수에서 손실 위상이 한 번 나타나면 그 뒤 모든 차수에서 나타남을 보인다. 따라서 `Native.Post.via_often`은 임의로 큰 차수에서의 손실만 가정한다. [초기값에서 출발하는 별도 귀납](../Classification/General/LossCriterion.lean)의 `from_seed`는 7차부터 적용하려면 첫 구간과 마지막 구간의 전파 조건을 7차부터 모두 요구한다. 위 정리는 7차가 충분히 크다고 보장하지 않는다.
 
@@ -57,17 +59,15 @@
 
 [검사기](../Classification/General/UnitEval.lean)는 두 자리 구간을 직접 따라가거나 모든 나머지에서 확인한 공통 조건을 쓴다. [건전성](../Classification/General/UnitCover.lean)은 29개 그룹의 모든 위상, 중간 재출발, 하위 계수, 마지막 구간에서 필요한 더 강한 복귀를 포함한다. [결합 정리](../Classification/Native/UnitData.lean)의 `transfer7`은 7차부터 추가 조건 없이 전파를 준다. `via_seeds`에는 `Starts`와 29개 초기 손실 `WideSeeds`만 남는다. 7차에 필요한 손실은 위상 하나에서 초기 높이 $16(b-1)$ 이하인 모든 진입이 목표 $b^7$에 도달하지 못하고 마감까지 남아 있으면 높이가 $b^7/2$ 이하라는 조건이다.
 
-## 실행
+## 7차 초기 손실과 재현
 
-`./check-units.ps1 -Jobs 3`은 네 자리 검사 세 묶음과 결합 정리의 공리를 검사한다. 이전 집계가 없는 환경은 `-Refresh`를 추가한다. `-Status`로 진행 내역을 볼 수 있다. 이전 단계의 독립 검사 명령은 아래와 같다.
+[초기 검사](../Classification/General/SeedCover.lean)가 29개 요청 모두에 대해 진법, 순환, 위상, 낮은 계수와 네 자리 증서를 대응시킨다. [이산 경로](../Classification/General/SeedScan.lean)와 [늦은 진입](../Classification/General/SeedLate.lean)을 나눴다. 108진법은 위상 2와 3에서 네 자리 전체 상계로 처리했다. 127진법은 [32개 구간 계산](../Classification/General/SeedLong.lean)과 [전 구간의 연결 증명](../Classification/General/LongCell.lean)을 썼다. [영문 해설](../../notes/rivers/UnitWitness.md)에 구체적인 수식을 기록했다.
 
-`generalization/all_bases/lean`에서 다음을 실행한다.
+`generalization/all_bases/lean`에서 다음과 같이 검사한다.
 
 ```powershell
 ./check-general.ps1 -Threads 2
-./check-blocks.ps1 -Jobs 3
+./check-seeds.ps1 -Jobs 3
 ```
 
-두 번째 명령은 기존 두 네이티브 집계와 공간 블록 검사를 합친다. 새 환경에서는 `./check-blocks.ps1 -Jobs 3 -Refresh`로 입력부터 확인한다. 캐시가 없다면 먼저 대규모 계산을 실행한다.
-
-[네이티브 결합](../Classification/Native/BlockPost.lean)의 `Classification.Native.Post.through127`은 11~127진법에서 그 진법의 `Starts`, `WideEnds`만을 비교 가정으로 요구한다. 이 정리에는 `Lean.ofReduceBool`이 포함된다.
+두 번째 명령은 기존 수치 집계가 필요하다. 새 환경에서 `./check-seeds.ps1 -Jobs 3 -Refresh`를 실행하면 높이·속도·블록·네 자리 검사까지 거슬러 올라간다. 이때 캐시가 없으면 상당한 시간이 든다. `-Status`는 진행 기록을 출력한다. `-Parts '0,1'`은 선택한 묶음만 실행하므로 전체 결합을 확인하려면 마지막에 `-Parts` 없이 실행한다. 네이티브 결합 정리의 공리는 `propext`, `Classical.choice`, `Quot.sound`, `Lean.ofReduceBool`이다.
