@@ -218,6 +218,26 @@ theorem first_hold (hb : 11 ≤ b) (hh : 24 ≤ h) (hl : 1 ≤ l) (hl' : l < b)
   exact ⟨i,by omega,by omega,first_of_crossing (by omega) high
     (fun t ht => prev t (by omega))⟩
 
+/-- At the last block's narrow left entrance the pivot is the
+target itself. The two repair steps put the first hold at clock
+zero or one, so the ordinary early condition can be reused directly. -/
+theorem narrow_hold (hb : 11 ≤ b) (hh : 24 ≤ h)
+    (margin : (Reverse.margin b : Int) ≤ A + ↑(b-1 : Nat))
+    (entry : 2*u ≤ 3*((b-1)*h)) :
+    ∃ i, i ≤ 1 ∧ FirstHold b (b^h) ((b-1)*h) u A i := by
+  obtain ⟨n,time,high,prev⟩ := repair (A := A) (u := u) hb hh (by omega : 0 < b)
+    (by omega) (by simpa only [Nat.mul_zero,Nat.zero_mul,Nat.zero_add] using entry)
+  have pivot : (b-0)*b^(h-1) = b^h := by
+    rw [Nat.sub_zero, ← Nat.pow_succ', show (h-1).succ = h by omega]
+  rw [pivot] at high
+  have nz : n ≠ 0 := by
+    intro eq
+    rw [eq,depth] at high
+    omega
+  obtain ⟨i,rfl⟩ := Nat.exists_eq_add_one_of_ne_zero nz
+  have size := pow_grows (by omega : 2 ≤ b) h
+  exact ⟨i,by omega,first_of_crossing (by omega) high (fun t ht => prev t (by omega))⟩
+
 end LeftLaunch
 
 /-- Direct reconstruction when the signed input states are known

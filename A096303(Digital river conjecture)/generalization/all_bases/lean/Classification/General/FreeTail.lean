@@ -186,47 +186,80 @@ theorem GroupAt.free_tail (tag : GroupAt r e h Y x k A (j+1) time g)
   change _ = (((k+(t+1)+countAt r.b h A (j+1) u i) % r.groups + 1) % r.groups)
   rw [Nat.mod_add_mod, ← Nat.add_assoc (k+(t+1))]
 
-/-- A signed hold in the first P inputs is necessarily physical.
-All previous clocks are at most P-2. At the last possible clock P-1
-a negative depth would put the input outside the square, but such an
-input cannot hold. -/
+/-- While the signed clock is below P, the reverse comparison
+controls the depth regardless of how many input clocks repeated.
+A negative input is ordinary and cannot pass clock P-1 unnoticed. -/
+theorem FirstEntry.depth_at_clock {F B : Nat} (E : FirstEntry b e h Y x j A t u)
+    (edge : BridgeBoundary b e d0 h Y A) (hb : 3 ≤ b) (hj : j < b)
+    (limit : Reverse.Bounded b (-A) F B) (floor : (b-1)*h+A.natAbs ≤ F)
+    (room : B ≤ b^h) (early : (stateAt b h A j u i).clock < b^h) :
+    -(B : Int) ≤ (stateAt b h A j u i).depth := by
+  obtain ⟨d,S,_⟩ := edge.chart hb hj
+  have cost : -A ≤ (A.natAbs : Int) := by simpa using Int.le_natAbs (a := -A)
+  suffices reach : Reverse.Reach b (-A) F (b^h-1-(stateAt b h A j u i).clock)
+      (deficit (stateAt b h A j u i)) from (deficit_lt_iff.mp (reach.bound limit)).1
+  induction i with
+  | zero =>
+    apply Reverse.Reach.start
+    have bound := E.bound
+    simp only [deficit,stateAt,run,enter]
+    omega
+  | succ i ih =>
+    have step : stateAt b h A j u (i+1) =
+        advance b (b^h) ((b-1)*h) (A+j) (stateAt b h A j u i) := rfl
+    have small : (stateAt b h A j u i).clock < b^h :=
+      Nat.lt_of_le_of_lt (run_clock_mono _ _ _ _ _ (Nat.le_succ _)) early
+    have prior := ih small
+    have valid : Valid (b^h) (stateAt b h A j u i) := by
+      have lower := (deficit_lt_iff.mp (prior.bound limit)).1
+      refine ⟨by omega,S.run_upper (s := enter (b^h) u) (by simp only [enter]; omega) i,?_⟩
+      unfold cell
+      split
+      · exact small
+      rename_i neg
+      rw [step,ordinary (S.no_negative_hold (Int.lt_of_not_ge neg))] at early
+      exact early
+    rw [step]
+    exact S.advance_reach valid (by omega) (by omega) prior
+
+/-- A hold is physical whenever its clock, rather than its input
+index, is below P. This includes the last possible input after any
+number of resets. -/
+theorem FirstEntry.mark_of_clock_hold {F B : Nat} (E : FirstEntry b e h Y x j A t u)
+    (edge : BridgeBoundary b e d0 h Y A) (hb : 3 ≤ b) (hj : j < b)
+    (limit : Reverse.Bounded b (-A) F B) (floor : (b-1)*h+A.natAbs ≤ F)
+    (room : B ≤ b^h) (early : (stateAt b h A j u i).clock < b^h)
+    (hit : Holds b (b^h) ((b-1)*h) (A+j) (stateAt b h A j u i)) :
+    BlockMark b e h Y x A j (t+1+i) := by
+  obtain ⟨d,S,rule⟩ := edge.chart hb hj
+  have clock {l : Nat} (hl : l ≤ i) : (stateAt b h A j u l).clock < b^h :=
+    Nat.lt_of_le_of_lt (run_clock_mono _ _ _ _ _ hl) early
+  have valid (l : Nat) (hl : l ≤ i) : Valid (b^h) (stateAt b h A j u l) := by
+    have lower := E.depth_at_clock edge hb hj limit floor room (clock hl)
+    refine ⟨by omega,S.run_upper (s := enter (b^h) u) (by simp only [enter]; omega) l,?_⟩
+    unfold cell
+    split
+    · exact clock hl
+    rename_i neg
+    have no := S.no_negative_hold (Int.lt_of_not_ge neg)
+    have later : l < i := Nat.lt_of_le_of_ne hl (fun eq => no (eq.symm ▸ hit))
+    have next := clock (show l+1 ≤ i from later)
+    change (advance b (b^h) ((b-1)*h) (A+j) (stateAt b h A j u l)).clock < _ at next
+    rw [ordinary no] at next
+    exact next
+  have tr := S.trace_of_valid_inputs (s := enter (b^h) u) (x := x) (u := t+1) (n := i+1)
+    rule (by rw [position_enter, E.hit]) (fun l hl => valid l (by omega))
+  exact (E.mark_iff hj tr (Nat.lt_succ_self i)).mpr hit
+
+/-- In particular every hold in the first P inputs is physical. -/
 theorem FirstEntry.mark_of_early_hold {F B : Nat} (E : FirstEntry b e h Y x j A t u)
     (edge : BridgeBoundary b e d0 h Y A) (hb : 3 ≤ b) (hj : j < b)
     (limit : Reverse.Bounded b (-A) F B) (floor : (b-1)*h+A.natAbs ≤ F)
     (room : B ≤ b^h) (early : i < b^h)
     (hit : Holds b (b^h) ((b-1)*h) (A+j) (stateAt b h A j u i)) :
     BlockMark b e h Y x A j (t+1+i) := by
-  obtain ⟨d,S,rule⟩ := edge.chart hb hj
-  have cost : -A ≤ (A.natAbs : Int) := by simpa using Int.le_natAbs (a := -A)
-  let reach := fun l => Reverse.Reach b (-A) F (b^h-1-(stateAt b h A j u l).clock)
-    (deficit (stateAt b h A j u l))
-  have valid (l : Nat) (hl : l ≤ i) (prev : reach l) :
-      Valid (b^h) (stateAt b h A j u l) := by
-    have bound := Reverse.Reach.bound prev limit
-    have lower := (deficit_lt_iff.mp bound).1
-    refine ⟨by omega,S.run_upper (s := enter (b^h) u) (by simp only [enter]; omega) l,?_⟩
-    have ticks := state_clock b h A j u l
-    unfold cell
-    split
-    · omega
-    rename_i neg
-    by_cases eq : l = i
-    · subst l
-      exact False.elim (S.no_negative_hold (Int.lt_of_not_ge neg) hit)
-    omega
-  have all (l : Nat) (hl : l ≤ i) : reach l := by
-    induction l with
-    | zero =>
-      apply Reverse.Reach.start
-      have bound := E.bound
-      simp only [deficit,stateAt,run,enter]
-      omega
-    | succ l ih =>
-      have prev := ih (by omega)
-      exact S.advance_reach (valid l (by omega) prev) (by omega) (by omega) prev
-  have tr := S.trace_of_valid_inputs (s := enter (b^h) u) (x := x) (u := t+1) (n := i+1)
-    rule (by rw [position_enter, E.hit]) (fun l hl => valid l (by omega) (all l (by omega)))
-  exact (E.mark_iff hj tr (Nat.lt_succ_self i)).mpr hit
+  have := state_clock b h A j u i
+  exact E.mark_of_clock_hold edge hb hj limit floor room (by omega) hit
 
 /-- In block zero we need no following block trace. In the absence of
 a mark, even the signed step at a possible early negative exit is

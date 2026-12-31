@@ -36,6 +36,7 @@ import Classification.General.PeakBatch
 import Classification.General.DelayReach
 import Classification.General.BlockPath
 import Classification.General.BlockLoss
+import Classification.General.ZeroAfter
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -492,3 +493,10 @@ import Classification.General.BlockLoss
 #print axioms Classification.General.FiniteEntrance.FirstEntry.free_tail
 #print axioms Classification.General.FiniteEntrance.FirstEntry.zero_fresh
 #print axioms Classification.General.Launch.Kit.propagate
+#print axioms Classification.General.LeftLaunch.narrow_hold
+#print axioms Classification.General.FiniteEntrance.FirstEntry.depth_at_clock
+#print axioms Classification.General.FiniteEntrance.FirstEntry.mark_of_clock_hold
+#print axioms Classification.General.Launch.Kit.no_free_start
+#print axioms Classification.General.FiniteEntrance.FirstEntry.after_one
+#print axioms Classification.General.FiniteEntrance.FirstEntry.narrow_fresh
+#print axioms Classification.General.FiniteEntrance.FirstEntry.extra_fresh
