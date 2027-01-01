@@ -101,6 +101,18 @@ import Classification.General.ExitRequests
 import Classification.General.ExitCriterion
 import Classification.General.ExitPartition
 import Classification.General.ExitLayout
+import Classification.General.RevBlockRequest
+import Classification.General.RevBlockLoss
+import Classification.General.RevBlockPrefix
+import Classification.General.RevBlockGraph
+import Classification.General.RecoverLaw
+import Classification.General.RecoverSize
+import Classification.General.RecoverStrip
+import Classification.General.RecoverProcess
+import Classification.General.RecoverLarge
+import Classification.General.RevBlockStep
+import Classification.General.RevBlockPath
+import Classification.General.RevBlockBudget
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -807,3 +819,19 @@ import Classification.General.ExitLayout
 #print axioms Classification.General.ExitEval.middle_bounds
 #print axioms Classification.General.ExitEval.middle_next
 #print axioms Classification.General.ExitEval.terminal_index
+#print axioms Classification.General.RevBlock.all_prefixes
+#print axioms Classification.General.RevBlock.budget_bound
+#print axioms Classification.General.RevBlock.prefix_bound
+#print axioms Classification.General.RevBlock.Graph.all_edges
+#print axioms Classification.General.RevBlock.legal
+#print axioms Classification.General.Recover.space
+#print axioms Classification.General.Recover.Run.nonneg
+#print axioms Classification.General.Recover.Run.process
+#print axioms Classification.General.Recover.charge_room
+#print axioms Classification.General.Recover.gain
+#print axioms Classification.General.Recover.Process.last_bound
+#print axioms Classification.General.Recover.Process.large
+#print axioms Classification.General.RevBlock.Graph.step
+#print axioms Classification.General.RevBlock.Graph.charge
+#print axioms Classification.General.RevBlock.Graph.path
+#print axioms Classification.General.RevBlock.Graph.impossible
