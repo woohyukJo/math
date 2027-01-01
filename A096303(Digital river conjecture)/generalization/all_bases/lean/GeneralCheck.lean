@@ -145,6 +145,22 @@ import Classification.General.WordReturn
 import Classification.General.WordStay
 import Classification.General.WordEarly
 import Classification.General.WordPrefix
+import Classification.General.CenterEval
+import Classification.General.CenterInputs
+import Classification.General.CenterInverse
+import Classification.General.CenterPull
+import Classification.General.CenterLocal
+import Classification.General.CenterTable
+import Classification.General.CenterPhase
+import Classification.General.CenterAnchor
+import Classification.General.CenterWalk
+import Classification.General.CenterJump
+import Classification.General.CenterInternal
+import Classification.General.CenterTarget
+import Classification.General.CenterAdvance
+import Classification.General.CenterEarly
+import Classification.General.CenterRequests
+import Classification.General.EarlyExit
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -948,3 +964,24 @@ import Classification.General.WordPrefix
 #print axioms Classification.General.LowerWord.follow
 #print axioms Classification.General.LowerWord.prefix_ok
 #print axioms Classification.General.LowerWord.signed_input
+#print axioms Classification.General.Center.last_upper
+#print axioms Classification.General.Center.last_lower
+#print axioms Classification.General.Center.value_mono
+#print axioms Classification.General.Center.covers
+#print axioms Classification.General.Center.Safe.step
+#print axioms Classification.General.Center.Data.at_center
+#print axioms Classification.General.Center.Anchor.step
+#print axioms Classification.General.Center.Path.cross
+#print axioms Classification.General.Center.Path.recover_place
+#print axioms Classification.General.Center.Path.interior
+#print axioms Classification.General.Center.Path.reach_center
+#print axioms Classification.General.Center.Path.move
+#print axioms Classification.General.Center.Data.byClock
+#print axioms Classification.General.Center.valid_jobs
+#print axioms Classification.General.Center.sizes
+#print axioms Classification.General.Center.covered_keys
+#print axioms Classification.General.Center.byClock
+#print axioms Classification.General.Center.input
+#print axioms Classification.General.EarlyExit.time
+#print axioms Classification.General.EarlyExit.assemble
+#print axioms Classification.General.EarlyExit.split_odd
