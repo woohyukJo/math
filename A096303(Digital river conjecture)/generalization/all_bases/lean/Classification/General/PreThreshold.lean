@@ -43,7 +43,7 @@ noncomputable def unitAt (r : Obstruction.Row) (D : Requests.Data) (i : Nat) :=
   cutPrice (fun c => Realizes r.b c 0 (Group r i)) (localFloor D i) (cap D i)
 
 noncomputable def fastAt (r : Obstruction.Row) (D : Requests.Data) (i : Nat) :=
-  (cutPrice (fun c => Realizes r.b c 1 (Group r i)) (baseSpeed D i) r.b).toNat
+  (cutPrice (fun c => Realizes r.b c 1 (Group r i)) (baseSpeed D i) (↑(PreTail.low r+3 : Nat) : Int)).toNat
 
 variable {r : Obstruction.Row} {D : Requests.Data} {i : Nat} {c : Int}
 
@@ -87,12 +87,12 @@ theorem unit_max {u : Nat → Int} (cov : Requests.Covered r D) (hi : i < r.grou
 theorem fast_spec (speed : Speeds r D) (hi : i < r.groups) :
     D.speed[i]?.getD 0 ≤ fastAt r D i ∧
     (∀ c, Realizes r.b c 1 (Group r i) → (fastAt r D i : Int) ≤ c) ∧
-    (r.b ≤ fastAt r D i ∨ Realizes r.b (fastAt r D i) 1 (Group r i)) := by
+    (PreTail.low r+3 ≤ fastAt r D i ∨ Realizes r.b (fastAt r D i) 1 (Group r i)) := by
   let P := fun c => Realizes r.b c 1 (Group r i)
-  have h := cutPrice_spec P (baseSpeed D i) r.b
-  have lo : baseSpeed D i ≤ cutPrice P (baseSpeed D i) r.b := h.1
+  have h := cutPrice_spec P (baseSpeed D i) (↑(PreTail.low r+3 : Nat) : Int)
+  have lo : baseSpeed D i ≤ cutPrice P (baseSpeed D i) (↑(PreTail.low r+3 : Nat) : Int) := h.1
   have base : 0 ≤ baseSpeed D i := Int.ofNat_nonneg _
-  have eq : (↑(fastAt r D i) : Int) = cutPrice P (baseSpeed D i) r.b :=
+  have eq : (↑(fastAt r D i) : Int) = cutPrice P (baseSpeed D i) (↑(PreTail.low r+3 : Nat) : Int) :=
     Int.toNat_of_nonneg (Int.le_trans base lo)
   refine ⟨?_,?_,?_⟩
   · apply Int.ofNat_le.mp

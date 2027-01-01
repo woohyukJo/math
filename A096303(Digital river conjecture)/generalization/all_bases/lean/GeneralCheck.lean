@@ -192,6 +192,23 @@ import Classification.General.PreThreshold
 import Classification.General.PreTransfer
 import Classification.General.PreMark
 import Classification.General.PreBackward
+import Classification.General.PreInvEval
+import Classification.General.PreInvBatch
+import Classification.General.PreInvSound
+import Classification.General.PreInvCover
+import Classification.General.PreZeroPhase
+import Classification.General.PreZeroInverse
+import Classification.General.PreZeroWindow
+import Classification.General.PreZeroStable
+import Classification.General.PreZeroLaunch
+import Classification.General.PreNarrowRoot
+import Classification.General.PreNarrowGap
+import Classification.General.PreNarrowPrice
+import Classification.General.PreNarrowShift
+import Classification.General.PreNarrow
+import Classification.General.PreWindow
+import Classification.General.PreCell
+import Classification.General.PreSmallTail
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -1105,3 +1122,76 @@ import Classification.General.PreBackward
 #print axioms Classification.General.PreTail.Inverse.last
 #print axioms Classification.General.PreTail.Supported.last
 #print axioms Classification.General.PreTail.low_bound
+#print axioms Classification.General.PreInv.low_bound
+#print axioms Classification.General.PreInv.short
+#print axioms Classification.General.PreInv.four_digits
+#print axioms Classification.General.PreInv.residue_eq
+#print axioms Classification.General.PreInv.initial_mem
+#print axioms Classification.General.PreInv.preimage_mem
+#print axioms Classification.General.PreInv.step_mem
+#print axioms Classification.General.PreInv.keep
+#print axioms Classification.General.PreInv.inverse_ok
+#print axioms Classification.General.PreInv.lifetime
+#print axioms Classification.General.PreTail.Candidate.quick
+#print axioms Classification.General.PreTail.listed_in_row
+#print axioms Classification.General.PreTail.listed
+#print axioms Classification.General.PreTail.normal_iff
+#print axioms Classification.General.PreTail.normalized_of_stable
+#print axioms Classification.General.PreTail.stable_of_normal
+#print axioms Classification.General.PreTail.phase_zero
+#print axioms Classification.General.PreTail.retreat
+#print axioms Classification.General.PreTail.Zero.nonneg
+#print axioms Classification.General.PreTail.Zero.ordinary
+#print axioms Classification.General.PreTail.Zero.phases
+#print axioms Classification.General.PreTail.Zero.phase_before
+#print axioms Classification.General.PreTail.Zero.distance
+#print axioms Classification.General.PreTail.Zero.reverse_step
+#print axioms Classification.General.PreTail.Zero.congruence
+#print axioms Classification.General.PreTail.Zero.end_bound
+#print axioms Classification.General.PreTail.Zero.back
+#print axioms Classification.General.PreTail.Zero.inverse
+#print axioms Classification.General.PreTail.supported_of_zeroes
+#print axioms Classification.General.PreTail.of_portion
+#print axioms Classification.General.PreTail.last_of_index
+#print axioms Classification.General.PreTail.inverse_of_portion
+#print axioms Classification.General.PreTail.cancel_stable
+#print axioms Classification.General.PreTail.ordinary_step
+#print axioms Classification.General.PreTail.advance
+#print axioms Classification.General.PreTail.stable_after
+#print axioms Classification.General.PreTail.eventual_room
+#print axioms Classification.General.PreTail.Launch.gain
+#print axioms Classification.General.PreTail.Launch.travel
+#print axioms Classification.General.PreTail.Launch.high
+#print axioms Classification.General.PreTail.Launch.suffix
+#print axioms Classification.General.PreTail.Launch.inverse
+#print axioms Classification.General.PreTail.supported_of_launches
+#print axioms Classification.General.PreNarrow.rational_root
+#print axioms Classification.General.PreNarrow.join
+#print axioms Classification.General.PreNarrow.head
+#print axioms Classification.General.PreNarrow.head_le
+#print axioms Classification.General.PreNarrow.cap
+#print axioms Classification.General.PreNarrow.numerator
+#print axioms Classification.General.PreNarrow.error_budget
+#print axioms Classification.General.PreNarrow.cancel
+#print axioms Classification.General.PreNarrow.mass_gap
+#print axioms Classification.General.PreNarrow.exists_price
+#print axioms Classification.General.PreNarrow.enough
+#print axioms Classification.General.PreNarrow.comparison
+#print axioms Classification.General.PreNarrow.shift
+#print axioms Classification.General.PreNarrow.shifted_gap
+#print axioms Classification.General.PreNarrow.exclusion
+#print axioms Classification.General.PreNarrow.below
+#print axioms Classification.General.PreNarrow.uniform
+#print axioms Classification.General.PreNarrow.bound
+#print axioms Classification.General.Physical.Pre.sizes
+#print axioms Classification.General.Physical.Pre.speed_ceiling
+#print axioms Classification.General.Physical.Pre.first_of_failure
+#print axioms Classification.General.Physical.Pre.Windows.reject
+#print axioms Classification.General.Physical.Pre.Windows.remaining
+#print axioms Classification.General.Physical.Pre.first_piece
+#print axioms Classification.General.Physical.Pre.after_piece
+#print axioms Classification.General.Physical.Pre.pieces
+#print axioms Classification.General.Physical.Pre.small_tail
+#print axioms Classification.General.Physical.Pre.speed_gap
+#print axioms Classification.General.Physical.Pre.narrow
+#print axioms Classification.General.Physical.Pre.all_narrow
