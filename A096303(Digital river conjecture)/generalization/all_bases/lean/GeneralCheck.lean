@@ -113,6 +113,14 @@ import Classification.General.RecoverLarge
 import Classification.General.RevBlockStep
 import Classification.General.RevBlockPath
 import Classification.General.RevBlockBudget
+import Classification.General.WordEval
+import Classification.General.WordStep
+import Classification.General.WordPath
+import Classification.General.WordTranslate
+import Classification.General.WordBlocks
+import Classification.General.WordFull
+import Classification.General.WordRoute
+import Classification.General.WordRepeat
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -835,3 +843,25 @@ import Classification.General.RevBlockBudget
 #print axioms Classification.General.RevBlock.Graph.charge
 #print axioms Classification.General.RevBlock.Graph.path
 #print axioms Classification.General.RevBlock.Graph.impossible
+#print axioms Classification.General.LowerWord.raise_spec
+#print axioms Classification.General.LowerWord.clearance
+#print axioms Classification.General.LowerWord.Step.weaken
+#print axioms Classification.General.LowerWord.make_step
+#print axioms Classification.General.LowerWord.sound
+#print axioms Classification.General.LowerWord.accepted
+#print axioms Classification.General.LowerWord.Chain.append
+#print axioms Classification.General.LowerWord.Step.shift
+#print axioms Classification.General.LowerWord.Chain.shift
+#print axioms Classification.General.LowerWord.left
+#print axioms Classification.General.LowerWord.interior
+#print axioms Classification.General.LowerWord.tiled
+#print axioms Classification.General.LowerWord.part
+#print axioms Classification.General.LowerWord.ready
+#print axioms Classification.General.LowerWord.Edge.lower
+#print axioms Classification.General.LowerWord.Route.append
+#print axioms Classification.General.LowerWord.Chain.route
+#print axioms Classification.General.LowerWord.on_grid
+#print axioms Classification.General.LowerWord.whole
+#print axioms Classification.General.LowerWord.repeated
+#print axioms Classification.General.LowerWord.last
+#print axioms Classification.General.LowerWord.route
