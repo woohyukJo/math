@@ -1,4 +1,4 @@
-# Remaining pre-hold implications in bases 128 through 256.
+# Classification in bases 2 through 256, including the native arithmetic inputs.
 # Use -Refresh for a new checkout. This includes the through-127 proof.
 [CmdletBinding()]
 param(
@@ -15,16 +15,23 @@ try {
         ./check-early.ps1 -Refresh -Jobs $Jobs
         ./check-preinv.ps1 -Threads 1
     }
-    foreach ($file in 'CommonExit','PreInvData') {
+    foreach ($file in 'Through127','CommonExit','PreInvData') {
         if (!(Test-Path -LiteralPath "$out/$file.olean")) {
             throw "Missing $file. Run check-prehold.ps1 -Refresh to prepare all inputs."
         }
     }
-    lake build +Classification.General.PreOuter +Classification.General.PrePricesSelect +Classification.General.PreBridgeHit
+    lake build +Classification.General.PreOuter +Classification.General.PreExtractLaw +Classification.General.PreBridgeHit
     if ($LASTEXITCODE) { throw 'Pre-hold analytic proof failed' }
     lake env lean -o "$out/PreHold.olean" Classification/Native/PreHold.lean
     if ($LASTEXITCODE) { throw 'Pre-hold reduction failed' }
+    lake env lean -o "$out/Through256.olean" Classification/Native/Through256.lean
+    if ($LASTEXITCODE) { throw 'Classification through 256 failed' }
     $expected = @{
+        'Classification.General.PreFast.Extract.intervals' = $false
+        'Classification.General.PreFast.Extract.windows' = $false
+        'Classification.Native.broad' = $true
+        'Classification.through256' = $true
+        'Classification.meetThrough256' = $true
         'Classification.General.Physical.Pre.price_free' = $false
         'Classification.General.Physical.Pre.clocks' = $false
         'Classification.General.Physical.Pre.OpenBase.inputs' = $false
@@ -87,7 +94,7 @@ try {
         'Classification.Native.from_windows_and_release' = $true
         'Classification.through127' = $true
     }
-    $audit = @('import Classification.Native.PreHold')
+    $audit = @('import Classification.Native.Through256')
     $audit += @($expected.Keys | Sort-Object | ForEach-Object { "#print axioms $_" })
     $report = @($audit | lake env lean --stdin)
     if ($LASTEXITCODE) { throw 'Pre-hold axiom report failed' }

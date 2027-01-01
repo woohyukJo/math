@@ -1,6 +1,6 @@
 # The meeting criterion for digital rivers in every integer base
 
-**Status.** Proof candidate. The [English article](../../papers/MeetingInEveryBase/MeetingInEveryBase.pdf) and [its source](../../papers/MeetingInEveryBase/MeetingInEveryBase.tex) give a unified exposition with a versioned mathematical supplement. This shorter note traces the argument through the working files. Lean verifies the classification through base ten, the zero cycle in every base, and several general ingredients. The [current handoff](../../lean/handoff/README.md) records the remaining formal obligations. The full argument depends on finite computations and has not been independently refereed.
+**Status.** Proof candidate. The [English article](../../papers/MeetingInEveryBase/MeetingInEveryBase.pdf) and [its source](../../papers/MeetingInEveryBase/MeetingInEveryBase.tex) give a unified exposition with a versioned mathematical supplement. This shorter note traces the argument through the working files. Lean verifies the [classification through base 256](LeanThrough256.md) with native arithmetic above base ten, the zero cycle in every base, and several general ingredients. The [current handoff](../../lean/handoff/README.md) records the remaining formal obligations. The full argument depends on finite computations and has not been independently refereed.
 
 ## 1. Statement
 
@@ -36,7 +36,7 @@ $$
 $$
 A common value proves statement 3. Reduction modulo $m$ and invertibility of two give statement 2. Conversely an equality modulo $m$ lifts to the congruence in statement 3 after multiplying both sides by $2^\alpha$.
 
-It remains to prove sufficiency of a common cycle. The [combined Lean theorem](../../lean/Classification/ThroughTen.lean) gives it up to base ten. At every higher base the cycle of zero is covered by [AlignedZero](../../../zero_cycle/notes/AlignedZero.md). For a nonzero cycle lift each of its residues modulo $m$ to the unique multiple of $2^\alpha$ modulo $D$ and negate it. This is again a doubling cycle, of the same length. These are the phases used to index the auxiliary comparisons.
+It remains to prove sufficiency of a common cycle. The [combined Lean theorem](../../lean/Classification/Native/Through256.lean) gives it through base 256. At every higher base the cycle of zero is covered by [AlignedZero](../../../zero_cycle/notes/AlignedZero.md). For a nonzero cycle lift each of its residues modulo $m$ to the unique multiple of $2^\alpha$ modulo $D$ and negate it. This is again a doubling cycle, of the same length. These are the phases used to index the auxiliary comparisons.
 
 Use the [entrance theorem](EntranceChain.md) on this cycle. At a suitable boundary all members of a finite list have a common continuation. A path missing that list would have to repeat a clock in each of a succession of blocks. Read the blocks backwards. In each block except the first in physical time, an upper bound on early progress forces the repetition to be unique. As a result, the groups of phases immediately before the repetitions must be consecutive in doubling order. The estimates exclude precisely that string.
 

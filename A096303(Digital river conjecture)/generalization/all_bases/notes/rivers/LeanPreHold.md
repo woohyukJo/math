@@ -5,8 +5,8 @@ $128\le b\le256$ uses the pre-hold part of
 [EntranceChain](EntranceChain.md). It gives a common location for a
 last hold on a passing group. It also proves the narrow arrival
 estimate at **every** step where that estimate is needed. These two
-facts permit a simpler finite test. The classification in this range
-has one remaining local hypothesis, given in Section 4 below.
+facts permit a simpler finite test. The [classification](LeanThrough256.md) follows by supplying the
+last local comparison in Section 4 below.
 
 ## 1. Prices and the simpler table
 
@@ -156,14 +156,16 @@ exceptional sets. The [common-height argument](../../lean/Classification/General
 allows that list to depend on the comparison order.
 
 The [combined statement](../../lean/Classification/Native/PreHold.lean)
-`from_intervals` only requires the fast comparison below for each row.
+`from_intervals` isolates the fast comparison for each row.
+[The signed extraction](../../lean/Classification/General/PreExtractLaw.lean)
+proves its hypothesis.
 
 * **Next price.** On a failed fast passage, the first list either gives
   zero-lead hits on every preceding phase, or has one mark per tag,
   a hit and a mark other than a zero-lead hit. The latter two marks
   need not coincide. The [all-miss case](../../lean/Classification/General/PreMiss.lean)
-  already forces passage. It remains to show that, if the first list
-  does not give all the required zero leads, price $g_i+1$ does.
+  already forces passage. If the first list does not supply all the
+  required zero leads, price $g_i+1$ supplies them on a failure.
   The [two-table reduction](LeanFastMesh.md) constructs the second
   list unless price $g_i+1$ gives those zero leads. It leaves the
   passage implication for two single-valued tables. The [ordinary merger](../../lean/Classification/General/PreFastMeet.lean) and the [propagation of successful launches](../../lean/Classification/General/PreFast.lean) reduce that implication to the affine family in `PreFast.Programs`.

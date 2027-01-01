@@ -87,17 +87,18 @@ at price $a+1$ unless that price supplies the required zero leads.
 For two signed launches of the same phase on this table,
 the two states coincide by the first common record time.
 
-The remaining fast comparison in
+The fast comparison in
 [PreSecond](../../lean/Classification/General/PreSecond.lean) asks for
 the passage property in the presence of both single-valued tables.
 This is distinct from existence of either table. The
 [combined reduction](../../lean/Classification/Native/PreHold.lean)
 now uses the [final-image theorem](../../lean/Classification/General/PreOuter.lean). The unit launch condition is supplied by the [image theorem](LeanImageNet.md).
-The remaining assertion is the affine family in [LeanPreHold](LeanPreHold.md).
+[The six-word extraction](LeanThrough256.md) supplies the affine family
+used in [LeanPreHold](LeanPreHold.md).
 
 ## Reaching the outer window
 
-For the remaining affine family, set $T=b^k$ and $P=bT$. From a
+For the affine family, set $T=b^k$ and $P=bT$. From a
 clock-one or clock-two input between $3T$ and $4T$, the path reaches
 $P$ by $(b-1)T/b+1$. The [proof](../../lean/Classification/General/PreFamilySource.lean)
 starts at the strictly positive cut $T/b$. Retention up to that
@@ -167,7 +168,7 @@ the deficit at most $Dh+\lfloor h/1000\rfloor$ thereafter.
 The [final signed comparison](../../lean/Classification/General/PreWrapTrace.lean)
 has clock length $Q/b$, price $g+d+1-2D$ and the same terminal
 residue. Agreement for these comparisons implies agreement in the
-four-word problem. The remaining [selection](../../lean/Classification/General/PreWrapAgreement.lean)
+four-word problem. The [selection](../../lean/Classification/General/PreWrapAgreement.lean)
 requires both the late final reset and the signed agreement for the
 same height and digit. For every fixed $B$ and large $n$ the chosen
 height must satisfy $n+3\le h$ and $B(h+1)\le b^n$.
@@ -221,8 +222,8 @@ are fixed, two different digits would give initial values differing
 by exactly the difference of the two targets. The digit identity
 would then force identical hit clocks. The half-open intervals above
 are disjoint. This proves uniqueness of the digit for that pair.
-It does not yet count the available marks or assert the timing tests
-for a particular row.
+The separate [counting and price tests](LeanRecordCounts.md) apply this
+result to the actual rows.
 
 [Counting large records](LeanRecordCounts.md) gives the order-by-order
 bound used to count the failures.

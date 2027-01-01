@@ -578,6 +578,14 @@ import Classification.General.PreInsideMeet
 import Classification.General.PreInsideJump
 import Classification.General.PreInsideMinimum
 import Classification.General.PreInsideJoint
+import Classification.General.PreExtractBand
+import Classification.General.PreExtractClock
+import Classification.General.PreExtractGeometry
+import Classification.General.PreExtractLaw
+import Classification.General.PreExtractMove
+import Classification.General.PreExtractPair
+import Classification.General.PreExtractPhase
+import Classification.General.PreExtractPrefix
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2936,3 +2944,33 @@ import Classification.General.PreInsideJoint
 #print axioms Classification.General.PreFast.Sync.no_cycle
 #print axioms Classification.General.PreFast.Sync.ChainEnd.unique
 #print axioms Classification.General.PreFast.Sync.combined
+#print axioms Classification.General.PreFast.Extract.Scale.change
+#print axioms Classification.General.PreFast.Extract.Scale.upper_word
+#print axioms Classification.General.PreFast.Extract.Scale.read
+#print axioms Classification.General.PreFast.Extract.Scale.clock
+#print axioms Classification.General.PreFast.Extract.Scale.next
+#print axioms Classification.General.PreFast.Extract.Scale.inside
+#print axioms Classification.General.PreFast.Extract.Scale.clock_price
+#print axioms Classification.General.PreFast.Extract.long
+#print axioms Classification.General.PreFast.Extract.Scale.wide
+#print axioms Classification.General.PreFast.Extract.Scale.error
+#print axioms Classification.General.PreFast.Extract.Scale.room
+#print axioms Classification.General.PreFast.Extract.Scale.field
+#print axioms Classification.General.PreFast.Extract.inner
+#print axioms Classification.General.PreFast.Extract.intervals
+#print axioms Classification.General.PreFast.Extract.windows
+#print axioms Classification.General.PreFast.Extract.Scale.move
+#print axioms Classification.General.PreFast.Extract.Scale.next_word
+#print axioms Classification.General.PreFast.Extract.Scale.tag
+#print axioms Classification.General.PreFast.Extract.Scale.phase
+#print axioms Classification.General.PreFast.Extract.Scale.turn
+#print axioms Classification.General.PreFast.Extract.Scale.six
+#print axioms Classification.General.PreFast.Extract.Scale.terminal
+#print axioms Classification.General.PreFast.Extract.Scale.pair
+#print axioms Classification.General.PreFast.Extract.Scale.follow
+#print axioms Classification.General.PreFast.Extract.double
+#print axioms Classification.General.PreFast.Extract.phases
+#print axioms Classification.General.PreFast.Extract.shared
+#print axioms Classification.General.PreFast.Extract.both
+#print axioms Classification.General.PreFast.Extract.pack
+#print axioms Classification.General.PreFast.Extract.patterns

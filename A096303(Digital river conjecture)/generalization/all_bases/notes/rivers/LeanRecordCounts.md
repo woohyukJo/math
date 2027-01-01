@@ -60,9 +60,9 @@ at all sufficiently large orders.
 
 The [summation argument](../../lean/Classification/General/PreChainBudget.lean)
 retains the initial value $N_H$. It produces an order with $Z_h\le u$
-in every sufficiently long multiplicative interval. A condition
-requiring $Z_h\ge A$ fails to be excluded on at most
-$(mu+N_H+AH)/A$ orders below $m$ for $A>0$. For the
+in every sufficiently long multiplicative interval. For $A>0$,
+the number of orders $h<m$ with $Z_h\ge A$ is at most
+$(mu+N_H+AH)/A$. For the
 [overlap theorem](../../lean/Classification/General/PreChainSelect.lean)
 it suffices to have more than this many candidate outer heights
 coming from the inner comparison. The digit inequalities used for this step are described below.
@@ -102,8 +102,8 @@ $601/691680$ at $b=132$, $u=65$. Only the strict inequality is
 needed by the proof.
 
 The [combined reduction](../../lean/Classification/General/PrePricesSelect.lean)
-uses these counts and the loss inequality. It still needs signed
-agreement at the inner intervals on orders with $Z_\ell\le u$.
+uses these counts and the loss inequality. The [extraction theorem](../../lean/Classification/General/PreExtractLaw.lean)
+supplies signed agreement on the inner intervals with $Z_\ell\le u$.
 
 ## Inner words
 

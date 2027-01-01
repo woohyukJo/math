@@ -8,7 +8,7 @@ import Classification.Native.PreInvData
 The proof through 127 is independent of this reduction. For the
 remaining timing rows the native data provide all numerical inputs
 to the two observations, the inverse check and the local inner exit.
-The remaining hypothesis concerns only the fast comparison.
+The final fast comparison is supplied in Through256.
 -/
 namespace Classification.Native
 
@@ -114,7 +114,7 @@ theorem from_fast (hb : 128 ≤ b) (top : b ≤ 256)
   intro r D mem key
   exact ⟨src r D mem key,unit_images mem (by omega)⟩
 
-/-- Only the choice of a synchronizing four-word window remains. -/
+/-- Reduction to the choice of a synchronizing four-word window. -/
 theorem from_four (hb : 128 ≤ b) (top : b ≤ 256)
     (factor : b-1=2^α*m) (odd : m%2=1)
     (src : ∀ r D, (r,D) ∈ Requests.records → r.b=b → PreFast.Four r D) :
@@ -124,7 +124,7 @@ theorem from_four (hb : 128 ≤ b) (top : b ≤ 256)
   exact PreFast.programs OrderedCharge.largeJobs_verified Peak.checked mem (by omega)
     (Block.all_speeds mem) (src r D mem key)
 
-/-- The remaining selection uses one late reset and one local signed comparison. -/
+/-- The selection uses one late reset and one local signed comparison. -/
 theorem from_selection (hb : 128 ≤ b) (top : b ≤ 256)
     (factor : b-1=2^α*m) (odd : m%2=1)
     (src : ∀ r D, (r,D) ∈ Requests.records → r.b=b → PreFast.Windows r D) :
@@ -135,7 +135,7 @@ theorem from_selection (hb : 128 ≤ b) (top : b ≤ 256)
     (Peak.all_peaks mem) (Block.all_speeds mem) (src r D mem key)
 
 /-- The height packing, both price lists, and the outer failures have
-been accounted for. Only agreement on the inner intervals remains. -/
+been accounted for. This version isolates agreement on the inner intervals. -/
 theorem from_intervals (hb : 128 ≤ b) (top : b ≤ 256)
     (factor : b-1=2^α*m) (odd : m%2=1)
     (src : ∀ r D, (r,D) ∈ Requests.records → r.b=b → PreFast.Prices.Intervals r D) :

@@ -8,12 +8,12 @@
 | [속도 하한](Speed.ko.md) | [`Block.all_speeds`](../Classification/Native/BlockData.lean)가 1,142행, 3,896그룹의 기울기 $b$ 하한을 준다. 일의 자리 검사 1,097행과 공간 블록 검사 45행을 합쳤다. | `GroupTiming.Bounds.slope_b`에는 `Block.speed_by_key`를 쓴다. |
 | [지연 출발과 진입](Launch.ko.md) | [`Physical.exits_finalBlock`](../Classification/General/FinalBlock.lean)을 포함하여 `reach`, `left`, `finalBlock` 세 필드를 비교 가정에서 증명했다. | [`Physical.HoldTest`](../Classification/General/HoldTest.lean)와 행별 비교 가정을 공급한다. |
 
-[2~127진법의 합류 판정](../Classification/Native/Through127.lean)은 모든 허용 시작값과 이동량에 대해 완결됐다. [정지 뒤의 두 폭](Post.ko.md)과 [조기 도달](Early.ko.md)을 결합해 `Classification.through127`을 얻었다.
+[2~256진법의 합류 판정](../Classification/Native/Through256.lean)은 모든 허용 시작값과 이동량에 대해 완결됐다. [영문 안내](../../notes/rivers/LeanThrough256.md)에는 명제와 검사 범위를 정리했다.
 
 ## 재개 순서
 
 - [공통 조기 도달과 정지 이전 판정](Pre.ko.md)을 먼저 읽는다. [CommonExit](../Classification/Native/CommonExit.lean)의 `early_on_all_rows`는 모든 행에서 성립한다. 128~256진법은 `all_launches`가 폭을 포함한 출발 조건을 공급한다.
-- [조건부 판정](../Classification/Native/PreHold.lean)의 `from_intervals`에 [안쪽 구간의 부호 비교](../Classification/General/PrePricesSelect.lean)를 공급한다. [단위 직선의 성공 시작값](../Classification/General/PreBridgeHit.lean)은 `Native.unit_images`로 완료했다. 257진법 이상 비영 순환의 일반 논증은 별도로 남는다.
+- [안쪽 부호 비교](../Classification/General/PreExtractLaw.lean)의 `Extract.intervals`가 `from_intervals`의 마지막 가정을 공급한다. 다음 목표는 257진법 이상 비영 순환이다. [일반 논증](../../notes/rivers/From128.md)과 [움직이는 격자](../../notes/rivers/MovingRows.md)를 참고한다.
 - 높이 쪽은 재생성할 필요가 없다. 같은 소스와 캐시가 있으면 아래 `-Resume`으로 묶음별 검증값을 확인하고 집계만 다시 할 수 있다. 입력이나 검사기가 바뀌면 필요한 부분을 다시 계산한다.
 
 ## 검사와 신뢰 범위
@@ -38,6 +38,6 @@
 ./check-prehold.ps1 -Jobs 2
 ```
 
-- 일반 증명 1,960개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
+- 일반 증명 2,385개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
 - 속도 하한의 59행은 커널 계산, 나머지 1,083행은 `native_decide`를 쓴다. 높이 상계의 전체 집계, 네 자리 창, 7차 초기 손실, 마지막 셀, 부호 비교표, 올림 회복, 역상 계산, 두 자리 비교와 실패 라벨의 역방향 검사도 `native_decide`에 의존한다. 이 경로에서는 `Lean.ofReduceBool`을 추가로 신뢰한다. [요청 대응표](../Classification/General/ExitPartition.lean)를 포함한 순수 커널 검사는 `Classification.General` 아래에 분리했다.
 - 수치 범위는 각 보조정리의 적용 범위다. 전체 추측의 Lean 완성률로 환산할 수 없다.
