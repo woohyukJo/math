@@ -690,6 +690,15 @@ import Classification.General.RadixCrossPrice
 import Classification.General.RadixCrossCertificate
 import Classification.General.RadixCrossSchedule
 import Classification.General.RadixCrossInputs
+import Classification.General.RadixCrossPower
+import Classification.General.RadixCrossDilate
+import Classification.General.RadixCrossTemplate
+import Classification.General.RadixCrossUniform
+import Classification.General.RadixCrossRebate
+import Classification.General.RadixCrossLift
+import Classification.General.RadixCrossAllowance
+import Classification.General.RadixCrossGain
+import Classification.General.RadixCrossScale
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3530,3 +3539,40 @@ import Classification.General.RadixCrossInputs
 #print axioms Classification.General.Radix.Crossing.Data.localData
 #print axioms Classification.General.Radix.Crossing.Inputs.localInputs
 #print axioms Classification.General.Radix.Crossing.Inputs.classify
+#print axioms Classification.General.Radix.Crossing.strict_of_powers
+#print axioms Classification.General.Radix.Crossing.decay
+#print axioms Classification.General.Radix.Crossing.calibrated
+#print axioms Classification.General.Radix.Crossing.block_power
+#print axioms Classification.General.Radix.Crossing.block_many
+#print axioms Classification.General.Radix.Crossing.expand
+#print axioms Classification.General.Radix.Crossing.valid_at
+#print axioms Classification.General.Radix.Crossing.reference_check
+#print axioms Classification.General.Radix.Crossing.reference_step
+#print axioms Classification.General.Radix.Crossing.reference_scale
+#print axioms Classification.General.Radix.Crossing.reference_curve
+#print axioms Classification.General.Radix.Crossing.area_scale
+#print axioms Classification.General.Radix.Crossing.total_scale
+#print axioms Classification.General.Radix.Crossing.reference_total
+#print axioms Classification.General.Radix.Crossing.scaled_break
+#print axioms Classification.General.Radix.Crossing.uniform_certificate
+#print axioms Classification.General.Radix.Crossing.power_gap
+#print axioms Classification.General.Radix.Crossing.uniform_delay
+#print axioms Classification.General.Radix.Crossing.raise
+#print axioms Classification.General.Radix.Crossing.convex
+#print axioms Classification.General.Radix.Crossing.first_bonus
+#print axioms Classification.General.Radix.Crossing.reference_mono
+#print axioms Classification.General.Radix.Crossing.reference_pos
+#print axioms Classification.General.Radix.Crossing.lifted_curve
+#print axioms Classification.General.Radix.Crossing.lifted_value
+#print axioms Classification.General.Radix.Crossing.lifted_total
+#print axioms Classification.General.Radix.Crossing.lifted_break
+#print axioms Classification.General.Radix.Crossing.lifted_certificate
+#print axioms Classification.General.Radix.Crossing.Allowance.test
+#print axioms Classification.General.Radix.Crossing.schedule
+#print axioms Classification.General.Radix.Crossing.simple
+#print axioms Classification.General.Radix.Crossing.double
+#print axioms Classification.General.Radix.Crossing.insufficient
+#print axioms Classification.General.Radix.Crossing.improvement
+#print axioms Classification.General.Radix.Crossing.common_scale
+#print axioms Classification.General.Radix.Crossing.gap_of_log
+#print axioms Classification.General.Radix.Crossing.example_family

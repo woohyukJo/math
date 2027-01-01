@@ -105,3 +105,52 @@ The result excludes a hit by clock $Mb^h+(h+1)^3+1$ from height at most
 $Wb^h+(h+1)^3+1$ when the target is $b^{h+1}$.
 [Crossing.harmonic](../../lean/Classification/General/RadixCrossInputs.lean)
 combines the group certificates with the physical entrance argument.
+
+## One template for an unbounded range
+
+[The fixed template](../../lean/Classification/General/RadixCrossTemplate.lean)
+uses 24 steps. With $S=5354228880$ its reference thresholds are
+
+$$
+\begin{array}{rrrrrrrrr}
+0&54&85&107&124&138&150&160&169\\
+177&184&190&196&201&206&210&214&218\\
+222&225&228&231&234&237&239
+\end{array}
+$$
+
+The kernel checks the successive inequalities at the reference
+ratio $79/80$ with a tail allowance $1/100000$. For integers
+$s\ge1$, $80s\le k$ and $12k\le b$, use $r=(k-1)/k$.
+Bernoulli's inequality gives $r^s\ge79/80$, and $r^b\le1/100000$.
+Consequently the same finite checks apply after
+[dilation by $s$](../../lean/Classification/General/RadixCrossDilate.lean).
+For a unit-price offset $0\le m\le80s$ one can also
+[add $\lfloor m/2\rfloor$](../../lean/Classification/General/RadixCrossRebate.lean)
+to every positive threshold. At the first jump this follows by
+convexity of the powers on either side of the reference point.
+The remaining jumps have unchanged differences.
+
+Let $p$ bound the gap available above the unit price, in the
+sense that every speed-$b$ coefficient is at least the unit price
+plus $p$. Assume $k(k-1)^p\le k^p$. The
+[uniform certificate](../../lean/Classification/General/RadixCrossAllowance.lean)
+applies with $t=U+W+M+1$ if either
+$$
+ 5t+6\le588s+4\lfloor m/2\rfloor
+ \quad\text{or}\quad
+ 3t+2\le348s+3\lfloor m/2\rfloor .
+$$
+Here $U$ bounds the coefficient difference $A-D$, $W$ is the
+entry width, and $M$ is the clock bound in units of one cell.
+For example $U=M\le58s-2$ and $W\le\lfloor m/2\rfloor+2$
+suffice. [The common schedule](../../lean/Classification/General/RadixCrossScale.lean)
+takes the speed gap in the sufficient form $p=kt'$,
+$k\cdot60^{t'}\le163^{t'}$ and $p\le b$.
+
+There is a [strict gain](../../lean/Classification/General/RadixCrossGain.lean)
+even for zero offset. Take $k=80s$, $U=M=56s$ and $W=2$.
+The harmonic certificate works and the scalar test fails at
+this same weight. For $s=1$ a speed gap of 349 suffices for
+every $b\ge960$. This is a comparison theorem. It does not
+assert that the actual speed gap on every cycle meets this bound.

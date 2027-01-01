@@ -55,3 +55,7 @@
 ## 두 자리 시계와 조화합
 
 [Crossing.Inputs.classify](../Classification/General/RadixCrossInputs.lean)는 단일 가중치와 [정수 조화합](../../notes/rivers/LeanCrossing.md) 양쪽을 받는다. 각 높이의 실제 구간에서 계수가 하계 이상인 첫 셀을 택한다. 더 싼 셀은 선형 상계로 건너뛰며 차수가 충분히 높으면 건너뛰는 동안 목표에 닿지 못한다. `Crossing.Certificate.delay`는 각 문턱의 유리수 질량 비교와 마지막 정수 합계 비교로부터 두 축의 세제곱 오차를 허용하는 시간 상계를 준다. 모든 진법에 이 수치를 공급한 상태는 아니다.
+
+## 고정 24단계 수열의 확대
+
+[Crossing.common_scale](../Classification/General/RadixCrossScale.lean)과 [Crossing.schedule](../Classification/General/RadixCrossAllowance.lean)을 먼저 본다. $80s≤k$, $12k≤b$에서 고정 수열을 $s$배 하고 첫 항을 제외한 나머지에 단위 가격 초과분의 절반을 더할 수 있다. 검사량은 진법 크기와 무관하다. 영 초과분, $k=80s$, 시간 폭 $56s$, 초기 폭 2에서는 같은 가중치의 단일 검사가 실패하는데 조화합은 통과한다. 이 수치 비교와 실제 군의 속도 하계 검증을 구분한다.
