@@ -7,12 +7,12 @@ namespace Classification.General.PreTrack
 
 structure Waiting (b n t C d : Nat) (x : Nat → Int) : Prop where
   pos : 0 < C
-  deep : 23 ≤ d
+  deep : (meshExtra b+23) ≤ d
   aligned : b^d ∣ C
   time : t ≤ C
   inside : C ≤ t+b^d
   stop : C ≤ b^n
-  last : C=b^n → d=23
+  last : C=b^n → d=(meshExtra b+23)
   near : deficit b C x t ≤ floor b (d+1)
 
 variable {b g a n m C d t z : Nat} {p : Int} {x : Nat → Int}
@@ -89,7 +89,7 @@ theorem Mission.fall (run : Mission b g a n m p x) (watch : Waiting b n t C d x)
   have inside := watch.inside
   obtain ⟨k,Y,depth,low,le,dv,room,cost⟩ := pivot hb watch.aligned right (by omega) place under
   have space : b*Y ≤ (x s).toNat := by rw [Nat.mul_comm]; exact (Nat.le_div_iff_mul_le pos).mp le
-  have step := run.steps s (by omega)
+  have step := run.steps s (by omega) (by omega)
   rw [PreNext.step,if_pos (by omega),Chart.positive,digits_eq hb (x s).toNat] at step
   have deep := watch.deep
   refine ⟨k,Y,low,by omega,by omega,dv,by omega,by omega,by omega,by intro; omega,?_⟩

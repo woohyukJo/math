@@ -8,17 +8,17 @@ hit. Only inputs are required to lie below the parent power.
 namespace Classification.General.PreFloor.Stage
 open Matched
 
-variable {r : Obstruction.Row} {D : Requests.Data} {i q h j lo hi : Nat}
+variable {r : Obstruction.Row} {width : Nat → Nat} {i q h j lo hi : Nat}
   {A p : Int} {x : Nat → Nat}
-variable (s : Stage r D i q h A)
+variable (s : Stage r width i q h A)
 include s
 
 theorem cell (hj : j < r.b) (start : j*r.b^(h-1) ≤ lo)
     (order : lo ≤ hi) (stop : hi ≤ (j+1)*r.b^(h-1))
     (path : BeforeTop r.b A (r.b^(h+1)) lo hi x)
     (ok : Group r i p) (tag : PortionPhase r.b A lo hi x p)
-    (init : x lo+9*r.b ≤ j*r.b^h+r.b^(h-1)) :
-    x hi < (j+1)*r.b^h+r.b^((h-1-2)/2) ∧
+    (init : x lo+9*r.b ≤ j*r.b^h+r.b^(h-1)) (budget : x lo ≤ j*r.b^h+width h) :
+    x hi < (j+1)*r.b^h+r.b^h ∧
     (hi=(j+1)*r.b^(h-1) → x hi ≤ (j+1)*r.b^h+(r.b-1)*h+A.toNat) := by
   have depth := s.depth
   have pos := Nat.pow_pos (n:=h) (by have := s.hb; omega : 0 < r.b)
@@ -30,7 +30,9 @@ theorem cell (hj : j < r.b) (start : j*r.b^(h-1) ≤ lo)
   by_cases high : j*r.b^h ≤ x hi
   · let T := j*r.b^(h-1)
     let Y := j*r.b^h
-    let E := r.b^(h-1)-9*r.b
+    have allowance := s.carry h (by omega)
+    have fit := Nat.mul_le_mul_left (r.b-1) (by omega : h≤h+1)
+    let E := min (r.b^(h-1)-9*r.b) (width h)
     obtain ⟨v,l,u,snap,above⟩ := s.entry hj order last path.portion start
       (by unfold E; omega : (r.b-1)*h+A.toNat ≤ E) (by unfold E; omega) high
     have left := Nat.le_trans start l
@@ -43,16 +45,12 @@ theorem cell (hj : j < r.b) (start : j*r.b^(h-1) ≤ lo)
       unfold Y E at *
       omega
     have finish : hi-T ≤ r.b^(h-1) := by unfold T; rw [Nat.succ_mul] at stop; omega
-    have init' : drop T Y x (v-T) ≤ r.b^(h-1+1)+(r.b-1)*(h-1+1)+A.toNat := by
-      have := Nat.pow_le_pow_right (by have := s.hb; omega : 0 < r.b)
-        (by omega : h-1 ≤ h-1+1)
+    have paid : drop T Y x (v-T) ≤ width h := by
+      rw [drop_eval _ _ left]
+      unfold Y E at *
       omega
-    have le := Nat.sub_le_sub_right u T
-    have allowed := s.phase ok j
-    have early := s.early (h-1) (by omega) le finish small seg allowed phase
-    have bound := cap s.checked s.mem s.base s.idx (by omega : 16 ≤ h-1)
-      s.fit s.price s.cheap le finish seg allowed phase init' early
-    rw [drop_eval _ _ right,Nat.sub_add_cancel (by omega : 1 ≤ h)] at bound
+    have bound := s.estimate h s.order (Nat.sub_le_sub_right u T) finish small paid seg (s.phase ok j) phase
+    rw [drop_eval _ _ right] at bound
     rw [Nat.succ_mul j (r.b^h)]
     refine ⟨by omega,?_⟩
     intro eq
@@ -65,12 +63,12 @@ theorem cell (hj : j < r.b) (start : j*r.b^(h-1) ≤ lo)
 theorem grid (hj : j ≤ r.b) (order : lo ≤ hi) (stop : hi ≤ j*r.b^(h-1))
     (path : BeforeTop r.b A (r.b^(h+1)) lo hi x)
     (ok : Group r i p) (tag : PortionPhase r.b A lo hi x p)
-    (init : x lo+9*r.b ≤ r.b^(h-1)) :
-    x hi < j*r.b^h+r.b^(h-1) ∧
+    (init : x lo+9*r.b ≤ r.b^(h-1)) (entryBound : x lo ≤ width h) :
+    x hi < j*r.b^h+r.b^h ∧
     (1 ≤ j → hi=j*r.b^(h-1) → x hi ≤ j*r.b^h+(r.b-1)*h+A.toNat) := by
   have hb := s.base
   have room := s.space
-  have width := Nat.pow_le_pow_right (by omega : 0 < r.b) (Nat.sub_le h 1)
+  have len := Nat.pow_le_pow_right (by omega : 0 < r.b) (Nat.sub_le h 1)
   induction j generalizing hi with
   | zero =>
     rw [Nat.zero_mul] at stop
@@ -99,10 +97,21 @@ theorem grid (hj : j ≤ r.b) (order : lo ≤ hi) (stop : hi ≤ j*r.b^(h-1))
       have eq : t=j*r.b^(h-1) := Nat.max_eq_right (by omega)
       have := (prev t left right (Nat.le_of_eq eq)).2 pos eq
       omega
+    have inBudget : x t ≤ j*r.b^h+width h := by
+      by_cases new : j*r.b^(h-1) ≤ lo
+      · rw [show t=lo from Nat.max_eq_left new];omega
+      have pos : 1 ≤ j := by
+        by_cases zero : j=0
+        · rw [zero,Nat.zero_mul] at new;omega
+        omega
+      have eq : t=j*r.b^(h-1) := Nat.max_eq_right (by omega)
+      have := (prev t left right (Nat.le_of_eq eq)).2 pos eq
+      have := s.carry h (by have := s.depth;omega)
+      have := Nat.mul_le_mul_left (r.b-1) (by omega : h≤h+1)
+      omega
     have bound := s.cell (by omega : j < r.b) start right stop
       ⟨path.portion.restrict left (Nat.le_refl _),fun _ l u => path.below _ (Nat.le_trans left l) u⟩
-      ok (tag.restrict left (Nat.le_refl _)) atStart
-    have power := Nat.pow_le_pow_right (by omega : 0 < r.b) (by omega : (h-1-2)/2 ≤ h-1)
-    exact ⟨Nat.lt_of_lt_of_le bound.1 (Nat.add_le_add_left power _),fun _ => bound.2⟩
+      ok (tag.restrict left (Nat.le_refl _)) atStart inBudget
+    exact ⟨bound.1,fun _ => bound.2⟩
 
 end Classification.General.PreFloor.Stage

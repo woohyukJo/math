@@ -23,8 +23,8 @@ structure Cap (b g : Nat) (d : Int) (allow : Int → Prop) (L k : Nat) : Prop wh
 
 variable {b g L k t : Nat} {d p : Int} {allow : Int → Prop} {x : Nat → Nat}
 
-theorem caps (hb : 128 ≤ b) (span : 5*((g:Int)-d) ≤ 3*(b:Int))
-    (price : g+1 ≤ b) (rot : ∀ j, 8 ≤ j → Rotates (b^j) allow)
+theorem caps {R₀ : Nat} (hb : 128 ≤ b) (span : 5*((g:Int)-d) ≤ 3*(b:Int))
+    (price : g+1 ≤ b) (rot : ∀ j, R₀ ≤ j → Rotates (b^j) allow)
     (peak : LinearPeak b d L allow) (fast : ∀ c, Realizes b c 1 allow → ↑g ≤ c) :
     ∃ N, ∀ k ≥ N, Cap b g d allow L k := by
   have fit : cut g d < b := by unfold cut; omega
@@ -33,7 +33,7 @@ theorem caps (hb : 128 ≤ b) (span : 5*((g:Int)-d) ≤ 3*(b:Int))
     (by omega : (g:Int) ≤ ↑b) (Int.le_refl _) peak fast
   obtain ⟨I,test⟩ := PreObserve.eventual hb (by unfold cut; omega : 0 < cut g d)
     (by omega) (by unfold width; omega : width b ≤ b) (by unfold cut width; omega) rot bound
-  refine ⟨I+8+2*(L*b)+2*(L*(b*3+1)),?_⟩
+  refine ⟨I+R₀+8+2*(L*b)+2*(L*(b*3+1)),?_⟩
   intro k hk
   refine ⟨hb,price,fit,rot k (by omega),peak,?_,test k (by omega)⟩
   have large := Nat.mul_le_mul_right k (by omega : 2*(L*b) ≤ k)

@@ -174,3 +174,18 @@ estimates give either the second set of zero leads or a
 [single-valued table](../../lean/Classification/General/PreNext.lean).
 The alternatives alone do not yet exclude a simultaneous pair
 of single-valued tables.
+
+## From two tables to a fast passage
+
+[The transfer](../../lean/Classification/General/RadixTransfer.lean)
+works with an arbitrary threshold for nonnegative continuation
+from clocks 0, 1 and 2. A hit on the first list and the affine
+family of [FixedFastTransfer](FixedFastTransfer.md) imply fast
+passage. The second table gives an eventual merger of ordinary
+small inputs under its signed lower estimate. Thus the
+[two-list argument](../../lean/Classification/General/RadixTwoLists.lean)
+reduces the zero-lead obligation to local estimates.
+
+[Tracking at variable order](LeanVariableMesh.md) gives the signed
+lower estimate from the two cell bounds and the first list's hit.
+It also replaces the old base-by-base row scan.

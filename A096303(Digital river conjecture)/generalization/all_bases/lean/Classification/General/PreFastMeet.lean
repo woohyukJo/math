@@ -68,18 +68,27 @@ theorem merges (table : PreNext.Table r i (g+1) T W M P) (large : M ≤ k+1)
       (tag.restrict (Nat.le_refl _) time) smally)
     (phase _ (Nat.zero_le _) time) (tag _ (Nat.zero_le _) time)
 
-theorem ordinary (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
+theorem ordinary_from {R₀ : Nat} (hr : PreTag.Tower r R₀) (hb : 128 ≤ r.b)
     (span : 5*((g:Int)-d) ≤ 3*(r.b:Int)) (price : g+1 ≤ r.b)
     (peak : LinearPeak r.b d L (Group r i))
     (fast : ∀ c, Realizes r.b c 1 (Group r i) → ↑g ≤ c)
     (table : PreNext.Table r i (g+1) T W M P)
     (lower : ∃ N, ∀ n ≥ N, PreFourth.Lower r.b (g+1) (Group r i) n) :
     ∃ N, ∀ k ≥ N, Merges r.b (g+1) (Group r i) k := by
-  obtain ⟨I,upper⟩ := caps hb span price (fun _ hi => rotates_group hr hi i) peak fast
+  obtain ⟨I,upper⟩ := caps hb span price (fun _ hi => hr.rotates hi i) peak fast
   obtain ⟨J,below⟩ := lower
   refine ⟨I+J+M+1,?_⟩
   intro k large
   obtain ⟨s,rfl⟩ := Nat.exists_eq_add_of_le' (by omega : 1 ≤ k)
   exact merges table (by omega) (upper s (by omega)) (below (s+2) (by omega))
+
+theorem ordinary (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
+    (span : 5*((g:Int)-d) ≤ 3*(r.b:Int)) (price : g+1 ≤ r.b)
+    (peak : LinearPeak r.b d L (Group r i))
+    (fast : ∀ c, Realizes r.b c 1 (Group r i) → ↑g ≤ c)
+    (table : PreNext.Table r i (g+1) T W M P)
+    (lower : ∃ N, ∀ n ≥ N, PreFourth.Lower r.b (g+1) (Group r i) n) :
+    ∃ N, ∀ k ≥ N, Merges r.b (g+1) (Group r i) k :=
+  ordinary_from (PreTag.checked hr) hb span price peak fast table lower
 
 end Classification.General.PreFast

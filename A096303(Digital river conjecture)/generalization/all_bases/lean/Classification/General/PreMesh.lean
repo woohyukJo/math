@@ -18,31 +18,32 @@ theorem Ready.stage (src : Ready r D)
     (checked : PeakBatch.parts.all PeakBatch.Part.test = true)
     (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b) (idx : i < r.groups)
     (price : g ≤ PreTail.low r+2) (hh : 17 ≤ h) :
-    PreFloor.Stage r D i (cells r D) h g := by
+    PreFloor.Stage r (PreFloor.whole r) i 17 h g := by
   have hr := row_mem mem
   have first := src.early hr i price
   obtain ⟨_,_,_,fit,_⟩ := src
   have upper := PreTail.low_bound (by omega : 3 ≤ r.b)
-  exact ⟨checked,mem,hb,idx,hh,fit,by omega,cheap r D price,first⟩
+  exact ⟨PreFloor.from_checked checked mem hb idx fit (by omega) (cheap r D price) first,hh⟩
 
-theorem Ready.launch (src : Ready r D)
-    (stage : PreFloor.Stage r D i (cells r D) 24 g)
-    (event : PreFloor.Hit r i 24 g p lo hi x) : Words r.b g (Group r i) := by
+theorem Ready.launch (src : Ready r D) (hr : r ∈ Obstruction.rows)
+    (stage : PreFloor.Stage r (PreFloor.whole r) i 17 24 g)
+    (event : PreFloor.Hit r (PreFloor.whole r) i 24 g p lo hi x) : Words r.b g (Group r i) := by
   intro y ok
-  have hr := row_mem stage.mem
   obtain ⟨l,low,small,matchTag⟩ := src.rotate hr event.ok ok
   obtain ⟨u,v,f,order,after,stop,init,run,_,phase,under,hit⟩ :=
     stage.suffix event low (by omega)
+  unfold Word
+  rw [mesh_fixed (Obstruction.row_radix hr).2.1]
   exact ⟨l,u,v,f,low,small,order,after,stop,init,run,retag phase matchTag,under,hit⟩
 
 theorem Ready.project (src : Ready r D)
     (checked : PeakBatch.parts.all PeakBatch.Part.test = true)
     (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b) (idx : i < r.groups)
     (price : g ≤ PreTail.low r+2) (hh : 24 ≤ h)
-    (event : PreFloor.Hit r i h g p lo hi x) : Words r.b g (Group r i) := by
+    (event : PreFloor.Hit r (PreFloor.whole r) i h g p lo hi x) : Words r.b g (Group r i) := by
   have stage := src.stage checked mem hb idx price (by omega : 17 ≤ h)
   obtain ⟨_,_,_,short,_,_⟩ := stage.down (by decide : 17 ≤ 24) hh event
-  exact src.launch (src.stage checked mem hb idx price (by decide)) short
+  exact src.launch (row_mem mem) (src.stage checked mem hb idx price (by decide)) short
 
 theorem fits {b : Nat} (hb : 2 ≤ b) (L : Nat) :
     ∃ H, ∀ k ≥ H, PreTerminal.entry b L k+9*b ≤ b^(k-1) := by
@@ -72,7 +73,7 @@ theorem of_hit (verified : Verified largeJobs)
   have small := space k (by unfold k;omega)
   exact (ready verified mem hb).project (h:=k) (lo:=lo) (hi:=hi) (x:=x) (p:=p)
     checked mem hb idx price (by unfold k;omega)
-    ⟨mark.ord,by omega,path,allowed,tag,by omega,mark.below,by omega⟩
+    ⟨mark.ord,by omega,path,allowed,tag,by omega,by unfold PreFloor.whole;omega,mark.below,by omega⟩
 
 theorem from_failure (verified : Verified largeJobs)
     (checked : PeakBatch.parts.all PeakBatch.Part.test = true)

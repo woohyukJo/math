@@ -35,3 +35,9 @@
 ## 두 계수의 말단 표
 
 [PreTag.Tower](../Classification/General/PreTower.lean)로 회전이 안정되는 높이를 매개변수화했다. 기존의 8은 작은 표에서만 사용한다. [첫 표](../Classification/General/RadixMarks.lean)의 `first_tables`와 [다음 표](../Classification/General/RadixTower.lean)의 `two_lists`는 임의의 주기에 대해 각각 영 선행 조건 또는 위상별 단일 기록을 준다. 첫 표에서는 한 단계 지연이 여전히 필요하며, 높은 입력의 비음성은 해당 계수의 조기 도달 또는 두 자리 추적 증인에서 [도출](../Classification/General/RadixProtect.lean)한다. 두 표가 동시에 단일 기록인 경우의 배제는 별도다.
+
+## 가변 자릿수 추적
+
+[가변 자릿수](../../notes/rivers/LeanVariableMesh.md)는 $n=\max(24,1+⌈\log_2 b⌉)$다. 기존 129개의 길이 $b$짜리 추적 상계 계산을 처음 10단계와 마지막 18단계의 공통 수열로 바꾸고, $n>24$는 지수 부등식으로 닫았다. [RadixHalf](../Classification/General/RadixHalf.lean)는 묶음 크기 $u$에 대해 $2u+2≤b$를 증명한다. [RadixProject](../Classification/General/RadixProject.lean)는 한 개의 안정 기록과 `CellBound`에서 모든 시작 위상에 필요한 짧은 단어를 만든다. `PreFloor.Supply`는 시작 높이 상계를 매개변수로 받으며, 현재 2차식이면 된다.
+
+[RadixTransfer](../Classification/General/RadixTransfer.lean)는 두 표가 함께 주어졌을 때 아핀 입력족을 실제 빠른 진입으로 바꾼다. [RadixTwoLists](../Classification/General/RadixTwoLists.lean)에서 `LocalLine`의 가정이 남아 있다. 기존 표의 유한 검사는 이 논증과 별개다.

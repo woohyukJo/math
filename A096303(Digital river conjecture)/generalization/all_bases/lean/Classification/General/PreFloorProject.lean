@@ -22,20 +22,20 @@ structure Projected (b h j : Nat) (A : Int) (lo hi : Nat) (x : Nat → Nat) (p :
   below : ∀ t, s-j*b^(h-1) ≤ t → t < hi-j*b^(h-1) →
     drop (j*b^(h-1)) (j*b^h) x t < (b-j)*b^h
 
-variable {r : Obstruction.Row} {D : Requests.Data} {i q h j lo hi : Nat}
+variable {r : Obstruction.Row} {width : Nat → Nat} {i q h j lo hi : Nat}
   {A p : Int} {x : Nat → Nat}
 
 namespace Stage
-variable (S : Stage r D i q h A)
+variable (S : Stage r width i q h A)
 include S
 
 theorem late (order : lo ≤ hi) (path : BeforeTop r.b A (r.b^(h+1)) lo hi x)
     (ok : Group r i p) (tag : PortionPhase r.b A lo hi x p)
-    (init : x lo+9*r.b ≤ r.b^(h-1)) (hit : r.b^(h+1) ≤ x hi) :
+    (init : x lo+9*r.b ≤ r.b^(h-1)) (entryBound : x lo ≤ width h) (hit : r.b^(h+1) ≤ x hi) :
     (r.b-1)*r.b^(h-1) < hi := by
   apply Nat.lt_of_not_ge
   intro early
-  have le := (S.grid (Nat.sub_le r.b 1) order early path ok tag init).1
+  have le := (S.grid (Nat.sub_le r.b 1) order early path ok tag init entryBound).1
   have size := Nat.pow_le_pow_right (by have := S.hb; omega : 0 < r.b) (Nat.sub_le h 1)
   have full : (r.b-1)*r.b^h+r.b^h=r.b^(h+1) := Projection.width S.hb h
   omega
@@ -43,14 +43,14 @@ theorem late (order : lo ≤ hi) (path : BeforeTop r.b A (r.b^(h+1)) lo hi x)
 theorem project (pos : 1 ≤ j) (hj : j < r.b) (order : lo ≤ hi) (stop : hi ≤ r.b^h)
     (path : BeforeTop r.b A (r.b^(h+1)) lo hi x)
     (ok : Group r i p) (tag : PortionPhase r.b A lo hi x p)
-    (init : x lo+9*r.b ≤ r.b^(h-1)) (hit : r.b^(h+1) ≤ x hi) :
+    (init : x lo+9*r.b ≤ r.b^(h-1)) (entryBound : x lo ≤ width h) (hit : r.b^(h+1) ≤ x hi) :
     ∃ s, Projected r.b h j A lo hi x p s := by
   let T := j*r.b^(h-1)
   let Y := j*r.b^h
   let E := (r.b-1)*h+A.toNat
   have depth := S.depth
   have hb := S.hb
-  have late := S.late order path ok tag init hit
+  have late := S.late order path ok tag init entryBound hit
   have past : T < hi :=
     Nat.lt_of_le_of_lt (Nat.mul_le_mul_right _ (by omega : j ≤ r.b-1)) late
   let l := max lo T
@@ -66,7 +66,7 @@ theorem project (pos : 1 ≤ j) (hj : j < r.b) (order : lo ≤ hi) (stop : hi �
         ⟨path.portion.restrict (Nat.le_refl _) (Nat.le_of_lt past),
           fun t lt ut => path.below t lt (Nat.lt_trans ut past)⟩
       have bound := (S.grid (Nat.le_of_lt hj) first (Nat.le_refl _) piece ok
-        (tag.restrict (Nat.le_refl _) (Nat.le_of_lt past)) init).2 pos rfl
+        (tag.restrict (Nat.le_refl _) (Nat.le_of_lt past)) init entryBound).2 pos rfl
       unfold Y E
       omega
     rw [show l=lo from Nat.max_eq_left (by omega)]

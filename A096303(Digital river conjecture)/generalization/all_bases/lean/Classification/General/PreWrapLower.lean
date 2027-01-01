@@ -12,7 +12,7 @@ def Uniform (b k g : Nat) (allow : Int → Prop) :=
   ∀ r : Nat, 1≤r → r≤b → March.Track b k (g+r) allow
 
 theorem uniform (price : PreTrack.Price b g (g+1))
-    (words : PreMesh.Words b g allow) (rot : Rotates (b^23) allow) :
+    (words : PreMesh.Words b g allow) (rot : Rotates (b^(meshExtra b+23)) allow) :
     ∃ K, ∀ k≥K, Uniform b k g allow := by
   have all (j : Nat) : ∃ K, ∀ k≥K, ∀ r≤j, 1≤r → r≤b → March.Track b k (g+r) allow := by
     induction j with
@@ -21,7 +21,7 @@ theorem uniform (price : PreTrack.Price b g (g+1))
       obtain ⟨N,prior⟩ := ih
       by_cases ok : j+1≤b
       · have raised : PreTrack.Price b g (g+(j+1)) :=
-          ⟨price.base,price.top,price.low,price.high,by omega,by omega⟩
+          ⟨price.base,price.low,price.high,by omega,by omega⟩
         obtain ⟨M,next⟩ := March.tracking raised words rot
         refine ⟨N+M,?_⟩
         intro k hk r hr l u

@@ -25,7 +25,7 @@ theorem ready {r : Obstruction.Row} {P : PreTerminal.Mark → Prop}
     (span : 25*((g:Int)-A)≤14*(r.b:Int)) :
     ∃ H, ∀ h≥H, Ready r.b h g K A (Group r i) := by
   have := price.base
-  obtain ⟨J,low⟩ := uniform price words (rotates_group hr (by decide) i)
+  obtain ⟨J,low⟩ := uniform price words (rotates_group hr (by omega) i)
   obtain ⟨B,limit⟩ := affine_pow price.hb (cost r.b K) 0
   obtain ⟨C,room⟩ := Physical.Pre.Outer.costs price.base
   obtain ⟨E,stay⟩ := PreUnitLift.retention price.hb 0 (by omega : 0<20*r.b)

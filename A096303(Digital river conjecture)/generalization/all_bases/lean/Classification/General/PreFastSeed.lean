@@ -9,18 +9,19 @@ open Matched
 
 variable {r : Obstruction.Row} {D : Requests.Data} {g i N L U : Nat} {P : Mark → Prop}
 
-theorem seed (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
+theorem seed {R₀ : Nat} (hr : PreTag.Tower r R₀) (hb : 128 ≤ r.b)
     (data : Physical.Pre.FastRecords r D i g L U N P)
     (live : Live r.b g (Group r i)) :
     ∃ j, j%r.groups=i ∧ Available r.b g N P ↑(2^j*r.x:Nat) := by
   obtain ⟨c,pc,other⟩ := data.other
-  obtain ⟨j,hj,tag⟩ := data.fixed.orbit hr pc
+  obtain ⟨j,hj,tag⟩ := data.fixed.orbit_at hr pc
   let p : Int := ↑(2^j*r.x:Nat)
   have good : Group r i p := ⟨j,hj,rfl⟩
   have same : stamp r.b g c=p%↑(r.b-1) := by
     rw [tag,PreTag.label,Int.ofNat_emod]
   obtain ⟨M,place⟩ := places hb (data.fixed.kind pc) other g (N+3)
-  refine ⟨j,hj,M+WideTrack.buffer r.b,?_⟩
+  obtain ⟨B,live⟩ := live
+  refine ⟨j,hj,M+WideTrack.buffer r.b+B,?_⟩
   intro h large
   obtain ⟨k,hk,l,v,left,right,low,high,out⟩ := place h (by omega)
   obtain ⟨y,py,u,s,f,clock,state,path,event⟩ := (data.fixed.turn k (by omega)).next c pc
@@ -56,7 +57,7 @@ theorem seed (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
     simp only [Chart.phase]
     omega
   have := pow_grows base h
-  obtain ⟨x,init,run⟩ := live right good (by omega : WideTrack.buffer r.b ≤ v) norm
+  obtain ⟨x,init,run⟩ := live right good (by omega : B ≤ v) norm
   have sub : u ≤ T r.b k+l := by omega
   have span : T r.b k+l ≤ s := by omega
   have stop : s ≤ r.b^(k+1) := by rw [Nat.pow_succ']; omega

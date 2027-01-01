@@ -1,6 +1,6 @@
 import Classification.General.PreFourth
 import Classification.General.PreMeshWord
-import Classification.General.PreTrackRow
+import Classification.General.PreTrackBand
 
 /-! Explicit radii for the short-word tracking argument. An excess
 over a rounded pivot costs at least half a digit. Applying the
@@ -15,7 +15,6 @@ def gap (b a g : Nat) := b^2+(a-g-1)
 
 structure Price (b g a : Nat) : Prop where
   base : 128 ≤ b
-  top : b ≤ 256
   low : 6 ≤ g
   high : 2*g ≤ b+3
   raise : g+1 ≤ a

@@ -22,7 +22,7 @@ structure Track (b k a : Nat) (allow : Int → Prop) : Prop where
     ↑(b^(k+1):Nat)-f (b^k) ≤ ↑(fee b)
 
 theorem tracking (price : PreTrack.Price b g a) (words : PreMesh.Words b g allow)
-    (rot : Rotates (b^23) allow) :
+    (rot : Rotates (b^(meshExtra b+23)) allow) :
     ∃ K, ∀ k≥K, Track b k a allow := by
   refine ⟨2*fee b+2*b+26,?_⟩
   intro k hk

@@ -1,4 +1,5 @@
 import Classification.General.PreFastFamily
+import Classification.General.PreTowerBack
 import Classification.General.PreSecond
 
 /-! Final assembly of FixedFastTransfer §4. The sole program
@@ -10,13 +11,13 @@ open PreTerminal (Mark)
 
 variable {r : Obstruction.Row} {D : Requests.Data} {g i N L U : Nat} {P : Mark → Prop}
 
-theorem ready (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
+theorem ready_from {R₀ : Nat} (hr : PreTag.Tower r R₀) (hb : 128 ≤ r.b)
     (data : FastRecords r D i g L U N P)
     (alive : Live r.b g (Group r i)) (law : Families r.b g (Group r i)) :
     Ready r.b g N P (Group r i) := by
   obtain ⟨M,all⟩ := all_sources hr hb data alive law
   obtain ⟨H,family⟩ := law
-  refine ⟨M+H+N+8,?_⟩
+  refine ⟨M+H+N+8+R₀,?_⟩
   intro π x ok path big
   obtain ⟨A,size,eq,map⟩ := family (x 1) (by omega) π ok
   have dv : r.b-1 ∣ A+x 1 := by
@@ -33,12 +34,17 @@ theorem ready (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
   obtain ⟨k,key⟩ := dv
   have large : 4*x 1 ≤ k := Nat.le_of_mul_le_mul_left
     (by omega : (r.b-1)*(4*x 1) ≤ (r.b-1)*k) (by omega)
-  obtain ⟨p,allowed,tag⟩ := rotate_back hr ok
-    (Obstruction.groups_dvd_width hr (by omega : 8 ≤ k))
+  obtain ⟨p,allowed,tag⟩ := hr.retreat ok
+    (hr.divides (by omega : R₀ ≤ k))
   obtain ⟨lo,y,source,attached⟩ := all k (by omega) p allowed
   exact feedback data (by omega : N ≤ k) ok path
     (Nat.le_trans (by omega : x 1 ≤ k) (entry _ _ _ (by omega)))
     (map k (x 1) (Nat.le_refl _) (by omega) key.symm) allowed tag source attached
+
+theorem ready (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
+    (data : FastRecords r D i g L U N P)
+    (alive : Live r.b g (Group r i)) (law : Families r.b g (Group r i)) :
+    Ready r.b g N P (Group r i) := ready_from (PreTag.checked hr) hb data alive law
 
 /-- Remaining geometric input. The programs supply a single affine
 family at each large scale and prescribed terminal parameter. -/

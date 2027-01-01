@@ -644,6 +644,15 @@ import Classification.General.PreTower
 import Classification.General.RadixTower
 import Classification.General.RadixProtect
 import Classification.General.RadixMarks
+import Classification.General.PreTowerBack
+import Classification.General.PreMeshDepth
+import Classification.General.PreTrackBand
+import Classification.General.RadixTransfer
+import Classification.General.RadixTwoLists
+import Classification.General.RadixHalf
+import Classification.General.RadixLap
+import Classification.General.RadixProject
+import Classification.General.RadixShift
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3282,3 +3291,56 @@ import Classification.General.RadixMarks
 #print axioms Classification.General.Radix.protect_of_tracking
 #print axioms Classification.General.Radix.Marks.hit
 #print axioms Classification.General.Radix.first_tables
+#print axioms Classification.General.PreFast.ready_of_live
+#print axioms Classification.General.PreFast.recurring_from
+#print axioms Classification.General.PreFast.ordinary_from
+#print axioms Classification.General.PreFast.ready_from
+#print axioms Classification.General.PreTag.Tower.group_period
+#print axioms Classification.General.PreTag.Tower.retreat
+#print axioms Classification.General.PreTrack.Price.extent
+#print axioms Classification.General.PreTrack.bounded_of_step_le
+#print axioms Classification.General.PreFloor.from_checked
+#print axioms Classification.General.PreFloor.Stage.depth
+#print axioms Classification.General.mesh_big
+#print axioms Classification.General.mesh_long
+#print axioms Classification.General.mesh_small
+#print axioms Classification.General.mesh_fixed
+#print axioms Classification.General.PreTrack.scaled
+#print axioms Classification.General.PreTrack.front_step
+#print axioms Classification.General.PreTrack.back_step
+#print axioms Classification.General.PreTrack.middle_step
+#print axioms Classification.General.PreTrack.level_step
+#print axioms Classification.General.PreTrack.bar24_bounds
+#print axioms Classification.General.PreTrack.bar24_next
+#print axioms Classification.General.PreTrack.row_edge
+#print axioms Classification.General.PreTrack.slack_step
+#print axioms Classification.General.PreTrack.slack_cap
+#print axioms Classification.General.PreTrack.long_bounds
+#print axioms Classification.General.PreTrack.long_next
+#print axioms Classification.General.Radix.SafeFrom.protect
+#print axioms Classification.General.Radix.safe_of_early
+#print axioms Classification.General.Radix.safe_of_tracking
+#print axioms Classification.General.Radix.hit_of_table
+#print axioms Classification.General.Radix.SafeFrom.live
+#print axioms Classification.General.Radix.Marks.records
+#print axioms Classification.General.Radix.Marks.fast
+#print axioms Classification.General.Radix.table_merges
+#print axioms Classification.General.Radix.LocalLine.leads
+#print axioms Classification.General.Radix.LocalLine.suffix
+#print axioms Classification.General.Radix.Price.Estimates.facts
+#print axioms Classification.General.Radix.Orbit.even_parts
+#print axioms Classification.General.Radix.Orbit.half_odd
+#print axioms Classification.General.Radix.Orbit.no_opposite
+#print axioms Classification.General.Radix.Orbit.half_period
+#print axioms Classification.General.Radix.Orbit.half
+#print axioms Classification.General.Radix.Orbit.meshLarge
+#print axioms Classification.General.Radix.Orbit.meshRotate
+#print axioms Classification.General.Radix.Orbit.last_cells
+#print axioms Classification.General.Radix.CellBound.supply
+#print axioms Classification.General.Radix.CellBound.words
+#print axioms Classification.General.Radix.track
+#print axioms Classification.General.Radix.Forward.time_cost
+#print axioms Classification.General.Radix.Forward.before
+#print axioms Classification.General.Radix.Forward.phase
+#print axioms Classification.General.Radix.Forward.step
+#print axioms Classification.General.Radix.Forward.after

@@ -34,12 +34,12 @@ theorem setups {r : Obstruction.Row} {D : Requests.Data} {P Q : PreTerminal.Mark
   have hb := price.base
   have hi := price.high
   have st := records.stage N (Nat.le_refl _)
-  obtain ⟨J,uniform'⟩ := uniform price words (rotates_group hr (by decide) i)
+  obtain ⟨J,uniform'⟩ := uniform price words (rotates_group hr (by omega) i)
   obtain ⟨H,_,stable⟩ := PreTerminal.stabilize records.stage
   obtain ⟨C,keep⟩ := PreUnitLift.retention price.hb 0 (by decide : 0<4)
   obtain ⟨B,big⟩ := affine_pow price.hb (100*r.b) 0
   have bound : Grid.Base r.b g (Group r i) :=
-    ⟨hb,price.top,by omega,fun _ l => rotates_group hr l _,⟨D.floorMin,L,span,st.peak⟩,first.2⟩
+    ⟨hb,(Obstruction.row_radix hr).2.1,by omega,fun _ l => rotates_group hr l _,⟨D.floorMin,L,span,st.peak⟩,first.2⟩
   obtain ⟨E,grid⟩ := bound.all
   refine ⟨J+H+N+M+B+C+E+8,?_⟩
   intro h large

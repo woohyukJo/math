@@ -34,14 +34,14 @@ variable {b m A V I D : Nat}
 def Recurs (b m I D : Nat) :=
   8 ≤ I ∧ ∀ j ≥ I, ∃ k, j ≤ k ∧ k ≤ j+D ∧ b^k%m=b^I%m
 
-theorem recurring (b : Nat) (pos : 0 < m) : ∃ I D, Recurs b m I D := by
-  obtain ⟨u,v,lt,_,eq⟩ := bounded_collision m (fun j => b^(8+j)%m)
+theorem recurring_from (b R₀ : Nat) (pos : 0 < m) : ∃ I≥R₀, ∃ D, Recurs b m I D := by
+  obtain ⟨u,v,lt,_,eq⟩ := bounded_collision m (fun j => b^(R₀+8+j)%m)
     (fun _ _ => Nat.mod_lt _ pos)
-  let I := 8+u
+  let I := R₀+8+u
   let D := v-u
   have order : 0 < D := by unfold D; omega
   have base : b^(I+D)%m=b^I%m := by
-    rw [show I+D=8+v by unfold I D; omega]
+    rw [show I+D=R₀+8+v by unfold I D; omega]
     exact eq.symm
   have all (n : Nat) : b^(I+n*D)%m=b^I%m := by
     induction n with
@@ -49,13 +49,17 @@ theorem recurring (b : Nat) (pos : 0 < m) : ∃ I D, Recurs b m I D := by
     | succ n ih =>
       rw [Nat.succ_mul,show I+(n*D+D)=I+n*D+D by omega,Nat.pow_add _ _ D,
         ← Nat.mod_mul_mod,ih,Nat.mod_mul_mod,← Nat.pow_add,base]
-  refine ⟨I,D,by unfold I; omega,?_⟩
+  refine ⟨I,by unfold I; omega,D,by unfold I; omega,?_⟩
   intro j large
   let n := (j-I)/D
   have x : n*D ≤ j-I := Nat.div_mul_le_self _ _
   have y : j-I < (n+1)*D := (Nat.div_lt_iff_lt_mul order).mp (Nat.lt_succ_self _)
   rw [Nat.succ_mul] at y
   exact ⟨_,by rw [Nat.succ_mul n]; omega,by rw [Nat.succ_mul n]; omega,all (n+1)⟩
+
+theorem recurring (b : Nat) (pos : 0 < m) : ∃ I D, Recurs b m I D := by
+  obtain ⟨I,_,D,rot⟩ := recurring_from b 0 pos
+  exact ⟨I,D,rot⟩
 
 theorem Recurs.choose (recurs : Recurs b m I D) (hb : 2 ≤ b)
     (low : I ≤ V) (large : (b-1)*(D+1) ≤ V) (size : (b-1)*(4*V) ≤ A) :

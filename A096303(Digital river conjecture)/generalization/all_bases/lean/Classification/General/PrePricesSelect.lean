@@ -77,7 +77,7 @@ theorem windows (mem : (s,D) ∈ Requests.records) (hb : 128≤s.b)
   have := (room mem hb).1
   have high := price_bound mem hb top
   have price : PreTrack.Price s.b (fastAt s D i) (fastAt s D i+1) :=
-    ⟨hb,(Obstruction.row_radix hr).2.1,by omega,by omega,by omega,by omega⟩
+    ⟨hb,by omega,by omega,by omega,by omega⟩
   obtain ⟨R,x,a⟩ := lookup mem hb
   exact a.select hr hb (by omega) price P first table words
     (inner i hi fail first top L U N F P T W B Y table merge words M R x a)

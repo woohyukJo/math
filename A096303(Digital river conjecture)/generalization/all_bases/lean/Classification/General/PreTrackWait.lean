@@ -2,11 +2,11 @@ import Classification.General.PreTrackPivot
 
 /-! A wait may change its level. Every such change advances the
 absolute clock and the new watched level is no smaller. The only
-way to wait at the final target is to approach it at order 24. -/
+way to wait at the final target is to approach it at the chosen order. -/
 namespace Classification.General.PreTrack
 
 def Arrival (b n m C d : Nat) (x : Nat → Int) :=
-  C ≤ b^n ∧ (C=b^n → d=23) ∧ MatchedAt b m C d x
+  C ≤ b^n ∧ (C=b^n → d=(meshExtra b+23)) ∧ MatchedAt b m C d x
 
 variable {b g a n m C d t i j : Nat} {p : Int} {x : Nat → Int}
 
@@ -55,16 +55,16 @@ theorem wait (watch : Waiting b n t C d x) :
 /-- A hit or a close approach in the last short cell starts a
 wait at its right boundary. -/
 theorem approach (w : MatchedAt b m C d x) (pos : 1 ≤ j)
-    (time : t ≤ j*b^23) (late : (j-1)*b^23 ≤ t) (stop : C+j*b^23 ≤ b^n)
-    (high : ↑(j*b^24:Nat) ≤ offset b C x t+↑(gap b a g)) :
+    (time : t ≤ j*b^(meshExtra b+23)) (late : (j-1)*b^(meshExtra b+23) ≤ t) (stop : C+j*b^(meshExtra b+23) ≤ b^n)
+    (high : ↑(j*b^(meshExtra b+24):Nat) ≤ offset b C x t+↑(gap b a g)) :
     ∃ Y k, C < Y ∧ Arrival b n m Y k x := by
   have base := run.price.hb
   have width := run.price.width
-  have len := Nat.mul_pos (by omega : 0 < j) (Nat.pow_pos (n:=23) (by omega : 0 < b))
-  have prev : (j-1)*b^23+b^23=j*b^23 := by rw [← Nat.succ_mul,show (j-1).succ=j by omega]
-  have eq : b*(C+j*b^23)=b*C+j*b^24 := by rw [Nat.mul_add,Nat.mul_left_comm b j,
-    Nat.pow_succ' (n:=23)]
-  have watch : Waiting b n (C+t) (C+j*b^23) 23 x := by
+  have len := Nat.mul_pos (by omega : 0 < j) (Nat.pow_pos (n:=(meshExtra b+23)) (by omega : 0 < b))
+  have prev : (j-1)*b^(meshExtra b+23)+b^(meshExtra b+23)=j*b^(meshExtra b+23) := by rw [← Nat.succ_mul,show (j-1).succ=j by omega]
+  have eq : b*(C+j*b^(meshExtra b+23))=b*C+j*b^(meshExtra b+24) := by rw [Nat.mul_add,Nat.mul_left_comm b j,
+    Nat.pow_succ' (n:=(meshExtra b+23))]
+  have watch : Waiting b n (C+t) (C+j*b^(meshExtra b+23)) (meshExtra b+23) x := by
     refine ⟨by omega,Nat.le_refl _,Nat.dvd_add w.divides (Nat.dvd_mul_left _ _),
       by omega,by omega,stop,fun _ => rfl,?_⟩
     rw [deficit,eq]

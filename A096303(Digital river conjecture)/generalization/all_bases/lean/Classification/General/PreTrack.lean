@@ -11,14 +11,18 @@ variable {b g a i m n : Nat} {x : Nat → Int} {p : Int}
 
 /-- A uniform deficit bound independent of the order and of the
 nonnegative part of the starting height. -/
-theorem bounded (price : Price b g a) (words : PreMesh.Words b g allow)
-    (rotate : Rotates (b^23) allow) (long : 5*reserve b+26 ≤ n)
-    (order : m=n ∨ m=n+1) (ok : allow p) (norm : Chart.Normal b a ⟨0,x 0⟩ p)
+theorem bounded_of_step_le (price : Price b g a) (words : PreMesh.Words b g allow)
+    (rotate : Rotates (b^(meshExtra b+23)) allow) (long : 5*reserve b+26 ≤ n)
+    (order : m=n ∨ m=n+1) (ok : allow p)
+    (norm : ∀ t, t≤b^(n-1) → Chart.Normal b a ⟨t,x t⟩ p)
     (low : -(3:Int)*↑((b-1)*m:Nat) ≤ 2*x 0)
-    (path : PreNext.Run b m a (b^(n-1)) x)
+    (path : ∀ t, t<b^(n-1) → -↑(b^m:Nat)≤x t → PreNext.step b m a t (x t)≤x (t+1))
     (miss : ∀ t < b^(n-1), x t < ↑(b^n:Nat)) :
     (↑(b^n:Nat):Int)-x (b^(n-1)) ≤ ↑(5*reserve b+1:Nat) := by
   have pos : 1 ≤ n := by omega
+  have deep : meshExtra b+25<n := by
+    have := pow_grows price.hb (meshExtra b+25)
+    unfold reserve at long;omega
   have run : Mission b g a (n-1) m p x :=
     ⟨price,by omega,norm,path,by rwa [Nat.sub_add_cancel pos]⟩
   have space : 5*reserve b ≤ b^(n-1+1) := by
@@ -35,8 +39,18 @@ theorem bounded (price : Price b g a) (words : PreMesh.Words b g allow)
   rw [deficit,← Nat.pow_succ',show (n-1).succ=n by omega] at finish
   omega
 
+theorem bounded (price : Price b g a) (words : PreMesh.Words b g allow)
+    (rotate : Rotates (b^(meshExtra b+23)) allow) (long : 5*reserve b+26 ≤ n)
+    (order : m=n ∨ m=n+1) (ok : allow p) (norm : Chart.Normal b a ⟨0,x 0⟩ p)
+    (low : -(3:Int)*↑((b-1)*m:Nat) ≤ 2*x 0)
+    (path : PreNext.Run b m a (b^(n-1)) x)
+    (miss : ∀ t < b^(n-1), x t < ↑(b^n:Nat)) :
+    (↑(b^n:Nat):Int)-x (b^(n-1)) ≤ ↑(5*reserve b+1:Nat) :=
+  bounded_of_step_le price words rotate long order ok (fun t le => path.normal price.hb norm le)
+    low (fun t lt _ => by rw [path t lt];exact Int.le_refl _) miss
+
 theorem result (price : Price b g a) (words : PreMesh.Words b g allow)
-    (rotate : Rotates (b^23) allow) (long : 5*reserve b+26 ≤ n) :
+    (rotate : Rotates (b^(meshExtra b+23)) allow) (long : 5*reserve b+26 ≤ n) :
     PreFourth.Lower b a allow n := by
   intro m p x order ok norm low path miss
   have := bounded price words rotate long order ok norm low path miss
@@ -48,8 +62,8 @@ theorem lower (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
     (words : PreMesh.Words r.b g (Group r i)) :
     ∃ N, ∀ n ≥ N, PreFourth.Lower r.b a (Group r i) n := by
   have price : Price r.b g a :=
-    ⟨hb,(Obstruction.row_radix hr).2.1,base,by omega,fee,cap⟩
-  exact ⟨5*reserve r.b+26,fun n hn => result price words (rotates_group hr (by decide) i) hn⟩
+    ⟨hb,base,by omega,fee,cap⟩
+  exact ⟨5*reserve r.b+26,fun n hn => result price words (rotates_group hr (by omega) i) hn⟩
 
 theorem from_low (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
     (base : 6 ≤ g) (upper : g ≤ PreTail.low r+1) (fee : g+1 ≤ a) (cap : a ≤ g+r.b)

@@ -26,7 +26,7 @@ private theorem debt (div : b^d ∣ C) (space : 0 < C) (stop : C ≤ b^n)
     exact Nat.mul_le_mul_left _ (Nat.le_of_dvd space div)
   have pos : 0 ≤ x t := by unfold deficit at near; omega
   have state : b*C-1-deficit b C x t=(x t).toNat := by unfold deficit; omega
-  have step := run.steps t (by omega)
+  have step := run.steps t (by omega) (by omega)
   rw [PreNext.step,if_pos pos,Chart.positive] at step
   obtain ⟨M,eq⟩ := div
   rw [Nat.mul_comm] at eq

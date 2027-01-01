@@ -50,7 +50,7 @@ theorem early {r : Obstruction.Row} {i : Nat} {P : PreTerminal.Mark → Prop}
     (mesh : PreMesh.Words r.b g (Group r i))
     (table : PreNext.Table r i (g+1) T W M P) :
     ∃ K, ∀ k≥K, Early r.b g (Group r i) k := by
-  obtain ⟨I,track⟩ := tracking price mesh (rotates_group hr (by decide) i)
+  obtain ⟨I,track⟩ := tracking price mesh (rotates_group hr (by omega) i)
   obtain ⟨N,keep⟩ := PreUnitLift.retention price.hb (↑g) (by decide : 0<1)
   exact ⟨I+N+M,fun k hk => from_source (table.stages k (by omega))
     (track k (by omega)) (keep (k+1) (by omega))⟩

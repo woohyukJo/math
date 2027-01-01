@@ -48,12 +48,21 @@ theorem warmUp : 1 ≤ warm b ∧ warm b < b := by
   unfold warm
   omega
 
+theorem extent : 16*((meshExtra b+24)*b) ≤ 3*b^2 ∧
+    16*((b-1)*(meshExtra b+24)) ≤ 3*b^2 := by
+  have bound := Nat.mul_le_mul_right b (mesh_small h.base)
+  rw [Nat.mul_assoc 16,Nat.mul_assoc 3,← Nat.pow_two] at bound
+  have smaller := Nat.mul_le_mul_left (meshExtra b+24) (Nat.sub_le b 1)
+  rw [Nat.mul_comm _ (meshExtra b+24)]
+  omega
+
 /-- Even a full warm-up starting at clock zero cannot push the
 short witness up to the gap threshold. -/
-theorem launch : (b-1)*24+g+warm b*(2*(b-1)+g) < b^2 := by
+theorem launch : (b-1)*(meshExtra b+24)+g+warm b*(2*(b-1)+g) < b^2 := by
   have hb := h.base
   have hi := h.high
   have := h.square
+  have := h.extent
   have l := Nat.mul_le_mul_right (2*(b-1)+g) (by unfold warm; omega : 10*warm b ≤ 3*b)
   have r := Nat.mul_le_mul_left b (by omega : 2*(2*(b-1)+g) ≤ 5*b)
   rw [Nat.mul_assoc 10,Nat.mul_assoc 3] at l
@@ -86,29 +95,32 @@ theorem earlyCost (hq : 24 ≤ q) (ht : t < warm b) (small : v ≤ radius b q) :
   rw [digits_small h.hb t (by omega)]
   omega
 
-theorem fast_entry : (b-1)*24+g+1+30*b ≤ gap b a g := by
+theorem fast_entry : (b-1)*(meshExtra b+24)+g+1+(meshExtra b+30)*b ≤ gap b a g := by
   have := h.high
   have := h.width
   have := h.base
   have := h.square
+  have scale := h.extent
+  rw [Nat.add_mul (meshExtra b) 24] at scale
+  rw [Nat.add_mul]
   omega
 
-/-- Discount the current units digit from the 24-digit clock.
-The remainder of the clock uses at most l−1+22D. -/
-theorem timeCost (span : 2*l+2 ≤ b) (time : t < l*b^23) :
-    digits b t ≤ (b-1)*24 ∧
-    digits b t+1+(b/2+7+(b-1-t%b)) ≤ (b-1)*24+a := by
+/-- Discount the units digit from the mesh clock. -/
+theorem timeCost (span : 2*l+2 ≤ b) (time : t < l*b^(meshExtra b+23)) :
+    digits b t ≤ (b-1)*(meshExtra b+24) ∧
+    digits b t+1+(b/2+7+(b-1-t%b)) ≤ (b-1)*(meshExtra b+24)+a := by
   have hb := h.hb
   have := h.cost
-  have cap : t/b < l*b^22 := by
+  have cap : t/b < l*b^(meshExtra b+22) := by
     apply (Nat.div_lt_iff_lt_mul (by omega : 0 < b)).mpr
     rwa [Nat.mul_assoc,← Nat.pow_succ]
-  have high : t/b/b^22 < l :=
+  have high : t/b/b^(meshExtra b+22) < l :=
     (Nat.div_lt_iff_lt_mul (Nat.pow_pos (by omega : 0 < b))).mpr cap
-  have split := TerminatingLimit.digits_split hb (t/b) 22
-  have small := digits_power_bound hb (Nat.mod_lt (t/b) (Nat.pow_pos (n:=22) (by omega : 0 < b)))
+  have split := TerminatingLimit.digits_split hb (t/b) (meshExtra b+22)
+  have small := digits_power_bound hb (Nat.mod_lt (t/b) (Nat.pow_pos (n:=(meshExtra b+22)) (by omega : 0 < b)))
   have := Nat.mod_lt t (by omega : 0 < b)
-  rw [digits_eq hb,split,digits_small hb (t/b/b^22) (by omega)]
+  rw [digits_eq hb,split,digits_small hb (t/b/b^(meshExtra b+22)) (by omega)]
+  simp only [Nat.mul_add (b-1) (meshExtra b)] at small ⊢
   omega
 
 end Price

@@ -1,3 +1,4 @@
+import Classification.General.PreTowerBack
 import Classification.General.PreFastSeed
 import Classification.General.PreFastRotation
 
@@ -16,7 +17,7 @@ theorem entry (b L k : Nat) (hb : 2 ≤ b) : k ≤ PreTerminal.entry b L k := by
   unfold PreTerminal.entry
   omega
 
-theorem propagate (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
+theorem propagate (hr : PreTag.Tower r I) (hb : 128 ≤ r.b)
     (data : Physical.Pre.FastRecords r D i g L U N P)
     (live : Live r.b g (Group r i)) (law : Families r.b g (Group r i))
     (rot : Recurs r.b r.ell I d) (hj : j%r.groups=i)
@@ -24,10 +25,11 @@ theorem propagate (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
     Available r.b g N P ↑(2^(r.b^I+j)*r.x:Nat) := by
   let π := (↑(2^(r.b^I+j)*r.x:Nat):Int)
   have ok : Group r i π := ⟨r.b^I+j,by rw [← Nat.mod_add_mod,
-    Nat.mod_eq_zero_of_dvd (Obstruction.groups_dvd_width hr rot.1),Nat.zero_add]; exact hj,rfl⟩
+    Nat.mod_eq_zero_of_dvd (hr.divides (Nat.le_refl I)),Nat.zero_add]; exact hj,rfl⟩
   obtain ⟨H,all⟩ := law
   obtain ⟨M,one⟩ := good
-  refine ⟨H+M+N+I+(r.b-1)*(d+1)+WideTrack.buffer r.b,?_⟩
+  obtain ⟨B,live⟩ := live
+  refine ⟨H+M+N+I+(r.b-1)*(d+1)+WideTrack.buffer r.b+B,?_⟩
   intro h hh
   have base : 2 ≤ r.b := by omega
   have high := pow_grows base h
@@ -43,13 +45,13 @@ theorem propagate (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
     rw [show (v:Int)-↑(1:Nat)+↑g-1-2*π=
       ((g:Int)-2-2*π-↑A)+↑((r.b-1)*k:Nat) by omega]
     exact Int.dvd_add first mult
-  obtain ⟨x,start,path⟩ := live (by decide : 1 ≤ 2) ok (by omega : WideTrack.buffer r.b ≤ v) norm
+  obtain ⟨x,start,path⟩ := live (by decide : 1 ≤ 2) ok (by omega : B ≤ v) norm
   obtain ⟨lo,y,source,attached⟩ := one k (by omega)
   have tag : PreTag.roll r.b (r.b^k) ↑(2^j*r.x:Nat)=π%↑(r.b-1) := by
     rw [PreTag.roll_value]
     apply Eq.trans _ (show PreTag.label r (r.b^I+j)=π%↑(r.b-1) by
       rw [PreTag.label,Int.ofNat_emod])
-    exact PreTag.label_eq hr (by rw [← Nat.mod_add_mod,turn,Nat.mod_add_mod])
+    exact PreTag.tower_label hr (by rw [← Nat.mod_add_mod,turn,Nat.mod_add_mod])
   have small := entry r.b L k base
   refine ⟨1,x,⟨Nat.le_refl _,by decide,by omega,by omega,path⟩,?_⟩
   exact feedback data (by omega : N ≤ k) ok path (by omega)
@@ -72,13 +74,13 @@ private theorem uniform {b g i N d : Nat} {P : Mark → Prop}
       exact first j (by omega) hj k (by omega)
     exact ⟨A,fun j l hj => first j (by by_cases eq : j=d; subst j; contradiction; omega) hj⟩
 
-theorem all_sources (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
+theorem all_sources {R₀ : Nat} (hr : PreTag.Tower r R₀) (hb : 128 ≤ r.b)
     (data : Physical.Pre.FastRecords r D i g L U N P)
     (live : Live r.b g (Group r i)) (law : Families r.b g (Group r i)) :
     ∃ M, ∀ k ≥ M, ∀ p, Group r i p → ∃ lo x,
       Source r.b g k p lo x ∧ Attached r.b N P lo x := by
   obtain ⟨u,hu,start⟩ := seed hr hb data live
-  obtain ⟨I,d,rot⟩ := recurring r.b (Obstruction.row_period hr).pos
+  obtain ⟨I,hi,d,rot⟩ := recurring_from r.b R₀ hr.period.pos
   have all (n : Nat) : (n*r.b^I+u)%r.groups=i ∧
       Available r.b g N P ↑(2^(n*r.b^I+u)*r.x:Nat) := by
     induction n with
@@ -86,21 +88,21 @@ theorem all_sources (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
     | succ n ih =>
       rw [Nat.succ_mul,Nat.add_comm (n*r.b^I),Nat.add_assoc]
       exact ⟨by rw [← Nat.mod_add_mod,Nat.mod_eq_zero_of_dvd
-        (Obstruction.groups_dvd_width hr rot.1),Nat.zero_add]; exact ih.1,
-        propagate hr hb data live law rot ih.1 ih.2⟩
+        (hr.divides hi),Nat.zero_add]; exact ih.1,
+        propagate (hr.later hi) hb data live law rot ih.1 ih.2⟩
   have each (j : Nat) (_ : j < r.ell) (hj : j%r.groups=i) :
       Available r.b g N P ↑(2^j*r.x:Nat) := by
-    obtain ⟨n,eq⟩ := PreTag.reach hr rot.1 (hu.trans hj.symm)
+    obtain ⟨n,eq⟩ := hr.jump hi (hu.trans hj.symm)
     apply (all n).2.congr
     rw [← Int.ofNat_emod,← Int.ofNat_emod]
-    exact PreTag.label_eq hr eq
+    exact PreTag.tower_label hr eq
   obtain ⟨M,cover⟩ := uniform each
   refine ⟨M,?_⟩
   rintro k hk _ ⟨j,hj,rfl⟩
   obtain ⟨lo,x,⟨a,b,c,e,path⟩,ready⟩ := cover (j%r.ell)
-    (Nat.mod_lt _ (Obstruction.row_period hr).pos)
-    (by rw [Nat.mod_mod_of_dvd _ (Obstruction.row_groups hr).2.1,hj]) k hk
+    (Nat.mod_lt _ hr.period.pos)
+    (by rw [Nat.mod_mod_of_dvd _ hr.group_period,hj]) k hk
   exact ⟨lo,x,⟨a,b,c,e,path.congr (by rw [← Int.ofNat_emod,← Int.ofNat_emod,
-    return_mod (Obstruction.row_period hr).hit])⟩,ready⟩
+    return_mod hr.period.hit])⟩,ready⟩
 
 end Classification.General.PreFast

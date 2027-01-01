@@ -9,7 +9,7 @@ open Physical.Pre (FastRecords)
 open PreTerminal (Mark)
 
 def Live (b g : Nat) (allow : Int → Prop) :=
-  ∀ {p : Int} {lo v : Nat}, lo ≤ 2 → allow p → buffer b ≤ v →
+  ∃ threshold : Nat, ∀ {p : Int} {lo v : Nat}, lo ≤ 2 → allow p → threshold ≤ v →
     Chart.Normal b g ⟨lo,v⟩ p → ∃ x, x lo=v ∧ Path b g p lo x
 
 def Ready (b g N : Nat) (P : Mark → Prop) (allow : Int → Prop) :=
@@ -21,6 +21,7 @@ variable {r : Obstruction.Row} {D : Requests.Data} {g i N L U : Nat} {P : Mark �
 theorem live (tests : WideWitness.jobs.all WideWitness.test=true)
     (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b) (price : D.C ≤ ↑g)
     (cap : g ≤ r.b) : Live r.b g (Group r i) := by
+  refine ⟨buffer r.b,?_⟩
   intro p lo v short ok big norm
   let z := PreSurvive.prolong r.b lo g (fun _ => ↑v)
   have start : z lo=↑v := PreSurvive.agree (Nat.le_refl _)
@@ -37,20 +38,24 @@ theorem live (tests : WideWitness.jobs.all WideWitness.test=true)
   rw [Int.toNat_of_nonneg (pos _ (Nat.le_refl _)),start]
   exact norm
 
-theorem ready_fast (tests : WideWitness.jobs.all WideWitness.test=true)
-    (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b) (price : D.C ≤ ↑g)
+theorem ready_of_live (hb : 128 ≤ r.b) (alive : Live r.b g (Group r i))
     (data : FastRecords r D i g L U N P) (ready : Ready r.b g N P (Group r i)) :
     Physical.Pre.Fast r.b g (Group r i) := by
   obtain ⟨M,all⟩ := ready
-  refine ⟨N,buffer r.b+M,?_⟩
+  obtain ⟨B,live⟩ := alive
+  refine ⟨N,B+M,?_⟩
   intro h late j _ lt p x allowed norm large steps
   have stage := data.stage h late
-  have := stage.price
-  obtain ⟨f,actual,eq⟩ := PreMiss.extend tests mem hb price (by omega) allowed norm
-    (by omega) steps
-  have path : Path r.b g p 0 f :=
-    ⟨fun t l => actual.path (lo:=0) (hi:=t+1) t l (by omega),
-      actual.phase (lo:=0) (hi:=0) 0 (Nat.le_refl _) (Nat.le_refl _)⟩
+  have start : ↑(x 0).toNat=x 0 := Int.toNat_of_nonneg (by omega)
+  obtain ⟨f,initial,path⟩ := live (by decide : 0≤2) allowed (by omega : B≤(x 0).toNat)
+    (by rwa [start])
+  have eq (t : Nat) (le : t≤(j+1)*r.b^h) : (f t:Int)=x t := by
+    induction t with
+    | zero => rwa [initial]
+    | succ t ih =>
+      have same := ih (by omega)
+      have ok : 0≤x t := by omega
+      rw [path.step _ (Nat.zero_le _),steps _ le ok,← same,Int.toNat_ofNat]
   have first := path.step 0 (Nat.le_refl _)
   rw [Chart.positive,digits_zero,show 0+1=1 by rfl] at first
   have := eq 0 (Nat.zero_le _)
@@ -77,5 +82,12 @@ theorem ready_fast (tests : WideWitness.jobs.all WideWitness.test=true)
     have := stage.smallGap
     omega
   exact ⟨_,Nat.le_refl _,by rw [← eq _ (Nat.le_refl _)]; omega⟩
+
+theorem ready_fast (tests : WideWitness.jobs.all WideWitness.test=true)
+    (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b) (price : D.C ≤ ↑g)
+    (data : FastRecords r D i g L U N P) (ready : Ready r.b g N P (Group r i)) :
+    Physical.Pre.Fast r.b g (Group r i) := by
+  have cap : g≤r.b := by have := (data.stage N (Nat.le_refl _)).price;omega
+  exact ready_of_live hb (live tests mem hb price cap) data ready
 
 end Classification.General.PreFast

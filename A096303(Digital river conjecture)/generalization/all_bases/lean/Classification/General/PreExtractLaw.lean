@@ -34,7 +34,7 @@ theorem inner (hr : r ∈ Obstruction.rows) (hb : 128≤r.b)
   have ht := interval.high hb chosen
   obtain ⟨L,eq,pos⟩ := chosen
   have scale : Scale r.b l h (k+5) g M L :=
-    ⟨hb,cfg.top,wide l (by omega),interval.min,interval.top,cfg.high,
+    ⟨hb,(Obstruction.row_radix hr).2.1,wide l (by omega),interval.min,interval.top,cfg.high,
       ht,limit,eq,interval.span hb pos⟩
   have fit := scale.wide
   have norm := ready l (by omega)
@@ -63,7 +63,7 @@ theorem intervals (mem : (r,D) ∈ Requests.records) (hb : 128≤r.b)
   have := local_speed mem hb hi
   have := (room mem hb).1
   have price : PreTrack.Price r.b (fastAt r D i) (fastAt r D i+1) :=
-    ⟨hb,(Obstruction.row_radix hr).2.1,by omega,by omega,by omega,by omega⟩
+    ⟨hb,by omega,by omega,by omega,by omega⟩
   exact inner hr hb price (price_bound mem hb top) (jump mem hb)
     records first table merge words a M
 

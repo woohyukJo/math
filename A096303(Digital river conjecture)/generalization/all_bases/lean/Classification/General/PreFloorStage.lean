@@ -7,16 +7,48 @@ parent's position has h+1 digits. -/
 namespace Classification.General.PreFloor
 open Matched
 
-structure Stage (r : Obstruction.Row) (D : Requests.Data) (i q h : Nat) (A : Int) : Prop where
-  checked : PeakBatch.parts.all PeakBatch.Part.test = true
-  mem : (r,D) ∈ Requests.records
+/-- A cell of order k-1 enjoys a two-cell upper bound and a
+one-cell terminal bound. The entry allowance can be much smaller
+than the full cell, as in the polynomial estimate for large bases. -/
+structure Supply (r : Obstruction.Row) (width : Nat → Nat) (i first : Nat) (A : Int) : Prop where
   base : 128 ≤ r.b
-  idx : i < r.groups
-  depth : 17 ≤ h
-  fit : q < r.b
+  min : 17 ≤ first
   price : A ≤ ↑r.b
-  cheap : A+1-↑q ≤ D.floorMin-1
-  early : Early r i q A
+  carry : ∀ h ≥ 16, (r.b-1)*(h+1)+A.toNat ≤ width h
+  rotate : ∀ h ≥ first, Rotates (r.b^(h-1)) (Group r i)
+  estimate : ∀ k ≥ first, ∀ {l t : Nat} {f : Nat → Nat} {p : Int},
+    l ≤ t → t ≤ r.b^(k-1) → f l+9*r.b ≤ r.b^(k-1) → f l ≤ width k →
+    ExactPortion r.b A l t f → Group r i p → PortionPhase r.b A l t f p →
+    f t < r.b^k+r.b^k ∧ (t=r.b^(k-1) → f t ≤ r.b^k+(r.b-1)*k+A.toNat)
+
+structure Stage (r : Obstruction.Row) (width : Nat → Nat) (i first h : Nat) (A : Int) : Prop extends
+    Supply r width i first A where
+  order : first ≤ h
+
+def whole (r : Obstruction.Row) (k : Nat) := r.b^(k-1)
+
+theorem from_checked {r : Obstruction.Row} {D : Requests.Data} {i q : Nat} {A : Int}
+    (checked : PeakBatch.parts.all PeakBatch.Part.test = true)
+    (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b) (idx : i < r.groups)
+    (fit : q < r.b) (price : A ≤ ↑r.b) (cheap : A+1-↑q ≤ D.floorMin-1)
+    (early : Early r i q A) : Supply r (whole r) i 17 A := by
+  refine ⟨hb,Nat.le_refl _,price,?_,?_,?_⟩
+  · intro h depth
+    have power := (room hb depth price).2
+    exact Nat.le_trans (by omega : (r.b-1)*(h+1)+A.toNat ≤ r.b^((h-2)/2))
+      (Nat.pow_le_pow_right (by omega) (by omega : (h-2)/2 ≤ h-1))
+  · intro k hk
+    exact rotates_group (List.of_mem_zip mem).1 (by omega : 8 ≤ k-1) i
+  intro h depth lo hi x p le stop small _ path ok tag
+  have init : x lo ≤ r.b^(h-1+1)+(r.b-1)*(h-1+1)+A.toNat := by
+    have := Nat.pow_le_pow_right (by omega : 0 < r.b) (by omega : h-1 ≤ h-1+1)
+    omega
+  have e := early (h-1) (by omega) le stop small path ok tag
+  have bound := cap checked mem hb idx (by omega : 16 ≤ h-1) fit price cheap
+    le stop path ok tag init e
+  rw [Nat.sub_add_cancel (by omega : 1≤h)] at bound
+  have := Nat.pow_le_pow_right (by omega : 0<r.b) (by omega : (h-1-2)/2≤h)
+  exact ⟨by omega,bound.2⟩
 
 variable {b h j t lo hi : Nat} {A p : Int} {x : Nat → Nat}
 
@@ -48,11 +80,13 @@ theorem lifted (hb : 2 ≤ b) (hh : 1 ≤ h) (hj : j < b)
       (path.below _ l u))
   rwa [coefficient,digits_shift hb,digits_shift hb,Int.add_sub_cancel] at res
 
-variable {r : Obstruction.Row} {D : Requests.Data} {i q : Nat}
+variable {r : Obstruction.Row} {width : Nat → Nat} {i q : Nat}
 
 namespace Stage
-variable (s : Stage r D i q h A)
+variable (s : Stage r width i q h A)
 include s
+
+theorem depth : 17 ≤ h := Nat.le_trans s.min s.order
 
 theorem hb : 2 ≤ r.b := Nat.le_trans (by decide) s.base
 
@@ -75,8 +109,7 @@ theorem entry (hj : j < r.b) (order : lo ≤ hi) (stop : hi ≤ r.b^h)
   omega
 
 theorem phase (ok : Group r i p) (j : Nat) : Group r i ((2:Int)^(j*r.b^(h-1))*p) :=
-  rotates_group (List.of_mem_zip s.mem).1 (by have := s.depth; omega : 8 ≤ h-1)
-    i _ (Nat.dvd_mul_left _ _) _ ok
+  s.rotate h s.order _ (Nat.dvd_mul_left _ _) _ ok
 
 end Stage
 end Classification.General.PreFloor

@@ -29,7 +29,7 @@ theorem four {r : Obstruction.Row} {D : Requests.Data}
   have := PreTail.low_bound (by omega : 3≤r.b)
   have := est.low
   have price : PreTrack.Price r.b (fastAt r D i) (fastAt r D i+1) :=
-    ⟨hb,(Obstruction.row_radix hr).2.1,by omega,by omega,by omega,by omega⟩
+    ⟨hb,by omega,by omega,by omega,by omega⟩
   have words := PreMesh.from_failure verified checked mem hb speed hi fail records
   have prep := Sync.ready hr price words table est.peak (Sync.price_bound mem hb upper)
   exact Sync.choice hb (by omega) prep

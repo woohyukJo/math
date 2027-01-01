@@ -26,7 +26,10 @@ structure Marks (c : Orbit b) (i f : Nat) (d : Int) (K U N : Nat) (P : Mark → 
   other : ∃ w, P w ∧ ¬PreTag.Zero w
   tags : ∀ j, j%c.groups=Price.next c i → ∃ w, Fiber c.asRow f P j w
 
-theorem Marks.hit (z : Marks c i f d K U N P) (hb : 128≤b)
+theorem hit_of_table (stages : ∀ k≥N, Stage b f d (c.Group (Price.next c i)) K U k)
+    (fixed : Fixed b f (c.Group (Price.next c i)) K U N P)
+    (tags : ∀ j, j%c.groups=Price.next c i → ∃ w, Fiber c.asRow f P j w)
+    (hb : 128≤b)
     (live : Protect b f (c.Group (Price.next c i)))
     (fail : ¬ Physical.Pre.Fast b f (c.Group (Price.next c i))) :
     ∃ w, P w ∧ w.miss=0 := by
@@ -54,7 +57,6 @@ theorem Marks.hit (z : Marks c i f d K U N P) (hb : 128≤b)
   have fullRun : PreMiss.Run b f (fun t => (y t).toNat) p :=
     ⟨fun {lo hi} => (ordinary hi).1.restrict (Nat.zero_le lo) (Nat.le_refl hi),
      fun {lo hi} => (ordinary hi).2.restrict (Nat.zero_le lo) (Nat.le_refl hi)⟩
-  obtain ⟨stages,fixed,_,_,tags⟩ := z
   rw [← c.rowGroup] at stages fixed allowed
   have start : PreTag.H b N≤(y 0).toNat := by change PreTag.H b N≤(x 0).toNat;omega
   have result : j*b^(h+1)≤(y t).toNat :=
@@ -63,6 +65,12 @@ theorem Marks.hit (z : Marks c i f d K U N P) (hb : 128≤b)
   have same : ↑(y t).toNat=x t :=
     (Int.toNat_of_nonneg (safe t)).trans (PreSurvive.agree (Nat.le_refl _))
   exact ⟨t,Nat.le_refl _,by omega⟩
+
+theorem Marks.hit (z : Marks c i f d K U N P) (hb : 128≤b)
+    (live : Protect b f (c.Group (Price.next c i)))
+    (fail : ¬ Physical.Pre.Fast b f (c.Group (Price.next c i))) :
+    ∃ w, P w ∧ w.miss=0 :=
+  hit_of_table z.stages z.fixed z.tags hb live fail
 
 theorem first_tables (hb : 128≤b) (span : 5*((f:Int)-d)≤3*(b:Int))
     (low : d≤↑f) (pos : 1≤f) (cap : f≤b)

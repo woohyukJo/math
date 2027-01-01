@@ -27,7 +27,7 @@ theorem supplied (verified : Verified largeJobs)
   have price := (first_of_failure mem hb speed (high_pass hr hb) idx fail).1
   have := PreTail.low_bound (by omega : 3≤r.b)
   have cfg : PreTrack.Price r.b (fastAt r D i) (fastAt r D i+1) :=
-    ⟨hb,(Obstruction.row_radix hr).2.1,by omega,by omega,by omega,by omega⟩
+    ⟨hb,by omega,by omega,by omega,by omega⟩
   obtain ⟨A,reach⟩ := March.early hr cfg
     (PreMesh.from_failure verified checked mem hb speed idx fail records) table
   obtain ⟨B,back⟩ := Reverse.relative_bound cfg.hb 0 hk
