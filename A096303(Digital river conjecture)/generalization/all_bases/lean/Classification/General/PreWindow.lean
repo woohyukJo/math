@@ -65,30 +65,21 @@ and only groups on which the passage test fails. -/
 structure Windows (r : Obstruction.Row) (D : Requests.Data) : Prop where
   last : ∀ i < r.groups, ¬ Pass r D i → First r i (fastAt r D i) →
     LastList r i (fastAt r D i) ∨ LastList r i (fastAt r D i+1)
-  adjacent : ∀ i < r.groups, ¬ Pass r D i → ¬ Pass r D (Obstruction.nextGroup r.table i) →
-    First r i (fastAt r D i) →
-    First r (Obstruction.nextGroup r.table i) (fastAt r D (Obstruction.nextGroup r.table i)) →
-    fastAt r D i ≤ fastAt r D (Obstruction.nextGroup r.table i)+1
 
 theorem Windows.reject (W : Windows r D) (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b)
     (speed : Speeds r D) (high : High r) : Obstructions r D := by
   have hr := (List.of_mem_zip mem).1
   constructor
-  · intro i hi fail
-    obtain ⟨ceiling,first⟩ := first_of_failure mem hb speed high hi fail
-    have lowPrice := (fast_spec speed hi).1
-    have := local_speed mem hb hi
-    have := (room mem hb).1
-    apply Backward.candidate mem hb speed hi
-    refine ⟨ceiling,?_⟩
-    rcases W.last i hi fail first with list|list
-    · exact .inl (supported_of_launches hr (by omega) list)
-    exact .inr (supported_of_launches hr (by omega) list)
-  intro i hi first next
-  have hj : Obstruction.nextGroup r.table i < r.groups :=
-    Nat.mod_lt _ (Obstruction.row_groups hr).1
-  exact W.adjacent i hi first next (first_of_failure mem hb speed high hi first).2
-    (first_of_failure mem hb speed high hj next).2
+  intro i hi fail
+  obtain ⟨ceiling,first⟩ := first_of_failure mem hb speed high hi fail
+  have lowPrice := (fast_spec speed hi).1
+  have := local_speed mem hb hi
+  have := (room mem hb).1
+  apply Backward.candidate mem hb speed hi
+  refine ⟨ceiling,?_⟩
+  rcases W.last i hi fail first with list|list
+  · exact .inl (supported_of_launches hr (by omega) list)
+  exact .inr (supported_of_launches hr (by omega) list)
 
 theorem Windows.remaining (W : Windows r D) (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b)
     (speed : Speeds r D) (peaks : PeakBatch.Peaks r D) (high : High r)

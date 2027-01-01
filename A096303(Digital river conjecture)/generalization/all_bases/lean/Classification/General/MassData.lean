@@ -600,7 +600,7 @@ theorem intervalCases_sound {c : IntervalCase} (hc : c ∈ intervalCases) :
 def timingRequests : List Request :=
   scalarCases.map ScalarCase.req ++ intervalCases.map IntervalCase.req
 
-theorem timing_count : timingRequests.length = 4398 := by
+theorem timing_count : timingRequests.length = 4219 := by
   rw [timingRequests, List.length_append, List.length_map, List.length_map,
       scalarCases_count, intervalCases_count]
 

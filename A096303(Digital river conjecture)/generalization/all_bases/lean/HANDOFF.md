@@ -23,11 +23,11 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 
 **[최신 인계와 재개 순서](handoff/README.md)** · [높이 상계](handoff/Peaks.ko.md) · [속도 하한](handoff/Speed.ko.md) · [지연 출발](handoff/Launch.ko.md)
 
-11–256진법의 1,142행, 3,896그룹에서 높이 상계와 기울기 $b$의 계수 하한을 모두 확인했다. 높이 상계 전체와 계수 하한 중 1,083행은 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 889개 선언과 아래 기존 보고서에는 이 의존성이 없다.
+11–256진법의 1,142행, 3,896그룹에서 높이 상계와 기울기 $b$의 계수 하한을 모두 확인했다. 높이 상계 전체와 계수 하한 중 1,083행은 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 1,154개 선언과 아래 기존 보고서에는 이 의존성이 없다.
 
 [2~127진법의 전체 판정](Classification/Native/Through127.lean)은 `Classification.through127`과 `Classification.meetThrough127`이다. 11~127의 [조기 도달](handoff/Early.ko.md)을 모두 연결해 [정지 뒤 끝점](handoff/Post.ko.md)의 가정을 해소했다. 이 두 최종 정리는 큰 수치 검사의 `Lean.ofReduceBool`에 의존한다. `./check-through127.ps1 -Jobs 2 -Refresh`로 재현한다.
 
-[11~256의 공통 조기 도달](Classification/Native/CommonExit.lean)과 [128~256의 모든 출발 조건](Classification/General/WideLaunch.lean)을 증명했다. 이 구간의 합류 정리 `Classification.Native.from_pre_hold`는 [정지 이전 조건](handoff/Pre.ko.md)인 `Physical.Pre.Inputs`를 가정한다. `./check-early.ps1 -Refresh -Jobs 2`로 두 구간을 함께 검사한다.
+[11~256의 공통 조기 도달](Classification/Native/CommonExit.lean)과 [128~256의 모든 출발 조건](Classification/General/WideLaunch.lean)을 증명했다. [정지 시각과 실패 라벨](handoff/Pre.ko.md)을 적용한 `Classification.Native.from_windows_and_release`는 `Physical.Pre.OpenBase`를 가정한다. `./check-prehold.ps1 -Refresh -Jobs 2`로 두 구간을 함께 검사한다.
 
 [일반화 검사](GeneralCheck.lean)는 기존 1,500건 검사와 분리했다. 이 디렉터리에서 `./check-general.ps1`을 실행하면 지정된 모듈만 빌드한 뒤 각 정리의 공리를 확인한다. 기본 Lean 스레드 수는 2이다.
 
@@ -36,7 +36,7 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 - [유한 목록 전체](Classification/General/BridgeCycle.lean)에 대해 모든 $b\ge3$에서 식 (1)의 정확한 반복 횟수와 실제 공통 도착점을 증명했다. [마지막 구간으로의 환원](Classification/General/EarlyRectangle.lean)은 두 궤도 모두 고정된 폭 안에 도달하면 된다는 정리다. `BoundedEntrance`는 미리 정한 등차수열에서 충분히 큰 모든 배치에 대해 도달을 요구한다. 일부 높이만 쓰는 논증에는 별도의 선택 정리가 필요하다.
 - [여러 순환의 동시 배치](Classification/General/JointRectangle.lean)는 미리 정한 유한 목록에 대해 안쪽 구간의 크기와 위치를 독립적으로 정한다. [두 구간의 연결](Classification/General/FastPlacement.lean)에서 `pair_timed`는 `FastExit`를 가정하고 손증명의 식 (8)을 도출한다. 이 가정은 빠른 구간에 들어간 궤도가 정해진 범위의 위치로 나온다는 뜻이다.
 - [연속 실패의 배제](Classification/General/Obstruction.lean)는 가능한 마지막 반복을 역순으로 좁혀 간다. [구체적인 1,142개 표](Classification/General/ObstructionData.lean)에서 필요한 유한 부분은 커널로 판정한다.
-- [시간 부등식](Classification/General/MassData.lean)은 가중치 한 개를 쓰는 4,389건, 470개 구간으로 나눈 나머지 9건, 별도의 보조 상계 702건을 검증한다. [각 표에 필요한 검사와의 대응](Classification/General/RequestsData.lean)은 부호를 유지한 채 계수와 시간 범위를 대조한다. [정확한 개수](Classification/General/RequestsCounts.lean)도 커널에서 판정한다. `../notes/rivers`에서 `python -B emit_requests.py --all --check --jobs 7`을 실행하면 원 계산을 한 번 거쳐 세 종류의 입력 파일을 함께 비교한다.
+- [시간 부등식](Classification/General/MassData.lean)은 가중치 한 개를 쓰는 4,210건과 470개 구간으로 나눈 나머지 9건을 검증한다. 보조 상계 702건은 모두 단일 가중치 표를 재사용한다. [각 표에 필요한 검사와의 대응](Classification/General/RequestsData.lean)은 부호를 유지한 채 계수와 시간 범위를 대조한다. [정확한 개수](Classification/General/RequestsCounts.lean)도 커널에서 판정한다. `../notes/rivers`에서 `python -B emit_requests.py --all --check --jobs 7`을 실행하면 원 계산을 한 번 거쳐 세 종류의 입력 파일을 함께 비교한다.
 - [직선의 기울기별 상계](Classification/General/LinePrice.lean)는 정수인 지수와 계수를 허용한다. [오차 여유](Classification/General/MassSlackData.lean)는 정규화한 가중치 단위로 두 번에 걸쳐 각각 $10^{-14}$을 허용한다. [극한에서 유한 부등식으로의 전달](Classification/General/LimitPrice.lean)의 `sampled_row`는 각 구간의 가중치 증가량을 허용되는 직선으로 오차가 사라지도록 제어해야 한다.
 - [점화식의 선형 성장](Classification/General/LinearComparison.lean), [계수에 따른 손실](Classification/General/CoefficientGrowth.lean), [충분히 낮은 계수에서의 상한](Classification/General/NegativeFloor.lean)은 임의의 $b\ge3$에 대해 증명했다.
 - [유한 격자에서 상한에 가까운 구간을 뽑는 정리](Classification/General/CoarseExtremal.lean)와 [두 점에서의 강직성](Classification/General/Rigidity.lean)을 증명했다. [기록의 증가를 실제 점화식으로 환원](Classification/General/RecordCaps.lean)하고 [가중치 비율의 공통 상한과 집중](Classification/General/Concentration.lean)을 적용했다. [추출 정리](Classification/General/Focused.lean)는 고정한 해상도마다 충분히 큰 표본에서 성립하는 상계만 필요로 한다.

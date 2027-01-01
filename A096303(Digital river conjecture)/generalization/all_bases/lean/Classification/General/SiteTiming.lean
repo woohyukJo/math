@@ -29,8 +29,8 @@ def speed (r : Obstruction.Row) (D : Requests.Data) (j i : Nat) : Int :=
   let raw := D.speed[i]?.getD 0
   if later D j then max raw (Requests.labelMin r j i) else raw
 
-def width (r : Obstruction.Row) (D : Requests.Data) (j i : Nat) :=
-  if later D j && j == r.J-1 then 0 else D.width[i]?.getD 0
+def width (_r : Obstruction.Row) (D : Requests.Data) (j i : Nat) :=
+  if later D j then 0 else D.width[i]?.getD 0
 
 def launch (r : Obstruction.Row) (D : Requests.Data) (j i : Nat) (a : Int) :=
   (a-floor D j i).toNat + width r D j i

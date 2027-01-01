@@ -64,4 +64,4 @@ open Classification.General Launch Physical
 
 ## 다음 작업
 
-[HoldTest.lean](../Classification/General/HoldTest.lean)에서 `HoldTest.exits`가 네 필드를 조립한다. 실제 배치에서 남은 조건은 `filter` 하나다. 11~127은 [정지 이후 군의 두 끝점](Post.ko.md)과 수치 자료를 조립했다. 이 범위는 [조기 도달](Early.ko.md)을 결합해 완결했다. 128~256은 [출발 조건](Pre.ko.md)을 모두 증명했다. [EntranceChain §5](../../notes/rivers/EntranceChain.md)의 정지 이전 군에서 빠른 통과 실패와 진입 조건을 이어야 한다.
+[HoldTest.lean](../Classification/General/HoldTest.lean)에서 `HoldTest.exits`가 네 필드를 조립한다. 실제 배치에서 남은 조건은 `filter` 하나다. 11~127은 [정지 이후 군의 두 끝점](Post.ko.md)과 수치 자료를 조립했다. 이 범위는 [조기 도달](Early.ko.md)을 결합해 완결했다. 128~256의 [출발 조건과 정지 시각](Pre.ko.md)도 증명했다. [남은 두 조건](../Classification/General/PreRoute.lean)은 빠른 통과가 실패할 때의 기록과 이른 정지 뒤의 높이 선택이다.

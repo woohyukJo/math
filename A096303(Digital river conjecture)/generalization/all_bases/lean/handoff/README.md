@@ -13,12 +13,12 @@
 ## 재개 순서
 
 - [공통 조기 도달과 정지 이전 판정](Pre.ko.md)을 먼저 읽는다. [CommonExit](../Classification/Native/CommonExit.lean)의 `early_on_all_rows`는 모든 행에서 성립한다. 128~256진법은 `all_launches`가 폭을 포함한 출발 조건을 공급한다.
-- [조건부 판정](../Classification/General/PreReduce.lean)의 `Physical.Pre.Inputs`를 채운다. 같은 그룹별 계수와 실패 라벨에 대해 `UnitPrices`, `Failures`, `PlacementTests`가 필요하다. [높이 선택](../Classification/General/HoldTest.lean)의 두 경로 중 하나로 실제 궤도의 마지막 정지를 판정한다. 257진법 이상 비영 순환의 일반 논증은 별도로 남는다.
+- [조건부 판정](../Classification/Native/PreHold.lean)의 `Physical.Pre.OpenBase`를 채운다. [각 행](../Classification/General/PreRoute.lean)에서 빠른 통과 실패가 만드는 정시 도달과 이른 정지 이후의 높이 선택을 증명하면 된다. 257진법 이상 비영 순환의 일반 논증은 별도로 남는다.
 - 높이 쪽은 재생성할 필요가 없다. 같은 소스와 캐시가 있으면 아래 `-Resume`으로 묶음별 검증값을 확인하고 집계만 다시 할 수 있다. 입력이나 검사기가 바뀌면 필요한 부분을 다시 계산한다.
 
 ## 검사와 신뢰 범위
 
-작업 폴더는 `generalization/all_bases/lean`이다. 아래는 기존 집계와 캐시가 있는 환경의 개별 명령이다. 새 환경에서는 `./check-early.ps1 -Jobs 2 -Refresh`로 앞 단계부터 빌드한다. 전체 프로젝트를 다시 빌드할 필요가 없다.
+작업 폴더는 `generalization/all_bases/lean`이다. 아래는 기존 집계와 캐시가 있는 환경의 개별 명령이다. 새 환경에서는 `./check-prehold.ps1 -Jobs 2 -Refresh`로 앞 단계부터 빌드한다. 전체 프로젝트를 다시 빌드할 필요가 없다.
 
 ```powershell
 ./check-general.ps1 -Threads 2
@@ -34,8 +34,10 @@
 ./check-through127.ps1 -Jobs 2
 ./check-witness.ps1 -Jobs 2
 ./check-early.ps1 -Jobs 2
+./check-preinv.ps1
+./check-prehold.ps1 -Jobs 2
 ```
 
-- 일반 증명 889개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
-- 속도 하한의 59행은 커널 계산, 나머지 1,083행은 `native_decide`를 쓴다. 높이 상계의 전체 집계, 네 자리 창, 7차 초기 손실, 마지막 셀, 부호 비교표, 올림 회복, 역상 계산과 두 자리 비교도 `native_decide`에 의존한다. 이 경로에서는 `Lean.ofReduceBool`을 추가로 신뢰한다. [요청 대응표](../Classification/General/ExitPartition.lean)를 포함한 순수 커널 검사는 `Classification.General` 아래에 분리했다.
+- 일반 증명 1,154개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
+- 속도 하한의 59행은 커널 계산, 나머지 1,083행은 `native_decide`를 쓴다. 높이 상계의 전체 집계, 네 자리 창, 7차 초기 손실, 마지막 셀, 부호 비교표, 올림 회복, 역상 계산, 두 자리 비교와 실패 라벨의 역방향 검사도 `native_decide`에 의존한다. 이 경로에서는 `Lean.ofReduceBool`을 추가로 신뢰한다. [요청 대응표](../Classification/General/ExitPartition.lean)를 포함한 순수 커널 검사는 `Classification.General` 아래에 분리했다.
 - 수치 범위는 각 보조정리의 적용 범위다. 전체 추측의 Lean 완성률로 환산할 수 없다.

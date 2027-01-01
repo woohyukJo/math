@@ -12,7 +12,7 @@ theorem tested : General.PreInv.checked = true := by native_decide
 theorem listed {r : Obstruction.Row} {D : Requests.Data} {i a : Nat}
     (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b)
     (hi : i < r.groups) (cand : PreTail.Candidate r D i a) :
-    a ∈ Obstruction.entries r.table.later i :=
+    PreTail.fee r ∈ Obstruction.entries r.table.later i ∧ PreTail.fee r ≤ a :=
   PreTail.listed tested mem hb hi cand
 
 end Classification.Native.PreInv

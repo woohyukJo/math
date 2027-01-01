@@ -22,7 +22,7 @@ theorem Covered.support_margin (h : Covered r d) {top : Int} (ht : d.cap = some 
     ∃ z, StrongScalar (guard d).request z := by
   obtain ⟨s, hs, eq⟩ := List.mem_map.mp (h.broad top ht).2.2.2.2.2
   rw [← eq]
-  exact ⟨s.z, strong_support hs⟩
+  exact ⟨s.z, strong_scalar hs⟩
 
 theorem row_margins (hr : r ∈ rows) :
     ∃ d ∈ estimates, Covered r d ∧

@@ -7,6 +7,11 @@ with one coefficient used throughout each orbit of phases.
 -/
 namespace Classification.General.PreTail
 
+/-- All failures on one row can use the same lower price. When
+there are no later labels, the default is never used in a proof
+of failure. -/
+def fee (r : Obstruction.Row) := r.table.later.flatten.head?.getD r.b
+
 def phase (r : Obstruction.Row) (p j : Nat) :=
   2^((p+r.ell*(j+1)-j)%r.ell)*r.x%(r.b-1)
 

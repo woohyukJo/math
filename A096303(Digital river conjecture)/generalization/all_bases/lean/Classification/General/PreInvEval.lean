@@ -48,16 +48,16 @@ def supported (b x ell G i a : Nat) :=
       survives b x ell p a (80*b) 0 (initial b x ell p a)
     else true
 
-def coefficient (b x ell G i floor a : Nat) (labels : List Nat) :=
-  if labels.contains a || a < 6 || a < floor then true
+def coefficient (b x ell G i floor a fee : Nat) (labels : List Nat) :=
+  if (labels.contains fee && decide (fee ≤ a)) || a < 6 || a < floor then true
   else !(quick b x ell G i a &&
     (supported b x ell G i a || supported b x ell G i (a+1)))
 
-def group (b x ell G i floor low : Nat) (labels : List Nat) :=
-  (List.range (low+3)).all fun a => coefficient b x ell G i floor a labels
+def group (b x ell G i floor low fee : Nat) (labels : List Nat) :=
+  (List.range (low+3)).all fun a => coefficient b x ell G i floor a fee labels
 
 def row (b x ell G low : Nat) (speed : List Nat) (later : List (List Nat)) :=
   (List.range G).all fun i =>
-    group b x ell G i (speed[i]?.getD 0) low (later[i]?.getD [])
+    group b x ell G i (speed[i]?.getD 0) low (later.flatten.head?.getD b) (later[i]?.getD [])
 
 end Classification.General.PreInv

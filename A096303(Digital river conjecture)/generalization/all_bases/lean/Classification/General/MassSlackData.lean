@@ -9,8 +9,6 @@ namespace Classification.General.Mass.Slack
 
 theorem scalar_margins : scalarCases.all scalarRoomCheck = true := by decide +kernel
 
-theorem support_margins : supportCases.all scalarRoomCheck = true := by decide +kernel
-
 theorem interval_margins : intervalCases.all intervalRoomCheck = true := by decide +kernel
 
 structure StrongScalar (r : Request) (z : Weight) : Prop where
@@ -27,12 +25,6 @@ def Certified (r : Request) :=
 theorem strong_scalar {s : ScalarCase} (hs : s ∈ scalarCases) : StrongScalar s.req s.z := by
   have valid := scalarCases_sound hs
   have gap := List.all_eq_true.mp scalar_margins s hs
-  exact ⟨valid, fun _ hj => scalar_all valid.shape valid.weight (of_decide_eq_true gap) hj⟩
-
-theorem strong_support {s : ScalarCase} (hs : s ∈ supportCases) :
-    StrongScalar s.req s.z := by
-  have valid := supportCases_sound hs
-  have gap := List.all_eq_true.mp support_margins s hs
   exact ⟨valid, fun _ hj => scalar_all valid.shape valid.weight (of_decide_eq_true gap) hj⟩
 
 theorem strong_subdivision {c : IntervalCase} (hc : c ∈ intervalCases) :

@@ -4,13 +4,13 @@ import Classification.General.RequestsInputs
 namespace Classification.General.Requests.Batch
 
 theorem checked500 :
-    ((records.drop 500).take 48).all valid = true := by decide +kernel
+    ((records.drop 500).take 45).all valid = true := by decide +kernel
 
-theorem checked548 :
-    ((records.drop 548).take 87).all valid = true := by decide +kernel
+theorem checked545 :
+    ((records.drop 545).take 87).all valid = true := by decide +kernel
 
-theorem checked635 :
-    ((records.drop 635).take 52).all valid = true := by decide +kernel
+theorem checked632 :
+    ((records.drop 632).take 55).all valid = true := by decide +kernel
 
 theorem checked687 :
     ((records.drop 687).take 2).all valid = true := by decide +kernel

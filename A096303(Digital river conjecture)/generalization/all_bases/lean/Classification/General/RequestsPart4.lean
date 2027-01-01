@@ -13,24 +13,21 @@ theorem checked905 :
     ((records.drop 905).take 5).all valid = true := by decide +kernel
 
 theorem checked910 :
-    ((records.drop 910).take 38).all valid = true := by decide +kernel
+    ((records.drop 910).take 26).all valid = true := by decide +kernel
 
-theorem checked948 :
-    ((records.drop 948).take 70).all valid = true := by decide +kernel
+theorem checked936 :
+    ((records.drop 936).take 79).all valid = true := by decide +kernel
 
-theorem checked1018 :
-    ((records.drop 1018).take 40).all valid = true := by decide +kernel
+theorem checked1015 :
+    ((records.drop 1015).take 33).all valid = true := by decide +kernel
 
-theorem checked1058 :
-    ((records.drop 1058).take 56).all valid = true := by decide +kernel
+theorem checked1048 :
+    ((records.drop 1048).take 65).all valid = true := by decide +kernel
 
-theorem checked1114 :
-    ((records.drop 1114).take 11).all valid = true := by decide +kernel
+theorem checked1113 :
+    ((records.drop 1113).take 11).all valid = true := by decide +kernel
 
-theorem checked1125 :
-    ((records.drop 1125).take 13).all valid = true := by decide +kernel
-
-theorem checked1138 :
-    ((records.drop 1138).take 4).all valid = true := by decide +kernel
+theorem checked1124 :
+    ((records.drop 1124).take 14).all valid = true := by decide +kernel
 
 end Classification.General.Requests.Batch

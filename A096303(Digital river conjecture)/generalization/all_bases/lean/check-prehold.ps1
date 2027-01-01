@@ -1,0 +1,65 @@
+# Remaining pre-hold implications in bases 128 through 256.
+# Use -Refresh for a new checkout. This includes the through-127 proof.
+[CmdletBinding()]
+param(
+    [ValidateRange(1, 3)][int] $Jobs = 2,
+    [switch] $Refresh
+)
+$ErrorActionPreference = 'Stop'
+$previous = $env:LEAN_NUM_THREADS
+Push-Location -LiteralPath $PSScriptRoot
+try {
+    $env:LEAN_NUM_THREADS = '2'
+    $out = '.lake/build/lib/lean/Classification/Native'
+    if ($Refresh) {
+        ./check-early.ps1 -Refresh -Jobs $Jobs
+        ./check-preinv.ps1 -Threads 1
+    }
+    foreach ($file in 'CommonExit','PreInvData') {
+        if (!(Test-Path -LiteralPath "$out/$file.olean")) {
+            throw "Missing $file. Run check-prehold.ps1 -Refresh to prepare all inputs."
+        }
+    }
+    lake build +Classification.General.PreRoute
+    if ($LASTEXITCODE) { throw 'Pre-hold analytic proof failed' }
+    lake env lean -o "$out/PreHold.olean" Classification/Native/PreHold.lean
+    if ($LASTEXITCODE) { throw 'Pre-hold reduction failed' }
+    $expected = @{
+        'Classification.General.Physical.Pre.price_free' = $false
+        'Classification.General.Physical.Pre.clocks' = $false
+        'Classification.General.Physical.Pre.OpenBase.inputs' = $false
+        'Classification.General.Physical.Pre.active_unit' = $false
+        'Classification.General.PreHigh.fast_of_ge' = $false
+        'Classification.General.PreNarrow.uniform' = $false
+        'Classification.General.PreDelay.verified' = $false
+        'Classification.General.PreDelay.bound' = $false
+        'Classification.General.PreTerminal.ends' = $false
+        'Classification.General.PreTerminal.records_from_line' = $false
+        'Classification.General.PreTail.supported_of_launches' = $false
+        'Classification.Native.PreInv.tested' = $true
+        'Classification.Native.early_on_all_rows' = $true
+        'Classification.Native.last_clocks' = $true
+        'Classification.Native.from_windows_and_release' = $true
+        'Classification.through127' = $true
+    }
+    $audit = @('import Classification.Native.PreHold')
+    $audit += @($expected.Keys | Sort-Object | ForEach-Object { "#print axioms $_" })
+    $report = @($audit | lake env lean --stdin)
+    if ($LASTEXITCODE) { throw 'Pre-hold axiom report failed' }
+    $logical = ($report -join "`n") -creplace ",`n[ `t]+", ", "
+    foreach ($line in ($logical -split "`n")) {
+        Write-Output $line
+        if ($line -cnotmatch "^'([^']+)' (does not depend on any axioms|depends on axioms: \[(propext|Classical\.choice|Quot\.sound|Lean\.ofReduceBool)(, (propext|Classical\.choice|Quot\.sound|Lean\.ofReduceBool))*\])$") {
+            throw "Unexpected pre-hold axiom entry: $line"
+        }
+        $name = $Matches[1]
+        if (!$expected.ContainsKey($name) -or $expected[$name] -ne $line.Contains('Lean.ofReduceBool')) {
+            throw "Unexpected native dependency for $name"
+        }
+        $expected.Remove($name)
+    }
+    if ($expected.Count) { throw 'Incomplete pre-hold axiom report' }
+} finally {
+    $env:LEAN_NUM_THREADS = $previous
+    Pop-Location
+}

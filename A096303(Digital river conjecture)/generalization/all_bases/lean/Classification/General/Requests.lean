@@ -73,8 +73,8 @@ def sites (r : Row) : List (Nat × Nat) :=
     ((List.range r.table.second.length).filter (needed r j)).map fun i => (j, i)
 
 /-- In the cap branch use common floors through block two, then raise
-    the individual speed bound to the smallest surviving label. Only
-    block J−1 of the latter regime uses the narrow arrival. -/
+    the individual speed bound to the smallest surviving label.
+    All later sites use the narrow arrival. -/
 def normalized (r : Row) (d : Data) (j i : Nat) : Test :=
   let localFloor := d.floor[i]?.getD 0
   let common := d.cap.isSome && decide (j ≤ 2)
@@ -84,7 +84,7 @@ def normalized (r : Row) (d : Data) (j i : Nat) : Test :=
   let cap := d.cap.getD localFloor
   let raw := d.speed[i]?.getD 0
   let speed : Int := if later then max raw (labelMin r j i) else raw
-  let w := if j = 0 then 1 else if later && j == r.J-1 then 0 else d.width[i]?.getD 0
+  let w := if j = 0 then 1 else if later then 0 else d.width[i]?.getD 0
   let A := d.C+j
   ⟨r.b, speed-cap, cap-floor, A-floor, if j = 0 then A+2-floor else A-post, w⟩
 
@@ -125,12 +125,12 @@ def sameRequest (t : Test) : Option Request → Bool
   | none => false
   | some q => decide (t.Exact q)
 
-def supportRequests := supportCases.map ScalarCase.req
+def supportRequests := scalarCases.map ScalarCase.req
 
 def guardCheck (d : Data) : Bool :=
   match d.cap with
   | none => true
-  | some _ => sameRequest (guard d) (select 10 supportRequests d.guardIndex)
+  | some _ => sameRequest (guard d) (select 13 supportRequests d.guardIndex)
 
 def siteCheck (r : Row) (d : Data) (j i : Nat) : Bool :=
   let idx := (d.pointers[j]?.getD [])[i]?
@@ -235,7 +235,7 @@ theorem Covered.support (h : Covered r d) {top : Int} (hd : d.cap = some top) :
     ∃ z, Scalar (guard d).request z := by
   obtain ⟨s, hs, eq⟩ := List.mem_map.mp (h.broad top hd).2.2.2.2.2
   rw [← eq]
-  exact ⟨s.z, supportCases_sound hs⟩
+  exact ⟨s.z, scalarCases_sound hs⟩
 
 theorem Required.early (hr : r ∈ rows) (hj : j < 2) (hi : i < r.table.second.length) :
     Required r j i :=

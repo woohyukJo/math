@@ -53,14 +53,14 @@ theorem listed_countFrom (first : Nat) :
   rw [List.filter_flatMap, List.length_flatMap]
   exact congrArg List.sum (List.map_congr_left fun _ hr => countFrom_eq hr first)
 
-theorem site_count : (rows.flatMap sites).length = 13017 := by
+theorem site_count : (rows.flatMap sites).length = 13059 := by
   have h := listed_countFrom 0
   rw [List.filter_eq_self.mpr (by simp)] at h
   rw [h]
   decide +kernel
 
 theorem later_site_count :
-    ((rows.flatMap sites).filter fun p => decide (3 ≤ p.1)).length = 1684 := by
+    ((rows.flatMap sites).filter fun p => decide (3 ≤ p.1)).length = 1726 := by
   rw [listed_countFrom]
   decide +kernel
 

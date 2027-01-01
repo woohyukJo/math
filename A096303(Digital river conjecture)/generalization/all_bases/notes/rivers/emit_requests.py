@@ -28,7 +28,7 @@ def vector(values):
 def estimates(rows):
     scalar, support, multi = mass.requests(rows)
     times = {req: idx for idx, req in enumerate(scalar+multi)}
-    guards = {req: idx for idx, req in enumerate(support)}
+    guards = {req: times[req] for req in support}
     seen, broad = set(), set()
     total = late = count = 0
     for r, end in obs.inventory(rows):
@@ -39,7 +39,7 @@ def estimates(rows):
             entries = []
             for i, tags in enumerate(col):
                 if tags:
-                    req = vf.normalized(r, j, i, tags, end-1)
+                    req = obs.normalized(r, j, i, tags, end-1)
                     entries.append(times[req])
                     seen.add(req)
                     total += 1
@@ -59,7 +59,7 @@ def estimates(rows):
         yield (f"⟨{r.b}, {r.x}, {r.C}, {cap}, {vector(r.floor)}, {vector(r.speed)}, "
                f"{vector(r.width)}, {refs}, {key}⟩")
     assert seen == times.keys() and broad == guards.keys()
-    assert (total, late, count) == (13017, 1684, 742)
+    assert (total, late, count) == (13059, 1726, 742)
 
 
 HEADER = """import Classification.General.Requests

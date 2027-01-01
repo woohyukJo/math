@@ -225,6 +225,37 @@ import Classification.General.PreSigned
 import Classification.General.PreApproach
 import Classification.General.PreArrival
 import Classification.General.PrePlaced
+import Classification.General.PrePivot
+import Classification.General.PreWatch
+import Classification.General.PreSample
+import Classification.General.PreCuts
+import Classification.General.PreBounds
+import Classification.General.PreLocation
+import Classification.General.PreDelayEval
+import Classification.General.PreDelayInputs
+import Classification.General.PreDelayChecked
+import Classification.General.PreDelayPrice
+import Classification.General.PreDelayRecord
+import Classification.General.PreDelayFollow
+import Classification.General.PreDelay
+import Classification.General.PreTerminalLaw
+import Classification.General.PreTerminalCover
+import Classification.General.PreTerminalStage
+import Classification.General.PreTerminalShift
+import Classification.General.PreTerminalGap
+import Classification.General.PreTerminalCell
+import Classification.General.PreTerminalRecord
+import Classification.General.PreTerminalStabilize
+import Classification.General.PreTerminalGuard
+import Classification.General.PreTerminalTransfer
+import Classification.General.PreTerminal
+import Classification.General.PrePresence
+import Classification.General.PreRoute
+import Classification.General.PreSurvivePivot
+import Classification.General.PreSurviveReverse
+import Classification.General.PreSurviveLag
+import Classification.General.PreSurviveTrack
+import Classification.General.PreSurvive
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -287,7 +318,7 @@ import Classification.General.PrePlaced
 #print axioms Classification.General.Mass.interval_no_hit
 #print axioms Classification.General.Mass.certified_no_hit
 #print axioms Classification.General.Mass.scalarCases_checked
-#print axioms Classification.General.Mass.supportCases_checked
+#print axioms Classification.General.Mass.scalarCases_sound
 #print axioms Classification.General.Mass.intervalCases_checked
 #print axioms Classification.General.Mass.cut_count
 #print axioms Classification.General.Mass.timing_count
@@ -370,7 +401,7 @@ import Classification.General.PrePlaced
 #print axioms Classification.General.BlockTrace.exit_cases
 #print axioms Classification.General.eventual_tight_block_traces
 #print axioms Classification.General.Mass.Slack.scalar_margins
-#print axioms Classification.General.Mass.Slack.support_margins
+#print axioms Classification.General.Requests.Covered.support_margin
 #print axioms Classification.General.Mass.Slack.interval_margins
 #print axioms Classification.General.Mass.Slack.Vanishing.near
 #print axioms Classification.General.Mass.Slack.Near.entry
@@ -1269,3 +1300,116 @@ import Classification.General.PrePlaced
 #print axioms Classification.General.Physical.Pre.placed
 #print axioms Classification.General.Physical.Pre.high_pass
 #print axioms Classification.General.Physical.Pre.Needed.remaining
+#print axioms Classification.General.Physical.Pre.shift_position
+#print axioms Classification.General.Physical.Pre.excess
+#print axioms Classification.General.Physical.Pre.pivot
+#print axioms Classification.General.Physical.Pre.Fast.short
+#print axioms Classification.General.Physical.Pre.watch
+#print axioms Classification.General.Physical.Pre.translate_below
+#print axioms Classification.General.Physical.Pre.allowance_of_excess
+#print axioms Classification.General.Physical.Pre.sample
+#print axioms Classification.General.Physical.Pre.observation
+#print axioms Classification.General.Physical.Pre.two_cuts
+#print axioms Classification.General.Physical.Pre.estimates
+#print axioms Classification.General.Physical.Pre.leading
+#print axioms Classification.General.Physical.Pre.Estimates.locate
+#print axioms Classification.General.Physical.Pre.Clocks.located
+#print axioms Classification.General.Physical.Pre.Clocks.reduce
+#print axioms Classification.General.PreDelay.counts
+#print axioms Classification.General.PreDelay.roster
+#print axioms Classification.General.PreDelay.ok0
+#print axioms Classification.General.PreDelay.ok1
+#print axioms Classification.General.PreDelay.ok2
+#print axioms Classification.General.PreDelay.ok3
+#print axioms Classification.General.PreDelay.ok4
+#print axioms Classification.General.PreDelay.ok5
+#print axioms Classification.General.PreDelay.ok6
+#print axioms Classification.General.PreDelay.ok7
+#print axioms Classification.General.PreDelay.ok8
+#print axioms Classification.General.PreDelay.ok9
+#print axioms Classification.General.PreDelay.ok10
+#print axioms Classification.General.PreDelay.ok11
+#print axioms Classification.General.PreDelay.ok12
+#print axioms Classification.General.PreDelay.ok13
+#print axioms Classification.General.PreDelay.ok14
+#print axioms Classification.General.PreDelay.ok15
+#print axioms Classification.General.PreDelay.ok16
+#print axioms Classification.General.PreDelay.verified
+#print axioms Classification.General.PreDelay.valid
+#print axioms Classification.General.PreDelay.choose
+#print axioms Classification.General.PreDelay.comparison
+#print axioms Classification.General.PreDelay.line_price
+#print axioms Classification.General.PreDelay.scaled_cut
+#print axioms Classification.General.PreDelay.single
+#print axioms Classification.General.PreDelay.chain
+#print axioms Classification.General.PreDelay.find_in
+#print axioms Classification.General.PreDelay.find
+#print axioms Classification.General.PreDelay.stops
+#print axioms Classification.General.PreDelay.entry
+#print axioms Classification.General.PreDelay.below
+#print axioms Classification.General.PreDelay.bound
+#print axioms Classification.General.PreTerminal.successors
+#print axioms Classification.General.PreTerminal.Delay.late
+#print axioms Classification.General.PreTerminal.entry_mono
+#print axioms Classification.General.PreTerminal.gap_mono
+#print axioms Classification.General.PreTerminal.fresh
+#print axioms Classification.General.PreTerminal.stages
+#print axioms Classification.General.PreTerminal.remove
+#print axioms Classification.General.PreTerminal.shift
+#print axioms Classification.General.PreTerminal.tag
+#print axioms Classification.General.PreTerminal.Stage.hb
+#print axioms Classification.General.PreTerminal.Stage.jump
+#print axioms Classification.General.PreTerminal.Stage.smallEntry
+#print axioms Classification.General.PreTerminal.Stage.smallGap
+#print axioms Classification.General.PreTerminal.Stage.phase
+#print axioms Classification.General.PreTerminal.Stage.reach
+#print axioms Classification.General.PreTerminal.Stage.deficit
+#print axioms Classification.General.PreTerminal.Stage.lowCase
+#print axioms Classification.General.PreTerminal.Stage.penultimate
+#print axioms Classification.General.PreTerminal.Stage.cell
+#print axioms Classification.General.PreTerminal.Stage.cap
+#print axioms Classification.General.PreTerminal.first
+#print axioms Classification.General.PreTerminal.agree
+#print axioms Classification.General.PreTerminal.Event.time
+#print axioms Classification.General.PreTerminal.Link.unique
+#print axioms Classification.General.PreTerminal.Stage.data
+#print axioms Classification.General.PreTerminal.Stage.finite
+#print axioms Classification.General.PreTerminal.Stage.past
+#print axioms Classification.General.PreTerminal.Stage.project
+#print axioms Classification.General.PreTerminal.Stage.inheritMark
+#print axioms Classification.General.PreTerminal.Stage.predecessor
+#print axioms Classification.General.PreTerminal.stabilize
+#print axioms Classification.General.PreTerminal.Stage.guard
+#print axioms Classification.General.PreTerminal.Stage.transfer
+#print axioms Classification.General.PreTerminal.Stage.chain
+#print axioms Classification.General.PreTerminal.Stage.highCase
+#print axioms Classification.General.PreTerminal.Stage.alternative
+#print axioms Classification.General.PreTerminal.endpoint
+#print axioms Classification.General.PreTerminal.ends
+#print axioms Classification.General.PreTerminal.Stage.from_witness
+#print axioms Classification.General.PreTerminal.records_from_line
+#print axioms Classification.General.Physical.Pre.clocks
+#print axioms Classification.General.Physical.Pre.cap_checked
+#print axioms Classification.General.Physical.Pre.cap_eq
+#print axioms Classification.General.Physical.Pre.active_unit
+#print axioms Classification.General.Physical.Pre.OpenRow.needed
+#print axioms Classification.General.Physical.Pre.OpenBase.inputs
+#print axioms Classification.General.PreSurvive.translate
+#print axioms Classification.General.PreSurvive.unshift
+#print axioms Classification.General.PreSurvive.loss
+#print axioms Classification.General.PreSurvive.plateau
+#print axioms Classification.General.PreSurvive.prefix_height
+#print axioms Classification.General.PreSurvive.before
+#print axioms Classification.General.PreSurvive.after
+#print axioms Classification.General.PreSurvive.depth
+#print axioms Classification.General.PreSurvive.trial_safe
+#print axioms Classification.General.PreSurvive.initial
+#print axioms Classification.General.PreSurvive.attached
+#print axioms Classification.General.PreSurvive.phase
+#print axioms Classification.General.PreSurvive.advance
+#print axioms Classification.General.PreSurvive.all
+#print axioms Classification.General.PreSurvive.agree
+#print axioms Classification.General.PreSurvive.finite
+#print axioms Classification.General.PreSurvive.covered_safe
+#print axioms Classification.General.PreSurvive.covered
+#print axioms Classification.General.PreSurvive.ordinary
