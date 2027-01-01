@@ -6,7 +6,7 @@ $128\le b\le256$ uses the pre-hold part of
 last hold on a passing group. It also proves the narrow arrival
 estimate at **every** step where that estimate is needed. These two
 facts permit a simpler finite test. The classification in this range
-still has two hypotheses, given in Section 4 below.
+still has three local hypotheses, given in Section 4 below.
 
 ## 1. Prices and the simpler table
 
@@ -130,22 +130,57 @@ is preserved. The [Lean input generator](emit_obstructions.py)
 changes the labels, caps and width choices before regenerating the
 time tests. Equal requests are identified only after those changes.
 
-## 4. Remaining hypotheses and verification
+## 4. Reduction to local comparisons
+
+[The inner fast cell](../../lean/Classification/General/PreInnerFinite.lean)
+now has an exit law for every odd part in this range. It uses the same
+certified height and speed data. The chosen coefficient is
+$\lfloor 3(b-1)/4\rfloor+5$. Its two weights are
+$(13b-1)/(13b)$ and $(2b-11)/(2b)$. These inequalities are kernel
+computations at the 129 radices, including both endpoints.
+
+[Height selection](../../lean/Classification/General/SelectedEntrance.lean)
+requires arbitrarily large comparison orders. This quantifier allows
+the restricted sequence in [LastReset](../comparison/LastReset.md).
+[The integer choice](../../lean/Classification/General/PreScale.lean)
+supplies these orders before placement. Write $H$ for a comparison
+order and $h$ for a candidate physical height. At the last negative
+input before the next cut, put $w=(b-4)b^H+X$ for the signed depth
+$X$. With $A=C+j-q$, the
+[exact new height](../../lean/Classification/General/PreAffine.lean) is
+$$
+ (b-1)h+w+s_b(w)+A-\big((b-1)H+(b-4)+(b-4)b^H\big).
+$$
+Thus a bounded list of $w$ values gives a bounded list of translated
+exceptional sets. The [common-height argument](../../lean/Classification/General/PreSelect.lean)
+allows that list to depend on the comparison order.
 
 The [combined statement](../../lean/Classification/Native/PreHold.lean)
-requires the following assertions on each row.
+`from_local_comparisons` has no hypotheses involving the drift. It
+requires the following [three assertions](../../lean/Classification/General/PreLocal.lean)
+for each row.
 
-* [Failed passages](../../lean/Classification/General/PreWindow.lean).
-  If fast passage fails at the first speed-$b$ price, then for one
-  common choice of $g_i$ or $g_i+1$ there are arbitrarily high
-  zero-lead hits for every preceding phase. The
-  [conversion to inverse equations](../../lean/Classification/General/PreZeroLaunch.lean)
-  is proved. Its converse is unnecessary.
-* [Release](../../lean/Classification/General/PreArrival.lean).
-  Select heights suitable for both paths at which the signed
-  comparison for $A>a_k$ gives the required left arrival.
-  [VariableHeights](VariableHeights.md) describes this part of the
-  hand argument.
+* **Next price.** On a failed fast passage, the first list either gives
+  zero-lead hits on every preceding phase, or has one mark per tag,
+  a hit and a mark other than a zero-lead hit. The latter two marks
+  need not coincide. The [all-miss case](../../lean/Classification/General/PreMiss.lean)
+  already forces passage. It remains to show that, if the first list
+  does not give all the required zero leads, price $g_i+1$ does.
+  [Conversion to inverse equations](../../lean/Classification/General/PreZeroLaunch.lean)
+  is proved.
+* **Unit launches.** For each realized first unit price $a_i$,
+  fixed phase and boost $m$ with $a_i+m<C$, prove that the exceptional
+  starting offsets for the prefixed launches $m b^n+v$ are negligible
+  on short intervals. The [lift](../../lean/Classification/General/PreUnitLift.lean)
+  already transfers success at arbitrarily large orders to the required
+  endpoint estimates and joins the finitely many families.
+* **Final image.** Bound the number of possible $w$ values across
+  the height interval at each chosen order and establish the range in
+  [FiniteEnd](../../lean/Classification/General/PreImage.lean). The
+  [release estimate](../../lean/Classification/General/PreRestart.lean)
+  and the shift argument then supply a common height.
+
+## 5. Verification
 
 From `generalization/all_bases/lean` run
 

@@ -17,13 +17,14 @@ variable {b e m α K T W x y L U : Nat} {A C : Int}
 
 /-- The comparison data for a fixed outer goal. Bounds on the number
 and size of translations and a negligible family suffice. Their signs
-are unrestricted. The required precision and cutoff may depend on d. -/
+are unrestricted. A cofinal set of comparison orders suffices, since
+fast_heights supplies the inner placement at every large order. -/
 def ShiftControl (b e K : Nat) (C : Int) (goal : Nat → Nat → Prop) : Prop :=
   ∃ l u q j a : Nat, 0 < l ∧ l < u ∧ u ≤ q ∧ q < 2*l ∧
     ∀ d : Nat, e < d → ((d : Int)+C)%↑(b-1 : Nat) = (2 : Int)%↑(b-1 : Nat) →
-      ∃ (F : Nat) (Bad : Fin F → Nat → Prop) (N c N₀ E H₁ : Nat),
+      ∃ (F : Nat) (Bad : Fin F → Nat → Prop) (N c N₀ E : Nat),
         (∀ i, Negligible b (Bad i)) ∧
-        ∀ h t n X Z : Nat, H₁ ≤ h → b^t ≤ h → h < b^(t+1) →
+        ∀ H : Nat, ∃ h ≥ H, ∀ t n X Z : Nat, b^t ≤ h → h < b^(t+1) →
           N₀ < n → l*t < q*n → q*n < u*t → a+E ≤ h →
           j*b^(h-a) < X → (X-j*b^(h-a))*b^E < b^(h-a) →
           X = Z+b^(n-1)*b^n →
@@ -42,15 +43,15 @@ theorem ShiftControl.place {goal : Nat → Nat → Prop} (control : ShiftControl
       WindowBudget b n B L U C ∧ goal r Y := by
   obtain ⟨l,u,q,j,a,hl,hlu,huq,slope,compare⟩ := control
   obtain ⟨d,N,after,pad,ready⟩ := fast_heights hb e L U j a C hD hm hK hl hlu huq exit
-  obtain ⟨F,Bad,M,c,N₀,E,H₁,thin,input⟩ := compare d after pad
+  obtain ⟨F,Bad,M,c,N₀,E,thin,cofinal⟩ := compare d after pad
   obtain ⟨H₂,avoid⟩ := (UniformNegligible.of_fin thin).avoid
     (by omega : 2 ≤ b) slope huq (by omega : 0 < b-1) (by omega : 0 < K) j a M c
   obtain ⟨H₀,families⟩ := ready N₀ E
-  let h := H₀+H₁+H₂
+  obtain ⟨h,large,input⟩ := cofinal (H₀+H₂)
   obtain ⟨t,n,X,Z,ht,ht',hn,left,right,ha,hx,error,family⟩ :=
-    families h (by unfold h; omega)
+    families h (by omega)
   obtain ⟨moves,count,offset,good⟩ :=
-    input h t n X Z (by unfold h; omega) ht ht' hn left right ha hx error family.strip
+    input t n X Z ht ht' hn left right ha hx error family.strip
   have top : X ≤ (j+1)*b^(h-a) := by
     have := Nat.le_mul_of_pos_right (X-j*b^(h-a)) (Nat.pow_pos (n:=E) (by omega : 0 < b))
     rw [Nat.succ_mul]
@@ -58,7 +59,7 @@ theorem ShiftControl.place {goal : Nat → Nat → Prop} (control : ShiftControl
   have scale : Scale b l u q j a h (b^n) Z :=
     Scale.of_window ht ht' left right rfl family.strip top
   obtain ⟨r,_,_,sel,mem,_,_,_,_,_,safe⟩ :=
-    avoid h (by unfold h; omega) _ _ _ _ family.grid scale moves count offset
+    avoid h (by omega) _ _ _ _ family.grid scale moves count offset
   obtain ⟨d',Y,i,y,p⟩ := family.placements r sel
   exact ⟨d,d',n,X,Y,Z,_,_,r,i,y,N,p,family.budget,good r mem safe Y p.edge⟩
 

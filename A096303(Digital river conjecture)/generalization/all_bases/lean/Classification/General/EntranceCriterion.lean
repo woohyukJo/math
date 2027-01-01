@@ -17,11 +17,14 @@ theorem ShiftControl.lift {b e K : Nat} {C : Int} {goal goal' : Nat → Nat → 
   refine ⟨l,u,q,j,a,hl,left,right,slope,?_⟩
   intro d after pad
   obtain ⟨R,step⟩ := improve d after
-  obtain ⟨F,Bad,N,c,N₀,E,H,thin,input⟩ := source d after pad
-  refine ⟨F,Bad,N,c,N₀+K+(b-1)*R,E,H,thin,?_⟩
-  intro h t n X Z hh ht ht' hn low high ha first error eq
+  obtain ⟨F,Bad,N,c,N₀,E,thin,cofinal⟩ := source d after pad
+  refine ⟨F,Bad,N,c,N₀+K+(b-1)*R,E,thin,?_⟩
+  intro H
+  obtain ⟨h,order,input⟩ := cofinal H
+  refine ⟨h,order,?_⟩
+  intro t n X Z ht ht' hn low high ha first error eq
   obtain ⟨moves,count,size,applyAt⟩ :=
-    input h t n X Z hh ht ht' (by omega) low high ha first error eq
+    input t n X Z ht ht' (by omega) low high ha first error eq
   refine ⟨moves,count,size,?_⟩
   intro r mem safe Y boundary
   have hp := pow_grows hb n

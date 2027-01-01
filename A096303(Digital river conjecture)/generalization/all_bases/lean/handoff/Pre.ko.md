@@ -1,6 +1,6 @@
 # 128~256진법의 공통 조기 도달과 정지 이전 판정
 
-[CommonExit.lean](../Classification/Native/CommonExit.lean)의 `Classification.Native.early_on_all_rows`는 11~256진법의 모든 비영 순환에서 `Launch.Early`를 증명한다. 128~256에서 `all_launches`는 단위 기울기 계수와 실패 라벨을 어떻게 정하든 필요한 출발 조건을 모두 준다. 이 구간의 합류 판정은 아래 두 조건을 가정한다. 2~127의 [전체 판정](Early.ko.md)은 이 조건과 독립이다.
+[CommonExit.lean](../Classification/Native/CommonExit.lean)의 `Classification.Native.early_on_all_rows`는 11~256진법의 모든 비영 순환에서 `Launch.Early`를 증명한다. 128~256에서 `all_launches`는 단위 기울기 계수와 실패 라벨을 어떻게 정하든 필요한 출발 조건을 모두 준다. 이 구간의 합류 판정은 아래 세 비교 명제를 가정한다. 2~127의 [전체 판정](Early.ko.md)은 이 조건과 독립이다.
 
 ## 공통 조기 도달의 증명
 
@@ -19,10 +19,13 @@ $P=b^h$, $Q=P/b$, $R=Q/b$로 둔다. $j$번 블록의 마지막 정지 시각 $T
 
 ## 재개할 명제
 
-[통합 정리](../Classification/Native/PreHold.lean)의 `from_windows_and_release`에 [`Physical.Pre.OpenBase`](../Classification/General/PreRoute.lean)를 공급한다. 각 행에서 다음 두 명제가 남았다.
+[통합 정리](../Classification/Native/PreHold.lean)의 `from_local_comparisons`는 이동량과 시작값이 들어가지 않는 [`Physical.Pre.LocalComparisons b`](../Classification/General/PreLocal.lean)에서 모든 이동량의 합류 판정을 준다. 아래 세 항목이 현재 정리의 가정이다.
 
-1. [`Windows.last`](../Classification/General/PreWindow.lean)는 빠른 통과 실패 시 $g$ 또는 $g+1$ 중 하나에서 필요한 모든 직전 위상이 임의로 높은 차수의 정시 도달을 갖는다는 명제다. [실제 도달에서 역방향 점화식으로의 환원](../Classification/General/PreZeroLaunch.lean), [유한 역상 판정](../Classification/General/PreInvCover.lean)과 [실패 라벨](../Classification/General/PreMark.lean)은 이미 있다. 한 순환 안에서 같은 하한을 쓰므로 이웃한 두 그룹의 실제 $g$를 비교할 필요가 없다.
-2. [`Places r D e m (FreeHeight r D)`](../Classification/General/PreLocation.lean)는 이른 정지 뒤의 왼쪽 진입을 보장하는 높이 선택이다. [가변 높이](../../notes/rivers/VariableHeights.md)와 [마지막 초기화](../../notes/comparison/LastReset.md)를 참조한다.
+1. **빠른 직선의 다음 계수**인 [`NextPrice`](../Classification/General/PreLocal.lean)를 증명한다. $g$에서 첫 통과에 실패하고 필요한 모든 위상의 정시 도달을 얻지 못한 경우를 본다. [첫 표의 안정화](../Classification/General/PreTag.lean)와 [모두 미달인 경우의 배제](../Classification/General/PreMiss.lean)로 태그마다 기록이 하나이고 표에 도달 기록이 있다는 데까지 증명했다. 이 조건에서 $g+1$의 정시 도달 목록을 얻어야 한다. [실제 도달에서 역방향 식](../Classification/General/PreZeroLaunch.lean)과 [유한 판정](../Classification/General/PreInvCover.lean)은 완료됐다.
+2. **단위 직선의 시작값**에 대한 [`SparseStarts`](../Classification/General/PreLocal.lean)를 증명한다. 고정 위상과 $a_i+m<C$에서 허용되는 모든 $Q=b^n$에 대해 $mQ+v$가 계수 $a_i$에서 성공하는지 본다. 이를 어기는 $v$가 [짧은 구간에서 희박함](../../notes/comparison/LocalLaunches.md)을 보인다. [단위 직선의 유한 기록](../Classification/General/PreUnitRecord.lean), [더 높은 차수의 성공을 현재 차수로 옮기기](../Classification/General/PreUnitLift.lean), 여러 예외 집합의 결합은 완료했다.
+3. **마지막 갱신의 가능한 값**을 [`FiniteEnd`](../Classification/General/PreImage.lean)로 제한한다. [정수 차수 선택](../Classification/General/PreScale.lean)은 임의로 큰 차수를 [LastReset 식 (3)](../../notes/comparison/LastReset.md)에 맞게 고른다. 마지막 음수 입력에서 $w=(b-4)b^H+X$의 값이 높이 구간에 걸쳐 유계 개수만 발생하고 범위를 만족함을 보여야 한다. 그 뒤의 [일차식](../Classification/General/PreAffine.lean)과 [높이 선택](../Classification/General/PreSelect.lean)은 증명했다.
+
+[안쪽 구간의 통과](../Classification/General/PreInnerFinite.lean)는 기존 증서에서 도출했다. `ShiftControl`에서 비교 차수는 임의로 큰 한 차수를 선택하면 충분하다. [해설](../../notes/rivers/LeanPreHold.md)에 원고와 Lean에서 사용한 상수와 표의 차이를 정리했다.
 
 ## 검사
 

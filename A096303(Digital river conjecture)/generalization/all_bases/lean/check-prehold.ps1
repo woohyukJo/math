@@ -20,7 +20,7 @@ try {
             throw "Missing $file. Run check-prehold.ps1 -Refresh to prepare all inputs."
         }
     }
-    lake build +Classification.General.PreRoute
+    lake build +Classification.General.PreLocal
     if ($LASTEXITCODE) { throw 'Pre-hold analytic proof failed' }
     lake env lean -o "$out/PreHold.olean" Classification/Native/PreHold.lean
     if ($LASTEXITCODE) { throw 'Pre-hold reduction failed' }
@@ -36,6 +36,15 @@ try {
         'Classification.General.PreTerminal.ends' = $false
         'Classification.General.PreTerminal.records_from_line' = $false
         'Classification.General.PreTail.supported_of_launches' = $false
+        'Classification.General.PreInner.finite' = $false
+        'Classification.General.PreTag.firstLine' = $false
+        'Classification.General.PreMiss.firstLine' = $false
+        'Classification.General.PreUnitRecord.settle' = $false
+        'Classification.General.PreUnitLift.of_lines' = $false
+        'Classification.General.Physical.Pre.LocalComparisons.ready' = $false
+        'Classification.General.Physical.Pre.Comparisons.source' = $false
+        'Classification.Native.inner_law' = $true
+        'Classification.Native.from_local_comparisons' = $true
         'Classification.Native.PreInv.tested' = $true
         'Classification.Native.early_on_all_rows' = $true
         'Classification.Native.last_clocks' = $true
