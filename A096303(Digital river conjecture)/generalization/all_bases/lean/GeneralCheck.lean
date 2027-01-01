@@ -121,6 +121,13 @@ import Classification.General.WordBlocks
 import Classification.General.WordFull
 import Classification.General.WordRoute
 import Classification.General.WordRepeat
+import Classification.General.RevBlockGrid
+import Classification.General.RevBlockEval
+import Classification.General.RevBlockInputs
+import Classification.General.RevBlockCheck
+import Classification.General.RevBlockSound
+import Classification.General.RevBlockCover
+import Classification.General.RevBlockLink
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -865,3 +872,15 @@ import Classification.General.WordRepeat
 #print axioms Classification.General.LowerWord.repeated
 #print axioms Classification.General.LowerWord.last
 #print axioms Classification.General.LowerWord.route
+#print axioms Classification.General.RevBlock.Graph.estimate
+#print axioms Classification.General.RevBlock.Eval.finite_graph
+#print axioms Classification.General.RevBlock.Eval.scalar_sound
+#print axioms Classification.General.RevBlock.Eval.checked
+#print axioms Classification.General.RevBlock.Eval.counts
+#print axioms Classification.General.RevBlock.Eval.fixed_ok
+#print axioms Classification.General.RevBlock.Eval.center_ok
+#print axioms Classification.General.RevBlock.Eval.split_ok
+#print axioms Classification.General.RevBlock.Eval.signed_key
+#print axioms Classification.General.RevBlock.Eval.centered_key
+#print axioms Classification.General.RevBlock.Eval.signed
+#print axioms Classification.General.RevBlock.Eval.centered

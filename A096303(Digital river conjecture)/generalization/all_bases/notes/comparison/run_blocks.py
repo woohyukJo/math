@@ -1,4 +1,4 @@
-"""Run graphs, windows, seeds or terminal cell checks, with optional reuse by fingerprint.
+"""Run graphs, windows, seeds, terminal or signed word checks, with optional reuse by fingerprint.
 The corresponding PowerShell scripts build the Lean libraries.
 """
 from argparse import ArgumentParser
@@ -28,11 +28,24 @@ def record(log, s):
 
 
 def run(options):
-    prefix = ("Exit" if options.terminals else "Seed" if options.seeds else
+    prefix = ("Recover" if options.recover else "RevBlock" if options.reverse else
+              "Word" if options.words else "Exit" if options.terminals else "Seed" if options.seeds else
               "Unit" if options.units else "Block")
     report = ROOT / ".lake/build" / (prefix.lower() + "-check")
     log_path = report / "progress.log"
-    if options.terminals:
+    if options.recover:
+        engines = ("PeakUpper", "PeakMachine", "PeakCheck", "RecoverEval")
+        inputs = "RecoverInputs"
+        modules = (*engines, inputs, "PeakSkip")
+    elif options.reverse:
+        engines = ("BlockEval", "BlockSearch", "Mass", "MassGrid", "RevBlockEval")
+        inputs = "RevBlockInputs"
+        modules = (*engines, inputs)
+    elif options.words:
+        engines = ("PeakUpper", "PeakMachine", "PeakCheck", "ExitEval", "ExitTable", "WordEval")
+        inputs = "ExitInputs"
+        modules = (*engines, inputs, "PeakSkip")
+    elif options.terminals:
         engines = ("PeakUpper", "PeakMachine", "PeakCheck", "ExitEval", "ExitTable")
         inputs = "ExitInputs"
         modules = (*engines, inputs, "PeakSkip")
@@ -53,7 +66,7 @@ def run(options):
         record(log_path, s)
 
     jobs = (GENERAL / f"{inputs}.lean").read_text(encoding="utf-8")
-    parts = re.findall(r"def part(\d+) : List (?:Job|Case)", jobs)
+    parts = re.findall(r"def part(\d+) : List (?:Job|Case|Task)", jobs)
     if not parts or len(set(parts)) != len(parts):
         raise ValueError("Missing or duplicate part names.")
     if options.parts:
@@ -126,6 +139,9 @@ if __name__ == "__main__":
     kind.add_argument("--units", action="store_true")
     kind.add_argument("--seeds", action="store_true")
     kind.add_argument("--terminals", action="store_true")
+    kind.add_argument("--words", action="store_true")
+    kind.add_argument("--reverse", action="store_true")
+    kind.add_argument("--recover", action="store_true")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--status", action="store_true")
     parser.add_argument("--parts")
