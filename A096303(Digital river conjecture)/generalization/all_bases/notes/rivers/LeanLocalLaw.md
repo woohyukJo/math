@@ -57,7 +57,7 @@ gap in the chosen range, after averaging over a uniform input.
 bounds the failed fraction. The product law transfers this estimate to
 the actual orbit. A finite union over the permitted gaps proves the claim.
 
-For the pre-hold argument it remains to supply a sufficiently dense
-family of successful offsets at a fixed clock for each relevant tag
-and price. [PreLaw](../../lean/Classification/General/PreLaw.lean)
+For the pre-hold argument the [image theorem](LeanImageNet.md)
+reduces the density condition to bounded gaps in the input of a finite
+sequence of digit additions. [PreLaw](../../lean/Classification/General/PreLaw.lean)
 converts that hypothesis to the required sparse exceptional set.

@@ -456,6 +456,22 @@ import Classification.General.PreLawMeet
 import Classification.General.PreLawRare
 import Classification.General.PreLawSquare
 import Classification.General.PreLawUniform
+import Classification.General.PreNet
+import Classification.General.PreNetBoundary
+import Classification.General.PreNetChildren
+import Classification.General.PreNetChunk
+import Classification.General.PreNetDescent
+import Classification.General.PreNetEnergy
+import Classification.General.PreNetExtent
+import Classification.General.PreNetImage
+import Classification.General.PreNetLinear
+import Classification.General.PreNetModel
+import Classification.General.PreNetRoof
+import Classification.General.PreNetScale
+import Classification.General.PreNetScales
+import Classification.General.PreNetSpread
+import Classification.General.PreNetTally
+import Classification.General.PreNetWindow
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2419,3 +2435,69 @@ import Classification.General.PreLawUniform
 #print axioms Classification.General.PreNearby.cube.last
 #print axioms Classification.General.PreNearby.all_shifts
 #print axioms Classification.General.PreNearby.flat
+#print axioms Classification.General.PreNearby.normal_mod
+#print axioms Classification.General.PreNearby.of_seeds
+#print axioms Classification.General.PreNearby.Spread.count_cast
+#print axioms Classification.General.PreNearby.Spread.front
+#print axioms Classification.General.PreNearby.Spread.back
+#print axioms Classification.General.PreNearby.Spread.band
+#print axioms Classification.General.PreNearby.Spread.block_bound
+#print axioms Classification.General.PreNearby.Spread.count_guard
+#print axioms Classification.General.PreNearby.Spread.count_many
+#print axioms Classification.General.PreNearby.Spread.no_carry
+#print axioms Classification.General.PreNearby.Spread.Model.separate
+#print axioms Classification.General.PreNearby.Spread.Model.child
+#print axioms Classification.General.PreNearby.Spread.glue
+#print axioms Classification.General.PreNearby.Spread.cap
+#print axioms Classification.General.PreNearby.Spread.shift
+#print axioms Classification.General.PreNearby.Spread.sum_blocks
+#print axioms Classification.General.PreNearby.Spread.no_holes
+#print axioms Classification.General.PreNearby.Spread.Model.scaled
+#print axioms Classification.General.PreNearby.Spread.Model.descend
+#print axioms Classification.General.PreNearby.Spread.Model.interior
+#print axioms Classification.General.PreNearby.Spread.Balanced.energy
+#print axioms Classification.General.PreNearby.Spread.Balanced.test
+#print axioms Classification.General.PreNearby.Spread.average
+#print axioms Classification.General.PreNearby.Spread.compare
+#print axioms Classification.General.PreNearby.Spread.Model.extent
+#print axioms Classification.General.PreNearby.Spread.Model.bound
+#print axioms Classification.General.PreNearby.Spread.Model.fit
+#print axioms Classification.General.PreNearby.Spread.Model.cover_chunk
+#print axioms Classification.General.PreNearby.Spread.Model.image
+#print axioms Classification.General.PreNearby.Spread.Model.same
+#print axioms Classification.General.PreNearby.Spread.Model.nearby
+#print axioms Classification.General.PreNearby.Spread.Model.linear
+#print axioms Classification.General.PreNearby.Spread.Model.local_digits
+#print axioms Classification.General.PreNearby.Spread.Model.change
+#print axioms Classification.General.PreNearby.Spread.Model.cost
+#print axioms Classification.General.PreNearby.Spread.Model.varying
+#print axioms Classification.General.PreNearby.Spread.Model.motion
+#print axioms Classification.General.PreNearby.Spread.Model.identity
+#print axioms Classification.General.PreNearby.Spread.Model.cleans
+#print axioms Classification.General.PreNearby.Spread.Model.count_prefix
+#print axioms Classification.General.PreNearby.Spread.Model.roof
+#print axioms Classification.General.PreNearby.Spread.Model.square
+#print axioms Classification.General.PreNearby.Spread.Model.rare
+#print axioms Classification.General.PreNearby.Spread.Model.bracket
+#print axioms Classification.General.PreNearby.Spread.Model.scales
+#print axioms Classification.General.PreNearby.Spread.interval
+#print axioms Classification.General.PreNearby.Spread.borrow
+#print axioms Classification.General.PreNearby.Spread.spread
+#print axioms Classification.General.PreNearby.Spread.yes
+#print axioms Classification.General.PreNearby.Spread.bit_le
+#print axioms Classification.General.PreNearby.Spread.bit_small
+#print axioms Classification.General.PreNearby.Spread.join
+#print axioms Classification.General.PreNearby.Spread.mono
+#print axioms Classification.General.PreNearby.Spread.count_le
+#print axioms Classification.General.PreNearby.Spread.full_count
+#print axioms Classification.General.PreNearby.Spread.cover
+#print axioms Classification.General.PreNearby.Spread.count_union
+#print axioms Classification.General.PreNearby.Spread.singleton
+#print axioms Classification.General.PreNearby.Spread.of_list
+#print axioms Classification.General.PreNearby.Spread.fall.count_le
+#print axioms Classification.General.PreNearby.Spread.split_sum
+#print axioms Classification.General.PreNearby.Spread.one
+#print axioms Classification.General.PreNearby.Spread.selected
+#print axioms Classification.General.PreNearby.Spread.mask
+#print axioms Classification.General.PreNearby.Spread.balanced
+#print axioms Classification.General.PreNearby.Spread.swap
