@@ -19,10 +19,10 @@ $P=b^h$, $Q=P/b$, $R=Q/b$로 둔다. $j$번 블록의 마지막 정지 시각 $T
 
 ## 재개할 명제
 
-[통합 정리](../Classification/Native/PreHold.lean)의 `from_programs`에서는 아래 두 조건이 각 행에서 성립하면 모든 이동량의 합류 판정을 얻는다.
+[통합 정리](../Classification/Native/PreHold.lean)의 `from_images`에서는 아래 두 조건이 각 행에서 성립하면 모든 이동량의 합류 판정을 얻는다.
 
 1. **빠른 직선의 다음 계수**인 [`NextPrice`](../Classification/General/PreLocal.lean)를 증명한다. $g$에서 첫 통과에 실패하고 필요한 모든 위상의 정시 도달을 얻지 못한 경우를 본다. [첫 표의 안정화](../Classification/General/PreTag.lean)와 [모두 미달인 경우의 배제](../Classification/General/PreMiss.lean)로 태그마다 기록이 하나이고 표에 도달 기록이 있다는 데까지 증명했다. [고정 길이 비교로의 투영](../../notes/rivers/LeanFastMesh.md)을 통해 $g+1$에서 정시 도달 목록을 얻거나 태그마다 기록이 하나인 두 번째 표를 얻는다. [두 표가 동시에 있을 때의 통과](../Classification/General/PreSecond.lean)은 [두 번째 표의 합류](../Classification/General/PreFastMeet.lean)와 [성공 구간 전파](../Classification/General/PreFast.lean)를 사용해 `PreFast.Programs`로 줄였다. 이 가정의 구체적 목표는 `Families`다. [실제 도달에서 역방향 식](../Classification/General/PreZeroLaunch.lean)과 [유한 판정](../Classification/General/PreInvCover.lean)은 완료됐다.
-2. **단위 직선의 시작값**에 대한 [`SparseStarts`](../Classification/General/PreLocal.lean)를 증명한다. 고정 위상과 $a_i+m<C$에서 허용되는 모든 $Q=b^n$에 대해 $mQ+v$가 계수 $a_i$에서 성공하는지 본다. 이를 어기는 $v$가 [짧은 구간에서 희박함](../../notes/comparison/LocalLaunches.md)을 보인다. [단위 직선의 유한 기록](../Classification/General/PreUnitRecord.lean), [더 높은 차수의 성공을 현재 차수로 옮기기](../Classification/General/PreUnitLift.lean), 여러 예외 집합의 결합은 완료했다.
+2. **단위 직선의 시작값**에 대한 [`SparseStarts`](../Classification/General/PreLocal.lean)를 증명한다. 고정 위상과 $a_i+m<C$에서 허용되는 모든 $Q=b^n$에 대해 $mQ+v$가 계수 $a_i$에서 성공하는지 본다. [근방 합류](../../notes/rivers/LeanLocalLaw.md)와 [이전 시계로의 전파](../Classification/General/PreNearbyClock.lean)를 적용했다. 남은 명제는 [`PreNearby.Images`](../Classification/General/PreLaw.lean)이다. 고정된 시계 하나에서 성공 위치로부터 멀리 떨어진 시작값이 [짧은 구간에서 희박함](../../notes/comparison/LocalLaunches.md)을 보인다. [단위 직선의 유한 기록](../Classification/General/PreUnitRecord.lean), [더 높은 차수의 성공을 현재 차수로 옮기기](../Classification/General/PreUnitLift.lean), 여러 예외 집합의 결합은 완료했다.
 
 ## 완료한 마지막 갱신
 

@@ -445,6 +445,17 @@ import Classification.General.PreResetInnerLaw
 import Classification.General.PreResetInnerScale
 import Classification.General.PreResetInnerWindow
 import Classification.General.PreResetInnerWord
+import Classification.General.PreLaw
+import Classification.General.PreLawAverage
+import Classification.General.PreLawBias
+import Classification.General.PreLawBlock
+import Classification.General.PreLawCarry
+import Classification.General.PreLawCouple
+import Classification.General.PreLawMean
+import Classification.General.PreLawMeet
+import Classification.General.PreLawRare
+import Classification.General.PreLawSquare
+import Classification.General.PreLawUniform
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2355,3 +2366,56 @@ import Classification.General.PreResetInnerWord
 #print axioms Classification.General.PreResetInner.Ready.update
 #print axioms Classification.General.PreResetInner.Ready.normal
 #print axioms Classification.General.PreResetInner.Ready.block
+#print axioms Classification.General.PreNearby.sparse
+#print axioms Classification.General.PreNearby.Orth.test
+#print axioms Classification.General.PreNearby.vec.mul
+#print axioms Classification.General.PreNearby.unbiased
+#print axioms Classification.General.PreNearby.pulse.values
+#print axioms Classification.General.PreNearby.pulse.mod
+#print axioms Classification.General.PreNearby.pulse.sample_mod
+#print axioms Classification.General.PreNearby.product
+#print axioms Classification.General.PreNearby.fluctuation
+#print axioms Classification.General.PreNearby.single
+#print axioms Classification.General.PreNearby.cube.mul
+#print axioms Classification.General.PreNearby.cube.sub
+#print axioms Classification.General.PreNearby.pick_mean
+#print axioms Classification.General.PreNearby.conditional
+#print axioms Classification.General.PreNearby.tile_div
+#print axioms Classification.General.PreNearby.tile_add
+#print axioms Classification.General.PreNearby.shifted_digits
+#print axioms Classification.General.PreNearby.masked
+#print axioms Classification.General.PreNearby.carry
+#print axioms Classification.General.PreNearby.samples
+#print axioms Classification.General.PreNearby.couple
+#print axioms Classification.General.PreNearby.bias
+#print axioms Classification.General.PreNearby.mass.add
+#print axioms Classification.General.PreNearby.mass.sub
+#print axioms Classification.General.PreNearby.mass.mul
+#print axioms Classification.General.PreNearby.mass.const
+#print axioms Classification.General.PreNearby.mass.join
+#print axioms Classification.General.PreNearby.mass.bound
+#print axioms Classification.General.PreNearby.Tiny.add
+#print axioms Classification.General.PreNearby.Tiny.scale
+#print axioms Classification.General.PreNearby.Tiny.cancel
+#print axioms Classification.General.PreNearby.Tiny.eq
+#print axioms Classification.General.PreNearby.Close.same
+#print axioms Classification.General.PreNearby.Close.symm
+#print axioms Classification.General.PreNearby.Close.trans
+#print axioms Classification.General.PreNearby.Close.couple
+#print axioms Classification.General.PreNearby.Tiny.sum
+#print axioms Classification.General.PreNearby.near_dvd
+#print axioms Classification.General.PreNearby.meet_law
+#print axioms Classification.General.PreNearby.from_net
+#print axioms Classification.General.PreNearby.Rare.weaken
+#print axioms Classification.General.PreNearby.Rare.add
+#print axioms Classification.General.PreNearby.rare_many
+#print axioms Classification.General.PreNearby.support
+#print axioms Classification.General.PreNearby.count_limit
+#print axioms Classification.General.PreNearby.rare_failure
+#print axioms Classification.General.PreNearby.Orth.square
+#print axioms Classification.General.PreNearby.Orth.energy
+#print axioms Classification.General.PreNearby.square_pos
+#print axioms Classification.General.PreNearby.dot
+#print axioms Classification.General.PreNearby.cube.last
+#print axioms Classification.General.PreNearby.all_shifts
+#print axioms Classification.General.PreNearby.flat

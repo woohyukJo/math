@@ -1,5 +1,6 @@
 import Classification.General.PreOuter
 import Classification.General.PreFast
+import Classification.General.PreLaw
 import Classification.Native.CommonExit
 import Classification.Native.PreInvData
 
@@ -89,5 +90,15 @@ theorem from_programs (hb : 128 ≤ b) (top : b ≤ 256)
   obtain ⟨programs,starts⟩ := src r D mem key
   exact ⟨PreFast.transfer WideWitness.tested OrderedCharge.largeJobs_verified Peak.checked
     mem base (Peak.all_peaks mem) (Block.all_speeds mem) programs,starts,final_image mem base⟩
+
+/-- Only the successful-image and fast-program assertions remain. -/
+theorem from_images (hb : 128 ≤ b) (top : b ≤ 256)
+    (factor : b-1=2^α*m) (odd : m%2=1)
+    (src : ∀ r D, (r,D) ∈ Requests.records → r.b=b →
+      PreFast.Programs r D ∧ PreNearby.Images r D) : ∀ e, ExactCycles b m e := by
+  apply from_programs hb top factor odd
+  intro r D mem key
+  obtain ⟨programs,images⟩ := src r D mem key
+  exact ⟨programs,PreNearby.sparse mem (by omega) images⟩
 
 end Classification.Native
