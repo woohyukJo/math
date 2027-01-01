@@ -161,6 +161,22 @@ import Classification.General.CenterAdvance
 import Classification.General.CenterEarly
 import Classification.General.CenterRequests
 import Classification.General.EarlyExit
+import Classification.General.WideReverseCharge
+import Classification.General.WideReversePath
+import Classification.General.WideReverseMass
+import Classification.General.WideReverseDigit
+import Classification.General.WideReversePeak
+import Classification.General.WideReverse
+import Classification.General.WideRecoverLaw
+import Classification.General.WideRecoverSize
+import Classification.General.WideRecoverCharge
+import Classification.General.WideRecoverRun
+import Classification.General.WideRecoverPlace
+import Classification.General.WideRecover
+import Classification.General.WideTrack
+import Classification.General.WideLoss
+import Classification.General.WidePivot
+import Classification.General.WideStay
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -985,3 +1001,42 @@ import Classification.General.EarlyExit
 #print axioms Classification.General.EarlyExit.time
 #print axioms Classification.General.EarlyExit.assemble
 #print axioms Classification.General.EarlyExit.split_odd
+#print axioms Classification.General.WideReverse.bernoulli
+#print axioms Classification.General.WideReverse.lift_cost
+#print axioms Classification.General.WideReverse.price
+#print axioms Classification.General.WideReverse.unit_certificate
+#print axioms Classification.General.WideReverse.gain
+#print axioms Classification.General.WideReverse.charge
+#print axioms Classification.General.WideReverse.path
+#print axioms Classification.General.WideReverse.old_loss
+#print axioms Classification.General.WideReverse.new_loss
+#print axioms Classification.General.WideReverse.retained
+#print axioms Classification.General.WideReverse.before_lower
+#print axioms Classification.General.WideReverse.four
+#print axioms Classification.General.WideReverse.total
+#print axioms Classification.General.WideReverse.passed
+#print axioms Classification.General.WideReverse.scale_choice
+#print axioms Classification.General.WideReverse.bound
+#print axioms Classification.General.WideRecover.wide_space
+#print axioms Classification.General.WideRecover.wide_height
+#print axioms Classification.General.WideRecover.Trial.nonneg
+#print axioms Classification.General.WideRecover.capacity
+#print axioms Classification.General.WideRecover.digit_charge
+#print axioms Classification.General.WideRecover.pay
+#print axioms Classification.General.WideRecover.consumed
+#print axioms Classification.General.WideRecover.Trial.at_cut
+#print axioms Classification.General.WideRecover.Trial.recover
+#print axioms Classification.General.WideRecover.recover_of_estimate
+#print axioms Classification.General.WideRecover.place
+#print axioms Classification.General.WideRecover.recover
+#print axioms Classification.General.WideTrack.gap_one
+#print axioms Classification.General.WideTrack.square_mod
+#print axioms Classification.General.WideTrack.at_most
+#print axioms Classification.General.WideTrack.keep
+#print axioms Classification.General.WideTrack.output_gap
+#print axioms Classification.General.WideTrack.loss_position
+#print axioms Classification.General.WideTrack.large_order
+#print axioms Classification.General.WideTrack.lost_pivot
+#print axioms Classification.General.WideTrack.ends_before
+#print axioms Classification.General.WideTrack.restore
+#print axioms Classification.General.WideTrack.keep_to_cut
