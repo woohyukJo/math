@@ -472,6 +472,17 @@ import Classification.General.PreNetScales
 import Classification.General.PreNetSpread
 import Classification.General.PreNetTally
 import Classification.General.PreNetWindow
+import Classification.General.PreBridgeBefore
+import Classification.General.PreBridgeCell
+import Classification.General.PreBridgeEntry
+import Classification.General.PreBridgeGrid
+import Classification.General.PreBridgeHit
+import Classification.General.PreBridgeLaunch
+import Classification.General.PreBridgeMiss
+import Classification.General.PreBridgeProtect
+import Classification.General.PreBridgeRun
+import Classification.General.PreBridgeSecond
+import Classification.General.PreBridgeSequence
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2501,3 +2512,39 @@ import Classification.General.PreNetWindow
 #print axioms Classification.General.PreNearby.Spread.mask
 #print axioms Classification.General.PreNearby.Spread.balanced
 #print axioms Classification.General.PreNearby.Spread.swap
+#print axioms Classification.General.PreBridge.Cell.first
+#print axioms Classification.General.PreBridge.Cell.before
+#print axioms Classification.General.PreBridge.Cell.add
+#print axioms Classification.General.PreBridge.Cell.initial
+#print axioms Classification.General.PreBridge.cell
+#print axioms Classification.General.PreBridge.Cell.times
+#print axioms Classification.General.PreBridge.Cell.phase
+#print axioms Classification.General.PreBridge.prefix_phase
+#print axioms Classification.General.PreBridge.Cell.after
+#print axioms Classification.General.PreBridge.Cell.miss
+#print axioms Classification.General.PreBridge.tail
+#print axioms Classification.General.PreBridge.shift_mod
+#print axioms Classification.General.PreBridge.grid
+#print axioms Classification.General.PreBridge.nonnegative
+#print axioms Classification.General.PreBridge.sparse_grid
+#print axioms Classification.General.PreBridge.seed
+#print axioms Classification.General.PreBridge.hit_net
+#print axioms Classification.General.PreBridge.images
+#print axioms Classification.General.PreBridge.starts
+#print axioms Classification.General.PreBridge.launch
+#print axioms Classification.General.PreBridge.alternative
+#print axioms Classification.General.PreBridge.obtain_launch
+#print axioms Classification.General.PreBridge.miss_tail
+#print axioms Classification.General.PreBridge.miss_net
+#print axioms Classification.General.PreBridge.protect
+#print axioms Classification.General.PreBridge.Cell.live
+#print axioms Classification.General.PreBridge.Cell.norm
+#print axioms Classification.General.PreBridge.Cell.run
+#print axioms Classification.General.PreBridge.Cell.portion
+#print axioms Classification.General.PreBridge.Cell.fresh
+#print axioms Classification.General.PreBridge.Cell.final_value
+#print axioms Classification.General.PreBridge.Cell.second
+#print axioms Classification.General.PreBridge.choose_order
+#print axioms Classification.General.PreBridge.onset
+#print axioms Classification.General.PreBridge.model
+#print axioms Classification.General.PreBridge.growth

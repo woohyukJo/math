@@ -10,7 +10,7 @@ $$
 $$
 Suppose a set $F\subseteq\mathbb Z$ contains $Y(x)$ for inputs $x$ of bounded gaps. For every integer $k>0$ there are $L,M$ such that whenever $A+T\le b^p$ and $M(p+1)<T$, at most $T/k$ integers in $[A,A+T)$ have distance greater than $L$ from $F$.
 
-This is [Model.image](../../lean/Classification/General/PreNetImage.lean). It applies to the clock-two expression in [PowerLift](../comparison/PowerLift.md) after translating the input. The [phase version](../../lean/Classification/General/PreNet.lean) takes $F$ to consist of successful values in one phase. Constructing those successes from the terminal records is a separate obligation.
+This is [Model.image](../../lean/Classification/General/PreNetImage.lean). It applies to the clock-two expression in [PowerLift](../comparison/PowerLift.md) after translating the input. The [phase version](../../lean/Classification/General/PreNet.lean) takes $F$ to consist of successful values in one phase. The final section constructs these successes from the terminal records.
 
 ## Concentration and carries
 
@@ -31,3 +31,39 @@ $$
 The base scales use the bounded-gap assumption. At each larger scale the two losses are the contaminated children and a translation of at most $Cs$ per child. The saving at scale $w$ pays for both and leaves the stated saving since $2w\le s$.
 
 Finally choose $32kb^s\le T<32kb^{s+1}$ and cover the interval by aligned blocks. The displacements are bounded by a fixed multiple of $p+1$. Choosing $M$ sufficiently large confines any remaining bad blocks to the [outer boundary strips](../../lean/Classification/General/PreNetRoof.lean). The proof uses only kernel-checked arithmetic.
+
+## Successful images at the first unit price
+
+[The record construction](../../lean/Classification/General/PreBridgeLaunch.lean)
+selects one mark with the required phase. The nonzero condition and
+the [deadline theorem](../../lean/Classification/General/InverseHit.lean)
+exclude a hit with zero lead. The argument needs existence of a mark
+and the stabilized transitions. It does not require uniqueness by tag.
+
+At order $k$ put $D=b-1$ and $B=b^k$. Work in the ordinary cell at $B$
+and subtract $B$ from both coordinates. At clock one or two a local
+height at least $k$ suffices for success. Indeed [retention](../../lean/Classification/General/PreBridgeProtect.lean)
+protects that height through the linear delay for fresh entries of size
+at most $Dk+a^+$. A later negative excursion would have a last return
+to nonnegative height, followed by a segment ending below $16B/b$.
+The next mark requires a height at least $B-B/b$.
+
+For a miss of size $e+1$ the output $Dk+a-2-F_b(e)$ at clock one
+runs through [the whole tail of its phase](../../lean/Classification/General/PreBridgeMiss.lean),
+where $F_b(x)=x+s_b(x)$. For a hit of lead $n+1$ and gain $w$, set
+$$
+ O=2+a+F_b(w)+s_b(n),\qquad Dk=mb^r+x+O .
+$$
+Take $d_j=m-a-s_b(n-1-j)$ for $j<n$ and $d_n=m$ in the model above.
+The constant in $R$ is now $1-a-O$ and the constant in $Y$ is $O+a-3$.
+For $R\ge0$ the [actual clock-two value](../../lean/Classification/General/PreBridgeSecond.lean)
+is $mb^r+Y(x)$. The conditions $R\ge0$ and $x+O+m\equiv0\pmod D$
+hold together on a [bounded-gap set](../../lean/Classification/General/PreBridgeGrid.lean)
+by fixing sufficiently many low digits of $x$ to $b-1$.
+
+For large $x$ the bound $b^r\ge4(Y(x)+1)$ accommodates every low
+field. Also $mb^r+Y(x)\ge k$, since $x\le2Y(x)$ and $D\ge4$.
+Thus the onset factor is fixed before the exceptional density is chosen.
+[The two cases](../../lean/Classification/General/PreBridgeHit.lean)
+give the image condition and, by [nearby meeting](LeanLocalLaw.md),
+the sparse-start assertion on every applicable row.

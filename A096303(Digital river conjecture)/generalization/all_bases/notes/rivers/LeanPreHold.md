@@ -6,7 +6,7 @@ $128\le b\le256$ uses the pre-hold part of
 last hold on a passing group. It also proves the narrow arrival
 estimate at **every** step where that estimate is needed. These two
 facts permit a simpler finite test. The classification in this range
-still has two local hypotheses, given in Section 4 below.
+has one remaining local hypothesis, given in Section 4 below.
 
 ## 1. Prices and the simpler table
 
@@ -156,9 +156,7 @@ exceptional sets. The [common-height argument](../../lean/Classification/General
 allows that list to depend on the comparison order.
 
 The [combined statement](../../lean/Classification/Native/PreHold.lean)
-`from_programs` has no hypotheses involving the drift. It
-requires the following [two assertions](../../lean/Classification/Native/PreHold.lean)
-for each row.
+`from_fast` only requires the fast comparison below for each row.
 
 * **Next price.** On a failed fast passage, the first list either gives
   zero-lead hits on every preceding phase, or has one mark per tag,
@@ -171,12 +169,12 @@ for each row.
   passage implication for two single-valued tables. The [ordinary merger](../../lean/Classification/General/PreFastMeet.lean) and the [propagation of successful launches](../../lean/Classification/General/PreFast.lean) reduce that implication to the affine family in `PreFast.Programs`.
   [Conversion to inverse equations](../../lean/Classification/General/PreZeroLaunch.lean)
   is proved.
-* **Unit launches.** For each realized first unit price $a_i$,
-  fixed phase and boost $m$ with $a_i+m<C$, prove that the exceptional
-  starting offsets for the prefixed launches $m b^n+v$ are negligible
-  on short intervals. The [lift](../../lean/Classification/General/PreUnitLift.lean)
-  already transfers success at arbitrarily large orders to the required
-  endpoint estimates and joins the finitely many families.
+* **Unit launches.** [The record and image argument](LeanImageNet.md)
+  proves the sparse-start assertion at every realized first unit price
+  $a_i$ and boost $m$ with $a_i+m<C$. The
+  [lift](../../lean/Classification/General/PreUnitLift.lean) transfers
+  success at arbitrarily large orders to the required endpoint estimates
+  and joins the finitely many families.
 
 The [final-image theorem](../../lean/Classification/General/PreOuter.lean)
 is now proved. On the inner scale the [four short words](../../lean/Classification/General/PreFourthShort.lean)

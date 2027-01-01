@@ -1,6 +1,6 @@
 import Classification.General.PreOuter
 import Classification.General.PreFast
-import Classification.General.PreLaw
+import Classification.General.PreBridgeHit
 import Classification.Native.CommonExit
 import Classification.Native.PreInvData
 
@@ -8,7 +8,7 @@ import Classification.Native.PreInvData
 The proof through 127 is independent of this reduction. For the
 remaining timing rows the native data provide all numerical inputs
 to the two observations, the inverse check and the local inner exit.
-The remaining statements involve comparisons on one row only.
+The remaining hypothesis concerns only the fast comparison.
 -/
 namespace Classification.Native
 
@@ -91,7 +91,7 @@ theorem from_programs (hb : 128 ≤ b) (top : b ≤ 256)
   exact ⟨PreFast.transfer WideWitness.tested OrderedCharge.largeJobs_verified Peak.checked
     mem base (Peak.all_peaks mem) (Block.all_speeds mem) programs,starts,final_image mem base⟩
 
-/-- Only the successful-image and fast-program assertions remain. -/
+/-- Intermediate reduction to the image condition and fast programs. -/
 theorem from_images (hb : 128 ≤ b) (top : b ≤ 256)
     (factor : b-1=2^α*m) (odd : m%2=1)
     (src : ∀ r D, (r,D) ∈ Requests.records → r.b=b →
@@ -100,5 +100,18 @@ theorem from_images (hb : 128 ≤ b) (top : b ≤ 256)
   intro r D mem key
   obtain ⟨programs,images⟩ := src r D mem key
   exact ⟨programs,PreNearby.sparse mem (by omega) images⟩
+
+theorem unit_images (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b) :
+    PreNearby.Images r D :=
+  PreBridge.images mem hb (Peak.all_peaks mem) (Block.all_speeds mem)
+
+/-- The unit launches and the last reset have been supplied for every row. -/
+theorem from_fast (hb : 128 ≤ b) (top : b ≤ 256)
+    (factor : b-1=2^α*m) (odd : m%2=1)
+    (src : ∀ r D, (r,D) ∈ Requests.records → r.b=b → PreFast.Programs r D) :
+    ∀ e, ExactCycles b m e := by
+  apply from_images hb top factor odd
+  intro r D mem key
+  exact ⟨src r D mem key,unit_images mem (by omega)⟩
 
 end Classification.Native
