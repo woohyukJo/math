@@ -9,7 +9,7 @@ variable {b g k h n l m i j J V K L d w t lo hi u v R M H s q a T W C e B N U P 
 
 def edge (b h : Nat) := (b-1)*b^h
 def cost (b K : Nat) := (K+1)*(10*b)
-def delay (b d : Nat) := 3*b/5+d+2
+def delay (b d : Nat) := 14*b/25+d+2
 
 structure Late (b h d : Nat) (x : Nat → Nat) (s : Nat) : Prop where
   after : delay b d*b^h≤s

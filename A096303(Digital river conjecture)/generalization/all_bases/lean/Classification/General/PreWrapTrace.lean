@@ -12,7 +12,7 @@ structure Ready (b h g K : Nat) (A : Int) (allow : Int → Prop) : Prop where
   small : cost b K*h<b^h
   rot : ∀ j, 8≤j → Rotates (b^j) allow
   peak : LinearPeak b A K allow
-  span : 5*((g:Int)-A)≤3*(b:Int)
+  span : 25*((g:Int)-A)≤14*(b:Int)
   keep : PreUnitLift.Retain b 0 (20*b) h
   stage : ∃ T W, PreNext.Stage b (g+1) allow T W (h-3)
   law : Uniform b (h-3) g allow
@@ -22,7 +22,7 @@ theorem ready {r : Obstruction.Row} {P : PreTerminal.Mark → Prop}
     (words : PreMesh.Words r.b g (Group r i))
     (table : PreNext.Table r i (g+1) T W N P)
     (peak : LinearPeak r.b A K (Group r i))
-    (span : 5*((g:Int)-A)≤3*(r.b:Int)) :
+    (span : 25*((g:Int)-A)≤14*(r.b:Int)) :
     ∃ H, ∀ h≥H, Ready r.b h g K A (Group r i) := by
   have := price.base
   obtain ⟨J,low⟩ := uniform price words (rotates_group hr (by decide) i)

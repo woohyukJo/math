@@ -509,6 +509,12 @@ import Classification.General.PreWrapApproach
 import Classification.General.PreWrapTrace
 import Classification.General.PreWrapAgreement
 import Classification.General.PreFamilyWindows
+import Classification.General.PreLongGrid
+import Classification.General.PreWrapPrice
+import Classification.General.PreWrapRate
+import Classification.General.PreWrapBound
+import Classification.General.PreWrapUniform
+import Classification.General.PreWrapDuration
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2653,3 +2659,21 @@ import Classification.General.PreFamilyWindows
 #print axioms Classification.General.PreFast.Sync.Ready.agree
 #print axioms Classification.General.PreFast.Sync.choice
 #print axioms Classification.General.PreFast.four
+#print axioms Classification.General.PreLong.Grid.time_scale
+#print axioms Classification.General.PreLong.Grid.gain_scale
+#print axioms Classification.General.PreLong.Grid.one
+#print axioms Classification.General.PreLong.Grid.exclusion
+#print axioms Classification.General.PreFast.Sync.margins
+#print axioms Classification.General.PreFast.Sync.price_bound
+#print axioms Classification.General.PreFast.Sync.Grid.tuned
+#print axioms Classification.General.PreFast.Sync.Grid.check
+#print axioms Classification.General.PreFast.Sync.Grid.exclusion
+#print axioms Classification.General.PreFast.Sync.Grid.remove
+#print axioms Classification.General.PreFast.Sync.Grid.Base.bound
+#print axioms Classification.General.PreFast.Sync.Grid.uniform
+#print axioms Classification.General.PreFast.Sync.Grid.Base.all
+#print axioms Classification.General.PreFast.Sync.Grid.segment
+#print axioms Classification.General.PreFast.Sync.Grid.Valid.cheaper
+#print axioms Classification.General.PreFast.Sync.Grid.Valid.sub
+#print axioms Classification.General.PreFast.Sync.Grid.Bounds.duration
+#print axioms Classification.General.PreFast.Sync.Grid.Bounds.block

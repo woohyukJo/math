@@ -151,7 +151,7 @@ the time of the first stable mark.
 
 A [late final reset](../../lean/Classification/General/PreWrapReset.lean)
 means a hit of $Y$ between $(p+d+2)Q$ and $(b-1)Q+1$, inclusive,
-with no later hit in the last word. Here $p=\lfloor 3b/5\rfloor$.
+with no later hit in the last word. Here $p=\lfloor 14b/25\rfloor$. The [kernel comparison](../../lean/Classification/General/PreWrapPrice.lean) uses the largest low representative plus two on a failing group.
 The next value differs from $L$ by $O_b(h)$.
 For an excess over $Q$, removal of $(p+d+2)Q$ in time and $Q$ in
 space gives a coefficient below the floor. This proves the
@@ -171,3 +171,24 @@ four-word problem. The remaining [selection](../../lean/Classification/General/P
 requires both the late final reset and the signed agreement for the
 same height and digit. For every fixed $B$ and large $n$ the chosen
 height must satisfy $n+3\le h$ and $B(h+1)\le b^n$.
+
+## A common timing test
+
+For $z=(12b-1)/(12b)$ or $z=(b-5)/b$, write
+$B(i)=\sum_{j<i}z^j$. If an ordinary portion at price $g+q$ starts at
+height at most $xM$ between clocks $uQ$ and $vQ$, the inequality
+$$
+ B(v)-B(u)<z^q\big(B(y)-B(x)\big)
+$$
+excludes attainment of $yM$ by $vQ$ at all sufficiently large heights,
+for $0\le x<y\le b$ and $0\le u<v\le b$. The
+[exact test](../../lean/Classification/General/PreWrapRate.lean) works
+with integer numerators after shifting the spatial prefix by $b-y$.
+Its proof uses the [two-digit comparison](../../lean/Classification/General/PreLongGrid.lean)
+also used in the long reset words.
+
+One [common threshold](../../lean/Classification/General/PreWrapUniform.lean)
+works for both weights and all the leading digits when $q\le b$.
+Decreasing $q$ preserves the test. If only a duration of at most $tQ$
+is specified, the [duration bound](../../lean/Classification/General/PreWrapDuration.lean)
+uses the interval from zero through $(t+1)Q$.

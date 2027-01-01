@@ -1,4 +1,5 @@
 import Classification.General.PreWrapAgreement
+import Classification.General.PreWrapPrice
 
 /-! The remaining height selection concerns late final resets and the shorter signed system. The affine family no longer occurs in that selection. -/
 namespace Classification.General.PreFast
@@ -30,7 +31,7 @@ theorem four {r : Obstruction.Row} {D : Requests.Data}
   have price : PreTrack.Price r.b (fastAt r D i) (fastAt r D i+1) :=
     ⟨hb,(Obstruction.row_radix hr).2.1,by omega,by omega,by omega,by omega⟩
   have words := PreMesh.from_failure verified checked mem hb speed hi fail records
-  have prep := Sync.ready hr price words table est.peak est.span
+  have prep := Sync.ready hr price words table est.peak (Sync.price_bound mem hb upper)
   exact Sync.choice hb (by omega) prep
     (get i hi fail first upper L U N P records T W M Q table merge words (Sync.cost r.b K))
 

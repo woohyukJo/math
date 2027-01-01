@@ -55,7 +55,7 @@ theorem tail_peak (hb : 128≤b) (hh : 1≤h) (rot : Rotates (b^h) allow)
 
 theorem Series.ceiling (z : Series b h d g L allow π f) (late : Late b h d (f 0) s)
     (rot : Rotates (b^h) allow) (peak : LinearPeak b A K allow)
-    (span : 5*((g:Int)-A)≤3*(b:Int)) (digit : delay b d<b)
+    (span : 25*((g:Int)-A)≤14*(b:Int)) (digit : delay b d<b)
     (small : cost b K*h<b^h) (left : s<t) (right : t≤b^(h+1)) :
     f 0 t≤b^h+cost b K*h := by
   obtain ⟨_,_,init,seg⟩ := z.reset late
