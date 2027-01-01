@@ -39,10 +39,10 @@ private theorem reverse (hb : 2 ≤ b) (ctrl : Control b k F lo hi z) (stop : hi
   have := step.2 neg
   exact Or.inr ⟨(-1-z t).toNat,Nat.le_of_eq prev.symm,by omega⟩
 
-theorem Control.safe (ctrl : Control b k F lo hi z) (hb : 2 ≤ b)
-    (bound : Reverse.Bounded b 0 F (F+F/2)) (size : F+F/2 ≤ b^(k+1))
+theorem Control.safe_to {V : Nat} (ctrl : Control b k F lo hi z) (hb : 2 ≤ b)
+    (bound : Reverse.Bounded b 0 F V) (size : V ≤ b^(k+1))
     (start : -↑F ≤ z lo) (stop : hi ≤ b^k) (left : lo ≤ u) (right : u ≤ hi) :
-    -↑(F+F/2:Nat) ≤ z u := by
+    -↑(V:Nat) ≤ z u := by
   induction u using Nat.strongRecOn with
   | ind t ih =>
     have seg := reverse hb ctrl stop right (fun j l e => by
@@ -54,5 +54,11 @@ theorem Control.safe (ctrl : Control b k F lo hi z) (hb : 2 ≤ b)
     have := bound (by omega : b^k-t ≤ b^k-lo) seg init
     rw [debt,Nat.sub_sub_self (by omega : t ≤ b^k)] at this
     omega
+
+theorem Control.safe (ctrl : Control b k F lo hi z) (hb : 2 ≤ b)
+    (bound : Reverse.Bounded b 0 F (F+F/2)) (size : F+F/2 ≤ b^(k+1))
+    (start : -↑F ≤ z lo) (stop : hi ≤ b^k) (left : lo ≤ u) (right : u ≤ hi) :
+    -↑(F+F/2:Nat) ≤ z u :=
+  ctrl.safe_to hb bound size start stop left right
 
 end Classification.General.PreNext

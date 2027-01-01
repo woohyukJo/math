@@ -483,6 +483,16 @@ import Classification.General.PreBridgeProtect
 import Classification.General.PreBridgeRun
 import Classification.General.PreBridgeSecond
 import Classification.General.PreBridgeSequence
+import Classification.General.PreFamilyCut
+import Classification.General.PreFamilyInterval
+import Classification.General.PreFamilyRange
+import Classification.General.PreFamilyPivot
+import Classification.General.PreFamilySafe
+import Classification.General.PreFamilyTrack
+import Classification.General.PreFamilyReach
+import Classification.General.PreFamilySource
+import Classification.General.PreFamilyTail
+import Classification.General.PreFamilySupply
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2548,3 +2558,37 @@ import Classification.General.PreBridgeSequence
 #print axioms Classification.General.PreBridge.onset
 #print axioms Classification.General.PreBridge.model
 #print axioms Classification.General.PreBridge.growth
+#print axioms Classification.General.PreNext.Control.safe_to
+#print axioms Classification.General.PreFast.Deficit.step
+#print axioms Classification.General.PreFast.Deficit.residue
+#print axioms Classification.General.PreFast.adjust
+#print axioms Classification.General.PreFast.family
+#print axioms Classification.General.PreFast.families
+#print axioms Classification.General.PreFast.Sync.Room.limits
+#print axioms Classification.General.PreFast.Sync.Room.pivot_bounds
+#print axioms Classification.General.PreFast.Sync.Room.large
+#print axioms Classification.General.PreFast.Sync.Room.kbig
+#print axioms Classification.General.PreFast.Sync.Room.balance
+#print axioms Classification.General.PreFast.Sync.Room.close
+#print axioms Classification.General.PreFast.March.Segment.norm0
+#print axioms Classification.General.PreFast.March.Segment.update
+#print axioms Classification.General.PreFast.March.Segment.below
+#print axioms Classification.General.PreFast.March.Segment.control
+#print axioms Classification.General.PreFast.March.Segment.floor
+#print axioms Classification.General.PreFast.March.Segment.hit
+#print axioms Classification.General.PreFast.March.Segment.step
+#print axioms Classification.General.PreFast.March.Segment.translate
+#print axioms Classification.General.PreFast.March.Segment.close
+#print axioms Classification.General.PreFast.March.tracking
+#print axioms Classification.General.PreFast.March.Segment.farther
+#print axioms Classification.General.PreFast.March.Segment.march
+#print axioms Classification.General.PreFast.March.Segment.advance
+#print axioms Classification.General.PreFast.March.walk
+#print axioms Classification.General.PreFast.March.repair
+#print axioms Classification.General.PreFast.March.reach
+#print axioms Classification.General.PreFast.March.first
+#print axioms Classification.General.PreFast.March.from_source
+#print axioms Classification.General.PreFast.March.early
+#print axioms Classification.General.PreFast.Sync.control
+#print axioms Classification.General.PreFast.Sync.tail
+#print axioms Classification.General.PreFast.Sync.supplied

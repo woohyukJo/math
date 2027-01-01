@@ -92,5 +92,35 @@ The remaining fast comparison in
 the passage property in the presence of both single-valued tables.
 This is distinct from existence of either table. The
 [combined reduction](../../lean/Classification/Native/PreHold.lean)
-now uses the [final-image theorem](../../lean/Classification/General/PreOuter.lean). The remaining assertions concern the affine family and the unit launches in [LeanPreHold](LeanPreHold.md). Neither reduction assumes an upper
-bound on the drift or on the two starting points.
+now uses the [final-image theorem](../../lean/Classification/General/PreOuter.lean). The unit launch condition is supplied by the [image theorem](LeanImageNet.md).
+The remaining assertion is the affine family in [LeanPreHold](LeanPreHold.md).
+
+## Reaching the outer window
+
+For the remaining affine family, set $T=b^k$ and $P=bT$. From a
+clock-one or clock-two input between $3T$ and $4T$, the path reaches
+$P$ by $(b-1)T/b+1$. The [proof](../../lean/Classification/General/PreFamilySource.lean)
+starts at the strictly positive cut $T/b$. Retention up to that
+cut puts the trajectory at height at least $2T$.
+
+On the segment beginning at $jT/b$ subtract $(j+1)T$ in space.
+The two removed prefixes differ in digit sum by one. Up to the next
+target the resulting signed comparison has price $g+1$, on either
+side of zero. A first hit leaves an admissible initial height at
+the next cut by the reverse bound. A miss leaves a bounded deficit
+by the fixed mesh theorem. At the final cut one more update covers
+that deficit by complementation. This proves
+[the segment iteration](../../lean/Classification/General/PreFamilyReach.lean)
+without prescribing an artificial initial state at clock zero.
+
+For any fixed $K>0$, [the tail bound](../../lean/Classification/General/PreFamilySupply.lean)
+now confines $x(t)-P$ between $-D(k+1)-\lfloor D(k+1)/K\rfloor$ and
+a linear function of $k$ throughout the last $T/b-1$ inputs, with
+$D=b-1$. If $x(T)+1+u=P$, the [last update](../../lean/Classification/General/PreFamilyCut.lean)
+gives
+$$
+ x(T+1)-P=Dk-A,\qquad A=u+s_b(u)+2-D-g.
+$$
+Its residue is determined by the final phase. It suffices to make
+$u$ constant over the [specified interval of orders](../../lean/Classification/General/PreFamilyInterval.lean).
+The tail bound alone does not prove this constancy.
