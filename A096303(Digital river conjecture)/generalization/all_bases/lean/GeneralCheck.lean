@@ -605,6 +605,18 @@ import Classification.General.RadixRingSplit
 import Classification.General.RadixRingMixed
 import Classification.General.RadixRingSigned
 import Classification.General.RadixRingClosed
+import Classification.General.RadixRunStarts
+import Classification.General.RadixRunStrip
+import Classification.General.RadixRunOrder
+import Classification.General.RadixRunWeight
+import Classification.General.RadixRunMark
+import Classification.General.RadixRunWindow
+import Classification.General.RadixRunTail
+import Classification.General.RadixRunLength
+import Classification.General.RadixRunTest
+import Classification.General.RadixRunRanges
+import Classification.General.RadixRunGreedy
+import Classification.General.RadixRunStop
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3091,3 +3103,54 @@ import Classification.General.RadixRingClosed
 #print axioms Classification.General.Radix.Walk.blocked
 #print axioms Classification.General.Radix.Prices.signed
 #print axioms Classification.General.Radix.Prices.impossible
+#print axioms Classification.General.Radix.Run.tiny
+#print axioms Classification.General.Radix.Run.first_zero
+#print axioms Classification.General.Radix.Run.final_zero
+#print axioms Classification.General.Radix.Run.first_last
+#print axioms Classification.General.Radix.Run.Last.next
+#print axioms Classification.General.Radix.Run.Strip.bound
+#print axioms Classification.General.Radix.Run.Strip.end_price
+#print axioms Classification.General.Radix.Run.Strip.start_price
+#print axioms Classification.General.Radix.Run.Strip.slope
+#print axioms Classification.General.Radix.Run.Context.wide
+#print axioms Classification.General.Radix.Run.Context.distinct
+#print axioms Classification.General.Radix.Run.Context.length
+#print axioms Classification.General.Radix.Run.Context.last
+#print axioms Classification.General.Radix.Run.Context.move
+#print axioms Classification.General.Radix.Run.separate
+#print axioms Classification.General.Radix.Run.no_drop
+#print axioms Classification.General.Radix.Run.exp
+#print axioms Classification.General.Radix.Run.not_long
+#print axioms Classification.General.Radix.Run.Context.ordered
+#print axioms Classification.General.Radix.Run.amount_mono
+#print axioms Classification.General.Radix.Run.total
+#print axioms Classification.General.Radix.Run.variation_bound
+#print axioms Classification.General.Radix.Run.Context.first_credit
+#print axioms Classification.General.Radix.Run.Context.budget
+#print axioms Classification.General.Radix.Run.Context.next_credit
+#print axioms Classification.General.Radix.Run.Context.at_most_two
+#print axioms Classification.General.Radix.Run.Context.advance
+#print axioms Classification.General.Radix.Run.Context.resume_at
+#print axioms Classification.General.Radix.Run.Context.following
+#print axioms Classification.General.Radix.Run.far
+#print axioms Classification.General.Radix.Run.no_third
+#print axioms Classification.General.Radix.Run.Context.stop
+#print axioms Classification.General.Radix.Run.Context.tail_or_mark
+#print axioms Classification.General.Radix.Run.Context.marked
+#print axioms Classification.General.Radix.Run.Context.tail
+#print axioms Classification.General.Radix.Run.threshold_eq
+#print axioms Classification.General.Radix.Run.initial
+#print axioms Classification.General.Radix.Run.Context.spend
+#print axioms Classification.General.Radix.Run.Context.short
+#print axioms Classification.General.Radix.Run.through
+#print axioms Classification.General.Radix.Run.Chain.no_cycle
+#print axioms Classification.General.Radix.Run.Chain.strip
+#print axioms Classification.General.Radix.Run.Chain.bound
+#print axioms Classification.General.Radix.Run.kept
+#print axioms Classification.General.Radix.Run.Chain.side
+#print axioms Classification.General.Radix.Run.Chain.fits
+#print axioms Classification.General.Radix.Run.Chain.survives
+#print axioms Classification.General.Radix.Run.Chain.exclude
+#print axioms Classification.General.Radix.Run.Chain.blocked
+#print axioms Classification.General.Radix.Run.Chain.automatic
+#print axioms Classification.General.Radix.Run.Chain.circle

@@ -55,3 +55,27 @@ In the equal pairs the walk would have to decrease twice.
 This proves the arithmetic obstruction in [CircularReturns](CircularReturns.md)
 in the remaining base range. Obtaining the hypotheses from missed
 physical entrances is a separate step.
+
+## Shorter strings
+
+[Run.Chain.blocked](../../lean/Classification/General/RadixRunStop.lean)
+accepts three ways of excluding $N$ consecutive failed groups.
+Each tested group needs the price bounds and an inverse on every
+representative in that group. A unit drop bound is needed only
+between adjacent groups that both pass the necessary tests.
+
+* $N\ge G$ uses the full circle.
+* For $D\le2^R$ and $D>60R^2$, put $K=\lfloor R/2\rfloor-1$.
+  It suffices that $N\ge KR-K(K+1)/2+11R$. In a segment with no
+  repeated representative the spacings cannot decrease. The
+  [cost of a spacing](../../lean/Classification/General/RadixRunWeight.lean)
+  falls by at least its length when the spacing is repeated.
+  A small start leaves a [tail](../../lean/Classification/General/RadixRunTail.lean)
+  of at most seven further runs of length $R$ in the bound.
+* Given a lower bound on the price in every tested group, one may
+  [intersect the intervals](../../lean/Classification/General/RadixRunRanges.lean)
+  from the representatives and [scan](../../lean/Classification/General/RadixRunGreedy.lean)
+  the least allowed price at each step. This proves soundness of
+  the basic [WordEntrance](WordEntrance.md) test for any length.
+  It does not assert that the scan succeeds on any specified range
+  of bases.
