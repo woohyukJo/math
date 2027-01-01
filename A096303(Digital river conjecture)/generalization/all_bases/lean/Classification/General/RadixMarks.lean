@@ -72,7 +72,7 @@ theorem Marks.hit (z : Marks c i f d K U N P) (hb : 128≤b)
     ∃ w, P w ∧ w.miss=0 :=
   hit_of_table z.stages z.fixed z.tags hb live fail
 
-theorem first_tables (hb : 128≤b) (span : 5*((f:Int)-d)≤3*(b:Int))
+theorem first_tables (hb : 128≤b) (span : 25*((f:Int)-d)≤17*(b:Int))
     (low : d≤↑f) (pos : 1≤f) (cap : f≤b)
     (peak : LinearPeak b d K (c.Group (Price.next c i)))
     (line : Price.First c (Price.next c i) f)

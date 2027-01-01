@@ -13,7 +13,7 @@ theorem layers {r : Obstruction.Row} {D : Requests.Data} {P : Mark → Prop}
     (data : Physical.Pre.FastRecords r D i g L U N P)
     (first : Physical.Pre.First r i g) :
     ∃ H, ∀ h≥H, Layer r.b h g L (Group r i) := by
-  obtain ⟨M,test⟩ := caps hb span cap (fun _ hk => rotates_group hr hk i)
+  obtain ⟨M,test⟩ := caps hb (.inl span) cap (fun _ hk => rotates_group hr hk i)
     (data.stage N (Nat.le_refl _)).peak first.2
   obtain ⟨R,hold⟩ := PreUnitLift.retention (by omega : 2≤r.b) 0 (by decide : 0<4)
   refine ⟨N+M+R+8,?_⟩

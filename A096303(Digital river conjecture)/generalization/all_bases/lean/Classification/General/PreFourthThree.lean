@@ -59,7 +59,7 @@ theorem terminals (src : Input b g K d allow) :
   have high : (g : Int) ≤ ↑b := by omega
   have delay : Delay b g allow :=
     PreDelay.bound hb src.top src.span high src.rot src.peak src.speed
-  obtain ⟨U,N,all⟩ := stages hb src.span src.below (by omega) high src.rot src.peak src.speed delay
+  obtain ⟨U,N,all⟩ := stages hb (by have := src.span;omega) src.below (by omega) high src.rot src.peak src.speed delay
   obtain ⟨H,room,stable⟩ := stabilize all
   refine ⟨H,?_⟩
   intro k hk lo x p ord

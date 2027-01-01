@@ -31,7 +31,7 @@ structure Second (c : Orbit b) (i f : Nat) : Prop where
 
 structure LocalLine (c : Orbit b) (i f : Nat) (d : Int) (K : Nat) : Prop where
   low : d≤↑f
-  span : 5*((f:Int)-d)≤3*(b:Int)
+  span : Wide.Span b f d
   peak : LinearPeak b d K (c.Group (Price.next c i))
   delay : PreTerminal.Delay b f (c.Group (Price.next c i))
   safe : SafeFrom b f (c.Group (Price.next c i))
@@ -47,7 +47,7 @@ theorem LocalLine.leads (a : LocalLine c i f d K) (base : 257≤b) (rates : PreI
   have cap : f+1≤b := by omega
   by_cases available : FullLast c i f
   · exact .inl available
-  obtain ⟨u,n,P,marks⟩ := (first_tables hb a.span a.low (by omega) (by omega)
+  obtain ⟨u,n,P,marks⟩ := (first_tables hb a.span.bound a.low (by omega) (by omega)
     a.peak line a.delay).resolve_left available
   have hit := marks.hit hb a.safe.protect fail
   have words := a.cell.words hb (by omega) marks.fixed hit

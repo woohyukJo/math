@@ -1,6 +1,6 @@
 # 전 진법 Lean 인계
 
-11~256진법의 비영 순환에 대한 검증 범위를 정리한다. [전체 안내](../HANDOFF.md)와 [손증명](../../notes/rivers/FiniteEntrance.md)을 함께 본다. 한 **행**은 진법과 음의 안정 순환 대표값의 쌍이다. **그룹**은 그 순환의 위상들을 주기 중 진법의 거듭제곱을 나누는 최대 약수로 분류한 것이다. 아래 세 작업은 같은 1,142행에 대한 서로 다른 조건을 다룬다.
+[257진법 이상 인계](Large.ko.md)에서 전체 조건부 정리와 남은 가정, 검사 명령을 확인한다. 아래 표는 11~256진법의 비영 순환에 대한 검증 범위를 정리한다. [전체 안내](../HANDOFF.md)와 [손증명](../../notes/rivers/FiniteEntrance.md)을 함께 본다. 한 **행**은 진법과 음의 안정 순환 대표값의 쌍이다. **그룹**은 그 순환의 위상들을 주기 중 진법의 거듭제곱을 나누는 최대 약수로 분류한 것이다. 아래 세 작업은 같은 1,142행에 대한 서로 다른 조건을 다룬다.
 
 | 주제 | 실제로 얻은 결론 | 다음에 연결할 곳 |
 |---|---|---|
@@ -13,7 +13,7 @@
 ## 재개 순서
 
 - [공통 조기 도달과 정지 이전 판정](Pre.ko.md)을 먼저 읽는다. [CommonExit](../Classification/Native/CommonExit.lean)의 `early_on_all_rows`는 모든 행에서 성립한다. 128~256진법은 `all_launches`가 폭을 포함한 출발 조건을 공급한다.
-- [안쪽 부호 비교](../Classification/General/PreExtractLaw.lean)의 `Extract.intervals`가 `from_intervals`의 마지막 가정을 공급한다. 다음 목표는 [257진법 이상 비영 순환](Large.ko.md)이다. [일반 논증](../../notes/rivers/From128.md)과 [움직이는 격자](../../notes/rivers/MovingRows.md)를 참고한다.
+- [안쪽 부호 비교](../Classification/General/PreExtractLaw.lean)의 `Extract.intervals`가 `from_intervals`의 마지막 가정을 공급한다. [257진법 이상의 남은 입력](Large.ko.md)은 별도 인계에 정리했다. [일반 논증](../../notes/rivers/From128.md)과 [움직이는 격자](../../notes/rivers/MovingRows.md)를 참고한다.
 - 높이 쪽은 재생성할 필요가 없다. 같은 소스와 캐시가 있으면 아래 `-Resume`으로 묶음별 검증값을 확인하고 집계만 다시 할 수 있다. 입력이나 검사기가 바뀌면 필요한 부분을 다시 계산한다.
 
 ## 검사와 신뢰 범위
@@ -38,6 +38,6 @@
 ./check-prehold.ps1 -Jobs 2
 ```
 
-- 일반 증명 2,385개 선언의 공리 검사가 통과했다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
+- 일반 증명의 공리 검사 범위는 [GeneralCheck.lean](../GeneralCheck.lean)의 목록으로 관리한다. 사용 가능한 공리는 `propext`, `Classical.choice`, `Quot.sound`이다. 기존의 1,500건 보고와 별개다.
 - 속도 하한의 59행은 커널 계산, 나머지 1,083행은 `native_decide`를 쓴다. 높이 상계의 전체 집계, 네 자리 창, 7차 초기 손실, 마지막 셀, 부호 비교표, 올림 회복, 역상 계산, 두 자리 비교와 실패 라벨의 역방향 검사도 `native_decide`에 의존한다. 이 경로에서는 `Lean.ofReduceBool`을 추가로 신뢰한다. [요청 대응표](../Classification/General/ExitPartition.lean)를 포함한 순수 커널 검사는 `Classification.General` 아래에 분리했다.
 - 수치 범위는 각 보조정리의 적용 범위다. 전체 추측의 Lean 완성률로 환산할 수 없다.

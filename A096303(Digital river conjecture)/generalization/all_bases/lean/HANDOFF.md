@@ -23,7 +23,7 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 
 **[최신 인계와 재개 순서](handoff/README.md)** · [높이 상계](handoff/Peaks.ko.md) · [속도 하한](handoff/Speed.ko.md) · [지연 출발](handoff/Launch.ko.md)
 
-11–256진법의 1,142행, 3,896그룹에서 높이 상계와 기울기 $b$의 계수 하한을 모두 확인했다. 높이 상계 전체와 계수 하한 중 1,083행은 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 2,385개 선언과 아래 기존 보고서에는 이 의존성이 없다.
+11–256진법의 1,142행, 3,896그룹에서 높이 상계와 기울기 $b$의 계수 하한을 모두 확인했다. 높이 상계 전체와 계수 하한 중 1,083행은 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`이 검사하는 일반 증명들과 아래 기존 보고서에는 이 의존성이 없다.
 
 [2~127진법의 전체 판정](Classification/Native/Through127.lean)은 `Classification.through127`과 `Classification.meetThrough127`이다. 11~127의 [조기 도달](handoff/Early.ko.md)을 모두 연결해 [정지 뒤 끝점](handoff/Post.ko.md)의 가정을 해소했다. 이 두 최종 정리는 큰 수치 검사의 `Lean.ofReduceBool`에 의존한다. `./check-through127.ps1 -Jobs 2 -Refresh`로 재현한다.
 
@@ -53,7 +53,7 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 - [네 행 장벽](Classification/General/BarrierSpeed.lean)의 `Barrier.speed`는 $b\ge11$과 $h\ge6$에서 두 기존 계수 중 작은 쪽으로 목표 $qb^h$에 시각 $qb^{h-1}+1$까지 도달함을 증명했다.
 - [11–256의 조건부 판정](Classification/General/FiniteReduction.lean)은 표마다 `RowSuccess`를 요구한다. [왼쪽 진입](Classification/General/LeftLaunch.lean)과 [마지막 정지의 존재](Classification/General/DelayReach.lean)는 각각 폭 상한, 공통 조기 도달과 폭 하한을 가정한다. [마지막 블록](Classification/General/FinalBlock.lean)은 실제로 허용되는 진입에서 `FreshMark`를 얻는다. [증명과 남은 입력](handoff/Launch.ko.md)을 참조한다.
 
-`Obstruction.Passage`의 두 조건은 11~256의 실제 궤도에서 도출했다. 257 이상의 일반 증명에서는 유한 행 목록을 대신할 임의 주기와 위상 묶음에 대한 진입 판정이 필요하다.
+`Obstruction.Passage`의 두 조건은 11~256의 실제 궤도에서 도출했다. [257 이상](handoff/Large.ko.md)은 가변 주기와 위상 묶음에 대한 진입 판정을 [조건부 최종 정리](Classification/Native/FromLarge.lean)까지 연결했다. [남은 입력](Classification/General/RadixRemaining.lean)의 `Radix.Remaining`을 실제로 증명하는 작업은 남아 있다. `./check-large.ps1 -Jobs 2`로 기존 유한 입력과 이 연결을 함께 검사한다.
 
 ## 2진법부터 10진법까지의 전체 판정
 

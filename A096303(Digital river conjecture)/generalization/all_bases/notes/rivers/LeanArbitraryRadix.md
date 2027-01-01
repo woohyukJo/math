@@ -4,6 +4,35 @@ The classification [through base 256](LeanThrough256.md) is a
 separate result. This note records the steps that have no upper
 bound on the radix.
 
+## Current interface
+
+[Classification.meetOfRemaining](../../lean/Classification/Native/FromLarge.lean)
+combines the completed range with a named **hypothesis**,
+[Radix.Remaining](../../lean/Classification/General/RadixRemaining.lean).
+The hypothesis still has to be proved. It asks for local data on
+each nonzero stable cycle for $b\ge257$ with nontrivial odd part.
+
+The final input has no variable for a river start or for a drift.
+[Changing the drift](../../lean/Classification/General/RadixDrifts.lean)
+reuses the selected heights by constructing an auxiliary boundary
+at drift zero with the same height and padding residue. This applies
+to the comparison test, which is independent of the spatial boundary.
+
+For each passing group [the two observations](../../lean/Classification/General/RadixLocate.lean)
+place the hold strictly inside a leading clock cell. The remaining
+[recovery estimate](../../lean/Classification/General/RadixRecover.lean)
+therefore concerns the outgoing signed portion alone. It must hold
+at a common set of admissible heights.
+
+The permitted difference between the first speed price and the
+peak floor is at most $3b/5$, or $17b/25$ from base 10000.
+For the wider case the weight $1-1/(128b)$ gives every digit at
+least $127/128$ of the maximum digit mass. The
+[calibration](../../lean/Classification/General/RadixWideWeight.lean)
+and [first-cell exclusion](../../lean/Classification/General/RadixWideCut.lean)
+are uniform in $b$. The price and peak hypotheses themselves
+are part of the open input.
+
 ## Stable phase cycles
 
 Write $b-1=2^\alpha m$ with $m$ odd. After $\alpha$ simultaneous
@@ -118,7 +147,7 @@ suffices, even when $D$ is even. The earlier rows use the same
 has no upper bound on $b$. For $b\ge257$ it asks for one set of
 comparison data for each nonzero cycle of length at most $m$.
 The input is independent of the actual starting values of the rivers.
-The final section gives a further reduction of these requirements.
+The later sections give further reductions of these requirements.
 
 | Input | Scope of the obligation |
 |---|---|

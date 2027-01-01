@@ -64,7 +64,7 @@ theorem plans (src : PreShort.Input b g K c allow) : ∃ N, ∀ H ≥ N, Plan b 
   have high := src.high
   have cap : (g : Int) ≤ ↑b := by omega
   have delay' : Delay b g allow := PreDelay.bound hb src.top src.span cap src.rot src.peak src.speed
-  obtain ⟨U,J,grid⟩ := stages hb src.span src.below (by omega) cap src.rot src.peak src.speed delay'
+  obtain ⟨U,J,grid⟩ := stages hb (by have := src.span;omega) src.below (by omega) cap src.rot src.peak src.speed delay'
   obtain ⟨M,large,stable⟩ := stabilize grid
   obtain ⟨P,test⟩ := early src
   obtain ⟨Q,space⟩ := rooms hb K

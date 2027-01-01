@@ -42,7 +42,7 @@ theorem endpoint {g : Int} (hb : 128 ≤ b) (span : 5*(g-d) ≤ 3*(b:Int)) (low 
     (rot : ∀ j, 8 ≤ j → Rotates (b^j) allow)
     (peak : LinearPeak b d L allow) (fast : ∀ c, Realizes b c 1 allow → g ≤ c)
     (delay : Delay b g allow) : ∃ N, ∀ k ≥ N, Alternative b g allow k := by
-  obtain ⟨U,N,all⟩ := stages hb span low cost price rot peak fast delay
+  obtain ⟨U,N,all⟩ := stages hb (by omega) low cost price rot peak fast delay
   obtain ⟨H,large,stable⟩ := stabilize all
   exact ⟨H,fun k hk => (all k (by omega)).alternative (stable k hk)⟩
 

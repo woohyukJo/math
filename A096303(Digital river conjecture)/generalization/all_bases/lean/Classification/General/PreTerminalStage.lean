@@ -83,7 +83,7 @@ structure Stage (b : Nat) (g d : Int) (allow : Int → Prop) (L U k : Nat) : Pro
   floor : 3*b*(gap b U (k+2) + entry b L (k+1)) < b^(k+1)
   forbid : PreObserve.Exclusion b g allow 0 (early d g) (width b) (k-1)
 
-theorem stages {R₀ : Nat} (hb : 128 ≤ b) (span : 5*(g-d) ≤ 3*(b:Int)) (low : d ≤ g)
+theorem stages {R₀ : Nat} (hb : 128 ≤ b) (span : 25*(g-d) ≤ 17*(b:Int)) (low : d ≤ g)
     (cost : 1 ≤ g) (price : g ≤ ↑b)
     (rot : ∀ j, R₀ ≤ j → Rotates (b^j) allow)
     (peak : LinearPeak b d L allow) (fast : ∀ c, Realizes b c 1 allow → g ≤ c)

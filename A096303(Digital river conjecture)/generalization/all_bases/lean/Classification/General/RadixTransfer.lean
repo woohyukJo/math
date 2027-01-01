@@ -58,7 +58,7 @@ theorem Marks.fast (z : Marks c i f d K U N P) (hb : 128≤b)
   exact PreFast.ready_of_live hb live data
     (PreFast.ready_from (Orbit.tower (c:=c) (by omega)) hb data live law)
 
-theorem table_merges (hb : 128≤b) (span : 5*((f:Int)-d)≤3*(b:Int)) (cap : f+1≤b)
+theorem table_merges (hb : 128≤b) (span : Wide.Span b f d) (cap : f+1≤b)
     (peak : LinearPeak b d K (c.Group (Price.next c i)))
     (line : Price.First c (Price.next c i) f)
     (table : PreNext.Table c.asRow (Price.next c i) (f+1) T W M P)

@@ -50,7 +50,7 @@ theorem firstLine (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
   have high : (a:Int) ≤ ↑r.b := by omega
   have top := (Obstruction.row_radix hr).2.1
   have delay : Delay r.b a (Group r i) := PreDelay.bound hb top span high rot peak fast
-  obtain ⟨U,h,all⟩ := stages hb span low (by omega) high rot peak fast delay
+  obtain ⟨U,h,all⟩ := stages hb (by omega) low (by omega) high rot peak fast delay
   rcases dichotomy (checked hr) line all with done | ⟨N,large,P,rest⟩
   · exact Or.inl done
   exact Or.inr ⟨U,N,P,fun k hk => all k (by omega),rest⟩

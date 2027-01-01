@@ -69,7 +69,7 @@ theorem merges (table : PreNext.Table r i (g+1) T W M P) (large : M ≤ k+1)
     (phase _ (Nat.zero_le _) time) (tag _ (Nat.zero_le _) time)
 
 theorem ordinary_from {R₀ : Nat} (hr : PreTag.Tower r R₀) (hb : 128 ≤ r.b)
-    (span : 5*((g:Int)-d) ≤ 3*(r.b:Int)) (price : g+1 ≤ r.b)
+    (span : Radix.Wide.Span r.b g d) (price : g+1 ≤ r.b)
     (peak : LinearPeak r.b d L (Group r i))
     (fast : ∀ c, Realizes r.b c 1 (Group r i) → ↑g ≤ c)
     (table : PreNext.Table r i (g+1) T W M P)
@@ -89,6 +89,6 @@ theorem ordinary (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
     (table : PreNext.Table r i (g+1) T W M P)
     (lower : ∃ N, ∀ n ≥ N, PreFourth.Lower r.b (g+1) (Group r i) n) :
     ∃ N, ∀ k ≥ N, Merges r.b (g+1) (Group r i) k :=
-  ordinary_from (PreTag.checked hr) hb span price peak fast table lower
+  ordinary_from (PreTag.checked hr) hb (.inl span) price peak fast table lower
 
 end Classification.General.PreFast

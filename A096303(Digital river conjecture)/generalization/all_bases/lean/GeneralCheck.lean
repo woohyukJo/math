@@ -699,6 +699,14 @@ import Classification.General.RadixCrossLift
 import Classification.General.RadixCrossAllowance
 import Classification.General.RadixCrossGain
 import Classification.General.RadixCrossScale
+import Classification.General.RadixPowerGap
+import Classification.General.RadixWideWeight
+import Classification.General.RadixWideCut
+import Classification.General.RadixDrifts
+import Classification.General.RadixObserve
+import Classification.General.RadixLocate
+import Classification.General.RadixRecover
+import Classification.General.RadixRemaining
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3576,3 +3584,34 @@ import Classification.General.RadixCrossScale
 #print axioms Classification.General.Radix.Crossing.common_scale
 #print axioms Classification.General.Radix.Crossing.gap_of_log
 #print axioms Classification.General.Radix.Crossing.example_family
+#print axioms Classification.General.Radix.Wide.valid
+#print axioms Classification.General.Radix.Wide.one_digit
+#print axioms Classification.General.Radix.Wide.digit_cost
+#print axioms Classification.General.Radix.Wide.tail_cost
+#print axioms Classification.General.Radix.Wide.slow
+#print axioms Classification.General.Radix.Wide.scale
+#print axioms Classification.General.Radix.Wide.calibrated
+#print axioms Classification.General.Radix.Wide.lines
+#print axioms Classification.General.Radix.Wide.clock
+#print axioms Classification.General.Radix.Wide.strict
+#print axioms Classification.General.Radix.Wide.exclusion
+#print axioms Classification.General.Radix.Wide.Span.bound
+#print axioms Classification.General.Radix.Wide.initial
+#print axioms Classification.General.Radix.change_drift
+#print axioms Classification.General.Radix.Heights.all
+#print axioms Classification.General.Radix.BaseInputs.all
+#print axioms Classification.General.Radix.BaseInputs.classify
+#print axioms Classification.General.Radix.trivial_factor
+#print axioms Classification.General.Radix.Observation.fixed
+#print axioms Classification.General.Radix.Observation.safe
+#print axioms Classification.General.Radix.Observation.leading
+#print axioms Classification.General.Radix.Observation.locate
+#print axioms Classification.General.Radix.Observation.Bounds.each
+#print axioms Classification.General.Radix.Observation.Bounds.timed
+#print axioms Classification.General.Radix.Observation.Recovery.test
+#print axioms Classification.General.Radix.Observation.Select.heights
+#print axioms Classification.General.Radix.Evidence.bounds
+#print axioms Classification.General.Radix.Evidence.prices
+#print axioms Classification.General.Radix.Evidence.result
+#print axioms Classification.General.Radix.PerOrbit.inputs
+#print axioms Classification.General.Radix.PerOrbit.classify

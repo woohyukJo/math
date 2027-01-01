@@ -1,3 +1,4 @@
+import Classification.General.RadixWideCut
 import Classification.General.PreNext
 import Classification.General.PreLocal
 import Classification.General.PreFourth
@@ -23,16 +24,17 @@ structure Cap (b g : Nat) (d : Int) (allow : Int → Prop) (L k : Nat) : Prop wh
 
 variable {b g L k t : Nat} {d p : Int} {allow : Int → Prop} {x : Nat → Nat}
 
-theorem caps {R₀ : Nat} (hb : 128 ≤ b) (span : 5*((g:Int)-d) ≤ 3*(b:Int))
+theorem caps {R₀ : Nat} (hb : 128 ≤ b) (span : Radix.Wide.Span b g d)
     (price : g+1 ≤ b) (rot : ∀ j, R₀ ≤ j → Rotates (b^j) allow)
     (peak : LinearPeak b d L allow) (fast : ∀ c, Realizes b c 1 allow → ↑g ≤ c) :
     ∃ N, ∀ k ≥ N, Cap b g d allow L k := by
+  have bound := span.bound
   have fit : cut g d < b := by unfold cut; omega
   have sq : b ≤ b^2 := by rw [Nat.pow_two]; exact Nat.le_mul_of_pos_left _ (by omega)
-  have bound := PreObserve.line_bound hb (by omega : (g:Int)-d ≤ ↑b)
-    (by omega : (g:Int) ≤ ↑b) (Int.le_refl _) peak fast
-  obtain ⟨I,test⟩ := PreObserve.eventual hb (by unfold cut; omega : 0 < cut g d)
-    (by omega) (by unfold width; omega : width b ≤ b) (by unfold cut width; omega) rot bound
+  obtain ⟨I,test⟩ := Radix.Wide.initial hb span (by omega) rot peak fast
+    (Int.le_refl _) (by unfold cut;omega : 0<cut g d) (by omega)
+    (by unfold width;omega : width b≤b)
+    (by intro;unfold cut width;omega) (by intro;unfold cut width;omega)
   refine ⟨I+R₀+8+2*(L*b)+2*(L*(b*3+1)),?_⟩
   intro k hk
   refine ⟨hb,price,fit,rot k (by omega),peak,?_,test k (by omega)⟩

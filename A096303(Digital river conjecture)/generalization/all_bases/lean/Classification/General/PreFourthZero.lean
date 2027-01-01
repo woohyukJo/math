@@ -90,7 +90,7 @@ theorem zero_list (src : Input b g K d allow) :
   have cap : (g : Int) ≤ ↑b := by omega
   have delay : Delay b g allow :=
     PreDelay.bound hb src.top src.span cap src.rot src.peak src.speed
-  obtain ⟨U,N,all⟩ := stages hb src.span src.below (by omega) cap src.rot src.peak src.speed delay
+  obtain ⟨U,N,all⟩ := stages hb (by have := src.span;omega) src.below (by omega) cap src.rot src.peak src.speed delay
   obtain ⟨J,marks,cover⟩ := library all
   obtain ⟨M,pass⟩ := long src
   obtain ⟨P,plain⟩ := ordinary_zero src

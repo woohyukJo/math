@@ -23,7 +23,7 @@ theorem LocalLine.words (a : LocalLine c i f d K) (hb : 128≤b)
     (pos : 1≤f) (cap : f≤b) (line : Price.First c (Price.next c i) f)
     (fail : ¬Physical.Pre.Fast b f (c.Group (Price.next c i))) :
     PreMesh.Words b f (c.Group (Price.next c i)) := by
-  obtain ⟨U,H,all⟩ := PreTerminal.stages hb a.span a.low (by omega) (by omega)
+  obtain ⟨U,H,all⟩ := PreTerminal.stages hb a.span.bound a.low (by omega) (by omega)
     (fun _ le => c.rotates (Price.next c i) le) a.peak line.2 a.delay
   obtain ⟨N,deep,P,fixed⟩ := PreTag.freeze all
   obtain ⟨x,px⟩ := records_from_line line.1 all N deep
