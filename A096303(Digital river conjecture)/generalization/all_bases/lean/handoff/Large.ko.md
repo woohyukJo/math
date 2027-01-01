@@ -19,3 +19,15 @@
 [RadixClock](../Classification/General/RadixClock.lean)에서 진입 시간 $t$, 앞선 반복 횟수 $v$, 시작 지수 $k$에 대해 검사 위치를 $i=k+t+v$로 정의했다. 반복 직전 군은 $i+1$이다. 두 블록 사이에서 다음 진입이 충분히 크고 다음 반복이 유일하면 다음 검사 위치는 $i+1+b^h$다. [Route.segment](../Classification/General/RadixRoute.lean)가 이 식으로 실패열을 만든다. 2번 블록은 반복의 유일성과 진입 실패만 전파하고, 3번부터 $N+2$번까지만 가격 검사를 요구한다. 이어서 [from_passages](../Classification/General/RadixPassage.lean)가 실제 합류로 환원한다. `Inputs`의 배치별 진입 가정은 여전히 필요하다.
 
 [Top.fast](../Classification/General/RadixUpper.lean)는 $b≥128$의 임의 주기에 대해 $L+3$ 이상의 계수에서 빠른 진입을 보인다. [Often.inverse](../Classification/General/RadixLaunch.lean)는 한 위상에서 정확히 기한에 명중하는 부호 있는 궤도가 임의로 높은 차수에 존재하면 원하는 길이의 역방향 식을 준다. `PreHigh`와 `PreZero`는 작은 진법 표의 소속 가정 대신 각각 `Ceiling`과 `CycleData`를 쓰도록 일반화했다.
+
+## 현재의 직접 진입점
+
+[ComparisonInputs.classify](../Classification/General/RadixPaired.lean)가 $b≥257$의 비영 순환마다 남은 입력을 받는다. [영문 안내](../../notes/rivers/LeanArbitraryRadix.md) 끝의 표에 대응하는 다섯 필드는 다음과 같다.
+
+* `Gate`는 조기 진입, 선형 상계, 폭, 마지막 목록과 1번 블록의 두 시간 상계를 받는다.
+* `Price.Facts`는 속도 하계, 실제 실패 군의 두 계수 중 하나에서의 영 선행, 이웃 군 비교를 받는다.
+* `Run.Blocked`는 위의 산술 정리로 닫을 수 있다.
+* `Delays`는 2번부터 $N+1$번의 사전 시간 상계다. 2번에서는 모든 군에 필요하다.
+* `SelectedTests`는 3번부터 $N+2$번의 국소 비교다. [보통 경로](../Classification/General/RadixBefore.lean)의 초과량과 [부호 경로](../Classification/General/RadixDepart.lean)의 시작 깊이가 같다. 시계는 앞쪽의 마지막 출력이 $T+1$, 뒤쪽의 시작이 $T$다.
+
+이 입력에서 실제 시작값 두 개의 진입을 다시 증명할 필요가 없다. 늦은 반복의 상계, 유일성, 직전 블록의 진입 실패, 첫 폭이 1인 마지막 블록의 논증과 이른 도달까지 [Gate.supply](../Classification/General/RadixGate.lean)가 담당한다. 위 입력을 모든 진법에 공급하는 일은 아직 남아 있다.

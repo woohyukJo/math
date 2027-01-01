@@ -622,6 +622,24 @@ import Classification.General.RadixRoute
 import Classification.General.RadixPassage
 import Classification.General.RadixLaunch
 import Classification.General.RadixUpper
+import Classification.General.RadixPrice
+import Classification.General.RadixFilter
+import Classification.General.RadixLate
+import Classification.General.RadixFresh
+import Classification.General.RadixArrival
+import Classification.General.RadixPlan
+import Classification.General.RadixReady
+import Classification.General.RadixSweep
+import Classification.General.RadixComparison
+import Classification.General.RadixLeft
+import Classification.General.RadixForce
+import Classification.General.RadixEnd
+import Classification.General.RadixFinalHold
+import Classification.General.RadixCapture
+import Classification.General.RadixGate
+import Classification.General.RadixBefore
+import Classification.General.RadixDepart
+import Classification.General.RadixPaired
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3188,3 +3206,56 @@ import Classification.General.RadixUpper
 #print axioms Classification.General.Radix.Top.quarter
 #print axioms Classification.General.Radix.Top.fast
 #print axioms Classification.General.Radix.Top.bound
+#print axioms Classification.General.Radix.Price.spec
+#print axioms Classification.General.Radix.Price.Miss.cap
+#print axioms Classification.General.Radix.Price.Miss.first
+#print axioms Classification.General.Radix.Price.Miss.mark
+#print axioms Classification.General.Radix.Price.missed
+#print axioms Classification.General.Radix.Price.lower
+#print axioms Classification.General.Radix.Price.Facts.tested
+#print axioms Classification.General.Radix.Price.Facts.tests
+#print axioms Classification.General.Radix.Price.Facts.drop
+#print axioms Classification.General.Radix.Price.Facts.chain
+#print axioms Classification.General.Radix.Price.Facts.stop
+#print axioms Classification.General.Radix.Price.Facts.segment
+#print axioms Classification.General.Radix.Orbit.rotates
+#print axioms Classification.General.Radix.Orbit.late
+#print axioms Classification.General.Radix.Late.exit
+#print axioms Classification.General.Radix.reset
+#print axioms Classification.General.Radix.Site.fresh_delay
+#print axioms Classification.General.Radix.Site.alone
+#print axioms Classification.General.Radix.Site.arrival
+#print axioms Classification.General.Radix.Site.on_time
+#print axioms Classification.General.Radix.Plan.small
+#print axioms Classification.General.Radix.Site.following
+#print axioms Classification.General.Radix.Ready.on_time
+#print axioms Classification.General.Radix.Site.pre_group
+#print axioms Classification.General.Radix.Site.rejected
+#print axioms Classification.General.Radix.Plan.Peaks.prepare
+#print axioms Classification.General.Radix.Run.Segment.survives
+#print axioms Classification.General.Radix.Beyond.mono
+#print axioms Classification.General.Radix.Sweep.after
+#print axioms Classification.General.Radix.Sweep.passage
+#print axioms Classification.General.Radix.Places.improve
+#print axioms Classification.General.Radix.Estimates.inputs
+#print axioms Classification.General.Radix.from_comparisons
+#print axioms Classification.General.Radix.Widths.of_max
+#print axioms Classification.General.Radix.Widths.early
+#print axioms Classification.General.Radix.Ready.force
+#print axioms Classification.General.Radix.Widths.force
+#print axioms Classification.General.Radix.outside_zero
+#print axioms Classification.General.Radix.later_one
+#print axioms Classification.General.Radix.final_hold
+#print axioms Classification.General.Radix.ListDelay.early
+#print axioms Classification.General.Radix.cells
+#print axioms Classification.General.Radix.capture
+#print axioms Classification.General.Radix.Gate.supply
+#print axioms Classification.General.Radix.comparison_of_gate
+#print axioms Classification.General.Radix.Site.approach
+#print axioms Classification.General.Radix.Site.time_lt
+#print axioms Classification.General.Radix.Site.bounds
+#print axioms Classification.General.Radix.Site.depart
+#print axioms Classification.General.Radix.PairTest.filter
+#print axioms Classification.General.Radix.SelectedTests.selection
+#print axioms Classification.General.Radix.Criteria.comparison
+#print axioms Classification.General.Radix.ComparisonInputs.classify

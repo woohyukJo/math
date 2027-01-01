@@ -111,3 +111,40 @@ with zero lead at unbounded orders. The phase of the last input
 suffices, even when $D$ is even. The earlier rows use the same
 [barrier](../../lean/Classification/General/PreHigh.lean) and
 [suffix proof](../../lean/Classification/General/PreZeroLaunch.lean).
+
+## What remains after the local reduction
+
+[ComparisonInputs.classify](../../lean/Classification/General/RadixPaired.lean)
+has no upper bound on $b$. For $b\ge257$ it asks for one set of
+comparison data for each nonzero cycle of length at most $m$.
+The input is independent of the actual starting values of the rivers.
+
+| Input | Scope of the obligation |
+|---|---|
+| [Gate](../../lean/Classification/General/RadixGate.lean) | Subcritical peak bounds, the common early exit, simple width and price inequalities, and two timing exclusions for the terminal list and block 1. |
+| [Price.Facts](../../lean/Classification/General/RadixFilter.lean) | A lower bound on the coefficient of every speed-$b$ line, zero-lead launches on one of the two lists at failed groups, and the one-step comparison with the preceding group. |
+| [Run.Blocked](../../lean/Classification/General/RadixRunStop.lean) | Exclusion of $N$ successive misses, for instance by the three tests above. |
+| [Delays](../../lean/Classification/General/RadixReady.lean) | The pre-hold delay for $2\le j\le N+1$ when a string of length $j-2$ survives. The empty string at $j=2$ imposes no restriction on the group. |
+| [SelectedTests](../../lean/Classification/General/RadixPaired.lean) | A local comparison on two portions for $3\le j\le N+2$, at common admissible heights. |
+
+The [price](../../lean/Classification/General/RadixPrice.lean) of an
+inverse-test group is the first line coefficient of its successor,
+truncated at the high barrier. Passing groups are assigned zero in
+the arithmetic argument. This prevents a slope assumption between
+groups that merely satisfy an inverse test.
+
+The [ordinary portion](../../lean/Classification/General/RadixBefore.lean)
+first hits the target at clock $T+1$. Its overshoot is exactly
+the starting depth of the [signed portion](../../lean/Classification/General/RadixDepart.lean)
+at clock $T$ in the next group. Thus the two portions in the local
+test share both the clock and the reset value. The signed portion
+need only be estimated through the end of this block.
+
+The [late-hold estimate](../../lean/Classification/General/RadixLate.lean),
+[uniqueness](../../lean/Classification/General/RadixFresh.lean),
+[lower cutoff](../../lean/Classification/General/RadixForce.lean),
+[final hold](../../lean/Classification/General/RadixFinalHold.lean)
+and [capture window](../../lean/Classification/General/RadixCapture.lean)
+are deductions from the listed inputs. They require no additional
+row certificate. This reduction leaves the uniform construction of
+the comparison inputs open.
