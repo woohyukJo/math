@@ -118,6 +118,7 @@ suffices, even when $D$ is even. The earlier rows use the same
 has no upper bound on $b$. For $b\ge257$ it asks for one set of
 comparison data for each nonzero cycle of length at most $m$.
 The input is independent of the actual starting values of the rivers.
+The final section gives a further reduction of these requirements.
 
 | Input | Scope of the obligation |
 |---|---|
@@ -189,3 +190,37 @@ reduces the zero-lead obligation to local estimates.
 [Tracking at variable order](LeanVariableMesh.md) gives the signed
 lower estimate from the two cell bounds and the first list's hit.
 It also replaces the old base-by-base row scan.
+
+## Common inner estimates for every $b\ge257$
+
+The [local reduction](../../lean/Classification/General/RadixLocal.lean)
+derives both inner estimates from the group bounds. A realized
+line on the stable nonzero phases can be
+[restricted to one rotation group](../../lean/Classification/General/RadixInnerRates.lean)
+by fixing a recurrent residue while increasing the precision.
+For slope exponent at most zero the required lower coefficient
+is $2-(\lceil b/2\rceil+5)$, and for exponent one it is 2.
+
+The [uniform numerical test](../../lean/Classification/General/RadixInnerUniform.lean)
+uses
+$$
+ j=\lfloor3b/40\rfloor,\quad d=b-2j,\quad k=\lfloor4b/25\rfloor,
+ \qquad z=1-\frac1{12b},\quad y=1-\frac1k .
+$$
+The [light-weight bound](../../lean/Classification/General/RadixInnerLight.lean)
+uses $14j\ge b$. For the [second inequality](../../lean/Classification/General/RadixInnerTail.lean)
+split the last $2j$ digits into two runs of length $j$.
+Writing $A=\lfloor3(b-1)/4\rfloor+5$, the two factors satisfy
+$y^j\le2/3$ and $y^{d-(A-1)}<3/5$. Their product in the
+form $y^{d-(A-1)}(1+y^j)$ is strictly below one.
+[Calibration](../../lean/Classification/General/RadixInnerStrong.lean)
+uses a geometric sum of at least 35 in units of the first digit.
+No cutoff search is needed.
+
+These estimates supply the upper comparison at the second price
+and the local exit law for selected heights. The lower comparison
+and the adjacent-price inequality use the [same short words](LeanVariableMesh.md).
+The unresolved requirements include the initial peak and speed
+bounds, the common early condition, the cell estimate and the
+first-line delay and safety, the affine family, and the delays and
+selected-height estimates used in the physical blocks.

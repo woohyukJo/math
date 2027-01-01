@@ -81,3 +81,35 @@ then bounds the deficit of a signed miss by a constant independent
 of the terminal order. It suffices to give the correct phase and
 a lower bound by the signed update on the active range. The
 ordinary exact update is a special case.
+
+## The adjacent price without an extra witness
+
+Suppose two adjacent inverse-test groups fail. Their fast prices
+refer to the next two rotation groups. Let $g$ be the second price
+and suppose the first is $a+1\ge g+2$. The ordinary launch $x$
+at the first price can be continued nonnegatively by the safety
+hypothesis at that very price. The failed second group supplies
+short words at $g$. Only the hit, cell and continuation estimates
+of [LocalLine](../../lean/Classification/General/RadixTwoLists.lean)
+are needed to obtain them.
+
+Set $P=b^h$, $B=bP$. In cell $0\le q<b$ put
+$$
+ y_q(t)=x(qP+t+1)-qB,\qquad 0\le t\le P.
+$$
+Since $s_b(qP+t+1)\le q+s_b(t)+1$ for $t<P$, the
+[translated path](../../lean/Classification/General/RadixShift.lean)
+satisfies the lower step inequality at coefficient $a$ while
+$-B\le y_q(t)<B$. Complementing the bottom $h+1$ digits
+gives the signed update when $y_q(t)<0$. The initial phase
+is shifted by $qP+1$, so it lies in the second group.
+
+If there is no hit in this cell, the tracked deficit is bounded
+independently of $h$. Following a hit, use the reverse estimate.
+Either way [the next cell](../../lean/Classification/General/RadixShiftCell.lean)
+starts with $2y_{q+1}(0)\ge-3(b-1)(h+1)$. After $j+1$ cells
+this gives a lower bound at $(j+1)P+1$. One digit-sum bound
+removes the extra clock and gives
+$x((j+1)P)\ge jB$. This contradicts failure at the first price.
+Consequently [the price drop](../../lean/Classification/General/RadixSlope.lean)
+is at most one. The argument also covers the closing edge.

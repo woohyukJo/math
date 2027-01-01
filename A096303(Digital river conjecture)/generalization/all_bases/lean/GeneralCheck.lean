@@ -653,6 +653,16 @@ import Classification.General.RadixHalf
 import Classification.General.RadixLap
 import Classification.General.RadixProject
 import Classification.General.RadixShift
+import Classification.General.RadixInnerPower
+import Classification.General.RadixInnerStrong
+import Classification.General.RadixInnerTail
+import Classification.General.RadixInnerLight
+import Classification.General.RadixInnerUniform
+import Classification.General.RadixInnerRates
+import Classification.General.RadixShiftCell
+import Classification.General.RadixAdjacent
+import Classification.General.RadixSlope
+import Classification.General.RadixLocal
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3344,3 +3354,42 @@ import Classification.General.RadixShift
 #print axioms Classification.General.Radix.Forward.phase
 #print axioms Classification.General.Radix.Forward.step
 #print axioms Classification.General.Radix.Forward.after
+#print axioms Classification.General.Radix.Inner.first_order
+#print axioms Classification.General.Radix.Inner.mono
+#print axioms Classification.General.Radix.Inner.strong_floor
+#print axioms Classification.General.Radix.Inner.quad_step
+#print axioms Classification.General.Radix.Inner.second_order
+#print axioms Classification.General.Radix.Inner.decay
+#print axioms Classification.General.Radix.Inner.cheap
+#print axioms Classification.General.Radix.Inner.slower
+#print axioms Classification.General.Radix.Inner.heavy_valid
+#print axioms Classification.General.Radix.Inner.heavy_mass
+#print axioms Classification.General.Radix.Inner.heavy_cal
+#print axioms Classification.General.Radix.Inner.short
+#print axioms Classification.General.Radix.Inner.long
+#print axioms Classification.General.Radix.Inner.two_blocks
+#print axioms Classification.General.Radix.Inner.tail
+#print axioms Classification.General.Radix.Inner.head_cap
+#print axioms Classification.General.Radix.Inner.light_cal
+#print axioms Classification.General.Radix.Inner.light_price
+#print axioms Classification.General.Radix.Inner.light_test
+#print axioms Classification.General.Radix.Inner.tests
+#print axioms Classification.General.Radix.Inner.coarse
+#print axioms Classification.General.Radix.Inner.signed
+#print axioms Classification.General.Radix.Inner.local_exit
+#print axioms Classification.General.Radix.Inner.stable_power
+#print axioms Classification.General.Radix.Inner.localize
+#print axioms Classification.General.Radix.Inner.rates
+#print axioms Classification.General.Radix.Forward.adjacent_phase
+#print axioms Classification.General.Radix.Forward.cell
+#print axioms Classification.General.Radix.Forward.high
+#print axioms Classification.General.Radix.Forward.attained
+#print axioms Classification.General.Radix.Forward.deadline
+#print axioms Classification.General.Radix.Forward.fast
+#print axioms Classification.General.Radix.LocalLine.words
+#print axioms Classification.General.Radix.Price.Estimates.bounds
+#print axioms Classification.General.Radix.Price.Estimates.adjacent
+#print axioms Classification.General.Radix.Price.Estimates.slope
+#print axioms Classification.General.Radix.LocalData.rates
+#print axioms Classification.General.Radix.LocalData.criteria
+#print axioms Classification.General.Radix.LocalInputs.classify

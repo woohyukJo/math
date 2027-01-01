@@ -23,9 +23,8 @@ structure Facts (c : Orbit b) (L g : Nat) : Prop where
   lines : Lines c g
   suffix : ∀ i<c.groups, Miss c L g i →
     First c (next c i) (fee c L g i) → Failed c (fee c L g i) i
-  delay : ∀ i<c.groups, Miss c L g i →
-    First c (next c i) (fee c L g i) → fee c L g i≤L →
-    ∀ f, fee c L g i+2≤f → f≤L+2 → Fast b f (c.Group i)
+  delay : ∀ i<c.groups, Miss c L g i → Miss c L g (next c i) →
+    fee c L g (next c i)+2≤fee c L g i → Fast b (fee c L g i) (c.Group (next c i))
 
 namespace Facts
 variable (q : Facts c L g)
@@ -42,13 +41,10 @@ theorem tested (small : i<c.groups) (miss : Miss c L g i) :
 theorem tests (small : i<c.groups) : Run.Test c L (marked c L g) i ↔ Miss c L g i :=
   ⟨missed,q.tested small⟩
 
-theorem drop (left : Miss c L g i) (right : Miss c L g (next c i)) :
+theorem drop (small : i<c.groups) (left : Miss c L g i) (right : Miss c L g (next c i)) :
     fee c L g i≤fee c L g (next c i)+1 := by
   apply Nat.le_of_not_gt;intro high
-  have cap := left.cap q.base q.top
-  have live : next c i<c.groups := Nat.mod_lt _ c.positive
-  exact left (q.delay _ live right (right.first q.base q.top q.lines)
-    (by omega) _ high cap)
+  exact left (q.delay i small left right high)
 
 theorem chain : Run.Chain c L (marked c L g) := by
   refine ⟨q.base,q.top.low,q.top.max,?_⟩
@@ -58,7 +54,7 @@ theorem chain : Run.Chain c L (marked c L g) := by
   rw [left.mark,right.mark]
   have eq : (i+1)%c.groups=next c (i%c.groups) := (Nat.mod_add_mod _ _ _).symm
   rw [eq] at right ⊢
-  exact q.drop left right
+  exact q.drop (Nat.mod_lt _ c.positive) left right
 
 theorem stop (enough : Run.Enough c L g N) : Run.Blocked c L (marked c L g) N :=
   q.chain.blocked (lower q.lines) enough

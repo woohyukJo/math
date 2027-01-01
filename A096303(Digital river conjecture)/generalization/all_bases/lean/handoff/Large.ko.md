@@ -41,3 +41,9 @@
 [가변 자릿수](../../notes/rivers/LeanVariableMesh.md)는 $n=\max(24,1+⌈\log_2 b⌉)$다. 기존 129개의 길이 $b$짜리 추적 상계 계산을 처음 10단계와 마지막 18단계의 공통 수열로 바꾸고, $n>24$는 지수 부등식으로 닫았다. [RadixHalf](../Classification/General/RadixHalf.lean)는 묶음 크기 $u$에 대해 $2u+2≤b$를 증명한다. [RadixProject](../Classification/General/RadixProject.lean)는 한 개의 안정 기록과 `CellBound`에서 모든 시작 위상에 필요한 짧은 단어를 만든다. `PreFloor.Supply`는 시작 높이 상계를 매개변수로 받으며, 현재 2차식이면 된다.
 
 [RadixTransfer](../Classification/General/RadixTransfer.lean)는 두 표가 함께 주어졌을 때 아핀 입력족을 실제 빠른 진입으로 바꾼다. [RadixTwoLists](../Classification/General/RadixTwoLists.lean)에서 `LocalLine`의 가정이 남아 있다. 기존 표의 유한 검사는 이 논증과 별개다.
+
+## 진법별 표 밖에서의 다음 입력
+
+[LocalInputs.classify](../Classification/General/RadixLocal.lean)를 우선 본다. [RadixSlope](../Classification/General/RadixSlope.lean)는 같은 짧은 단어와 한 칸 시계 이동으로 이웃 실패 군의 가격 차이를 증명한다. [RadixInnerUniform](../Classification/General/RadixInnerUniform.lean)의 두 유리수 가중치는 257 이상에서 공통이다. [RadixInnerRates](../Classification/General/RadixInnerRates.lean)가 지역 상계를 모아 두 번째 계수의 상계와 높이 선택용 내부 탈출을 함께 준다. 이 세 조건을 따로 가정할 필요가 없다.
+
+남은 핵심은 `Gate`와 `Price.Estimates.localLine`, 길이 선택, 시간 지연, `Heights`의 공급이다. `LocalLine.cell`은 짧은 단어를 얻는 전제이며 전체 진법에서 아직 닫히지 않았다.
