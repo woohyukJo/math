@@ -177,6 +177,16 @@ import Classification.General.WideTrack
 import Classification.General.WideLoss
 import Classification.General.WidePivot
 import Classification.General.WideStay
+import Classification.General.WideFinish
+import Classification.General.WideWitnessEval
+import Classification.General.WideWitnessInputs
+import Classification.General.WideWitnessDigits
+import Classification.General.WideWitnessLocal
+import Classification.General.WideWitnessGlobal
+import Classification.General.WideWitnessCover
+import Classification.General.WideLaunch
+import Classification.General.PrePrices
+import Classification.General.PreReduce
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -1040,3 +1050,32 @@ import Classification.General.WideStay
 #print axioms Classification.General.WideTrack.ends_before
 #print axioms Classification.General.WideTrack.restore
 #print axioms Classification.General.WideTrack.keep_to_cut
+#print axioms Classification.General.WideTrack.terminal
+#print axioms Classification.General.WideTrack.initial
+#print axioms Classification.General.WideTrack.early
+#print axioms Classification.General.WideWitness.digit_eq
+#print axioms Classification.General.WideWitness.signed_cap
+#print axioms Classification.General.WideWitness.signed_mod
+#print axioms Classification.General.WideWitness.lower_prefix
+#print axioms Classification.General.WideWitness.next_phase
+#print axioms Classification.General.WideWitness.run_sound
+#print axioms Classification.General.WideWitness.GoodJob.phase_test
+#print axioms Classification.General.WideWitness.GoodJob.shape
+#print axioms Classification.General.WideWitness.GoodJob.aligned
+#print axioms Classification.General.WideWitness.GoodJob.advance
+#print axioms Classification.General.WideWitness.GoodJob.track_good
+#print axioms Classification.General.WideWitness.checked_layout
+#print axioms Classification.General.WideWitness.counts
+#print axioms Classification.General.WideWitness.good
+#print axioms Classification.General.Physical.Pre.lower_checked
+#print axioms Classification.General.Physical.Pre.prices
+#print axioms Classification.General.Physical.Pre.common
+#print axioms Classification.General.Physical.Pre.launches
+#print axioms Classification.General.Physical.Pre.audited
+#print axioms Classification.General.Physical.Pre.labels
+#print axioms Classification.General.Physical.Pre.has_cap
+#print axioms Classification.General.Physical.Pre.dummy
+#print axioms Classification.General.Physical.Pre.present
+#print axioms Classification.General.Physical.Pre.prepared
+#print axioms Classification.General.Physical.Pre.reduce
+#print axioms Classification.General.Physical.Pre.classify

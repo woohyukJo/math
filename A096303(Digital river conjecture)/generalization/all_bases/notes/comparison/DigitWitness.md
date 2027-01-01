@@ -1,6 +1,6 @@
 # A two-digit witness and a finite test for a common early exit
 
-**Status.** Hand criterion at every $b\ge128$, with integer certificates in a finite range. It produces an actual common early exit when two finite comparisons pass. We do not assume an exact speed or the existence of a successful launch at a smaller coefficient.
+**Status.** A criterion for every $b\ge128$. Section 7 gives the Lean proof of the common early exit for $128\le b\le256$. It produces an actual common early exit when two finite comparisons pass. We do not assume an exact speed or the existence of a successful launch at a smaller coefficient.
 
 Use $D=b-1$, $B=b^2$, $s=s_b$, $F(x)=x+s(x)$. On a nonzero stable cycle modulo $D$, write $d_{t+1}=2d_t-D\epsilon_t$, $0<d_t<D$, $\epsilon_t\in\{0,1\}$. A path at coefficient $a$ has phase $x(t)-t+a-1\equiv d_t\bmod D$. The exact comparison on ordinary nonnegative inputs is
 $$
@@ -135,4 +135,12 @@ The searches use fixed limits. A failed candidate is never used to infer an ineq
 
 The [secondary checks](verify_digit_witness.py) include the two signed charts at a large carry, the exact phase and digit updates, the constants, and a check of the cycle inventory if the C output file is supplied. All 742 nonzero cycles in this range admit a common early coefficient from these tests. The certified values of $C$ range from $-17$ to $4$. The third clock digit improves the lower bound in 655 cases. The largest difference between $C$ and the certified lower bound for $c=\min_i c_i$ is 14.
 
-The complete comparisons in the finite range are on the indicated words, with C integer operations only. The unbounded-order conclusions use Sections 2–5.
+The original finite comparisons use C integer operations on the indicated words. The unbounded-order conclusions use Sections 2–5.
+
+## 7. Lean verification of the early exit
+
+For $128\le b\le256$ the [generator](emit_witness.py) retains just one signed height at each cell origin for each phase. The [Lean check](../../lean/Classification/General/WideWitnessEval.lean) starts at each of these heights. It follows the local recurrence at $A-1$, checks the admissible strip, verifies the lower bound at the next origin and tests the final deficit at $A$. The [coverage proof](../../lean/Classification/General/WideWitnessCover.lean) matches the rows and their phases to the timing data. The C search supplies candidates. Only the Lean tests enter the theorem.
+
+The [tracking proof](../../lean/Classification/General/WidePivot.lean) uses both congruence gaps at a first loss. For the actual height $x$ and the witness $U$, the input gap satisfies $x+1-U\ge b-1$ and the output gap satisfies $U'-x'\ge b^2+b-1$. Together they force a carry of order at least $b+4$. [Recovery](../../lean/Classification/General/WideRecover.lean) and the [terminal comparison](../../lean/Classification/General/WideFinish.lean) then give the early exit for arbitrary sufficiently large orders.
+
+[CommonExit](../../lean/Classification/Native/CommonExit.lean) combines this with the proof through base 127. Its finite tests use `native_decide` and depend on `Lean.ofReduceBool`. The [reproduction script](../../lean/check-early.ps1) accepts `-Refresh -Jobs 2`. The early exit is independent of the [pre-hold conditions](../../lean/Classification/General/PreReduce.lean) still needed for coalescence in this range.
