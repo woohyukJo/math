@@ -31,3 +31,7 @@
 * `SelectedTests`는 3번부터 $N+2$번의 국소 비교다. [보통 경로](../Classification/General/RadixBefore.lean)의 초과량과 [부호 경로](../Classification/General/RadixDepart.lean)의 시작 깊이가 같다. 시계는 앞쪽의 마지막 출력이 $T+1$, 뒤쪽의 시작이 $T$다.
 
 이 입력에서 실제 시작값 두 개의 진입을 다시 증명할 필요가 없다. 늦은 반복의 상계, 유일성, 직전 블록의 진입 실패, 첫 폭이 1인 마지막 블록의 논증과 이른 도달까지 [Gate.supply](../Classification/General/RadixGate.lean)가 담당한다. 위 입력을 모든 진법에 공급하는 일은 아직 남아 있다.
+
+## 두 계수의 말단 표
+
+[PreTag.Tower](../Classification/General/PreTower.lean)로 회전이 안정되는 높이를 매개변수화했다. 기존의 8은 작은 표에서만 사용한다. [첫 표](../Classification/General/RadixMarks.lean)의 `first_tables`와 [다음 표](../Classification/General/RadixTower.lean)의 `two_lists`는 임의의 주기에 대해 각각 영 선행 조건 또는 위상별 단일 기록을 준다. 첫 표에서는 한 단계 지연이 여전히 필요하며, 높은 입력의 비음성은 해당 계수의 조기 도달 또는 두 자리 추적 증인에서 [도출](../Classification/General/RadixProtect.lean)한다. 두 표가 동시에 단일 기록인 경우의 배제는 별도다.

@@ -24,6 +24,7 @@ def Single (b : Nat) (g : Int) (P : Mark → Prop) : Prop :=
 def Full (r : Obstruction.Row) (i : Nat) (g : Int) (P : Mark → Prop) : Prop :=
   ∀ j, j%r.groups=i → ∃ c, Fiber r g P j c ∧ Zero c
 
+variable {R₀ : Nat}
 variable {b k L U N i j m n : Nat} {g : Int} {P A B C : Mark → Prop} {c y : Mark}
     {r : Obstruction.Row} {f f' : Mark → Mark}
 
@@ -68,48 +69,55 @@ theorem Permutes.iterate (turn : Permutes b g k P) (hb : 2 ≤ b) (n : Nat) :
     rw [transport hb (edge _ (motion.moves _ px)),eq x px,roll_add,Nat.succ_mul,
       Nat.add_comm (n*b^k)]
 
-theorem cancel_label (hr : r ∈ Obstruction.rows) (same : roll r.b n (label r i) =
+theorem cancel_tower (hr : Tower r R₀) (same : roll r.b n (label r i) =
     roll r.b n (label r j)) : label r i = label r j := by
   rw [roll_label,roll_label,label,label] at same
-  exact label_eq hr (Obstruction.row_index_eq hr (Int.ofNat_inj.mp same))
+  exact tower_label hr (hr.cancel (Int.ofNat_inj.mp same))
+
+theorem cancel_label (hr : r ∈ Obstruction.rows) (same : roll r.b n (label r i) =
+    roll r.b n (label r j)) : label r i = label r j :=
+  cancel_tower (checked hr) same
 
 namespace Fixed
 variable (h : Fixed r.b g (Group r i) L U N P)
 include h
 
-theorem orbit (hr : r ∈ Obstruction.rows) (present : P c) :
+theorem orbit_at (hr : Tower r R₀) (present : P c) :
     ∃ j, j%r.groups=i ∧ stamp r.b g c=label r j :=
-  onOrbit hr (by omega : 8 ≤ N+8) ((h.same (N+8) (by omega) c).mp present)
+  tower_orbit hr (by omega : R₀ ≤ N+R₀) ((h.same (N+R₀) (by omega) c).mp present)
+
+theorem orbit (hr : r ∈ Obstruction.rows) (present : P c) :
+    ∃ j, j%r.groups=i ∧ stamp r.b g c=label r j := h.orbit_at (checked hr) present
 
 /-- Equal multiplicity, expressed as a bijection without choosing an
 enumeration of the stabilized list. -/
-theorem uniform (hr : r ∈ Obstruction.rows)
+theorem uniform (hr : Tower r R₀)
     (a : m%r.groups=i) (e : n%r.groups=i) :
     ∃ f, Motion (Fiber r g P m) (Fiber r g P n) f := by
-  let k := N+8
-  have hb := (Obstruction.row_radix hr).1
-  obtain ⟨u,step⟩ := reach hr (by unfold k; omega : 8 ≤ k) (a.trans e.symm)
+  let k := N+R₀
+  have hb := hr.large
+  obtain ⟨u,step⟩ := hr.jump (by unfold k; omega : R₀ ≤ k) (a.trans e.symm)
   obtain ⟨f,move,eq⟩ := (h.turn k (by unfold k; omega)).iterate (by omega) u
   have target : roll r.b (u*r.b^k) (label r m) = label r n :=
-    (roll_label _ _ _).trans (label_eq hr step)
+    (roll_label _ _ _).trans (tower_label hr step)
   refine ⟨f,fun x hx => ⟨move.moves x hx.1,?_⟩,
     fun {_ _} l r => move.one l.1 r.1,?_⟩
   · rw [eq x hx.1,hx.2,target]
   intro y hy
   obtain ⟨x,px,rfl⟩ := move.onto y hy.1
-  obtain ⟨j,_,tag⟩ := h.orbit hr px
+  obtain ⟨j,_,tag⟩ := h.orbit_at hr px
   have current := hy.2
   rw [eq x px,tag,← target] at current
-  exact ⟨x,⟨px,tag.trans (cancel_label hr current)⟩,rfl⟩
+  exact ⟨x,⟨px,tag.trans (cancel_tower hr current)⟩,rfl⟩
 
-theorem allTags (hr : r ∈ Obstruction.rows) (nonempty : ∃ c, P c)
+theorem allTags (hr : Tower r R₀) (nonempty : ∃ c, P c)
     (hj : j%r.groups=i) : ∃ c, Fiber r g P j c := by
   obtain ⟨x,px⟩ := nonempty
-  obtain ⟨m,hm,tag⟩ := h.orbit hr px
+  obtain ⟨m,hm,tag⟩ := h.orbit_at hr px
   obtain ⟨f,move⟩ := h.uniform hr hm hj
   exact ⟨f x,move.moves x ⟨px,tag⟩⟩
 
-theorem single_of_missing (hr : r ∈ Obstruction.rows) (thin : Thin r.b g P)
+theorem single_of_missing (hr : Tower r R₀) (thin : Thin r.b g P)
     (missing : ¬ Full r i g P) : Single r.b g P := by
   intro x y px py same
   by_cases eq : x=y
@@ -117,7 +125,7 @@ theorem single_of_missing (hr : r ∈ Obstruction.rows) (thin : Thin r.b g P)
   apply False.elim
   apply missing
   intro j hj
-  obtain ⟨m,hm,xm⟩ := h.orbit hr px
+  obtain ⟨m,hm,xm⟩ := h.orbit_at hr px
   obtain ⟨f,move⟩ := h.uniform hr hm hj
   have first : Fiber r g P m x := ⟨px,xm⟩
   have second : Fiber r g P m y := ⟨py,same.symm.trans xm⟩

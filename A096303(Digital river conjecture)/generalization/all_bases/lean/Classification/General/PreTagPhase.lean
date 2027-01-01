@@ -1,5 +1,5 @@
 import Classification.General.PreTagStable
-import Classification.General.PreTagOrbit
+import Classification.General.PreTower
 
 /-! The tag advances the actual residue by the remaining lead.
 On a simple cut only the elapsed clocks determine the transition
@@ -12,6 +12,7 @@ def raw (g : Int) (c : Mark) : Int := ↑c.gain-↑c.miss+↑c.lead+g-1
 def stamp (b : Nat) (g : Int) (c : Mark) := roll b c.lead (raw g c)
 def label (r : Obstruction.Row) (i : Nat) : Int := ↑(2^i*r.x%(r.b-1) : Nat)
 
+variable {R₀ : Nat}
 variable {b k L U N t s m n i T Y v lo hi : Nat} {g p q : Int} {allow : Int → Prop}
     {c y : Mark} {x : Nat → Nat} {r : Obstruction.Row}
 
@@ -39,10 +40,13 @@ theorem roll_label (r : Obstruction.Row) (m i : Nat) :
   apply roll_congr
   rw [label,Int.ofNat_emod,Int.emod_emod]
 
-theorem label_eq (hr : r ∈ Obstruction.rows) (eq : m%r.ell=n%r.ell) :
+theorem tower_label (hr : Tower r R₀) (eq : m%r.ell=n%r.ell) :
     label r m=label r n := by
-  have period := Obstruction.row_period hr
+  have period := hr.period
   rw [label,label,← return_mod period.hit m,eq,return_mod period.hit]
+
+theorem label_eq (hr : r ∈ Obstruction.rows) (eq : m%r.ell=n%r.ell) :
+    label r m=label r n := tower_label (checked hr) eq
 
 theorem raw_eq (hb : 2 ≤ b) (clock : t+c.lead=T) (state : v+c.miss=b*T+c.gain) (g : Int) :
     raw g c % ↑(b-1) = Chart.phase g ⟨t,v⟩ % ↑(b-1) := by
@@ -68,14 +72,19 @@ theorem fromRecord (hb : 2 ≤ b) (present : Record b g allow L U k c) :
   rw [Nat.pow_succ'] at state
   exact ⟨p,ok,atCut hb a.clock state (phase hi a.ord (Nat.le_refl _))⟩
 
-theorem onOrbit (hr : r ∈ Obstruction.rows) (hk : 8 ≤ k)
+theorem tower_orbit (hr : Tower r R₀) (hk : R₀ ≤ k)
     (present : Record r.b g (Group r i) L U k c) :
     ∃ j, j%r.groups=i ∧ stamp r.b g c=label r j := by
-  have base := (Obstruction.row_radix hr).1
+  have base := hr.large
   obtain ⟨_,⟨j,group,rfl⟩,eq⟩ := fromRecord (by omega : 2 ≤ r.b) present
   refine ⟨r.b^k+j,?_,eq.trans (roll_value r _ j)⟩
-  rw [← Nat.mod_add_mod,Nat.mod_eq_zero_of_dvd (Obstruction.groups_dvd_width hr hk),Nat.zero_add]
+  rw [← Nat.mod_add_mod,Nat.mod_eq_zero_of_dvd (hr.divides hk),Nat.zero_add]
   exact group
+
+theorem onOrbit (hr : r ∈ Obstruction.rows) (hk : 8 ≤ k)
+    (present : Record r.b g (Group r i) L U k c) :
+    ∃ j, j%r.groups=i ∧ stamp r.b g c=label r j :=
+  tower_orbit (checked hr) hk present
 
 theorem advance (hb : 2 ≤ b) (path : ExactPortion b g lo hi x) (ord : lo ≤ hi) :
     Chart.phase g ⟨hi,x hi⟩ % ↑(b-1) =

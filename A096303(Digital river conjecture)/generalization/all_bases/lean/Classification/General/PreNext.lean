@@ -8,11 +8,12 @@ namespace Classification.General.PreNext
 open PreTerminal (Mark)
 open Matched PreTag
 
+variable {R₀ : Nat}
 variable {r : Obstruction.Row} {a T W N k i j : Nat} {p q : Int}
     {P : Mark → Prop} {c : Mark} {x y : Nat → Int}
 
 theorem Stage.launch (s : Stage r.b a (Group r i) T W k)
-    (hr : r ∈ Obstruction.rows) (present : Record r.b a (Group r i) k c)
+    (hr : Tower r R₀) (present : Record r.b a (Group r i) k c)
     (zero : PreTag.Zero c) (target : stamp r.b a c=label r (j+1)) :
     ∃ lo x, PreTail.Launch r a j k lo x := by
   obtain ⟨_,x,t,⟨v,hv,rfl⟩,run,event⟩ := present
@@ -46,14 +47,14 @@ theorem Stage.launch (s : Stage r.b a (Group r i) T W k)
   have atEnd := s.tag run ⟨v,hv,rfl⟩ event
   rw [roll_value] at atEnd
   have prior := run.steps.normal s.hb run.normal (by omega : r.b^k-1 ≤ r.b^k)
-  rw [PreTail.phase_zero hr,PreTail.normal_iff.mp prior]
+  rw [PreTail.phase_zero_of_cycle hr.toCycleData,PreTail.normal_iff.mp prior]
   change label r (r.b^k-1+v)=label r j
-  apply cancel_label (n:=1) hr
+  apply cancel_tower (n:=1) hr
   rw [roll_label,roll_label,show 1+(r.b^k-1+v)=r.b^k+v by omega,Nat.add_comm 1 j]
   exact atEnd.symm.trans target
 
 theorem Fixed.lastList (fixed : Fixed r.b a (Group r i) N P)
-    (hr : r ∈ Obstruction.rows) (all : ∀ k ≥ N, Stage r.b a (Group r i) T W k)
+    (hr : Tower r R₀) (all : ∀ k ≥ N, Stage r.b a (Group r i) T W k)
     (full : Full r i a P) : Physical.Pre.LastList r i a := by
   intro p jp h
   obtain ⟨c,⟨pc,tag⟩,zero⟩ := full (p+1) jp.2
@@ -65,16 +66,23 @@ structure Table (r : Obstruction.Row) (i a T W N : Nat) (P : Mark → Prop) : Pr
   fixed : Fixed r.b a (Group r i) N P
   single : Single r.b a P
 
-theorem table (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b) (i : Nat)
+theorem table_of_tower (hr : Tower r R₀) (hb : 128 ≤ r.b) (i : Nat)
     (upper : PreInner.Coarse r.b a)
     (lower : ∃ N, ∀ n ≥ N, Lower r.b a (Group r i) n) :
     Physical.Pre.LastList r i a ∨ ∃ T W N P, Table r i a T W N P := by
-  obtain ⟨T,W,h,all⟩ := stages hr hb i upper lower
-  obtain ⟨N,large,P,fixed⟩ := freeze all
+  obtain ⟨T,W,h,all⟩ := stages_of_tower hr hb i upper lower
+  have more : ∀ k ≥ h+R₀, Stage r.b a (Group r i) T W k := fun k hk => all k (by omega)
+  obtain ⟨N,large,P,fixed⟩ := freeze more
   have later (k : Nat) (hk : N ≤ k) := all k (by omega)
   by_cases full : Full r i a P
   · exact Or.inl (fixed.lastList hr later full)
-  exact Or.inr ⟨T,W,N,P,later,fixed,fixed.single hr (all N large) full⟩
+  exact Or.inr ⟨T,W,N,P,later,fixed,fixed.single (hr.later (by omega)) (more N large) full⟩
+
+theorem table (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b) (i : Nat)
+    (upper : PreInner.Coarse r.b a)
+    (lower : ∃ N, ∀ n ≥ N, Lower r.b a (Group r i) n) :
+    Physical.Pre.LastList r i a ∨ ∃ T W N P, Table r i a T W N P :=
+  table_of_tower (PreTag.checked hr) hb i upper lower
 
 theorem Table.meet (data : Table r i a T W N P) (large : N ≤ k)
     (left : Launch r.b a k p x) (right : Launch r.b a k q y)

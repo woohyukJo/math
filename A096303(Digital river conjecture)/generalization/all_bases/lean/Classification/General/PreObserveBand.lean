@@ -7,6 +7,7 @@ namespace Classification.General.PreObserve
 
 open Mass Matched LinePortion LinePrice DigitBand
 
+variable {R₀ : Nat}
 variable {b k u v w P Q y : Nat} {A : Int} {allow : Int → Prop}
 
 theorem time_scale (hb : 128 ≤ b) (ord : u < v) (cap : v ≤ b^2) (k : Nat) :
@@ -63,7 +64,7 @@ private structure Trial (b u v w : Nat) (A : Int) (allow : Int → Prop) where
 
 theorem eventual (hb : 128 ≤ b) (ord : u < v) (cap : v ≤ b^2) (fit : w ≤ b)
     (gap : 12*(v-u) < 11*(b-w))
-    (rot : ∀ k, 8 ≤ k → Rotates (b^k) allow)
+    (rot : ∀ k, R₀ ≤ k → Rotates (b^k) allow)
     (price : Bound b (z b) A allow (rate b)) :
     ∃ N, ∀ k ≥ N, Exclusion b A allow u v w k := by
   obtain ⟨P,Q,pos,sharp,budget⟩ := cutoff hb ord cap fit gap

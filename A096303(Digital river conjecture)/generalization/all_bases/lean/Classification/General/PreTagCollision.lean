@@ -7,6 +7,7 @@ the two paths. Injectivity of the stabilized permutation rules it out. -/
 namespace Classification.General.PreTag
 open PreTerminal Matched
 
+variable {R₀ : Nat}
 variable {b a k K m w E R U X f j L N i : Nat} {r : Obstruction.Row}
     {allow : Int → Prop} {c y : Mark} {P : Mark → Prop} {x z : Nat → Nat}
 
@@ -64,9 +65,9 @@ theorem Fixed.unequal (h : Fixed b a allow L U N P) (hb : 3 ≤ b)
 /-- On each tag there is at most one mark among the misses and
 strictly positive leads combined. No zero-lead restriction is used. -/
 theorem Fixed.thin (h : Fixed r.b a (Group r i) L U N P)
-    (hr : r ∈ Obstruction.rows) : Thin r.b a P := by
+    (hr : Tower r R₀) : Thin r.b a P := by
   intro c y pc py nc ny same
-  have base := (Obstruction.row_radix hr).1
+  have base := hr.large
   have hb : 3 ≤ r.b := by omega
   by_cases eq : c.lead=y.lead
   · exact h.equal hr pc py nc ny eq same

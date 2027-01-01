@@ -76,16 +76,16 @@ structure Stage (b : Nat) (g d : Int) (allow : Int → Prop) (L U k : Nat) : Pro
   low : d ≤ g
   fit : early d g < b
   large : b ≤ k
-  rot : ∀ j, 8 ≤ j → Rotates (b^j) allow
+  rot : ∀ j, k-1 ≤ j → Rotates (b^j) allow
   peak : LinearPeak b d L allow
   late : Late b g allow U
   small : 20*(gap b U (k+2) + entry b L (k+1)) < b^(k+1)
   floor : 3*b*(gap b U (k+2) + entry b L (k+1)) < b^(k+1)
   forbid : PreObserve.Exclusion b g allow 0 (early d g) (width b) (k-1)
 
-theorem stages (hb : 128 ≤ b) (span : 5*(g-d) ≤ 3*(b:Int)) (low : d ≤ g)
+theorem stages {R₀ : Nat} (hb : 128 ≤ b) (span : 5*(g-d) ≤ 3*(b:Int)) (low : d ≤ g)
     (cost : 1 ≤ g) (price : g ≤ ↑b)
-    (rot : ∀ j, 8 ≤ j → Rotates (b^j) allow)
+    (rot : ∀ j, R₀ ≤ j → Rotates (b^j) allow)
     (peak : LinearPeak b d L allow) (fast : ∀ c, Realizes b c 1 allow → g ≤ c)
     (delay : Delay b g allow) :
     ∃ U N, ∀ k ≥ N, Stage b g d allow L U k := by
@@ -97,7 +97,7 @@ theorem stages (hb : 128 ≤ b) (span : 5*(g-d) ≤ 3*(b:Int)) (low : d ≤ g)
     (by unfold width; omega : width b ≤ b) (by unfold early width; omega)
     rot (PreObserve.line_bound hb (by omega : g-d ≤ ↑b) price (Int.le_refl _) peak fast)
   obtain ⟨J,room⟩ := CutGap.eventually_space (by omega : 2 ≤ b) ((3*b)*(U+(L+1))) 0
-  refine ⟨U,b+I+J+1,?_⟩
+  refine ⟨U,b+I+J+1+R₀,?_⟩
   intro k large
   have bound := room (k+2) (by omega)
   let y := b*(k+2+2)+1
@@ -111,7 +111,7 @@ theorem stages (hb : 128 ≤ b) (span : 5*(g-d) ≤ 3*(b:Int)) (low : d ≤ g)
     rw [Nat.mul_assoc (3*b),Nat.add_mul] at cap
     exact Nat.lt_of_le_of_lt (Nat.mul_le_mul_left _ (Nat.add_le_add_left
       (Nat.mul_le_mul_left (L+1) linear) (U*y^3))) cap
-  exact ⟨hb,cost,price,low,fit,by omega,rot,peak,late,
+  exact ⟨hb,cost,price,low,fit,by omega,fun j hj => rot j (by omega),peak,late,
     Nat.lt_of_le_of_lt (Nat.mul_le_mul_right _ (by omega)) total,total,forbid (k-1) (by omega)⟩
 
 end Classification.General.PreTerminal

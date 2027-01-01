@@ -12,6 +12,7 @@ structure Tagged (r : Obstruction.Row) (a N : Nat) (P : Mark → Prop) : Prop ex
     Circuit r.b a N P where
   rawLabel : ∀ {c}, P c → ∃ t, raw a c % ↑(r.b-1)=label r t
 
+variable {R₀ : Nat}
 variable {b a k w E R U X f j N u v : Nat} {r : Obstruction.Row}
     {c y : Mark} {P : Mark → Prop} {x z : Nat → Nat}
 
@@ -19,24 +20,24 @@ namespace Tagged
 variable (h : Tagged r a N P)
 include h
 
-theorem rawSame (hr : r ∈ Obstruction.rows) (pc : P c) (py : P y)
+theorem rawSame (hr : Tower r R₀) (pc : P c) (py : P y)
     (lead : c.lead=y.lead) (same : stamp r.b a c=stamp r.b a y) :
     raw a c%↑(r.b-1)=raw a y%↑(r.b-1) := by
   obtain ⟨m,l⟩ := h.rawLabel pc
   obtain ⟨n,u⟩ := h.rawLabel py
   rw [l,u]
-  apply cancel_label (n:=y.lead) hr
+  apply cancel_tower (n:=y.lead) hr
   rw [stamp,stamp,lead,roll,roll,Int.mul_emod,l,Int.mul_emod _ (raw a y),u] at same
   rw [roll,roll,Int.mul_emod,Int.mul_emod _ (label r n),label,label,
     Int.ofNat_emod,Int.ofNat_emod,Int.emod_emod,Int.emod_emod]
   rw [label,label,Int.ofNat_emod,Int.ofNat_emod] at same
   exact same
 
-theorem misses (hr : r ∈ Obstruction.rows) (pc : P c) (py : P y)
+theorem misses (hr : Tower r R₀) (pc : P c) (py : P y)
     (lc : c.miss=u+1) (ly : y.miss=v+1) (same : stamp r.b a c=stamp r.b a y) : c=y := by
   by_cases eq : c=y
   · exact eq
-  have base := (Obstruction.row_radix hr).1
+  have base := hr.large
   have hb : 2 ≤ r.b := by omega
   have cl := h.kind pc
   have yl := h.kind py
@@ -57,11 +58,11 @@ theorem misses (hr : r ∈ Obstruction.rows) (pc : P c) (py : P y)
     z.missed hb (by omega) (by omega) ly (by omega) right] at split
   exact False.elim (split_above hb ls lt split hit)
 
-theorem hits (hr : r ∈ Obstruction.rows) (pc : P c) (py : P y)
+theorem hits (hr : Tower r R₀) (pc : P c) (py : P y)
     (lc : c.lead=j+1) (ly : y.lead=j+1) (same : stamp r.b a c=stamp r.b a y) : c=y := by
   by_cases eq : c=y
   · exact eq
-  have base := (Obstruction.row_radix hr).1
+  have base := hr.large
   have hb : 2 ≤ r.b := by omega
   have cl := h.kind pc
   have yl := h.kind py
@@ -83,7 +84,7 @@ theorem hits (hr : r ∈ Obstruction.rows) (pc : P c) (py : P y)
     at split
   exact False.elim (split_below hb ls lt split hit)
 
-theorem equal (hr : r ∈ Obstruction.rows) (pc : P c) (py : P y)
+theorem equal (hr : Tower r R₀) (pc : P c) (py : P y)
     (nc : ¬ PreTag.Zero c) (ny : ¬ PreTag.Zero y) (lead : c.lead=y.lead)
     (same : stamp r.b a c=stamp r.b a y) : c=y := by
   unfold PreTag.Zero at nc ny
@@ -148,9 +149,9 @@ theorem Circuit.unequal (h : Circuit b a N P) (hb : 3 ≤ b)
 /-- On each tag there is at most one mark among the misses and
 strictly positive leads combined. No zero-lead restriction is used. -/
 theorem Tagged.thin (h : Tagged r a N P)
-    (hr : r ∈ Obstruction.rows) : Thin r.b a P := by
+    (hr : Tower r R₀) : Thin r.b a P := by
   intro c y pc py nc ny same
-  have base := (Obstruction.row_radix hr).1
+  have base := hr.large
   have hb : 3 ≤ r.b := by omega
   by_cases eq : c.lead=y.lead
   · exact h.equal hr pc py nc ny eq same

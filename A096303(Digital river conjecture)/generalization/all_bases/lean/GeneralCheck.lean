@@ -640,6 +640,10 @@ import Classification.General.RadixGate
 import Classification.General.RadixBefore
 import Classification.General.RadixDepart
 import Classification.General.RadixPaired
+import Classification.General.PreTower
+import Classification.General.RadixTower
+import Classification.General.RadixProtect
+import Classification.General.RadixMarks
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3259,3 +3263,22 @@ import Classification.General.RadixPaired
 #print axioms Classification.General.Radix.SelectedTests.selection
 #print axioms Classification.General.Radix.Criteria.comparison
 #print axioms Classification.General.Radix.ComparisonInputs.classify
+#print axioms Classification.General.PreTag.checked
+#print axioms Classification.General.PreTag.Tower.later
+#print axioms Classification.General.PreTag.Tower.divides
+#print axioms Classification.General.PreTag.Tower.rotates
+#print axioms Classification.General.PreTag.Tower.nonzero
+#print axioms Classification.General.PreTag.Tower.jump
+#print axioms Classification.General.PreTag.tower_label
+#print axioms Classification.General.PreTag.tower_orbit
+#print axioms Classification.General.PreTag.cancel_tower
+#print axioms Classification.General.PreTag.Fixed.orbit_at
+#print axioms Classification.General.PreNext.stages_of_tower
+#print axioms Classification.General.PreNext.table_of_tower
+#print axioms Classification.General.Radix.Orbit.tower
+#print axioms Classification.General.Radix.full_of_row
+#print axioms Classification.General.Radix.two_lists
+#print axioms Classification.General.Radix.protect_of_early
+#print axioms Classification.General.Radix.protect_of_tracking
+#print axioms Classification.General.Radix.Marks.hit
+#print axioms Classification.General.Radix.first_tables

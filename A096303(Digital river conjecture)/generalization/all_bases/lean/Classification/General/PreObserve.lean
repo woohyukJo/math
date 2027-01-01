@@ -10,6 +10,7 @@ choices of J. Fresh entries are allowed in both intervals.
 namespace Classification.General.PreObserve
 open Matched LinePortion
 
+variable {R₀ : Nat}
 variable {b L k lo hi J : Nat} {A g d p : Int} {x : Nat → Nat} {allow : Int → Prop}
 
 def width (b : Nat) (g A : Int) := (10*((g-A).toNat+2)+3*b+9)/10
@@ -38,7 +39,7 @@ def Safe (b : Nat) (g d A : Int) (allow : Int → Prop) (k : Nat) :=
     x hi < b^(k+2)
 
 theorem fixed (hb : 128 ≤ b) (span : 5*(g-d) ≤ 3*(b:Int)) (gcap : g ≤ ↑b)
-    (rot : ∀ k, 8 ≤ k → Rotates (b^k) allow)
+    (rot : ∀ k, R₀ ≤ k → Rotates (b^k) allow)
     (peak : LinearPeak b d L allow) (fast : ∀ c, Realizes b c 1 allow → g ≤ c)
     (low : d ≤ A) (high : A ≤ g) : ∃ N, ∀ k ≥ N, Safe b g d A allow k := by
   obtain ⟨fit,len,gap⟩ := space hb span low high
@@ -89,7 +90,7 @@ private theorem finite (m : Nat) (P : Nat → Nat → Prop)
     exact prev k (by omega) i (by omega)
 
 theorem exclude (hb : 128 ≤ b) (span : 5*(g-d) ≤ 3*(b:Int)) (gcap : g ≤ ↑b)
-    (rot : ∀ k, 8 ≤ k → Rotates (b^k) allow)
+    (rot : ∀ k, R₀ ≤ k → Rotates (b^k) allow)
     (peak : LinearPeak b d L allow) (fast : ∀ c, Realizes b c 1 allow → g ≤ c) :
     ∃ N, ∀ k ≥ N, ∀ {A : Int} {J lo hi : Nat} {x : Nat → Nat} {p : Int},
       d ≤ A → A ≤ g → (J:Int) ≤ g-A → lo ≤ hi → hi ≤ b^(k+1) →

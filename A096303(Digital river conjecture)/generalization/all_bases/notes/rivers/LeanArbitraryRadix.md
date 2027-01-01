@@ -148,3 +148,29 @@ and [capture window](../../lean/Classification/General/RadixCapture.lean)
 are deductions from the listed inputs. They require no additional
 row certificate. This reduction leaves the uniform construction of
 the comparison inputs open.
+
+## The two terminal tables
+
+[PreTag.Tower](../../lean/Classification/General/PreTower.lean)
+isolates the period, cancellation and the height at which the group
+count is stable. The old rows use height 8. An
+[arbitrary cycle](../../lean/Classification/General/RadixTower.lean)
+can use its period as a sufficient height. The terminal projection
+at order $k$ only needs rotation from order $k-1$ on, and the two
+observations can start at any later order.
+
+At the first fast line, assume a linear peak bound below $d$, the
+price gap $5(f-d)\le3b$, $1\le f\le b$, $d\le f$ and the one-scale
+delay. [The first alternative](../../lean/Classification/General/RadixMarks.lean)
+gives either the required zero leads or a stabilized list with
+one mark per tag, including at least one nonzero-lead mark or miss.
+If sufficiently large launches stay nonnegative, failure of fast
+passage forces a hit in this list. [Protection](../../lean/Classification/General/RadixProtect.lean)
+follows, for example, from the early condition at this coefficient.
+It is a separate requirement from the common early exit at $C$.
+
+At the next coefficient, the coarse upper and signed lower
+estimates give either the second set of zero leads or a
+[single-valued table](../../lean/Classification/General/PreNext.lean).
+The alternatives alone do not yet exclude a simultaneous pair
+of single-valued tables.

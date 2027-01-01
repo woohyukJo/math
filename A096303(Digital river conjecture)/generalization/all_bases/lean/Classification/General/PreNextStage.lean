@@ -1,4 +1,5 @@
 import Classification.General.PreNextGuard
+import Classification.General.PreTower
 
 /-! Uniform size conditions for the signed table. T and W are
 the fixed upper bounds on lead and overshoot of an ordinary
@@ -19,6 +20,7 @@ structure Stage (b a : Nat) (allow : Int → Prop) (T W k : Nat) : Prop where
   window : PreInner.Window b (k+1) T W a
   lower : Lower b a allow (k+1)
 
+variable {R₀ : Nat}
 variable {b a T W k L i : Nat} {r : Obstruction.Row} {allow : Int → Prop}
 
 private theorem widths (b a T W : Nat) :
@@ -38,7 +40,7 @@ private theorem widths (b a T W : Nat) :
   rw [formula,entry,Nat.succ_mul k (k+1),Nat.mul_succ k k]
   omega
 
-theorem stages (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b) (i : Nat)
+theorem stages_of_tower (hr : PreTag.Tower r R₀) (hb : 128 ≤ r.b) (i : Nat)
     (upper : PreInner.Coarse r.b a)
     (lower : ∃ N, ∀ n ≥ N, Lower r.b a (Group r i) n) :
     ∃ T W N, ∀ k ≥ N, Stage r.b a (Group r i) T W k := by
@@ -46,12 +48,18 @@ theorem stages (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b) (i : Nat)
   obtain ⟨J,contact⟩ := lower
   obtain ⟨L,reverse⟩ := Reverse.relative_bound (by omega : 2 ≤ r.b) 0 (by decide : 0 < 2)
   obtain ⟨M,fit⟩ := widths r.b a T W
-  refine ⟨T,W,I+J+L+M+8,?_⟩
+  refine ⟨T,W,I+J+L+M+8+R₀,?_⟩
   intro k hk
   have enough := Nat.le_mul_of_pos_left (k+1) (by omega : 0 < r.b-1)
-  exact ⟨hb,by omega,fit k (by omega),rotates_group hr (by omega) i,
-    fun _ ok => Projection.RowLabel.stable_nonzero ok hr,fun F le => reverse F (by omega),
+  exact ⟨hb,by omega,fit k (by omega),hr.rotates (by omega) i,
+    fun _ ok => hr.nonzero ok,fun F le => reverse F (by omega),
     window (k+1) (by omega),contact (k+1) (by omega)⟩
+
+theorem stages (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b) (i : Nat)
+    (upper : PreInner.Coarse r.b a)
+    (lower : ∃ N, ∀ n ≥ N, Lower r.b a (Group r i) n) :
+    ∃ T W N, ∀ k ≥ N, Stage r.b a (Group r i) T W k :=
+  stages_of_tower (PreTag.checked hr) hb i upper lower
 
 namespace Stage
 variable (s : Stage b a allow T W k)

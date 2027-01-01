@@ -7,10 +7,11 @@ when the digit modulus is even. -/
 namespace Classification.General.PreTag
 open Matched PreTerminal PreTail
 
+variable {R₀ : Nat}
 variable {r : Obstruction.Row} {k h L U N i p a : Nat} {d : Int}
     {c : Mark} {P : Mark → Prop}
 
-theorem launch (hr : r ∈ Obstruction.rows)
+theorem launch (hr : Tower r R₀)
     (stage : Stage r.b a d (Group r i) L U k)
     (present : Record r.b a (Group r i) L U k c) (zero : Zero c)
     (target : stamp r.b a c=label r (p+1)) :
@@ -52,15 +53,15 @@ theorem launch (hr : r ∈ Obstruction.rows)
   have atEnd := atCut (c:=c) hb event.clock (by rw [miss,Nat.add_zero]; exact high)
     (phase _ event.ord (Nat.le_refl _))
   rw [roll_value] at atEnd
-  rw [phase_zero hr,normal_iff.mp (phase (r.b^k-1) (by omega) (by omega))]
+  rw [phase_zero_of_cycle hr.toCycleData,normal_iff.mp (phase (r.b^k-1) (by omega) (by omega))]
   change label r (r.b^k-1+j)=label r p
-  apply cancel_label (n:=1) hr
+  apply cancel_tower (n:=1) hr
   rw [roll_label,roll_label,show 1+(r.b^k-1+j)=r.b^k+j by omega,Nat.add_comm 1 p]
   exact atEnd.symm.trans target
 
 /-- This is Physical.Pre.LastList with its definition unfolded. -/
 theorem Fixed.lastList (fixed : Fixed r.b a (Group r i) L U N P)
-    (hr : r ∈ Obstruction.rows) (all : ∀ k ≥ h, Stage r.b a d (Group r i) L U k)
+    (hr : Tower r R₀) (all : ∀ k ≥ h, Stage r.b a d (Group r i) L U k)
     (full : Full r i a P) : ∀ p, prev r i p → Frequent r a p := by
   intro p jp s
   obtain ⟨c,⟨pc,tag⟩,zero⟩ := full (p+1) jp.2
@@ -68,7 +69,7 @@ theorem Fixed.lastList (fixed : Fixed r.b a (Group r i) L U N P)
     ((fixed.same _ (by omega) c).mp pc) zero tag⟩
 
 theorem Fixed.failed (fixed : Fixed r.b a (Group r i) L U N P)
-    (hr : r ∈ Obstruction.rows) (all : ∀ k ≥ h, Stage r.b a d (Group r i) L U k)
+    (hr : Tower r R₀) (all : ∀ k ≥ h, Stage r.b a d (Group r i) L U k)
     (nonempty : ∃ c, P c) (failure : ¬ ∀ p, prev r i p → Frequent r a p) :
     ¬ Full r i a P ∧ ∃ c, P c ∧ ¬ Zero c := by
   have absent : ¬ Full r i a P := fun full => failure (fixed.lastList hr all full)

@@ -9,17 +9,18 @@ there is one mark per tag, including a miss or a positive lead. -/
 namespace Classification.General.PreTag
 open PreTerminal Matched LinePortion
 
+variable {R₀ : Nat}
 variable {r : Obstruction.Row} {i a L U h N : Nat} {d : Int}
     {P : Mark → Prop}
 
 theorem Fixed.single (fixed : Fixed r.b a (Group r i) L U N P)
-    (hr : r ∈ Obstruction.rows) (missing : ¬ Full r i a P) :
+    (hr : Tower r R₀) (missing : ¬ Full r i a P) :
     Single r.b a P :=
   fixed.single_of_missing hr (fixed.thin hr) missing
 
 /-- The second branch retains all the links for further use.
 No assumption that the passage fails is needed for this alternative. -/
-theorem dichotomy (hr : r ∈ Obstruction.rows)
+theorem dichotomy (hr : Tower r R₀)
     (line : Realizes r.b a 1 (Group r i))
     (all : ∀ k ≥ h, Stage r.b a d (Group r i) L U k) :
     Physical.Pre.LastList r i a ∨
@@ -50,7 +51,7 @@ theorem firstLine (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
   have top := (Obstruction.row_radix hr).2.1
   have delay : Delay r.b a (Group r i) := PreDelay.bound hb top span high rot peak fast
   obtain ⟨U,h,all⟩ := stages hb span low (by omega) high rot peak fast delay
-  rcases dichotomy hr line all with done | ⟨N,large,P,rest⟩
+  rcases dichotomy (checked hr) line all with done | ⟨N,large,P,rest⟩
   · exact Or.inl done
   exact Or.inr ⟨U,N,P,fun k hk => all k (by omega),rest⟩
 
