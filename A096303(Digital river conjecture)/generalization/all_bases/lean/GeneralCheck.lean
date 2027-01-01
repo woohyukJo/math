@@ -128,6 +128,14 @@ import Classification.General.RevBlockCheck
 import Classification.General.RevBlockSound
 import Classification.General.RevBlockCover
 import Classification.General.RevBlockLink
+import Classification.General.RecoverEval
+import Classification.General.RecoverWhole
+import Classification.General.RecoverInputs
+import Classification.General.RecoverRound
+import Classification.General.RecoverClock
+import Classification.General.RecoverSweep
+import Classification.General.RecoverCover
+import Classification.General.RecoverLink
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -884,3 +892,24 @@ import Classification.General.RevBlockLink
 #print axioms Classification.General.RevBlock.Eval.centered_key
 #print axioms Classification.General.RevBlock.Eval.signed
 #print axioms Classification.General.RevBlock.Eval.centered
+#print axioms Classification.General.Recover.Pivot.before
+#print axioms Classification.General.Recover.Pivot.after
+#print axioms Classification.General.Recover.Run.distance
+#print axioms Classification.General.Recover.Run.inject
+#print axioms Classification.General.RecoverEval.pair_bound
+#print axioms Classification.General.RecoverEval.whole_bound
+#print axioms Classification.General.RecoverEval.clipped
+#print axioms Classification.General.RecoverEval.top_bound
+#print axioms Classification.General.RecoverEval.first_bound
+#print axioms Classification.General.RecoverEval.next_bound
+#print axioms Classification.General.RecoverEval.after_sound
+#print axioms Classification.General.RecoverEval.before_sound
+#print axioms Classification.General.RecoverEval.trial_sound
+#print axioms Classification.General.RecoverEval.small_order
+#print axioms Classification.General.RecoverEval.combine
+#print axioms Classification.General.RecoverEval.counts
+#print axioms Classification.General.RecoverEval.centers
+#print axioms Classification.General.RecoverEval.partition
+#print axioms Classification.General.RecoverEval.divide_sound
+#print axioms Classification.General.RecoverEval.signed
+#print axioms Classification.General.RecoverEval.centered
