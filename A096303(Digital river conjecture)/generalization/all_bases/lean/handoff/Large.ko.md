@@ -51,3 +51,7 @@
 ## 하나의 가중치를 쓰는 시간 상계
 
 [Timing.Inputs.classify](../Classification/General/RadixTimingReduction.lean)는 단일 가중치 경로다. [Timing.Window](../Classification/General/RadixTimingWindow.lean)의 가중치와 공통 하계가 있으면 마지막 목록, 1번 블록과 나머지 전부의 시간 부등식이 동시에 나온다. 증명은 시작 높이와 종료 시각 양쪽의 $h^3+1$ 오차를 허용한다. 일반적인 여러 구간 경로는 `LocalInputs.classify`도 그대로 쓸 수 있다.
+
+## 두 자리 시계와 조화합
+
+[Crossing.Inputs.classify](../Classification/General/RadixCrossInputs.lean)는 단일 가중치와 [정수 조화합](../../notes/rivers/LeanCrossing.md) 양쪽을 받는다. 각 높이의 실제 구간에서 계수가 하계 이상인 첫 셀을 택한다. 더 싼 셀은 선형 상계로 건너뛰며 차수가 충분히 높으면 건너뛰는 동안 목표에 닿지 못한다. `Crossing.Certificate.delay`는 각 문턱의 유리수 질량 비교와 마지막 정수 합계 비교로부터 두 축의 세제곱 오차를 허용하는 시간 상계를 준다. 모든 진법에 이 수치를 공급한 상태는 아니다.

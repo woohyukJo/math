@@ -255,3 +255,8 @@ realized lines. No table membership is assumed.
 is a sufficient criterion. Supplying the common weight and remaining
 dynamical estimates is a further obligation. The argument does not
 require the scalar criterion on bases using other timing estimates.
+
+[Discrete crossing estimates](LeanCrossing.md) give a second
+timing principle, in which each group can use its own width.
+[Crossing.Inputs.classify](../../lean/Classification/General/RadixCrossInputs.lean)
+handles both schedules.

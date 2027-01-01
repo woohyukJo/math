@@ -671,6 +671,25 @@ import Classification.General.RadixTimingOffset
 import Classification.General.RadixTimingWindow
 import Classification.General.RadixTimingGate
 import Classification.General.RadixTimingReduction
+import Classification.General.RadixCrossCut
+import Classification.General.RadixCrossClock
+import Classification.General.RadixCrossActive
+import Classification.General.RadixCrossTrip
+import Classification.General.RadixCrossChild
+import Classification.General.RadixCrossRecurrence
+import Classification.General.RadixCrossRun
+import Classification.General.RadixCrossPotential
+import Classification.General.RadixCrossDelay
+import Classification.General.RadixCrossKnots
+import Classification.General.RadixCrossArea
+import Classification.General.RadixCrossBudget
+import Classification.General.RadixCrossHarmonic
+import Classification.General.RadixCrossEnvelope
+import Classification.General.RadixCrossExclusion
+import Classification.General.RadixCrossPrice
+import Classification.General.RadixCrossCertificate
+import Classification.General.RadixCrossSchedule
+import Classification.General.RadixCrossInputs
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3429,3 +3448,85 @@ import Classification.General.RadixTimingReduction
 #print axioms Classification.General.Radix.Timing.Data.localData
 #print axioms Classification.General.Radix.Timing.Inputs.localInputs
 #print axioms Classification.General.Radix.Timing.Inputs.classify
+#print axioms Classification.General.Radix.Crossing.offset_eq
+#print axioms Classification.General.Radix.Crossing.cost
+#print axioms Classification.General.Radix.Crossing.split
+#print axioms Classification.General.Radix.Crossing.Stretch.translated
+#print axioms Classification.General.Radix.Crossing.times
+#print axioms Classification.General.Radix.Crossing.large_digit
+#print axioms Classification.General.Radix.Crossing.clock_width
+#print axioms Classification.General.Radix.Crossing.leading
+#print axioms Classification.General.Radix.Crossing.offset_tick
+#print axioms Classification.General.Radix.Crossing.boundary
+#print axioms Classification.General.Radix.Crossing.time_order
+#print axioms Classification.General.Radix.Crossing.next_tick
+#print axioms Classification.General.Radix.Crossing.width_of_pair
+#print axioms Classification.General.Radix.Crossing.Stretch.cut
+#print axioms Classification.General.Radix.Crossing.Stretch.slow
+#print axioms Classification.General.Radix.Crossing.Stretch.active
+#print axioms Classification.General.Radix.Crossing.margin_size
+#print axioms Classification.General.Radix.Crossing.next_size
+#print axioms Classification.General.Radix.Crossing.Trip.slice
+#print axioms Classification.General.Radix.Crossing.Slice.early
+#print axioms Classification.General.Radix.Crossing.Slice.bound
+#print axioms Classification.General.Radix.Crossing.Slice.before
+#print axioms Classification.General.Radix.Crossing.Slice.order
+#print axioms Classification.General.Radix.Crossing.Slice.child
+#print axioms Classification.General.Radix.Crossing.stabilize
+#print axioms Classification.General.Radix.Crossing.uniform
+#print axioms Classification.General.Radix.Crossing.Reaches.profile
+#print axioms Classification.General.Radix.Crossing.Profile.mono
+#print axioms Classification.General.Radix.Crossing.Profile.sorted
+#print axioms Classification.General.Radix.Crossing.Profile.nonneg
+#print axioms Classification.General.Radix.Crossing.Profile.constant
+#print axioms Classification.General.Radix.Crossing.Profile.end_of_group
+#print axioms Classification.General.Radix.Crossing.Profile.total
+#print axioms Classification.General.Radix.Crossing.Reaches.total
+#print axioms Classification.General.Radix.Crossing.reaches_of_no_delay
+#print axioms Classification.General.Radix.Crossing.Potential.delay
+#print axioms Classification.General.Radix.Crossing.Steps.drop
+#print axioms Classification.General.Radix.Crossing.least
+#print axioms Classification.General.Radix.Crossing.knots
+#print axioms Classification.General.Radix.Crossing.Knots.zero
+#print axioms Classification.General.Radix.Crossing.Knots.le
+#print axioms Classification.General.Radix.Crossing.Knots.step
+#print axioms Classification.General.Radix.Crossing.Knots.mono
+#print axioms Classification.General.Radix.Crossing.Knots.witness
+#print axioms Classification.General.Radix.Crossing.anti
+#print axioms Classification.General.Radix.Crossing.Knots.empty
+#print axioms Classification.General.Radix.Crossing.Knots.interval
+#print axioms Classification.General.Radix.Crossing.Knots.unit
+#print axioms Classification.General.Radix.Crossing.Knots.potential
+#print axioms Classification.General.Radix.Crossing.Knots.next_bound
+#print axioms Classification.General.Radix.Crossing.Knots.origin
+#print axioms Classification.General.Radix.Crossing.Knots.exchange
+#print axioms Classification.General.Radix.Crossing.Knots.first
+#print axioms Classification.General.Radix.Crossing.Knots.half
+#print axioms Classification.General.Radix.Crossing.Knots.decrease
+#print axioms Classification.General.Radix.Crossing.Knots.term
+#print axioms Classification.General.Radix.Crossing.Knots.add_term
+#print axioms Classification.General.Radix.Crossing.Knots.harmonic
+#print axioms Classification.General.Radix.Crossing.weight_le
+#print axioms Classification.General.Radix.Crossing.empty_area
+#print axioms Classification.General.Radix.Crossing.add_value
+#print axioms Classification.General.Radix.Crossing.value_order
+#print axioms Classification.General.Radix.Crossing.total_order
+#print axioms Classification.General.Radix.Crossing.Lower.bound
+#print axioms Classification.General.Radix.Crossing.Lower.reject
+#print axioms Classification.General.Radix.Crossing.Lower.excludes
+#print axioms Classification.General.Radix.Crossing.Lower.delay
+#print axioms Classification.General.Radix.Crossing.exclude_child
+#print axioms Classification.General.Radix.Crossing.adjust
+#print axioms Classification.General.Radix.Crossing.Curve.lower
+#print axioms Classification.General.Radix.Crossing.Certificate.delay
+#print axioms Classification.General.Radix.Crossing.weaken
+#print axioms Classification.General.Radix.Crossing.Schedule.sites
+#print axioms Classification.General.Radix.Crossing.Schedule.lists
+#print axioms Classification.General.Radix.Crossing.Schedule.gate
+#print axioms Classification.General.Radix.Crossing.Schedule.delays
+#print axioms Classification.General.Radix.Crossing.Schedule.floor
+#print axioms Classification.General.Radix.Crossing.scalar
+#print axioms Classification.General.Radix.Crossing.harmonic
+#print axioms Classification.General.Radix.Crossing.Data.localData
+#print axioms Classification.General.Radix.Crossing.Inputs.localInputs
+#print axioms Classification.General.Radix.Crossing.Inputs.classify
