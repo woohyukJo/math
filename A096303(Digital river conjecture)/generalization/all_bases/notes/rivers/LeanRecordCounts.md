@@ -104,3 +104,28 @@ needed by the proof.
 The [combined reduction](../../lean/Classification/General/PrePricesSelect.lean)
 uses these counts and the loss inequality. It still needs signed
 agreement at the inner intervals on orders with $Z_\ell\le u$.
+
+## Inner words
+
+Use the same two weights at indices five through zero. For two
+[aligned six-word comparisons](../../lean/Classification/General/PreInsideSeries.lean),
+a high or moderate input at index three on both paths forces agreement.
+The lower range of reset heights gives the ordinary meeting at index
+one. In the upper range, removing the same leading digit from time
+and position leaves three spare spatial cells. This gives a return
+before the deadline and the signed meeting at index zero. The
+[meeting theorem](../../lean/Classification/General/PreInsideMeet.lean)
+covers both ranges.
+
+Otherwise word five supplies a
+[terminal graph vertex](../../lean/Classification/General/PreInsideCost.lean).
+At a fixed digit $d$ the remaining duration satisfies
+$d-1\le t<d+5+3b/10$. The retained depth $k$ satisfies either $k>u$,
+or both $2k>u$ and $u-\gcd(u,D)\ge 6+3b/10$.
+With $Z_\ell\le u$ the first case is already impossible. The second
+allows just one terminal vertex. Change the clock prefix by steps of
+$bD$. Among all failures choose the least remaining duration. A
+[checked shift](../../lean/Classification/General/PreInsideJump.lean)
+decreases this duration modulo $u$ by $\gcd(u,D)$. Any wrap would
+leave its allowed interval. Thus [some prefix works](../../lean/Classification/General/PreInsideJoint.lean).
+This argument uses a single common final phase throughout.

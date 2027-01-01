@@ -565,6 +565,19 @@ import Classification.General.PrePricesCount
 import Classification.General.PrePricesGeometry
 import Classification.General.PrePricesPacking
 import Classification.General.PrePricesSelect
+import Classification.General.PreInsideExcess
+import Classification.General.PreInsideSeries
+import Classification.General.PreInsideStart
+import Classification.General.PreInsideCost
+import Classification.General.PreInsideOrdinary
+import Classification.General.PreInsideSigned
+import Classification.General.PreInsideBounds
+import Classification.General.PreInsideCap
+import Classification.General.PreInsideReturn
+import Classification.General.PreInsideMeet
+import Classification.General.PreInsideJump
+import Classification.General.PreInsideMinimum
+import Classification.General.PreInsideJoint
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2888,3 +2901,38 @@ import Classification.General.PrePricesSelect
 #print axioms Classification.General.PreFast.Prices.Plan.supply
 #print axioms Classification.General.PreFast.Prices.Plan.select
 #print axioms Classification.General.PreFast.Prices.windows
+#print axioms Classification.General.PreFast.Sync.pivot_peak
+#print axioms Classification.General.PreFast.Sync.Frame.excess
+#print axioms Classification.General.PreFast.Sync.Frame.split_after
+#print axioms Classification.General.PreFast.Sync.Six.frame
+#print axioms Classification.General.PreFast.Sync.Six.only
+#print axioms Classification.General.PreFast.Sync.Six.pair
+#print axioms Classification.General.PreFast.Sync.Six.narrow
+#print axioms Classification.General.PreFast.Sync.Six.last
+#print axioms Classification.General.PreFast.Sync.Six.excess_start
+#print axioms Classification.General.PreFast.Sync.tag_of_excess
+#print axioms Classification.General.PreFast.Sync.Six.middle
+#print axioms Classification.General.PreFast.Sync.Six.pay
+#print axioms Classification.General.PreFast.Sync.Word.through
+#print axioms Classification.General.PreFast.Sync.Aligned.small
+#print axioms Classification.General.PreFast.Sync.launch
+#print axioms Classification.General.PreFast.Sync.Word.advance
+#print axioms Classification.General.PreFast.Sync.Word.replay
+#print axioms Classification.General.PreFast.Sync.Aligned.high
+#print axioms Classification.General.PreFast.Sync.bounds
+#print axioms Classification.General.PreFast.Sync.Six.numbers
+#print axioms Classification.General.PreFast.Sync.Six.cap
+#print axioms Classification.General.PreFast.Sync.Six.ordinary
+#print axioms Classification.General.PreFast.Sync.Six.second
+#print axioms Classification.General.PreFast.Sync.Six.reserve
+#print axioms Classification.General.PreFast.Sync.Six.return_level
+#print axioms Classification.General.PreFast.Sync.Six.signed_start
+#print axioms Classification.General.PreFast.Sync.meet
+#print axioms Classification.General.PreFast.Sync.jumps
+#print axioms Classification.General.PreFast.Sync.jump
+#print axioms Classification.General.PreFast.Sync.equal_mod
+#print axioms Classification.General.PreFast.Sync.Jump.next
+#print axioms Classification.General.PreFast.Sync.min_time
+#print axioms Classification.General.PreFast.Sync.no_cycle
+#print axioms Classification.General.PreFast.Sync.ChainEnd.unique
+#print axioms Classification.General.PreFast.Sync.combined

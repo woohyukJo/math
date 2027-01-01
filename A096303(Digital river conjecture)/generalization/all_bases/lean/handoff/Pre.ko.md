@@ -28,6 +28,8 @@ $P=b^h$, $Q=P/b$, $R=Q/b$로 둔다. $j$번 블록의 마지막 정지 시각 $T
 
 [바깥 자릿수의 시간 조건](../Classification/General/PreWrapPair.lean)을 가정하면 늦은 갱신에 실패한 첫 두 구간에서는 도달이 각각 한 번이다. [다음 계수의 증인](../Classification/General/PreWrapWitness.lean)을 만들고 [마지막 기록과 남은 기간이 같으면 실패 자릿수도 같음](../Classification/General/PreWrapCharge.lean)을 증명했다. [전이 그래프의 기록 수](../../notes/rivers/LeanRecordCounts.md)에 대해 `FastGraph.balance`는 $N_{h+1}+Z_h\le N_h+u$를 증명했다. [두 높이의 선택](../Classification/General/PreChainSelect.lean)에 필요한 안쪽과 바깥쪽 개수 부등식을 공급한다. [바깥쪽 개수 상계](../Classification/General/PreGraphOuter.lean)와 [실제 행의 수치 자료](../Classification/General/PrePricesLookup.lean)를 연결했다. 남은 작업은 $Z_\ell\le u$인 차수에서 [안쪽 구간의 합류](../Classification/General/PrePricesSelect.lean)를 증명하는 것이다. [자료 생성기](../../notes/rivers/emit_window_prices.py)는 `--check`로 대조한다.
 
+안쪽 여섯 구간에서 [두 높이 범위의 합류](../Classification/General/PreInsideMeet.lean)와 [접두부를 바꿔 합류를 강제하는 정리](../Classification/General/PreInsideJoint.lean)를 증명했다. 이 비교를 실제 부호 점화식에서 뽑아내고 같은 위상임을 맞추는 단계가 남았다.
+
 ## 완료한 단위 직선의 시작값
 
 [PreBridge.images와 starts](../Classification/General/PreBridgeHit.lean)가 각각 `PreNearby.Images`와 `SparseStarts`를 증명했다. [기록에서 출발하는 경로](../Classification/General/PreBridgeLaunch.lean)는 차수 $k$에서 시계 1 또는 2의 상대 높이가 $k$ 이상이면 이후에도 성공한다. 미달 기록에서는 시계 1의 나머지류가 충분히 크면 모두 성공한다. 일찍 도달한 기록은 낮은 자릿수를 고정해 [시계 2의 상](../../notes/rivers/LeanImageNet.md)을 만든 뒤 [근방 합류](../../notes/rivers/LeanLocalLaw.md)를 적용했다. 이 증명에 새 수치 표는 필요 없다. `Classification.Native.unit_images`가 기존 가격과 속도 표를 공급한다.
