@@ -29,17 +29,17 @@ theorem past (hq : q < b)
 
 /-- Project an endpoint from the (q+1)-st simple cut to the first
 cut by using only the final contiguous segment above qB. -/
-theorem project (pos : 1 ≤ q) (hq : q < b)
+theorem project_at (pos : 1 ≤ q) (hq : q < b)
     (path : ExactPortion b g lo hi x) (ok : allow p) (phase : PortionPhase b g lo hi x p)
-    (small : 20*x lo ≤ b^(k+1)) (miss : Tight b U (k+1) c)
-    (a : Event ((q+1)*b^k) ((q+1)*b^(k+1)) lo hi x c) :
+    (miss : Tight b U (k+1) c)
+    (a : Event ((q+1)*b^k) ((q+1)*b^(k+1)) lo hi x c)
+    (time : q*b^k < hi) (initial : x (max lo (q*b^k)) ≤ q*b^(k+1)+entry b L k) :
     Record b g allow L U k c := by
   have ord := a.ord
   have clock := a.clock
   have value := a.value
   have short : c.miss ≤ gap b U (k+2) :=
     Nat.le_trans miss (gap_mono b U (by omega : k+1 ≤ k+2))
-  have time := h.past hq path ok phase small ord (by omega)
   have minY := Nat.le_mul_of_pos_left (b^(k+1)) pos
   have size := h.small
   have hit : q*b^(k+1) ≤ x hi := by rw [Nat.succ_mul] at value; omega
@@ -47,15 +47,7 @@ theorem project (pos : 1 ≤ q) (hq : q < b)
   have ls : lo ≤ s := Nat.le_max_left _ _
   have us : s ≤ hi := by unfold s; omega
   have start : q*b^k ≤ s := Nat.le_max_right _ _
-  have init : x s ≤ q*b^(k+1)+entry b L k := by
-    by_cases before : lo ≤ q*b^k
-    · rw [show s=q*b^k by unfold s; omega]
-      exact (h.cap (Nat.le_of_lt hq)
-        (path.restrict (Nat.le_refl _) (Nat.le_of_lt time)) ok
-        (phase.restrict (Nat.le_refl _) (Nat.le_of_lt time))
-        before (Nat.le_refl _) small).2 pos
-    rw [show s=lo by unfold s; omega]
-    omega
+  have init : x s ≤ q*b^(k+1)+entry b L k := initial
   have top : q*b^(k+1) ≤ b^(k+2) := by
     rw [Nat.pow_succ' (n:=k+1)]
     exact Nat.mul_le_mul_right _ (by omega)
@@ -83,6 +75,24 @@ theorem project (pos : 1 ≤ q) (hq : q < b)
   rw [Nat.succ_mul] at this
   unfold drop
   omega
+
+theorem project (pos : 1 ≤ q) (hq : q < b)
+    (path : ExactPortion b g lo hi x) (ok : allow p) (phase : PortionPhase b g lo hi x p)
+    (small : 20*x lo ≤ b^(k+1)) (miss : Tight b U (k+1) c)
+    (a : Event ((q+1)*b^k) ((q+1)*b^(k+1)) lo hi x c) :
+    Record b g allow L U k c := by
+  have := a.value
+  have short := Nat.le_trans miss (gap_mono b U (by omega : k+1 ≤ k+2))
+  have time := h.past hq path ok phase small a.ord (by omega)
+  apply h.project_at pos hq path ok phase miss a time
+  by_cases before : lo ≤ q*b^k
+  · rw [Nat.max_eq_right before]
+    exact (h.cap (Nat.le_of_lt hq)
+      (path.restrict (Nat.le_refl _) (Nat.le_of_lt time)) ok
+      (phase.restrict (Nat.le_refl _) (Nat.le_of_lt time))
+      before (Nat.le_refl _) small).2 pos
+  rw [Nat.max_eq_left (by omega : q*b^k ≤ lo)]
+  have := Nat.le_mul_of_pos_left (b^(k+1)) pos;omega
 
 theorem inheritMark (present : Record b g allow L U (k+1) c) (tight : Tight b U (k+1) c) :
     Record b g allow L U k c := by

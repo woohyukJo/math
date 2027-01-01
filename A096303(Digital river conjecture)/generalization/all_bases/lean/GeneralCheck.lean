@@ -532,6 +532,26 @@ import Classification.General.PreWrapTerminal
 import Classification.General.PreWrapTiming
 import Classification.General.PreWrapTravel
 import Classification.General.PreWrapWitness
+import Classification.General.PreChainSize
+import Classification.General.PreChainLoss
+import Classification.General.PreChainBudget
+import Classification.General.PreChainDensity
+import Classification.General.PreChainSelect
+import Classification.General.PreGraphCore
+import Classification.General.PreGraphProject
+import Classification.General.PreGraphEdges
+import Classification.General.PreGraphImage
+import Classification.General.PreGraphCap
+import Classification.General.PreGraphRun
+import Classification.General.PreGraphWideTests
+import Classification.General.PreGraphWideStart
+import Classification.General.PreGraphWide
+import Classification.General.PreGraphThird
+import Classification.General.PreGraphStrip
+import Classification.General.PreGraphLow
+import Classification.General.PreGraphParent
+import Classification.General.PreGraphLink
+import Classification.General.PreGraphTower
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2747,3 +2767,75 @@ import Classification.General.PreWrapWitness
 #print axioms Classification.General.PreFast.Sync.Frame.full
 #print axioms Classification.General.PreFast.Sync.Frame.force
 #print axioms Classification.General.PreFast.Sync.witness
+#print axioms Classification.General.PreFast.Cap.exclude
+#print axioms Classification.General.PreFast.Cap.linear
+#print axioms Classification.General.PreTerminal.Stage.project_at
+#print axioms Classification.General.PreFast.Chain.Fits.mono
+#print axioms Classification.General.PreFast.Chain.Fits.one
+#print axioms Classification.General.PreFast.Chain.Fits.add
+#print axioms Classification.General.PreFast.Chain.least
+#print axioms Classification.General.PreFast.Chain.Bounded.cover
+#print axioms Classification.General.PreFast.Chain.Bounded.sub
+#print axioms Classification.General.PreFast.Chain.Fits.bound
+#print axioms Classification.General.PreFast.Chain.Bounded.mono
+#print axioms Classification.General.PreFast.Chain.Fits.product
+#print axioms Classification.General.PreFast.Chain.Fits.map
+#print axioms Classification.General.PreFast.Chain.divide
+#print axioms Classification.General.PreFast.Chain.Bounded.split
+#print axioms Classification.General.PreFast.Chain.interval
+#print axioms Classification.General.PreFast.Chain.full
+#print axioms Classification.General.PreFast.Chain.Graph.valid
+#print axioms Classification.General.PreFast.Chain.Graph.fin
+#print axioms Classification.General.PreFast.Chain.Graph.fewer
+#print axioms Classification.General.PreFast.Chain.Graph.restrict
+#print axioms Classification.General.PreFast.Chain.Graph.payment
+#print axioms Classification.General.PreFast.Chain.Graph.charge
+#print axioms Classification.General.PreFast.Chain.Graph.monotone
+#print axioms Classification.General.PreFast.Chain.Graph.balance
+#print axioms Classification.General.PreFast.Chain.link
+#print axioms Classification.General.PreFast.Chain.budget
+#print axioms Classification.General.PreFast.Chain.Budget.small
+#print axioms Classification.General.PreFast.Chain.Budget.potential
+#print axioms Classification.General.PreFast.Chain.Budget.rare
+#print axioms Classification.General.PreFast.Chain.Budget.order
+#print axioms Classification.General.PreFast.Chain.Budget.overlap
+#print axioms Classification.General.PreFast.Chain.select
+#print axioms Classification.General.PreFast.Chain.select_graph
+#print axioms Classification.General.PreFast.FastGraph.mark_eq
+#print axioms Classification.General.PreFast.FastGraph.finite
+#print axioms Classification.General.PreFast.FastGraph.edge.unique
+#print axioms Classification.General.PreFast.FastGraph.Run.prefix_bound
+#print axioms Classification.General.PreFast.FastGraph.Run.project
+#print axioms Classification.General.PreFast.FastGraph.Run.marked
+#print axioms Classification.General.PreFast.FastGraph.Run.step
+#print axioms Classification.General.PreFast.FastGraph.Run.next
+#print axioms Classification.General.PreFast.FastGraph.Run.terminal
+#print axioms Classification.General.PreFast.FastGraph.Run.climb
+#print axioms Classification.General.PreFast.FastGraph.Run.drop
+#print axioms Classification.General.PreFast.FastGraph.Run.first_low
+#print axioms Classification.General.PreFast.FastGraph.Layer.size
+#print axioms Classification.General.PreFast.FastGraph.Layer.local_cap
+#print axioms Classification.General.PreFast.FastGraph.Layer.one
+#print axioms Classification.General.PreFast.FastGraph.layers
+#print axioms Classification.General.PreFast.FastGraph.Layer.ceiling
+#print axioms Classification.General.PreFast.FastGraph.Layer.make
+#print axioms Classification.General.PreFast.FastGraph.checked
+#print axioms Classification.General.PreFast.FastGraph.tests
+#print axioms Classification.General.PreFast.FastGraph.wide_start
+#print axioms Classification.General.PreFast.FastGraph.wide
+#print axioms Classification.General.PreFast.FastGraph.Wide.cap
+#print axioms Classification.General.PreFast.FastGraph.Wide.third
+#print axioms Classification.General.PreFast.FastGraph.Run.start
+#print axioms Classification.General.PreFast.FastGraph.Run.strip
+#print axioms Classification.General.PreFast.FastGraph.Run.after_low
+#print axioms Classification.General.PreFast.FastGraph.Run.rebound
+#print axioms Classification.General.PreFast.FastGraph.Rules.parent
+#print axioms Classification.General.PreFast.FastGraph.Parent.cuts
+#print axioms Classification.General.PreFast.FastGraph.Parent.behind
+#print axioms Classification.General.PreFast.FastGraph.TailAt.unique
+#print axioms Classification.General.PreFast.FastGraph.Parent.tail
+#print axioms Classification.General.PreFast.FastGraph.Rules.link
+#print axioms Classification.General.PreFast.FastGraph.periods
+#print axioms Classification.General.PreFast.FastGraph.first_size
+#print axioms Classification.General.PreFast.FastGraph.rules
+#print axioms Classification.General.PreFast.FastGraph.balance

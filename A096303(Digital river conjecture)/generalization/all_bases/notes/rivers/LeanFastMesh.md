@@ -223,3 +223,6 @@ would then force identical hit clocks. The half-open intervals above
 are disjoint. This proves uniqueness of the digit for that pair.
 It does not yet count the available marks or assert the timing tests
 for a particular row.
+
+[Counting large records](LeanRecordCounts.md) gives the order-by-order
+bound used to count the failures.
