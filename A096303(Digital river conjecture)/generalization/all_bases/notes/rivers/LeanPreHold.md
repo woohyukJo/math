@@ -156,7 +156,7 @@ exceptional sets. The [common-height argument](../../lean/Classification/General
 allows that list to depend on the comparison order.
 
 The [combined statement](../../lean/Classification/Native/PreHold.lean)
-`from_fast` only requires the fast comparison below for each row.
+`from_four` only requires the fast comparison below for each row.
 
 * **Next price.** On a failed fast passage, the first list either gives
   zero-lead hits on every preceding phase, or has one mark per tag,
@@ -167,6 +167,8 @@ The [combined statement](../../lean/Classification/Native/PreHold.lean)
   The [two-table reduction](LeanFastMesh.md) constructs the second
   list unless price $g_i+1$ gives those zero leads. It leaves the
   passage implication for two single-valued tables. The [ordinary merger](../../lean/Classification/General/PreFastMeet.lean) and the [propagation of successful launches](../../lean/Classification/General/PreFast.lean) reduce that implication to the affine family in `PreFast.Programs`.
+  [Four complete words](LeanFastMesh.md) reduce this family to the
+  common terminal value required by `PreFast.Four`.
   [Conversion to inverse equations](../../lean/Classification/General/PreZeroLaunch.lean)
   is proved.
 * **Unit launches.** [The record and image argument](LeanImageNet.md)

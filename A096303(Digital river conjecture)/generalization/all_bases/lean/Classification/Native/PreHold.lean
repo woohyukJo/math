@@ -1,5 +1,5 @@
 import Classification.General.PreOuter
-import Classification.General.PreFast
+import Classification.General.PreFamily
 import Classification.General.PreBridgeHit
 import Classification.Native.CommonExit
 import Classification.Native.PreInvData
@@ -113,5 +113,15 @@ theorem from_fast (hb : 128 ≤ b) (top : b ≤ 256)
   apply from_images hb top factor odd
   intro r D mem key
   exact ⟨src r D mem key,unit_images mem (by omega)⟩
+
+/-- Only the choice of a synchronizing four-word window remains. -/
+theorem from_four (hb : 128 ≤ b) (top : b ≤ 256)
+    (factor : b-1=2^α*m) (odd : m%2=1)
+    (src : ∀ r D, (r,D) ∈ Requests.records → r.b=b → PreFast.Four r D) :
+    ∀ e, ExactCycles b m e := by
+  apply from_fast hb top factor odd
+  intro r D mem key
+  exact PreFast.programs OrderedCharge.largeJobs_verified Peak.checked mem (by omega)
+    (Block.all_speeds mem) (src r D mem key)
 
 end Classification.Native

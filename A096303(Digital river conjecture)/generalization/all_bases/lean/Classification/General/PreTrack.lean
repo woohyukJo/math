@@ -1,7 +1,7 @@
 import Classification.General.PreTrackAdvance
 
 /-! The signed first passage of MeshTracking §§2–4. For a price
-between one and four units above the short witness, the first
+between one and b units above the short witness, the first
 miss has bounded deficit. The initial height has no upper bound. -/
 namespace Classification.General.PreTrack
 open Matched
@@ -44,7 +44,7 @@ theorem result (price : Price b g a) (words : PreMesh.Words b g allow)
   omega
 
 theorem lower (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
-    (base : 6 ≤ g) (upper : g ≤ (r.b+1)/2+1) (fee : g+1 ≤ a) (cap : a ≤ g+4)
+    (base : 6 ≤ g) (upper : g ≤ (r.b+1)/2+1) (fee : g+1 ≤ a) (cap : a ≤ g+r.b)
     (words : PreMesh.Words r.b g (Group r i)) :
     ∃ N, ∀ n ≥ N, PreFourth.Lower r.b a (Group r i) n := by
   have price : Price r.b g a :=
@@ -52,7 +52,7 @@ theorem lower (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
   exact ⟨5*reserve r.b+26,fun n hn => result price words (rotates_group hr (by decide) i) hn⟩
 
 theorem from_low (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
-    (base : 6 ≤ g) (upper : g ≤ PreTail.low r+1) (fee : g+1 ≤ a) (cap : a ≤ g+4)
+    (base : 6 ≤ g) (upper : g ≤ PreTail.low r+1) (fee : g+1 ≤ a) (cap : a ≤ g+r.b)
     (words : PreMesh.Words r.b g (Group r i)) :
     ∃ N, ∀ n ≥ N, PreFourth.Lower r.b a (Group r i) n := by
   have := PreTail.low_bound (by omega : 3 ≤ r.b)

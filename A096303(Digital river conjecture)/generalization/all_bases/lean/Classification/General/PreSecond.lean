@@ -41,7 +41,7 @@ theorem next_lower (verified : Verified largeJobs)
     (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b)
     (speed : Speeds r D) (idx : i < r.groups) (fail : ¬Pass r D i)
     (records : FastRecords r D i (fastAt r D i) L U N P)
-    (fee : fastAt r D i+1 ≤ a) (limit : a ≤ fastAt r D i+4) :
+    (fee : fastAt r D i+1 ≤ a) (limit : a ≤ fastAt r D i+r.b) :
     ∃ H, ∀ h ≥ H, PreFourth.Lower r.b a (Group r i) h := by
   have hr := row_mem mem
   have low := (fast_spec speed idx).1

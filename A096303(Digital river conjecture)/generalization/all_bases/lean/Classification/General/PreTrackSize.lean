@@ -8,7 +8,7 @@ power-scale reverse bound at the lower power leaves an overall
 factor of five, short enough for the initial attachment. -/
 namespace Classification.General.PreTrack
 
-def floor (b q : Nat) := max (b^2+3) ((b-1)*q)
+def floor (b q : Nat) := max (b^2+b) ((b-1)*q)
 def radius (b q : Nat) := 5*floor b q
 def warm (b : Nat) := 3*b/10
 def gap (b a g : Nat) := b^2+(a-g-1)
@@ -19,7 +19,7 @@ structure Price (b g a : Nat) : Prop where
   low : 6 ≤ g
   high : 2*g ≤ b+3
   raise : g+1 ≤ a
-  cap : a ≤ g+4
+  cap : a ≤ g+b
 
 variable {b g a F p q k y : Nat}
 
@@ -75,6 +75,8 @@ theorem short_digits (hb : 128 ≤ b) (hq : 24 ≤ q) (small : y ≤ radius b q)
   have mass : 5*q ≤ b^(k-1) := by unfold k at *; omega
   have left := Nat.mul_lt_mul_of_lt_of_le (by omega : b-1 < b) mass (by omega)
   rw [Nat.mul_left_comm,← Nat.pow_succ',show (k-1).succ=k by omega] at left
+  have := Nat.mul_le_mul_right b hb
+  rw [← Nat.pow_two] at this
   have square := Nat.pow_le_pow_left hb 2
   have width := Nat.mul_le_mul_right (b^2) hb
   have right := Nat.pow_le_pow_right pos high
@@ -91,6 +93,8 @@ theorem safe_size (hb : 128 ≤ b) (hq : 24 ≤ q) : radius b q+2 < b^q := by
     (by rw [Nat.pow_one]; omega) (show 1 ≤ q-1 by omega)
   have scalar := Nat.mul_le_mul_left b room
   rw [← Nat.pow_succ',show (q-1).succ=q by omega] at scalar
+  have := Nat.mul_le_mul_right b hb
+  rw [← Nat.pow_two] at this
   have square := Nat.pow_le_pow_left hb 2
   have width := Nat.mul_le_mul_right (b^2) hb
   have grown := Nat.pow_le_pow_right bp (show 3 ≤ q by omega)

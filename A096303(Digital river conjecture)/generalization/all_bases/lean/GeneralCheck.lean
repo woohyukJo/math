@@ -493,6 +493,14 @@ import Classification.General.PreFamilyReach
 import Classification.General.PreFamilySource
 import Classification.General.PreFamilyTail
 import Classification.General.PreFamilySupply
+import Classification.General.PreFamilyGeometry
+import Classification.General.PreFamilySqueeze
+import Classification.General.PreFamilyRead
+import Classification.General.PreFamilyWords
+import Classification.General.PreFamilyPhase
+import Classification.General.PreFamilySeries
+import Classification.General.PreFamilyCommon
+import Classification.General.PreFamily
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2592,3 +2600,28 @@ import Classification.General.PreFamilySupply
 #print axioms Classification.General.PreFast.Sync.control
 #print axioms Classification.General.PreFast.Sync.tail
 #print axioms Classification.General.PreFast.Sync.supplied
+#print axioms Classification.General.PreFast.Sync.Room.deep
+#print axioms Classification.General.PreFast.Sync.Room.height_limit
+#print axioms Classification.General.PreFast.Sync.Room.precise
+#print axioms Classification.General.PreFast.Sync.Room.long
+#print axioms Classification.General.PreFast.Sync.Room.origin
+#print axioms Classification.General.PreFast.Sync.Room.clear
+#print axioms Classification.General.PreFast.Sync.Room.cheap
+#print axioms Classification.General.PreFast.Sync.Room.clock_cost
+#print axioms Classification.General.PreFast.Sync.Room.squeeze
+#print axioms Classification.General.PreFast.Sync.Room.upper
+#print axioms Classification.General.PreFast.Sync.Room.sheet
+#print axioms Classification.General.PreFast.Sync.Sheet.time
+#print axioms Classification.General.PreFast.Sync.Sheet.inside
+#print axioms Classification.General.PreFast.Sync.Sheet.move
+#print axioms Classification.General.PreFast.Sync.mul_mod
+#print axioms Classification.General.PreFast.Sync.Sheet.tag
+#print axioms Classification.General.PreFast.Sync.Sheet.past
+#print axioms Classification.General.PreFast.Sync.Sheet.word
+#print axioms Classification.General.PreFast.Sync.Sheet.final
+#print axioms Classification.General.PreFast.Sync.Room.residue
+#print axioms Classification.General.PreFast.Sync.Sheet.series
+#print axioms Classification.General.PreFast.Sync.Sheet.out
+#print axioms Classification.General.PreFast.Sync.common
+#print axioms Classification.General.PreFast.Sync.to_families
+#print axioms Classification.General.PreFast.programs

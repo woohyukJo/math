@@ -79,7 +79,7 @@ than a zero-lead hit. The price is at most $L+2$.
 
 The [tracking argument](../../lean/Classification/General/PreTrack.lean)
 uses the short witnesses to obtain a bounded deficit on a miss at
-the next price. With a price increase $r\in\{1,2,3,4\}$ the allowed
+the next price. With a price increase $1\le r\le b$ the allowed
 tracking gap is $b^2+r-1$. The signed lower estimate and the
 [upper estimate](../../lean/Classification/General/PreFourth.lean)
 give a [second table](../../lean/Classification/General/PreNext.lean)
@@ -124,3 +124,25 @@ $$
 Its residue is determined by the final phase. It suffices to make
 $u$ constant over the [specified interval of orders](../../lean/Classification/General/PreFamilyInterval.lean).
 The tail bound alone does not prove this constancy.
+
+## Four words with a common terminal phase
+
+Put $M=b^{h+1}$, $Q=b^h$, $Y=(b-d)M$ and
+$J=Dh+(b-d)+Y-Q$. In the range $J\le Dk\le J+5V$ define
+$L=Dh+(b-d)+Y-Dk$. At the last four complete words of length $M$
+read $w=Y+x-P$. The [entry bound](../../lean/Classification/General/PreFamilyRead.lean)
+and the [exact transfer](../../lean/Classification/General/PreFamilyWords.lean)
+give ordinary updates at prices $g+d+j$ for $j=3,2,1,0$ when $w<Y$.
+For $w\ge Y$ the update uses $w-Y$ and adds $L$.
+The clock runs from zero in each word.
+
+The formal [series](../../lean/Classification/General/PreFamilySeries.lean)
+retains $L/2\le w\le Y+2D(h+1)$ at every time, including every
+reset output. It has $4b(Q-L)\le Q$, $L\le Q$, and
+$L\equiv 2(b-d)\pmod D$. The terminal phase is fixed.
+[The reduction](../../lean/Classification/General/PreFamilyCommon.lean)
+needs choices of $h,d$ for which all such series end at a common
+$W=Q+O_b(h)$ for one prescribed terminal phase. The constant in the
+error is chosen before $V$. In particular the final deficit is then
+$Y-1-W$. This yields the affine family without any assumption about
+the time of the first stable mark.

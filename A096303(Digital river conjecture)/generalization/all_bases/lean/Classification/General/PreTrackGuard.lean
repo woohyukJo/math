@@ -1,7 +1,7 @@
 import Classification.General.PreTrackSize
 
 /-! MeshTracking arithmetic. The gap is b²+r−1 at a price
-difference r in [1,4]. The longer warm-up permits a single reverse
+difference r in [1,b]. The longer warm-up permits a single reverse
 radius for all orders, including a signed start at the origin. -/
 namespace Classification.General.PreTrack
 
@@ -15,7 +15,7 @@ theorem hb : 2 ≤ b := Nat.le_trans (by decide) h.base
 
 theorem cost : 7 ≤ a := by have := h.low; have := h.raise; omega
 
-theorem width : b^2 ≤ gap b a g ∧ gap b a g ≤ b^2+3 := by
+theorem width : b^2 ≤ gap b a g ∧ gap b a g ≤ b^2+b := by
   unfold gap
   have := h.cap
   omega
