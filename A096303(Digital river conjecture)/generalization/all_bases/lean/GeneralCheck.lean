@@ -136,6 +136,15 @@ import Classification.General.RecoverClock
 import Classification.General.RecoverSweep
 import Classification.General.RecoverCover
 import Classification.General.RecoverLink
+import Classification.General.WordFast
+import Classification.General.WordPhase
+import Classification.General.WordCompare
+import Classification.General.WordPivot
+import Classification.General.WordLoss
+import Classification.General.WordReturn
+import Classification.General.WordStay
+import Classification.General.WordEarly
+import Classification.General.WordPrefix
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -913,3 +922,29 @@ import Classification.General.RecoverLink
 #print axioms Classification.General.RecoverEval.divide_sound
 #print axioms Classification.General.RecoverEval.signed
 #print axioms Classification.General.RecoverEval.centered
+#print axioms Classification.General.LowerWord.Fast.run_eq
+#print axioms Classification.General.LowerWord.Fast.check_eq
+#print axioms Classification.General.LowerWord.Edge.normal
+#print axioms Classification.General.LowerWord.positive_next
+#print axioms Classification.General.LowerWord.loss
+#print axioms Classification.General.LowerWord.initial_phase
+#print axioms Classification.General.LowerWord.sequence_phase
+#print axioms Classification.General.LowerWord.within
+#print axioms Classification.General.LowerWord.digit_cost
+#print axioms Classification.General.LowerWord.ordinary
+#print axioms Classification.General.LowerWord.Edge.reset
+#print axioms Classification.General.LowerWord.Edge.lost
+#print axioms Classification.General.LowerWord.differ
+#print axioms Classification.General.LowerWord.pivot_exists
+#print axioms Classification.General.LowerWord.enough_order
+#print axioms Classification.General.LowerWord.near_top
+#print axioms Classification.General.LowerWord.next_pivot
+#print axioms Classification.General.LowerWord.of_law
+#print axioms Classification.General.LowerWord.repair
+#print axioms Classification.General.LowerWord.arrive
+#print axioms Classification.General.LowerWord.stay
+#print axioms Classification.General.LowerWord.warm
+#print axioms Classification.General.LowerWord.cut_bound
+#print axioms Classification.General.LowerWord.follow
+#print axioms Classification.General.LowerWord.prefix_ok
+#print axioms Classification.General.LowerWord.signed_input

@@ -42,7 +42,7 @@ def run(options):
         inputs = "RevBlockInputs"
         modules = (*engines, inputs)
     elif options.words:
-        engines = ("PeakUpper", "PeakMachine", "PeakCheck", "ExitEval", "ExitTable", "WordEval")
+        engines = ("PeakUpper", "PeakMachine", "PeakCheck", "ExitEval", "ExitTable", "WordEval", "WordFast")
         inputs = "ExitInputs"
         modules = (*engines, inputs, "PeakSkip")
     elif options.terminals:
