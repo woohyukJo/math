@@ -209,6 +209,22 @@ import Classification.General.PreNarrow
 import Classification.General.PreWindow
 import Classification.General.PreCell
 import Classification.General.PreSmallTail
+import Classification.General.PreHighLow
+import Classification.General.PreHighWatch
+import Classification.General.PreHighPivot
+import Classification.General.PreHighPeak
+import Classification.General.PreHighDrop
+import Classification.General.PreHighRestore
+import Classification.General.PreHigh
+import Classification.General.PreObserveWeight
+import Classification.General.PreObservePrice
+import Classification.General.PreObserveGap
+import Classification.General.PreObserveBand
+import Classification.General.PreObserve
+import Classification.General.PreSigned
+import Classification.General.PreApproach
+import Classification.General.PreArrival
+import Classification.General.PrePlaced
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -1195,3 +1211,61 @@ import Classification.General.PreSmallTail
 #print axioms Classification.General.Physical.Pre.speed_gap
 #print axioms Classification.General.Physical.Pre.narrow
 #print axioms Classification.General.Physical.Pre.all_narrow
+#print axioms Classification.General.PreHigh.low_ge
+#print axioms Classification.General.PreHigh.quarter
+#print axioms Classification.General.PreHigh.no_middle
+#print axioms Classification.General.PreHigh.ordinary
+#print axioms Classification.General.PreHigh.decrement
+#print axioms Classification.General.PreHigh.broken
+#print axioms Classification.General.PreHigh.Watch.large
+#print axioms Classification.General.PreHigh.Watch.room
+#print axioms Classification.General.PreHigh.Watch.before
+#print axioms Classification.General.PreHigh.Watch.after
+#print axioms Classification.General.PreHigh.rounded
+#print axioms Classification.General.PreHigh.ceiling4
+#print axioms Classification.General.PreHigh.large_order
+#print axioms Classification.General.PreHigh.bounded
+#print axioms Classification.General.PreHigh.cap_room
+#print axioms Classification.General.PreHigh.long_charge
+#print axioms Classification.General.PreHigh.short_charge
+#print axioms Classification.General.PreHigh.Drop.valid
+#print axioms Classification.General.PreHigh.Drop.pre
+#print axioms Classification.General.PreHigh.Drop.post
+#print axioms Classification.General.PreHigh.Drop.short_bound
+#print axioms Classification.General.PreHigh.Drop.long_bound
+#print axioms Classification.General.PreHigh.Drop.control
+#print axioms Classification.General.PreHigh.Drop.repair
+#print axioms Classification.General.PreHigh.Drop.restore
+#print axioms Classification.General.PreHigh.tag_at
+#print axioms Classification.General.PreHigh.advance
+#print axioms Classification.General.PreHigh.reach
+#print axioms Classification.General.PreHigh.fast
+#print axioms Classification.General.PreHigh.fast_of_ge
+#print axioms Classification.General.PreObserve.valid
+#print axioms Classification.General.PreObserve.one_digit
+#print axioms Classification.General.PreObserve.digit_cost
+#print axioms Classification.General.PreObserve.tail_cost
+#print axioms Classification.General.PreObserve.slow
+#print axioms Classification.General.PreObserve.fast
+#print axioms Classification.General.PreObserve.exponent
+#print axioms Classification.General.PreObserve.comparison
+#print axioms Classification.General.PreObserve.line_bound
+#print axioms Classification.General.PreObserve.clock
+#print axioms Classification.General.PreObserve.strict
+#print axioms Classification.General.PreObserve.cutoff
+#print axioms Classification.General.PreObserve.time_scale
+#print axioms Classification.General.PreObserve.gain_scale
+#print axioms Classification.General.PreObserve.eventual
+#print axioms Classification.General.PreObserve.space
+#print axioms Classification.General.PreObserve.height
+#print axioms Classification.General.PreObserve.fixed
+#print axioms Classification.General.PreObserve.exclude
+#print axioms Classification.General.Physical.Pre.signed
+#print axioms Classification.General.Physical.Pre.approach
+#print axioms Classification.General.Physical.Pre.room_left
+#print axioms Classification.General.Physical.Pre.room_right
+#print axioms Classification.General.Physical.Pre.arrival
+#print axioms Classification.General.Physical.Pre.to_hold
+#print axioms Classification.General.Physical.Pre.placed
+#print axioms Classification.General.Physical.Pre.high_pass
+#print axioms Classification.General.Physical.Pre.Needed.remaining
