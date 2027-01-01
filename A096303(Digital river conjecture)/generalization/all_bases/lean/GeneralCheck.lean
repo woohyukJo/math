@@ -591,6 +591,20 @@ import Classification.General.RadixLift
 import Classification.General.RadixGCD
 import Classification.General.RadixGroups
 import Classification.General.RadixPlacement
+import Classification.General.RadixBack
+import Classification.General.RadixCarry
+import Classification.General.RadixWalk
+import Classification.General.RadixRingGap
+import Classification.General.RadixRingPrice
+import Classification.General.RadixRingPeriod
+import Classification.General.RadixRingSingle
+import Classification.General.RadixRingDrop
+import Classification.General.RadixRingMinimum
+import Classification.General.RadixRingSmall
+import Classification.General.RadixRingSplit
+import Classification.General.RadixRingMixed
+import Classification.General.RadixRingSigned
+import Classification.General.RadixRingClosed
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3012,3 +3026,68 @@ import Classification.General.RadixPlacement
 #print axioms Classification.General.Radix.classify
 #print axioms Classification.General.Radix.direct
 #print axioms Classification.General.Radix.selected
+#print axioms Classification.General.Radix.Orbit.reverseAt
+#print axioms Classification.General.Radix.Orbit.rev_zero
+#print axioms Classification.General.Radix.Orbit.rev_cycle
+#print axioms Classification.General.Radix.Orbit.reverse_eq
+#print axioms Classification.General.Radix.Orbit.reverse_step
+#print axioms Classification.General.Radix.Inverse.shorter
+#print axioms Classification.General.Radix.State.initial
+#print axioms Classification.General.Radix.residues
+#print axioms Classification.General.Radix.carry
+#print axioms Classification.General.Radix.State.recover
+#print axioms Classification.General.Radix.change
+#print axioms Classification.General.Radix.Inverse.walk
+#print axioms Classification.General.Radix.Low.pos
+#print axioms Classification.General.Radix.Orbit.min
+#print axioms Classification.General.Radix.Orbit.low
+#print axioms Classification.General.Radix.Orbit.add_len
+#print axioms Classification.General.Radix.Orbit.previous
+#print axioms Classification.General.Radix.Low.after
+#print axioms Classification.General.Radix.Low.before
+#print axioms Classification.General.Radix.Gap.cost
+#print axioms Classification.General.Radix.Arc.facts
+#print axioms Classification.General.Radix.Arc.formula
+#print axioms Classification.General.Radix.Arc.thin
+#print axioms Classification.General.Radix.Prices.path
+#print axioms Classification.General.Radix.Prices.choice
+#print axioms Classification.General.Radix.Prices.assigned
+#print axioms Classification.General.Radix.Prices.drift
+#print axioms Classification.General.Radix.Prices.transition
+#print axioms Classification.General.Radix.Prices.small
+#print axioms Classification.General.Radix.Prices.slope_arc
+#print axioms Classification.General.Radix.Prices.small_arc
+#print axioms Classification.General.Radix.Prices.isolated
+#print axioms Classification.General.Radix.Orbit.prev_period
+#print axioms Classification.General.Radix.Orbit.returns
+#print axioms Classification.General.Radix.Gap.full
+#print axioms Classification.General.Radix.Arc.full
+#print axioms Classification.General.Radix.Arc.budget
+#print axioms Classification.General.Radix.Move.monotone
+#print axioms Classification.General.Radix.Walk.rise
+#print axioms Classification.General.Radix.Walk.repeated
+#print axioms Classification.General.Radix.Prices.not_single
+#print axioms Classification.General.Radix.square_bound
+#print axioms Classification.General.Radix.short_drop
+#print axioms Classification.General.Radix.Arc.expansion
+#print axioms Classification.General.Radix.Arc.drop
+#print axioms Classification.General.Radix.Prices.seed_small
+#print axioms Classification.General.Radix.growth
+#print axioms Classification.General.Radix.short
+#print axioms Classification.General.Radix.next_small
+#print axioms Classification.General.Radix.Prices.near
+#print axioms Classification.General.Radix.Prices.multiple
+#print axioms Classification.General.Radix.Prices.successor
+#print axioms Classification.General.Radix.Prices.decomposition
+#print axioms Classification.General.Radix.Orbit.value
+#print axioms Classification.General.Radix.complement
+#print axioms Classification.General.Radix.Prices.three_one
+#print axioms Classification.General.Radix.Prices.one_three
+#print axioms Classification.General.Radix.split_shift
+#print axioms Classification.General.Radix.signed_period
+#print axioms Classification.General.Radix.max_high
+#print axioms Classification.General.Radix.signed_time
+#print axioms Classification.General.Radix.Walk.fall
+#print axioms Classification.General.Radix.Walk.blocked
+#print axioms Classification.General.Radix.Prices.signed
+#print axioms Classification.General.Radix.Prices.impossible

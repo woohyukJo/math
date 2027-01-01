@@ -32,3 +32,26 @@ finitely many translated exceptional sets uses the local exit law.
 Both accept arbitrary nonnegative drifts and allow different arrival
 times. The required path estimates at those placements remain
 hypotheses above the finite range.
+
+## Excluding a full circle
+
+Fix $b\ge257$, put $D=b-1$, and let $L$ be the largest representative
+below $D/2$. Index a charge $g_i$ by the representative tested for
+a zero lead. Assume $6\le g_i\le L+2$, $g_i\le g_{i+1}+1$ and that
+one of $a=g_i,g_i+1$ satisfies the [backward equations](../../lean/Classification/General/RadixBack.lean)
+for $\lfloor b/2\rfloor-2$ steps at each index. The choice may
+depend on the index. [Prices.impossible](../../lean/Classification/General/RadixRingClosed.lean)
+rules this out, even without periodicity of the charges.
+
+The [inverse walk](../../lean/Classification/General/RadixWalk.lean)
+recovers a monotone integer with step size at most one. If no
+representative is at most three, a shortest spacing between low
+representatives and a minimal change of deficit at this spacing
+[force a single low](../../lean/Classification/General/RadixRingMinimum.lean).
+The walk would then have to rise past its upper bound. In the other
+case the [small-start analysis](../../lean/Classification/General/RadixRingSplit.lean)
+reduces to four pairs. The mixed pairs violate the charge inequality.
+In the equal pairs the walk would have to decrease twice.
+This proves the arithmetic obstruction in [CircularReturns](CircularReturns.md)
+in the remaining base range. Obtaining the hypotheses from missed
+physical entrances is a separate step.

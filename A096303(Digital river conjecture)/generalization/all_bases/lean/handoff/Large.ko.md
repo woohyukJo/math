@@ -7,3 +7,7 @@
 [일반화 안내](../../notes/rivers/LeanArbitraryRadix.md)의 `Radix.Orbit`은 최소 대표원과 최소 주기를 담는다. [안정 순환의 구성](../Classification/General/RadixLift.lean)은 $b-1=2^αm$일 때 $α$걸음 뒤의 실제 나머지를 이 순환에 연결한다. [위상 묶음](../Classification/General/RadixGroups.lean)에서는 고정된 8 대신 $2^h>ℓ$이면 충분하다. 256 이하의 [기존 회전 정리](../Classification/General/PreTagOrbit.lean)도 이 일반 최대공약수 정리를 쓰도록 연결했다.
 
 [최상위 환원](../Classification/General/RadixPlacement.lean)의 `classify`는 각 순환에 `Works`를 요구한다. `direct`는 지정 등차수열 위의 모든 충분한 높이, `selected`는 선택된 높이에 대한 이른 진입을 합류로 바꾼다. 임의 주기의 물리적 진입 추정은 아직 가정이다.
+
+## 실패열의 산술 조건
+
+[Radix.Prices.impossible](../Classification/General/RadixRingClosed.lean)은 $b≥257$에서 비영 순환 한 바퀴가 모두 실패할 때 필요한 조건을 배제한다. 가장 큰 낮은 대표원 $L$에 대해 가격은 6 이상 $L+2$ 이하이고 한 걸음에 최대 1만 하락한다. 각 위치에서 가격 또는 가격에 1을 더한 계수로 [역방향 점화식](../Classification/General/RadixBack.lean)이 $⌊b/2⌋-2$걸음 성립한다고 가정한다. 이 정리에는 유한 표와 `native_decide`가 없다. 실제 진입 실패에서 이 조건을 얻는 연결은 별도다.
