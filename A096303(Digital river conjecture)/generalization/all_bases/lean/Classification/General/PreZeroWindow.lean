@@ -15,7 +15,7 @@ last phase. Different phases may use different powers and portions. -/
 def Suffix (r : Obstruction.Row) (a p L : Nat) : Prop :=
   ∃ h lo x, Zero r a p h lo x ∧ lo+L+1 ≤ r.b^h
 
-theorem supported_of_zeroes (hr : r ∈ Obstruction.rows) (pos : 1 ≤ a)
+theorem supported_of_zeroes (hr : CycleData r) (pos : 1 ≤ a)
     (all : ∀ p, prev r i p → Suffix r a p (80*r.b)) : Supported r i a := by
   intro p hp
   obtain ⟨h,lo,x,path,size⟩ := all p hp
@@ -37,22 +37,22 @@ theorem of_portion
 
 /-- If the normalized index at the beginning of the suffix is known,
 the required last-phase test is a clock-index congruence. -/
-theorem last_of_index (hr : r ∈ Obstruction.rows)
+theorem last_of_index (hr : CycleData r)
     (tag : Chart.Normal r.b a ⟨r.b^h-1,x (r.b^h-1)⟩ ↑(2^i*r.x : Nat))
     (index : (r.b^h-1+i)%r.ell=p%r.ell) :
     residue r.b a (r.b^h-1) (x (r.b^h-1)) = ↑(phase r p 0) := by
-  have period := Obstruction.row_period hr
-  rw [normal_iff.mp tag,phase_zero hr,← return_mod period.hit (r.b^h-1+i),
+  have period := hr.period
+  rw [normal_iff.mp tag,phase_zero_of_cycle hr,← return_mod period.hit (r.b^h-1+i),
     index,return_mod period.hit p]
 
-theorem inverse_of_portion (hr : r ∈ Obstruction.rows) (pos : 1 ≤ a)
+theorem inverse_of_portion (hr : CycleData r) (pos : 1 ≤ a)
     (room : lo+L+1 ≤ r.b^h)
     (path : ExactPortion r.b a lo (r.b^h) y)
     (miss : ∀ t, lo ≤ t → t < r.b^h → y t < r.b*r.b^h)
     (hit : r.b*r.b^h ≤ y (r.b^h))
     (normal : Chart.Normal r.b a ⟨lo,↑(y lo)⟩ ↑(2^i*r.x : Nat))
     (index : (r.b^h-1+i)%r.ell=p%r.ell) : Inverse r a p L := by
-  have hb := (Obstruction.row_radix hr).1
+  have hb := hr.base
   have tag := path.phase (by omega) normal (r.b^h-1) (by omega) (by omega)
   have last := last_of_index (x:=fun t => ↑(y t)) hr tag index
   exact (of_portion path miss hit normal last).inverse hr pos room

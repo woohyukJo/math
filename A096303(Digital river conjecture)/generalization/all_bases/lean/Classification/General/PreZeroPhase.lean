@@ -11,6 +11,15 @@ namespace Classification.General.PreTail
 variable {r : Obstruction.Row} {a p h lo t j L i : Nat}
   {x : Nat → Int}
 
+/-- The backwards suffix argument needs just the base and the period.
+In particular, the table and the physical chain length are irrelevant. -/
+structure CycleData (r : Obstruction.Row) : Prop where
+  base : 2 ≤ r.b
+  period : LeastKey (r.b-1) r.x r.x r.ell
+
+theorem cycleData_of_row (hr : r ∈ Obstruction.rows) : CycleData r :=
+  ⟨Nat.le_trans (by decide : 2 ≤ 11) (Obstruction.row_radix hr).1, Obstruction.row_period hr⟩
+
 /-- The actual residue at clock t, without normalization to clock zero. -/
 def residue (b a t : Nat) (y : Int) :=
   Chart.phase a ⟨t,y⟩ % ↑(b-1)
@@ -33,11 +42,11 @@ theorem normal_iff {y : Int} :
     Int.natCast_pow,Int.ofNat_two]
   rfl
 
-theorem normalized_of_stable {y : Int} (hr : r ∈ Obstruction.rows)
+theorem normalized_of_stable {y : Int} (hr : CycleData r)
     (start : ∃ i, residue r.b a t y = ↑(2^i*r.x%(r.b-1) : Nat)) :
     ∃ i, Chart.Normal r.b a ⟨t,y⟩ ↑(2^i*r.x : Nat) := by
   obtain ⟨v,hv⟩ := start
-  have period := Obstruction.row_period hr
+  have period := hr.period
   have ge := Nat.le_mul_of_pos_left t period.pos
   refine ⟨v+r.ell*t-t,normal_iff.mpr ?_⟩
   rwa [Nat.add_sub_of_le (by omega : t ≤ v+r.ell*t),return_add period.hit]
@@ -47,16 +56,19 @@ theorem stable_of_normal {y : Int}
     ∃ k, residue r.b a t y = ↑(2^k*r.x%(r.b-1) : Nat) :=
   ⟨t+i,normal_iff.mp norm⟩
 
-theorem phase_zero (hr : r ∈ Obstruction.rows) (p : Nat) :
+theorem phase_zero_of_cycle (hr : CycleData r) (p : Nat) :
     phase r p 0 = 2^p*r.x%(r.b-1) := by
-  have period := Obstruction.row_period hr
+  have period := hr.period
   rw [phase,Nat.sub_zero,return_mod period.hit,return_add period.hit]
 
-theorem retreat (hr : r ∈ Obstruction.rows)
+theorem phase_zero (hr : r ∈ Obstruction.rows) (p : Nat) :
+    phase r p 0 = 2^p*r.x%(r.b-1) := phase_zero_of_cycle (cycleData_of_row hr) p
+
+theorem retreat (hr : CycleData r)
     (last : 2^(t+j)*r.x%(r.b-1) = phase r p 0) :
     2^t*r.x%(r.b-1) = phase r p j := by
-  have period := Obstruction.row_period hr
-  rw [phase_zero hr] at last
+  have period := hr.period
+  rw [phase_zero_of_cycle hr] at last
   let m := r.ell*(j+1)-j
   have span := Nat.le_mul_of_pos_left (j+1) period.pos
   have h := congrArg (fun z => 2^m*z%(r.b-1)) last
@@ -83,10 +95,10 @@ theorem ordinary : ExactPortion r.b a lo (r.b^h) (fun t => (x t).toNat) := by
   rw [Int.toNat_of_nonneg (z.nonneg (by omega) u)]
   exact z.step _ l u
 
-theorem phases (hr : r ∈ Obstruction.rows) :
+theorem phases (hr : CycleData r) :
     ∃ i, ∀ t, lo ≤ t → t ≤ r.b^h →
       residue r.b a t (x t) = ↑(2^(t+i)*r.x%(r.b-1) : Nat) := by
-  have hb := (Obstruction.row_radix hr).1
+  have hb := hr.base
   obtain ⟨i,norm⟩ := normalized_of_stable hr z.stable
   by_cases short : r.b^h < lo
   · exact ⟨i,by intros; omega⟩
@@ -98,7 +110,7 @@ theorem phases (hr : r ∈ Obstruction.rows) :
   rw [Int.toNat_of_nonneg (z.nonneg l u)] at tag
   exact normal_iff.mp tag
 
-theorem phase_before (hr : r ∈ Obstruction.rows)
+theorem phase_before (hr : CycleData r)
     (room : lo+L+1 ≤ r.b^h) (lj : j ≤ L) :
     residue r.b a (r.b^h-1-j) (x (r.b^h-1-j)) = ↑(phase r p j) := by
   obtain ⟨i,tags⟩ := z.phases hr

@@ -65,7 +65,16 @@ theorem quarter (hr : r ∈ Obstruction.rows) : r.b-1 ≤ 4*PreTail.low r := by
   have growth := Nat.mul_le_mul_right r.x (by omega : 2 ≤ 2^r.ell)
   omega
 
-theorem no_middle (hr : r ∈ Obstruction.rows) (price : PreTail.low r+3 ≤ a)
+/-- Only two properties of the largest low representative enter the
+barrier. They can also be proved directly on an arbitrary cycle. -/
+structure Ceiling (r : Obstruction.Row) (L : Nat) : Prop where
+  quarter : r.b-1 ≤ 4*L
+  top : ∀ i, 2*value r i < r.b-1 → value r i ≤ L
+
+theorem checked_ceiling (hr : r ∈ Obstruction.rows) : Ceiling r (PreTail.low r) :=
+  ⟨quarter hr, fun _ => low_ge hr⟩
+
+theorem no_middle {L : Nat} (hr : Ceiling r L) (price : L+3 ≤ a)
     (ok : Matched.Group r i p) (tag : Chart.Normal r.b a ⟨t,x⟩ p)
     {z : Nat} (big : a ≤ z+2) (small : 2*z < r.b-1)
     (res : PreTail.residue r.b a t x = z) : False := by
@@ -73,7 +82,7 @@ theorem no_middle (hr : r ∈ Obstruction.rows) (price : PreTail.low r+3 ≤ a)
   have equality := PreTail.normal_iff.mp tag
   rw [res] at equality
   have eq : value r (t+j)=z := Int.ofNat_inj.mp equality.symm
-  have := low_ge hr (i:=t+j) (by rwa [eq])
+  have := hr.top (t+j) (by rwa [eq])
   omega
 
 end Classification.General.PreHigh

@@ -42,12 +42,12 @@ namespace Launch
 variable (z : Launch r a p h lo x)
 include z
 
-theorem gain (hr : r ∈ Obstruction.rows) (l : lo ≤ t) (u : t < r.b^h) :
+theorem gain (hr : CycleData r) (l : lo ≤ t) (u : t < r.b^h) :
     (x (t+1)).toNat ≤ (x t).toNat+allowance r.b a h := by
   by_cases neg : x t < 0
   · have := z.restart t l u neg
     omega
-  have base := (Obstruction.row_radix hr).1
+  have base := hr.base
   have inRange : (x t).toNat < r.b^(h+1) := by
     have := z.below t l u
     rw [Nat.pow_succ']
@@ -58,7 +58,7 @@ theorem gain (hr : r ∈ Obstruction.rows) (l : lo ≤ t) (u : t < r.b^h) :
   unfold allowance
   omega
 
-theorem travel (hr : r ∈ Obstruction.rows) (l : lo ≤ t) (u : t ≤ r.b^h) :
+theorem travel (hr : CycleData r) (l : lo ≤ t) (u : t ≤ r.b^h) :
     r.b*r.b^h ≤ (x t).toNat + (r.b^h-t)*allowance r.b a h := by
   have bound (n : Nat) (live : t+n ≤ r.b^h) :
       (x (t+n)).toNat ≤ (x t).toNat+n*allowance r.b a h := by
@@ -74,16 +74,16 @@ theorem travel (hr : r ∈ Obstruction.rows) (l : lo ≤ t) (u : t ≤ r.b^h) :
   have := z.hit
   omega
 
-theorem high (hr : r ∈ Obstruction.rows) (room : Room r.b a L h) (l : lo ≤ t)
+theorem high (hr : CycleData r) (room : Room r.b a L h) (l : lo ≤ t)
     (u : t ≤ r.b^h) (near : r.b^h ≤ t+(r.b-1+L+1)) : ↑(r.b^h : Nat) < x t := by
-  have base := (Obstruction.row_radix hr).1
+  have base := hr.base
   have large := Nat.mul_le_mul_right (r.b^h) (by omega : 2 ≤ r.b)
   have cap := z.travel hr l u
   have small := Nat.mul_le_mul_right (allowance r.b a h) (by omega : r.b^h-t ≤ r.b-1+L+1)
   unfold Room at room
   omega
 
-theorem suffix (hr : r ∈ Obstruction.rows) (room : Room r.b a L h) :
+theorem suffix (hr : CycleData r) (room : Room r.b a L h) :
     Suffix r a p L := by
   let T := r.b^h
   let d := r.b-1
@@ -123,7 +123,7 @@ theorem suffix (hr : r ∈ Obstruction.rows) (room : Room r.b a L h) :
   change first+d+L+1 ≤ T
   omega
 
-theorem inverse (hr : r ∈ Obstruction.rows) (pos : 1 ≤ a) (room : Room r.b a L h) :
+theorem inverse (hr : CycleData r) (pos : 1 ≤ a) (room : Room r.b a L h) :
     Inverse r a p L := by
   obtain ⟨_,_,_,path,size⟩ := z.suffix hr room
   exact path.inverse hr pos size
@@ -132,7 +132,8 @@ end Launch
 
 theorem supported_of_launches (hr : r ∈ Obstruction.rows) (pos : 1 ≤ a)
     (all : ∀ p, prev r i p → Frequent r a p) : Supported r i a := by
-  have hb := (Obstruction.row_radix hr).1
+  have hr := cycleData_of_row hr
+  have hb := hr.base
   obtain ⟨N,room⟩ := eventual_room (by omega : 2 ≤ r.b) a (80*r.b)
   apply supported_of_zeroes hr pos
   intro p hp

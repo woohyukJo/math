@@ -13,3 +13,9 @@
 [Radix.Prices.impossible](../Classification/General/RadixRingClosed.lean)은 $b≥257$에서 비영 순환 한 바퀴가 모두 실패할 때 필요한 조건을 배제한다. 가장 큰 낮은 대표원 $L$에 대해 가격은 6 이상 $L+2$ 이하이고 한 걸음에 최대 1만 하락한다. 각 위치에서 가격 또는 가격에 1을 더한 계수로 [역방향 점화식](../Classification/General/RadixBack.lean)이 $⌊b/2⌋-2$걸음 성립한다고 가정한다. 이 정리에는 유한 표와 `native_decide`가 없다. 실제 진입 실패에서 이 조건을 얻는 연결은 별도다.
 
 [Run.Chain.blocked](../Classification/General/RadixRunStop.lean)는 묶음 수, [삼각합 상계](../Classification/General/RadixRunLength.lean), [구간의 최솟값을 전파하는 검사](../Classification/General/RadixRunGreedy.lean) 중 하나로 실패열을 배제한다. $D=b-1≤2^R$이고 $D>60R^2$이면 $K=⌊R/2⌋-1$에 대해 $KR-K(K+1)/2+11R$개면 충분하다. 구간 검사의 건전성을 증명했으며 257 이상 모든 개별 순환에 검사를 실행해 성공했다는 뜻은 아니다.
+
+## 물리적 진입으로의 연결
+
+[RadixClock](../Classification/General/RadixClock.lean)에서 진입 시간 $t$, 앞선 반복 횟수 $v$, 시작 지수 $k$에 대해 검사 위치를 $i=k+t+v$로 정의했다. 반복 직전 군은 $i+1$이다. 두 블록 사이에서 다음 진입이 충분히 크고 다음 반복이 유일하면 다음 검사 위치는 $i+1+b^h$다. [Route.segment](../Classification/General/RadixRoute.lean)가 이 식으로 실패열을 만든다. 2번 블록은 반복의 유일성과 진입 실패만 전파하고, 3번부터 $N+2$번까지만 가격 검사를 요구한다. 이어서 [from_passages](../Classification/General/RadixPassage.lean)가 실제 합류로 환원한다. `Inputs`의 배치별 진입 가정은 여전히 필요하다.
+
+[Top.fast](../Classification/General/RadixUpper.lean)는 $b≥128$의 임의 주기에 대해 $L+3$ 이상의 계수에서 빠른 진입을 보인다. [Often.inverse](../Classification/General/RadixLaunch.lean)는 한 위상에서 정확히 기한에 명중하는 부호 있는 궤도가 임의로 높은 차수에 존재하면 원하는 길이의 역방향 식을 준다. `PreHigh`와 `PreZero`는 작은 진법 표의 소속 가정 대신 각각 `Ceiling`과 `CycleData`를 쓰도록 일반화했다.

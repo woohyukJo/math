@@ -79,3 +79,35 @@ between adjacent groups that both pass the necessary tests.
   the basic [WordEntrance](WordEntrance.md) test for any length.
   It does not assert that the scan succeeds on any specified range
   of bases.
+
+## From signed holds to a meeting
+
+A [site](../../lean/Classification/General/RadixClock.lean) records the
+first entry time $t$, the trace up to a last signed hold and the
+number $v$ of earlier holds in this block. With starting exponent
+$k$, the pre-hold group has index $k+t+v+1$. The inverse test uses
+$i=k+t+v$. If the next block has a unique hold and its entry
+offset exceeds the small-arrival cutoff or equals it, then the
+next index is exactly $i+1+b^h$. The last term disappears modulo
+$G$ when $\ell<2^h$. Thus [Route.segment](../../lean/Classification/General/RadixRoute.lean)
+reads a failed entrance as a consecutive string. Block 2 propagates
+the missed entrance but is allowed every group. Only blocks 3
+through $N+2$ contribute tests, in agreement with
+[EntranceChain, Section 5](EntranceChain.md). The induction only
+asks for a uniqueness estimate on strings which survive the tests.
+
+[Radix.from_passages](../../lean/Classification/General/RadixPassage.lean)
+combines this induction, both placement principles and the reduction
+to stable cycles. It is conditional on the local passage estimates
+at those placements and the arithmetic exclusion for the chosen
+number of blocks.
+
+Two inputs of the local test no longer require membership in a table.
+[Top.fast](../../lean/Classification/General/RadixUpper.lean) proves the
+fast passage bound in every group at every coefficient at least
+$L+3$ for $b\ge128$. [Often.inverse](../../lean/Classification/General/RadixLaunch.lean)
+extracts an arbitrarily long finite inverse from signed launches
+with zero lead at unbounded orders. The phase of the last input
+suffices, even when $D$ is even. The earlier rows use the same
+[barrier](../../lean/Classification/General/PreHigh.lean) and
+[suffix proof](../../lean/Classification/General/PreZeroLaunch.lean).

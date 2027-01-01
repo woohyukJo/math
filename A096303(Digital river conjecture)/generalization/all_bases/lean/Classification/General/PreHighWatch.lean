@@ -13,8 +13,8 @@ variable {r : Obstruction.Row} {b q i a t k T : Nat} {p x y : Int}
 def Safe (b a t : Nat) (x : Int) :=
   (↑(b*t : Nat) : Int)+2 ≤ x + b + a
 
-theorem ordinary (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
-    (price : PreTail.low r+3 ≤ a) (cap : a ≤ r.b)
+theorem ordinary {L : Nat} (hr : Ceiling r L) (hb : 128 ≤ r.b)
+    (price : L+3 ≤ a) (cap : a ≤ r.b)
     (ok : Group r i p) (tag : Chart.Normal r.b a ⟨t,x⟩ p)
     (safe : Safe r.b a t x) (pos : 0 ≤ x)
     (step : y = Chart.positive r.b a t x.toNat)

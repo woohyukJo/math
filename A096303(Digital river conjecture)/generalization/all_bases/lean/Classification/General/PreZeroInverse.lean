@@ -20,11 +20,11 @@ theorem distance (room : lo+L+1 ≤ r.b^h) (lj : j ≤ L) :
   unfold gap
   omega
 
-theorem reverse_step (hr : r ∈ Obstruction.rows)
+theorem reverse_step (hr : CycleData r)
     (room : lo+L+1 ≤ r.b^h) (lj : j ≤ L) :
     x (r.b^h-j) + ↑(gap r.b h x j + digits r.b (gap r.b h x j) + 1 : Nat) =
       ↑(r.b*r.b^h : Nat) + ↑(r.b-1+a+digits r.b j : Nat) := by
-  have base := (Obstruction.row_radix hr).1
+  have base := hr.base
   have hb : 2 ≤ r.b := by omega
   have atClock := z.below (r.b^h-1-j) (by omega) (by omega)
   have dist := z.distance room lj
@@ -38,10 +38,10 @@ theorem reverse_step (hr : r ∈ Obstruction.rows)
   rw [Chart.positive,show r.b^h-1-j+1=r.b^h-j by omega] at step
   omega
 
-theorem congruence (hr : r ∈ Obstruction.rows) (pos : 1 ≤ a)
+theorem congruence (hr : CycleData r) (pos : 1 ≤ a)
     (room : lo+L+1 ≤ r.b^h) (lj : j ≤ L) :
     (gap r.b h x j + phase r p j)%(r.b-1) = (a-1+j)%(r.b-1) := by
-  have base := (Obstruction.row_radix hr).1
+  have base := hr.base
   have tag := z.phase_before hr room lj
   have dist := z.distance room lj
   have span := Nat.succ_mul (r.b-1) (r.b^h)
@@ -56,14 +56,14 @@ theorem congruence (hr : r ∈ Obstruction.rows) (pos : 1 ≤ a)
       ↑((r.b-1)*r.b^h : Nat) by omega,
     Int.ofNat_mul,Int.mul_emod_right]
 
-theorem end_bound (hr : r ∈ Obstruction.rows) (room : lo+L+1 ≤ r.b^h) :
+theorem end_bound (hr : CycleData r) (room : lo+L+1 ≤ r.b^h) :
     gap r.b h x 0 + digits r.b (gap r.b h x 0) + 1 ≤ r.b-1+a := by
   have atEnd := z.reverse_step hr room (Nat.zero_le _)
   rw [Nat.sub_zero,digits_zero] at atEnd
   have := z.hit
   omega
 
-theorem back (hr : r ∈ Obstruction.rows)
+theorem back (hr : CycleData r)
     (room : lo+L+1 ≤ r.b^h) (lt : j < L) :
     gap r.b h x (j+1) + digits r.b (gap r.b h x (j+1)) =
       gap r.b h x j + (r.b-1) + a + digits r.b (j+1) := by
@@ -72,7 +72,7 @@ theorem back (hr : r ∈ Obstruction.rows)
   rw [show r.b^h-(j+1)=r.b^h-1-j by omega] at step
   omega
 
-theorem inverse (hr : r ∈ Obstruction.rows) (pos : 1 ≤ a)
+theorem inverse (hr : CycleData r) (pos : 1 ≤ a)
     (room : lo+L+1 ≤ r.b^h) : Inverse r a p L :=
   ⟨gap r.b h x,fun _ h => z.congruence hr pos room h,
     z.end_bound hr room,fun _ h => z.back hr room h⟩

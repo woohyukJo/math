@@ -69,7 +69,7 @@ theorem advance (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
   have high : t < (x t).toNat/r.b := by
     apply Nat.lt_of_not_ge
     intro under
-    exact next (ordinary hr hb price cap ok (run.normal (by omega) norm (Nat.le_of_lt early))
+    exact next (ordinary (checked_ceiling hr) hb price cap ok (run.normal (by omega) norm (Nat.le_of_lt early))
       safe live move under)
   obtain ⟨k,T,watch,start,span,above,_,limit⟩ := broken hb (by omega) high move next
   have lt : T < r.b^h := by

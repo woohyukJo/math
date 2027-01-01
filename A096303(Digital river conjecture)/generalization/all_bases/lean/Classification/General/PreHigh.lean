@@ -27,8 +27,8 @@ theorem tag_at (hb : 2 ≤ r.b) (good : Good r.b a t x)
     t (Nat.zero_le _) (Nat.le_refl _)
   rwa [Int.toNat_of_nonneg (good.2 t (Nat.le_refl _))] at eq
 
-theorem advance (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
-    (price : PreTail.low r+3 ≤ a) (cap : a ≤ r.b)
+theorem advance {L : Nat} (hr : Ceiling r L) (hb : 128 ≤ r.b)
+    (price : L+3 ≤ a) (cap : a ≤ r.b)
     (ok : Group r i p) (norm : Chart.Normal r.b a ⟨0,x 0⟩ p)
     (small : q < r.b) (early : t < q*r.b^h) (good : Good r.b a t x)
     (miss : x t < ↑(q*r.b^(h+1) : Nat))
@@ -61,7 +61,7 @@ theorem advance (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
     rw [Nat.mul_left_comm,← Nat.pow_succ',Nat.succ_eq_add_one]
     omega
   have room := watch.room small lt
-  have quarter := quarter hr
+  have quarter := hr.quarter
   have fall : Drop r.b k T t a x :=
     ⟨watch,by omega,start,span,limit,fun j _ u => steps j (by omega)⟩
   obtain ⟨s,l,u,restored,live⟩ := fall.restore
@@ -71,8 +71,8 @@ theorem advance (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
   · exact good.2 j old
   exact live j (by omega) le
 
-theorem reach (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
-    (price : PreTail.low r+3 ≤ a) (cap : a ≤ r.b)
+theorem reach {L : Nat} (hr : Ceiling r L) (hb : 128 ≤ r.b)
+    (price : L+3 ≤ a) (cap : a ≤ r.b)
     (ok : Group r i p) (norm : Chart.Normal r.b a ⟨0,x 0⟩ p)
     (large : 5 ≤ h) (pos : 1 ≤ q) (small : q < r.b) (init : 0 ≤ x 0)
     (steps : ∀ j, j ≤ q*r.b^h → 0 ≤ x j → x (j+1) = Chart.positive r.b a j (x j).toNat) :
@@ -104,8 +104,8 @@ theorem reach (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
     fun j hj => by rwa [show j=0 by omega]⟩
 
 /-- Every coefficient in the requested high range gives Fast. -/
-theorem fast (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
-    (low : PreTail.low r+3 ≤ a) (high : a ≤ (r.b+1)/2+8) (i : Nat) :
+theorem fast {L : Nat} (hr : Ceiling r L) (hb : 128 ≤ r.b)
+    (low : L+3 ≤ a) (high : a ≤ (r.b+1)/2+8) (i : Nat) :
     Physical.Pre.Fast r.b a (Group r i) := by
   refine ⟨5,0,?_⟩
   intro h large q qpos small p x ok norm init steps
@@ -118,8 +118,8 @@ theorem fast (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
   exact ⟨t,by omega,hit⟩
 
 /-- The phase-free high-price barrier covers the remaining prices. -/
-theorem fast_of_ge (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
-    (low : PreTail.low r+3 ≤ a) (i : Nat) : Physical.Pre.Fast r.b a (Group r i) := by
+theorem fast_of_ceiling {L : Nat} (hr : Ceiling r L) (hb : 128 ≤ r.b)
+    (low : L+3 ≤ a) (i : Nat) : Physical.Pre.Fast r.b a (Group r i) := by
   by_cases high : a ≤ (r.b+1)/2+8
   · exact fast hr hb low high i
   have margin : Reverse.margin r.b ≤ a := by unfold Reverse.margin; omega
@@ -139,5 +139,9 @@ theorem fast_of_ge (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
     (by omega : 6 ≤ h+1) (by decide : 0 ≤ 2) init move
   rw [Nat.add_sub_cancel] at before
   exact ⟨t,by omega,hit⟩
+
+theorem fast_of_ge (hr : r ∈ Obstruction.rows) (hb : 128 ≤ r.b)
+    (low : PreTail.low r+3 ≤ a) (i : Nat) : Physical.Pre.Fast r.b a (Group r i) :=
+  fast_of_ceiling (checked_ceiling hr) hb low i
 
 end Classification.General.PreHigh

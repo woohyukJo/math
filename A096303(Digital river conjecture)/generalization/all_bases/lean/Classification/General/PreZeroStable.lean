@@ -56,12 +56,12 @@ theorem advance (hb : 2 ≤ b) (init : residue b a t (x t) = ↑(m%(b-1) : Nat))
 
 /-- Start with an arbitrary residue and a path ending in the
 specified cycle. The first D ordinary steps erase the transient. -/
-theorem stable_after (hr : r ∈ Obstruction.rows)
+theorem stable_after (hr : CycleData r)
     (ordinary : ∀ j, t ≤ j → j < t+(r.b-1)+L →
       0 ≤ x j ∧ x (j+1) = Chart.positive r.b a j (x j).toNat)
     (last : residue r.b a (t+(r.b-1)+L) (x (t+(r.b-1)+L)) = ↑(phase r p 0)) :
     ∃ i, residue r.b a (t+(r.b-1)) (x (t+(r.b-1))) = ↑(2^i*r.x%(r.b-1) : Nat) := by
-  have base := (Obstruction.row_radix hr).1
+  have base := hr.base
   have hb : 2 ≤ r.b := by omega
   have pos : (0:Int) < ↑(r.b-1 : Nat) := by omega
   let m := (residue r.b a t (x t)).toNat
@@ -71,8 +71,8 @@ theorem stable_after (hr : r ∈ Obstruction.rows)
     rw [Int.ofNat_emod,Int.toNat_of_nonneg nonneg,residue,Int.emod_emod]
   let s := (r.b-1)+L
   have endpt := advance hb init (n:=s) (fun j l u => ordinary j l (by unfold s at u; omega))
-  rw [show t+s=t+(r.b-1)+L by unfold s; omega,last,phase_zero hr] at endpt
-  have period := Obstruction.row_period hr
+  rw [show t+s=t+(r.b-1)+L by unfold s; omega,last,phase_zero_of_cycle hr] at endpt
+  have period := hr.period
   let u := p+r.ell*s-s
   have large := Nat.le_mul_of_pos_left s period.pos
   have same : 2^L*(2^(r.b-1)*m)%(r.b-1) =

@@ -617,6 +617,11 @@ import Classification.General.RadixRunTest
 import Classification.General.RadixRunRanges
 import Classification.General.RadixRunGreedy
 import Classification.General.RadixRunStop
+import Classification.General.RadixClock
+import Classification.General.RadixRoute
+import Classification.General.RadixPassage
+import Classification.General.RadixLaunch
+import Classification.General.RadixUpper
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3154,3 +3159,32 @@ import Classification.General.RadixRunStop
 #print axioms Classification.General.Radix.Run.Chain.blocked
 #print axioms Classification.General.Radix.Run.Chain.automatic
 #print axioms Classification.General.Radix.Run.Chain.circle
+#print axioms Classification.General.PreTail.cycleData_of_row
+#print axioms Classification.General.PreTail.phase_zero_of_cycle
+#print axioms Classification.General.PreHigh.checked_ceiling
+#print axioms Classification.General.PreHigh.fast_of_ceiling
+#print axioms Classification.General.Radix.Orbit.rowGroups
+#print axioms Classification.General.Radix.Orbit.rowGroup
+#print axioms Classification.General.Radix.site
+#print axioms Classification.General.Radix.Site.normal
+#print axioms Classification.General.Radix.Site.hold
+#print axioms Classification.General.Radix.Site.single_index
+#print axioms Classification.General.Radix.Site.next
+#print axioms Classification.General.Radix.Run.Segment.push
+#print axioms Classification.General.Radix.Route.segment
+#print axioms Classification.General.Radix.Route.accepted
+#print axioms Classification.General.Radix.Pair.initial
+#print axioms Classification.General.Radix.Passage.early
+#print axioms Classification.General.Radix.meet_of_places
+#print axioms Classification.General.Radix.Inputs.works
+#print axioms Classification.General.Radix.from_passages
+#print axioms Classification.General.Radix.Orbit.data
+#print axioms Classification.General.Radix.Orbit.phase
+#print axioms Classification.General.Radix.inverse_of_row
+#print axioms Classification.General.Radix.Often.inverse
+#print axioms Classification.General.Radix.Orbit.back_mod
+#print axioms Classification.General.Radix.Failed.test
+#print axioms Classification.General.Radix.Orbit.top
+#print axioms Classification.General.Radix.Top.quarter
+#print axioms Classification.General.Radix.Top.fast
+#print axioms Classification.General.Radix.Top.bound
