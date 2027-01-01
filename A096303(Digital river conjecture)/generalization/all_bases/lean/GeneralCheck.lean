@@ -552,6 +552,19 @@ import Classification.General.PreGraphLow
 import Classification.General.PreGraphParent
 import Classification.General.PreGraphLink
 import Classification.General.PreGraphTower
+import Classification.General.PreGraphMiddle
+import Classification.General.PreGraphCost
+import Classification.General.PreGraphRotation
+import Classification.General.PreGraphOuter
+import Classification.General.PrePricesTerms
+import Classification.General.PrePricesInputs
+import Classification.General.PrePricesPlan
+import Classification.General.PrePricesChecked
+import Classification.General.PrePricesLookup
+import Classification.General.PrePricesCount
+import Classification.General.PrePricesGeometry
+import Classification.General.PrePricesPacking
+import Classification.General.PrePricesSelect
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2839,3 +2852,39 @@ import Classification.General.PreGraphTower
 #print axioms Classification.General.PreFast.FastGraph.first_size
 #print axioms Classification.General.PreFast.FastGraph.rules
 #print axioms Classification.General.PreFast.FastGraph.balance
+#print axioms Classification.General.PreFast.FastGraph.Middle.digits
+#print axioms Classification.General.PreFast.FastGraph.Middle.short_end
+#print axioms Classification.General.PreFast.FastGraph.Middle.behind
+#print axioms Classification.General.PreFast.FastGraph.Middle.under
+#print axioms Classification.General.PreFast.FastGraph.Middle.run
+#print axioms Classification.General.PreFast.FastGraph.Middle.after
+#print axioms Classification.General.PreFast.FastGraph.Middle.gap
+#print axioms Classification.General.PreFast.FastGraph.Middle.pay
+#print axioms Classification.General.PreFast.FastGraph.outer_cost
+#print axioms Classification.General.PreFast.FastGraph.divides
+#print axioms Classification.General.PreFast.FastGraph.period_return
+#print axioms Classification.General.PreFast.FastGraph.same_duration
+#print axioms Classification.General.PreFast.FastGraph.Outer.valid
+#print axioms Classification.General.PreFast.FastGraph.per_mark
+#print axioms Classification.General.PreFast.FastGraph.outer
+#print axioms Classification.General.PreFast.Prices.timing_ok
+#print axioms Classification.General.PreFast.Prices.limit_ok
+#print axioms Classification.General.PreFast.Prices.outer_ok
+#print axioms Classification.General.PreFast.Prices.inner_ok
+#print axioms Classification.General.PreFast.Prices.plan
+#print axioms Classification.General.PreFast.Prices.coverage
+#print axioms Classification.General.PreFast.Prices.checked
+#print axioms Classification.General.PreFast.Prices.lookup
+#print axioms Classification.General.PreFast.Prices.disjoint
+#print axioms Classification.General.PreFast.Prices.lower_count
+#print axioms Classification.General.PreFast.Prices.count_range
+#print axioms Classification.General.PreFast.Prices.InnerDigit.bounds
+#print axioms Classification.General.PreFast.Prices.InnerDigit.fit
+#print axioms Classification.General.PreFast.Prices.InnerDigit.span
+#print axioms Classification.General.PreFast.Prices.InnerDigit.high
+#print axioms Classification.General.PreFast.Prices.InnerDigit.amount
+#print axioms Classification.General.PreFast.Prices.separate
+#print axioms Classification.General.PreFast.Prices.Plan.total
+#print axioms Classification.General.PreFast.Prices.Plan.supply
+#print axioms Classification.General.PreFast.Prices.Plan.select
+#print axioms Classification.General.PreFast.Prices.windows

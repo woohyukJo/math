@@ -65,5 +65,42 @@ requiring $Z_h\ge A$ fails to be excluded on at most
 $(mu+N_H+AH)/A$ orders below $m$ for $A>0$. For the
 [overlap theorem](../../lean/Classification/General/PreChainSelect.lean)
 it suffices to have more than this many candidate outer heights
-coming from the inner comparison. The finite digit inequalities
-and the realization of the inner comparison are separate inputs.
+coming from the inner comparison. The digit inequalities used for this step are described below.
+
+## The outer count and the integer tables
+
+For a failed digit $d$ let $n=b-d-2$. The
+[intermediate height estimate](../../lean/Classification/General/PreGraphCost.lean)
+gives a terminal record with at least $k$ predecessors in succession,
+and a remaining duration $t$ in the interval
+$$
+                     d-1\le t<d+e+3+3b/10.
+$$
+Here $e$ is the width parameter from the digit test. At any one mark
+the possible durations for the prescribed final phase are congruent
+modulo $u$. The [next-hit argument](LeanFastMesh.md) makes the
+digit unique once the mark and duration are fixed. If $n_0$ tested
+digits all fail and the interval from 2 through the last permitted
+duration fits in $B_0$ blocks of length $u$, the [loss bound](../../lean/Classification/General/PreGraphOuter.lean)
+is $Z_h\ge k\lceil n_0/B_0\rceil$.
+
+[The generator](emit_window_prices.py) proposes two lists of windows
+for each radix. Run it with `--check` to compare the generated source.
+[The kernel](../../lean/Classification/General/PrePricesChecked.lean)
+evaluates the integer inequalities for 8,989 retained windows and
+checks coverage of all 236 base and period pairs on the 742 rows.
+For an inner digit $d=i+5$, the two permitted ranges for the reset
+height in units of $b^\ell$ are
+$$
+                [1,J_i],\qquad [b-d+3,b-1].
+$$
+They contribute a total length of $J_i+i$.
+The [packing calculation](../../lean/Classification/General/PrePricesPacking.lean)
+includes the rounding losses before the limit in the order is taken.
+The smallest difference between the two limiting fractions is
+$601/691680$ at $b=132$, $u=65$. Only the strict inequality is
+needed by the proof.
+
+The [combined reduction](../../lean/Classification/General/PrePricesSelect.lean)
+uses these counts and the loss inequality. It still needs signed
+agreement at the inner intervals on orders with $Z_\ell\le u$.

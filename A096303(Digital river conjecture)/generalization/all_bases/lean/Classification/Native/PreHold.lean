@@ -1,5 +1,5 @@
 import Classification.General.PreOuter
-import Classification.General.PreFamilyWindows
+import Classification.General.PrePricesSelect
 import Classification.General.PreBridgeHit
 import Classification.Native.CommonExit
 import Classification.Native.PreInvData
@@ -133,5 +133,15 @@ theorem from_selection (hb : 128 ≤ b) (top : b ≤ 256)
   intro r D mem key
   exact PreFast.four OrderedCharge.largeJobs_verified Peak.checked mem (by omega)
     (Peak.all_peaks mem) (Block.all_speeds mem) (src r D mem key)
+
+/-- The height packing, both price lists, and the outer failures have
+been accounted for. Only agreement on the inner intervals remains. -/
+theorem from_intervals (hb : 128 ≤ b) (top : b ≤ 256)
+    (factor : b-1=2^α*m) (odd : m%2=1)
+    (src : ∀ r D, (r,D) ∈ Requests.records → r.b=b → PreFast.Prices.Intervals r D) :
+    ∀ e, ExactCycles b m e := by
+  apply from_selection hb top factor odd
+  intro r D mem key
+  exact PreFast.Prices.windows mem (by omega) (Block.all_speeds mem) (src r D mem key)
 
 end Classification.Native
