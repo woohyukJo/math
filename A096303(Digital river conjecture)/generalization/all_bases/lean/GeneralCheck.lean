@@ -663,6 +663,14 @@ import Classification.General.RadixShiftCell
 import Classification.General.RadixAdjacent
 import Classification.General.RadixSlope
 import Classification.General.RadixLocal
+import Classification.General.RadixTimingRoom
+import Classification.General.RadixTimingCut
+import Classification.General.RadixTimingDelay
+import Classification.General.RadixTimingCharge
+import Classification.General.RadixTimingOffset
+import Classification.General.RadixTimingWindow
+import Classification.General.RadixTimingGate
+import Classification.General.RadixTimingReduction
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -3393,3 +3401,31 @@ import Classification.General.RadixLocal
 #print axioms Classification.General.Radix.LocalData.rates
 #print axioms Classification.General.Radix.LocalData.criteria
 #print axioms Classification.General.Radix.LocalInputs.classify
+#print axioms Classification.General.Radix.Timing.room
+#print axioms Classification.General.Radix.Timing.padded
+#print axioms Classification.General.Radix.Timing.Strict.refine
+#print axioms Classification.General.Radix.Timing.Refined.exclude
+#print axioms Classification.General.Radix.Timing.allowance
+#print axioms Classification.General.Radix.Timing.pad
+#print axioms Classification.General.Radix.Timing.Strict.delay
+#print axioms Classification.General.Radix.Timing.Priced.delay
+#print axioms Classification.General.Radix.Timing.high_cost
+#print axioms Classification.General.Radix.Timing.WeightBounds.compare
+#print axioms Classification.General.Radix.Timing.WeightBounds.bound
+#print axioms Classification.General.Radix.Timing.tail_split
+#print axioms Classification.General.Radix.Timing.tail_shift
+#print axioms Classification.General.Radix.Timing.Pays.down
+#print axioms Classification.General.Radix.Timing.Pays.smaller
+#print axioms Classification.General.Radix.Timing.Pays.strict
+#print axioms Classification.General.Radix.Timing.unit_range
+#print axioms Classification.General.Radix.Timing.floors
+#print axioms Classification.General.Radix.Timing.Window.priced
+#print axioms Classification.General.Radix.Timing.synchronize
+#print axioms Classification.General.Radix.Timing.Window.lists
+#print axioms Classification.General.Radix.Timing.Window.sites
+#print axioms Classification.General.Radix.Timing.Window.delays
+#print axioms Classification.General.Radix.Timing.Window.gate
+#print axioms Classification.General.Radix.Timing.Window.floor
+#print axioms Classification.General.Radix.Timing.Data.localData
+#print axioms Classification.General.Radix.Timing.Inputs.localInputs
+#print axioms Classification.General.Radix.Timing.Inputs.classify

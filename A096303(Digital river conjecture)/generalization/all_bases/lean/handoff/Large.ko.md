@@ -47,3 +47,7 @@
 [LocalInputs.classify](../Classification/General/RadixLocal.lean)를 우선 본다. [RadixSlope](../Classification/General/RadixSlope.lean)는 같은 짧은 단어와 한 칸 시계 이동으로 이웃 실패 군의 가격 차이를 증명한다. [RadixInnerUniform](../Classification/General/RadixInnerUniform.lean)의 두 유리수 가중치는 257 이상에서 공통이다. [RadixInnerRates](../Classification/General/RadixInnerRates.lean)가 지역 상계를 모아 두 번째 계수의 상계와 높이 선택용 내부 탈출을 함께 준다. 이 세 조건을 따로 가정할 필요가 없다.
 
 남은 핵심은 `Gate`와 `Price.Estimates.localLine`, 길이 선택, 시간 지연, `Heights`의 공급이다. `LocalLine.cell`은 짧은 단어를 얻는 전제이며 전체 진법에서 아직 닫히지 않았다.
+
+## 하나의 가중치를 쓰는 시간 상계
+
+[Timing.Inputs.classify](../Classification/General/RadixTimingReduction.lean)는 단일 가중치 경로다. [Timing.Window](../Classification/General/RadixTimingWindow.lean)의 가중치와 공통 하계가 있으면 마지막 목록, 1번 블록과 나머지 전부의 시간 부등식이 동시에 나온다. 증명은 시작 높이와 종료 시각 양쪽의 $h^3+1$ 오차를 허용한다. 일반적인 여러 구간 경로는 `LocalInputs.classify`도 그대로 쓸 수 있다.

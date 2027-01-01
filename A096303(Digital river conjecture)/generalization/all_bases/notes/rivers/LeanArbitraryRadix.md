@@ -224,3 +224,34 @@ The unresolved requirements include the initial peak and speed
 bounds, the common early condition, the cell estimate and the
 first-line delay and safety, the affine family, and the delays and
 selected-height estimates used in the physical blocks.
+
+## A common scalar timing test
+
+For the scalar alternative in [WordEntrance](WordEntrance.md), use
+a common floor $D\le C$, a common speed lower bound $g$ and a run
+length $N\ge1$. In this paragraph $D$ denotes a coefficient.
+Set $\Delta=C-D$ and $U=\Delta+N+1$. Write $L_z=\sum_{j=0}^{b-1}z^j$.
+[Timing.Window](../../lean/Classification/General/RadixTimingWindow.lean)
+uses a rational $0<z<1$ and an integer $p\le b$ with
+$$
+ C+p\le g,\quad L_z z^\Delta\ge1,\quad L_z z^p\le1,\quad
+ z^{-U}+z^{b-\Delta}<1+z^2 .
+$$
+The last test in Lean compares the masses of $U$ initial time cells
+and of the spatial tail after $\Delta+2$ cells. Multiplying out
+the geometric sums gives the displayed strict inequality.
+There are also the order, margin and space conditions in the file.
+
+At group $i$ let $s_i$ be the difference between the capped first
+unit price and $D$. The right-hand width is $s_i+2$. The available
+tail at offset $s_i$ [controls all smaller offsets](../../lean/Classification/General/RadixTimingOffset.lean)
+after rescaling. [The line bound](../../lean/Classification/General/RadixTimingCharge.lean)
+and one strict mass inequality give the timing tests for the list
+and every block. [Refining the grid](../../lean/Classification/General/RadixTimingRoom.lean)
+absorbs the two cubic allowances before applying the theorem on
+realized lines. No table membership is assumed.
+
+[Timing.Inputs.classify](../../lean/Classification/General/RadixTimingReduction.lean)
+is a sufficient criterion. Supplying the common weight and remaining
+dynamical estimates is a further obligation. The argument does not
+require the scalar criterion on bases using other timing estimates.
