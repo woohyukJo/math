@@ -166,6 +166,9 @@ for each row.
   need not coincide. The [all-miss case](../../lean/Classification/General/PreMiss.lean)
   already forces passage. It remains to show that, if the first list
   does not give all the required zero leads, price $g_i+1$ does.
+  The [two-table reduction](LeanFastMesh.md) constructs the second
+  list unless price $g_i+1$ gives those zero leads. It leaves the
+  passage implication for two single-valued tables.
   [Conversion to inverse equations](../../lean/Classification/General/PreZeroLaunch.lean)
   is proved.
 * **Unit launches.** For each realized first unit price $a_i$,

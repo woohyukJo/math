@@ -332,6 +332,64 @@ import Classification.General.PreUnitRecordStable
 import Classification.General.PreUnitRecordStage
 import Classification.General.PreUnitRecordTags
 import Classification.General.PreUnitRecordTransfer
+import Classification.General.PreFloor
+import Classification.General.PreFloorBound
+import Classification.General.PreFloorCap
+import Classification.General.PreFloorDescend
+import Classification.General.PreFloorGrid
+import Classification.General.PreFloorProject
+import Classification.General.PreFloorStage
+import Classification.General.PreFloorUpper
+import Classification.General.PreFourth
+import Classification.General.PreFourthPair
+import Classification.General.PreFourthPass
+import Classification.General.PreFourthShort
+import Classification.General.PreFourthThree
+import Classification.General.PreFourthZero
+import Classification.General.PreMesh
+import Classification.General.PreMeshBudget
+import Classification.General.PreMeshCharge
+import Classification.General.PreMeshHigh
+import Classification.General.PreMeshNumeric
+import Classification.General.PreMeshRotation
+import Classification.General.PreMeshWord
+import Classification.General.PreNext
+import Classification.General.PreNextCell
+import Classification.General.PreNextCircuit
+import Classification.General.PreNextCollide
+import Classification.General.PreNextContact
+import Classification.General.PreNextCore
+import Classification.General.PreNextFixed
+import Classification.General.PreNextGrid
+import Classification.General.PreNextGuard
+import Classification.General.PreNextLaw
+import Classification.General.PreNextLocal
+import Classification.General.PreNextProject
+import Classification.General.PreNextStage
+import Classification.General.PreNextTags
+import Classification.General.PreSecond
+import Classification.General.PreShort
+import Classification.General.PreShortChain
+import Classification.General.PreShortForce
+import Classification.General.PreShortLate
+import Classification.General.PreShortMass
+import Classification.General.PreShortPass
+import Classification.General.PreShortPrice
+import Classification.General.PreShortRoom
+import Classification.General.PreShortSeven
+import Classification.General.PreShortTail
+import Classification.General.PreShortTerminal
+import Classification.General.PreTrack
+import Classification.General.PreTrackAdvance
+import Classification.General.PreTrackAttach
+import Classification.General.PreTrackGuard
+import Classification.General.PreTrackHeld
+import Classification.General.PreTrackLocal
+import Classification.General.PreTrackPivot
+import Classification.General.PreTrackRow
+import Classification.General.PreTrackSize
+import Classification.General.PreTrackStep
+import Classification.General.PreTrackWait
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -1795,3 +1853,229 @@ import Classification.General.PreUnitRecordTransfer
 #print axioms Classification.General.PreUnitRecord.Stage.transfer
 #print axioms Classification.General.PreUnitRecord.agrees
 #print axioms Classification.General.PreUnitRecord.Stage.follow
+#print axioms Classification.General.PreFloor.project
+#print axioms Classification.General.PreFloor.Stage.suffix
+#print axioms Classification.General.PreFloor.short
+#print axioms Classification.General.PreFloor.digits_fit
+#print axioms Classification.General.PreFloor.long
+#print axioms Classification.General.PreFloor.from_detail
+#print axioms Classification.General.PreFloor.local_bound
+#print axioms Classification.General.PreFloor.bound
+#print axioms Classification.General.PreFloor.descent
+#print axioms Classification.General.PreFloor.finish
+#print axioms Classification.General.PreFloor.local_cap
+#print axioms Classification.General.PreFloor.cap
+#print axioms Classification.General.PreFloor.Stage.child
+#print axioms Classification.General.PreFloor.Stage.down
+#print axioms Classification.General.PreFloor.Stage.descend
+#print axioms Classification.General.PreFloor.Stage.cell
+#print axioms Classification.General.PreFloor.Stage.grid
+#print axioms Classification.General.PreFloor.Stage.late
+#print axioms Classification.General.PreFloor.Stage.project
+#print axioms Classification.General.PreFloor.crossing
+#print axioms Classification.General.PreFloor.lifted
+#print axioms Classification.General.PreFloor.Stage.hb
+#print axioms Classification.General.PreFloor.Stage.space
+#print axioms Classification.General.PreFloor.Stage.entry
+#print axioms Classification.General.PreFloor.Stage.phase
+#print axioms Classification.General.PreFloor.room
+#print axioms Classification.General.PreFloor.clock_split
+#print axioms Classification.General.PreFloor.local_upper
+#print axioms Classification.General.PreInner.Tests.weaken
+#print axioms Classification.General.PreInner.Rates.coarse
+#print axioms Classification.General.PreFourth.Lower.small
+#print axioms Classification.General.PreFourth.price
+#print axioms Classification.General.PreFourth.stages
+#print axioms Classification.General.PreFourth.strong2
+#print axioms Classification.General.PreFourth.after2
+#print axioms Classification.General.PreFourth.last_pair
+#print axioms Classification.General.PreFourth.FinalPair.two
+#print axioms Classification.General.PreFourth.FinalPair.one
+#print axioms Classification.General.PreFourth.first_one
+#print axioms Classification.General.PreFourth.long
+#print axioms Classification.General.PreFourth.near
+#print axioms Classification.General.PreFourth.second
+#print axioms Classification.General.PreFourth.to_zero
+#print axioms Classification.General.PreFourth.short
+#print axioms Classification.General.PreFourth.terminal4
+#print axioms Classification.General.PreFourth.terminals
+#print axioms Classification.General.PreFourth.time4
+#print axioms Classification.General.PreFourth.price4
+#print axioms Classification.General.PreFourth.small4
+#print axioms Classification.General.PreFourth.after3
+#print axioms Classification.General.PreFourth.three
+#print axioms Classification.General.PreFourth.watch_eq
+#print axioms Classification.General.PreFourth.ordinary_zero
+#print axioms Classification.General.PreFourth.zero_list
+#print axioms Classification.General.PreMesh.Ready.stage
+#print axioms Classification.General.PreMesh.Ready.launch
+#print axioms Classification.General.PreMesh.Ready.project
+#print axioms Classification.General.PreMesh.fits
+#print axioms Classification.General.PreMesh.of_hit
+#print axioms Classification.General.PreMesh.from_failure
+#print axioms Classification.General.PreMesh.paid
+#print axioms Classification.General.PreMesh.budget
+#print axioms Classification.General.OrderedCharge.Quote.both
+#print axioms Classification.General.OrderedCharge.Certificate.adjusted_charge
+#print axioms Classification.General.OrderedCharge.Certificate.prefix
+#print axioms Classification.General.OrderedCharge.Certificate.upper_end
+#print axioms Classification.General.PreMesh.short_digits
+#print axioms Classification.General.PreMesh.signed_start
+#print axioms Classification.General.PreMesh.advance
+#print axioms Classification.General.PreMesh.high
+#print axioms Classification.General.PreMesh.direct
+#print axioms Classification.General.PreMesh.large
+#print axioms Classification.General.PreMesh.matched
+#print axioms Classification.General.PreMesh.ready
+#print axioms Classification.General.PreMesh.Ready.early
+#print axioms Classification.General.PreMesh.cheap
+#print axioms Classification.General.PreMesh.lap
+#print axioms Classification.General.PreMesh.cycle_budget
+#print axioms Classification.General.PreMesh.Ready.rotate
+#print axioms Classification.General.PreMesh.retag
+#print axioms Classification.General.PreNext.Stage.launch
+#print axioms Classification.General.PreNext.Fixed.lastList
+#print axioms Classification.General.PreNext.table
+#print axioms Classification.General.PreNext.Table.meet
+#print axioms Classification.General.PreNext.origin_eq
+#print axioms Classification.General.PreNext.Stage.shield
+#print axioms Classification.General.PreNext.Stage.hold
+#print axioms Classification.General.PreNext.Stage.cell
+#print axioms Classification.General.PreNext.Circuit.separate
+#print axioms Classification.General.PreNext.ordinaryCircuit
+#print axioms Classification.General.PreNext.Tagged.rawSame
+#print axioms Classification.General.PreNext.Tagged.misses
+#print axioms Classification.General.PreNext.Tagged.hits
+#print axioms Classification.General.PreNext.Tagged.equal
+#print axioms Classification.General.PreNext.Circuit.unequal
+#print axioms Classification.General.PreNext.Tagged.thin
+#print axioms Classification.General.PreNext.Stage.hit
+#print axioms Classification.General.PreNext.step_phase
+#print axioms Classification.General.PreNext.Run.normal
+#print axioms Classification.General.PreNext.Run.ordinary
+#print axioms Classification.General.PreNext.Run.portion
+#print axioms Classification.General.PreNext.Launch.child
+#print axioms Classification.General.PreNext.extend_eq
+#print axioms Classification.General.PreNext.Run.extend
+#print axioms Classification.General.PreNext.at_le
+#print axioms Classification.General.PreNext.before
+#print axioms Classification.General.PreNext.Stage.details
+#print axioms Classification.General.PreNext.Stage.finite
+#print axioms Classification.General.PreNext.Stage.nonempty
+#print axioms Classification.General.PreNext.freeze
+#print axioms Classification.General.PreNext.end_eq
+#print axioms Classification.General.PreNext.at_end
+#print axioms Classification.General.PreNext.Stage.grid
+#print axioms Classification.General.PreNext.Stage.full
+#print axioms Classification.General.PreNext.Stage.live
+#print axioms Classification.General.PreNext.Stage.last_cell
+#print axioms Classification.General.PreNext.Control.safe
+#print axioms Classification.General.PreNext.Launch.local_step
+#print axioms Classification.General.PreNext.Launch.drift
+#print axioms Classification.General.PreNext.Launch.control
+#print axioms Classification.General.PreNext.Launch.after
+#print axioms Classification.General.PreNext.Stage.project
+#print axioms Classification.General.PreNext.Stage.down
+#print axioms Classification.General.PreNext.Stage.prev
+#print axioms Classification.General.PreNext.stages
+#print axioms Classification.General.PreNext.Stage.hb
+#print axioms Classification.General.PreNext.Stage.square
+#print axioms Classification.General.PreNext.Stage.next_entry
+#print axioms Classification.General.PreNext.Stage.sizes
+#print axioms Classification.General.PreNext.Stage.room
+#print axioms Classification.General.PreNext.Stage.normal
+#print axioms Classification.General.PreNext.Stage.tag
+#print axioms Classification.General.PreNext.Fixed.circuit
+#print axioms Classification.General.PreNext.Fixed.tagged
+#print axioms Classification.General.PreNext.Fixed.orbit
+#print axioms Classification.General.PreNext.Fixed.uniform
+#print axioms Classification.General.PreNext.Fixed.allTags
+#print axioms Classification.General.PreNext.Fixed.single
+#print axioms Classification.General.Physical.Pre.estimates_short
+#print axioms Classification.General.Physical.Pre.short_image
+#print axioms Classification.General.Physical.Pre.next_lower
+#print axioms Classification.General.Physical.Pre.next_table
+#print axioms Classification.General.Physical.Pre.TransferTables.next
+#print axioms Classification.General.PreShort.Word.ordinary
+#print axioms Classification.General.PreShort.Word.hit
+#print axioms Classification.General.PreShort.Input.endpoint
+#print axioms Classification.General.PreShort.Input.four
+#print axioms Classification.General.PreShort.Input.force
+#print axioms Classification.General.PreShort.top_digit
+#print axioms Classification.General.PreShort.Room.units
+#print axioms Classification.General.PreShort.Room.cut
+#print axioms Classification.General.PreShort.Input.late
+#print axioms Classification.General.PreShort.lift
+#print axioms Classification.General.PreShort.Input.exclude
+#print axioms Classification.General.PreShort.Input.after6
+#print axioms Classification.General.PreShort.Input.pass_high
+#print axioms Classification.General.PreShort.time8
+#print axioms Classification.General.PreShort.room8
+#print axioms Classification.General.PreShort.price8
+#print axioms Classification.General.PreShort.state8
+#print axioms Classification.General.PreShort.Input.small8
+#print axioms Classification.General.PreShort.checked
+#print axioms Classification.General.PreShort.costs
+#print axioms Classification.General.PreShort.Input.weak
+#print axioms Classification.General.PreShort.Input.strong
+#print axioms Classification.General.PreShort.rooms
+#print axioms Classification.General.PreShort.Room.budget
+#print axioms Classification.General.PreShort.Room.space
+#print axioms Classification.General.PreShort.Room.growth
+#print axioms Classification.General.PreShort.Word.bound
+#print axioms Classification.General.PreShort.Word.reset
+#print axioms Classification.General.PreShort.Word.drop_limit
+#print axioms Classification.General.PreShort.Word.retention
+#print axioms Classification.General.PreShort.Input.after7
+#print axioms Classification.General.PreShort.Input.seven
+#print axioms Classification.General.PreShort.Exclude.until
+#print axioms Classification.General.PreShort.Input.tail
+#print axioms Classification.General.PreShort.Tail.six
+#print axioms Classification.General.PreShort.Tail.five
+#print axioms Classification.General.PreShort.terminal
+#print axioms Classification.General.PreShort.Input.terminal
+#print axioms Classification.General.PreTrack.bounded
+#print axioms Classification.General.PreTrack.result
+#print axioms Classification.General.PreTrack.lower
+#print axioms Classification.General.PreTrack.from_low
+#print axioms Classification.General.PreTrack.Mission.next
+#print axioms Classification.General.PreTrack.Mission.close
+#print axioms Classification.General.PreTrack.Mission.success
+#print axioms Classification.General.PreTrack.Price.early
+#print axioms Classification.General.PreTrack.Follow.warmStart
+#print axioms Classification.General.PreTrack.Follow.fresh
+#print axioms Classification.General.PreTrack.Follow.attach
+#print axioms Classification.General.PreTrack.Price.hb
+#print axioms Classification.General.PreTrack.Price.cost
+#print axioms Classification.General.PreTrack.Price.width
+#print axioms Classification.General.PreTrack.Price.square
+#print axioms Classification.General.PreTrack.Price.digit
+#print axioms Classification.General.PreTrack.Price.small
+#print axioms Classification.General.PreTrack.Price.warmUp
+#print axioms Classification.General.PreTrack.Price.launch
+#print axioms Classification.General.PreTrack.Price.consume
+#print axioms Classification.General.PreTrack.Price.earlyCost
+#print axioms Classification.General.PreTrack.Price.fast_entry
+#print axioms Classification.General.PreTrack.Price.timeCost
+#print axioms Classification.General.PreTrack.Mission.held
+#print axioms Classification.General.PreTrack.MatchedAt.divides
+#print axioms Classification.General.PreTrack.positive_digits
+#print axioms Classification.General.PreTrack.negative_digits
+#print axioms Classification.General.PreTrack.Mission.phase
+#print axioms Classification.General.PreTrack.Mission.follow
+#print axioms Classification.General.PreTrack.pivot
+#print axioms Classification.General.PreTrack.Mission.fall
+#print axioms Classification.General.PreTrack.scans
+#print axioms Classification.General.PreTrack.row_bound
+#print axioms Classification.General.PreTrack.checked
+#print axioms Classification.General.PreTrack.bar_bounds
+#print axioms Classification.General.PreTrack.bar_next
+#print axioms Classification.General.PreTrack.reverse
+#print axioms Classification.General.PreTrack.short_digits
+#print axioms Classification.General.PreTrack.safe_size
+#print axioms Classification.General.PreTrack.Price.keep
+#print axioms Classification.General.PreTrack.Price.borrow
+#print axioms Classification.General.PreTrack.Follow.preserve
+#print axioms Classification.General.PreTrack.Follow.finish
+#print axioms Classification.General.PreTrack.Mission.wait
+#print axioms Classification.General.PreTrack.Mission.approach

@@ -1,0 +1,97 @@
+# From fast hits to a fixed mesh using the ordered potential
+
+This is the argument used in the [Lean projection](../../lean/Classification/General/PreMesh.lean)
+for $128\le b\le256$. It reuses the certificates for the height and
+speed bounds. In particular the descent to order 24 does not require
+a separate comparison of the length-$b^3$ envelopes of
+[CellCeiling](../comparison/CellCeiling.md) or a lower cutoff on the
+order for a compactness argument.
+
+## 1. A prefix estimate
+
+Fix a nonzero row. Let $d$ be its common certified floor,
+$D=b-1$, and $L$ its largest phase below $D/2$. Write $p,j$ for
+the price and loss exponent in the [ordered certificate](../comparison/OrderedCharge.md).
+Put
+$$
+ z=D/b,\qquad V(k)=\frac{1-z^k}{1-z^b},\qquad
+ q=\max(0,L+4-d),\qquad u=\max(0,L+2+j-p).
+$$
+Here $V(k)$ is the normalized mass of the first $k$ leading-digit
+cells. The [row tests](../../lean/Classification/General/PreMeshNumeric.lean)
+verify $q<b$ and
+$$
+                    V(1)+z^{j-u}V(q)<z^j.                         \tag{1}
+$$
+This uses exact integer powers. The same test works for all prices
+$a\le L+2$. In fact $a+j\le p+u$. Applying the
+[two-exponent inequality](../../lean/Classification/General/PreMeshCharge.lean)
+to the ordered potential gives a cost of at most $z^{j-u}$ times
+the actual clock mass, even when $a>p$.
+
+Let $h\ge1$ and start at a nonnegative clock with height $x_0$
+satisfying $x_0+9b\le b^h$. The initial potential uses at most the
+first leading-digit cell of the row coordinate, since the certificate
+shift is at most nine. A hit of $b^{h+1}$ costs at least $z^j$ of the
+total row mass after the allowance for carries. Thus (1) precludes
+a hit by $qb^{h-1}$. The [formal inequality](../../lean/Classification/General/PreMeshBudget.lean)
+uses the first hit, so an overshoot needs no separate bound.
+
+## 2. Descending to a short witness
+
+After that cut remove $qb^{h-1}$ in time and $b^{h+1}$ in space.
+The remaining price on the excess is at most $a+1-q\le d-1$.
+The [floor estimate](../../lean/Classification/General/PreFloorBound.lean)
+uses the small-entry and linear bounds of the same peak certificate.
+For $h\ge16$ it bounds the excess by $b^{\lfloor(h-2)/2\rfloor}$.
+On the last that many steps the complementary clock sum forces
+a strict decrease above the crossing allowance. At the deadline
+the excess is at most $D(h+1)+a$ for the nonnegative prices used here.
+
+For $h\ge17$, partition the parent into $b$ clocks of length $b^{h-1}$
+and corresponding spatial cells of length $b^h$. The
+[cell induction](../../lean/Classification/General/PreFloorGrid.lean)
+places the first hit strictly inside the last clock cell or at its
+right endpoint. Projecting the last positive excess lowers the order
+by one and preserves the lead and overshoot. The
+[iteration](../../lean/Classification/General/PreFloorDescend.lean)
+applies down to a parent with time $b^{24}$ and target $b^{25}$.
+The entry allowance needed for the first projection is met at
+arbitrarily high orders by a hit on the fixed record list.
+
+Write $\ell$ for the period and $G$ for the group count. The shift
+by $b^{23}$ generates the entire group of phases since
+$\gcd(\ell,b^{23})=G$. The [suffix choice](../../lean/Classification/General/PreMeshRotation.lean)
+therefore allows every prescribed parameter by retaining $s$ terminal
+children with $1\le s\le\ell/G$. The same finite check verifies
+$2\ell/G+2\le b$. The resulting [word](../../lean/Classification/General/PreMeshWord.lean)
+starts at height at most $24D+a$, reaches $s b^{24}$ on its last
+cell and does so by clock $s b^{23}$. The word is obtained by existence
+and projection. Its entries are never enumerated.
+
+## 3. The two tables
+
+A first-price failure is already accounted for if every required
+preceding phase admits arbitrarily high zero-lead hits. Otherwise the
+[first table](../../lean/Classification/General/PreMiss.lean) contains
+one record per tag, at least one hit, and at least one record other
+than a zero-lead hit. The price is at most $L+2$.
+
+The [tracking argument](../../lean/Classification/General/PreTrack.lean)
+uses the short witnesses to obtain a bounded deficit on a miss at
+the next price. With a price increase $r\in\{1,2,3,4\}$ the allowed
+tracking gap is $b^2+r-1$. The signed lower estimate and the
+[upper estimate](../../lean/Classification/General/PreFourth.lean)
+give a [second table](../../lean/Classification/General/PreNext.lean)
+at price $a+1$ unless that price supplies the required zero leads.
+For two signed launches of the same phase on this table,
+the two states coincide by the first common record time.
+
+The remaining fast comparison in
+[PreSecond](../../lean/Classification/General/PreSecond.lean) asks for
+the passage property in the presence of both single-valued tables.
+This is distinct from existence of either table. The
+[combined reduction](../../lean/Classification/Native/PreHold.lean)
+also requires the unit-launch and final-image assertions of
+[LeanPreHold](LeanPreHold.md). Neither reduction assumes an upper
+bound on the drift or on the two starting points.

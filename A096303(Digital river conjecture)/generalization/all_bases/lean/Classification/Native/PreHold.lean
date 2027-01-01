@@ -1,4 +1,4 @@
-import Classification.General.PreLocal
+import Classification.General.PreSecond
 import Classification.Native.CommonExit
 import Classification.Native.PreInvData
 
@@ -42,5 +42,35 @@ theorem from_local_comparisons (hb : 128 ≤ b) (top : b ≤ 256)
   have ready := src.ready hb WideWitness.tested peaks speed
   intro e
   exact from_windows_and_release hb top factor odd (ready.source hb top factor odd peaks speed)
+
+/-- The short comparison words at all phases come entirely from
+the ordered lower-bound and peak certificates already used above. -/
+theorem mesh {i L U N : Nat} {P : PreTerminal.Mark → Prop}
+    (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b)
+    (idx : i < r.groups) (fail : ¬ Pre.Pass r D i)
+    (records : Pre.FastRecords r D i (Pre.fastAt r D i) L U N P) :
+    PreMesh.Words r.b (Pre.fastAt r D i) (Matched.Group r i) :=
+  PreMesh.from_failure OrderedCharge.largeJobs_verified Peak.checked mem hb
+    (Block.all_speeds mem) idx fail records
+
+theorem short_image (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b)
+    {i : Nat} (idx : i < r.groups) (pass : Pre.Pass r D i) :
+    ∃ B N, ∀ l ≥ N, ∃ xs : List Nat, xs.length ≤ B ∧
+      PreFourth.Short r.b l (Pre.fastAt r D i) (Matched.Group r i) xs :=
+  Pre.short_image mem hb (Peak.all_peaks mem) (Block.all_speeds mem) idx pass
+
+theorem from_two_tables (hb : 128 ≤ b) (top : b ≤ 256)
+    (factor : b-1=2^α*m) (odd : m%2=1)
+    (src : ∀ r D, (r,D) ∈ Requests.records → r.b=b →
+      Pre.TransferTables r D ∧ Pre.SparseStarts r D ∧ Pre.FiniteEnd r D) :
+    ∀ e, ExactCycles b m e := by
+  apply from_local_comparisons hb top factor odd
+  intro r D mem key
+  obtain ⟨cross,localData,ends⟩ := src r D mem key
+  have rates := PreInner.rates_of_records hb top (fun _ _ h _ => Peak.all_peaks h)
+    (fun _ _ h _ => Block.all_speeds h)
+  subst b
+  exact ⟨cross.next OrderedCharge.largeJobs_verified Peak.checked mem hb
+    (Block.all_speeds mem) rates,localData,ends⟩
 
 end Classification.Native
