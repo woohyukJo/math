@@ -515,6 +515,23 @@ import Classification.General.PreWrapRate
 import Classification.General.PreWrapBound
 import Classification.General.PreWrapUniform
 import Classification.General.PreWrapDuration
+import Classification.General.PreWrapCarry
+import Classification.General.PreWrapCharge
+import Classification.General.PreWrapDistinct
+import Classification.General.PreWrapGain
+import Classification.General.PreWrapGuard
+import Classification.General.PreWrapHigh
+import Classification.General.PreWrapHits
+import Classification.General.PreWrapPair
+import Classification.General.PreWrapResponse
+import Classification.General.PreWrapSetup
+import Classification.General.PreWrapSingle
+import Classification.General.PreWrapStrict
+import Classification.General.PreWrapTag
+import Classification.General.PreWrapTerminal
+import Classification.General.PreWrapTiming
+import Classification.General.PreWrapTravel
+import Classification.General.PreWrapWitness
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2677,3 +2694,56 @@ import Classification.General.PreWrapDuration
 #print axioms Classification.General.PreFast.Sync.Grid.Valid.sub
 #print axioms Classification.General.PreFast.Sync.Grid.Bounds.duration
 #print axioms Classification.General.PreFast.Sync.Grid.Bounds.block
+#print axioms Classification.General.PreFast.Sync.Frame.early_high
+#print axioms Classification.General.PreFast.Sync.Frame.late_split
+#print axioms Classification.General.PreFast.Sync.Witness.small
+#print axioms Classification.General.PreFast.Sync.Witness.charge
+#print axioms Classification.General.PreFast.Sync.Charge.unique
+#print axioms Classification.General.PreFast.Sync.conflict
+#print axioms Classification.General.PreFast.Sync.NextHit.unique
+#print axioms Classification.General.PreFast.Strict.good
+#print axioms Classification.General.PreFast.Strict.increment
+#print axioms Classification.General.PreFast.Strict.Below.safe
+#print axioms Classification.General.PreFast.Strict.Below.gain
+#print axioms Classification.General.PreFast.Strict.protected_end
+#print axioms Classification.General.PreFast.Sync.raised
+#print axioms Classification.General.PreFast.Sync.Word.high
+#print axioms Classification.General.PreFast.Sync.crossing
+#print axioms Classification.General.PreFast.Sync.another
+#print axioms Classification.General.PreFast.Sync.Frame.power
+#print axioms Classification.General.PreFast.Sync.Frame.first
+#print axioms Classification.General.PreFast.Sync.Frame.high
+#print axioms Classification.General.PreFast.Sync.Frame.reset
+#print axioms Classification.General.PreFast.Sync.Series.small
+#print axioms Classification.General.PreFast.Sync.Series.frame
+#print axioms Classification.General.PreFast.Sync.Series.decisive
+#print axioms Classification.General.PreFast.Sync.Series.pair
+#print axioms Classification.General.PreFast.Sync.Series.narrow
+#print axioms Classification.General.PreFast.Sync.Response.unique
+#print axioms Classification.General.PreFast.Sync.Passage.below
+#print axioms Classification.General.PreFast.Sync.Passage.outcome
+#print axioms Classification.General.PreFast.Sync.setups
+#print axioms Classification.General.PreFast.Sync.HighOr.good
+#print axioms Classification.General.PreFast.Sync.Frame.double
+#print axioms Classification.General.PreFast.Sync.Frame.propagate
+#print axioms Classification.General.PreFast.Sync.Frame.single
+#print axioms Classification.General.PreFast.Sync.Frame.terminal
+#print axioms Classification.General.PreFast.Strict.Below.keep
+#print axioms Classification.General.PreFast.Strict.Below.block
+#print axioms Classification.General.PreFast.Strict.Below.impossible
+#print axioms Classification.General.PreFast.Strict.reach
+#print axioms Classification.General.PreFast.Sync.Series.last_tag
+#print axioms Classification.General.PreFast.Sync.Series.first_tag
+#print axioms Classification.General.PreFast.Sync.Series.shifted_tag
+#print axioms Classification.General.PreFast.Sync.saved
+#print axioms Classification.General.PreFast.Sync.terminal
+#print axioms Classification.General.PreFast.Sync.Frame.late_start
+#print axioms Classification.General.PreFast.Sync.Frame.separated
+#print axioms Classification.General.PreFast.Sync.Frame.final
+#print axioms Classification.General.PreFast.Sync.Frame.finish
+#print axioms Classification.General.PreFast.Sync.Frame.moderate_end
+#print axioms Classification.General.PreFast.Sync.Frame.second
+#print axioms Classification.General.PreFast.Sync.Frame.suffix
+#print axioms Classification.General.PreFast.Sync.Frame.full
+#print axioms Classification.General.PreFast.Sync.Frame.force
+#print axioms Classification.General.PreFast.Sync.witness

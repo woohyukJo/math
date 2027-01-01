@@ -192,3 +192,34 @@ works for both weights and all the leading digits when $q\le b$.
 Decreasing $q$ preserves the test. If only a duration of at most $tQ$
 is specified, the [duration bound](../../lean/Classification/General/PreWrapDuration.lean)
 uses the interval from zero through $(t+1)Q$.
+
+## Cost of a failed outer digit
+
+Use $M=b^{h+1}$ and $Q=b^h$. The
+[outer tests](../../lean/Classification/General/PreWrapPair.lean) are
+strict inequalities at the two existing weights. Assume these tests
+for one digit $d$, and the two comparison tables. If the four words
+fail the late-reset conclusion, each of the first two has a single
+hit. At index $q=d+3,d+2$ respectively its clock lies in
+$[(q-1)Q,qQ)$. The argument includes initial hits and hits on the
+last output of a word.
+
+For a high starting point we remove a spatial prefix, obtaining a
+raised coefficient $A$ with $3D+16<4A$ and $A\le2D$. The
+[strict passage lemma](../../lean/Classification/General/PreWrapStrict.lean)
+uses six disjoint phase gains in the last digit block. It applies to
+a simple target $jM$ for every $1\le j<b$. For an early reset, matching
+the prefixes at the next price forces a second hit or a high input
+in the following word. For a late reset the first-price terminal
+alternative applies to the remaining portion.
+
+A [failed digit](../../lean/Classification/General/PreWrapWitness.lean)
+therefore supplies a next-price portion ending at clock $(b-d-2)Q$.
+Its endpoint is the initial value of the second word. Once the
+[mark and remaining duration](../../lean/Classification/General/PreWrapCharge.lean)
+are fixed, two different digits would give initial values differing
+by exactly the difference of the two targets. The digit identity
+would then force identical hit clocks. The half-open intervals above
+are disjoint. This proves uniqueness of the digit for that pair.
+It does not yet count the available marks or assert the timing tests
+for a particular row.

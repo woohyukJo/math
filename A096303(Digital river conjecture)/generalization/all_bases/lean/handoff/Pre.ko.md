@@ -26,6 +26,8 @@ $P=b^h$, $Q=P/b$, $R=Q/b$로 둔다. $j$번 블록의 마지막 정지 시각 $T
 
 [실패 그룹의 가격 차이](../Classification/General/PreWrapPrice.lean)는 모든 행에서 $14b/25$ 이하로 확인했다. [두 자리 질량 검사](../Classification/General/PreWrapUniform.lean)는 두 가중치와 자릿수 선택에 공통인 차수 하한을 준다. 시간 차이만 알 때에는 [한 칸을 더한 기간 검사](../Classification/General/PreWrapDuration.lean)를 쓴다.
 
+[바깥 자릿수의 시간 조건](../Classification/General/PreWrapPair.lean)을 가정하면 늦은 갱신에 실패한 첫 두 구간에서는 도달이 각각 한 번이다. [다음 계수의 증인](../Classification/General/PreWrapWitness.lean)을 만들고 [마지막 기록과 남은 기간이 같으면 실패 자릿수도 같음](../Classification/General/PreWrapCharge.lean)을 증명했다. 이제 이 증인을 유한 전이의 상에서 사라지는 기록 수와 연결해야 한다. 이 단계는 자릿수의 수치 조건을 공급하지 않는다.
+
 ## 완료한 단위 직선의 시작값
 
 [PreBridge.images와 starts](../Classification/General/PreBridgeHit.lean)가 각각 `PreNearby.Images`와 `SparseStarts`를 증명했다. [기록에서 출발하는 경로](../Classification/General/PreBridgeLaunch.lean)는 차수 $k$에서 시계 1 또는 2의 상대 높이가 $k$ 이상이면 이후에도 성공한다. 미달 기록에서는 시계 1의 나머지류가 충분히 크면 모두 성공한다. 일찍 도달한 기록은 낮은 자릿수를 고정해 [시계 2의 상](../../notes/rivers/LeanImageNet.md)을 만든 뒤 [근방 합류](../../notes/rivers/LeanLocalLaw.md)를 적용했다. 이 증명에 새 수치 표는 필요 없다. `Classification.Native.unit_images`가 기존 가격과 속도 표를 공급한다.
