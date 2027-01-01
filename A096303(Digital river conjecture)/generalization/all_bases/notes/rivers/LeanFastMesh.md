@@ -146,3 +146,28 @@ $W=Q+O_b(h)$ for one prescribed terminal phase. The constant in the
 error is chosen before $V$. In particular the final deficit is then
 $Y-1-W$. This yields the affine family without any assumption about
 the time of the first stable mark.
+
+## Separating the last reset from the signed comparison
+
+A [late final reset](../../lean/Classification/General/PreWrapReset.lean)
+means a hit of $Y$ between $(p+d+2)Q$ and $(b-1)Q+1$, inclusive,
+with no later hit in the last word. Here $p=\lfloor 3b/5\rfloor$.
+The next value differs from $L$ by $O_b(h)$.
+For an excess over $Q$, removal of $(p+d+2)Q$ in time and $Q$ in
+space gives a coefficient below the floor. This proves the
+[linear upper bound](../../lean/Classification/General/PreWrapPeak.lean).
+
+At the later of the reset output and $(b-1)Q$ the state is within
+$Q/(2b)$ of $Q$ from below. Removing $(b-1)Q$ in time and $(b-1)Q/b$
+in space leaves price $g+d$. The [matched cuts](../../lean/Classification/General/PreWrapApproach.lean)
+from the first positive subcell now use $g+d+1$. They force a return
+to $Q$ with at least a full subcell to spare. The reverse bound keeps
+the deficit at most $Dh+\lfloor h/1000\rfloor$ thereafter.
+
+The [final signed comparison](../../lean/Classification/General/PreWrapTrace.lean)
+has clock length $Q/b$, price $g+d+1-2D$ and the same terminal
+residue. Agreement for these comparisons implies agreement in the
+four-word problem. The remaining [selection](../../lean/Classification/General/PreWrapAgreement.lean)
+requires both the late final reset and the signed agreement for the
+same height and digit. For every fixed $B$ and large $n$ the chosen
+height must satisfy $n+3\le h$ and $B(h+1)\le b^n$.

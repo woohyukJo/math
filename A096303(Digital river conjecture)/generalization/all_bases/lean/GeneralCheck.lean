@@ -501,6 +501,14 @@ import Classification.General.PreFamilyPhase
 import Classification.General.PreFamilySeries
 import Classification.General.PreFamilyCommon
 import Classification.General.PreFamily
+import Classification.General.PreWrapLower
+import Classification.General.PreWrapReset
+import Classification.General.PreWrapPeak
+import Classification.General.PreWrapShift
+import Classification.General.PreWrapApproach
+import Classification.General.PreWrapTrace
+import Classification.General.PreWrapAgreement
+import Classification.General.PreFamilyWindows
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2625,3 +2633,23 @@ import Classification.General.PreFamily
 #print axioms Classification.General.PreFast.Sync.common
 #print axioms Classification.General.PreFast.Sync.to_families
 #print axioms Classification.General.PreFast.programs
+#print axioms Classification.General.PreFast.Sync.uniform
+#print axioms Classification.General.PreFast.Sync.Word.ordinary
+#print axioms Classification.General.PreFast.Sync.Word.reach
+#print axioms Classification.General.PreFast.Sync.edge_eq
+#print axioms Classification.General.PreFast.Sync.Series.width
+#print axioms Classification.General.PreFast.Sync.Series.final_word
+#print axioms Classification.General.PreFast.Sync.Series.reset
+#print axioms Classification.General.PreFast.Sync.Series.gap
+#print axioms Classification.General.PreFast.Sync.tail_peak
+#print axioms Classification.General.PreFast.Sync.Series.ceiling
+#print axioms Classification.General.PreFast.Sync.Series.near
+#print axioms Classification.General.PreFast.Sync.Series.shifted
+#print axioms Classification.General.PreFast.Sync.approach
+#print axioms Classification.General.PreFast.Sync.ready
+#print axioms Classification.General.PreFast.Sync.local_end
+#print axioms Classification.General.PreFast.Sync.Series.finalTag
+#print axioms Classification.General.PreFast.Sync.Series.trace
+#print axioms Classification.General.PreFast.Sync.Ready.agree
+#print axioms Classification.General.PreFast.Sync.choice
+#print axioms Classification.General.PreFast.four
