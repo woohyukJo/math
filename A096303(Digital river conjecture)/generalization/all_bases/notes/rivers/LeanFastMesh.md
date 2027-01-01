@@ -92,6 +92,5 @@ The remaining fast comparison in
 the passage property in the presence of both single-valued tables.
 This is distinct from existence of either table. The
 [combined reduction](../../lean/Classification/Native/PreHold.lean)
-also requires the unit-launch and final-image assertions of
-[LeanPreHold](LeanPreHold.md). Neither reduction assumes an upper
+now uses the [final-image theorem](../../lean/Classification/General/PreOuter.lean). The remaining assertions concern the affine family and the unit launches in [LeanPreHold](LeanPreHold.md). Neither reduction assumes an upper
 bound on the drift or on the two starting points.

@@ -20,7 +20,7 @@ try {
             throw "Missing $file. Run check-prehold.ps1 -Refresh to prepare all inputs."
         }
     }
-    lake build +Classification.General.PreSecond
+    lake build +Classification.General.PreOuter +Classification.General.PreFast
     if ($LASTEXITCODE) { throw 'Pre-hold analytic proof failed' }
     lake env lean -o "$out/PreHold.olean" Classification/Native/PreHold.lean
     if ($LASTEXITCODE) { throw 'Pre-hold reduction failed' }
@@ -55,6 +55,12 @@ try {
         'Classification.Native.mesh' = $true
         'Classification.Native.short_image' = $true
         'Classification.Native.from_two_tables' = $true
+        'Classification.General.PreLong.law' = $false
+        'Classification.General.PreResetInner.law' = $false
+        'Classification.General.Physical.Pre.Outer.finite_end' = $false
+        'Classification.General.PreFast.transfer' = $false
+        'Classification.Native.final_image' = $true
+        'Classification.Native.from_programs' = $true
         'Classification.Native.PreInv.tested' = $true
         'Classification.Native.early_on_all_rows' = $true
         'Classification.Native.last_clocks' = $true

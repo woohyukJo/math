@@ -1,4 +1,5 @@
-import Classification.General.PreSecond
+import Classification.General.PreOuter
+import Classification.General.PreFast
 import Classification.Native.CommonExit
 import Classification.Native.PreInvData
 
@@ -72,5 +73,21 @@ theorem from_two_tables (hb : 128 ≤ b) (top : b ≤ 256)
   subst b
   exact ⟨cross.next OrderedCharge.largeJobs_verified Peak.checked mem hb
     (Block.all_speeds mem) rates,localData,ends⟩
+
+theorem final_image (mem : (r,D) ∈ Requests.records) (hb : 128 ≤ r.b) : Pre.FiniteEnd r D :=
+  Pre.Outer.finite_end mem hb (Peak.all_peaks mem) (Block.all_speeds mem)
+
+/-- The inner exit, the last-reset image and the first and second
+comparison tables have already been supplied. -/
+theorem from_programs (hb : 128 ≤ b) (top : b ≤ 256)
+    (factor : b-1=2^α*m) (odd : m%2=1)
+    (src : ∀ r D, (r,D) ∈ Requests.records → r.b=b →
+      PreFast.Programs r D ∧ Pre.SparseStarts r D) : ∀ e, ExactCycles b m e := by
+  apply from_two_tables hb top factor odd
+  intro r D mem key
+  have base : 128 ≤ r.b := by omega
+  obtain ⟨programs,starts⟩ := src r D mem key
+  exact ⟨PreFast.transfer WideWitness.tested OrderedCharge.largeJobs_verified Peak.checked
+    mem base (Peak.all_peaks mem) (Block.all_speeds mem) programs,starts,final_image mem base⟩
 
 end Classification.Native

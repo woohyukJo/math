@@ -6,7 +6,7 @@ $128\le b\le256$ uses the pre-hold part of
 last hold on a passing group. It also proves the narrow arrival
 estimate at **every** step where that estimate is needed. These two
 facts permit a simpler finite test. The classification in this range
-still has three local hypotheses, given in Section 4 below.
+still has two local hypotheses, given in Section 4 below.
 
 ## 1. Prices and the simpler table
 
@@ -156,8 +156,8 @@ exceptional sets. The [common-height argument](../../lean/Classification/General
 allows that list to depend on the comparison order.
 
 The [combined statement](../../lean/Classification/Native/PreHold.lean)
-`from_local_comparisons` has no hypotheses involving the drift. It
-requires the following [three assertions](../../lean/Classification/General/PreLocal.lean)
+`from_programs` has no hypotheses involving the drift. It
+requires the following [two assertions](../../lean/Classification/Native/PreHold.lean)
 for each row.
 
 * **Next price.** On a failed fast passage, the first list either gives
@@ -168,7 +168,7 @@ for each row.
   does not give all the required zero leads, price $g_i+1$ does.
   The [two-table reduction](LeanFastMesh.md) constructs the second
   list unless price $g_i+1$ gives those zero leads. It leaves the
-  passage implication for two single-valued tables.
+  passage implication for two single-valued tables. The [ordinary merger](../../lean/Classification/General/PreFastMeet.lean) and the [propagation of successful launches](../../lean/Classification/General/PreFast.lean) reduce that implication to the affine family in `PreFast.Programs`.
   [Conversion to inverse equations](../../lean/Classification/General/PreZeroLaunch.lean)
   is proved.
 * **Unit launches.** For each realized first unit price $a_i$,
@@ -177,11 +177,18 @@ for each row.
   on short intervals. The [lift](../../lean/Classification/General/PreUnitLift.lean)
   already transfers success at arbitrarily large orders to the required
   endpoint estimates and joins the finitely many families.
-* **Final image.** Bound the number of possible $w$ values across
-  the height interval at each chosen order and establish the range in
-  [FiniteEnd](../../lean/Classification/General/PreImage.lean). The
-  [release estimate](../../lean/Classification/General/PreRestart.lean)
-  and the shift argument then supply a common height.
+
+The [final-image theorem](../../lean/Classification/General/PreOuter.lean)
+is now proved. On the inner scale the [four short words](../../lean/Classification/General/PreFourthShort.lean)
+use prices $g+3,g+2,g+1,g$. The last price lets us apply fast passage
+on the incoming group. A bounded list at the second cut gives the
+[inner image](../../lean/Classification/General/PreResetInnerLaw.lean).
+On the longer scale the [last hit](../../lean/Classification/General/PreLongLaw.lean)
+forces a return to the next power with a full cell to spare. The
+[terminal trace](../../lean/Classification/General/PreOuterTrace.lean)
+falls under the inner result. After this word the remaining updates
+are ordinary. Their starting value determines all subsequent values.
+The bound is uniform over the allowed physical heights in the strip.
 
 ## 5. Verification
 
