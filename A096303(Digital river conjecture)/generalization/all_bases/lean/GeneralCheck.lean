@@ -187,6 +187,11 @@ import Classification.General.WideWitnessCover
 import Classification.General.WideLaunch
 import Classification.General.PrePrices
 import Classification.General.PreReduce
+import Classification.General.PreTail
+import Classification.General.PreThreshold
+import Classification.General.PreTransfer
+import Classification.General.PreMark
+import Classification.General.PreBackward
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -1079,3 +1084,24 @@ import Classification.General.PreReduce
 #print axioms Classification.General.Physical.Pre.prepared
 #print axioms Classification.General.Physical.Pre.reduce
 #print axioms Classification.General.Physical.Pre.classify
+#print axioms Classification.General.Physical.Pre.cutPrice_spec
+#print axioms Classification.General.Physical.Pre.floor_cap
+#print axioms Classification.General.Physical.Pre.unit_spec
+#print axioms Classification.General.Physical.Pre.canonical
+#print axioms Classification.General.Physical.Pre.unit_max
+#print axioms Classification.General.Physical.Pre.fast_spec
+#print axioms Classification.General.Physical.Pre.Places.transfer
+#print axioms Classification.General.Physical.Pre.wider
+#print axioms Classification.General.Physical.Pre.raise_unit
+#print axioms Classification.General.Physical.Pre.price_free
+#print axioms Classification.General.Physical.Pre.unmarked
+#print axioms Classification.General.Physical.Pre.is_marked
+#print axioms Classification.General.Physical.Pre.Obstructions.failures
+#print axioms Classification.General.Physical.Pre.Obstructions.remaining
+#print axioms Classification.General.Physical.Pre.all_margins
+#print axioms Classification.General.Physical.Pre.room
+#print axioms Classification.General.Physical.Pre.local_speed
+#print axioms Classification.General.Physical.Pre.Backward.candidate
+#print axioms Classification.General.PreTail.Inverse.last
+#print axioms Classification.General.PreTail.Supported.last
+#print axioms Classification.General.PreTail.low_bound
