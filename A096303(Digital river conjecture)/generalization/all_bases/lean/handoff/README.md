@@ -13,7 +13,7 @@
 ## 재개 순서
 
 - [공통 조기 도달과 정지 이전 판정](Pre.ko.md)을 먼저 읽는다. [CommonExit](../Classification/Native/CommonExit.lean)의 `early_on_all_rows`는 모든 행에서 성립한다. 128~256진법은 `all_launches`가 폭을 포함한 출발 조건을 공급한다.
-- [안쪽 부호 비교](../Classification/General/PreExtractLaw.lean)의 `Extract.intervals`가 `from_intervals`의 마지막 가정을 공급한다. 다음 목표는 257진법 이상 비영 순환이다. [일반 논증](../../notes/rivers/From128.md)과 [움직이는 격자](../../notes/rivers/MovingRows.md)를 참고한다.
+- [안쪽 부호 비교](../Classification/General/PreExtractLaw.lean)의 `Extract.intervals`가 `from_intervals`의 마지막 가정을 공급한다. 다음 목표는 [257진법 이상 비영 순환](Large.ko.md)이다. [일반 논증](../../notes/rivers/From128.md)과 [움직이는 격자](../../notes/rivers/MovingRows.md)를 참고한다.
 - 높이 쪽은 재생성할 필요가 없다. 같은 소스와 캐시가 있으면 아래 `-Resume`으로 묶음별 검증값을 확인하고 집계만 다시 할 수 있다. 입력이나 검사기가 바뀌면 필요한 부분을 다시 계산한다.
 
 ## 검사와 신뢰 범위

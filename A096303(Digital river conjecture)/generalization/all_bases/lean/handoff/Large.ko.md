@@ -1,0 +1,9 @@
+# 257진법 이상의 비영 순환
+
+[2~256진법](../Classification/Native/Through256.lean)은 기존 표의 큰 정수 검사에 `Lean.ofReduceBool`을 쓰며 추가 비교 가정 없이 완결됐다. [영 라벨](../../../zero_cycle/notes/AlignedZero.md)은 모든 진법에서 커널로 처리했다. 남은 대상은 임의로 큰 진법의 비영 순환이다.
+
+## 순환과 배치
+
+[일반화 안내](../../notes/rivers/LeanArbitraryRadix.md)의 `Radix.Orbit`은 최소 대표원과 최소 주기를 담는다. [안정 순환의 구성](../Classification/General/RadixLift.lean)은 $b-1=2^αm$일 때 $α$걸음 뒤의 실제 나머지를 이 순환에 연결한다. [위상 묶음](../Classification/General/RadixGroups.lean)에서는 고정된 8 대신 $2^h>ℓ$이면 충분하다. 256 이하의 [기존 회전 정리](../Classification/General/PreTagOrbit.lean)도 이 일반 최대공약수 정리를 쓰도록 연결했다.
+
+[최상위 환원](../Classification/General/RadixPlacement.lean)의 `classify`는 각 순환에 `Works`를 요구한다. `direct`는 지정 등차수열 위의 모든 충분한 높이, `selected`는 선택된 높이에 대한 이른 진입을 합류로 바꾼다. 임의 주기의 물리적 진입 추정은 아직 가정이다.

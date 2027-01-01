@@ -586,6 +586,11 @@ import Classification.General.PreExtractMove
 import Classification.General.PreExtractPair
 import Classification.General.PreExtractPhase
 import Classification.General.PreExtractPrefix
+import Classification.General.RadixCycle
+import Classification.General.RadixLift
+import Classification.General.RadixGCD
+import Classification.General.RadixGroups
+import Classification.General.RadixPlacement
 
 /- Kernel-only part of the all-base proof. Check the declarations independently
    of the original classification audit. -/
@@ -2974,3 +2979,36 @@ import Classification.General.PreExtractPrefix
 #print axioms Classification.General.PreFast.Extract.both
 #print axioms Classification.General.PreFast.Extract.pack
 #print axioms Classification.General.PreFast.Extract.patterns
+#print axioms Classification.General.Radix.cancel
+#print axioms Classification.General.Radix.Orbit.zero
+#print axioms Classification.General.Radix.Orbit.cycle
+#print axioms Classification.General.Radix.Orbit.bounds
+#print axioms Classification.General.Radix.Orbit.index_eq
+#print axioms Classification.General.Radix.Orbit.shift
+#print axioms Classification.General.Radix.Orbit.twice
+#print axioms Classification.General.Radix.Orbit.step
+#print axioms Classification.General.Radix.Orbit.width
+#print axioms Classification.General.Radix.minimum
+#print axioms Classification.General.Radix.multiply_period
+#print axioms Classification.General.Radix.of_period
+#print axioms Classification.General.Radix.cover
+#print axioms Classification.General.Radix.settles
+#print axioms Classification.General.Radix.multiple
+#print axioms Classification.General.Radix.rotate
+#print axioms Classification.General.Radix.coprime
+#print axioms Classification.General.Radix.Orbit.positive
+#print axioms Classification.General.Radix.Orbit.divides
+#print axioms Classification.General.Radix.Orbit.split
+#print axioms Classification.General.Radix.Orbit.coprime
+#print axioms Classification.General.Radix.Orbit.gcd
+#print axioms Classification.General.Radix.Orbit.factor
+#print axioms Classification.General.Radix.Orbit.reach
+#print axioms Classification.General.Radix.Orbit.stable
+#print axioms Classification.General.Radix.Orbit.stable_group
+#print axioms Classification.General.Radix.Orbit.rotate_group
+#print axioms Classification.General.Radix.Orbit.index_mod
+#print axioms Classification.General.Radix.Pair.nonzero
+#print axioms Classification.General.Radix.Pair.same
+#print axioms Classification.General.Radix.classify
+#print axioms Classification.General.Radix.direct
+#print axioms Classification.General.Radix.selected
