@@ -204,4 +204,5 @@ suffix comparison at $Q$ now gives the required bound.
 [The combined result](../../lean/Classification/Native/SeedData.lean)
 establishes the marked unit-line exclusions for all 29 groups. Large
 finite checks use `native_decide`. For bases 11 through 127 the
-remaining comparison input is `Starts`, the early exits.
+remaining input to that intermediate result is `Starts`, the early exits.
+[The combined proof](LeanThrough127.md) supplies it for all the rows.

@@ -23,11 +23,11 @@ Lean 4.19.0 코어를 쓰며 `lake build`, `lake env lean Check.lean`,
 
 **[최신 인계와 재개 순서](handoff/README.md)** · [높이 상계](handoff/Peaks.ko.md) · [속도 하한](handoff/Speed.ko.md) · [지연 출발](handoff/Launch.ko.md)
 
-11–256진법의 1,142행, 3,896그룹에서 높이 상계와 기울기 $b$의 계수 하한을 모두 확인했다. 높이 상계 전체와 계수 하한 중 1,083행은 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 703개 선언과 아래 기존 보고서에는 이 의존성이 없다.
+11–256진법의 1,142행, 3,896그룹에서 높이 상계와 기울기 $b$의 계수 하한을 모두 확인했다. 높이 상계 전체와 계수 하한 중 1,083행은 `Classification.Native`에 분리했으며 `Lean.ofReduceBool`에 의존한다. `./check-general.ps1`의 821개 선언과 아래 기존 보고서에는 이 의존성이 없다.
 
-[11~127진법의 조건부 판정](handoff/Early.ko.md)은 [최종 집계](Classification/Native/ExitData.lean)의 `Classification.Native.Exit.exact_cycles`다. [두 폭의 끝점](handoff/Post.ko.md)과 폭 3의 29개 초기 손실까지 검증했다. 조기 도달 요청 1,683건 중 1,663건은 마지막 셀 이전의 비교가 남고, 20건은 별도 역방향 비교가 남는다. `./check-exits.ps1 -Jobs 3 -Refresh`로 앞 단계부터 확인한다.
+[2~127진법의 전체 판정](Classification/Native/Through127.lean)은 `Classification.through127`과 `Classification.meetThrough127`이다. 11~127의 [조기 도달](handoff/Early.ko.md)을 모두 연결해 [정지 뒤 끝점](handoff/Post.ko.md)의 가정을 해소했다. 이 두 최종 정리는 큰 수치 검사의 `Lean.ofReduceBool`에 의존한다. `./check-through127.ps1 -Jobs 2 -Refresh`로 재현한다.
 
-현재 11–256진법의 입구는 [HoldTest.lean](Classification/General/HoldTest.lean)의 `Physical.ReducedInputs.meet_iff`다. [기존 판정](Classification/General/EntranceCriterion.lean)의 네 가지 실제 진입 조건 중 세 개를 [출발 조건](Classification/General/LastWidths.lean)과 시간 상계에서 유도했다. 각 순환에 `Prices`, `Launches`, `PlacementTests`를 공급하는 작업은 남아 있다.
+128–256진법에서 다음으로 사용할 입구는 [HoldTest.lean](Classification/General/HoldTest.lean)의 `Physical.ReducedInputs.meet_iff`다. [기존 판정](Classification/General/EntranceCriterion.lean)의 네 가지 실제 진입 조건 중 세 개를 [출발 조건](Classification/General/LastWidths.lean)과 시간 상계에서 유도했다. 각 순환에 `Prices`, `Launches`, `PlacementTests`를 공급하는 작업은 남아 있다.
 
 [일반화 검사](GeneralCheck.lean)는 기존 1,500건 검사와 분리했다. 이 디렉터리에서 `./check-general.ps1`을 실행하면 지정된 모듈만 빌드한 뒤 각 정리의 공리를 확인한다. 기본 Lean 스레드 수는 2이다.
 

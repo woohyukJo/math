@@ -1,6 +1,6 @@
 # 11~127진법의 정지 이후 판정
 
-**정지 이후 판정의 결론**은 [SeedData](../Classification/Native/SeedData.lean)의 `Classification.Native.Post.via_starts`다. 비교 가정은 `ForBase b Starts` 하나다. 400개 순환의 공통 조기 도달과 아래 405개 요청의 낮은 계수 조기 도달을 공급해야 한다. 이 조건을 더 줄인 최신 결과는 [조기 도달 인계](Early.ko.md)에 있다. 아래 표와 각 단계의 입력은 중간 정리의 가정이다.
+**정지 이후 판정의 결론**은 [SeedData](../Classification/Native/SeedData.lean)의 `Classification.Native.Post.via_starts`다. 비교 가정은 `ForBase b Starts` 하나다. 400개 순환의 공통 조기 도달과 아래 405개 요청의 낮은 계수 조기 도달을 공급한다. 이 조건을 모두 해소한 최종 결과는 [조기 도달 인계](Early.ko.md)에 있다. 아래 표와 각 단계의 입력은 중간 정리의 가정이다.
 
 [StartCriterion](../Classification/General/StartCriterion.lean)의 `Physical.Post.meet_of_starts`는 11~127진법에서 임의의 음이 아닌 이동량에 대한 합류 판정을 준다. **조건부** 정리다. 입력에는 실제 두 강의 움직임에 대한 가정이 없다. 다음 세 가지는 기울기별 가격과 정지 직후의 점화식에 관한 가정이다.
 

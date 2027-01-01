@@ -3,7 +3,7 @@
 This note records the Lean reduction of the final test in
 [GeneratedCycles §3](GeneratedCycles.md). It applies to the signed
 words in bases 11 through 127. The approach to the last cell, including
-recovery after a high carry, remains an input.
+recovery after a high carry, is proved in [the signed comparison](../../lean/Classification/General/WordPrefix.lean).
 
 ## Why the target order disappears
 
@@ -71,7 +71,7 @@ A signed request now ends at the cut. [Prefix](../../lean/Classification/General
 requires an allowed early negative output or a nonnegative path
 reaching the translated lower height. The 20 explicitly listed
 [centered keys](../../lean/Classification/General/ExitRequests.lean)
-still require the early comparison as a whole. The phase groups at the
+are handled by [the inverse comparison](../../lean/Classification/Native/CenterData.lean). The phase groups at the
 common coefficient share an initial clock bound. Their starting-height
 bounds and order thresholds can be combined by taking finite maxima.
 
@@ -80,3 +80,5 @@ uses `native_decide` for the eight terminal batches. The [request audit](../../l
 uses kernel reduction after splitting both lists by base. This checks the correspondence
 with the request list. The implication from these tests is checked in
 [the general modules](../../lean/Classification/General/ExitCriterion.lean).
+[The assembly through base 127](../../lean/Classification/Native/Through127.lean)
+supplies all these inputs.

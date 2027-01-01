@@ -1,6 +1,6 @@
 # Coalescence in the small bases
 
-**Status.** Hand proof candidate with finite integer and rational certificates for bases 11 through 127. The combined theorem through base 10 is formalized in Lean. The argument below for higher bases has not been formalized.
+**Status.** [The Lean proof](LeanThrough127.md) establishes the classification in bases 2 through 127. The large arithmetic checks use `native_decide`. The signed and centered arguments below describe the mathematical inputs.
 
 The [combined proof for bases 11 through 256](FiniteEntrance.md) uses these same input estimates through 127. Its common recursion carries the possible speed coefficients on the next groups.
 
